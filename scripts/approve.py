@@ -11,7 +11,9 @@ his word reaches a status page:
       yes (the default): writes  **Albert (D Mon YYYY):** "his words"  on that box of status.md (the form scripts/engine.py albert_word reads; contract_check and
       scripts/review.py read it too), ticks the box ([ ] -> [x]) and appends a row to memory/APPROVALS.md (an append-only ledger: date, video, box (our label),
       his words, yes/no, source).
-      --no: writes  **Albert (D Mon YYYY, no):** "his words"  on the box, leaves it unticked, and adds a ledger row marked no (his refusal or his choice against).
+      --no: writes  **Albert (D Mon YYYY, no):** "his words"  on the box, unticks it, and adds a ledger row marked no (his refusal or his choice against).
+      --not-yet: he has not answered ("I will shortly"). Writes  **Albert (D Mon YYYY, not yet):** "his words", unticks the box, takes back an earlier yes on it, grants
+      NO further round, and adds a ledger row marked not-yet. With the date and words of a "no" already on the box it corrects that "no" (recorded as a refusal by mistake).
       Refuses: words with fewer than two letters; no --source; a box that is not one of Albert's (no **Albert** in it); a box that does not exist or matches more
       than one; a yes made of "no", "not yet", "wait" and the like (record it with --no). "Yes" and "Do it" are real answers and are accepted.
   A box that says "Albert decides" (the rounds box, "at most 3 rounds, then Albert decides") can be asked and recorded like a box marked **Albert**: yes = he accepts the work as it
@@ -66,7 +68,8 @@ HEAD = ('# Albert\'s approvals: an append-only ledger (setup review, 14 Dec 2026
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 MON = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)'
 # contract C2: yes = **Albert (15 Dec 2026):** "words"   no = **Albert (15 Dec 2026, no):** "words"
-FORM = re.compile(r'\*\*Albert \((\d{1,2}) ' + MON + r' (\d{4})(, no)?\):\*\*[ \t]*["“]([^"“”]+)["”]')
+FORM = re.compile(r'\*\*Albert \((\d{1,2}) ' + MON + r' (\d{4})(, no|, not yet)?\):\*\*[ \t]*["“]([^"“”]+)["”]')      # not yet = **Albert (29 Dec 2026, not yet):** "words" (engine.YN reads group 4)
+SUFFIX = {'yes': '', 'no': ', no', 'not-yet': ', not yet'}
 
 
 def die(msg, code=2):
@@ -108,6 +111,13 @@ def ledger_add(date, video, box, words, source, yn='yes', again=False):
     return True
 
 
+def in_force(rows):
+    """the rows without the yes rows that a later "not yet" on the same video and box took back: what a tool that reads only the ledger may act on"""
+    label = lambda r: re.split(r' Albert \(| \[rounds when recorded', r['box'])[0].rstrip()      # rows written before 29 Dec 2026 can carry an answer inside the label
+    same = lambda y, x: y['video'] == x['video'] and (label(y) == label(x) or label(y).startswith(label(x) + ' '))
+    return [r for i, r in enumerate(rows) if not (r['yn'] == 'yes' and any(x['yn'] == 'not-yet' and same(r, x) for x in rows[i + 1:]))]
+
+
 def folder_of(arg):
     p = pathlib.Path(arg)
     if not p.is_absolute(): p = ROOT / p if (ROOT / p).is_dir() else ROOT / 'content' / p
@@ -136,14 +146,16 @@ def boxes(lines, text):
 
 
 def record(a):
-    opt, pos = parse(a, ('--box', '--words', '--date', '--source', '--ask'), ('--no', '--overtakes', '--again'))
-    if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no]')
+    opt, pos = parse(a, ('--box', '--words', '--date', '--source', '--ask'), ('--no', '--not-yet', '--overtakes', '--again'))
+    if len(pos) != 1 or not opt.get('box') or not opt.get('words'): die('usage: approve.py record content/<folder> --box "<box text>" --words "<his words>" --source "<where and when he said it>" [--date "14 Dec 2026"] [--no | --not-yet]')
     if not str(opt.get('source', '')).strip() or len(re.findall(r'\w', opt.get('source', ''))) < 6: die('--source is required: where and when he said it (for example "chat, 15 Dec 2026 09:40 ET"). Words with no source are not recorded.')
-    no = bool(opt.get('no'))
+    if opt.get('no') and opt.get('not-yet'): die('--no and --not-yet are two different answers: give one. Nothing was changed.')
+    if opt.get('not-yet') and opt.get('ask'): die('a "not yet" answers no question, so it closes no ask: leave out --ask. Nothing was changed.')
+    yn = 'no' if opt.get('no') else 'not-yet' if opt.get('not-yet') else 'yes'; no = yn != 'yes'      # no: not a yes (it never ticks, and it unticks)
     e = eng(); folder = folder_of(pos[0])
     words = ' '.join(opt['words'].split()).replace('"', "'").replace('“', "'").replace('”', "'")
     if len(re.findall(r'[^\W\d_]', words)) < 2: die(f'his words need at least two letters (got "{words}"): "..." or an empty answer is not a word of his.')
-    if not no and (e.NOT_A_YES.match(words) or DEFER.match(words)): die(f'"{words}" is a refusal or a deferral, not a yes: it is not recorded as his approval. Record it with --no (it is written **Albert (date, no):** and the box stays open).')
+    if not no and (e.NOT_A_YES.match(words) or DEFER.match(words)): die(f'"{words}" is a refusal or a deferral, not a yes: it is not recorded as his approval. Record it with --no if he refused or chose against (**Albert (date, no):**), or with --not-yet if he has not answered yet (**Albert (date, not yet):**); the box stays open.')
     d = opt.get('date') or clock.day_text()
     m = re.match(r'^(\d{1,2}) ' + MON + r' (\d{4})$', d)
     if not m: die('--date is written like 14 Dec 2026')
@@ -166,26 +178,25 @@ def record(a):
         print(f'approve: {len(over)} earlier box(es) of the same section are still open and are the agents\' work, so his word would jump over them:', file=sys.stderr)
         for t in over[:6]: print(f'  open: {t[:110]}', file=sys.stderr)
         print('Do that work first, or record with --overtakes (they are then marked "[~] overtaken by Albert\'s word <date>", never ticked). Nothing was changed.', file=sys.stderr); sys.exit(2)
-    form = f'**Albert ({d}{", no" if no else ""}):** "{words}"'
+    form = f'**Albert ({d}{SUFFIX[yn]}):** "{words}"'
     # --again (19 Dec 2026, PILOT_LESSONS 103): he can give the same short answer ("Yes") to two different questions on one day; the ledger row's source tells them apart.
-    if not opt.get('again') and any(norm(words) == norm(x.group(5)) and (x.group(4) is not None) == no for x in FORM.finditer(b.group(4))): die('that word is already on this box (if he really said it again, to a new question, add --again)')
-    if no and b.group(2) in 'xX' and not decision: die('that box is already ticked with a yes: his "no" now is a change of mind. Tell the lead; nothing was changed.')
+    if not opt.get('again') and any(norm(words) == norm(x.group(5)) and e.YN[x.group(4)] == yn for x in FORM.finditer(b.group(4))): die('that word is already on this box (if he really said it again, to a new question, add --again)')
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4))                                    # the question is answered
-    mark = 'x' if (not no and b.group(2) == ' ') else (' ' if (no and decision) else b.group(2))      # a no on the rounds box after his yes: rework, the box is open again
+    mark = ' ' if no and b.group(2) in 'xX' else 'x' if not no and b.group(2) == ' ' else b.group(2)      # a no or a not yet after his yes: the box is open again
     lines[n] = f'{b.group(1)}{mark}{b.group(3)}{text.rstrip()} {form}'
     if not no and not e.albert_word(lines[n]): die('internal: the line written is not read back as his word; nothing was changed')
     for j, ln in enumerate(lines):
         m2 = re.match(r'(\s*- \[ \] )(.*)$', ln)
         if m2 and j != n and m2.group(2).strip() in [x.strip() for x in over]: lines[j] = f"{ln.rstrip()} [~] overtaken by Albert's word {d} (not ticked)"
     (folder / 'status.md').write_text('\n'.join(lines))
-    box = re.sub(r'[`*]', '', b.group(4))[:90]
+    box = re.sub(r'[`*]', '', FORM.sub('', b.group(4)).rstrip())[:90]      # our label is the box, never an answer already on it (in_force compares labels)
     if decision:
         box = box[:60]      # the rounds scored when he said it: the engine reads them back, so a later round is told from an earlier one even on the same day
         sec = dsec
         box += ' [rounds when recorded: ' + ' '.join(f'{k}={v}' for k, v in sorted(e.rounds_snapshot(folder, sec).items())) + ']'
-    added = ledger_add(d, folder.name, box, words, opt['source'].strip(), 'no' if no else 'yes', again=bool(opt.get('again')))
+    added = ledger_add(d, folder.name, box, words, opt['source'].strip(), yn, again=bool(opt.get('again')))
     if ask_id: close_ask(e, ask_id, words, d, folder.name)
-    print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + (' (box ticked)' if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
+    print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + ((' (box unticked)' if no else ' (box ticked)') if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
     return 0
 
 
@@ -277,7 +288,7 @@ def row_problem(r):
     page = ROOT / 'content' / r['video'] / 'status.md'
     if page.is_file():
         for m in FORM.finditer(page.read_text()):
-            if f'{m.group(1)} {m.group(2)} {m.group(3)}' == r['date'] and ('no' if m.group(4) else 'yes') == r['yn'] and norm(m.group(5)) == norm(r['words']): return None
+            if f'{m.group(1)} {m.group(2)} {m.group(3)}' == r['date'] and eng().YN[m.group(4)] == r['yn'] and norm(m.group(5)) == norm(r['words']): return None
         return (f"the row of {r['date']} (\"{r['words'][:40]}\") is in memory/APPROVALS.md but its words are not on content/{r['video']}/status.md in the written form "
                 f"**Albert ({r['date']}):** \"...\": a row typed into the ledger alone is not an approval. Use: python3 scripts/approve.py record content/{r['video']} --box \"<box text>\" --words \"<his exact words>\" --source \"<where and when he said it>\"")
     w = squash(r['words'])
@@ -291,10 +302,10 @@ def check(a):
     for f in folders:
         text = (f / 'status.md').read_text()
         for line, m in ((l, m) for l in text.split('\n') for m in FORM.finditer(l)):
-            n += 1; d = f'{m.group(1)} {m.group(2)} {m.group(3)}'; w = m.group(5).strip(); yn = 'no' if m.group(4) else 'yes'
+            n += 1; d = f'{m.group(1)} {m.group(2)} {m.group(3)}'; w = m.group(5).strip(); yn = eng().YN[m.group(4)]
             day = day_of(d)
             if not (day and eng().ledger_row_for(f.name, day, yn, w, rows, line)):
-                bad.append(f'{f.name}/status.md: **Albert ({d}{", no" if yn == "no" else ""}):** "{w[:60]}" is not in memory/APPROVALS.md (if it is his real word: python3 scripts/approve.py record ...; if not, take it off the page)')
+                bad.append(f'{f.name}/status.md: **Albert ({d}{SUFFIX[yn]}):** "{w[:60]}" is not in memory/APPROVALS.md (if it is his real word: python3 scripts/approve.py record ...; if not, take it off the page)')
     for r in rows:                                     # the reverse check: a row whose words are no longer where its source says
         if r['video'] not in [f.name for f in folders] and a: continue
         places = row_places(r)

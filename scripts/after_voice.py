@@ -192,7 +192,9 @@ def main(argv):
     got = cloud_jobs(rel, sha, o.wait)
     rows += [(label, got[label][0], got[label][1]) for label, _ in JOBS]
     states = [got[label] for label, _ in JOBS]
-    if any(s[0] == 'FAIL' for s in states): code, nxt = 1, f'fix what the RED lines name, commit, push, then: {again}'
+    if any(s[0] == 'FAIL' for s in states):
+        code, nxt = 1, f'fix what the RED lines name, commit, push, then: {again}'
+        if any(s[2] for s in states): nxt = f'first read the job that is still out: {same} ; then {nxt}'
     elif any(s[2] for s in states): code, nxt = 3, f'run this again (it reads the jobs that are out): {same}'
     elif any(s[0] != 'PASS' for s in states):
         code, nxt = 2, f"run this again: {same}. If a job ended with no verdict, fix its cause and then: " + '; '.join(

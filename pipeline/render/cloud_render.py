@@ -926,7 +926,7 @@ FETCH_GIVE_UP = 6      # consecutive failed downloads of one job before run() st
 def run(video, work, n, paras, flavor, timeout=None, tooling=False, fixture=False, wait=True, api=None, keep=None, launch=True):
     """the one call render_video makes (again and again while it answers 3): no open record -> start; then wait one slice, or until a job ends (its chunks are fetched while the others film), fetch, close when every job is done.
     -> 0 all chunks ok, 1 some chunks are not ok (closed, listed) or the run is open past its timeouts or a call failed (a human looks), 2 refused, 3 still running, 4 another call holds the lock (busy: try again).
-    launch=False: a call that only waits. It never starts a run and never continues a half-launched one. Every path that answers 3 has slept (wait_for, or a growing gap when only the download is failing)."""
+    launch=False: a call that only waits. It never starts a run and never continues a half-launched one. A path that answers 3 has slept (wait_for, or a growing gap when only the download is failing), except the early return: a job ended, its chunks were fetched, and the next call waits."""
     api = throttled(api or _api()); work = pathlib.Path(work)
     with locked(work) as got:      # no heavy lock here: the wait below can last an hour (Q12 is taken around the launch and around each decode)
         if not got: return 4

@@ -53,7 +53,7 @@ def albert_word(text, video=None):
     """-> (datetime.date, his words) for the first **Albert (D Mon YYYY):** "words" in `text`, else None (also None for a date that does not exist).
     With `video` given, only a word that is in memory/APPROVALS.md for that video counts: a word typed by hand on a page counts for nothing (final fixes G3)."""
     rows = ledger_rows() if video else None
-    for m in ALBERT_WORD.finditer(text):
+    for m in ALBERT_WORD.finditer(standing_yes(text)):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
         if d > _today() or NOT_A_YES.match(m.group(4).strip()): continue      # a future date, or "no" / "not yet", is not his word for this box
@@ -61,6 +61,16 @@ def albert_word(text, video=None):
         return d, m.group(4).strip()
     return None
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
+# 29 Dec 2026: his third answer, "not yet" (he has not answered: "I will shortly"), is written **Albert (29 Dec 2026, not yet):** "his words". It withdraws every
+# earlier yes on that box (as a later "no" does), grants NO further round, and with the date and words of an earlier "no" it corrects that "no" (written as a refusal by mistake).
+# YN reads the middle of WORD_FORM / approve.FORM: the one place the three answers are told apart.
+YN = {None: 'yes', ', no': 'no', ', not yet': 'not-yet'}
+def standing_yes(text):
+    """the part of a box's text whose yes-words still stand: what follows his last "no" or "not yet" on it"""
+    end = max((m.end() for m in WORD_FORM.finditer(text) if m.group(4)), default=0)
+    return text[end:]
+
+
 # Contract C2: his "no" is written **Albert (15 Dec 2026, no):** "his words". The box stays open; the engine says: rework, then ask again.
 ALBERT_NO = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4}), no\):\*\*[ \t]*["\u201c]((?=[^"\u201c\u201d]*[^\s"\u201c\u201d])[^"\u201c\u201d]+)["\u201d]')
 DECIDES = re.compile(r'Albert decides', re.I)      # a box that says the decision is his: an agent's [~] never closes it
@@ -78,7 +88,7 @@ def _dates_in(text, rx):
 
 def albert_words(text):
     """Every yes-word of his in `text` -> [(date, words)] (not future-dated, not "no" / "not yet")."""
-    return [(d, w) for d, w in _dates_in(text, ALBERT_WORD) if d <= _today() and not NOT_A_YES.match(w)]
+    return [(d, w) for d, w in _dates_in(standing_yes(text), ALBERT_WORD) if d <= _today() and not NOT_A_YES.match(w)]
 
 
 def albert_no(text):
@@ -169,7 +179,7 @@ def ledger_row_for(video, d, yn, words, rows=None, text=''):
     return None
 
 
-WORD_FORM = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})(, no)?\):\*\*[ \t]*["“]([^"“”]+)["”]')
+WORD_FORM = re.compile(r'\*\*Albert \((\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})(, no|, not yet)?\):\*\*[ \t]*["“]([^"“”]+)["”]')
 
 
 def hand_words(folder):
@@ -180,7 +190,7 @@ def hand_words(folder):
     for line, m in ((l, m) for l in st.read_text().splitlines() for m in WORD_FORM.finditer(l)):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
-        yn = 'no' if m.group(4) else 'yes'
+        yn = YN[m.group(4)]
         if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows, line): out.append((yn, day_text(d), m.group(5).strip()))
     return out
 
@@ -231,7 +241,7 @@ def decision_words(folder, sec):
     for m in WORD_FORM.finditer(ASKED.sub('', t)):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
-        yn = 'no' if m.group(4) else 'yes'; w = m.group(5).strip()
+        yn = YN[m.group(4)]; w = m.group(5).strip()
         if d > _today() or (yn == 'yes' and NOT_A_YES.match(w)): continue
         r = ledger_row_for(name, d, yn, w, rows)
         if r is None: continue
@@ -266,10 +276,13 @@ def gate_decision(folder, sec, new_round=False):
     decided = [k for k in kinds if last and at(last, k) >= limit] or kinds
     latest = max([x for k in decided for x in dates[k]] or [''])
     accepted = bool(last and last['yn'] == 'yes' and last['date'].isoformat() >= latest and all(len(dates[k]) <= at(last, k) for k in decided))
+    mistaken = {(w['date'], _norm(w['words'])) for w in words if w['yn'] == 'not-yet'}      # a "no" corrected by a not-yet grants nothing
+    grants = [w for i, w in enumerate(words)      # nor does a yes a later not-yet took back
+              if (w['yn'] == 'yes' and not any(x['yn'] == 'not-yet' for x in words[i + 1:])) or (w['yn'] == 'no' and (w['date'], _norm(w['words'])) not in mistaken)]
     allowed = {}
     for k in kinds:
         al = limit
-        for w in words:
+        for w in grants:
             if w['yn'] != 'no': continue
             a = at(w, k)
             if a > 0 and a <= len(dates[k]) and w['date'].isoformat() < dates[k][a - 1]: continue      # a word dated before the latest round counts for nothing
@@ -278,14 +291,14 @@ def gate_decision(folder, sec, new_round=False):
     n = {k: len(dates[k]) for k in kinds}
     blocked = [k for k in kinds if not (accepted and k in decided) and (n[k] > limit or (n[k] == limit and not _passed(folder, k))) and n[k] >= allowed[k]]
     rework = any(not (accepted and k in decided) and n[k] >= limit and n[k] < allowed[k] for k in kinds)
-    return dict(sec=sec, kinds=kinds, rounds=n, allowed=allowed, accepted=accepted, blocked=blocked, rework=rework, word=last, box=decision_text(folder, sec), limit=limit, decided=decided)
+    return dict(sec=sec, kinds=kinds, rounds=n, allowed=allowed, accepted=accepted, blocked=blocked, rework=rework, word=last, grant=grants[-1] if grants else None, box=decision_text(folder, sec), limit=limit, decided=decided)
 
 
 def round_check(folder, kind, new_round=False):
     """The round rule for one gate. new_round=True asks about launching one more round today (it is refused after his yes, and after the one round a no allows).
     -> dict(rounds, limit, ok, need (the number of the first round with no word), word (iso date, words) of the last valid word, box, accepted)."""
     sec = ROUNDS_BOX[kind][0]; d = gate_decision(folder, sec)
-    n = d['rounds'][kind] + (1 if new_round else 0); limit = d['limit']; w = d['word']
+    n = d['rounds'][kind] + (1 if new_round else 0); limit = d['limit']; w = d['grant']      # the word that gives leave: a not-yet never does
     word = (w['date'].isoformat(), w['words']) if w else None
     if new_round and d['accepted'] and kind in d['decided']: ok = False
     elif n <= limit: ok = True
@@ -482,7 +495,7 @@ def _ticked(video, above):
     lines = [(line, float(m.group(1)), m.group(1)) for line in f.read_text().splitlines() for m in [VIDEO_TICK.search(line)] if m and line.lstrip().startswith('- [x]') and float(m.group(1)) > above]
     if not lines: return None
     import approve
-    rows = [r for r in approve.ledger_rows() if r['video'] == p.name and r['yn'] == 'yes' and (_day(r['date']) or datetime.date.min) >= born and approve.row_problem(r) is None]
+    rows = [r for r in approve.in_force(approve.ledger_rows()) if r['video'] == p.name and r['yn'] == 'yes' and (_day(r['date']) or datetime.date.min) >= born and approve.row_problem(r) is None]
     return max((v for line, v, text in lines for w in approve.FORM.finditer(line)
                 if not w.group(4) and any(r['date'] == f'{w.group(1)} {w.group(2)} {w.group(3)}' and approve.norm(r['words']) == approve.norm(w.group(5)) and text in VIDEO_TICK.findall(r['box']) for r in rows)), default=None)
 
@@ -734,6 +747,10 @@ def video_state(v):
     stage = f"{nxt['label']}. {nxt['title']}"
     out['now_mismatch'] = now_mismatch(now, nxt)
     out['box'] = nxt['text']
+    said = list(WORD_FORM.finditer(nxt['text'])) if nxt['albert'] else []
+    if said and said[-1].group(4) == ', not yet':      # he has not answered: the box waits for him, nothing on it for an agent to rework
+        return dict(out, who='Albert', due=None, stage=stage, sec=nxt['sec'], doc='channel/ENGINE.md section 4',
+                    next=f"Albert has not answered yet (\"{said[-1].group(5).strip()}\"): wait for his answer. The box: {ASKED.sub('', nxt['text']).strip()}")
     no = albert_no(nxt['text']) if nxt['albert'] else None
     if no:      # his "no" (contract C2): rework, then ask again. A later "(asked <date>)" means it was reworked and put to him again.
         am = ASKED.search(nxt['text'])
@@ -1024,7 +1041,7 @@ def brake_items(snap, today=None):
         except (ValueError, TypeError): add('WARN', code, f'{what}: no date in ops/engine.json'); continue
         if age > s[every]: add('WARN', code, f'{what} is {age} days old (due every {s[every]}): do it before the next topic starts')
     for v in snap['videos']:
-        for yn, dt, w in v.get('hand_words', []): add('STOP', 'typed-by-hand', f"{v['folder']}: typed by hand: not in the approvals record (memory/APPROVALS.md): **Albert ({dt}{', no' if yn == 'no' else ''}):** \"{w[:50]}\". A word counts only when scripts/approve.py record wrote it", v['folder'], '')
+        for yn, dt, w in v.get('hand_words', []): add('STOP', 'typed-by-hand', f"{v['folder']}: typed by hand: not in the approvals record (memory/APPROVALS.md): **Albert ({dt}{dict((v_, k_ or '') for k_, v_ in YN.items())[yn]}):** \"{w[:50]}\". A word counts only when scripts/approve.py record wrote it", v['folder'], '')
         for p, bx in zip(v.get('problems', []), v.get('problem_boxes', [])): add('STOP', 'approval-without-words', f"{v['folder']}: {p} (only Albert's own words tick an approval)", v['folder'], bx)
         if v.get('due') and v['due'] < today.isoformat(): add('WARN', 'after-upload-due', f"{v['folder']}: an after-upload step fell due on {v['due']}: {v['next'][:80]}", v['folder'], v.get('box', ''))
     for v in snap['videos']:

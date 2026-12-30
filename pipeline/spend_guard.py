@@ -162,7 +162,9 @@ def approval_problem(video, phrase, worst, rows, today, verify=None):
     if not (phrase or '').strip(): return 'no approval named'
     norm = lambda t: ' '.join(str(t).lower().split())
     every = [r for r in rows if r['video'] == video and norm(phrase) in norm(r['box'])]
-    mine = [r for r in every if r.get('yn') == 'yes']                      # only a row marked yes is an approval (a "no" row is his refusal)
+    import approve
+    mine = [r for r in approve.in_force(every) if r.get('yn') == 'yes']    # only a row marked yes is an approval (a "no" row is his refusal; a later "not yet" takes a yes back)
+    if every and not mine and any(r.get('yn') == 'not-yet' for r in every): return f'memory/APPROVALS.md for {video} has "{phrase}" answered not yet: Albert has not approved this'
     if every and not mine: return f'the row of memory/APPROVALS.md for {video} that has "{phrase}" in its box text is marked no: Albert said no, so this is not approved'
     if not mine: return f'no row of memory/APPROVALS.md for {video} has "{phrase}" in its box text'
     if len(mine) > 1: return f'{len(mine)} rows of memory/APPROVALS.md for {video} match "{phrase}": name one (use more of its box text)'

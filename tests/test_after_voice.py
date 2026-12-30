@@ -5,6 +5,7 @@ import atexit, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'pipeline/qa'))
 import test_cloud_checks as base
 
 V = 'content/' + base.NAME
@@ -144,6 +145,35 @@ def test_an_exit_code_of_1_alone_is_never_a_pass():
         assert got[0] == 'NOT RUN', (state, got)
     assert av.result_of('listen', 'x', 1, 'no verdict\n')[0] == 'NOT RUN'
     assert av.result_of('listen', 'x', 1, '  listen-x: RED (t RED)\n')[0] == 'FAIL' and av.result_of('listen', 'x', 1, '  RED listen-x: s: why\n')[0] == 'FAIL'
+
+
+def test_a_red_while_the_other_is_out_names_the_command_that_reads_it_first():
+    R = repo(); R.set('stage_listen', 'RUNNING'); red_on_record(R, 'pictures'); sha = base.git(R.r, 'rev-parse', 'HEAD')
+    rc, out = run(R, '--wait', '0'); nxt = out[out.rfind('NEXT:'):]
+    assert rc == 1 and 0 <= nxt.find(f'after_voice.sh {V} --commit {sha}') < nxt.find('fix what'), nxt
+
+
+def test_what_counts_as_placed():
+    """each guard of placed(): the pack's commit, the sound summary's commit, the report naming its sound, and a pack the gates would not read"""
+    import after_voice as av, listen_all, packs
+    d = pathlib.Path(tempfile.mkdtemp(prefix='ys_placed_')); atexit.register(shutil.rmtree, d, True); v = d / 'content/x'; (v / 'audits').mkdir(parents=True)
+    sha, other, snd = 'a' * 40, 'b' * 40, SHA(b'sound')
+    (v / 'media.json').write_text(json.dumps(dict(files={'voice/body.wav': {'sha256': snd}})))
+    pack = d / 'WORK' / f'pictures_cloud_x_{sha[:8]}'; pack.mkdir(parents=True); (pack / 'timings.txt').write_text('1 s')
+    summary = v / 'audits/2026-01-01_listen_cloud.md'
+    def reports(commit=sha, body=snd):
+        for n in listen_all.NAMES: (v / f'audits/2026-01-01_{n}.md').write_text('sound sha256 ' + body)
+        summary.write_text(f'# Sound checks in the cloud: commit {commit[:12]}, run t, 1.0 job minutes\n' + ''.join(f'- {n}: DONE (1 s): voice/body.wav sha256 {snd}: 2026-01-01_{n}.md: \n' for n in listen_all.NAMES))
+    def mark(commit): (pack / 'cloud_pack.json').write_text(json.dumps(dict(commit=commit)))
+    was, was_stale = av.ROOT, packs.stale; av.ROOT = d
+    try:
+        packs.stale = lambda *a: None
+        reports(); mark(sha); assert av.placed('listen', 'x', sha) is None and av.placed('pictures', 'x', sha) is None, (av.placed('listen', 'x', sha), av.placed('pictures', 'x', sha))
+        mark(other); assert av.placed('pictures', 'x', sha), 'the pack of another commit'
+        mark(sha); packs.stale = lambda *a: 'files differ now'; assert 'files differ now' in (av.placed('pictures', 'x', sha) or ''), 'a pack the gates will not read'
+        reports(commit=other); assert av.placed('listen', 'x', sha), 'the sound summary of another commit'
+        reports(body='0' * 64); assert av.placed('listen', 'x', sha), 'a report that does not name its sound'
+    finally: av.ROOT, packs.stale = was, was_stale
 
 
 def test_a_file_git_does_not_track_refuses_the_film():
