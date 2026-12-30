@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
-- ... and 20 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 21 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
