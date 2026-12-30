@@ -455,14 +455,6 @@
   "tone": "warm",
   "setting": "cafe counter payment"
  },
- "an_p12_02": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "crane over a new hall"
- },
  "an_p12_03": {
   "framing": "close",
   "place": "inside",
@@ -638,14 +630,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "Caribbean waterfront"
- },
- "an_p16_03": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "gavel in a courtroom"
  },
  "an_p16_04": {
   "framing": "wide",
@@ -871,6 +855,14 @@
   "tone": "warm",
   "setting": "tally notches carved in a beam"
  },
+ "an_p21_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a gilded empty picture frame"
+ },
  "an_p21_01": {
   "framing": "wide",
   "place": "inside",
@@ -950,14 +942,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "revolving door of a tall building"
- },
- "an_p23_02": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "document",
-  "tone": "cool",
-  "setting": "blank bound prospectus on a lectern"
  },
  "an_p23_07": {
   "framing": "close",
@@ -1079,13 +1063,13 @@
   "tone": "cool",
   "setting": "empty tables laid for a crowd"
  },
- "an_p26_06": {
+ "an_p26_11": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "order desk with a closed ledger"
+  "setting": "empty auditorium seats"
  },
  "an_p26_09": {
   "framing": "close",
@@ -1095,13 +1079,13 @@
   "tone": "warm",
   "setting": "two brass keys on one ring"
  },
- "an_p26_01": {
+ "an_p26_06": {
   "framing": "medium",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "tower crane against storm clouds"
+  "tone": "warm",
+  "setting": "order desk with a closed ledger"
  },
  "an_p26_02": {
   "framing": "wide",
@@ -1735,6 +1719,14 @@
   "tone": "cool",
   "setting": "an empty computer rack slot"
  },
+ "an_p39_11": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty workbenches in an engineering hall"
+ },
  "an_p39_06": {
   "framing": "close",
   "place": "inside",
@@ -2182,6 +2174,14 @@
   "kind": "document",
   "tone": "cool",
   "setting": "two empty ruled lines"
+ },
+ "an_p49_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two ledgers, one shut"
  },
  "an_p50_01": {
   "framing": "wide",

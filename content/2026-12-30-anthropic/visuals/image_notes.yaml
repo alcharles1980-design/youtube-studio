@@ -355,12 +355,6 @@ images:
     w: 1920
     h: 1088
     setting: cafe counter payment
-  an_p12_02:
-    p: 12
-    note: tall cranes lifting steel beams onto a half built computing hall against a bright orange evening sky.
-    w: 1920
-    h: 1088
-    setting: crane over a new hall
   an_p12_03:
     p: 12
     note: one very small coin alone on a very long empty wooden counter, low warm light.
@@ -498,12 +492,6 @@ images:
     w: 1920
     h: 1088
     setting: Caribbean waterfront
-  an_p16_03:
-    p: 16
-    note: a wooden judge's gavel resting on its block on a dark bench, cool courtroom light, close.
-    w: 1920
-    h: 1088
-    setting: gavel in a courtroom
   an_p16_04:
     p: 16
     note: the federal courthouse in Manhattan.
@@ -678,6 +666,12 @@ images:
     w: 1920
     h: 1088
     setting: tally notches carved in a beam
+  an_p21_04:
+    p: 21
+    note: a large empty gilded picture frame leaning against a deep bottle green wall, warm spotlight.
+    w: 1920
+    h: 1088
+    setting: a gilded empty picture frame
   an_p21_01:
     p: 21
     note: one small completely smooth plain polished gold disc standing on a table, its round shadow thrown enormous across a warm cream plaster wall by a low lamp.
@@ -739,12 +733,6 @@ images:
     h: 1088
     setting: revolving door of a tall building
     people: true
-  an_p23_02:
-    p: 23
-    note: a thick bound book with a completely blank dark blue cover resting on a wooden lectern under one spotlight, very close.
-    w: 1920
-    h: 1088
-    setting: blank bound prospectus on a lectern
   an_p23_07:
     p: 23
     note: a thick bound booklet with a completely blank cream cover and a capped fountain pen on a dark walnut desk, seen from above.
@@ -841,24 +829,24 @@ images:
     w: 1920
     h: 1088
     setting: empty tables laid for a crowd
-  an_p26_06:
+  an_p26_11:
     p: 26
-    note: a long empty walnut order desk with a large closed leather ledger and a brass desk bell, warm lamp light, the right half soft wood panelling.
+    note: rows of empty deep red auditorium seats seen close from the side of a stage, warm house lights.
     w: 1920
     h: 1088
-    setting: order desk with a closed ledger
+    setting: empty auditorium seats
   an_p26_09:
     p: 26
     note: two identical old brass keys on one iron ring lying on a deep bottle green cloth, very close, warm light.
     w: 1920
     h: 1088
     setting: two brass keys on one ring
-  an_p26_01:
+  an_p26_06:
     p: 26
-    note: a tall yellow tower crane against towering dark storm clouds with a band of bright sky at the horizon.
+    note: a long empty walnut order desk with a large closed leather ledger and a brass desk bell, warm lamp light, the right half soft wood panelling.
     w: 1920
     h: 1088
-    setting: tower crane against storm clouds
+    setting: order desk with a closed ledger
   an_p26_02:
     p: 26
     note: aerial view of a very long freight train of coloured shipping containers crossing a golden plain.
@@ -1337,6 +1325,12 @@ images:
     w: 1920
     h: 1088
     setting: an empty computer rack slot
+  an_p39_11:
+    p: 39
+    note: a long row of empty wooden workbenches with stools pushed under them in a plain engineering hall, cool window light.
+    w: 1920
+    h: 1088
+    setting: empty workbenches in an engineering hall
   an_p39_06:
     p: 39
     note: two wooden gavels each on its own block at opposite ends of a polished table, seen from above.
@@ -1680,6 +1674,12 @@ images:
     w: 1920
     h: 1088
     setting: two empty ruled lines
+  an_p49_04:
+    p: 49
+    note: two thick ledgers side by side on a dark desk, one lying open with completely blank pages and one shut with a strap, warm lamp.
+    w: 1920
+    h: 1088
+    setting: two ledgers, one shut
   an_p50_01:
     p: 50
     note: a bank of snowdrops in bright end of winter sun beside a country lane.
