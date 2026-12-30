@@ -1,0 +1,22 @@
+# Proposed "says", script draft 5 (30 Dec 2026), from the scriptwriter: only the rows whose spoken words changed. NOT applied.
+# No new row asked for: c328 and c329 are already in the ledger.
+says:
+  c48: ["sold 17 billion dollars of it in the three months to September 2026", "Here's how that 17 billion splits up", "Suppose Anthropic sells the 17 billion we started with every quarter for a year"]
+  c96: ["Broadcom leases Anthropic equipment, and has even agreed to lend it money to pay the rent"]
+  c108: ["On 13 November 2026, Jamie Dimon", "Six days later, its shares began trading on the Nasdaq"]
+  c191: ["At the end of September 2026, its own books valued that investment at about 239 billion"]
+  c192: ["roughly 13 times what it paid"]
+  c238: ["At the end of September 2026, it had about 132 billion dollars on hand"]
+  c247: ["Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026. Hegseth praised Claude and then gave him three days to accept that the military could put it to \"all lawful uses\""]
+  c259: ["covered only a bit over a quarter of what's been promised"]
+  c264: ["In March 2026 it ordered Claude off its systems within 180 days"]
+  c265: ["They sold again in April 2026, this time to a group of shareholders"]
+  c286: ["from 4.7 billion dollars that quarter"]
+  c287: ["Sales more than doubled after that", "to 11.6 billion the next"]
+  c157: ["as are music publishers"]
+  c159: ["some of its own subscribers are suing it"]
+  c326: ["Back in December 2025, Amodei told the DealBook audience about choosing how much compute to buy", "I have to decide now, literally now."]
+  c289: ["In the first nine months of 2026, by our sum, most of its computer bill", "over the first nine months of 2026", "in the first nine months of 2026, roughly double the year before", "in the second quarter of 2026", "The choice became real in 2026. Sales were climbing every quarter", "So that's where a customer's dollar goes in 2026"]
+  c327: ["If he orders too many, the bills arrive without them"]
+  c328: ["barred its contractors from using Anthropic's products in their work for it"]
+  c329: ["If he orders too few, customers go without"]
