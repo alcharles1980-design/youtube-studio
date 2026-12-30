@@ -1,0 +1,40 @@
+(compared with the script as the previous review (content/2026-12-30-anthropic/audits/2026-12-30_value_review_draft6.md) saw it)
+# Fact diff: /home/claude/youtube-studio-anthropic/content/2026-12-30-anthropic/audits/_launch/old_script_06b4e3f35b.md -> /home/claude/youtube-studio-anthropic/content/2026-12-30-anthropic/script.md
+
+0 fact mentions gone, 3 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **number** `2026`: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **date** `February 2026`: The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.
+- **name** `February`: The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "A California court ruled largely in its favour, and the government has appealed." <- c160 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "largely gra
+- added:   - "A California court ruled largely in its favour, and the government has appealed." <- c160 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "largely gra
+- removed:   - "After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months." <- c70 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, a
+- added:   - "After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months." <- c70 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, a
+- removed:   - "By February 2026 he was blunter." <- c29 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "if you’re off by a couple years, that can be ruinous")
+- added:   - "Hegseth directed it in February 2026 to name Anthropic a supply-chain risk." <- c246 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "designate us as 
+- removed:   - "In 2026, those decisions turned into contracts." <- c289 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,040 
+- added:   - "In 2026, those decisions turned into contracts." <- c289 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Revenue | $ 376 | $ 787 | $ 1,382 | $ 2,040 
+- added:   - "In February 2026 he put it this way." <- c29 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "if you’re off by a couple years, that can be ruinous")
+- removed:   - "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again." <- c161 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 1
+- added:   - "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again." <- c161 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 1
+- added:   - "It was far more than Anthropic would sell in that whole year." <- c15 (US Senate Judiciary subcommittee, "Oversight of A.I.: Principles for Regulation", 25 Jul 2: "Well, the press has reported it
+- removed:   - "It was far more than Anthropic would sell in that whole year." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock beg
+- added:   - "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock beg
+- removed:   - "The department named Anthropic a supply-chain risk." <- c246 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "designate us as a “supply-chain risk to 
+- removed:   - "The letter doesn't deal with investors' money coming back as spending on computers." <- c333 (Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, accession 00016: "The comp
+- added:   - "The part of the letter we can read doesn't deal with investors' money coming back as spending on computers." <- c333 (Anthropic, PBC, second response letter to SEC staff (DRSLTR), 10 Aug 2026, ac
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
