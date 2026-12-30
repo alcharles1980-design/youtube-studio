@@ -19,6 +19,8 @@ differs, they win. This page lists the tool and the cost of each stage.** Runnin
 | 11 | Upload | YouTube Data API (planned; private until the API audit passes: no longer true since 2 Nov 2026, `channel/POLICY.md` second read, point A; Albert uploads by hand) | video id in `status.md` | free (quota 100 uploads/day) |
 | 12 | Learn | `scripts/scoreboard.py` at 48 hours, 7 and 28 days; /yt-retention and /yt-audit on Studio data after 7 and 28 days; the rules in `channel/GROWTH.md`; retro | `business/scoreboard.csv`, `audits/`, `learning/retros/` | $0 |
 
+**After the voice of a scene film (29 Dec 2026):** `bash scripts/after_voice.sh content/<folder>` (free gates, then the cloud listen and pictures jobs side by side, one table; it never films).
+
 **Between the stages (on trial since 13 Dec 2026; `channel/TEAM.md`):** the claims ledger `claims.yaml` (stage 2, before
 any script), `pipeline/qa/contract_check.py --stage script | voice | render` before a script review, a voice job or a
 render ($0, seconds), a handoff note per stage, and after a render the review pack `pipeline/qa/review_pack.py` (the
@@ -47,7 +49,7 @@ may be shown) and codes the rivals studied (`pipeline/research/structure_study.p
 - `pipeline/render/engine/`: the channel renderer (README there). `pipeline/render/*.py` and `buffett_hook/` are older pilot code, kept for reference only.
 - `pipeline/tts/`: (old, 9-11 Dec tests only; the channel voice is pipeline/voice/) Kokoro (model `kokoro-v1.0.onnx` + `voices-v1.0.bin` from the kokoro-onnx GitHub releases; voices am_michael, af_heart; speed 1.08-1.1; 24 kHz).
 - `pipeline/kie_client.py`: Kie.ai create / wait / credit (key from `~/.config/kie/kie.env`).
-- **Every paid Hugging Face job** (pictures, depth, voice, video clips) is launched through `pipeline/paidjob.py`: one run record per job (`<git common dir>/ys_paid_runs/`), launched once, adopted after a crash, money guard and ESTIMATE row before the launch, ACTUAL row after. Off switch: `ops/engine.json` `"paid_jobs"` (only `"on"` launches) or `YS_PAID_JOBS=off`. `python3 pipeline/paidjob.py status | reconcile | abandon TAG`.
+- **Every paid Hugging Face job** (pictures, depth, voice, video clips) is launched through `pipeline/paidjob.py`: one run record per job (`<git common dir>/ys_paid_runs/`), launched once, adopted after a crash, money guard and ESTIMATE row before the launch, ACTUAL row after. Off switch: `ops/engine.json` `"paid_jobs"` (only `"on"` launches) or `YS_PAID_JOBS=off`. `python3 pipeline/paidjob.py status | balance | reconcile | abandon TAG`. The account's own balance is read before every launch: less than the estimate is refused, under $10 is said.
 - `pipeline/hf_wan_job.py`, `hf_wan_launch.py`: Wan 2.2 TI2V-5B on an A100 Hugging Face Job (~$2.50/h; 3 clips ~$0.74).
 - `pipeline/yt-templates/voice.md`: the youtube-agent-skill's blank voice template.
 - The pilot scripts still have workspace paths (`/home/claude/...`); make them take arguments when they become a skill.

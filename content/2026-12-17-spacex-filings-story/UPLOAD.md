@@ -10,7 +10,7 @@ Why: Yes: the film shows many realistic AI-made scenes of places and events (for
 Category: Education. Audience: not made for kids. Paid promotion: none.
 
 ## Before upload
-- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. His approval of the package is still to come.
+- Pair that goes live first: pair 1 (title A with thumbnail A, MUSK'S PROFIT ENGINE), after his words above. Titles A and B and thumbnails A and B: approved by Albert on 29 Dec 2026 (19:03 and 19:11 ET, memory/DECISIONS.md). The description still needs his yes, and he has not yet watched v6 to the end.
 - If YouTube has not granted "Advanced features": no A/B test and no pinned comment. Ours, proposed: publish with pair 1 and say so in status.md.
 - Chapter times: from the v6 voice timings (29 Dec 2026); all eight after 0:00 also checked against frames of the phone copy: each chapter title is on screen within a second of its time.
 - Dated facts read again on upload day against their sources: 76 rows of claims.yaml carry `stale_after` 2027-01-15 (SpaceX has not announced the date of its next results). After new results, "in 2026" in title A must be looked at again.

@@ -136,6 +136,24 @@ def filmed(video):
     except (OSError, SyntaxError, ValueError): return False
 
 
+# (Albert, 29 Dec 2026 19:03 ET: "Ok") still areas (motion_check.py), bare background (frame_fill.py) and shot rotation (shot_kind.py) advise and never block on a film
+# really filmed from its scene file. This is the one place that decides it; the scene versions in scene_drawn.py and every other check keep their force.
+ADVISORY = ('MOTION', 'FRAME', 'SHOTS')
+ADVISORY_WHY = 'not binding for scene films, Albert 29 Dec 2026'
+
+
+def advisory(video, label):
+    """True when this check only advises for this video. A check copy (zz-<folder>-pics / -prefilm) is judged as the video beside it that it copies."""
+    v = pathlib.Path(video).resolve(); m = re.fullmatch(r'zz-(.+)-(?:pics|prefilm)', v.name)
+    if m and (v.parent / m[1]).is_dir(): v = v.parent / m[1]
+    return label in ADVISORY and filmed(v)
+
+
+def advisory_text(count=None, first=''):
+    """what every advisory line says after its label: the count (None: not measured), why it does not bind, and the first finding or the reason."""
+    return (f'{count} finding(s)' if count is not None else 'not measured') + f', {ADVISORY_WHY}' + (f': {first}' if first else '')
+
+
 def copy_film(video, copy):
     """what a check copy of a scene video needs beside its text files, so that it is still a scene video and its page can be built: the data files of
     visuals/, the builder's own folder and the recorded narration the builder times by (copies: nothing written to the copy reaches the video)."""

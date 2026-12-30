@@ -31,6 +31,10 @@ use: do not check facts on the web, and do not rely on what you remember. Read `
 5. Read the attached output of `fact_diff.py` (the script against the earlier version it names) and confirm every change is intended. Remember it cannot see claims made in words: read each changed sentence.
 6. Read the attached output of `ai_tells.py` and report its KNOWN-WRONG list and its SAME FACT TWICE list (F29: one fact said once per line); the sentences of a paragraph must lean on each other, one storyteller (F12).
 
+7. A deal between two parties (contract, agreement, purchase, lease, customer, supplier): the Sources must show that the other party's own filings were read
+   (the row's `counterparty_checked`). A later filing of theirs with other terms makes the sentence stale: a REAL finding. Read the CLAIM-WORDS SCREEN and PEOPLE
+   lines of the contract check beside their scenes.
+
 Report (markdown; you write it yourself to the path in the brief), with the headings `## Findings`, `## Items` and `## Tool runs`:
 - the stamp block from the brief, then **Fact integrity: PASS** or **Fact integrity: FAIL** (this exact wording; the checks read it). FAIL if any item is UNSOURCED or an OVERCLAIM. THIN items do not
   fail it; list them as safe-but-noted.

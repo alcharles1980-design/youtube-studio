@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/spacex-filings-story)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "6. Pictures (gates 6-7b): `python3 pipeline/qa/contract_check.py content/2026-12-17-spacex-filings-story` (on trial): 0 FAIL before the pictures review (one picture entry per paragrap...",
+  "current_task": "6. Pictures (gates 6-7b): Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-17-spacex-filings-story --box \"<a phrase of the box>\" --question \"<o...",
   "project": "youtube-studio",
   "branch": "video/spacex-filings-story",
   "status": "blocked",
@@ -12,7 +12,7 @@
     "2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (media.json previews/full-v5-phone-720p.mp4 (a full render); media.json previews/full-v6-phone-720p.mp4 (a..."
   ],
   "needs_albert": [
-    "[not asked yet; raised 28 Dec 2026] (spacex-v5-pictures) Watch SpaceX v6 (phone copy sent 29 Dec 2026 about 04:07 ET, 17:17). Do you accept the film and its pictures as you saw them, or what should change? Does the story now feel like the NVIDIA one? Some automatic checks still fail because they were built for the old drawn style; your eye decides. Also say yes or no to the two younger paintings of Musk (at 1:17 and 3:18) and to the rights notes for painted portraits and for the picture maker (channel/RIGHTS.md rows 17 and 18). -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]",
+    "[not asked yet; raised 28 Dec 2026] (spacex-v5-pictures) Watch SpaceX v6 to the end (phone copy of 29 Dec 2026, 17:17) and send your notes. You accepted it on 29 Dec 2026 at 19:03 ET and said at 19:11 that you have still to watch it. Do the pictures stand as you saw them? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]",
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
     "[not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]",
@@ -31,7 +31,6 @@
     "[not asked yet; raised 14 Dec 2026] (sec-email) Which email address may go in the header of our requests to the US securities regulator (SEC), from today? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (upload-device) Will you upload from your phone or from a computer? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (voice-ai-disclosure) Are you content to tell YouTube the voice “copies no real person” before we know what the voice (Kokoro “am_fenrir”) was built from? Where did that reference voice come from? [blocks: first-upload]",
-    "[not asked yet; raised 14 Dec 2026] (voice-switch-if-unclear) If the voice’s licences turn out unclear, switch now to a voice with a clean record (your own recording, or a blind-tested successor)? [blocks: first-upload]",
     "[not asked yet; raised 14 Dec 2026] (yt-ai-question) For videos with AI drawings of real people in imagined scenes, answer “Yes” to YouTube’s question about realistic AI content, to be safe? [blocks: first-upload]",
     "[not asked yet; raised 15 Dec 2026] (second-owner) Add a second owner (your own second Google account) to the channel, as a way back in if the first account is locked? [blocks: first-upload]",
     "[not asked yet; raised 15 Dec 2026] (trademark-search) Before the channel name is claimed, may we search the trade mark registers (your country and the US) for “Capital Unwrapped”? [blocks: first-upload]",

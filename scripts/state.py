@@ -22,6 +22,7 @@ the files read, changes no file. (`show` and the bundle may print the live time 
                                               file (under the notes heading), then regenerates. Albert's rule: every reply opens with
                                               `Objective: ... | Task: ...`, read from that file.
   python3 scripts/state.py objective "<objective>" --task "<task>" --next "<exact command>"   also writes the Next step line of the notes
+  python3 scripts/state.py fill --task "<task>" [--branch B]     only the lines of the session file that are still empty (scripts/after_pass.sh runs it)
   python3 scripts/state.py next "<exact command>" [--branch B]   only the Next step line (what a newcomer runs first; never a <placeholder>, never the bare `state.py show`)
   python3 scripts/state.py bundle [--full] [--project P] [--out F] [--external]   the handoff bundle (scripts/handoff.sh calls this).
   python3 scripts/state.py slug [BRANCH]      the one slug rule: '/' and ' ' become '-' (same as .claude/hooks/lib.sh).
@@ -386,6 +387,26 @@ def set_objective(objective, task, branch=None, next_step=None):
     write(branch, notes=body)      # the session file first,
     write(branch)                  # then everything that reads it (state.json)
     return 0
+
+
+FAMILY = 'build a faceless YouTube channel business'      # the family objective (continuity/PROTOCOL.md, 15 Dec 2026)
+
+
+def fill(task, branch=None):
+    """Fill only what is still empty in this branch's session file (after_pass.sh, 29 Dec 2026: a fresh branch stopped there three merges running). Empty = no line, a blank one, or one that is nothing but a <placeholder>;
+    anything else was written by a hand and is never replaced (follow_review1 K1)."""
+    f = facts(branch); body, _ = hand_notes(SESSIONS / (slug(f['branch']) + '.md'))
+    def empty(key):
+        m = re.search(rf'(?m)^{key}:[ \t]*(.*)$', body or '')
+        default = re.search(rf'(?m)^{key}:[ \t]*(.*)$', NOTES_DEFAULT).group(1).strip()
+        return not m or m.group(1).strip() in ('', default) or bool(re.fullmatch(r'<[^<>\n]*>', m.group(1).strip()))
+    video = video_of_branch(f)      # a video branch derives its objective, task and next step
+    task = ' '.join(task.split()) if not video and empty('Current task') else ''
+    objective = FAMILY if not video and empty('Objective') else None
+    # the step names this work (K2): a newcomer who reads only this line knows what is in hand
+    step = "see whether this branch's change is on main yet (bash scripts/ship.sh merges it once GitHub is green), then python3 scripts/engine.py next" if not video and empty('Next step') else None
+    if not (objective or task or step): print('state: the session file has its objective, task and next step'); return 0
+    return set_objective(objective, task, branch, step)
 
 
 # ---------------------------------------------------------------- show
@@ -770,6 +791,7 @@ def main(a):
         if nxt and re.search(r'<[^>\n]+>', nxt): print('state: a next step must be a real command or file, not a <placeholder>.'); return 1
         if cmd == 'next': return set_objective(None, '', branch, nxt)
         return set_objective(positional[0].strip(), (opt('--task') or '').strip(), branch, nxt or None)
+    if cmd == 'fill': return fill(opt('--task') or next((x[7:] for x in rest if x.startswith('--task=')), ''), branch)
     if cmd == 'slug': print(slug(rest[0] if rest else branch_now())); return 0
     if cmd == 'bundle': return bundle('--full' in rest, opt('--project') or 'youtube-studio', opt('--out'), '--external' in rest)
     if cmd == 'scan':
