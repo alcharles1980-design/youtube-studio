@@ -69,7 +69,8 @@ ourselves). The licence is MIT, so we may keep using it, but nobody will fix it 
   keeping a copy when the notice stays with it).
 - **The switch: `launch_job.py ... --from-copy`** (off by default; `directed.py launch` does not pass it). The job then installs the engine and
   perth from the copy and loads the weights from the copy; without it, PyPI and the maker's public weights as before.
-  A weights-only job from the copy was proven on 30 Dec 2026 (research/tools/2026-12-30_voice-copy-proof.md, on the video's branch until merged).
+  Proven 30 Dec 2026: a weights-only job and a `--from-copy` job (`6b34b3a4d7c8c7969f527247`) each gave the same take as the original
+  (research/tools/2026-12-30_voice-copy-proof.md, on the video's branch until merged).
 - **Still from PyPI, not in the copy** (versions of the successful job `6b34af17d7c8c7969f526951`). Small packages that could vanish:
   `s3tokenizer==0.3.0`, `conformer==0.3.2`, `spacy_pkuseg==1.0.2`, `pykakasi==2.3.0`, `pyloudnorm==0.2.0` (no other package from the maker).
   Ordinary ones, version noted only: `torch==2.6.0+cu124`, `torchaudio==2.6.0+cu124`, `transformers==5.2.0`, `diffusers==0.29.0`,
