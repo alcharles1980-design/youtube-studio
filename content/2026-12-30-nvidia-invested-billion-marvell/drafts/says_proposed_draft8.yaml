@@ -1,0 +1,35 @@
+# Proposed "says" for claims.yaml, script draft 8 (31 Dec 2026), from the scriptwriter: changed lines only. NOT applied by the scriptwriter.
+# Each list REPLACES that row's says; an empty list = used_in: outline.
+# c77 must ALSO change (fact finding-1): value 6.29, calc "c63 / (c78 + c63) * 100", tolerance 0.02, fact "If Google used its whole right, its new shares would be about 6.3 percent of Marvell's ordinary shares".
+# That is the basis c45 and c296 already use: after the new shares exist. Until it changes, the check compares 6 with the old 6.71 and FAILs.
+says:
+  c60:
+  - In July 2026, Google and Marvell made a commercial agreement for custom chips
+  - By 2026, both Amazon and Google had custom chip agreements with his company
+  - In August 2026
+  c61:
+  - Marvell's chips work alongside the TPU. Some run AI, and others handle storage and memory
+  - an "expanded partnership"
+  c70:
+  - The accounts valued the right at 8.1 billion dollars the day it was given
+  c71:
+  - take that off sales as Google buys
+  c77:
+  - which would be about 6 percent of the company
+  c145:
+  - Murphy puts that at 85 percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash
+  c165:
+  - much of that came from selling its business in chips for car networks
+  c152:
+  - selling its business in chips for car networks
+  c196:
+  - That put Lumentum's price at about 52 billion dollars
+  c199:
+  - the shares had won back some of the lost ground
+  c258:
+  - Marvell's valuation, its share price measured against its business, had come down about twice as much
+  c259: []
+  c271: []
+  c313:
+  - In mid-December 2026, Google's fixed price was higher than the market price
+  - By mid-December 2026, the shares had won back some of the lost ground

@@ -1,0 +1,63 @@
+# Fact diff: content/2026-12-30-nvidia-invested-billion-marvell/drafts/script_draft7.md -> content/2026-12-30-nvidia-invested-billion-marvell/script.md
+
+4 fact mentions gone, 7 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `7 percent`: In August 2026, three weeks after that agreement, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, or about 7 percent of the
+- **quote** `we're down in line with the market`: Hurlston, beside Murphy, countered that "we're down in line with the market".
+- **name** `Murphy`: You might guess that means AI chips, but Murphy says that in the data centre business, "the vast majority of our revenue actually comes from connectivity".
+- **absolute** `only`: To us, that looks like a bet that had cost a great deal and had only just turned a profit again.
+
+## New (in the new version, not the old)
+- **number** `52 billion`: That put Lumentum's price at about 52 billion dollars.
+- **number** `6 percent`: In August 2026, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, which would be about 6 percent of the company, at a fixed p
+- **number** `8.1 billion`: The accounts valued the right at 8.1 billion dollars the day it was given, and take that off sales as Google buys.
+- **name** `Google`: What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.
+- **name** `Lumentum`: A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two comp
+- **name** `Marvell`: Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.
+- **name** `TPU`: Those chips aren't Google's own AI chip, the TPU.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - But his target was those data centre chips. <- c136 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 20
+- added:   - But much of that came from selling its business in chips for car networks. <- c165 (Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001
+- removed:   - But much of that came from selling off its chips for car networks. <- c165 (Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835632-2
+- removed:   - By mid-December 2026, the shares had won back some of that fall. <- c313 (Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, acc
+- added:   - By mid-December 2026, the shares had won back some of the lost ground. <- c313 (Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 202
+- added:   - Google was offered a right to buy Marvell shares, earned mostly by ordering Marvell's chips. <- c63 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-2
+- removed:   - Google would be offered something different, a right to buy Marvell shares, earned mostly by ordering Marvell's chips. <- c63 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 20
+- removed:   - Hurlston, beside Murphy, countered that "we're down in line with the market". <- c259 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 20
+- added:   - In August 2026, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, which would be about 6 percent of the company, at a fixed price. <- c63 (Marvell Technology, In
+- removed:   - In August 2026, three weeks after that agreement, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, or about 7 percent of the company, at a fixed price. <- c63 (
+- added:   - In July 2026, Google and Marvell made a commercial agreement for custom chips. <- c60 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item
+- removed:   - In July 2026, the two made a commercial agreement for custom chips. <- c60 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhi
+- added:   - In mid-December 2026, Google's fixed price was higher than the market price, so the right only pays off if Marvell's shares rise. <- c313 (Marvell Technology, Inc. and Lumentum Holdings Inc., join
+- removed:   - In mid-December 2026, Google's fixed price was higher than the market price, so there was no point in using the right yet. <- c313 (Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy
+- removed:   - It only pays off if Marvell's shares rise. <- ours or narration
+- removed:   - Marvell's accounts take its value off sales as Google buys. <- c71 (Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034, as of 2026
+- added:   - Marvell's chips work alongside the TPU. <- c61 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement wi
+- removed:   - Marvell's work alongside it. <- c61 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google L
+- added:   - Murphy also chose where the company would go next, the data centre. <- c136 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own v
+- removed:   - Murphy puts that at 85 percent of Marvell's enterprise value, roughly what the whole company was worth, with its debts added and its cash taken off. <- c145 (A Bit Personal with Jodi Shelton, "The
+- added:   - Murphy puts that at 85 percent of Marvell's enterprise value. <- c145 (A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", pub
+- added:   - That put Lumentum's price at about 52 billion dollars. <- c196 (Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 000
+- removed:   - That same year Marvell made a net profit of about 2.67 billion dollars, almost as much as it had lost in those five years. <- c164 (Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 
+- added:   - That same year Marvell made a net profit of about 2.67 billion dollars. <- c164 (Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835
+- added:   - That's what a whole company is worth, counting its debts and taking off its cash. <- c145 (A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infra
+- added:   - The accounts valued the right at 8.1 billion dollars the day it was given, and take that off sales as Google buys. <- c70 (Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed
+- removed:   - The day before he faced that UBS analyst, Murphy had brought better news about the business itself. <- c185 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell 
+- added:   - The day before he faced that UBS analyst, Murphy had brought better news about the business. <- c185 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under R
+- removed:   - The whole market had been down, he said, but Marvell's valuation had come down about twice as much. <- c203 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fir
+- added:   - The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. <- c203 (Marvell Technology, Inc., transcript of
+- removed:   - They aren't Google's own AI chip, the TPU. <- c61 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement
+- added:   - Those chips aren't Google's own AI chip, the TPU. <- c61 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Ag
+- added:   - To us, that looks like a bet that had brought in far more sales, but hadn't yet shown a steady profit. <- ours or narration
+- removed:   - To us, that looks like a bet that had cost a great deal and had only just turned a profit again. <- ours or narration
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
