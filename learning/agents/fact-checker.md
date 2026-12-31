@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i666 NEW -> have contract_check fail when a card's number appears only in a row's note, and... -> no check yet
 - i668 NEW -> have contract_check warn when a deal row's filing uses "assigned" or "assignee" near that... -> no check yet
 - i671 NEW -> NEW: have contract_check list every superlative in the script's bracketed cards that has no... -> no check yet
-- ... and 35 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 36 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
