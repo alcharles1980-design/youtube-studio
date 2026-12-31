@@ -1,0 +1,144 @@
+# Proposed "says" for claims.yaml, script draft 2 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies these.
+# Only rows whose spoken words changed since draft 1 are here; each list is the row's WHOLE new says. An empty list = no longer spoken (on a card or unused).
+# Try it: contract_check.py <folder> --stage script --says <this file>
+says:
+  c01:
+  - Larry Ellison was born in New York City in 1944
+  - why, in his eighties, he would build on this scale
+  c16:
+  - She told me I lacked ambition
+  - Then she divorced him
+  c19: []
+  c24:
+  - Ellison said the money took nine months to arrive
+  c28:
+  - In 1977, he found something worth trying
+  c32:
+  - IBM's first one didn't follow until February 1982
+  c34:
+  - And in fact we did
+  - Ellison and three other men set out to build one
+  - What the four men wanted was to beat IBM to market with IBM's own idea
+  c38:
+  - By a 2007 report, he put in 1,200 dollars, all the money in his pocket
+  c42:
+  - '"I never expected the company to grow beyond 50 people," Ellison said in 2016'
+  c44:
+  - Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set, which was to double sales every year
+  c45:
+  - running a company with thousands of people
+  - growing so fast that it was impossible for anyone to control
+  - It was like sailing in a hurricane
+  - Nobody could control it, as he put it
+  c48:
+  - For the year to May 1990, Oracle had first reported a profit of 117.4 million dollars
+  c53:
+  - almost a third of that profit was taken back out
+  c55:
+  - From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars
+  c56: []
+  c59:
+  - its banks cut its line of credit by more than half
+  - The banks were cutting its credit then
+  c61:
+  - it needed cash just to meet payroll
+  - The danger in 1991, though, was running out of money
+  c66:
+  - In December 1991, a Japanese steel maker, Nippon Steel, lent it money
+  c68:
+  - in 1990 Oracle's numbers stopped adding up
+  - Three years later, the US markets regulator, the SEC, alleged that Oracle's reports had been inaccurate because its accounting controls were too weak
+  c69:
+  - By Oracle's own account, it alleged no fraud
+  c74:
+  - I had no choice
+  - Otherwise, he explained, there wouldn't be any Oracle left
+  c76:
+  - In 1991, Ellison had talked about the price of growing too rapidly
+  - Back in 1991, Forbes had already reported Ellison as saying that you pay a price for growing too rapidly
+  c82:
+  - to move from the number two software company in the world to become the number one software company in the world
+  - That's my job, that's what I'm paid for
+  - In 1997, Ellison said what he was there for
+  c85:
+  - In September 2008, according to a transcript in InformationWeek, Ellison said what he thought of it. "It's really complete gibberish."
+  - The man who had called the cloud gibberish
+  c89:
+  - renting out computing power was still small, at 138 million dollars in three months
+  c90: []
+  c120:
+  - That July, OpenAI and Oracle agreed to build much more
+  c121:
+  - More than 300 billion dollars over five years is what OpenAI
+  - Ellison isn't handing 300 billion dollars to Sam Altman
+  - OpenAI put its price on the deal, the 300 billion
+  - OpenAI's promise covers five
+  - said in September 2025 its deal with Larry Ellison's Oracle was worth
+  c122:
+  - certain significant cloud contracts
+  - You won't find the 300 billion in the Oracle filings we searched
+  - Oracle's report of December 2026 never mentions OpenAI
+  c123:
+  - a customer has promised Oracle the money
+  c124:
+  - said that month that OpenAI is counted in the orders, but she didn't say how large a part it is
+  c127:
+  - it ended 2025 selling at a pace of more than 20 billion dollars a year
+  c130:
+  - Everything Oracle sold in the year to May 2026 came to 67.4 billion
+  c131:
+  - one customer will bring in nearly as much in a year as all of them did then
+  c133:
+  - By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres
+  c143:
+  - Oracle expects only about 15 percent of that pile to become sales within twelve months
+  - so most of the money is more than a year away
+  c150:
+  - Oracle says it took out some contracts because of a new US rule
+  c157: []
+  c172:
+  - borrowing more through bonds, which are loans from investors
+  c180:
+  - it made a profit of 9.7 billion dollars in the six months to November 2026
+  - In the six months to November 2026, it was making it
+  c215:
+  - Much of what Oracle sells is still support for software its customers already have
+  c236: []
+  c238:
+  - on a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold
+  c241:
+  - From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars to 37.8 billion
+  c242: []
+  c244:
+  - by the year to May 2021, sales were only 7 percent higher than four years before
+  c250:
+  - After years of buying back its own shares
+  c254:
+  - Ellison had nearly lost that company once before
+  - By a reporter's account of that 2007 conference, Ellison said his finance chief had told him the company was teetering on bankruptcy
+  c258:
+  - Oracle ended the year to May 1991 with a loss of 12.4 million dollars
+  - while his company was losing money in the year to May 1991
+  - In the year to May 1991, Oracle was losing money
+  c260:
+  - By 21 January 2025, he was at the front door, at the White House with Sam Altman
+  c261:
+  - It wasn't living off OpenAI in the year to May 2026, because no single customer made up a tenth of its sales
+  c264:
+  - trained on large amounts of text
+  c265:
+  - the company that makes ChatGPT
+  - That's the kind of software behind ChatGPT
+  c267:
+  - its finance chief said most of their value was replaced within those three months, and the rest in early December
+  c268:
+  - about nine times as much for each dollar of sales
+  - Oracle is carrying far more debt for each dollar it sells than it did then
+  c269:
+  - renting out computing power was still small
+  c272:
+  - Oracle already owed well over half that much before OpenAI used its computers
+  c274:
+  - its first losing year
+  c275:
+  - The managers were the same people who had built Oracle with him when it was small, and it had outgrown them
