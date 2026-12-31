@@ -155,3 +155,18 @@ regex = '''[A-Z0-9_]*(KEY|TOKEN|SECRET) +=+ *["']?[A-Za-z0-9_+=-]{24,}([^A-Za-z0
 id = "shared-pattern-29"
 description = "shared secret pattern 29 (.githooks/secret-patterns.txt line 29)"
 regex = '''["'][Bb]earer +[A-Za-z0-9_.+/=-]{20,}["']'''
+
+[[rules]]
+id = "shared-pattern-30"
+description = "shared secret pattern 30 (.githooks/secret-patterns.txt line 30)"
+regex = '''/p/[a-f0-9]{32}'''
+
+[[rules]]
+id = "shared-pattern-31"
+description = "shared secret pattern 31 (.githooks/secret-patterns.txt line 31)"
+regex = '''SHARE_PAGE_PASSWORD=[a-z0-9-]{12,}'''
+
+[[rules]]
+id = "shared-pattern-32"
+description = "shared secret pattern 32 (.githooks/secret-patterns.txt line 32)"
+regex = '''\b[a-hj-km-np-z2-9]{5}(-[a-hj-km-np-z2-9]{5}){3}\b'''
