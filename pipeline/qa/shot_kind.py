@@ -27,6 +27,21 @@ class P28(str):
     blocks = True
 
 
+class Order(P28):
+    """a P28 line about the picture order he has watched (office passages, light at the cut, number styles): his yes on the shot_kind box accepts it for that film.
+    A setting that comes back, a missing label and the rest are not his to wave through this way."""
+
+
+def accepted(video, fails):
+    """-> (the findings still standing, one note or '') after Albert's recorded yes on the status.md box that names shot_kind (his_word.box_yes), dated on or after the last picture change."""
+    theirs = [f for f in fails if isinstance(f, Order)]
+    if not theirs: return fails, ''
+    import his_word
+    word = his_word.box_yes(video, 'shot_kind')
+    if not word: return fails, ''
+    return [f for f in fails if not isinstance(f, Order)], f'SHOTS: {len(theirs)} picture-order line(s) accepted for this film by {his_word.quote(word)} on the shot_kind box'
+
+
 def split(fails):
     """-> (the findings that block even where SHOTS advises, the rest)"""
     return [f for f in fails if getattr(f, 'blocks', False)], [f for f in fails if not getattr(f, 'blocks', False)]
@@ -92,12 +107,12 @@ def v5_checks(steps, labels, T, whole=True, layouts=()):
     if nolabel: fails.append(f'v5: pictures with no "setting" label ({some(nolabel)})')
     again = [f'"{st}" in P{", P".join(str(p) for p in sorted(ps))}' for st, ps in settings.items() if len(ps) > 1]
     if again: fails.append(f'v5: a setting belongs to one passage and never returns; used again: {some(again)}')
-    if len(office) > c['max_office_passages']: fails.append(f'v5: {len(office)} office or boardroom passages (P{", P".join(str(p) for p in sorted(office))}); at most {c["max_office_passages"]}')
+    if len(office) > c['max_office_passages']: fails.append(Order(f'v5: {len(office)} office or boardroom passages (P{", P".join(str(p) for p in sorted(office))}); at most {c["max_office_passages"]}'))
     shown = [p for p in seq if passages[p]]; alike = []
     for a, b in zip(shown, shown[1:]):
         for x, y in ((x, y) for x in passages[a][-1] for y in passages[b][0]):
             if all(lab(x, k) and lab(x, k) == lab(y, k) for k in ('framing', 'tone')): alike.append(f'P{a} to P{b} ({x}, {y}: {lab(x, "framing")}, {lab(x, "tone")})'); break
-    if alike: fails.append(f'v5: neighbouring passages must differ in framing or light at the cut: {some(alike)}')
+    if alike: fails.append(Order(f'v5: neighbouring passages must differ in framing or light at the cut: {some(alike)}'))
     nums = {}      # (p, j) -> (is a number step, style, white card, said)
     for s in order:
         k = (s.get('p'), s.get('j')); was = nums.get(k, (False, None, False, False)); style = s.get('number_style')
@@ -111,11 +126,11 @@ def v5_checks(steps, labels, T, whole=True, layouts=()):
     if cards: fails.append(f'v5: a white central card: {some(cards)}')
     number = [(k, v[1]) for k, v in nums.items() if v[0]]
     bad = [f'{at(k)} ({st!r})' for k, st in number if st not in c['number_styles']]
-    if bad: fails.append(f'v5: number steps with no number_style of {"|".join(c["number_styles"])}: {some(bad)}')
+    if bad: fails.append(Order(f'v5: number steps with no number_style of {"|".join(c["number_styles"])}: {some(bad)}'))
     twice = [f'{at(a)} and {at(b)} ({x})' for (a, x), (b, y) in zip(number, number[1:]) if x is not None and x == y]
-    if twice: fails.append(f'v5: two neighbouring number steps in one style: {some(twice)}')
+    if twice: fails.append(Order(f'v5: two neighbouring number steps in one style: {some(twice)}'))
     used = {st for _, st in number if st in c['number_styles']}
-    if whole and len(used) < c['min_number_styles']: fails.append(f'v5: {len(used)} number style(s) used; at least {c["min_number_styles"]} are needed')
+    if whole and len(used) < c['min_number_styles']: fails.append(Order(f'v5: {len(used)} number style(s) used; at least {c["min_number_styles"]} are needed'))
     return fails
 
 
@@ -138,7 +153,7 @@ def run(video, plan=None):
     v5, why = v5_of(video)
     try:
         pl = plan or ip.plan(video); pics = ip.picture_list(pl['steps']); labels = labels_of(video, pl['steps']); f, w, i = analyse(pics, labels)
-        if v5: f = f + [P28(x) for x in ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE, layouts=pl['layouts']))]
+        if v5: f = f + [x if isinstance(x, P28) else P28(x) for x in ([why] if why else v5_checks(pl['steps'], labels, ip.targets(), whole=not ip.PARA_RANGE, layouts=pl['layouts']))]
     except Exception as e:
         if not v5: raise
         return [P28(why or f'v5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})')], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning

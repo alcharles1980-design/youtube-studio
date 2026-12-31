@@ -17,6 +17,9 @@ PL114 (SpaceX v3 fact review r41): scenes also carry 'from' (first year the subj
   FAIL  a scene with 'from' shown in a paragraph whose PARA_YEARS year is earlier (anachronism)
   FAIL  a 'done' scene shown in a paragraph whose spoken words hold a PLAN_WORDS entry (a plan shown as done)
   WARN  r17 video: an event scene with no 'from'      FAIL  r17 video with SCENE_TAGS but no PARA_YEARS
+A film filmed from visuals/SCENES.yaml (run_scene, 30 Dec 2026): every picture there carries "event: none", or
+    event: {name: 'Falcon 1 wreck', words: ['falcon 1', 'failed'], from: 2008, state: done}      (from, state optional; with from, the picture's scene carries "year:")
+judged by the same three rules against the spoken words of the scene's paragraph in script.md. A picture with no "event" field was not measured: never a pass.
 Limits: it reads names, not pixels; the tag is the art-director's judgement of the picture; words are matched as whole words, case-insensitive."""
 import pathlib, re, runpy, sys
 
@@ -126,9 +129,38 @@ def run(video, quiet=False):
     lines.append(f'SCENE-EVENTS: {"FAIL" if uniq else "PASS"}: {len(used)} scenes in use, {len(uniq)} problems (PILOT_LESSONS 111, 114)')
     return uniq, lines
 
+def run_scene(video):
+    """-> (pictures not measured, pictures in all, fails, PASS line). Raises when the plan or the script cannot be read."""
+    from safety_check import read_script
+    import scene_plan
+    v = pathlib.Path(video); spoken = read_script(v / 'script.md')[0]
+    norm = lambda t: ' ' + re.sub(r'[^a-z0-9]+', ' ', str(t).lower()) + ' '
+    missing = events = total = 0; fails = []
+    for sc, i, pic, _ in scene_plan.pictures(v):
+        total += 1; e = pic.get('event'); at = f'{sc.get("scene")} picture {i}'
+        if e == 'none': continue
+        if not (isinstance(e, dict) and str(e.get('name') or '').strip() and isinstance(e.get('words'), list) and e['words']): missing += 1; continue
+        events += 1; p = sc.get('paragraph')
+        if not (isinstance(p, int) and 0 <= p < len(spoken)): fails.append(f'{at}: its scene names no paragraph of the script'); continue
+        text = norm(spoken[p][2])
+        if not any(norm(w).strip() and norm(w) in text for w in e['words']):
+            fails.append(f'{at} shows "{e["name"]}" but paragraph {p} names none of {e["words"]}')
+        if e.get('from') is not None:
+            if not (isinstance(sc.get('year'), int) and isinstance(e['from'], int)): fails.append(f'{at} has "from" but its scene has no "year" (whole numbers), so its year cannot be judged')
+            elif sc['year'] < e['from']: fails.append(f'{at}: "{e["name"]}" is from {e["from"]} but the scene is {sc["year"]} (anachronism, PILOT_LESSONS 114)')
+        hit = [w for w in PLAN_WORDS if norm(w) in text] if e.get('state') == 'done' else []
+        if hit: fails.append(f'{at}: "{e["name"]}" is shown as done but paragraph {p} describes a plan ({", ".join(hit)})')
+    if not total: raise ValueError('the plan holds no picture')
+    return missing, total, fails, f'SCENE-EVENTS: {events} event picture(s) sit on words that name them, {total - events} marked as showing no event'
+
+
 def main(a):
     pos = [x for x in a if not x.startswith('--')]
     if len(pos) != 1: sys.exit(__doc__)
+    if (pathlib.Path(pos[0]) / 'visuals/SCENES.yaml').exists():
+        missing, total, fails, info = run_scene(pos[0])
+        print('\n'.join(['FAIL SCENE-EVENTS ' + f for f in fails] + ([f'FAIL SCENE-EVENTS: {missing} of {total} pictures have no "event" field (not measured)'] if missing else []) + ([info] if not (fails or missing) else [])))
+        sys.exit(1 if fails or missing else 0)
     fails, lines = run(pos[0], '--quiet' in a); print('\n'.join(lines)); sys.exit(1 if fails else 0)
 
 if __name__ == '__main__': main(sys.argv[1:])

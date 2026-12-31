@@ -539,6 +539,10 @@ def check_pictures_review(v, add):
     """Render and upload (post-mortem N11, 14 Dec 2026): the pictures gate closes only on a saved FRESH pictures review of the screens as they are now (Screen sha) that says
     "Pictures review: PASS". The showrunner's own look at the stills does not close it."""
     r = versions.review_status(v, 'pictures_review'); nm = r['file'].name if r['file'] else ''
+    if r['state'] != 'none' and (r['state'] not in ('current', 'current-spoken') or r['verdict'] is not True):
+        his, why = pictures_accepted(v, nm)
+        if his: add('PASS', f'PICTURES-REVIEW: {nm} is not a current pass, but Albert accepted the pictures past the round limit, after the last picture change ({his})'); return
+        if why: add('FAIL', f'PICTURES-REVIEW: {why}'); return
     how = 'python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>'
     if r['state'] == 'none': add('FAIL', f'PICTURES-REVIEW: no pictures review in audits/ ({how}); a gate closes on a saved fresh report, never on the showrunner\'s own look')
     elif r['state'] not in ('current', 'current-spoken'): add('FAIL', f"PICTURES-REVIEW: {nm} is {r['state']}{': ' + r['note'] if r.get('note') else ''}: a pictures review of the screens as they are now is needed ({how})")
@@ -547,6 +551,18 @@ def check_pictures_review(v, add):
         saved, why = versions.tool_saved(v, 'pictures', r['file'])
         if saved: add('PASS', f"PICTURES-REVIEW: {nm} is a current pass")
         else: add('FAIL', f'PICTURES-REVIEW: {why}')
+
+
+def pictures_accepted(v, nm):
+    """(30 Dec 2026) review.py launch refuses another pictures round once Albert accepted the work (engine.round_check), so this check reads the same word: the one on the pictures
+    rounds box (_accepted_after), and here it must also be no older than the last change under visuals/. -> (his quoted word or '', why it cannot count or '')."""
+    if not _accepted_after(v, 'pictures_review', nm): return '', ''
+    import his_word
+    word = versions.round_check(v, 'pictures')['word']
+    day = datetime.date.fromisoformat(word[0])
+    if his_word.not_before(v, day, word[1], his_word.changed_at(v)): return his_word.quote((day, word[1])), ''
+    return '', (f'{nm} is not a current pass, and Albert\'s yes on the pictures rounds box ({word[0]}) is older than the last change under visuals/ (or that change cannot be dated). '
+                'review.py refuses another round after his yes, so only a new word of his closes this: ask whether the pictures are fine as they are now, and record it on that box (scripts/approve.py ask / record)')
 
 
 def check_sensitive_soon(v, add):
@@ -682,7 +698,7 @@ def scene_video(v):
     return (v / 'visuals/SCENES.yaml').exists()
 
 
-SCENE_EVENTS_UNMEASURED = 'event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at'
+SCENE_EVENTS_UNMEASURED = 'event pictures in the right place (SCENE-EVENTS) not measured'
 UNMEASURED = 'chart completeness (CHART-COMPLETE), text over text (CARD-OVERLAP), event pictures in the right place (SCENE-EVENTS), stamps over other boxes (OVERLAP) and drawn frames at the edge (BORDER)'
 
 
@@ -951,6 +967,12 @@ def check_r19(v, add, stage='render'):
             if note: add_note(add, label, None, why)
             else: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: {why}')
             continue
+        if mod == 'shot_kind':
+            import shot_kind
+            found_n = len(fails); fails, his = shot_kind.accepted(v, fails)
+            if his:
+                add('WARN', f'NOTE {his}'[:300])
+                if not fails and found_n: continue
         if note:
             import shot_kind
             must, rest = shot_kind.split(fails)      # P28 blocks, said first; only the rest advises
@@ -1072,6 +1094,25 @@ def check_pace_overlap(v, add):
         except Exception as e: add('WARN', f'OVERLAP: could not run overlay_overlap.py ({type(e).__name__}: {str(e)[:80]})')
 
 
+def check_scene_events(v, add):
+    """SCENE-EVENTS on a scene film (scene_events.run_scene, 30 Dec 2026). Not measurable until every picture says what it shows; only Albert's yes on a box naming
+    SCENE-UNMEASURED, no older than the picture plan, drops that. A wrong picture it does measure is never dropped."""
+    import scene_events
+    try: missing, total, fails, info = scene_events.run_scene(v)
+    except Exception as e: missing, total, fails, info = None, 0, [], f'{type(e).__name__}: {str(e)[:80]}'
+    for f in fails[:6]: add('FAIL', f'SCENE-EVENTS: {f}'[:300])
+    if len(fails) > 6: add('FAIL', f'SCENE-EVENTS: and {len(fails) - 6} more: python3 pipeline/qa/scene_events.py content/{v.name}')
+    if missing == 0:
+        if not fails: add('PASS', info)
+        return
+    import his_word
+    word = his_word.box_yes(v, 'SCENE-UNMEASURED')
+    what = f'{missing} of {total} pictures of visuals/SCENES.yaml have no "event" field' if missing else f'the scene file could not be judged ({info})'
+    if word: add('WARN', f'NOTE SCENE-UNMEASURED: event pictures not measured ({what}); dropped for this film by {his_word.quote(word)}'); return
+    add('FAIL', f'SCENE-UNMEASURED: {SCENE_EVENTS_UNMEASURED}: {what}. Write "event: none" or "event: {{name, words}}" on each (pipeline/qa/scene_events.py), '
+                'or get his yes on a box naming SCENE-UNMEASURED')
+
+
 def check_frame_variety(v, add):
     """FRAME / VARIETY (R17; PILOT_LESSONS 109 and 110; 20 Dec 2026), wired like DOCPAGE: only for a video built with the panel system (visuals/panels.py), so older videos are untouched.
     VARIETY (pipeline/qa/variety_check.py) reads visuals/spec.py: a FAIL blocks. FRAME reads the newest pictures pack of THIS video (WORK/pictures_*/frame_fill.txt, written by
@@ -1097,9 +1138,9 @@ def check_frame_variety(v, add):
                 if warns: add('WARN', f'{len(warns)} finding(s), first: {warns[0][:180]}')
                 if not fails: add('PASS', info[:200])
         except Exception as e: add('FAIL', f'CHART-COMPLETE: scene_drawn.py could not run ({type(e).__name__}: {str(e)[:100]})')
-        add('FAIL', f'SCENE-UNMEASURED: {SCENE_EVENTS_UNMEASURED}, so nothing was measured (only Albert may drop it)')
+        check_scene_events(v, add)
     elif scene:      # the checks below read spec.py and charts.py, which this film is not built from
-        add('FAIL', f'SCENE-UNMEASURED: {UNMEASURED} read spec.py, not visuals/SCENES.yaml, so nothing was measured (only Albert may drop them)')
+        add('FAIL', f'SCENE-UNMEASURED: {UNMEASURED} read spec.py, not visuals/SCENES.yaml, so nothing was measured. To measure: film from the scene file (visuals/spec.py BUILDER that reads SCENES.yaml); only Albert may drop them')
     for mod, label, ok_msg in (('chart_complete', 'CHART-COMPLETE', 'every bar and label of every chart is fully drawn and on screen 0.3 s before the scene cuts'),
                                ('card_overlap', 'CARD-OVERLAP', 'no text line prints over another or runs past its card (charts and panels)')):      # PILOT_LESSONS 130 (pictures review r13)
         if (here / f'{mod}.py').exists() and (v / 'visuals/charts.py').exists() and not scene:

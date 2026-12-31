@@ -153,7 +153,9 @@ def shots(v):
     import scene_plan, shot_kind
     try: fails, warns, info = shot_kind.run(v)
     except Exception as e: return 'NOTE', scene_plan.advisory_text(None, f'could not run: {type(e).__name__}: {str(e)[:100]}')
+    fails, his = shot_kind.accepted(v, fails)      # his recorded yes on the shot_kind box, as contract_check reads it
     must, rest = shot_kind.split(fails)
+    if his and not must: return 'NOTE', his
     if must: return 'FAIL', f'{must[0][:140]} (+{len(must) - 1} more that block' + (f'; {len(rest)} NOTE)' if rest else ')')
     if rest or info in shot_kind.NOT_JUDGED: return 'NOTE', scene_plan.advisory_text(len(rest) if rest else None, (rest or warns or [info])[0][:120])
     return 'PASS', info

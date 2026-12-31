@@ -183,6 +183,11 @@ def main():
             if not any(x.startswith('MADE-FROM') for x in bad): notes.append(f'{video.name} was made from exactly the current {len(now)} input files (by sha256, {recf.name})')
     for key, label, what in (('scorecard', 'SCORECARD', 'cold review (85+ and fact integrity PASS)'), ('value_review', 'VIEWER-TEST', 'viewer test (Viewer test: PASS)')):
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''
+        passing = r['state'] in ('current', 'current-spoken', 'current-accepted') and r['verdict'] is True
+        if r['state'] != 'none' and not passing:
+            import contract_check      # the same answer its SCORECARD / VALUE_REVIEW lines give: past the round limit his recorded yes accepts the work, and review.py launches no other
+            if contract_check._accepted_after(folder, key, nm):
+                notes.append(f'{label.capitalize()} review file {nm} is not a current pass, but Albert accepted the work past the round limit (his recorded word on the rounds box)'); continue
         if r['state'] == 'none': bad.append(f'{label}: no {what} in audits/')
         elif r['state'] == 'unstamped': bad.append(f'{label}: {nm} has no "Script sha:" line: which script it read is not recorded (stamp at launch: versions.py stamp)')
         elif r['state'] == 'stale': bad.append(f"{label}: {nm} read script {r['stamp']}, not the current {r['now']}: the final draft has no {what}")
