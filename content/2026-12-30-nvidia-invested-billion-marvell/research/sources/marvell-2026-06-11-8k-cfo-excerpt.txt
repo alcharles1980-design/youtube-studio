@@ -1,0 +1,6 @@
+SOURCE: Marvell Technology, Inc., Form 8-K dated 10 Jun 2026, filed 11 Jun 2026, accession 0001193125-26-267688
+URL: https://www.sec.gov/Archives/edgar/data/1835632/000119312526267688/0001193125-26-267688.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+On June 10, 2026, Daniel Durn, a member of our board of directors (the “Board”) and Chair of the Audit Committee, resigned from the Board, including from all committees of the Board on which he served, effective immediately, and was subsequently appointed by the Board to serve as the Company’s Chief Financial Officer and Executive Vice President and principal financial officer, effective June 15, 2026.

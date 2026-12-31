@@ -1,0 +1,6 @@
+SOURCE: Stocktwits, "Marvell CEO Calls Google Deal 'Game Changing'", report on the 27 Aug 2026 earnings call
+URL: https://stocktwits.com/news-articles/markets/equity/marvell-mrvl-ceo-google-custom-ai-chip-deal-game-changing-revenue/cZYAeozRJAl
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Analysts on the earnings call noted that dividing that figure across the period would imply an annual revenue opportunity of roughly $18 billion. “Your math is not wrong,” Murphy responded. “It's just a monster number”

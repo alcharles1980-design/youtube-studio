@@ -1,0 +1,8 @@
+SOURCE: Marvell, "Remembering Sehat Sutardja, Marvell Co-Founder", September 2024
+URL: https://www.marvell.com/blogs/remembering-sehat-sutardja-marvell-co-founder.html
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Sehat’s journey began in Jakarta, Indonesia where he would build Van de Graaf generators and other devices with spare parts from his parents’ auto parts store. By 13, he was already a certified radio repair technician, showcasing his innate talent and curiosity. This early interest led him to pursue higher education in the United States, where he earned his bachelor’s degree in electrical engineering from Iowa State University, followed by a master’s and PhD in electrical engineering from the University of California, Berkeley.
+[...]
+In 1995, Sehat, wife Weili Dai, and Sehat’s brother Pantas Sutardja founded Marvell Technology around a kitchen table. They chose the name Marvell because they wanted to build a company that could create ‘marvelous’ devices. The first product was a specialized read channel for hard drives that could be produced completely in silicon. Conventional wisdom was that the approach wouldn’t work, Sehat told students during a lecture at Berkeley in 2014. The device, however, reduced power consumption and production cost while elevating performance. Marvell soon became a trusted partner to many of the world’s leading technology companies.

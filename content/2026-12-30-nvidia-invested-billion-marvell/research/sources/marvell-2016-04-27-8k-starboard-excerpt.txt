@@ -1,0 +1,6 @@
+SOURCE: Marvell Technology Group Ltd., Form 8-K dated 25 Apr 2016, filed 27 Apr 2016, accession 0001193125-16-557852
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000119312516557852/0001193125-16-557852.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Pursuant to the Agreement, the Board agreed to appoint Peter A. Feld, Managing Member of Starboard, Richard S. Hill and Oleg Khaykin as directors of the Company immediately upon receipt of customary background checks. The Company will also concurrently appoint Robert E. Switz as an additional independent director. In addition, Starboard will be entitled to recommend one additional independent nominee to serve as director of the Company (the “Additional Independent Appointee”), who must be reasonably acceptable to the Board.

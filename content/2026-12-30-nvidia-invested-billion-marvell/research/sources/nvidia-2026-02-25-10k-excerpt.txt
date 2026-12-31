@@ -1,0 +1,8 @@
+SOURCE: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1, "Our current competitors include"
+URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Our current competitors include:
+[...]
+•networking products consisting of switches, network adapters (including DPUs), and cable solutions (including optical modules) include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc., Hewlett Packard Enterprise Company, Huawei, Intel, Lumentum Holdings Inc., and Marvell Technology, Inc, as well as internal teams of system vendors and large cloud services companies.

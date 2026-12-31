@@ -1,0 +1,6 @@
+SOURCE: NVIDIA Corporation, Form 10-Q for the quarter to 26 Apr 2026, filed 20 May 2026, accession 0001045810-26-000052, Note on fair value
+URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/nvda-20260426.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+(3) The publicly-held equity securities classified in Level 2 include investments in warrants and preferred stock convertible to common stock in public companies.

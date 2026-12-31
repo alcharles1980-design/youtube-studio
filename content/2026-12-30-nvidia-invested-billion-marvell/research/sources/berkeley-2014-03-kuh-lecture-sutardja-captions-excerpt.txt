@@ -1,0 +1,8 @@
+SOURCE: Berkeley Engineering, "Kuh Distinguished Lecture: Sehat Sutardja", video published 25 Mar 2014 (automatic captions)
+URL: https://www.youtube.com/watch?v=SyoqVr0gOSE
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT of the captions (only the lines the ledger rests on; times are where each piece starts; captions can mishear: check by ear)
+
+(from 8:59) I'm really really great uh happy to be here uh to to be able to share some of the things that uh some of the some of the things that I learned over the years. U so hopefully they will stick with it maybe to some of the newer people the younger generations. Uh as you know uh I started electronics when I was 12 years old and it's been a long journey. Uh I started
+
+(from 52:55) was still analog. Okay. So say there's this okay this area that nobody's paying attention to namely integrating analog functionality with digital functionality single chip in SMOS digital SMOS not analog SMOS not with at the time people talking about you need double poly capacitors to build analog circuits. I said no. Okay, we can do it the digital. So that's how we started company building the first re channel uh PRML re channel for hard drives running at 240 megabit per second

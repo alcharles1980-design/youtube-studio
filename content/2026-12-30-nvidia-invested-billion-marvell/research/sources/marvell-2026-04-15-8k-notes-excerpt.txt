@@ -1,0 +1,6 @@
+SOURCE: Marvell Technology, Inc., Form 8-K dated 15 Apr 2026, accession 0001193125-26-157134
+URL: https://www.sec.gov/Archives/edgar/data/1835632/000119312526157134/0001193125-26-157134.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+On April 15, 2026, Marvell Technology, Inc. (the “Company”) completed a public offering of $1,000,000,000 aggregate principal amount of its 5.300% Senior Notes due 2036 (the “Notes”). The Notes were offered and sold pursuant to the Company’s shelf registration statement on Form S-3 (No. 333-285742) (the “Registration Statement”) filed with the Securities and Exchange Commission (the “SEC”) under the Securities Act of 1933, as amended (the “Securities Act”), on March 12, 2025. The net proceeds from the sale of the Notes were approximately $993.5 million after deducting the underwriters’ discount but before other expenses, and will be used for the repayment of debt, including the Company’s 1.650% senior notes due 2026. Any remaining funds will be used for general corporate purposes, which may include, but are not limited to, funding for working capital, payment of dividends, capital expenditures, repurchases of the Company’s common stock and acquisitions.

@@ -1,0 +1,8 @@
+SOURCE: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+On October 29, 2020, Marvell Technology Group Ltd. (“Marvell”) issued a joint press release with Inphi Corporation (“Inphi”) announcing the execution of an Agreement and Plan of Merger and Reorganization (the “Merger Agreement”), made and entered into as of October 29, 2020, by and among Marvell, Inphi, Maui HoldCo, Inc., Maui Acquisition Company Ltd. and Indigo Acquisition Corp., pursuant to which, subject to the terms and conditions of the Merger Agreement, Marvell will acquire Inphi in a cash and stock transaction. A copy of this press release is furnished as Exhibit 99.1 to this Current Report on Form 8-K.
+[...]
+“Our acquisition of Inphi will fuel Marvell’s leadership in the cloud and extend our 5G position over the next decade,” said Matt Murphy, president and CEO of Marvell. “Inphi’s technologies are at the heart of cloud data center networks and they continue to extend their leadership with innovative new products, including 400G data center interconnect optical modules, which leverage their unique silicon photonics and DSP technologies. We believe that Inphi’s growing presence with cloud customers will also lead to additional opportunities for Marvell’s DPU and ASIC products.”

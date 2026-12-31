@@ -1,0 +1,6 @@
+SOURCE: Berkeley Engineering, "Sehat Sutardja, semiconductor pioneer and Marvell co-founder, has died", September 2024
+URL: https://engineering.berkeley.edu/news/2024/09/sehat-sutardja-semiconductor-pioneer-and-marvell-co-founder-has-died/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Sehat Sutardja, a pioneer of the modern semiconductor industry, has died at the age of 63. The co-founder of Marvell Technology, he helped foster a culture of innovation at Berkeley Engineering through his generous support.

@@ -1,0 +1,6 @@
+SOURCE: NVIDIA Newsroom, "NVIDIA AI Ecosystem Expands as Marvell Joins Forces Through NVLink Fusion", 31 Mar 2026
+URL: https://nvidianews.nvidia.com/news/nvidia-ai-ecosystem-expands-as-marvell-joins-forces-through-nvlink-fusion
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+In addition, NVIDIA has invested $2 billion in Marvell.

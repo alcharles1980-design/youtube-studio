@@ -1,0 +1,19 @@
+SOURCE: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+On July 6, 2018, the Company completed the acquisition of Cavium (the “Cavium acquisition”). The Cavium acquisition was primarily intended to create an opportunity for the combined company to emerge as a leader in infrastructure solutions. In accordance with the terms of the Agreement and Plan of Merger, dated as of November 19, 2017, by and among the Company and Cavium (the “Cavium merger agreement”), the Company acquired all outstanding shares of common stock of Cavium (the “Cavium shares”) for $40.00 per share in cash and 2.1757 shares of the Company’s common stock exchanged for each share of Cavium stock. The merger consideration was funded with a combination of cash on hand, new debt financing and issuance of the Company’s common shares. See “Note 5 - Business Combination” for discussion of the acquisition and “Note 12 - Debt” for discussion of the debt financing in the Notes to Consolidated Financial Statements set forth in Part II, Item 8 of the Annual Report on Form 10-K.
+[...]
+Customer:
+Western Digital 12 % 20 % 21 %
+Toshiba * 11 % 14 % 14 %
+Seagate 10 % 11 % 9 %
+[...]
+(in thousands, except per share amounts and number of employees)
+[...]
+Net revenue $ 2,865,791 $ 2,409,170 $ 2,300,992 $ 2,602,497 $ 3,585,226
+[...]
+Net income (loss) $ (179,094 ) $ 520,831 $ 21,151 $ (811,400 ) $ 435,346
+[...]
+Number of employees 5,275 3,749 4,617 5,437 7,163

@@ -1,0 +1,6 @@
+SOURCE: Marvell, "Marvell's EZ-Connect MW300 Wi-Fi Microcontroller Powers Mattel's Interactive New Hello Barbie Fashion Doll", 22 Sep 2015
+URL: https://www.marvell.com/company/newsroom/marvells-ez-connect-mw300-wi-fi-microcontroller-powers-mattels-interactive-new-hello-barbie-fashion-doll.html
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Santa Clara, California (September 22, 2015) – Marvell (NASDAQ:MRVL) — a worldwide leader in providing complete silicon solutions from mobile communications to storage, Internet of Things (IoT), cloud infrastructure, digital entertainment, in-home content delivery and Kinoma® software enabling the “Smart Life and Smart Lifestyle”— today announced that Marvell’s EZ-Connect MW300 Wi-Fi microcontroller has been selected by Mattel to power Hello Barbie, the first fashion doll capable of having a two-way conversation with children.

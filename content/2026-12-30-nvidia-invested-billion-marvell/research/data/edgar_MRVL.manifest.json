@@ -1,0 +1,11 @@
+{
+  "file": "edgar_MRVL.csv",
+  "source": "SEC EDGAR company facts: MARVELL TECHNOLOGY, INC (CIK 1835632)",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
+  "retrieved_utc": "2026-12-31T02:10:56Z",
+  "rows": 90,
+  "sha256": "c80a6926a25cfa0b492d049c410260b3d6ea62ac90abbe3f1f6ca42d1494f070",
+  "tool": "pipeline/facts/facts.py v1",
+  "licence": "Public filing content: free to access and reuse (SEC webmaster FAQ, read 14 Dec 2026)",
+  "may_show_on_screen": "yes, with the filing named"
+}

@@ -1,0 +1,188 @@
+SOURCE: US Securities and Exchange Commission, Litigation Release No. 20559, 8 May 2008, SEC v. Marvell Technology Group, Ltd. and Weili Dai, No. CV 08-2367-HRL (N.D. Cal.)
+URL: https://www.sec.gov/litigation/litreleases/2008/lr20559.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+FULL TEXT (tables and tags stripped)
+
+SEC.gov | Marvell Technology Group, Ltd. and Weili Dai
+Skip to search field Skip to main content
+An official website of the United States government
+Here’s how you know
+Here’s how you know
+Official websites use .gov
+A .gov website belongs to an official government organization in the United States.
+Secure .gov websites use HTTPS
+A lock (
+Lock
+A locked padlock) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+SEC homepage
+Menu
+Close
+Search SEC.gov & EDGAR
+Search
+Search Filings
+Search Filings
+Full Text Search
+Latest Filings
+Mutual Fund Search
+Variable Insurance Products Search
+SIC Codes
+CIK Lookup
+Public Dissemination Service (PDS)
+Search Assistance
+Submit Filings
+Submit Filings
+EDGAR Filer Management Portal
+EDGAR Filing Portal
+Online Forms Management Portal
+EDGAR Next
+Forms Index
+Filer Support & Resources
+Data & Research
+Data & Research
+Data Library
+Statistics & Data Visualizations
+Structured Data
+Investment Management Data
+Open Data at the SEC
+Rules, Enforcement, & Compliance
+Rules & Regulations
+Rulemaking Activity
+Submit Public Comments
+Staff Guidance
+No-Action, Interpretive, and Exemptive Letters
+Self-Regulatory Organization Rulemaking
+Public Petitions for Rulemaking
+Enforcement & Litigation
+Litigation Releases
+Administrative Proceedings
+Administrative Law Judge Orders and Initial Decisions
+Trading Suspensions
+Distributions to Harmed Investors
+Receiverships
+Compliance
+Examination Priorities
+Risk Alerts
+Compliance Outreach Program
+Proposed Rules
+What's New
+Whistleblower Program
+Featured Topics
+Featured Topics
+Crypto Task Force
+Cybersecurity
+Market Structure Analytics
+Saving and Investing for Military Personnel
+Saving and Investing for Teachers
+SEC-CFTC Harmonization Initiative
+Treasury Clearing Implementation
+About
+About
+Mission
+Commissioners
+Divisions & Offices
+Division & Office Directors
+Advisory Committees
+Budget & Performance
+Reports & Publications
+Commission Votes
+Contact the SEC
+Careers
+Submit a Tip or Complaint
+Newsroom
+|
+Investors
+Small Businesses
+Whistleblowers
+Newsroom
+|
+Investors
+Small Businesses
+Whistleblowers
+Search SEC.gov & EDGAR
+Search
+More in this Section
+Enforcement & Litigation
+Litigation Releases
+Administrative Proceedings
+Administrative Law Judge Orders and Initial Decisions
+Trading Suspensions
+Distributions to Harmed Investors
+Receiverships
+Electronic Filings in Administrative Proceedings (eFAP)
+Rules of Practice
+Applications for Reentry
+Reports of Investigations
+Whistleblower Program
+Public Alert: Unregistered Soliciting Entities (PAUSE)
+SEC Action Lookup - Individuals (SALI)
+Enforcement Data Delivery Standards
+Small Businesses
+Appellate Briefs
+Amicus / Friend of the Court Briefs
+Enforcement & Litigation
+Litigation Releases
+Administrative Proceedings
+Administrative Law Judge Orders and Initial Decisions
+Trading Suspensions
+Distributions to Harmed Investors
+Receiverships
+Electronic Filings in Administrative Proceedings (eFAP)
+Rules of Practice
+Applications for Reentry
+Reports of Investigations
+Whistleblower Program
+Public Alert: Unregistered Soliciting Entities (PAUSE)
+SEC Action Lookup - Individuals (SALI)
+Enforcement Data Delivery Standards
+Small Businesses
+Appellate Briefs
+Amicus / Friend of the Court Briefs
+Home
+Enforcement and Litigation
+Litigation Releases
+Marvell Technology Group, Ltd. and Weili Dai
+Marvell Technology Group, Ltd. and Weili Dai
+U.S. SECURITIES AND EXCHANGE COMMISSION
+Litigation Release No. 20559 / May 8, 2008
+Securities and Exchange Commission v. Marvell Technology Group, Ltd. and Weili Dai, Case No. CV 08-2367-HRL (N.D. Cal. filed May 8, 2008)
+SEC Charges Marvell Technology Group for Stock Option Backdating
+The Securities and Exchange Commission today charged a Silicon Valley semiconductor company and its co-founder for reporting false financial information to investors by improperly backdating stock option grants to employees.
+The SEC's complaint against Marvell Technology Group, Ltd., and former chief operating officer Weili Dai alleges that Marvell provided potentially lucrative "in-the-money" options (granted at below-market prices) to employees. Rather than report compensation expenses to shareholders, as required at the time for these "in-the-money" options, Marvell backdated the options to dates with lower stock prices, and falsely represented that the options had been granted "at-the-money" (at market price) on earlier dates.
+Marvell and Dai settled the SEC's charges without admitting or denying the allegations and will pay financial penalties of $10 million and $500,000, respectively.
+According to the SEC's complaint, filed in federal district court in San Jose, the scheme allowed Marvell to overstate its income by $362 million from its fiscal years 2000 through 2006. The SEC alleges that Dai, acting as Marvell's "Stock Option Committee," routinely reviewed lists of Marvell's historical stock prices and picked the date with the lowest (or one of the lowest) stock prices since the previous grant date. This date would then be communicated to Marvell personnel as the date on which the Stock Option Committee had purportedly met and authorized the option grant. To make it appear that Marvell had actually granted the options on that date, Dai signed falsified minutes attesting to a meeting of the Committee on that earlier date.
+In addition to financial penalties, Marvell consented to a permanent injunction against violations of the antifraud and other provisions of the federal securities laws. Dai, of Los Altos Hills, Calif., consented to an order barring her from serving as an officer or director of a public company for five years.
+SEC Complaint in this matter
+Resources
+Complaint in this matter
+Return to top
+SEC homepage
+About the SEC
+Budget & Performance
+Careers
+Commission Votes
+Contact
+Contracts
+Transparency
+Accessibility & Disability
+Super Intelligence
+FOIA
+Inspector General
+No FEAR Act Data
+Ombudsman
+SEC Excess Personal Property Guidance
+Websites
+Investor.gov
+Related Sites
+USA.gov
+Site Information
+Plain Writing
+Privacy & Security
+Site Map
+Stay connected. Sign up for email updates.
+Your email address Sign Up
+X
+Facebook
+Instagram
+RSS
+YouTube
+Email Updates

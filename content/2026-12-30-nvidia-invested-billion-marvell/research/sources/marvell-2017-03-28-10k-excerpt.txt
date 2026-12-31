@@ -1,0 +1,25 @@
+SOURCE: Marvell Technology Group Ltd., Form 10-K for the year to 28 Jan 2017 (fiscal 2017), filed 28 Mar 2017, accession 0001628280-17-002968
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000162828017002968/mrvl-1282017x10k.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+2
+In connection with the November 2016 announcement of our plan to restructure our operations to refocus our research and development, increase operational efficiency and improve profitability, we also plan to divest certain businesses and we began an active program to locate buyers for several businesses. As of January 28, 2017, two of these businesses were classified as discontinued operations. As required, we retrospectively recast our consolidated statements of operations and balance sheets for all periods presented to reflect these businesses as discontinued operations. Unless noted otherwise, the following discussion refers to our continuing operations. Our net revenue by product group for the last three fiscal years is as follows:
+[...]
+January 28, 2017 January 30, 2016 January 31, 2015
+(in millions, except for percentages)
+Storage $ 1,158 50 % $ 1,201 45 % $ 1,745 48 %
+Networking 590 25 % 532 20 % 661 18 %
+Connectivity 318 14 % 441 17 % 530 15 %
+Other 252 11 % 475 18 % 701 19 %
+Total $ 2,318 $ 2,649 $ 3,637
+[...]
+Due to fluctuations in our quarterly results of operations and other factors, the price at which our common shares will trade is likely to continue to be highly volatile. During fiscal 2017, our common shares traded as low as $8.32 and as high as $15.45 per share. Accordingly, you may not be able to resell your common shares at or above the price you paid. In future periods, our stock price could decline if, amongst other factors, our revenues or operating results are below our estimates or the estimates or expectations of securities analysts and investors. As a result of stock price volatility, we may be subject to securities class action litigation. Any litigation could result in substantial costs and a diversion of management’s attention and resources that are needed to successfully maintain and grow our business.
+[...]
+In April 2016, our co-founders, Dr. Sehat Sutardja and Ms. Weili Dai, left the company. Shortly thereafter, our board of directors was reconstituted in connection with our agreement with Starboard Value LLC and the company’s executive management team subsequently went through a significant transition, including the hiring of a new President and CEO, Chief Financial Officer, Chief Accounting Officer and Controller, Chief Operations Officer, Chief Legal Officer, Chief Human Resources Officer, Executive Vice President of Worldwide Sales and Marketing and appointment of new leaders for our storage, and networking and connectivity groups, and our corporate development organization. At the time of the filing of this Annual Report on Form 10-K, the longest tenured member of our executive team has been employed by the company for approximately ten months. While the individual members of our executive management team each have significant industry-related experience, they previously have not worked together as a group and it will take time for them to become an integrated management team. Delays in the integration of our management team could affect our ability to implement our business strategy, which could have a material adverse effect on our business and results of operations.
+[...]
+Net revenue $ 2,317,674 $ 2,649,216 $ 3,637,206 $ 3,340,717 $ 3,155,165
+[...]
+(2) Fiscal 2016 includes $751.4 million of charges for litigation matters recognized by the Company including a $736.0 million charge related to the $750 million settlement reached with CMU, as well as certain other pending litigation. In addition, fiscal 2016 included $63.5 million of restructuring and other related charges that include $8.0 million for impairment of certain equipment and technology licenses, and $8.0 million for the write down of inventory due to the restructuring of the mobile platform business, a charge for a cash payment authorized by our Board of Directors of
+[...]
+$15.4 million to our former CEO Dr. Sehat Sutardja and $11.4 million of costs for the surety bonds related to the litigation with CMU.

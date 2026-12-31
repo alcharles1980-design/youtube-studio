@@ -1,0 +1,19 @@
+SOURCE: Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010
+URL: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Born in Indonesia to Chinese parents in 1961, Sutardja had a fairly ordinary childhood for his time and place. “If it rains,” he recalls, “you go out and dance in the rain. You see butterflies, you chase the butterflies. You see dragonflies, you chase the dragonflies. It was a simple life.”
+[...]
+“Engineers always talk about technology,” she says. “They figure out a way to design something, to make a product better.” But Sehat was a little different, she says, for he also thought about how the product would fare in the market. When they were still in school, she had told him, “After your Ph.D., you get some real-world experience. But whenever you’re ready, we’re going to do a company of our own.”
+In 1995, he was ready. He asked his brother Pantas, who had recently left IBM’s Almaden Research Center, to join the start-up. With some savings and money from Dai’s parents, on 10 February 1995 the three incorporated Marvell—so named because they were planning to do marvelous things, and, they had noticed, a lot of successful companies’ names ended with “el” or “ell,” like Intel, Novell, and Nortel.
+[...]
+Pantas defined the architecture, then moved on to simulate the digital circuitry; Sehat focused on the analog aspects of the design. The brothers hired four engineers to help out. By Christmas 1995 they had the first working chips.
+[...]
+Marvell now had a product but no customers. So Dai dialed information and got the number of every disk drive manufacturer she could think of. “Fortunately,” she says, “in the storage market you only have about half a dozen guys.”
+[...]
+Pantas recalls that, even though they had been designing to 180, the chip was already running at close to 240. They told Burns yes. In less than three months the Marvell team hit the 240-Mb/s mark, and Seagate became Marvell’s first customer. “That changed everything,” Pantas says.
+[...]
+Jeff Palmer, vice president of investor relations for the company, explains it this way: “In the late ’90s and 2000, when there was a land rush to hire people, potential employees asked for options at price points in the past. There is nothing illegal about granting stock options below market rate. The issue is if you don’t document them in your [SEC] filings. This happened at many, many, many companies. We fought the charge, because we believed that we had done nothing fundamentally wrong, and none of the founders enriched themselves personally.”
+[...]
+Both styles come naturally to Sehat. “We’ve always been paranoid, from day one when we started the company,” he says. “We always thought the other guys could [beat] us. So we needed to build something even better.”

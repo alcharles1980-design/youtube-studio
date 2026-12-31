@@ -1,0 +1,10 @@
+SOURCE: Luke James, "Why Nvidia just poured $2 billion into AI ASIC competitor Marvell", Tom's Hardware, about 1 Apr 2026
+URL: https://www.tomshardware.com/tech-industry/nvidia-invests-2-billion-in-marvell-whose-biggest-clients-are-trying-to-replace-nvidia-chips
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+It’d be an understatement to say that this deal is unusual, given Marvell’s status as one of the two dominant custom ASIC design houses, alongside Broadcom. Its fastest-growing business is designing the custom AI accelerators that hyperscalers like AWS, Microsoft, and Google use to reduce their dependence on Nvidia GPUs.
+[...]
+Every NVLink Fusion platform must include at least one Nvidia product, whether a CPU, GPU, or switch. Nvidia has also retained control over which partners receive NVLink IP licenses, so custom chips designed to displace Nvidia's GPUs still generate the company revenue through infrastructure sales every time a rack goes live. Under the deal, Marvell will provide custom XPUs and NVLink Fusion-compatible scale-up networking, while Nvidia will supply the rest of the stack, including Vera CPUs, ConnectX NICs, Bluefield DPUs, NVLink interconnect, and Spectrum-X switches.
+[...]
+The custom ASIC market is growing fast. Counterpoint Research estimated in January 2026 that global AI server compute ASIC shipments will triple between 2024 and 2027. Broadcom is projected to retain a 60% market share in ASIC design services by 2027, with Marvell facing some design-win headwinds but still doubling its shipment volumes over that period. By investing in Marvell and binding its custom XPUs to the NVLink fabric, Nvidia ensures it retains a revenue position even in racks where its GPUs have been replaced.

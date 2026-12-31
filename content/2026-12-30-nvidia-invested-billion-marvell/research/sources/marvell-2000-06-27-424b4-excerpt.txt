@@ -1,0 +1,20 @@
+SOURCE: Marvell Technology Group Ltd., initial public offering prospectus (Form 424B4), filed 27 Jun 2000, accession 0000891618-00-003582
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000089161800003582/e424b4.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+6,000,000 Shares
+[...]
+Initial public offering price...............................   $15.00      $90,000,000
+[...]
+KEY CUSTOMER WOULD SERIOUSLY HARM OUR ABILITY TO GROW AND BE PROFITABLE.
+
+In fiscal 2000, our five largest customers accounted for approximately 98%
+of our sales. Of these customers, Samsung accounted for 36%, Seagate for 24%,
+[...]
+Sutardja and Weili Dai are husband and wife and Sehat Sutardja and Pantas
+Sutardja are brothers. All three are directors and together they will hold
+approximately 44% of our outstanding common stock after the completion of this
+offering. As a result, if the existing shareholders or any of Sehat Sutardja,
+[...]
+Initial public offering price per share.....................           $15.00
