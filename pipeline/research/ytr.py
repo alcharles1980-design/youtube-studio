@@ -52,7 +52,7 @@ def channel_videos(handle, n=40, dates=True):
     vids = [{"id": e["id"], "title": e.get("title"), "views": e.get("view_count") or 0,
              "mins": round((e.get("duration") or 0) / 60, 1),
              "date": dt.datetime.fromtimestamp(e["timestamp"], dt.timezone.utc).date() if e.get("timestamp") else None}
-            for e in d.get("entries", []) if e.get("id")]
+            for e in d.get("entries") or [] if e and e.get("id")]
     # dates are approximate ("3 weeks ago"); view counts rounded by YouTube (e.g. 1.5M)
     meta = {"channel": d.get("channel") or handle, "handle": handle, "subs": d.get("channel_follower_count")}
     return meta, vids[::-1]  # oldest first
@@ -117,7 +117,7 @@ def cmd_channels(handles, n):
 
 def cmd_search(query, n):
     d = ytdlp_json(["--flat-playlist", f"ytsearch{n}:{query}"])
-    hits = [e for e in (d or {}).get("entries", []) if e.get("id")]
+    hits = [e for e in (d or {}).get("entries") or [] if e and e.get("id")]
     chans = {e.get("uploader_id") or e.get("channel_id") for e in hits}
     base = {}
     def baseline(h):

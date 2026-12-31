@@ -53,3 +53,9 @@ After a reboot every agent shows STALE. Resume it (its next commit or `heartbeat
 - `git commit --no-verify`, `git merge`, `git cherry-pick`, `git rebase`, a wrong `AGENT_ID`, or a builder that registers a "reviewer" without giving any name get past. It catches mistakes, not intent.
 - The orchestrator may commit inside a builder's folder; wait for the builder to finish first.
 - Nothing here limits memory or how many heavy jobs run: that is the heavy-job lock (branch ops/quality-system).
+
+## Who signs a commit (30 Dec 2026, P124, P127)
+- A specialist's files (`script.md`, `claims.yaml`, `visuals/*.py`) carry `Agent: <owner>`. A general helper signs
+  `Agent: helper`, only on commits with none of those files. Nobody signs with another agent's name.
+- An agent without a shell (story-editor): `python3 scripts/commit_for.py <agent> <paths> -m "..."` commits its own files
+  under its name, with a `Committed-by:` line. Who owns which file is `ops/file_owners.tsv` (the hook's refusal reads it too).

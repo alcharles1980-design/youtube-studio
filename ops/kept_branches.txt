@@ -9,3 +9,4 @@ origin/tmp/ci-image-build 19ba6b55 2026-12-31 throwaway first build of the CI ch
 origin/ops/ci-speed-probe b0c93a43 2026-12-31 CI speed probes, every commit marked never merged; this workspace cannot delete a remote branch; kept until Albert deletes it on GitHub (builder)
 origin/ops/status-report ae34d3d48a1e513de04fe526d25b33a9a1d35028 2026-12-31 the status report and opening precheck as reviewed (FIX FIRST, 3 REAL, round 3), saved for the later redesign; not for merging as it is (builder, status-autotick)
 origin/ops/style-v7-rules 702d1a71 2026-12-31 the v7 rules table, its check, the misses list and six questions, after five failed reviews; kept for the change that rebuilds them from a generated table (coach)
+origin/ops/approve-answer 8d998d5e 2026-12-31 approve.py's new answer subcommand, split out of ops/ship-trips after three failed reviews, to be redesigned; kept until the later change uses it (builder)

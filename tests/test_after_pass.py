@@ -213,9 +213,100 @@ def test_bare_rule_id_but_finding_names_are_fine(b):
     ready(b, b.run(b.report(body=table)))
 
 
+def test_product_names_are_not_rule_ids(b):
+    """30 Dec 2026, P120: Cloudflare's R2 and other letter+digit words are not ids; a real bare id still refuses and its line is quoted"""
+    put(b.work / 'channel/RULES.md', '- **R2** Hook\n- **R18c** motion\n')
+    b.save('rules'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    refused(b, lambda: b.run(b.report(body='The hook follows R' + '2 well.')), 'in: "The hook follows R' + '2 well."')
+    refused(b, lambda: b.run(b.report(body='See R' + '18c.')), 'bare rule id')
+    words = 'Files sit in Cloudflare R2 behind a Worker; the R2 bucket is private. Also S3, H264, a 10-Q, a T4, CO2 and R99.'
+    ready(b, b.run(b.report(body=words)))
+
+
+def test_every_fault_is_said_in_one_run_with_its_fix(b):
+    """30 Dec 2026, P121: one fault a run cost three runs"""
+    put(b.work / 'code.py', 'a = 3\n'); b.save('code after the review')      # not pushed either
+    rep = b.report(head='Area: nowhere\nREAL findings: 0\n')
+    before = b.state()
+    r = b.run(rep, agent='nobody')
+    assert r.returncode == 1 and b.state() == before, r.stdout + r.stderr
+    for need in ('unknown area', '--new-area', 'has no card', 'not pushed', 'fix: git push -u origin feat/x', 'code changed after the reviewed commit', 'ready_for_review.py', 'faults'):
+        assert need in r.stderr, (need, r.stderr)
+
+
+def test_a_general_agent_card_is_accepted_and_scored_to_the_tool_owner(b):
+    put(b.work / '.claude/agents/builder.md', '---\nname: builder\n---\n'); b.save('card'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    ready(b, b.run(agent='builder'))
+    assert json.loads((b.work / 'learning/retros/feat-x.jsonl').read_text())['agents'] == ['coach']
+
+
+def new_files(b):
+    put(b.work / 'freshdir/worker.js', 'x\n'); b.save('new files'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+
+
+def test_a_new_area_is_added_in_the_same_step(b):
+    put(b.work / 'code.py', 'a = 2\n'); new_files(b)
+    rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
+    r = b.run(rep, '--new-area', 'new-bits: [freshdir/*]')
+    assert r.returncode == 0 and 'READY TO SHIP' in r.stdout, r.stdout + r.stderr
+    assert (b.work / 'ops/fix_areas.yaml').read_text().endswith('new-bits: ["freshdir/*"]\n')
+    assert (b.common() / 'agents/reviews.json').exists() and b.g('status', '--porcelain') == ''
+    again = b.run(rep, '--new-area', 'new-bits: [freshdir/*]'); assert again.returncode == 0, again.stdout + again.stderr
+
+
+def test_a_new_area_never_takes_files_that_were_there(b):
+    new_files(b)
+    rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
+    for globs, why in (('[freshdir/*, code.py]', 'not new'), ('["*"]', 'not new'), ('[later/*]', 'matches no file')):
+        refused_rep = b.run(rep, '--new-area', f'new-bits: {globs}')
+        assert refused_rep.returncode == 1 and why in refused_rep.stderr, (globs, refused_rep.stderr)
+    put(b.work / 'scripts/status_now.py', 'x = 1\n'); b.save('touches a listed area'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    r = b.run(b.report(head='Area: new-bits\nREAL findings: 0\n'), '--new-area', 'new-bits: [freshdir/*]')
+    assert r.returncode == 1 and 'these already do' in r.stderr and 'new-bits' not in (b.work / 'ops/fix_areas.yaml').read_text(), r.stderr
+
+
+def test_a_pattern_that_starts_with_a_star_is_written_so_the_file_still_parses(b):
+    """review 1, finding-3"""
+    put(b.work / 'freshdir/a_worker.js', 'x\n'); b.save('new files'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
+    r = b.run(rep, '--new-area', 'new-bits: ["*_worker.js"]')
+    assert r.returncode == 0, r.stdout + r.stderr
+    import yaml
+    assert yaml.safe_load((b.work / 'ops/fix_areas.yaml').read_text())['new-bits'] == ['*_worker.js']
+
+
+def test_a_name_that_is_not_text_writes_nothing(b):
+    new_files(b); before = b.state(); was = (b.work / 'ops/fix_areas.yaml').read_text()
+    for name in ('2026', 'on', 'null', '1x'):
+        r = b.run(b.report(head=f'Area: {name}\nREAL findings: 0\n'), '--new-area', f'{name}: [freshdir/*]')
+        assert r.returncode == 1 and '--new-area' in r.stderr, (name, r.stdout + r.stderr)
+    assert b.state() == before and (b.work / 'ops/fix_areas.yaml').read_text() == was
+
+
+def test_every_id_the_rule_pages_define_is_known(b):
+    """review 1, finding-1 and finding-2; asked of the REAL pages"""
+    import re
+    sys.path.insert(0, str(ROOT / 'scripts')); import after_pass
+    rules, flaws = after_pass.defined_ids()
+    for page, rx, have in (('channel/RULES.md', r'(?m)^#{1,6} +(R\d+[a-z]{0,2})\b', rules), ('channel/RULES.md', r'(?m)^- \*\*(R\d+[a-z]{0,2})\b', rules),
+                           ('channel/CURRENT_RULES.md', r'\*\*(R\d+[a-z]{0,2})\*\*', rules), ('channel/SCRIPT_FLAWS.md', r'(?m)^\| *\**([A-Z]\d+[a-z]?)\** *\|', flaws)):
+        want = set(re.findall(rx, (ROOT / page).read_text()))
+        assert want and want <= have, (page, sorted(want - have))
+    assert {'R' + '21', 'R' + '2'} <= rules
+    found = lambda t: [i for i, _ in after_pass.bare_ids(t)]
+    for i in sorted(rules | flaws):
+        assert found(f'It breaks {i}.') == [i], i
+    r2 = 'R' + '2'
+    for line in (f'{r2} is broken: the worker script skips the check', f'{r2} is not held in the storage step', f'the bucket breaks {r2}', f'Cloudflare R2 holds it, against {r2}',
+                 f'see Rule:{r2}', f'| {r2} | the hook is weak |'):
+        assert r2 in found(line), line
+    assert not found('Cloudflare R2, an R2 bucket, R2 storage and R2 objects; Cloudflare\'s R2. See thing_review1:R' + '2.')
+
+
 def test_agent_is_required_and_known(b):
     refused(b, lambda: b.run(agent=''), '--agent <name> is required')
     refused(b, lambda: b.run(agent='builder-of-things'), 'not a specialist')
+    refused(b, lambda: b.run(agent='builder-of-things'), 'has no card')
 
 
 def test_dirty_tree(b):

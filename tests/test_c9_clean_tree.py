@@ -16,7 +16,8 @@ fails = []
 LISTED = {'adapter.py', 'agents.py', 'check_feeds.py', 'evals.py', 'media_prune.py', 'ci_status.sh', 'engine.py', 'fingerprint.sh', 'handoff_check.py', 'learn.py', 'pm.py', 'rules.py', 'repo_ci.sh', 'retro.py', 'session.sh', 'ship.sh', 'state.py',
           'approve.py', 'evidence_lint.py', 'failfirst.py', 'fix_rounds.py', 'ids.py', 'tempcap.py',      # tempcap.py is only named in ship.sh (the checks list): nothing to run
           'ci_shards.py', 'ci_reuse.py', 'step_done.sh',      # all only named in ship.sh (the checks list, a comment): nothing ship.sh runs
-          'merge_main.sh'}                     # only named in ship.sh's refusal messages, as the command for a person to run
+          'merge_main.sh',                     # only named in ship.sh's refusal messages, as the command for a person to run
+          'commit_for.py'}                     # only named in ship.sh (the checks list): ship.sh never runs it; its refusal path is run below
 for f in ('scripts/session.sh', 'scripts/ship.sh'):
     for n in set(re.findall(r'scripts/([A-Za-z0-9_]+\.(?:py|sh))', (ROOT / f).read_text())):
         if n not in LISTED: fails.append(f'{f} runs scripts/{n}, which this test does not list: add it to LISTED and run it below')
@@ -63,6 +64,8 @@ try:
     job('learn.py --verify-corrections', py, 'scripts/learn.py', '--verify-corrections')
     job('approve.py check', py, 'scripts/approve.py', 'check')
     job('fix_rounds.py check', py, 'scripts/fix_rounds.py', 'check', '--base', 'HEAD~1')
+    job('fix_rounds.py new-areas', py, '-B', 'scripts/fix_rounds.py', 'new-areas', 'HEAD~1')   # ship.sh runs it when ops/fix_areas.yaml differs
+    job('commit_for.py (refused)', py, 'scripts/commit_for.py', 'story-editor', 'content/2026-12-12-buffett-real-engine/metadata.json', '-m', 'c9')   # no change: nothing is committed
     job('failfirst.py', py, 'scripts/failfirst.py', '--base', 'HEAD~1')
     job('evidence_lint.py', py, 'scripts/evidence_lint.py')
     job('ids.py check', py, 'scripts/ids.py', 'check', '--base', 'HEAD~1')

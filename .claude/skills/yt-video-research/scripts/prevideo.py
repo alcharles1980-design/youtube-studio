@@ -62,11 +62,16 @@ def flat(args, timeout=240):
     return d if isinstance(d, dict) else {}
 
 
+def found(d):
+    """The videos of one yt-dlp answer that have a view count. No "entries", null, or holes in the list = nothing found."""
+    return [e for e in d.get("entries") or [] if e and e.get("view_count")]
+
+
 # ---------- step 1: topic ----------
 def demand(q):
     es = []
     for _ in range(2):  # an empty result is usually a failed request, not zero demand: retry once
-        es = [e for e in flat([f"ytsearch15:{q}"]).get("entries", []) if e.get("view_count")]
+        es = found(flat([f"ytsearch15:{q}"]))
         if es:
             break
     es.sort(key=lambda e: e["view_count"], reverse=True)
@@ -148,7 +153,7 @@ def channel_median(cid):
         return None
     h = cid if cid.startswith("@") else "channel/" + cid
     d = flat(["--playlist-end", "15", f"https://www.youtube.com/{h}/videos"], timeout=120)
-    v = [e.get("view_count") or 0 for e in d.get("entries", []) if e.get("view_count")]
+    v = [e["view_count"] for e in found(d)]
     return statistics.median(v) if len(v) >= 4 else None
 
 
@@ -179,9 +184,12 @@ def cmd_study(slug, queries, n, top):
     out = os.path.join(REPO, "content", slug, "research"); os.makedirs(out, exist_ok=True)
     seen, hits = set(), []
     for q in queries:
-        for e in flat([f"ytsearch{n}:{q}"]).get("entries", []):
-            if e.get("id") and e["id"] not in seen and e.get("view_count"):
+        es = found(flat([f"ytsearch{n}:{q}"]))
+        if not es: print(f'  no videos for "{q}" (NO DATA: a failed request or an empty search)')
+        for e in es:
+            if e.get("id") and e["id"] not in seen:
                 seen.add(e["id"]); e["_query"] = q; hits.append(e)
+    if not hits: sys.exit(f"NO DATA: none of the {len(queries)} search(es) returned a video, so nothing was written. Check the network and yt-dlp, change the queries, and run again.")
     chans = {e.get("uploader_id") or e.get("channel_id") for e in hits}
     with ThreadPoolExecutor(6) as ex:
         med = dict(zip(chans, ex.map(channel_median, chans)))

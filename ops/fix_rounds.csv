@@ -174,3 +174,9 @@ date,area,event,real,findings,source,sha
 2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review5.md,558103b97356028825dab8a1babf0046f13d16257f23b1b863b6b47ae120961e
 2026-12-31,review-gates,review,0,,docs/reviews/style_v7_review7.md,cec443d94b9faf8dd162d4c3ecdfd013470d6594b9f61b737337e688767507c2
 2026-12-31,review-gates,review,0,,docs/reviews/style_v7_review8.md,19e9048c4a5386f8b8a221a8aac3ca355c0c39baf0ed50f751efdf11dc518619
+2026-12-31,ship-checks,review,0,,docs/reviews/ship_trips_review4.md,cdb22262448fe8d6139fbc2ab19b861a209de15058a206079ea5009c938487eb
+2026-12-31,ship-checks,review,0,,docs/reviews/ship_trips_review5.md,bd0d90b2da2a9a32f83a79e3af62decc7932bb2fb906d1aaae2ff7048d95e68e
+2026-12-31,ship-checks,review,0,,docs/reviews/ship_trips_review7.md,77c7c9cd44cce8e38cb9bf923c44c7b8ab6726d77a41e1671e210caa2e5cd418
+2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review2.md,015f26da140aaa251f126b5389f0d7070388d3bd458e179cc76990916e81f155
+2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review3.md,2ea99434313fdcf94d31c22631fd75d23f1685835a1a0e0b23c1b26b386e160f
+2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review4.md,45e77851839931dc456ef5b3fbab973ae259aea2bf9df1b183c288f859e28622

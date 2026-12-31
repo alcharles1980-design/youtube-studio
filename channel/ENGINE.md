@@ -248,3 +248,6 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 
 ## Added 30 Dec 2026 (Albert, 23:58 ET: "Get the upgrades done first"; ours, additive)
 - **The script stage reads the templates.** It FAILs, with line numbers, on template placeholders or empty required fields in brief.md, outline.md and metadata.json.
+
+## Added 30 Dec 2026: one fixed step (Albert, 23:58 ET: "Get the upgrades done first"; ours, additive)
+- **Outline:** story-editor, then ONE fresh outline read (`pipeline/qa/outline_read_prompt.md`), its REAL findings fixed (a second only if the first could not name the question, a turn or the ending). No script sentence before that.
