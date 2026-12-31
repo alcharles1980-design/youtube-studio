@@ -40,6 +40,10 @@ With Wrangler instead of the connector (needs Albert's `wrangler login` or an AP
 `npx wrangler@4.177.0 r2 bucket create cu-share`, `npx wrangler@4.177.0 deploy`,
 `openssl rand -hex 32 | npx wrangler@4.177.0 secret put SESSION_KEY`, then `secret put` for the two hashes `init` prints.
 
+## The one link for all videos
+After uploading a `worker.js` that has it: `python3 scripts/share_page.py --index`, then `--verify` on a video, then, run by the main chat,
+`python3 scripts/share_page.py --handout-index` (prints the link and password once). Publishing and taking down keep the list right.
+
 ## Change the password (after sharing; or to cut someone off)
 `python3 scripts/share_page.py init --new-password`, then set the printed `PASSWORD_HASH` as in step 4 (with a Cloudflare token in the
 environment the one command does both). Old sessions end at once. It is one password for every page; `--handout` can then be run again.

@@ -24,12 +24,20 @@ Film; thumbnails A and B (and any `endscreen*`/`banner*` image in the video fold
 tags, hashtags, chapters, pinned comment, every upload setting); `pack.zip` (all of that but the film). An incomplete package is refused;
 `--allow-incomplete` publishes what exists with the missing list on top. Nothing is made up: template placeholders count as missing.
 
+## The one link: every video as a folder
+`/i/<index>` lists every published video (title, date prepared, complete or what is missing) and opens each one with that single login.
+The Worker reads the list from the bucket each time, so publishing or taking down a video updates it; the link stays the same while
+the upload token does. `--index` makes it on its own (publishing and taking down do it too). `--handout-index` prints link and password,
+once per password. Its session (cookie `__Host-set`, 12 h) opens every page: whoever gets this link gets all videos. A page's own
+link and login still open that page only. It takes 10 password tries per 15 minutes, like a page.
+
 ## Endpoints we use
 | Endpoint | Purpose | Pagination | Rate limit | Notes |
 |---|---|---|---|---|
 | `/api/v/<page>/<file>` (GET, PUT, multipart, DELETE) | upload, verify, delete | none | 100,000 requests a day (account-wide) | 40 MB parts |
 | `/api/usage` | bytes stored | R2 list cursor, read to the end | same | the script refuses above 9 GB |
 | `/p/<page>` and `/p/<page>/f/<file>` | page and downloads (Range, resume) | none | login: 10 tries a page per 15 minutes | counted in `v/<page>/tries.json` |
+| `/i/<index>` | the list of all pages | R2 list read to the end | same 10 tries per 15 minutes | pages published before it are listed too |
 | `/health` | all bindings and secrets present | none | none | |
 
 ## Free-plan fit (Cloudflare's docs, read 30 Dec 2026)

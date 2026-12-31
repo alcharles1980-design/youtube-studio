@@ -8,6 +8,8 @@
   python3 scripts/share_page.py content/<folder> --take-down                  delete the page and its files
   python3 scripts/share_page.py content/<folder> --verify                     check the live page; prints PASS/FAIL only
   python3 scripts/share_page.py content/<folder> --handout                    print the link and password, ONCE, to relay to the owner
+  python3 scripts/share_page.py --index                                       (re)make the one page that lists every video; publishing does it too
+  python3 scripts/share_page.py --handout-index                               print the index's link and password, ONCE per password
   python3 scripts/share_page.py init [--new-password]                         make the secrets and hand their hashes to the Worker
 
 The page holds the film, thumbnails A and B (and any end screen or banner image), the captions, both titles, the description, tags,
@@ -188,6 +190,17 @@ def page_id(token, folder):
     return hmac.new(token.encode(), f'page:{folder}'.encode(), hashlib.sha256).hexdigest()[:32]
 
 
+def index_id(token):
+    """The one address that lists every page. Made from another word than any page's, so neither leads to the other.
+    It stays the same however many videos are added; only a new upload token changes it."""
+    return hmac.new(token.encode(), b'index', hashlib.sha256).hexdigest()[:32]
+
+
+def register_index(cl, token):
+    """Tell the Worker which address is the index. The list itself it reads from the bucket, so it is never out of date."""
+    cl.put_bytes(index_id(token), 'index.json', b'{"index": true}')
+
+
 def private_write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -274,7 +287,7 @@ def page_files(url, cookie):
     return {re.sub(r'^[a-f0-9]{12}[.]', '', n.decode()): '/f/' + n.decode() for n in links}
 
 
-def verify(url, password, film, store_repo, cl):
+def verify(url, password, film, store_repo, cl, index):
     """Check the live page without showing anything secret. -> 0 when every line is PASS."""
     bad = []
 
@@ -312,6 +325,18 @@ def verify(url, password, film, store_repo, cl):
         say(bool(middle) and status == 206 and r.read() == middle, 'a download resumes from the middle with the same bytes')
     say(login(url, 'not-the-password')[0] == 401, 'a wrong password is refused')
     say(lockout(cl, password), 'repeated tries are stopped (429), the right password too (tried on a throwaway page)')
+    page = url.rsplit('/', 1)[1].encode()
+    status, _, r = share.web(index)
+    body = r.read()
+    say(status == 200 and b'name="password"' in body and page not in body, 'the index shows only the login form without the password')
+    status, cookie = login(index, password)
+    listed = opened = False
+    if cookie:
+        status, _, r = share.web(index, headers={'Cookie': cookie})
+        listed = status == 200 and b'href="/p/' + page + b'"' in r.read()
+        status, _, r = share.web(url, headers={'Cookie': cookie})
+        opened = status == 200 and b'name="password"' not in r.read()
+    say(listed and opened, 'the index opens with the password, lists this page, and that one login opens it (if not: share_page.py --index)')
     private = hf_private(store_repo)
     say(private is True, 'the film store on Hugging Face is private' if private else 'the film store on Hugging Face ' + ('is PUBLIC' if private is False else 'could not be asked'))
     return 1 if bad else 0
@@ -321,15 +346,15 @@ def shown_file(folder):
     return share.config_path().parent / f'share_shown_{folder}'
 
 
-def handout(folder, url, cl, page, password):
-    mark, now = shown_file(folder), hashlib.sha256(password.encode()).hexdigest()[:16]
+def handout(label, url, cl, page, password, marker='manifest.json'):
+    mark, now = shown_file(label), hashlib.sha256(password.encode()).hexdigest()[:16]
     if mark.is_file() and mark.read_text() == now:
         print('share_page: already shown once for this password. To send it again: python3 scripts/share_page.py init --new-password', file=sys.stderr); return 1
-    if not cl.head(page, 'manifest.json'): raise share.ShareError('there is no page for this video: publish it first')
+    if not cl.head(page, marker): raise share.ShareError('there is nothing at that address yet: publish first (the index alone: --index)')
     status, cookie = login(url, password)
     if status == 429: raise share.ShareError('the page is locked by too many tries: wait 15 minutes and run it again')
     if status == 0: raise share.ShareError("Cloudflare's login limit did not clear: wait a few minutes and run it again")
-    if not cookie: raise share.ShareError(f'the Worker does not accept the password yet (status {status}): set PASSWORD_HASH (share_page.py init)')
+    if not cookie: raise share.ShareError(f'the Worker does not accept the password yet (status {status}): upload worker.js and set PASSWORD_HASH (share_page.py init)')
     private_write(mark, now)
     print(f'Relay this to the owner; it is not shown again.\nLink: {url}\nPassword: {password}')
     return 0
@@ -381,9 +406,30 @@ def clear_old(cl, page, keep):
         if name not in keep: cl.remove(page, name)
 
 
+def settings_or_say():
+    cfg = share.settings()
+    lack = [k for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD') if not cfg.get(k)]
+    if lack: print(f'share_page: not set up: {", ".join(lack)} missing (pipeline/share/DEPLOY.md)', file=sys.stderr); return None
+    return cfg
+
+
+def index_command(which):
+    cfg = settings_or_say()
+    if not cfg: return 2
+    try:
+        cl = share.Client(cfg['SHARE_PAGE_URL'], cfg['SHARE_UPLOAD_TOKEN'])
+        page = index_id(cfg['SHARE_UPLOAD_TOKEN'])
+        if which == '--handout-index': return handout('the-index', f'{cl.base}/i/{page}', cl, page, cfg['SHARE_PAGE_PASSWORD'], 'index.json')
+        register_index(cl, cfg['SHARE_UPLOAD_TOKEN'])
+    except (share.ShareError, OSError) as e:
+        print(f'share_page: {e if isinstance(e, share.ShareError) else type(e).__name__}', file=sys.stderr); return 1
+    print('index ready: it lists every published page. Its link, once: share_page.py --handout-index'); return 0
+
+
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     if a[:1] == ['init'] and a[1:] in ([], ['--new-password']): return init(bool(a[1:]))
+    if a in (['--index'], ['--handout-index']): return index_command(a[0])
     film_arg, film_key, incomplete, mode, rest = None, None, False, 'publish', list(a[1:])
     while rest:
         o = rest.pop(0)
@@ -404,21 +450,22 @@ def main(a):
             print(f'NOT READY: the package of {v.name} is incomplete. Missing:\n{listed}', file=sys.stderr); return 2
         if missing and mode == 'publish': print(f'INCOMPLETE, published because asked (--allow-incomplete). Missing:\n{listed}')
         if mode == 'check': print(f'complete: {v.name} has everything the page needs ({pack["film"]["key"]})'); return 0
-    cfg = share.settings()
-    lack = [k for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD') if not cfg.get(k)]
-    if lack: print(f'share_page: not set up: {", ".join(lack)} missing (pipeline/share/DEPLOY.md)', file=sys.stderr); return 2
+    cfg = settings_or_say()
+    if not cfg: return 2
     try:
         cl = share.Client(cfg['SHARE_PAGE_URL'], cfg['SHARE_UPLOAD_TOKEN'])
         page = page_id(cfg['SHARE_UPLOAD_TOKEN'], v.name)
         url = f'{cl.base}/p/{page}'
         film = pack and pack['film']
         if film and not film['sha256']: film['sha256'] = store_sha(film)
-        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], film, film['repo'] if film else json.loads((v / 'media.json').read_text()).get('repo_id'), cl)
+        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], film, film['repo'] if film else json.loads((v / 'media.json').read_text()).get('repo_id'), cl, f'{cl.base}/i/{index_id(cfg["SHARE_UPLOAD_TOKEN"])}')
         if mode == 'handout': return handout(v.name, url, cl, page, cfg['SHARE_PAGE_PASSWORD'])
         if mode == 'take-down':
             n = cl.take_down(page); shown_file(v.name).unlink(missing_ok=True)
+            register_index(cl, cfg['SHARE_UPLOAD_TOKEN'])
             print(f'taken down: {v.name} ({n} files deleted)'); return 0
         sent, total = publish(v.name, pack, fetch_film(film, film_arg) if film else None, cl, page, missing=missing)
+        register_index(cl, cfg['SHARE_UPLOAD_TOKEN'])
     except (share.ShareError, OSError) as e:
         print(f'share_page: {e if isinstance(e, share.ShareError) else type(e).__name__}', file=sys.stderr); return 1
     print(f'page ready: {v.name} ({sent} of {total} files uploaded, the rest unchanged). Next: --verify, then --handout.')

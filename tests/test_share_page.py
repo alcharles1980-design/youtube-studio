@@ -359,9 +359,111 @@ def test_worker_end_to_end(tmp):
         for p in procs: p.kill(); p.wait()
 
 
+def test_index(tmp):
+    """One link that lists every published video as a folder. Nothing without the password; one login opens the pages too."""
+    node = shutil.which('node')
+    if not node: print('NOT RUN: the Worker half needs node'); return
+    v = make_video(tmp)
+    w = tmp / '2026-01-02-second-video'; shutil.copytree(v, w)
+    m = json.loads((w / 'metadata.json').read_text()); m['title'] = 'Second <script>x</script> "video"'; (w / 'metadata.json').write_text(json.dumps(m))
+    (w / 'captions.srt').unlink()
+    os.environ['SHARE_ENV_FILE'] = str(tmp / 'share.env')
+    text = run('init')[1]; s = share.settings()
+    hashes = dict(l.split() for l in text.splitlines() if l.startswith(('PASSWORD_HASH', 'UPLOAD_TOKEN_HASH')))
+    shutil.copy(ROOT / 'pipeline/share/worker.js', tmp / 'worker.mjs')
+    procs = []
+
+    def restart():
+        if procs: procs[-1].kill(); procs[-1].wait()
+        procs.append(subprocess.Popen([node, str(ROOT / 'tests/fixtures/share_worker_server.mjs'), (tmp / 'worker.mjs').as_uri(), str(tmp / 'r2.json')],
+                                      stdout=subprocess.PIPE, text=True, env={**os.environ, **hashes, 'SESSION_KEY': 'k' * 64}))
+        os.environ['SHARE_PAGE_URL'] = f'http://127.0.0.1:{procs[-1].stdout.readline().strip()}'
+        return os.environ['SHARE_PAGE_URL']
+
+    old = share.urlopen, share_page.hf_private, share_page.PAUSE, share_page.RETRY
+    try:
+        os.environ['LIMITER'] = 'off'; base = restart()
+        share.urlopen = lambda req, timeout: urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect).open(req, timeout=timeout)
+        share_page.hf_private = lambda repo: True; share_page.PAUSE = 0
+        token, password = s['SHARE_UPLOAD_TOKEN'], s['SHARE_PAGE_PASSWORD']
+        iid = share_page.index_id(token)
+        first, second = share_page.page_id(token, v.name), share_page.page_id(token, w.name)
+        assert len(iid) == 32 and iid not in (first, second)
+        rc, out1 = run(v, '--film', tmp / 'film.mp4'); assert rc == 0, out1
+        form = {'Content-Type': 'application/x-www-form-urlencoded'}
+        right = urllib.parse.urlencode({'password': password}).encode()
+        index = f'{base}/i/{iid}'
+        early = {'Cookie': http(index + '/login', 'POST', right, form)[1]['set-cookie'].split(';')[0]}
+        assert http(index, headers=early)[2].decode().count('<section') == 1
+        # publishing another video is all it takes: the same link and the same login now show it
+        rc, out2 = run(w, '--film', tmp / 'film.mp4', '--allow-incomplete'); assert rc == 0, out2
+        body = http(index, headers=early)[2].decode()
+        assert body.count('<section') == 2 and f'href="/p/{second}"' in body, body
+        owner = share.Client(base, token); owner.remove(iid, 'tries.json')
+        st, h, body = http(index)      # publishing is enough: the index is there
+        assert st == 200 and b'name="password"' in body and f'/i/{iid}/login'.encode() in body and b'Second' not in body and first.encode() not in body
+        for path in ('/i', '/i/', f'/i/{iid}/', f'/i/{iid}/f/index.json', f'/p/{iid}/f/index.json', f'/p/{iid}/f/tries.json'):
+            assert http(base + path)[0] in (401, 404), path
+        # no other address takes the index's place, and the index is no page
+        for other in ('ab' * 16, first): assert http(f'{base}/i/{other}/login', 'POST', right, form)[0] == 401
+        assert http(f'{base}/p/{iid}/login', 'POST', right, form)[0] == 401
+        assert http(index + '/login', 'POST', b'password=wrong', form)[0] == 401
+        st, h, _ = http(index + '/login', 'POST', right, form)
+        ck = h['set-cookie']
+        assert st == 303 and h['location'] == f'/i/{iid}' and ck.startswith('__Host-') and 'Path=/;' in ck and 'HttpOnly' in ck and 'Secure' in ck
+        c = {'Cookie': ck.split(';')[0]}
+        st, h, body = http(index, headers=c); body = body.decode()
+        assert st == 200 and 'T &amp; A' in body and 'Second &lt;script&gt;' in body and '<script>x' not in body, body
+        assert f'href="/p/{first}"' in body and f'href="/p/{second}"' in body and body.count('<section') == 2
+        assert 'Complete' in body and 'captions.srt' in body and 'Prepared' in body and 'noindex' in h['x-robots-tag'] and 'no-store' in h['cache-control']
+        # one login is enough for the folders
+        for page in (first, second):
+            st, _, body = http(f'{base}/p/{page}', headers=c)
+            assert st == 200 and b'name="password"' not in body
+        name = re.search(rb'/f/([a-f0-9]{12}[.]upload-pack[.]txt)', http(f'{base}/p/{first}', headers=c)[2]).group(1).decode()
+        assert http(f'{base}/p/{first}/f/{name}', headers=c)[0] == 200
+        # a page's own session opens that page only, and a made-up set session opens nothing
+        st, h, _ = http(f'{base}/p/{first}/login', 'POST', right, form)
+        one = {'Cookie': h['set-cookie'].split(';')[0]}
+        assert b'name="password"' in http(index, headers=one)[2] and b'name="password"' in http(f'{base}/p/{second}', headers=one)[2]
+        value = one['Cookie'].split('=', 1)[1]
+        for forged in (f'__Host-set={value}', '__Host-set=9999999999.' + '0' * 64):
+            assert b'name="password"' in http(index, headers={'Cookie': forged})[2], forged
+        # the throwaway page of a check, or a page half made, is not a folder
+        owner = share.Client(base, token)
+        owner.put_bytes('cd' * 16, 'manifest.json', json.dumps({'title': 'check', 'created': '', 'files': [], 'texts': []}).encode())
+        assert http(index, headers=c)[2].decode().count('<section') == 2
+        # a page published before the index existed (no summary stored with it) is listed all the same
+        dump = json.loads((tmp / 'r2.json').read_text())
+        for key, o in dump:
+            if key.endswith('/manifest.json'): o['meta'] = {'sha256': o['meta'].get('sha256', '')}
+        (tmp / 'r2.json').write_text(json.dumps(dump)); base = restart(); index = f'{base}/i/{iid}'
+        body = http(index, headers=c)[2].decode()
+        assert body.count('<section') == 2 and 'T &amp; A' in body and 'captions.srt' in body, body
+        # --verify covers the index; --index alone works and says nothing secret
+        rc, out = run(v, '--verify'); assert rc == 0 and 'PASS the index' in out and 'FAIL' not in out, out
+        rc, out3 = run('--index'); assert rc == 0, out3
+        for secret in (iid, password, token, base, first): assert secret not in out1 + out2 + out3 + out, 'a secret was printed'
+        # the one link, once per password
+        rc, out = run('--handout-index'); assert rc == 0 and f'{base}/i/{iid}' in out and password in out, out
+        rc, out = run('--handout-index'); assert rc == 1 and password not in out and iid not in out, out
+        # a page taken down leaves the list
+        rc, out = run(w, '--take-down'); assert rc == 0, out
+        body = http(index, headers=c)[2].decode()
+        assert body.count('<section') == 1 and second not in body and 'Second' not in body
+        # the index counts tries like a page does
+        owner = share.Client(base, token); owner.remove(iid, 'tries.json')
+        codes = [http(index + '/login', 'POST', b'password=wrong', form)[0] for _ in range(11)]
+        assert codes == [401] * 10 + [429], codes
+        assert http(index + '/login', 'POST', right, form)[0] == 429
+    finally:
+        share.urlopen, share_page.hf_private, share_page.PAUSE, share_page.RETRY = old
+        for p in procs: p.kill(); p.wait()
+
+
 if __name__ == '__main__':
     saved = dict(os.environ)
-    for t in (test_package, test_pack, test_names_and_sources, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end):
+    for t in (test_package, test_pack, test_names_and_sources, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end, test_index):
         with tempfile.TemporaryDirectory() as d:
             os.environ.clear(); os.environ.update(saved)
             for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'): os.environ.pop(k, None)
