@@ -109,6 +109,39 @@ def test_his_later_no_wins():
     assert not ticked(v) and engine.albert_word((v / 'status.md').read_text().split('- [ ] ')[1], NAME) is None
 
 
+def test_the_angle_rule_never_counts_as_his_answer_to_the_ask():
+    import pm
+    v = film(); ask(v, at(22, 20)); assert proceed(at(23, 20))[0] == 0
+    text = ticked(v)[0][6:]
+    keep = engine.CONTENT; engine.CONTENT = v.parent
+    try:
+        assert engine.went_ahead_only(NAME, text)
+        assert engine.ask_box_warns(engine.load_asks()) == [], 'no warning that the ask must be set answered'
+        box = dict(state='done', text=text, recorded=not engine.went_ahead_only(NAME, text))
+        assert box['recorded'] is False
+        code, said = call(at(23, 30), 'close', '--ask', 'angle', NAME)
+        assert code != 0 and engine.load_asks()[0]['status'] == 'open', said
+        code, said = call(at(23, 40), 'record', NAME, '--box', 'said yes', '--words', 'Angle two', '--source', 'chat, 30 Dec 2026 23:35 ET', '--ask', 'angle')
+        assert code == 0 and engine.load_asks()[0]['status'] == 'answered', said
+        assert not engine.went_ahead_only(NAME, ticked(v)[0][6:]), 'his own answer is on the box now'
+    finally: engine.CONTENT = keep
+
+
+def test_two_timed_asks_and_a_box_day_that_is_not_the_asks_are_refused():
+    v = film(); ask(v, at(22, 20))
+    one = engine.ASKS.read_text(); engine.ASKS.write_text(one + one.replace('id: "angle"', 'id: "angle2"')); commit(v, at(22, 20))
+    refused(v, at(23, 50), 'two asks time this box')
+    v = film(); ask(v, at(22, 20))
+    p = v / 'status.md'; p.write_text(p.read_text().replace('(asked 30 Dec 2026)', '(asked 29 Dec 2026)'))
+    refused(v, at(23, 50), 'the box says another day than the ask')
+
+
+def test_an_answer_already_in_the_ledger_stops_it():
+    v = film(); ask(v, at(22, 20))
+    approve.ledger_add('30 Dec 2026', NAME, BOX.replace('**', '')[:90], 'Angle two', 'chat', 'yes')
+    refused(v, at(23, 50), 'he already answered')
+
+
 def test_five_videos_in_work():
     assert json.loads((ROOT / 'ops/engine.json').read_text())['wip_limit'] == 5
 
