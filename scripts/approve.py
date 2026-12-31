@@ -19,10 +19,6 @@ his word reaches a status page:
   A box that says "Albert decides" (the rounds box, "at most 3 rounds, then Albert decides") can be asked and recorded like a box marked **Albert**: yes = he accepts the work as it
       stands (box ticked, no further round without a later word); no = rework, exactly ONE more round of each kind. The tool writes the rounds scored at that moment
       beside the row in memory/APPROVALS.md ("[rounds when recorded: cold=7 viewer=4]"). A word typed by hand on a page counts for nothing (`check` fails it).
-  python3 scripts/approve.py answer <ask-id> --words "<Albert's exact words>" --date "30 Dec 2026" --source "<where and when>" --means yes|no|other
-      (30 Dec 2026) what he said to an ask tied to NO box. You say what the words mean; the words themselves are always stored. yes or no closes the ask;
-      other (not yet, a question back, ...) keeps them on the ask, which stays open. An ask that names a box or a status page anywhere is refused, with
-      the `record` command to use. Writes ops/asks.yaml only.
   python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>" [--ask <id>]
       marks that box "(asked <date>)" (an older question on it is replaced, never two open) and prints the exact message to send Albert: one box, one question,
       one phone screen. --ask <id> (28 Dec 2026, INBOX i030) also writes that day as `asked` on the open ask in ops/asks.yaml (same checks as `record --ask`). Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
@@ -54,7 +50,7 @@ his word reaches a status page:
   python3 scripts/approve.py --help
 
 Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
-import datetime, hashlib, json, os, pathlib, re, shlex, sys
+import datetime, hashlib, os, pathlib, re, sys
 DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -246,8 +242,7 @@ def close_ask(e, ask_id, words, d, video, source=None):
         if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
         if inside and re.match(r'  (answer|answered|answer_source):', ln): continue          # an older answer is replaced, never two
         if inside and re.match(r'  status:', ln):
-            q = lambda t: json.dumps(t.replace('"', "'"), ensure_ascii=False)      # a backslash or a control character cannot break the file
-            out += ['  status: "answered"', f'  answer: {q(words)}', f'  answered: "{clock.today().isoformat()}"', f'  answer_source: {q(source or f"memory/APPROVALS.md, {d}, {video}")}']; done = True; continue
+            out += ['  status: "answered"', f'  answer: "{words.replace(chr(34), chr(39))}"', f'  answered: "{clock.today().isoformat()}"', f'  answer_source: "{source or f"memory/APPROVALS.md, {d}, {video}"}"']; done = True; continue
         out.append(ln)
     if not done: die(f'--ask {ask_id}: no status line found in ops/asks.yaml')
     path.write_text('\n'.join(out)); print(f'ask {ask_id}: set to answered in ops/asks.yaml')
@@ -369,67 +364,6 @@ def close(a):
                 d = f"{w[0].day} {MONTHS[w[0].month - 1]} {w[0].year}"
                 close_ask(e, ask['id'], w[1], d, folder.name); return 0
     die(f"no ticked box of {folder.name} holding \"{ask['covers'][:40]}\" carries his word that memory/APPROVALS.md also holds; nothing was changed. Ask him, then `record --ask {ask['id']}`.")
-
-
-BOX_WORDS = re.compile(r'status\.md|\bstatus (page|section|box)|\bbox(es)?\b', re.I)
-
-
-def box_ties(ask):
-    """-> where ask `ask` is tied to a box on a video's status page: a box or covers field, a field that speaks of a box or a status page, or a
-    checkbox on a status page that names the ask (a note that only mentions it is not a box). [] = none found."""
-    ties = [f'its {k} field' for k, v in ask.items() if k not in ('answer', 'heard', 'heard_source') and isinstance(v, str) and v and (k in ('box', 'covers') or BOX_WORDS.search(v))]
-    name = re.compile(rf'(?m)^[ \t]*- \[.\][^\n]*(?<![\w-]){re.escape(ask["id"])}(?![\w-])')
-    return ties + [f'{p.parent.name}/status.md names it' for p in sorted((ROOT / 'content').glob('*/status.md')) if name.search(p.read_text(errors='replace'))]
-
-
-def answer_ask(a):
-    """`approve.py answer`: what Albert said to an ask that is tied to NO box (30 Dec 2026, P125). No tool can judge from words whether a sentence
-    is an answer, so the one recording says what they mean (--means): yes or no closes the ask; other (a deferral, a question back, anything else)
-    keeps the words on the ask and leaves it open. It writes ops/asks.yaml only: no status page, no ledger, no box."""
-    opt, pos = parse(a, ('--words', '--date', '--source', '--means'))
-    usage = 'usage: approve.py answer <ask-id> --words "<his exact words>" --date "30 Dec 2026" --source "<where and when he said it>" --means yes|no|other'
-    if len(pos) != 1 or not all(opt.get(k, '').strip() for k in ('words', 'date', 'source', 'means')): die(usage)
-    means = opt['means'].strip()
-    if means not in ('yes', 'no', 'other'): die('--means is yes, no or other: what his words mean. ' + usage)
-    words = squash(opt['words']); d = opt['date'].strip(); source = squash(opt['source'])
-    if not re.search(r'[^\W\d_]', words): die('write what he said, exactly: those words hold no letter')
-    if len(re.findall(r'\w', source)) < 6: die('--source is required: where and when he said it (for example "chat, 30 Dec 2026 09:40 ET")')
-    m = re.fullmatch(r'(\d{1,2}) ' + MON + r' (\d{4})', d)
-    if not m: die('--date is like "30 Dec 2026"')
-    try: day = clock.today().replace(year=int(m.group(3)), month=MONTHS.index(m.group(2)) + 1, day=int(m.group(1)))
-    except ValueError: die(f'{d} is not a real date')
-    if day > clock.today(): die(f'{d} is in the future (today is {clock.day_text()}): his word cannot be dated ahead')
-    e = eng(); ask = next((x for x in e.load_asks() if x['id'] == pos[0]), None)
-    if ask is None: die(f"ask {pos[0]}: no such id in ops/asks.yaml; nothing was changed.")
-    if ask['status'] != 'open': die(f"ask {ask['id']} is already {ask['status']}; nothing was changed.")
-    ties = box_ties(ask)
-    if ties:
-        page = re.search(r'content/([^/\s]+)/status\.md', ask.get('source', ''))
-        folder = ask.get('video') or (page.group(1) if page else '<folder>')
-        closes = bool(ask.get('video') and ask.get('covers'))      # only such an ask can be closed by record itself
-        flags = {'yes': '', 'no': ' --no', 'other': ' --not-yet'}[means]
-        cmd = (f'python3 scripts/approve.py record content/{folder} --box {shlex.quote(ask.get("covers") or "<words of that box>")} --words {shlex.quote(words)} '
-               f'--date {shlex.quote(d)} --source {shlex.quote(source)}{flags}' + (f' --ask {ask["id"]}' if closes else ''))
-        die(f"ask {ask['id']} is tied to a box ({'; '.join(ties[:3])}): his word goes on that box, not only here. Nothing was changed. Use:\n  {cmd}" +
-            ('' if closes else '\nThe ask names no video and covers phrase, so it stays open after that: tell the main chat.'))
-    q = lambda s: json.dumps(s.replace('\\', '/').replace('"', "'"), ensure_ascii=False)      # the engine's reader knows no escapes
-    said = f'{source} ({d})'
-    if means == 'other':
-        add = {k: (f"{ask[k]} | {v}" if ask.get(k) else v) for k, v in (('heard', words), ('heard_source', said))}
-        out = []; inside = False
-        for ln in e.ASKS.read_text().split('\n'):
-            if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask['id']
-            if inside and re.match(r'  (heard|heard_source):', ln): continue
-            if inside and re.match(r'  status:', ln): out += [f'  {k}: {q(v)}' for k, v in add.items()]
-            out.append(ln)
-        e.ASKS.write_text('\n'.join(out))
-    else:
-        close_ask(e, ask['id'], words.replace('\\', '/'), d, '-', source=said)
-        e.ASKS.write_text(re.sub(rf'(?ms)(^- id: "?{re.escape(ask["id"])}"?\n.*?^  status: "answered"\n)', rf'\1  means: "{means}"\n', e.ASKS.read_text(), count=1))
-    now = next(x for x in e.load_asks() if x['id'] == ask['id'])
-    if now['status'] != ('open' if means == 'other' else 'answered'): die('internal: ops/asks.yaml does not read back as written')
-    print(f"ask {ask['id']}: his words are kept on it and it stays open (--means other)" if means == 'other' else f"ask {ask['id']}: closed, he means {means}")
-    return 0
 
 
 STOPS = ('approval-without-words', 'month-budget', 'video-budget', 'wip-limit')
@@ -656,7 +590,6 @@ def record_topic(a):
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
     if a[0] == 'close': return close(a[1:])
-    if a[0] == 'answer': return answer_ask(a[1:])
     if a[0] == 'raise': return raise_ask(a[1:])
     if a[0] == 'topic-message': return topic_message(a[1:])
     if a[0] == 'record-topic': return record_topic(a[1:])
@@ -664,7 +597,7 @@ def main(a):
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
-    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, answer, check, close, raise, list. See: python3 scripts/approve.py --help')
+    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, check, close, raise, list. See: python3 scripts/approve.py --help')
 
 
 if __name__ == '__main__':
