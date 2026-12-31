@@ -1,0 +1,6 @@
+# Proposed "says" for claims.yaml, script draft 6 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies these.
+# Only the one changed sentence (line 50). The list is the row's WHOLE new says. No new rows. used_in becomes "script" for c293.
+# c236 keeps says [] : it now holds a card only (THREE CUSTOMERS, NOT NAMED IN THE RELEASE). WITHDRAWN from draft 5: "It didn't name the customers behind the jump".
+says:
+  c293:
+  - On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump
