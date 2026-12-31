@@ -5,7 +5,7 @@ Filled in 30 Dec 2026 by the story-editor, with the outline and before any scrip
 **Albert's direction, his words** (`memory/APPROVALS.md`, `memory/DECISIONS.md`): "And the other video that we will do is Credo, C-R-D-O" (30 Dec 2026, 22:00 ET, naming the company). "Yes, okay, go ahead and link to Elon Musk AI company, etc. So angle 1." (22:47 ET, answering the angle ask: angle 1, Musk's xAI and a 7-metre cable, with title A leading).
 
 - **Type and blueprint:** A company story · `channel/blueprints/1-company-stories.md`, version 1. Evidence block read (30 Dec 2026): it began as 2 hit videos, grade D. The 21 Dec 2026 comparison (9 breakout, 11 ordinary videos) leaves one lead, the big-number hook (6 of 9 against 3 of 10), still grade D. Nothing in it is proven: the beats are guesses to test.
-- **Codebook words** (as in `metadata.json`): hook_type `big_number`; order `now_then_back`; ending_type `answer_callback`; 6 chapters; main turn planned at 58%.
+- **Codebook words** (as in `metadata.json`): hook_type `big_number`; order `now_then_back`; ending_type `answer_callback`; 6 chapters; main turn planned at 56%.
 - **One planned change from the blueprint:** the first spoken sentence carries the big number, by 0:03.
 - **Format:** Long, 16:9. Planned 14:58 (outline, 2,320 words).
 - **The one question it answers:** Why did Elon Musk's AI company trade light for a copper cable, and how safe is the company that sells it?
@@ -26,11 +26,11 @@ Where the outline answers them: 1 in the picture and chapter 1; 2 in chapters 3 
   - **Verdict: demand for Credo alone is tiny.** On one search scale "credo stock" reads 0.1, "nvidia explained" 12.8, "elon musk ai" 62.2. The title has to borrow Musk's audience; expect little from searches for Credo.
   - **Top rivals, with multiple of the channel's usual video:** ServeTheHome's tour of Colossus, 1,447,147 views, 9.5 times; The Tesla Space on Colossus, 1,279,259, 11.2 times; Tiff In Tech, "The Wire Problem", 614,930, 13.7 times. The best video found about Credo itself had 60,131 (Best of Us Investors). Links: `research/structure/videos.csv` and the topic study's `winners.csv`.
   - No video found by title joins Credo to xAI. That is a search, not proof that none exists.
-- **Original angle (what we add that others don't):** distance and dependence. The business was won because a row of machines shrank until copper could cross it; the same business now leans on one unnamed buyer, as it did in 2023. Told in the chief's own words against the filings.
+- **Original angle (what we add that others don't):** distance and dependence. As its seller tells it, the cable was made for a row of machines that shrank until copper could cross it; Credo now leans on one unnamed buyer, as it has leaned on others before. Told in the chief's own words against the filings.
 - **Our own data:** (1) one buyer's orders by quarter, rebuilt from four 10-Qs and a 10-K in which its letter keeps changing: about 78, 43, 159, 148, 134 and 275 million dollars (c54-c58, c45); (2) sales and profit by year from SEC EDGAR, `python3 pipeline/facts/facts.py company CRDO --out content/2026-12-30-credo-cable-elon-musk-ai`, kept in `research/data/edgar_CRDO.csv` with its manifest. Both become charts in chapter 4. May it be shown? Yes, with the filing named. Share prices: only figures printed in a company's own filing, and none is planned beyond the 2022 debut price.
 - **Our own analysis** (`kind: own` rows, shown step by step):
-  - Main sum: sales rose from 268.0 to 540.2 million dollars in a year, and of every 100 dollars of that growth about 85 came from Customer A (c38, c37, c198 to c202). Chapter 4.
-  - Its fair side, always both together: without Customer A the rest grew about 18 percent, held down by Customer D, which shrank (c49, c193); without A and D about 78 percent, which leaves out the buyer that shrank (c191). Neither is called Credo's real growth.
+  - Main sum: sales rose from 268.0 to 540.2 million dollars in a year, up 272 million: Customer A 233 more, everyone else but Customer D 87 more, Customer D 48 less. A's rise equals about 85 percent of the total, a net figure, never given without D's fall (c38, c37, c198 to c202). Chapter 4.
+  - On one card, always both together: without Customer A the rest grew about 18 percent, held down by Customer D, which shrank (c49, c193); without A and D about 78 percent, which leaves out the buyer that shrank (c191). Neither is called Credo's real growth.
   - Customer A's purchases, about 275 million dollars, beat all of Credo's sales in the same quarter a year before (c45, c46). Opening.
   - The 2023 fall, 41 percent in one quarter (c107). Chapter 3.
 - **Our own research (optional):** none. No research-lab result and no study is used.

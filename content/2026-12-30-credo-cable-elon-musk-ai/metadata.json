@@ -10,7 +10,7 @@
     "hook_type": "big_number",
     "order": "now_then_back",
     "chapters": 6,
-    "twist_pct": 58,
+    "twist_pct": 56,
     "ending_type": "answer_callback",
     "title_formula": "The [object with a number] Behind [famous person]'s AI",
     "minutes": 15,
