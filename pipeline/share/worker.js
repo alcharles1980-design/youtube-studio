@@ -155,8 +155,9 @@ async function api(request, env, url) {
   const [kind, id, name] = parts;
   if (kind !== 'v' || !ID.test(id || '') || parts.length > 3) return notFound();
   if (name === undefined) {
-    if (method !== 'DELETE') return notFound();
+    if (method !== 'DELETE' && method !== 'GET') return notFound();
     const all = await listAll(env, `v/${id}/`);
+    if (method === 'GET') return json({ names: all.map((o) => o.key.slice(`v/${id}/`.length)) });   // the uploader clears old copies
     await env.BUCKET.delete(`v/${id}/manifest.json`);   // the page goes first
     for (let i = 0; i < all.length; i += 1000) await env.BUCKET.delete(all.slice(i, i + 1000).map((o) => o.key));
     return json({ deleted: all.length });

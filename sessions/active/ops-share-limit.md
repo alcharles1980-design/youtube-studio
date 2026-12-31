@@ -6,7 +6,7 @@ Branch: ops/share-limit
 Status: building
 
 ## Next step
-- upload pipeline/share/worker.js, run share_page.py --verify, review and ship ops/share-limit
+- a fresh review of ops/share-limit, upload pipeline/share/worker.js (keep_bindings secret_text), republish the pages, --verify
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: a private download page per video
 Current task: page counts password tries itself
 Status: building
-Next step: upload pipeline/share/worker.js, run share_page.py --verify, review and ship ops/share-limit
+Next step: a fresh review of ops/share-limit, upload pipeline/share/worker.js (keep_bindings secret_text), republish the pages, --verify
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)

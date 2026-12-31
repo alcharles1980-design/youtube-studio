@@ -24,6 +24,9 @@ import client as share  # noqa: E402
 
 WORKER = 'cu-share'
 PAUSE = 1.1
+RETRY = 61              # Cloudflare's own login limit is counted over 60 s
+LOCKED = b'Wait 15 minutes'   # the words of the page's own lock (worker.js); Cloudflare's limit says otherwise
+EXTRA_NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,60}')
 LIMIT = 9_000_000_000           # stay under R2's free 10 GB-month: no spend
 ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'      # no 0/o, 1/l/i: it is typed on a phone
 CATEGORIES = {'27': 'Education', '25': 'News & Politics', '22': 'People & Blogs', '28': 'Science & Technology'}
@@ -65,7 +68,7 @@ def gather(v, film_key=None):
     title, title_b, desc = (str(meta.get(k) or '').strip() for k in ('title', 'title_b', 'description'))
     tags = meta.get('tags') if isinstance(meta.get('tags'), list) else []
     chapters = '\n'.join(f'{c.get("time")} {c.get("title")}' for c in meta.get('chapters') or [] if isinstance(c, dict))
-    hashtags = ' '.join(re.findall(r'(?<!\w)#\w+', desc))
+    hashtags = ' '.join(re.findall(r'(?<!\w)#\w+', desc.split('\n')[-1]))      # the hashtag line is the last; "the #1 company" is not one
     pin = section(up, 'Pinned comment')
     pin = pin if filled(pin) else ''
     for label, ok in (('title A (metadata.json "title")', title), ('title B (metadata.json "title_b")', title_b), ('description (metadata.json "description")', desc),
@@ -82,10 +85,15 @@ def gather(v, film_key=None):
               ('captions.srt', 'captions.srt', 'Captions (English)')]
     for extra in sorted([*v.glob('*'), *v.glob('thumbnail/*')]):      # other package images, when the packager made any
         kind = re.match(r'(end[-_ ]?screen|banner)[^/]*[.](png|jpe?g)$', extra.name, re.I)
-        if kind: wanted.append((extra.name, str(extra.relative_to(v)), 'Banner' if kind.group(1).lower() == 'banner' else 'End screen'))
+        if not kind: continue
+        rel = str(extra.relative_to(v))
+        if not EXTRA_NAME.fullmatch(extra.name) or extra.name in [w[0] for w in wanted]:      # the Worker takes plain names only, one file per name
+            missing.append(f'{rel} (rename it: letters, digits, dot, dash, underscore, at most 60; one file per name)'); continue
+        wanted.append((extra.name, rel, 'Banner' if kind.group(1).lower() == 'banner' else 'End screen'))
     for name, rel, label in wanted:
         p = v / rel
         if not p.is_file() or not p.stat().st_size: missing.append(f'{rel} (file not there)'); continue
+        if p.is_symlink() or not p.resolve().is_relative_to(v.resolve()): missing.append(f'{rel} (a link: put the file itself in the video folder)'); continue
         kind = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.srt': 'application/x-subrip'}[p.suffix.lower()]
         if name.startswith('thumbnail-'):
             if p.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n': missing.append(f'{rel} (not a PNG)'); continue
@@ -100,7 +108,8 @@ def gather(v, film_key=None):
     else:
         entry = (media.get('files') or {}).get(key)
         folder = str(media.get('folder') or '')
-        if not entry: missing.append(f'film: {key} is not in media.json')
+        if not key.endswith('.mp4'): missing.append(f'film: {key} is not an mp4')
+        elif not entry: missing.append(f'film: {key} is not in media.json')
         elif isinstance(entry, dict) and entry.get('superseded'): missing.append(f'film: {key} is marked superseded in media.json')
         elif not folder or '<' in folder or not media.get('repo_id'): missing.append('film: media.json has no "folder" and "repo_id"')
         else:   # no sha256 in media.json (an older, one-line entry): the store's own sha256 is asked at publish time
@@ -232,23 +241,37 @@ FORM = {'Content-Type': 'application/x-www-form-urlencoded'}
 
 
 def login(url, password):
-    """-> (status, cookie or '')."""
-    status, headers, _ = share.web(url + '/login', 'POST', urllib.parse.urlencode({'password': password}).encode(), FORM)
-    return status, (headers.get('set-cookie') or '').split(';')[0] if status == 303 else ''
+    """-> (status, cookie or ''). 429 means the page's own lock. Cloudflare's limit also answers 429: that one is waited out; 0 if it never ends."""
+    for _ in range(4):
+        status, headers, r = share.web(url + '/login', 'POST', urllib.parse.urlencode({'password': password}).encode(), FORM)
+        if status != 429: return status, (headers.get('set-cookie') or '').split(';')[0] if status == 303 else ''
+        if LOCKED in r.read(): return 429, ''
+        time.sleep(RETRY)
+    return 0, ''
 
 
 def lockout(cl, password):
-    """Hammer a throwaway page, so the real one is never locked. -> True when a 429 came within 11 tries and the right password was then refused."""
+    """Hammer a throwaway page, so the real one is never locked. -> True only when the page's OWN count locked it within 11 tries
+    and the right password was then refused by that lock."""
     probe = secrets.token_hex(16)
     url = f'{cl.base}/p/{probe}'
     cl.put_bytes(probe, 'manifest.json', json.dumps({'title': 'check', 'created': '', 'files': [], 'texts': []}).encode())
     try:
         for _ in range(11):
-            if login(url, 'not-the-password')[0] == 429: return login(url, password)[0] == 429
+            status = login(url, 'not-the-password')[0]
+            if status == 429: return login(url, password)[0] == 429
+            if status != 401: return False
             time.sleep(PAUSE)      # the store takes one write a second to one name: faster tries would be refused for that, not for the count
         return False
     finally:
         cl.take_down(probe)
+
+
+def page_files(url, cookie):
+    """-> {plain name: address on the page} for the files the page itself links to."""
+    status, _, r = share.web(url, headers={'Cookie': cookie})
+    links = re.findall(rb'href="/p/[a-f0-9]{32}/f/([^"]+)"', r.read()) if status == 200 else []
+    return {re.sub(r'^[a-f0-9]{12}[.]', '', n.decode()): '/f/' + n.decode() for n in links}
 
 
 def verify(url, password, film, store_repo, cl):
@@ -264,16 +287,18 @@ def verify(url, password, film, store_repo, cl):
     say(share.web(url + '/f/film.mp4')[0] == 401, 'without the password the film is refused')
     status, cookie = login(url, password)
     say(bool(cookie), f'the password opens the page (status {status})')
+    on_page = page_files(url, cookie) if cookie else {}
+    at = lambda name: url + on_page.get(name, '/f/' + name)
     if cookie:
-        status, _, r = share.web(url + '/f/upload-pack.txt', headers={'Cookie': cookie})
+        status, _, r = share.web(at('upload-pack.txt'), headers={'Cookie': cookie})
         text = r.read() if status == 200 else b''
-        status, _, r = share.web(url + '/f/pack.zip', headers={'Cookie': cookie})
+        status, _, r = share.web(at('pack.zip'), headers={'Cookie': cookie})
         try: inside = zipfile.ZipFile(io.BytesIO(r.read())).read('upload-pack.txt') if status == 200 else None
         except (zipfile.BadZipFile, KeyError): inside = None
         say(text.startswith(b'== ') and inside == text, 'the text file and the zip download, and the zip holds the same text')
     if cookie and not film: print('NOTE no film on this page')
     if cookie and film:
-        status, headers, r = share.web(url + '/f/film.mp4', headers={'Cookie': cookie})
+        status, headers, r = share.web(at('film.mp4'), headers={'Cookie': cookie})
         size = int(headers.get('content-length') or 0)
         start, want, seen, digest, middle = size // 2, 65536, 0, hashlib.sha256(), b''
         if status == 200:
@@ -283,7 +308,7 @@ def verify(url, password, film, store_repo, cl):
                 if b > a: middle += block[a:b]
                 seen += len(block)
         say(status == 200 and seen == size and digest.hexdigest() == film['sha256'], f'the film downloads whole ({seen} bytes) with the sha256 in media.json')
-        status, _, r = share.web(url + '/f/film.mp4', headers={'Cookie': cookie, 'Range': f'bytes={start}-{start + len(middle) - 1}'})
+        status, _, r = share.web(at('film.mp4'), headers={'Cookie': cookie, 'Range': f'bytes={start}-{start + len(middle) - 1}'})
         say(bool(middle) and status == 206 and r.read() == middle, 'a download resumes from the middle with the same bytes')
     say(login(url, 'not-the-password')[0] == 401, 'a wrong password is refused')
     say(lockout(cl, password), 'repeated tries are stopped (429), the right password too (tried on a throwaway page)')
@@ -302,15 +327,22 @@ def handout(folder, url, cl, page, password):
         print('share_page: already shown once for this password. To send it again: python3 scripts/share_page.py init --new-password', file=sys.stderr); return 1
     if not cl.head(page, 'manifest.json'): raise share.ShareError('there is no page for this video: publish it first')
     status, cookie = login(url, password)
-    if status == 429: raise share.ShareError('too many tries just now: wait (up to 15 minutes) and run it again')
+    if status == 429: raise share.ShareError('the page is locked by too many tries: wait 15 minutes and run it again')
+    if status == 0: raise share.ShareError("Cloudflare's login limit did not clear: wait a few minutes and run it again")
     if not cookie: raise share.ShareError(f'the Worker does not accept the password yet (status {status}): set PASSWORD_HASH (share_page.py init)')
     private_write(mark, now)
     print(f'Relay this to the owner; it is not shown again.\nLink: {url}\nPassword: {password}')
     return 0
 
 
+def stored(name, sha):
+    """The name in the bucket: new bytes get a new name, so nothing the live page lists is ever overwritten."""
+    return f'{sha[:12]}.{name}'
+
+
 def publish(folder, pack, film_path, cl, page, part=share.PART, missing=()):
-    """Upload what changed; the manifest (which makes the page) goes last. -> (files sent, files on the page)."""
+    """Upload what changed beside the live files, then the manifest (which makes the page), then clear what it no longer lists.
+    A publish that fails leaves the page as it was. -> (files sent, files on the page)."""
     text = pack_text(pack, missing).encode()
     bundle = pack_zip(pack, missing)
     items = [('film.mp4', 'Film (1080p)', film_path, 'video/mp4', pack['film']['sha256'])] if film_path else []
@@ -318,29 +350,35 @@ def publish(folder, pack, film_path, cl, page, part=share.PART, missing=()):
     items += [(n, lab, p, t, sha256(p)) for n, lab, p, t in pack['files']]
     items.append(('upload-pack.txt', 'All the text in one file', text, 'text/plain; charset=utf-8', hashlib.sha256(text).hexdigest()))
     size_of = lambda x: len(x) if isinstance(x, bytes) else x.stat().st_size
-    todo, freed = [], 0
-    for it in items:
-        old = cl.head(page, it[0])
-        if old and old['sha256'] == it[4] and old['size'] == size_of(it[2]): continue
-        todo.append(it); freed += old['size'] if old else 0
-    if cl.usage() - freed + sum(size_of(i[2]) for i in todo) > LIMIT:
+
+    def there(it):
+        got = cl.head(page, stored(it[0], it[4]))
+        return bool(got) and got['size'] == size_of(it[2]) and got['sha256'] == it[4]
+
+    todo = [it for it in items if not there(it)]
+    if cl.usage() + sum(size_of(i[2]) for i in todo) > LIMIT:
         raise share.ShareError(f'refused: the store would pass {LIMIT / 1e9:.0f} GB (free allowance 10 GB). Take down pages already uploaded to YouTube (--take-down).')
-    cl.remove(page, 'manifest.json')      # no half-new page while files change
     for name, _, data, _, sha in todo:
-        if isinstance(data, bytes): cl.put_bytes(page, name, data)
-        else: cl.put_file(page, name, data, sha, part)
-    on_page = {i[0] for i in items}
-    for name in ('film.mp4', 'thumbnail-a.png', 'thumbnail-b.png', 'captions.srt', 'upload-sheet.txt'):      # left over from an earlier page
-        if name not in on_page and cl.head(page, name): cl.remove(page, name)
-    files = []
-    for name, label, data, kind, sha in items:
-        got = cl.head(page, name)
-        if not got or got['size'] != size_of(data) or got['sha256'] != sha: raise share.ShareError(f'{name}: not stored as sent')
-        files.append({'name': name, 'label': label, 'size': got['size'], 'sha256': sha, 'type': kind, 'filename': f'{folder}-{name}', 'image': kind.startswith('image/')})
+        if isinstance(data, bytes): cl.put_bytes(page, stored(name, sha), data)
+        else: cl.put_file(page, stored(name, sha), data, sha, part)
+    for it in todo:
+        if not there(it): raise share.ShareError(f'{it[0]}: not stored as sent')
+    files = [{'name': stored(name, sha), 'label': label, 'size': size_of(data), 'sha256': sha, 'type': kind, 'filename': f'{folder}-{name}', 'image': kind.startswith('image/')}
+             for name, label, data, kind, sha in items]
     manifest = {'title': pack['title'], 'created': datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y'), 'missing': list(missing),
                 'files': files, 'texts': [{'label': a, 'text': b} for a, b in pack['texts']]}
     cl.put_bytes(page, 'manifest.json', json.dumps(manifest).encode())
+    try: clear_old(cl, page, {'manifest.json', 'tries.json', *(f['name'] for f in files)})
+    except share.ShareError as e: print(f'share_page: the page is live, but old copies were not cleared ({e}); the next publish clears them', file=sys.stderr)
     return len(todo), len(items)
+
+
+def clear_old(cl, page, keep):
+    have = cl.names(page)
+    if have is None:      # a Worker from before it could list: only the plain names older pages used
+        have = [n for n in ('film.mp4', 'pack.zip', 'thumbnail-a.png', 'thumbnail-b.png', 'captions.srt', 'upload-pack.txt', 'upload-sheet.txt') if cl.head(page, n)]
+    for name in have:
+        if name not in keep: cl.remove(page, name)
 
 
 def main(a):

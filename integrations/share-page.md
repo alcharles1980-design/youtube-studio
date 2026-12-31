@@ -5,7 +5,7 @@
   (`SHARE_PAGE_URL`, `SHARE_UPLOAD_TOKEN`, `SHARE_PAGE_PASSWORD`; never in git). The Worker holds only hashes (`PASSWORD_HASH`, `UPLOAD_TOKEN_HASH`) and `SESSION_KEY`.
 - **Base URLs:** the Worker's `workers.dev` address (kept in `share.env`, not in this public repo)
 - **Docs:** https://developers.cloudflare.com/r2/pricing/ · https://developers.cloudflare.com/workers/platform/limits/ · https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
-- **Status (30 Dec 2026):** built and tested locally; **NOT deployed**: `pipeline/share/DEPLOY.md`.
+- **Status (31 Dec 2026):** deployed (Worker `cu-share`, bucket `cu-share`); how: `pipeline/share/DEPLOY.md`.
 
 ## What we use it for
 - Albert, 30 Dec 2026 22:00 ET: "Yes, go ahead and build this": one private page per video from which someone else can download everything for upload.
@@ -49,7 +49,10 @@ Above the free storage R2 bills (USD 0.0185 a GB-month from 1 Jan 2027): take pa
 - Cloudflare's rate limit binding is approximate: per location, counts updated in the background (their docs). On the real account, 30 Dec 2026, it
   let 15 quick tries through. It is only a first filter. The guarantee is ours: each page takes 10 password tries (right or wrong) per 15 minutes,
   counted in the bucket before the password is looked at; then 429, also for the right password. Open sessions go on. It clears by itself.
-  Someone holding a link can lock that page's login for 15 minutes; they cannot get in.
+  Someone holding a link can lock that page's login for 15 minutes, again and again; they cannot get in, and open sessions go on.
+  The cure then is `--take-down` and a new upload token (a new address).
+  `--verify` uses 2 of the real page's 10 tries and `--handout` 1. It passes the lock-out line only when the page's own count locked a
+  throwaway page (where Cloudflare's limit answers first it waits a minute and goes on).
 - Passwords are checked as a plain SHA-256 because the free plan gives 10 ms of CPU: keep them long and random (`init` makes them).
 
 ## Health check
@@ -64,7 +67,7 @@ Film store still private (needs no key; 401 is right, 200 means check the datase
 ## Evidence
 - 30 Dec 2026, local only (`wrangler dev` 4.177.0, Cloudflare's runtime with a local R2, no account touched): a 95 MB test file went up in parts,
   came down whole and resumed from byte 50,000,000 with the same bytes; 416 past the end; logins refused with 429 after the limit; take-down left 404.
-- Tests: `python3 tests/test_share_page.py`. **Not yet run against the real account.**
+- Tests: `python3 tests/test_share_page.py`. Real account: see the lines above.
 
 ## Changelog
 - 2026-12-30: added

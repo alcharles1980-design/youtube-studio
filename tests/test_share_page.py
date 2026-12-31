@@ -1,6 +1,6 @@
 """The private download page (scripts/share_page.py, pipeline/share/). No Cloudflare and no internet: the Worker runs under node on 127.0.0.1
 with an in-memory store. Without node the Worker half says NOT RUN."""
-import concurrent.futures, contextlib, hashlib, zipfile, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import base64, concurrent.futures, contextlib, hashlib, re, zipfile, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/share'))
@@ -75,6 +75,27 @@ def test_pack(tmp):
     assert 'Altered or synthetic content: NOT DECIDED' in text
     chosen, _ = share_page.gather(v, film_key='renders/full-v1-upload-1080p.mp4')
     assert chosen['film']['key'] == 'renders/full-v1-upload-1080p.mp4'
+
+
+def test_names_and_sources(tmp):
+    """An extra image whose name the Worker would refuse, or a second file of one name, is named and left out: nothing is uploaded under it."""
+    v = make_video(tmp)
+    for rel in ('end screen.png', 'banner#1.png', 'endscreen-' + 'x' * 70 + '.png', 'endscreen.png', 'thumbnail/endscreen.png', 'thumbnail/banner-ok.png'): (v / rel).write_bytes(PNG)
+    pack, missing = share_page.gather(v)
+    names = [f[0] for f in pack['files']]
+    assert names.count('endscreen.png') == 1 and 'banner-ok.png' in names and len(names) == len(set(names)), names
+    assert all(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,60}', n) for n in names), names
+    for rel in ('end screen.png', 'banner#1.png', 'x' * 70, 'thumbnail/endscreen.png'): assert any(rel in m and 'rename' in m for m in missing), (rel, missing)
+    zipfile.ZipFile(io.BytesIO(share_page.pack_zip(pack, missing)))
+    # a link in the folder never publishes a file from outside it; "#1" in a sentence is not a hashtag line; a film is an mp4
+    for f in v.glob('*.png'): f.unlink()
+    (v / 'thumbnail/endscreen.png').unlink()
+    (tmp / 'outside').write_text('private'); (v / 'captions.srt').unlink(); (v / 'captions.srt').symlink_to(tmp / 'outside')
+    m = json.loads((v / 'metadata.json').read_text()); m['description'] = 'The #1 company.\n\nEducational only.'; (v / 'metadata.json').write_text(json.dumps(m))
+    pack, missing = share_page.gather(v, film_key='captions.srt')
+    assert 'captions.srt' not in [f[0] for f in pack['files']] and any('captions.srt' in x for x in missing), missing
+    assert any(x.startswith('hashtags') for x in missing), missing
+    assert pack['film'] is None and any('not an mp4' in x for x in missing), missing
 
 
 def test_client_retries(tmp):
@@ -159,11 +180,20 @@ def test_worker_end_to_end(tmp):
     shutil.copy(ROOT / 'pipeline/share/worker.js', tmp / 'worker.mjs')
     procs = []
 
-    def restart():
+    def restart(script='worker.mjs'):
         if procs: procs[-1].kill(); procs[-1].wait()
-        procs.append(subprocess.Popen([node, str(ROOT / 'tests/fixtures/share_worker_server.mjs'), (tmp / 'worker.mjs').as_uri(), str(tmp / 'r2.json')],
+        procs.append(subprocess.Popen([node, str(ROOT / 'tests/fixtures/share_worker_server.mjs'), (tmp / script).as_uri(), str(tmp / 'r2.json')],
                                       stdout=subprocess.PIPE, text=True, env={**os.environ, **hashes, 'SESSION_KEY': 'k' * 64}))
         os.environ['SHARE_PAGE_URL'] = f'http://127.0.0.1:{procs[-1].stdout.readline().strip()}'
+    def F(name):
+        """The address of a file on the page, as the page's own list has it."""
+        for key, o in json.loads((tmp / 'r2.json').read_text()):
+            if key.endswith('/manifest.json'):
+                for f in json.loads(base64.b64decode(o['data'])).get('files', []):
+                    if f['name'].split('.', 1)[1] == name: return '/f/' + f['name']
+        return '/f/' + name
+
+    old_pause, old_retry = share_page.PAUSE, getattr(share_page, 'RETRY', None)
     old_open, old_private = share.urlopen, getattr(share_page, 'hf_private', None)
     try:
         restart(); base = os.environ['SHARE_PAGE_URL']
@@ -180,7 +210,8 @@ def test_worker_end_to_end(tmp):
         secrets_ = (page, s['SHARE_UPLOAD_TOKEN'], s['SHARE_PAGE_PASSWORD'], base)
         for f in tmp.iterdir():      # nothing but share.env keeps a secret on disk
             if f.is_file() and f.name not in ('share.env', 'r2.json'): assert not any(x.encode() in f.read_bytes() for x in secrets_[:3]), f.name
-        # one command checks the live page and prints no secret; run first, on a fresh rate limit
+        # one command checks the live page and prints no secret; a short limit window, so the waits are short here
+        os.environ['LIMITER_MS'] = '1000'; share_page.PAUSE, share_page.RETRY = 0, 1.1; restart()
         share_page.hf_private = lambda repo: True
         rc, text = run(v, '--verify'); assert rc == 0 and 'FAIL' not in text and text.count('PASS') >= 6, text
         for secret in secrets_: assert secret not in text, 'verify printed a secret'
@@ -193,7 +224,16 @@ def test_worker_end_to_end(tmp):
                   {'Content-Type': 'application/x-www-form-urlencoded'})[0]
         assert st == 303, f'--verify locked the real page ({st})'
         assert len([k for k, _ in json.loads((tmp / 'r2.json').read_text()) if k.endswith('manifest.json')]) == 1, '--verify left its probe page behind'
-        os.environ.pop('LIMITER'); restart()      # the checks used up the login limit
+        # where Cloudflare's limiter does work, its own 429 must not be taken for the page's lock
+        os.environ.pop('LIMITER')
+        restart()
+        rc, text = run(v, '--verify'); assert rc == 0 and 'PASS repeated tries are stopped' in text, text
+        (tmp / 'weak.mjs').write_text((tmp / 'worker.mjs').read_text().replace('const MAX_TRIES = 10;', 'const MAX_TRIES = 100000;'))
+        restart('weak.mjs')
+        rc, text = run(v, '--verify'); assert rc == 1 and 'FAIL repeated tries are stopped' in text, text
+        os.environ.pop('LIMITER_MS'); share_page.PAUSE, share_page.RETRY = old_pause, old_retry
+        restart()      # the checks used up the login limit
+        share.Client(os.environ['SHARE_PAGE_URL'], s['SHARE_UPLOAD_TOKEN']).remove(page, 'tries.json')      # and two of the page's ten tries each
         # the link and password are shown once, only after the Worker accepts the password
         rc, text = run(v, '--handout'); assert rc == 0 and os.environ['SHARE_PAGE_URL'] + f'/p/{page}' in text and s['SHARE_PAGE_PASSWORD'] in text, text
         rc, text = run(v, '--handout'); assert rc == 1 and s['SHARE_PAGE_PASSWORD'] not in text and page not in text, text
@@ -212,8 +252,8 @@ def test_worker_end_to_end(tmp):
         for path in ('/', '/p/', '/p/x', f'/p/{page}/f/', '/api/usage', f'/api/v/{page}/manifest.json'): assert http(base + path)[0] == 404, path
         st, h, body = http(url)
         assert st == 200 and b'name="password"' in body and b'T &amp; A' not in body and 'noindex' in h['x-robots-tag'] and 'no-store' in h['cache-control']
-        assert http(url + '/f/film.mp4')[0] == 401
-        assert http(url + '/f/film.mp4', headers={'Cookie': f's_{page}=9999999999.{"0" * 64}'})[0] == 401
+        assert http(url + F('film.mp4'))[0] == 401
+        assert http(url + F('film.mp4'), headers={'Cookie': f's_{page}=9999999999.{"0" * 64}'})[0] == 401
         form = {'Content-Type': 'application/x-www-form-urlencoded'}
         clear = lambda: share.Client(os.environ['SHARE_PAGE_URL'], s['SHARE_UPLOAD_TOKEN']).remove(page, 'tries.json')      # a fresh 15 minutes
         clear()
@@ -223,19 +263,19 @@ def test_worker_end_to_end(tmp):
         c = {'Cookie': h['set-cookie'].split(';')[0]}
         st, h, body = http(url, headers=c)
         assert st == 200 and b'T &amp; A' in body and b'Line &lt;b&gt;one' in body and b'Which one?' in body and b'data-copy' in body
-        st, h, body = http(url + '/f/upload-pack.txt', headers=c)
+        st, h, body = http(url + F('upload-pack.txt'), headers=c)
         assert st == 200 and '== Title A ==' in body.decode() and v.name in h['content-disposition']
-        st, h, body = http(url + '/f/pack.zip', headers=c)
+        st, h, body = http(url + F('pack.zip'), headers=c)
         assert st == 200 and 'upload-pack.txt' in zipfile.ZipFile(io.BytesIO(body)).namelist()
-        st, h, body = http(url + '/f/film.mp4', headers=c)
+        st, h, body = http(url + F('film.mp4'), headers=c)
         assert st == 200 and body == FILM and h['accept-ranges'] == 'bytes' and 'attachment' in h['content-disposition'] and v.name in h['content-disposition']
         etag = h['etag']
         for rng, want, cr in (('bytes=10-19', FILM[10:20], 'bytes 10-19'), ('bytes=1023000-', FILM[1023000:], 'bytes 1023000-1023999'), ('bytes=-5', FILM[-5:], 'bytes 1023995-1023999')):
-            st, h, body = http(url + '/f/film.mp4', headers={**c, 'Range': rng, 'If-Range': etag})
+            st, h, body = http(url + F('film.mp4'), headers={**c, 'Range': rng, 'If-Range': etag})
             assert st == 206 and body == want and h['content-range'] == cr + '/1024000', (rng, st, h)
-        assert http(url + '/f/film.mp4', headers={**c, 'Range': 'bytes=2000000-'})[0] == 416
-        assert http(url + '/f/film.mp4', headers={**c, 'Range': 'bytes=0-1', 'If-Range': '"old"'})[0] == 200
-        assert http(url + '/f/thumbnail-b.png', headers=c)[2] == PNG
+        assert http(url + F('film.mp4'), headers={**c, 'Range': 'bytes=2000000-'})[0] == 416
+        assert http(url + F('film.mp4'), headers={**c, 'Range': 'bytes=0-1', 'If-Range': '"old"'})[0] == 200
+        assert http(url + F('thumbnail-b.png'), headers=c)[2] == PNG
         assert http(url + '/f/manifest.json', headers=c)[0] == 404
         # the sixth try in a minute is refused, even with the right password (two used above)
         codes = [http(url + '/login', 'POST', b'password=wrong', form)[0] for _ in range(4)]
@@ -258,6 +298,32 @@ def test_worker_end_to_end(tmp):
         with concurrent.futures.ThreadPoolExecutor(30) as pool:
             codes = list(pool.map(lambda _: http(url + '/login', 'POST', b'password=wrong', form)[0], range(30)))
         assert 1 <= codes.count(401) <= 10 and set(codes) == {401, 429}, codes
+        os.environ['FAIL_TRIES'] = '1'; restart(); base = os.environ['SHARE_PAGE_URL']; url = f'{base}/p/{page}'
+        assert http(url + '/login', 'POST', right, form)[0] == 429, 'a store that cannot count must refuse'
+        os.environ.pop('FAIL_TRIES'); restart(); base = os.environ['SHARE_PAGE_URL']; url = f'{base}/p/{page}'
+        owner = share.Client(base, s['SHARE_UPLOAD_TOKEN'])
+        stored = lambda: sorted(k.split('/', 2)[2] for k, _ in json.loads((tmp / 'r2.json').read_text()) if k.startswith(f'v/{page}/'))
+        owner.remove(page, 'tries.json')
+        c2 = {'Cookie': http(url + '/login', 'POST', right, form)[1]['set-cookie'].split(';')[0]}
+        live, was = F('thumbnail-b.png'), stored()
+        (v / 'thumbnail/thumbnail-b.png').write_bytes(PNG + b'new'); (v / 'captions.srt').write_text('2\n')
+        real_put = share.Client.put_bytes
+
+        def broken(self, pg, name, data):
+            if name.endswith('upload-pack.txt') or name.endswith('captions.srt'): raise share.ShareError('the line dropped')
+            return real_put(self, pg, name, data)
+
+        share.Client.put_bytes = broken
+        try: rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 1, text
+        finally: share.Client.put_bytes = real_put
+        assert F('thumbnail-b.png') == live and http(url + live, headers=c2)[2] == PNG and http(url, headers=c2)[0] == 200, 'a failed publish changed the live page'
+        assert all(k in stored() for k in was)
+        rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 0, text
+        assert http(url + F('thumbnail-b.png'), headers=c2)[2] == PNG + b'new'
+        kept = [k for k in stored() if k not in ('manifest.json', 'tries.json')]
+        assert live[3:] not in kept and len(kept) == len({k.split('.', 1)[1] for k in kept}), kept      # no old copy is left behind
+        (v / 'thumbnail/thumbnail-b.png').write_bytes(PNG); (v / 'captions.srt').write_text('1\n')
+        rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 0, text
         # a link that leads to no page never says whether a password is right, and writes nothing
         ghost = 'ab' * 16
         assert http(f'{base}/p/{ghost}/login', 'POST', right, form)[0] == 401
@@ -282,20 +348,20 @@ def test_worker_end_to_end(tmp):
         c = {'Cookie': http(url + '/login', 'POST', urllib.parse.urlencode({'password': s['SHARE_PAGE_PASSWORD']}).encode(), form)[1]['set-cookie'].split(';')[0]}
         body = http(url, headers=c)[2].decode()
         assert 'Missing from this pack' in body and body.index('Missing from this pack') < body.index('<h2>Film')
-        assert http(url + '/f/captions.srt', headers=c)[0] == 404 and http(url + '/f/upload-pack.txt', headers=c)[2].startswith(b'== MISSING')
+        assert http(url + F('captions.srt'), headers=c)[0] == 404 and http(url + F('upload-pack.txt'), headers=c)[2].startswith(b'== MISSING')
         rc, text = run(v, '--verify', '--allow-incomplete'); assert rc == 0, text
         rc, text = run(v, '--take-down'); assert rc == 0, text
-        assert http(url, headers=c)[0] == 404 and http(url + '/f/film.mp4', headers=c)[0] == 404
+        assert http(url, headers=c)[0] == 404 and http(url + F('film.mp4'), headers=c)[0] == 404
         (tmp / 'film.mp4').write_bytes(b'other'); (v / 'captions.srt').write_text('1\n')
         rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 1 and 'sha256 differs' in text, text
     finally:
-        share.urlopen = old_open; share_page.hf_private = old_private
+        share.urlopen = old_open; share_page.hf_private = old_private; share_page.PAUSE, share_page.RETRY = old_pause, old_retry
         for p in procs: p.kill(); p.wait()
 
 
 if __name__ == '__main__':
     saved = dict(os.environ)
-    for t in (test_package, test_pack, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end):
+    for t in (test_package, test_pack, test_names_and_sources, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end):
         with tempfile.TemporaryDirectory() as d:
             os.environ.clear(); os.environ.update(saved)
             for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'): os.environ.pop(k, None)

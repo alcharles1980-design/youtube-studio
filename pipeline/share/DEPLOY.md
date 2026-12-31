@@ -31,7 +31,7 @@ What passes through the connector are SHA-256 hashes of long random values, whic
 5. Check: `curl -s -A capital-unwrapped-share/1.0 https://cu-share.S.workers.dev/health` answers `{"ok":true}` (503 = a binding or secret is missing).
 6. First real page, in a workspace with the Hugging Face token and about 400 MB free:
    `python3 scripts/share_page.py content/2026-12-17-spacex-filings-story`, then the same with `--verify`. It logs in itself, downloads and
-   resumes the film, locks a throwaway page with wrong passwords and checks that the Hugging Face film store is private; it prints PASS/FAIL lines only.
+   resumes the film, locks a throwaway page with wrong passwords (this can take a few minutes where Cloudflare's limit answers first) and checks that the Hugging Face film store is private; it prints PASS/FAIL lines only.
    Paste those lines into the card.
 7. Only for a video Albert approved, and a minute after `--verify` (Cloudflare's login limit): the same command with `--handout`, run by the main chat,
    prints the link and password once. Relay it to him; write it in no file.
