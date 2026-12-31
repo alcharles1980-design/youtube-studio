@@ -132,10 +132,10 @@
     },
     {
       "folder": "2026-12-30-larry-ellison-oracle-sam-altman",
-      "stage": "1. Topic and research (gate 1)",
+      "stage": "3. Script (gates 2-3)",
       "who": "agent",
       "held": false,
-      "next": "RECORD: python3 scripts/approve.py record-topic content/2026-12-30-larry-ellison-oracle-sam-altman --box topic",
+      "next": "Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2) (31 Dec 2026, showrunner helper: OPEN. Script is written from outline revision 2, and 300 billi...",
       "command": "python3 scripts/engine.py next"
     }
   ],

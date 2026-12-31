@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [Larry Ellison: From Near Bankruptcy to a $300 Billion Bet](2026-12-30-larry-ellison-oracle-sam-altman/) | 1. Topic and research (gate 1) | RECORD: python3 scripts/approve.py record-topic content/2026-12-30-larry-ellison-oracle-sam-altman --box topic | showrunner | 29 / 130 / 0 |
+| [Larry Ellison: From Near Bankruptcy to a $300 Billion Bet](2026-12-30-larry-ellison-oracle-sam-altman/) | 3. Script (gates 2-3) | Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2) (31 Dec ... | scriptwriter | 30 / 129 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -102,6 +102,9 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
 - Which topic starts next? The launch order says #16: How Bernie Madoff Stole $65 Billion, Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
+
+## Ticked from your topic messages (tell us if one is not yours)
+- 2026-12-30-larry-ellison-oracle-sam-altman: "Albert said yes to the topic, title A and the angle" ticked 30 Dec 2026 from your topic message "Yes, okay, go ahead with angle 1. Fine with that. But we also need to put it in the title too. It says life story or whatever." (chat, 30 Dec 2026 22:49 ET, answering the angle ask (angle 1 = Ellison bets on Sam Altman and OpenAI; angle 2 = Ellison's life story; title A Larry Ellison's $300 Billion Bet on Sam Altman). He chose the shortlist with Oracle and Ellison first at 22:27 ET: 'I like all of the ones that you have shortlisted, all of the 8, but let's leave Berkshire after Buffett')
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
