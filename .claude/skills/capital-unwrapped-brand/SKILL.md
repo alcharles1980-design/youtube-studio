@@ -48,14 +48,14 @@ v6 with the guard that now stops each; a new mistake gets a row there and in SCR
 | Logo | Label block: "CAPITAL" white on an ink bar, "UNWRAPPED" white and letter-spaced on a press-red bar, both Anton |
 | Icon | Ink square/circle, "C" white and "U" press red, Anton (800 x 800) |
 | Banner | Newsprint, full-width red band, logo left, "HOW MONEY REALLY WORKS" white caps on the band, the Analyst (thinking) right; all inside the 1546 x 423 safe area of 2560 x 1440 |
-| Thumbnail | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
+| Thumbnail (until 30 Dec 2026; now `channel/PACKAGING.md` section 2) | Layout 6, highlighter bar: white page, short lead line in Anton caps, key words large on a yellow bar, one Analyst face on the right, small label logo bottom-left. 1280 x 720. Lead ~3 words, key ~2-3 words |
 | Character | **The Analyst, D1**: black curly hair, round glasses, red crew-neck sweater (#C8322A), white collar, no tie, skin #F0D2B4, ink outlines, flat colour, no shading |
 | Faces (numbered) | 01 calm, 02 excited, 03 laughing, 04 wink, 05 smug, 06 money eyes, 07 thinking, 08 confused, 09 skeptical, 10 bored, 11 worried, 12 sad, 13 shocked, 14 terrified, 15 angry |
 | Voice | **Chatterbox "voice D"** (from 12 Dec 2026, Albert): Chatterbox (MIT) conditioned on our own Kokoro am_fenrir clip, exaggeration 0.65, cfg 0.35 (was 0.45 / 0.4; the punchy-but-flowing rule in `channel/RULES.md`), four takes a line picked by pick_takes.py, run on a rented T4 (~$1.40 a video, four one-take jobs); repo `pipeline/voice/`. Fallback: Kokoro v1.0, voice **am_fenrir**, speed **0.9** (free, open source, CPU). ElevenLabs was priced (~$3-4 a long video, Pro $99/month at 2-3 a week) and not chosen |
 
 Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him to look like a real person or
 another channel's mascot; real people are drawn simply in our ink style and labelled, never shown in photos (R6;
-thumbnail B is a drawn caricature of the real founder or victim, `channel/STYLE.md`); every number on screen is sourced or labelled
+on thumbnails: `channel/PACKAGING.md` section 2); every number on screen is sourced or labelled
 "example"; no investment advice anywhere.
 
 ## 2. Make things (scripts in `scripts/`)
@@ -63,8 +63,9 @@ thumbnail B is a drawn caricature of the real founder or victim, `channel/STYLE.
 Setup once: `pip install --break-system-packages playwright kokoro-onnx soundfile && python -m playwright install chromium`;
 ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 
-- Thumbnail A (layout 6): `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
-  Thumbnail B (drawn scene, a caricature of the real person, never a photo): `pipeline/thumbnail/thumb_b.py` in the repo.
+- **Video thumbnails since 30 Dec 2026: the film's own realistic look, `channel/PACKAGING.md` section 2.** The two makers below draw the old look and are history for videos.
+- Old look, thumbnail A (layout 6): `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
+  Old look, thumbnail B (drawn scene, a caricature of the real person, never a photo): `pipeline/thumbnail/thumb_b.py` in the repo.
   Every video gets both for YouTube's A/B test; the whole packaging process is `channel/PACKAGING.md`.
   Look at the PNG before sending: long key words wrap to two lines and shrink; keep them short.
 - Whole kit (icon-800, banner-2560x1440, watermark-150, three logo files): `python scripts/brand.py kit OUTDIR`.
