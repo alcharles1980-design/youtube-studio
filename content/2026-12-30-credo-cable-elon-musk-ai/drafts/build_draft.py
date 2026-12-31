@@ -1,5 +1,5 @@
-"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 2; draft 1's version is in git, commit e5340e1f).
-usage: python3 drafts/build_draft.py   (from the video folder) writes script.md, drafts/script_draft2.md, drafts/says_proposed_draft2.yaml
+"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 3; draft 2's version is in git, commit 3462d956).
+usage: python3 drafts/build_draft.py   (from the video folder) writes script.md, drafts/script_draft3.md, drafts/says_proposed_draft3.yaml
 Each spoken sentence carries the ledger rows it rests on; "" = narration, a question or our own opinion."""
 import yaml, pathlib, textwrap
 V = pathlib.Path(__file__).resolve().parents[1]
@@ -11,13 +11,12 @@ NOPIC = 'No drawn person (R6).'
 sec('Hook')
 p(f'Number scene: a counter climbs to $275 MILLION, tag ONE CUSTOMER, THREE MONTHS TO 31 OCTOBER 2026, stamp OUR SUM: 51% OF $540.2M; beside it, to the same scale, a slightly smaller bar, ALL OF CREDO, SAME THREE MONTHS OF 2025: $268.0M; MEANS line on screen: "MEANS: ONE BUYER OUTGREW THE WHOLE COMPANY OF A YEAR BEFORE". Source: Credo Form 10-Q, 2 Dec 2026; our sum.',
   ("One customer bought about 275 million dollars' worth from a company called Credo in the three months to October 2026, by our sum.", 'c45'),
-  ("That's half of everything Credo sold, and more than the whole company sold in the same months a year before.", 'c26 c46'))
+  ("That's half of everything Credo sold, and more than its total in the same months a year before.", 'c26 c46'))
 p('The filing\'s customer table, the line CUSTOMER A 51% lit, the name space blank; then a telephone on a long table, tag CALL WITH INVESTORS, 1 DECEMBER 2026, small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the two papers slide together with the stamp OUR READING. '+NOPIC+' Source: Credo Form 10-Q, 2 Dec 2026; transcripts of the 1 Dec 2026 call.',
   ('Its filing says only Customer A.', 'c26 c28'),
   ("But by transcripts of a December 2026 call, its chief, Bill Brennan, said the customer that surged was xAI, Elon Musk's AI company.", 'c04'),
-  ('Joining the two is our reading.', ''))
-p('A dark row of machines joined by glowing links; one link goes out, then another, tag BY HIS ACCOUNT; then the question card over two cables, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER? Source: Goldman Sachs conference transcript, 10 Sep 2026.',
-  ("xAI's machines, he says, kept losing touch.", 'c16 c17'),
+  ('Joining them is our reading.', ''))
+p('The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?',
   ("So why did Musk's AI company trade links made of light for a copper cable, and how safe is the company that sells it?", ''))
 p('The two cables again; the plain one is picked out, stamp TOLD BY THE SELLER; under it a small list: THE SWITCH, THE REASON.',
   ('Most of that story comes from the man who sells the cable, the reason for the switch included, so weigh it that way.', ''))
@@ -106,7 +105,7 @@ p('A line from 2018 to 2024, tag SIX YEARS, OUR SUM; then a trading screen, NASD
   ("As Brennan told a conference later, they'd hardly been talking about AI.", 'c99'))
 
 sec('Chapter 3: Fifty-two percent')
-p('Chapter card 3, FIFTY-TWO PERCENT; his words over a bright warehouse of boxed cables, "WE WILL ACHIEVE AT LEAST $200 MILLION IN REVENUE", BILL BRENNAN, RESULTS RELEASE, 30 NOVEMBER 2022 (c208); then one box grows until it fills half the floor, tag ONE CUSTOMER: 52%, THREE MONTHS TO 28 JANUARY 2023, small print CREDO DID NOT SAY WHO. '+NOPIC+' Source: Credo release, 30 Nov 2022; Form 10-Q, 2 Mar 2023.',
+p('Chapter card 3, FIFTY-TWO PERCENT; his words over a bright warehouse of boxed cables, "WE CONTINUE TO EXPECT WE WILL ACHIEVE AT LEAST $200 MILLION IN REVENUE", BILL BRENNAN, RESULTS RELEASE, 30 NOVEMBER 2022 (c208); then one box grows until it fills half the floor, tag ONE CUSTOMER: 52%, THREE MONTHS TO 28 JANUARY 2023, small print CREDO DID NOT SAY WHO. '+NOPIC+' Source: Credo release, 30 Nov 2022; Form 10-Q, 2 Mar 2023.',
   ('What Brennan did have to talk about, that first year on the stock market, was a big number.', 'c208'),
   ('In November 2022, he wrote that for the financial year "we continue to expect we will achieve at least $200 million in revenue".', 'c208'),
   ("But a lot was resting on one buyer.", ''),
@@ -131,7 +130,7 @@ p('The short sales bar in front, and behind it a vast data hall lighting up row 
   ('And he went straight on to say where he thought it was going: "Compute is now facing a new horizon – generative AI."', 'c113'))
 
 sec('Chapter 4: One buyer')
-p('Chapter card 4, ONE BUYER; his words, "OUR GROWTH WILL BE LED BY MULTIPLE CUSTOMERS", BILL BRENNAN, RESULTS RELEASE, 24 AUGUST 2023 (c209), over many small doors opening. '+NOPIC+' Source: Credo release, 24 Aug 2023.',
+p('Chapter card 4, ONE BUYER; his words, "WE BELIEVE OUR GROWTH WILL BE LED BY MULTIPLE CUSTOMERS", BILL BRENNAN, RESULTS RELEASE, 24 AUGUST 2023 (c209), over many small doors opening. '+NOPIC+' Source: Credo release, 24 Aug 2023.',
   ('That wave came, and Brennan had put in writing how he thought Credo would ride it.', 'c209'),
   ('In August 2023, the summer after his biggest customer cut back, he wrote: "We believe our growth will be led by multiple customers".', 'c209 c101'))
 p('A results release, 2 DECEMBER 2024, his words lifted off it, "EVEN GREATER DEMAND THAN INITIALLY PROJECTED", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: "MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS". '+NOPIC+' Source: Credo release, 2 Dec 2024; SEC EDGAR company facts, CRDO; our sum.',
@@ -148,16 +147,16 @@ p('Three bars that add up to the whole rise of $272M: CUSTOMER A +$233M, EVERYON
   ("So its extra orders come to about 85 percent of the whole rise.", 'c202'),
   ('The rest of the buyers, taken together, grew too.', 'c201'),
   ('But Customer D, the biggest one of that earlier quarter, shrank, and cancelled out part of the rise.', 'c200 c185'))
-p('One buyer\'s six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: ITS SMALLEST OF THE SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT A, UP ABOUT 18%; WITHOUT A AND D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: "MEANS: THIS BUYER\'S ORDERS SWING". Source: Credo Forms 10-Q, 2025 and 2026; Form 10-K, 15 Jun 2026; our sums.',
+p('One buyer\'s latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT A, UP ABOUT 18%; WITHOUT A AND D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: "MEANS: THIS BUYER\'S ORDERS SWING". Source: Credo Forms 10-Q, 2025 and 2026; Form 10-K, 15 Jun 2026; our sums.',
   ("That jump looks as big as it could, though.", 'c55'),
-  ("The quarter it starts from was Customer A's smallest of the six we can trace, at about 43 million dollars.", 'c55'),
+  ("The quarter it starts from was the smallest of Customer A's latest six, at about 43 million dollars.", 'c55'),
   ("Credo's filings change the letters each time, so the matching is ours.", 'c28'),
   ('By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled.', 'c54 c55 c56 c57 c58 c45'))
 p('A year bar, YEAR TO MAY 2025, with 63% filled; a name plate slides under it, CUSTOMER D, OUR MATCHING; beside it an empty plate, THE CUSTOMER OF 2023?, stamp THE FILINGS WE READ DO NOT SAY; small card TOP TEN CUSTOMERS: ABOUT 90% OF SALES, YEAR TO MAY 2026 (c169). Source: Credo Forms 10-K for the years to 3 May 2025 and 2 May 2026; Forms 10-Q for the quarters to 2 Nov 2024, 1 Nov 2025 and 31 Oct 2026; our matching.',
   ('And Credo has leaned harder than this.', ''),
   ('In the year to May 2025, one customer made up 63 percent of its sales, nearly two dollars in every three.', 'c231 c242'),
-  ("By our matching, it was Customer D, the one that has since shrunk.", 'c231 c243 c244'),
-  ("When it did, there was a Customer A to more than make up for it.", 'c199 c200'),
+  ("By our matching, it was Customer D, the same one that shrank in our comparison.", 'c231 c243 c244'),
+  ("This time, Customer A more than made up for it.", 'c199 c200'),
   ("The filings we read don't say whether D was also the customer that cut back in 2023.", 'c101'))
 p('A loading bay with one lorry leaving in a hurry and others waiting, a wall clock; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD; card FINANCE CHIEF DAN FLEMING: THREE TO FIVE CUSTOMERS ABOVE 10% (c124). '+NOPIC+' Source: transcripts of the 1 Dec 2026 call.',
   ("Brennan has an answer to that.", ''),
@@ -169,18 +168,18 @@ p('The annual report open at one lit line, "WE GENERALLY DO NOT OBTAIN LONG-TERM
   ('Brennan was talking about customers who speed up, and in February 2023, one had slowed down.', 'c123 c101'))
 
 sec('Chapter 5: The eighth metre')
-p('Chapter card 5, THE EIGHTH METRE; a tape measure beside the purple cable, 7 M marked MAXIMUM, HIS VIEW, SEPTEMBER 2025; a dial turns one notch to AT THE NEXT SPEED and two marks appear, 5 M, SEPTEMBER 2025 and 6 OR 7 M, DECEMBER 2026, stamp HIS ESTIMATES (c75, c241); small card ABOUT A MILLION CABLES SHIPPED, THREE MONTHS TO OCTOBER 2026, HE SAYS (c76). Source: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; transcript of the 1 Dec 2026 call.',
-  ("If anything slows a buyer like Customer A, the cable's reach could be the reason, because it only wins while the distance stays short.", 'c62 c74'),
+p('Chapter card 5, THE EIGHTH METRE; a tape measure beside the purple cable, 7 M marked MAXIMUM, HIS VIEW, SEPTEMBER 2025; a dial turns one notch to AT THE NEXT SPEED and two marks appear, 5 M, SEPTEMBER 2025 and ABOUT 6 M, DECEMBER 2026, stamp HIS ESTIMATES (c75, c241); small card ABOUT A MILLION CABLES SHIPPED, THREE MONTHS TO OCTOBER 2026, HE SAYS (c76). Source: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; transcript of the 1 Dec 2026 call.',
+  ("One thing that could slow a buyer like Customer A is the cable's reach, by our reading, because it only wins while the distance stays short.", 'c62 c74'),
   ('At a bank\'s conference in September 2025, Brennan thought seven metres would be the maximum.', 'c74'),
   ('At the next speed up, he said, it probably goes from seven down to five.', 'c75'),
-  ('By December 2026 he was putting it at six or seven.', 'c241'))
+  ('By December 2026 he was putting it at about six.', 'c241'))
 p('A long row of racks; the purple cable stops short of the last ones; tag ORACLE\'S ROWS, AS BRENNAN TELLS IT; then the card WHO CREDO NAMES: ORACLE, LIGHT LINKS (c148); MICROSOFT, A SWITCH CABLE (c95); TENSORWAVE, CABLES AND LIGHT (c149); REBELLIONS, AI SYSTEMS (c150); AMAZON, A RIGHT TO BUY SHARES EARNED BY BUYING, ALL USED BY MAY 2026 (c151 to c153); last line CREDO HAS NOT SAID WHO CUSTOMER A OR CUSTOMER D IS. Source: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026; Credo releases, 25 Feb and 20 May 2026.',
   ('For some, seven is already too short.', ''),
   ("Oracle came to him wanting the same cure, Brennan said at that same conference a year later.", 'c216'),
   ("But its links were longer than seven metres, and it couldn't redesign.", 'c216'),
   ('So with Oracle, Credo went to work on a steadier link of light instead.', 'c148'))
 p('Two racks a few steps apart, a thin beam of light crossing between them; tag BROADCOM, NAMED BY CREDO AS A COMPETITOR (c130); tag BETWEEN RACKS: FINE WITH LIGHT, 4 MARCH 2026, small print READ IN A TRANSCRIPT; then one card headed INSIDE THE RACK: A DIFFERENT LINK: NVIDIA\'S JENSEN HUANG, 16 MARCH 2026, COPPER STILL IMPORTANT, AND LIGHT TOO (c114, c115); MARVELL\'S MATT MURPHY, 1 DECEMBER 2026, THE MOVE TO LIGHT "IS HAPPENING NOW" (c118); BROADCOM, COPPER AS LONG AS YOU CAN (c116). '+NOPIC+' Source: transcript of Broadcom\'s 4 Mar 2026 call; Credo Form 10-K, 15 Jun 2026; NVIDIA transcript, 16 Mar 2026; Marvell transcript filed with the SEC, 2 Dec 2026.',
-  ("And even where copper does reach, not everyone insists on it.", ''),
+  ("And between racks, not everyone insists on copper.", 'c117'),
   ("On a call in March 2026, Hock Tan, who runs Broadcom, a rival on Credo's own list, said they're fine with light for linking one rack to another.", 'c117 c130'),
   ("That's the very job Credo's cable does, up to seven metres.", 'c62'))
 p('A second cable, plain grey, unrolls beside the purple one and runs past it to 12 M, tag MARVELL, 8 DECEMBER 2026: UP TO 12 METRES, small print A MAKER\'S CLAIM, WITH AN OPTIONAL FEATURE, 800G; stamp SAMPLES ONLY; small card PATENT AGREEMENT BETWEEN THE TWO, ANNOUNCED 17 NOVEMBER 2026, TERMS CONFIDENTIAL, NO FINDING AGAINST EITHER (c129). Source: Marvell release, 8 Dec 2026; Credo release, 17 Nov 2026.',
@@ -248,7 +247,7 @@ p('First picture, for the first two sentences: the hook\'s purple cable on the f
   ("If you ran Credo, what would worry you more, one buyer or one more metre?", ''))
 
 def sources(says_rows, led):
-    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft2.yaml.', '']
+    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft3.yaml.', '']
     for t, ps in S:
         out.append(f'- **{t}**')
         for _, ss in ps:
@@ -265,32 +264,20 @@ def sources(says_rows, led):
 if __name__ == '__main__':
     led = {c['id']: c for c in yaml.safe_load(open(V/'claims.yaml'))['claims']}
     old = {i: c.get('says') or [] for i, c in led.items()}
-    says = {}
-    for _, ps in S:
-        for _, ss in ps:
-            for s, r in ss:
-                for i in r.split(): says.setdefault(i, []).append(s.rstrip('.'))
-    import sys, re; sys.path.insert(0, str(V.parents[1]/'pipeline/qa'))
-    from contract_check import spoken_values
-    for i, ss in says.items():      # a row whose value is not spoken, in a sentence with another number: only the words that hold no number
-        v = led.get(i, {}).get('value')
-        if v is None: continue
-        ok = lambda x: any(abs(y - v) <= .06 * abs(v) for y in spoken_values(x))
-        if any(ok(x) for x in ss) or not any(spoken_values(x) for x in ss): continue
-        cut = lambda x: max(re.split(r'[^,.;"]*\d[^,.;"]*(?:[,.;"]|$)', x), key=lambda y: len(y.split())).strip(' ,.;"') if spoken_values(x) else x
-        says[i] = [c for c in map(cut, ss) if len(c.split()) > 2]
-        print('no number spoken for', i, '->', says[i])
-    says = {i: x for i, x in says.items() if x}
-    dropped = [i for i, x in old.items() if x and i not in says]
-    says.update({i: [] for i in dropped})      # spoken in draft 1, not in draft 2
-    print('rows no longer spoken:', dropped)
-    head = '''# Proposed "says" for claims.yaml, script draft 2 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
-# Each list REPLACES that row's says. An empty list: the row was spoken in draft 1 and is not spoken in draft 2 (used_in back to [outline], or [card] where a picture note names it).
-# Newly spoken rows: used_in [outline] becomes [script]. No new rows are proposed: every row used is in the ledger.
+    script = ' '.join(s for _, ps in S for _, ss in ps for s, _ in ss)
+    prev = (V/'drafts/script_draft2.md').read_text().split('## Sources')[0]
+    says = {}       # only rows a changed sentence touches: the ledger's says that are still spoken, plus the new sentences
+    for i, c in led.items():
+        keep = [x for x in c.get('says') or [] if x in script]
+        new = [s.rstrip('.') for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and s not in prev]
+        keep = [x for x in keep if not any(x in n for n in new)]
+        if new or len(keep) != len(c.get('says') or []): says[i] = keep + new
+    head = '''# Proposed "says" for claims.yaml, script draft 3 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
 # Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
 '''
-    (V/'drafts/says_proposed_draft2.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
-    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 2 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
+    (V/'drafts/says_proposed_draft3.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
+    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 3 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
     n = 0
     for t, ps in S:
         body.append('## ' + t); w = 0
@@ -298,4 +285,4 @@ if __name__ == '__main__':
             sp = ' '.join(s for s, _ in ss); w += len(sp.split()); body.append(f'[{note}] {sp}')
         body.append(''); n += w; print(f'{w:5} {n:5}  {t}')
     txt = '\n'.join(body) + '\n' + sources(says, led) + '\n'
-    (V/'script.md').write_text(txt); (V/'drafts/script_draft2.md').write_text(txt)
+    (V/'script.md').write_text(txt); (V/'drafts/script_draft3.md').write_text(txt)

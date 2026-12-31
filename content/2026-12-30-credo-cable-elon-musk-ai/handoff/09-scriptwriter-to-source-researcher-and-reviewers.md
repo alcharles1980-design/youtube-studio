@@ -1,0 +1,7 @@
+# Handoff: scriptwriter to source-researcher, then cold-reviewer and fact-checker (31 Dec 2026, draft 3)
+1. **Done:** draft 3 of `script.md` (= `drafts/script_draft3.md`), about 2,630 spoken words: draft 2 with handoff 08's fixes at lines 46, 47, 52 and 54 and on the cards at 35, 42, 46 and 52. The hook's question now comes after 75 words, about 29 s at 155 words a minute: one sentence cut (the failure is still told in the Promise), two shortened. Nothing else changed. Each sentence is in `drafts/changes_log.md`; `drafts/says_proposed_draft3.yaml` holds only the rows touched.
+2. **Checks run:** `contract_check.py --stage script` with the proposed says 0 FAIL (`audits/2026-12-31_contract_check_draft3_with_says.txt`); on the ledger as it stands it fails on the changed lines only, and `scripts/precheck.py` on that alone. `ai_tells` must-be-empty lists empty (`audits/2026-12-31_ai_tells_draft3.txt`); `story_check` PASS.
+3. **Open doubts:** line 46's first sentence, "That jump looks as big as it could, though", is true of the latest six quarters only; a jump measured from late 2024 would look bigger still. Kept, because handoff 08 confirmed it; the fact-checker should read it.
+4. **For the next stage:** source-researcher: apply the says, then precheck, then both reviews.
+5. **Definition of done met:** all but one: precheck cannot pass until the says are in the ledger.
+6. **Suggestion:** none (handoff 07's stands).

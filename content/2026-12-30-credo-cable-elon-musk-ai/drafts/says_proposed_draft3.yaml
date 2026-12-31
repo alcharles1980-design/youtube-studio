@@ -1,0 +1,48 @@
+# Proposed "says" for claims.yaml, script draft 3 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c16:
+  - Back then, he says, its row of machines stood in another data centre, before xAI moved into its own
+  c17:
+  - Again and again a link would let go for a moment and come straight back, which engineers call a flap
+  c26:
+  - Its filing says only Customer A
+  - Sales had doubled, and half of the new total was Customer A, the one we read as xAI
+  - One is that single buyer, which we read as xAI, though no filing names it, slowing down
+  - Then they grew, again with one very large buyer
+  - That's half of everything Credo sold, and more than its total in the same months a year before
+  c46:
+  - That's half of everything Credo sold, and more than its total in the same months a year before
+  c55:
+  - That jump looks as big as it could, though
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  - The quarter it starts from was the smallest of Customer A's latest six, at about 43 million dollars
+  c62:
+  - Between racks, the tall frames that hold the machines, Credo says it's going the other way
+  - That's the very job Credo's cable does, up to seven metres
+  - One thing that could slow a buyer like Customer A is the cable's reach, by our reading, because it only wins while the distance stays short
+  c74:
+  - At a bank's conference in September 2025, Brennan thought seven metres would be the maximum
+  - One thing that could slow a buyer like Customer A is the cable's reach, by our reading, because it only wins while the distance stays short
+  c117:
+  - On a call in March 2026, Hock Tan, who runs Broadcom, a rival on Credo's own list, said they're fine with light for linking one rack to another
+  - And between racks, not everyone insists on copper
+  c199:
+  - We took each customer's share from the filing, turned it into dollars and compared the two years
+  - In all, sales rose by about 272 million dollars, and Customer A alone bought about 233 million more than before
+  - This time, Customer A more than made up for it
+  c200:
+  - We took each customer's share from the filing, turned it into dollars and compared the two years
+  - But Customer D, the biggest one of that earlier quarter, shrank, and cancelled out part of the rise
+  - This time, Customer A more than made up for it
+  c231:
+  - In the year to May 2025, one customer made up 63 percent of its sales, nearly two dollars in every three
+  - Then they grew, again with one very large buyer
+  - By our matching, it was Customer D, the same one that shrank in our comparison
+  c241:
+  - By December 2026 he was putting it at about six
+  c243:
+  - By our matching, it was Customer D, the same one that shrank in our comparison
+  c244:
+  - By our matching, it was Customer D, the same one that shrank in our comparison

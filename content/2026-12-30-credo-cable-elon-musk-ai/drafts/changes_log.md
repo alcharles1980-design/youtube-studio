@@ -1,5 +1,17 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 3 (31 Dec 2026): draft 2 with the fixes of handoff 08 and a shorter run-up to the hook's question; nothing else. One sentence is cut ("xAI's machines, he says, kept losing touch."), 8 are new or reworded:
+- "That's half of everything Credo sold, and more than its total in the same months a year before." <- c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"; c46: our own sum, c45 / c38
+- "Joining them is our reading." <- ours or narration
+- "The quarter it starts from was the smallest of Customer A's latest six, at about 43 million dollars." <- c55: our own sum, c27 / 100 * c38
+- "By our matching, it was Customer D, the same one that shrank in our comparison." <- c231 (research/sources/credo-2026-06-15-10k-fy26-excerpt.txt): "Customer B 32 % * Customer D 33 % 63 % Customer E 19 % *"; c243 (research/sources/credo-2024-12-10q-q2fy25-customer-table.txt): "Customer E 33 % * 42 % *"; c244 (research/sources/credo-2025-12-02-10q-q2fy26-customer-table.txt): "Customer C 42 % 33 % 38 % 42 %"
+- "This time, Customer A more than made up for it." <- c199: our own sum, c45 - c55; c200: our own sum, c53 - c192
+- "One thing that could slow a buyer like Customer A is the cable's reach, by our reading, because it only wins while the distance stays short." <- c62 (research/sources/credo-2026-04-28-blog-aec-award-excerpt.txt): "AECs are the de facto standard for inter-rack connectivity and are now displacing optical rack-to-rack connections up to 7 meters."; c74 (research/sources/credo-2025-09-10-goldman-transcript-excerpt.txt): "I think 7 m is going to be the max."
+- "By December 2026 he was putting it at about six." <- c241 (research/sources/credo-2026-12-09-barclays-reach-excerpt.txt): "we're going to go beyond the 7 m or 6-m reach for 1.6T"
+- "And between racks, not everyone insists on copper." <- c117 (research/sources/broadcom-2026-03-04-q1-call-transcript-excerpt.txt): "In scaling out, we are fine with optical."
+
+Cards changed: lines 35 and 42 (his full words), 46 (LATEST SIX), 52 (ABOUT 6 M); line 8 loses the picture of the cut sentence.
+
 Draft 2 (31 Dec 2026): draft 1 with the 13 lines of handoff 06 fixed, tightened and split toward the SpaceX v7 pace. 103 of 171 spoken sentences are new or reworded. Each, with the source line it rests on ("ours or narration" = no figure, date, name or quote that needs a row).
 - "That's half of everything Credo sold, and more than the whole company sold in the same months a year before." <- c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"; c46: our own sum, c45 / c38
 - "Its filing says only Customer A." <- c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"; c28 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "the following table summarizes our revenue by customer as a percentage of total revenue based on end customer profile"
