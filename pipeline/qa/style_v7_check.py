@@ -4,20 +4,21 @@
 
   python3 pipeline/qa/style_v7_check.py content/<folder>                 one line per measure: PASS | WARN | FAIL, this video, v7
   python3 pipeline/qa/style_v7_check.py content/<folder> --work WORK     holds and transitions from the built pages (hook.html, page.html) in WORK
-  python3 pipeline/qa/style_v7_check.py content/<folder> --pace FILE     the longest still stretch and the changes a minute, from the saved output of pace_check.py --start 45
+  python3 pipeline/qa/style_v7_check.py content/<folder> --pace FILE     the still stretches and the changes a minute, from the saved output of  pace_probe.py finished VIDEO --video-dir content/<folder>
   python3 pipeline/qa/style_v7_check.py content/<folder> --numbers       only the measurements, as JSON (how channel/style_v7.json was made)
 
 Reads visuals/SCENES.yaml, visuals/shots.json (or the plan's own `shot:`), voice/lines.json and metadata.json; it writes nothing. The v7 values and
 the bands are in channel/style_v7.json, the one place they live. Each row says what its band is: RULE = an existing rule (cited), which stays in force
 whatever v7 did, so v7 itself can FAIL it; PROPOSAL = ours, not in force, awaiting Albert, drawn around v7 (so v7 passes those by construction).
-PASS = inside the band, WARN = outside it, FAIL = past the outer limit. A measure the video has no data for prints NOT MEASURED, never PASS. Holds come from the plan's own seconds unless --work is given, and
-are then compared with v7's plan seconds, like with like."""
+PASS = inside the band, WARN = outside it, FAIL = past the outer limit. A measure the video has no data for prints NOT MEASURED, never PASS. With --work every time (length, rates, holds, card times) is the
+film's own, read from the pages that were filmed; without it the times are the plan's estimates, and holds are compared with v7's plan seconds, like with like."""
 import collections, json, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TARGETS = ROOT / 'channel/style_v7.json'
 OPENING_S = 45.0
+CARD_S = 2.45      # "about 2.5 s" (SCRIPT_FLAWS P27), less the two frames a card leaves before its picture
 QUOTED = re.compile(r'["\u201c]([^"\u201c\u201d]+)["\u201d]')
 
 
@@ -36,7 +37,7 @@ def load(video):
 
 
 def film_times(work):
-    """-> [(start, seconds, transition, is a full-frame graphic)] of every picture on the video clock, from the built hook and body pages."""
+    """-> [(start, seconds, transition, is a full-frame graphic, seconds its text card is up or None)] of every picture on the video clock, from the built hook and body pages."""
     out, end = [], 0.0
     for page, meta in (('hook.html', 'hook_meta.json'), ('page.html', 'meta.json')):
         f = pathlib.Path(work) / page
@@ -47,7 +48,8 @@ def film_times(work):
         t0 = json.loads((f.parent / meta).read_text()).get('T0', 0.0) if (f.parent / meta).is_file() else end
         for b in beats:
             bg = next((e for e in b.get('add', []) if e.get('k') == 'bgm'), None)
-            if bg: out.append((t0 + b['t0'], b['dur'], bg.get('tr', 'dis'), bool(bg.get('soft')))); end = t0 + b['t0'] + b['dur']
+            card = next((e for e in b.get('add', []) if e.get('k') in ('tag', 'qcard', 'label')), None)
+            if bg: out.append((t0 + b['t0'], b['dur'], bg.get('tr', 'dis'), bool(bg.get('soft')), card['t1'] - card['t0'] if card and 't1' in card else None)); end = t0 + b['t0'] + b['dur']
     return out
 
 
@@ -74,24 +76,30 @@ def script_numbers(video, minutes):
 def pace_of(path):
     """-> (changes a minute, longest still seconds) from a saved pace_check.py output."""
     s = pathlib.Path(path).read_text(); a = re.search(r'= ([\d.]+) a minute', s); b = re.search(r'longest stretch without a change: ([\d.]+) s', s)
-    if not a or not b: raise ValueError(f'{path} is not an output of pace_check.py')
+    if not a or not b or 'PACE FINISHED RENDER:' not in s: raise ValueError(f'{path} is not an output of pace_probe.py finished (a bare pace_check.py run knows nothing of the 6 s and 12 s a scene film may stand)')
     return float(a[1]), float(b[1])
 
 
 def measure(video, work=None, pace=None):
     """-> {measure: number or None}. Nothing is judged here."""
     video = pathlib.Path(video); d = load(video); S = d['scenes']; P = [(s, p) for s in S for p in s['pictures']]; n = len(P)
-    seconds = sum(float(p['seconds']) for _, p in P); minutes = seconds / 60; m = {'minutes': r(minutes, 2)}
+    film = film_times(work) if work else None
+    if film is not None and len(film) != n: raise ValueError(f'the built pages in {work} hold {len(film)} pictures and the plan {n}: not the same film')
+    tail = float((d.get('end') or {}).get('tail_s') or 0); D = [x[1] for x in film] if film else [float(p['seconds']) for _, p in P]
+    if film: D[-1] -= tail
+    of_scene = {}
+    for (s, _), x in zip(P, D): of_scene[s['scene']] = of_scene.get(s['scene'], 0) + x
+    seconds = sum(D); minutes = seconds / 60; m = {'minutes': r(minutes, 2)}
     m.update(script_numbers(video, minutes))
     text = lambda p: p.get('text') or {}; full = lambda p: p.get('layout', 'photo') not in ('photo', 'quote')
     paragraphs = len({s['paragraph'] for s in S}); files = [p['file'] for _, p in P]
     m.update(pictures=n, pictures_a_minute=r(n / minutes), pictures_a_paragraph=r(n / paragraphs), scenes=len(S), scenes_a_minute=r(len(S) / minutes),
-             scene_seconds_median=r(statistics.median(sum(float(p['seconds']) for p in s['pictures']) for s in S)),
+             scene_seconds_median=r(statistics.median(of_scene.values())),
              pictures_a_scene=r(n / len(S)), pictures_used_twice=len(files) - len(set(files)))
     at = open_n = 0.0
-    for _, p in P:
+    for x in D:
         if at < OPENING_S: open_n += 1
-        at += float(p['seconds'])
+        at += x
     m['opening_pictures_a_minute'] = r(open_n / (OPENING_S / 60))
     # what is on screen
     m['graphic_pct'] = share(sum(full(p) for _, p in P), n)
@@ -116,16 +124,16 @@ def measure(video, work=None, pace=None):
         for field, value in (('framing', 'wide'), ('framing', 'medium'), ('framing', 'close'), ('place', 'outside'), ('angle', 'aerial'), ('tone', 'warm')):
             m[f'{value}_pct'] = share(sum(x.get(field) == value for x in shot), len(shot))
     # how long a picture holds
-    film = film_times(work) if work else None
-    if film is not None and len(film) != n: raise ValueError(f'the built pages in {work} hold {len(film)} pictures and the plan {n}: not the same film')
-    tail = float((d.get('end') or {}).get('tail_s') or 0); m['end_tail_s'] = tail; key = 'film' if film else 'plan'
-    holds = [(x[1], x[3]) for x in film] if film else [(float(p['seconds']), full(p)) for _, p in P]
-    if film and tail: holds[-1] = (holds[-1][0] - tail, holds[-1][1])
+    m['end_tail_s'] = tail; key = 'film' if film else 'plan'
+    holds = [(x, full(p)) for x, (_, p) in zip(D, P)]
     a = sorted(h for h, _ in holds); photo = [h for h, g in holds if not g]; graph = [h for h, g in holds if g]
     m.update({f'{key}_hold_median_s': r(statistics.median(a)), f'{key}_hold_shortest_s': r(a[0]), f'{key}_photo_hold_longest_s': r(max(photo)), f'{key}_graphic_hold_median_s': r(statistics.median(graph)) if graph else None,
               f'{key}_graphic_hold_longest_s': r(max(graph)) if graph else None})
     if film:
         c = collections.Counter(x[2] for x in film); m['hard_cuts'] = c['cut'] - (film[0][2] == 'cut'); m['cross_dissolve_pct'] = share(c['dis'], n)
+        cards = [(up, x) for up, x, (_, p) in zip((x[4] for x in film), D, P) if up is not None and text(p).get('type') in ('figure', 'sum', 'small chart') and re.search(r'\d', str(text(p)['words']))]
+        m['number_cards'] = len(cards); m['number_cards_under_2_5_s'] = sum(up < CARD_S for up, _ in cards); m['number_pictures_under_2_5_s'] = sum(x < CARD_S for _, x in cards)
+        up = [x[4] for x in film if x[4] is not None]; m['card_seconds_median'] = r(statistics.median(up), 2) if up else None
     if pace: m['changes_a_minute'], m['longest_still_s'] = pace_of(pace)
     m['film_minutes'] = r(minutes + tail / 60, 2)
     # the package
@@ -158,7 +166,7 @@ def compare(m, targets):
     """-> [(verdict, measure, this video, v7, the row)] in the order of channel/style_v7.json. The other clock's hold rows (plan or film) are left out."""
     skip = 'film_' if any(k.startswith('plan_') for k in m) else 'plan_'; rows = []
     for k, row in targets['measures'].items():
-        if 'band' not in row or k.startswith(skip) or (skip == 'film_' and k in ('hard_cuts', 'cross_dissolve_pct')): continue
+        if 'band' not in row or k.startswith(skip) or (skip == 'film_' and k in ('hard_cuts', 'cross_dissolve_pct', 'number_cards_under_2_5_s', 'number_pictures_under_2_5_s')): continue
         if k in ('changes_a_minute', 'longest_still_s') and k not in m: continue
         rows.append((judge(m.get(k), row), k, m.get(k), row['v7'], row))
     return rows

@@ -9,6 +9,10 @@
    "mode": "sometimes",
    "how": "contract_check.py R18_CHECKS / R19_CHECKS: a FAIL on a video under the strict rule, one WARN line on older ones"
   },
+  "chart_complete": {
+   "mode": "sometimes",
+   "how": "contract_check.py CHART-COMPLETE: a FAIL when a part is missing; whole for under 2.5 s is a WARN; scene films use scene_drawn.py"
+  },
   "claim_words": {
    "mode": "reports",
    "how": "contract_check.py CLAIM-WORDS: WARN, a list to read"
@@ -20,6 +24,10 @@
   "contract_check": {
    "mode": "blocks",
    "how": "a FAIL stops the stage (exit 1); pre_albert.py stops the send on it"
+  },
+  "final_check": {
+   "mode": "sometimes",
+   "how": "exits 1 on a CRITICAL or HIGH finding; MEDIUM and LOW only report"
   },
   "frame_fill": {
    "mode": "sometimes",
@@ -57,6 +65,10 @@
    "mode": "sometimes",
    "how": "pre_albert.py: the opening is a FAIL; the body is a WARN, or a FAIL under the limits accepted for scene films"
   },
+  "package_check": {
+   "mode": "blocks",
+   "how": "exits 1 on a FAIL; the package box asks for 0 FAIL"
+  },
   "plan_holds": {
    "mode": "sometimes",
    "how": "contract_check.py HOLDS: a FAIL at 4.5 s into a chapter break; elsewhere a WARN"
@@ -69,9 +81,21 @@
    "mode": "sometimes",
    "how": "contract_check.py SCENES: a FAIL from its plan command; its film command only reports"
   },
+  "scene_drawn": {
+   "mode": "sometimes",
+   "how": "contract_check.py: its FAILs block on scene films; its WARNs do not"
+  },
+  "scene_limits": {
+   "mode": "sometimes",
+   "how": "through unique_images.py on films made from SCENES.yaml: a FAIL on the built page, a WARN on estimated times"
+  },
   "scene_similarity": {
    "mode": "sometimes",
    "how": "contract_check.py R18_CHECKS / R19_CHECKS: a FAIL on a video under the strict rule, one WARN line on older ones"
+  },
+  "scrap_check": {
+   "mode": "sometimes",
+   "how": "contract_check.py SCRAPS: a FAIL on videos dated 30 Dec 2026 or later, a WARN before"
   },
   "shot_kind": {
    "mode": "sometimes",

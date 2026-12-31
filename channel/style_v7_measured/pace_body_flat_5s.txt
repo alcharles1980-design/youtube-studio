@@ -1,0 +1,47 @@
+# pace_check.py --start 45 with a flat 5 s limit and nothing allowed for charts or single pictures: NOT the rule for scene films. Kept to count option b of the open ask style-v7-still-time (27).
+524 visible changes in 1000.7 s = 31.4 a minute (target 30+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 13.6 s (target <= 5 s)
+  SLOW: 5.6 s from 52.8 s
+  SLOW: 5.6 s from 63.8 s
+  SLOW: 6.4 s from 148.4 s
+  SLOW: 9.6 s from 367.8 s
+  SLOW: 5.2 s from 424.2 s
+  SLOW: 5.2 s from 436.0 s
+  SLOW: 9.0 s from 460.2 s
+  SLOW: 7.6 s from 484.0 s
+  SLOW: 6.6 s from 498.2 s
+  SLOW: 5.4 s from 527.4 s
+  SLOW: 8.2 s from 580.8 s
+  SLOW: 7.6 s from 624.8 s
+  SLOW: 10.8 s from 632.8 s
+  SLOW: 6.4 s from 666.8 s
+  SLOW: 6.6 s from 688.0 s
+  SLOW: 13.6 s from 712.8 s
+  SLOW: 10.0 s from 811.0 s
+  SLOW: 7.0 s from 848.6 s
+  SLOW: 6.4 s from 860.8 s
+  SLOW: 6.2 s from 870.6 s
+  SLOW: 5.2 s from 903.6 s
+  SLOW: 5.2 s from 936.2 s
+  SLOW: 9.8 s from 943.8 s
+  SLOW: 8.6 s from 985.6 s
+  SLOW: 7.2 s from 1017.4 s
+  SLOW: 9.6 s from 1025.2 s
+  SLOW: 10.9 s from 1034.8 s
+  minute 1: 28  <- under target
+  minute 2: 36
+  minute 3: 29  <- under target
+  minute 4: 39
+  minute 5: 38
+  minute 6: 32
+  minute 7: 33
+  minute 8: 36
+  minute 9: 33
+  minute 10: 24  <- under target
+  minute 11: 36
+  minute 12: 30
+  minute 13: 31
+  minute 14: 26  <- under target
+  minute 15: 35
+  minute 16: 25  <- under target
+PACE: FAIL

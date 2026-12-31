@@ -43,7 +43,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 | v7.30 | One graphic returns and fills up: six "who has paid" cards, all question marks at 0:30, lit one by one, whole at the payoff | SCENES.yaml `who_paid` (8 times) | ours |
 | v7.31 | Holds: 3.5 s in the middle, none under 2.5 s. Longest photograph 5.9 s; graphics 4.8 s in the middle, longest 10.7 s | built pages | Albert, 28 Dec 19:52: a picture up to 6 s, a building chart up to 12; the rest is ours |
 | v7.32 | Soft joins: inside a scene a 0.45 s cross-dissolve (56% of all joins); a new scene slides, wipes or rises for 0.6 s (40%); a chapter fades through dark for 0.6 s. Two hard cuts in the whole film (0:38 and 11:06) | built pages, v5/page2.html | Albert, 28 Dec: "relevance and smooth transitions"; the lengths are ours |
-| v7.35 | On the finished film: 31 visible changes a minute; in the first 45 s, 32 a minute and nothing still over 4.0 s. After that 27 stretches stand still over 5 s; the longest is 13.6 s at 11:53 (p45.1). That misses the 5 s limit, which stays | style_v7_measured/pace_body.txt, pace_opening.txt | ours |
+| v7.35 | On the finished film: 31 visible changes a minute after the hook, 32 in the first 45 s, where nothing stands still over 4.0 s. Later 24 building charts stand still for longer than 5 s, the longest 10.4 s, and 2 single pictures, the longest 5.4 s. All are inside today's limit for scene films: 5 s in general, 6 s on one picture, 12 s on a chart still building | style_v7_measured/pace_body.txt, pace_opening.txt | Albert, 20 Dec 04:46 and 28 Dec 19:52 (`RULES.md` lines 29, 205, 206) |
 | v7.33 | A slow drift only: 6% of zoom and 24 pixels sideways across the whole hold | v5/page2.html | Albert, 28 Dec: "the constant motion is not a substitute for punch"; the amount is ours |
 | v7.34 | Not in v7: 3D depth or parallax, flashing (0 measured), cartoon or ink drawing, a white card, a number on a white box. Kept out by the picture plan, not counted on the film: fake lettering, logos in made pictures, cut or melted hands and objects | v5/page2.html, cuts_and_flashes.txt, V5_LOOK.md | Albert, 27-28 Dec: "not cartoony", "i dont need just pictures flashing", the "half chopped folder"; no 3D: STYLE.md; logos and lettering are ours |
 
@@ -69,7 +69,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 | v7.56 | No label on made pictures. One line at the end: "Most pictures in this video are illustrations made with AI." | SCENES.yaml `end` | Albert, 28 Dec 23:23: "I think we can just have one at the end" |
 | v7.57 | A chapter opens with its name in small yellow letters above the first headline, as the picture fades up | page2.html `kick` | ours |
 | v7.58 | Headlines, figures and quotes in Anton; everything else in Inter, both from our own font files | page2.html | ours |
-| v7.59 | Half the cards are up for only 1.6 s, because they wait for their word | built pages | ours |
+| v7.59 | A card arrives on its word and leaves with its picture. Half the cards are up for only 1.6 s. Of the 30 cards with a figure, 21 are up for under 2.5 s, the shortest 1.6 s; every picture that carries one holds 2.5 s or more | built pages, numbers_film.json | ours |
 
 ## Voice
 | Line | What v7 does | Measured from | Rests on |
@@ -85,7 +85,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 ## The opening
 | Line | What v7 does | Measured from | Rests on |
 |---|---|---|---|
-| v7.70 | 15 pictures start in the first 45 s: 20 a minute, 6 scenes in the hook | SCENES.yaml | ours |
+| v7.70 | 15 pictures start in the first 45 s: 20 a minute, 6 scenes in the hook | built pages | ours |
 | v7.71 | The figure is on screen from 0:00.2 in the headline ("SpaceX spent $19.6bn on building") and spoken by 0:05 | built hook page | ours |
 | v7.72 | The first two pictures are real rocket photographs; the first graphic comes at 0:09 | SCENES.yaml p00.1 to p00.3 | ours |
 | v7.73 | The question is on screen at 0:30 over six empty question-mark cards; the voice asks it from 0:30.2 to 0:36.6 | SCENES.yaml p03.1 | ours |
@@ -103,16 +103,18 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 
 ## Where it was measured
 - The film's folder: `content/2026-12-17-spacex-filings-story/`, version v7, commit 42e1c909 for the film and the thumbnails of 30 Dec 2026 21:07 ET (branch `video/spacex-v7-prep`; not on main on 31 Dec 2026, so main's copy of the folder is older). Built pages: that film's work folder. The film: `previews/full-v7-phone-720p.mp4` on the private store (media.json).
-- Plan numbers: `style_v7_check.py --numbers`; film numbers: the same with `--work`. Colour: the average of each picture, then the middle picture.
+- **Measured on the film file:** length, loudness, changes and still stretches, hard cuts, flashes (v7.1, 7.35, 7.64 and the cut and flash counts).
+- **Measured on the pages that were filmed,** so they are the film's own times: every rate, hold, join, headline time and card time (v7.20, 7.21, 7.31, 7.32, 7.51 to 7.55, 7.59, 7.70, 7.71; `style_v7_check.py --numbers --work`, saved as numbers_film.json).
+- **From the plan, counts and labels only, no times:** picture kinds, credits, words, framing, settings, colours of cards.
+- **Planned times** are used nowhere on this page. The check uses them only when a new video has no pages yet, and says so. Colour: the average of each picture, then the middle picture.
 - Not measured: anything by ear, and the film watched whole by a fresh reviewer.
 - How the new look is made today: only by that film's own `make_concepts.py` in its thumbnail folder, on the branch. The two makers in our template still draw the old look.
 
 ## Where v7 does not meet our own rules
-These are facts about the film: every miss our saved checks and measurements show, not a fresh audit of every rule. None of them becomes the standard: each rule stays in force for the next video.
+These are facts about the film: the misses in look, voice and length that our saved checks and measurements show, not a fresh audit of every rule. Two saved FAILs are left out because they measured nothing: whether archive pictures stand at the right words, and the notes against the screen (it reads the old plan format). None of them becomes the standard: each rule stays in force for the next video.
 | Where in v7 | Measured | The rule it misses |
 |---|---|---|
-| 11:53, scene p45.1 (two bar charts) | still for 13.6 s | the pace rule in `RULES.md`, Albert, 20 Dec 2026: nothing still over 5 s. Also over the 12 s he accepted for a building chart (28 Dec 2026) |
-| 26 more stretches after 0:52, among them 17:15 (p61.1, 10.9 s with the silent end), 10:33 (p40.2, 10.8 s), 13:31 (p49.3, 10.0 s), 15:44 (p56.1, 9.8 s), 6:08 (p25.1) and 17:05 (p61.1), 9.6 s each; all in style_v7_measured/pace_body.txt | still for 5.2 to 10.9 s | the same 5 s |
+| 21 of the 30 cards with a figure, first at 0:04 (p00.1), 5:47 (p24.1) and 6:22 (p26.1) | the card is up for 1.6 to under 2.5 s; its picture holds 2.5 s or more | `SCRIPT_FLAWS.md` line 152 lists any card with a number under about 2.5 s as a finding; `RULES.md` lines 26 and 27 ask it of the picture, which v7 meets |
 | 0:30, scene p03.1 | the question is spoken from 0:30.2 to 0:36.6 | `RULES.md` R2: said out loud by 0:30 |
 | 17:25 | 17.4 minutes | `CONTENT_GUIDE.md` section 5: 11 to 17 (whether 12 to 16 or 11 to 17 is already asked) |
 | p12, p17, p54 | 3 office passages | `imagery_targets.json`: at most 2. He accepted it for this film only (30 Dec 2026 03:23 ET) |
@@ -130,8 +132,8 @@ Sources: the check outputs saved for v7 on 30 Dec 2026 and `style_v7_measured/`.
 Everything here is a PROPOSAL, NOT IN FORCE. Until he answers, the last column holds.
 | Question | Options | What v7 did | Until he answers |
 |---|---|---|---|
-| 1. The bands in `channel/style_v7.json` | a) keep them as a report only; b) a WARN to answer at the pictures stage; c) no bands, only v7's numbers beside ours | inside all of them, because they were drawn around it | a report only |
-| 2. How long a text card stays | a) as v7, it leaves with its picture; b) 2 s or more; c) 2 s or more only for a figure or date | half the cards up for 1.6 s | as v7 |
-| 3. Founder quotes needed for a company story | a) 6 paragraphs, today's check; b) 10; c) 6, and 10 as an aim | 10 paragraphs, 11 quote pictures | 6 |
-| 4. A picture or chart that stands still | a) 5 s, today's rule; b) 5 s, and up to 12 s while a chart is explained; c) as long as v7's longest, 13.6 s | 27 stretches over 5 s, the longest 13.6 s | 5 s |
-| 5. How real people are shown | a) painted portraits for everyone, the first of each new person shown to him; b) painted only for the people he has approved, ink drawing for the rest (the rule today) | 8 paintings of two people he approved | b |
+| 1. The bands in `channel/style_v7.json` marked PROPOSAL. No rule sets them today | a) keep them as a report only; b) a WARN to answer at the pictures stage; c) no bands, only v7's numbers beside ours | inside all of them, because they were drawn around it | a report only |
+| 2. How long a text card stays. Today: about 2.5 s for a number (`RULES.md` lines 26 and 27, `SCRIPT_FLAWS.md` line 152); no rule for other cards | a) keep 2.5 s for numbers, other cards as in v7; b) 2.5 s for numbers and 2 s or more for every other card; c) all as in v7 | 21 of 30 number cards under 2.5 s; half of all cards up for 1.6 s | a |
+| 3. Founder quotes in a company story. Today: at least 6 paragraphs, one in the first 320 words, no 900 words without (`RULES.md` line 276, `STORY_STANDARD.md`) | a) keep 6; b) 10; c) 6, with 10 as an aim | 10 paragraphs, 11 quote pictures | a |
+| 4. How long the screen may stand still. Today, for scene films: 5 s, 6 s on one picture, 12 s on a chart still building (`RULES.md` lines 29, 205, 206) | a) keep that; b) 5 s for everything | meets a; would miss b 27 times | a |
+| 5. How a new real person is shown. Today: drawn in our ink style (`RULES.md` line 62, `POLICY.md` line 192), but `POLICY.md` line 225 says painted portraits only. His recorded yes covers Musk and Shotwell in SpaceX, and Amodei on the Anthropic thumbnail | a) a painted portrait for everyone, the first of each new person shown to him; b) painted only for people he has approved, ink drawing for the rest | 8 paintings of two people he approved | b |

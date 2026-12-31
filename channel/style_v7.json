@@ -10,20 +10,36 @@
    "band": [11, 17]
   },
   "changes_a_minute": {
-   "what": "Changes a minute on the film (after 0:45)",
+   "what": "Changes a minute on the film (after the hook)",
    "line": "v7.35",
-   "v7": 31.4,
+   "v7": 31.2,
    "basis": "RULE, RULES R1, Albert 20 Dec 2026",
    "band": [30, null],
    "limit": [30, null]
   },
   "longest_still_s": {
-   "what": "Longest still stretch on the film (after 0:45), seconds",
+   "what": "Longest still stretch outside what one picture (6 s) or a building chart (12 s) may stand, seconds",
    "line": "v7.35",
-   "v7": 13.6,
-   "basis": "RULE, RULES R1, Albert 20 Dec 2026",
+   "v7": 5.0,
+   "basis": "RULE, channel/RULES.md:29, :205 and :206 (5 s; Albert 20 and 28 Dec 2026)",
    "band": [null, 5],
    "limit": [null, 5]
+  },
+  "number_pictures_under_2_5_s": {
+   "what": "Pictures with a number card up under about 2.5 s",
+   "line": "v7.59",
+   "v7": 0,
+   "basis": "RULE, channel/RULES.md:26-27",
+   "band": [null, 0],
+   "limit": [null, 0]
+  },
+  "number_cards_under_2_5_s": {
+   "what": "Number cards themselves up under about 2.5 s",
+   "line": "v7.59",
+   "v7": 21,
+   "basis": "RULE, channel/SCRIPT_FLAWS.md:152, qc-inspector card",
+   "band": [null, 0],
+   "limit": [null, 0]
   },
   "office_passages": {
    "what": "Passages with an office or boardroom",

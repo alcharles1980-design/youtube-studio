@@ -31,7 +31,8 @@ Next step: a fresh reviewer reads `git diff origin/main...ops/style-v7`; then th
 - `python3 scripts/style.py check <v7 folder>` proves every example against the film's own plan.
 - Awaiting Albert: the five questions in `channel/STYLE_V7.md`, "Albert decides" (none is in force). They become asks with `python3 scripts/approve.py raise` (ids style-v7-bands, -card-time, -quotes, -still-time, -portraits); the main chat runs it.
 - Review 1 (33fe64c0): FIX FIRST, 5 REAL, all fixed: lists hold existing rules as boxes and v7 numbers as facts; `pipeline/qa/check_modes.json` says what a check does; v7's own misses are listed; the pilot floor is back; old thumbnail orders corrected on every page.
-- v7 on its own check: 53 PASS, 1 WARN, 3 FAIL (`channel/style_v7_measured/check_on_v7.txt`).
+- Review 2 (0cbed12c): FIX FIRST, 3 REAL, all fixed: v7 meets today's still limit (5 s, 6 on one picture, 12 on a building chart; it was measured against a flat 5 s before); 21 of 30 number cards are under 2.5 s; painted people only where he approved them. The five asks now state today's rule with page and line (edited in `ops/asks.yaml` by hand: `approve.py` has no reword command).
+- v7 on its own check: 55 PASS, 1 WARN, 3 FAIL (`channel/style_v7_measured/check_on_v7.txt`).
 - Anthropic (plan only, 31 Dec): 36 PASS, 10 WARN, 6 FAIL; most of it one cause: 52 headlines where v7 has 123.
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)

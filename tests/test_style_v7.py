@@ -48,9 +48,9 @@ for k, r in T.items():
     if 'band' in r and r['basis'].startswith('PROPOSAL, NOT IN FORCE'): ok(check.judge(r['v7'], r) == 'PASS', f'style_v7.json {k}: v7 is outside a band drawn around it')
     ok('band' not in r or re.match(r'RULE, .{8,}|PROPOSAL, NOT IN FORCE, awaiting Albert$', r['basis']), f'style_v7.json {k}: its band is neither a cited rule nor a proposal')
 missed = {k for k, r in T.items() if 'band' in r and check.judge(r['v7'], r) != 'PASS'}
-ok(missed == {'film_minutes', 'longest_still_s', 'office_passages', 'founder_quotes_without_date_and_place'}, f'what v7 misses changed: {missed}')
+ok(missed == {'film_minutes', 'number_cards_under_2_5_s', 'office_passages', 'founder_quotes_without_date_and_place'}, f'what v7 misses changed: {missed}')
 for k in ('words', 'words_a_minute', 'hook_words', 'pictures', 'pictures_a_minute', 'pictures_a_paragraph', 'scenes', 'scenes_a_minute', 'scene_seconds_median', 'pictures_a_scene', 'portraits', 'film_hold_median_s',
-          'film_photo_hold_longest_s', 'film_graphic_hold_median_s', 'film_graphic_hold_longest_s', 'longest_still_s', 'office_passages'):      # a figure changed on one page only
+          'film_photo_hold_longest_s', 'film_graphic_hold_median_s', 'film_graphic_hold_longest_s', 'office_passages', 'number_cards_under_2_5_s'):      # a figure changed on one page only
     v = T[k]['v7']; row = next(w for i, w in lines if i == T[k]['line']).replace(',', '')
     ok(any(re.search(rf'(?<![\d.]){re.escape(s)}(?![\d]|\.\d)', row) for s in {str(v), f'{v:g}', f'{v:.0f}'}) or k == 'office_passages' and 'Three' in row, f'STYLE_V7.md {T[k]["line"]} does not give the measured {k}: {v}')
 for i, chk in boxes:
@@ -83,6 +83,13 @@ with contextlib.redirect_stdout(b): rules_kb.main(['find', 'quote card over a sc
 ok('EXAMPLE quote' in b.getvalue(), '`rules.py find` prints no example')
 with tempfile.TemporaryDirectory() as d: ok(style.find('quote', pathlib.Path(d)) == [], 'a repo with no example file is not an empty answer')
 
+# ---- the five questions to Albert: each says what the rule is today and where it stands (31 Dec 2026: two did not, and a review round went on it)
+for a in re.split(r'\n(?=- id: )', (ROOT / 'ops/asks.yaml').read_text()):
+    if not re.match(r'- id: "style-v7-', a) or 'status: "open"' not in a: continue
+    cited = re.findall(r'(channel/[A-Z_a-z0-9]+\.md):(\d+)', a)
+    ok(re.search(r'ask: "[^"]*\btoday\b', a, re.I) and (cited or 'Not a rule today' in a), f'{a[7:40]}: does not say today\'s rule with its page and line')
+    for f, n in cited: ok(int(n) <= len((ROOT / f).read_text().splitlines()), f'{f}:{n} is not a line')
+
 # ---- the check, on a small film
 def film(d, n=10, seconds=4.0, **pic):
     v = pathlib.Path(d); (v / 'visuals').mkdir(parents=True, exist_ok=True); (v / 'voice').mkdir(exist_ok=True)
@@ -100,17 +107,19 @@ with tempfile.TemporaryDirectory() as d:
     ok('Hard cuts' not in out, 'film-only rows are printed without the built pages')
     ok(check.measure(film(d, seconds=9.0))['plan_photo_hold_longest_s'] == 9.0 and re.search(r'^FAIL +Longest hold of a photograph', run(d)[1], re.M), 'a 9 s photograph is not a FAIL')
     ok(check.measure(film(d, file='same.jpg'))['pictures_used_twice'] == 19 and re.search(r'^FAIL +Pictures used twice', run(d)[1], re.M), 'a repeated picture is not a FAIL')
-    film(d)      # the built pages, on the film's own clock, and pages of another film
-    beats = [dict(t0=i * 4.0, dur=4.0, add=[dict(k='bgm', img='x', tr='cut' if i in (0, 5) else 'dis', soft=int(i == 3))]) for i in range(20)]
+    film(d, seconds=1.0, text=dict(type='figure', words='$5 billion'))      # the built pages, on the film's own clock, and pages of another film
+    beats = [dict(t0=i * 4.0, dur=4.0, add=[dict(k='bgm', img='x', tr='cut' if i in (0, 5) else 'dis', soft=int(i == 3)), dict(k='tag', t='x', t0=i * 4.0, t1=i * 4.0 + (1.5 if i == 1 else 3.0))]) for i in range(20)]
     w = pathlib.Path(d) / 'work'; w.mkdir()
     def pages(split):
         for name, meta, b, t0 in (('hook.html', 'hook_meta.json', beats[:split], 0), ('page.html', 'meta.json', beats[split:], 0)):
             (w / name).write_text('const BEATS=' + json.dumps(b) + ', X=1;'); (w / meta).write_text(json.dumps({'T0': t0}))
     pages(4); m = check.measure(d, w)
-    ok((m['hard_cuts'], m['cross_dissolve_pct'], m['film_graphic_hold_median_s']) == (1, 90.0, 4.0) and 'plan_hold_median_s' not in m, f'wrong film numbers: {m}')
+    ok((m['hard_cuts'], m['cross_dissolve_pct'], m['film_hold_median_s']) == (1, 90.0, 4.0) and 'plan_hold_median_s' not in m, f'wrong film numbers: {m}')
+    ok((m['minutes'], m['pictures_a_minute'], m['number_cards'], m['number_cards_under_2_5_s'], m['number_pictures_under_2_5_s'], m['card_seconds_median']) == (1.33, 15.0, 20, 1, 0, 3.0), f'with the pages, times must be the film\'s own, not the plan\'s: {m}')
     ok(run(d, '--work', str(w))[0] == 0, '--work does not run')
-    f = w / 'pace.txt'; f.write_text('5 visible changes in 10.0 s = 30.0 a minute (target)\nlongest stretch without a change: 6.2 s (target)')
+    f = w / 'pace.txt'; f.write_text('5 visible changes in 10.0 s = 30.0 a minute (target)\nlongest stretch without a change: 6.2 s (target)\nPACE FINISHED RENDER: FAIL')
     ok(re.search(r'^FAIL +Longest still stretch', run(d, '--pace', str(f))[1], re.M) and 'Longest still' not in run(d)[1], '--pace: a 6.2 s still stretch is not a FAIL, or is judged unmeasured')
+    f.write_text(f.read_text().split('PACE FIN')[0]); ok(run(d, '--pace', str(f))[0] == 2, 'a flat pace_check run, which knows nothing of the 6 s and 12 s, was judged')
     f.write_text('nothing here'); ok(run(d, '--pace', str(f))[0] == 2, 'a file that is no pace output was read')
     beats = beats[:-1]; pages(4)
     ok(run(d, '--work', str(w))[0] == 2, 'pages of another film were compared')

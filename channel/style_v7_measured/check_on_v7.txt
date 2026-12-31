@@ -1,7 +1,9 @@
 STYLE v7 (a report, not a gate; PROPOSAL bands are ours, not in force, awaiting Albert): 2026-12-17-spacex-filings-story, holds from the built pages
 WARN         Length of the film, minutes: 17.43 | v7 17.43 | 11 to 17: RULE, channel/CONTENT_GUIDE.md section 5 (11 to 17; whose number is an open question to Albert, video-length-range) | STYLE_V7.md v7.1
-PASS         Changes a minute on the film (after 0:45): 31.4 | v7 31.4 | 30 or more: RULE, RULES R1, Albert 20 Dec 2026 | STYLE_V7.md v7.35
-FAIL         Longest still stretch on the film (after 0:45), seconds: 13.6 | v7 13.6 | 5 or fewer: RULE, RULES R1, Albert 20 Dec 2026 | STYLE_V7.md v7.35
+PASS         Changes a minute on the film (after the hook): 31.2 | v7 31.2 | 30 or more: RULE, RULES R1, Albert 20 Dec 2026 | STYLE_V7.md v7.35
+PASS         Longest still stretch outside what one picture (6 s) or a building chart (12 s) may stand, seconds: 5.0 | v7 5.0 | 5 or fewer: RULE, channel/RULES.md:29, :205 and :206 (5 s; Albert 20 and 28 Dec 2026) | STYLE_V7.md v7.35
+PASS         Pictures with a number card up under about 2.5 s: 0 | v7 0 | 0 or fewer: RULE, channel/RULES.md:26-27 | STYLE_V7.md v7.59
+FAIL         Number cards themselves up under about 2.5 s: 21 | v7 21 | 0 or fewer: RULE, channel/SCRIPT_FLAWS.md:152, qc-inspector card | STYLE_V7.md v7.59
 FAIL         Passages with an office or boardroom: 3 | v7 3 | 2 or fewer: RULE, imagery_targets.json r19 v5; he accepted 3 for SpaceX v7 only | STYLE_V7.md v7.27
 FAIL         Founder quote pictures without date and setting: 1 | v7 1 | 0 or fewer: RULE, STORY_STANDARD 6 | STYLE_V7.md v7.43
 PASS         Spoken words: 2804 | v7 2804 | 2300 to 3100: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.2
@@ -56,4 +58,4 @@ PASS         Words on thumbnail A: 3 | v7 3 | 2 to 4: RULE, PACKAGING section 2 
 PASS         Words on thumbnail B: 3 | v7 3 | 2 to 4: RULE, PACKAGING section 2 | STYLE_V7.md v7.82
 PASS         Characters in title A: 30 | v7 30 | 60 or fewer: RULE, PACKAGING (about 60 show in search; 100 at most) | STYLE_V7.md v7.84
 PASS         Characters in title B: 39 | v7 39 | 60 or fewer: RULE, PACKAGING (about 60 show in search; 100 at most) | STYLE_V7.md v7.84
-STYLE v7: 53 PASS, 1 WARN, 3 FAIL, 0 NOT MEASURED
+STYLE v7: 55 PASS, 1 WARN, 3 FAIL, 0 NOT MEASURED

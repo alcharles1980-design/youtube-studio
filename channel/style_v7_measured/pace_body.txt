@@ -1,47 +1,24 @@
-# pace_check.py --start 45 on the v7 phone copy (sha256 fc08120dd9a0..., 30 Dec 2026), run 31 Dec 2026
-524 visible changes in 1000.7 s = 31.4 a minute (target 30+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 13.6 s (target <= 5 s)
-  SLOW: 5.6 s from 52.8 s
-  SLOW: 5.6 s from 63.8 s
-  SLOW: 6.4 s from 148.4 s
-  SLOW: 9.6 s from 367.8 s
-  SLOW: 5.2 s from 424.2 s
-  SLOW: 5.2 s from 436.0 s
-  SLOW: 9.0 s from 460.2 s
-  SLOW: 7.6 s from 484.0 s
-  SLOW: 6.6 s from 498.2 s
-  SLOW: 5.4 s from 527.4 s
-  SLOW: 8.2 s from 580.8 s
-  SLOW: 7.6 s from 624.8 s
-  SLOW: 10.8 s from 632.8 s
-  SLOW: 6.4 s from 666.8 s
-  SLOW: 6.6 s from 688.0 s
-  SLOW: 13.6 s from 712.8 s
-  SLOW: 10.0 s from 811.0 s
-  SLOW: 7.0 s from 848.6 s
-  SLOW: 6.4 s from 860.8 s
-  SLOW: 6.2 s from 870.6 s
-  SLOW: 5.2 s from 903.6 s
-  SLOW: 5.2 s from 936.2 s
-  SLOW: 9.8 s from 943.8 s
-  SLOW: 8.6 s from 985.6 s
-  SLOW: 7.2 s from 1017.4 s
-  SLOW: 9.6 s from 1025.2 s
-  SLOW: 10.9 s from 1034.8 s
-  minute 1: 28  <- under target
-  minute 2: 36
-  minute 3: 29  <- under target
-  minute 4: 39
-  minute 5: 38
+# pace_probe.py finished_pace: the v7 phone copy (sha256 fc08120dd9a0..., 30 Dec 2026), its folder and its own built pages; run 31 Dec 2026. Today's rule for scene films: channel/RULES.md:29, :205 and :206. Clock: the body (add 37.6 s for the film).
+520 visible changes in 1000.5 s = 31.2 a minute (target 30+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 5.0 s (target <= 5 s)
+  allowed inside building graphics (up to 12 s): 24 stretch(es), longest 10.4 s, from 53.2, 148.6, 367.6, 436.2, 460.2, 484.0, 498.0, 527.2, 568.2, 580.8, 625.0, 632.8, 666.8, 687.8, 713.0, 721.8, 811.2, 849.2, 860.8, 870.6, 944.2, 985.8, 1017.4, 1025.4 s
+  allowed on one normal picture (up to 6 s): 2 stretch(es), longest 5.4 s, from 64.0, 424.2 s
+  2 picture change(s) of the scene plan counted that the scene score missed, at 298.4, 568.2 s
+  minute 1: 35
+  minute 2: 32
+  minute 3: 28  <- under target
+  minute 4: 35
+  minute 5: 32
   minute 6: 32
   minute 7: 33
-  minute 8: 36
-  minute 9: 33
+  minute 8: 29  <- under target
+  minute 9: 36
   minute 10: 24  <- under target
-  minute 11: 36
-  minute 12: 30
+  minute 11: 32
+  minute 12: 32
   minute 13: 31
-  minute 14: 26  <- under target
-  minute 15: 35
+  minute 14: 27  <- under target
+  minute 15: 39
   minute 16: 25  <- under target
-PACE: FAIL
+PACE: PASS
+PACE FINISHED RENDER: PASS

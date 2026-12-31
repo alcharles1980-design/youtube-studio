@@ -42,13 +42,13 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 
 ### art-director at pictures
 - [ ] RULE v7.22 -> no picture used twice; RULES R18a (unique_images)
-- [ ] RULE v7.27 -> no setting comes back, at most 2 office passages; SCRIPT_FLAWS P28 (shot_kind)
+- [ ] RULE v7.27 -> no setting comes back; SCRIPT_FLAWS P28; at most 2 office passages; imagery_targets.json r19 (shot_kind)
 - [ ] RULE v7.20 -> 3 or more pictures a paragraph on average; imagery_targets.json scene_video (scene_limits)
 - [ ] RULE v7.31 -> a photograph up to 6 s, a building chart up to 12; imagery_targets.json scene_video (scene_limits)
-- [ ] RULE v7.35 -> nothing still over 5 s; RULES R1. v7 misses it, the rule stands (pace_check)
+- [ ] RULE v7.35 -> nothing still over 5 s, but 6 on one picture and 12 on a building chart; RULES R1, R18d (pace_check)
 - [ ] RULE v7.23 -> each picture shows what the words name; RULES R1 (no check)
 - [ ] RULE v7.50 -> text on every picture; SCRIPT_FLAWS P30 (scene_check)
-- [ ] RULE v7.40 -> no photograph of a real person; RULES R6 (no check)
+- [ ] RULE v7.40 -> no photograph of a real person; a new person is drawn in ink until Albert answers; RULES R6 (no check)
 - [ ] RULE v7.43 -> name, date and setting under every founder quote; STORY_STANDARD point 6. v7 misses one (style_v7_check)
 - [ ] RULE v7.55 -> a source line for every chart and figure; RULES R3 (no check)
 - [ ] RULE v7.34 -> no 3D, no flashing; STYLE, look and flow (scene_drawn)
@@ -77,18 +77,18 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 - [ ] RULE v7.70 -> 25 or more visible changes a minute, no still stretch over 4 s; RULES R1 (pace_check)
 - [ ] RULE v7.71 -> the big number made concrete by 0:10; RULES R2 (no check)
 - [ ] RULE v7.73 -> the question said out loud by 0:30; RULES R2. v7 starts it at 0:30.2 (no check)
-- [ ] RULE v7.74 -> a figure stays 2.5 s; SCRIPT_FLAWS P27 (opening_check)
+- [ ] RULE v7.74 -> a picture with a figure holds about 2.5 s; SCRIPT_FLAWS P27 (opening_check)
 - FACT v7.70 -> v7 measured: 32 changes and 20 new pictures a minute in the first 45 s (style_v7_check)
 - FACT v7.74 -> v7 measured: dissolves only in the hook (no check)
 
 ### render-engineer at render
-- [ ] RULE v7.35 -> 30 or more changes a minute, nothing still over 5 s; RULES R1. v7: 31.4 and 13.6 s (pace_check)
+- [ ] RULE v7.35 -> 30 or more changes a minute; nothing still over 5 s, but 6 on one picture and 12 on a building chart; RULES R1, R18d (pace_check)
 - [ ] RULE v7.64 -> -17 to -12 LUFS, peak at or under -1 dBTP; BENCHMARK numbers table (final_check)
 - [ ] RULE v7.56 -> no label on made pictures, one AI line at the end; SCRIPT_FLAWS P32 (no check)
 - FACT v7.32 -> v7 measured: 0.45 s dissolves inside a scene, 0.6 s moves between scenes, fades at chapters (style_v7_check)
 - FACT v7.33 -> v7 measured: a slow drift, 6% of zoom (no check)
 - FACT v7.51 -> v7 measured: headline chip top left for the whole scene, Anton on yellow (no check)
-- FACT v7.31 -> compare the film: `style_v7_check.py content/<folder> --work WORK --pace FILE` (style_v7_check)
+- FACT v7.31 -> compare the film: `style_v7_check.py content/<folder> --work WORK --pace FILE`, FILE from `pace_probe.py finished` (style_v7_check)
 
 ### packager at package
 - [ ] RULE v7.82 -> 2 to 4 words with the founder's name on both thumbnails; PACKAGING section 2 (package_check)
@@ -111,11 +111,12 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 
 ### qc-inspector at render
 - [ ] RULE v7.23 -> each picture shows what is being said; RULES R1 (no check)
-- [ ] RULE v7.35 -> nothing still over 5 s; RULES R1. v7's own stretches are not a pass for the next film (pace_check)
+- [ ] RULE v7.35 -> nothing still over 5 s, but 6 on one picture and 12 on a building chart; RULES R1, R18d (pace_check)
 - [ ] RULE v7.34 -> no broken hands or objects, no fake lettering; SCRIPT_FLAWS P1, P31 (no check)
 - FACT v7.54 -> v7 measured: cards in four places; 28 pointers to the thing named (no check)
-- FACT v7.59 -> v7 measured: half the cards are up for 1.6 s (no check)
-- PROPOSAL, NOT IN FORCE, awaiting Albert: v7.59 -> a card stays 2 s or more (no check)
+- [ ] RULE v7.59 -> a card with a number under about 2.5 s is a finding; SCRIPT_FLAWS P27. v7 has 21 of 30 (style_v7_check)
+- FACT v7.59 -> v7 measured: half of all cards are up for 1.6 s (no check)
+- PROPOSAL, NOT IN FORCE, awaiting Albert: v7.59 -> every other card stays 2 s or more (no check)
 
 ### compliance-officer at package
 - [ ] RULE v7.56 -> the altered-content answer matches the pictures; RULES R18i (ai_disclosure)

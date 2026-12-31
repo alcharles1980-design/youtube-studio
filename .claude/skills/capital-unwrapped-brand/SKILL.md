@@ -55,7 +55,7 @@ v6 with the guard that now stops each; a new mistake gets a row there and in SCR
 
 Rules: the Analyst reacts, he never gives advice or says buy or sell; never draw him to look like a real person or
 another channel's mascot; real people are drawn simply in our ink style and labelled, never shown in photos (R6;
-on thumbnails a real person is painted, `channel/PACKAGING.md` section 2); every number on screen is sourced or labelled
+on thumbnails: painted only where Albert approved that person, else ink, `channel/PACKAGING.md` section 2); every number on screen is sourced or labelled
 "example"; no investment advice anywhere.
 
 ## 2. Make things (scripts in `scripts/`)

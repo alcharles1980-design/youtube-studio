@@ -41,7 +41,7 @@ The block above is GENERATED (`python3 scripts/state.py write`); the rest of thi
 - Niche: markets, companies, finance and investing explained. Mix (13 Dec 2026, replaces 12 Dec ~40/40/20): three pillars first (company stories, founders and investors, money disasters), markets explained and economy news as small extras (channel/CONTENT_GUIDE.md).
 - Format: long videos 12-16 min, 2-3 a week; Shorts cut from them. Structure: channel/STRUCTURE.md; per category: channel/blueprints/.
 - Name: **Capital Unwrapped** (@CapitalUnwrapped, capitalunwrapped.com). Albert is claiming the channel, domain and social handles (pending his confirmation).
-- Look decided and locked (12 Dec): newsprint colours, Anton caps, The Analyst D1 with 15 numbered faces, thumbnail layout 6 (highlighter bar), label logo, ink CU icon, red-band banner, tagline "How money really works" (channel/STYLE.md).
+- Look decided and locked (12 Dec): newsprint colours, Anton caps, The Analyst D1 with 15 numbered faces, thumbnail layout 6 (highlighter bar; videos since 30 Dec 2026: `channel/PACKAGING.md` section 2), label logo, ink CU icon, red-band banner, tagline "How money really works" (channel/STYLE.md).
 - Voice (12-13 Dec): Chatterbox "voice D" shaped on our Kokoro Fenrir clip (pipeline/voice/), R13 settings since 13 Dec; Kokoro Fenrir 0.9 = free fallback. ElevenLabs priced and not chosen.
 - Brand kit built: channel/brand/kit/ (icon-800, banner-2560x1440, watermark-150, 3 logos, 4 sample thumbnails); thumbnails are one command.
 - Skill: **.claude/skills/capital-unwrapped-brand** (identity table, scripts for thumbnails / faces / kit / voice, how to resume, how to reuse the pattern). Package for claude.ai: `bash scripts/package_skill.sh capital-unwrapped-brand` -> dist/ (not committed).
@@ -50,7 +50,7 @@ The block above is GENERATED (`python3 scripts/state.py write`); the rest of thi
 - **The one-page process map: channel/PRODUCTION_PROCESS.md** (phases 0-7, idea to published and back). Packaging: channel/PACKAGING.md.
 - **channel/QUALITY_STANDARD.md** first, then RULES.md (R1-R13), SCRIPT_FLAWS.md (every flaw found so far),
   CHECKLIST.md and the video's status.md. Gates in order; cold reviews of the script and of the pictures are mandatory.
-- **Benchmark: the Buffett pilot v6 for numbers, SpaceX v6 for story and quotes** (Albert, 29 Dec 2026) (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
+- **Benchmark: the Buffett pilot v6 for numbers, SpaceX v7 for style in every aspect** (Albert, 31 Dec 2026) (channel/BENCHMARK.md; Albert 13 Dec 2026: "really good... make this the benchmark").
   channel/FIRST_CUT.md = how to match it on a first cut; channel/PILOT_LESSONS.md = all 58 mistakes from v1 to v6 and the 13 Dec system review and their guards.
 - Checks: before render `pipeline/qa/seam_stills.py` (gate 7b); after render `final_check.py` (runs inside the render) and
   `qa_report.py`. `gemini_review.py` is optional and on trial (it failed its v5 test). New versions: `render_video.py --chunks`.

@@ -25,7 +25,7 @@ where each one is on Hugging Face. `content/INDEX.md` lists every video, its sta
 | `script.md`, `drafts/` | the script with Sources lines; old drafts | 2-4 |
 | `voice/` | lines.json, sentences.json, hook timings and punches (the .wav files go to Hugging Face) | 5, 8 |
 | `visuals/` | spec.py, hook_page.py, background_prompts.py, backgrounds/ | 6-7b |
-| `thumbnail/` | make_thumbnail.py, thumbnail.png (A) and thumbnail-b.png (B, the A/B test) | 11 |
+| `thumbnail/` | make_thumbnail.py (old look, see PACKAGING section 2), thumbnail.png (A) and thumbnail-b.png (B, the A/B test) | 11 |
 | `packaging.md` | the packaging log: title candidates, thumbnails A/B, the A/B result | 1, 11, 7-day |
 | `metadata.json`, `UPLOAD.md` | title, description, tags, chapters; the publishing instructions (with the upload-day extras) | 11 |
 | `captions.srt` | the captions file for YouTube, from the voice timings (`pipeline/publish/publish_prep.py`) | 11b |
