@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
 - i721 NEW -> have contract_check list every ledger row with an empty `says` beside any "we found... -> no check yet
 - i727 NEW -> have contract_check compare the figures in each row's quotation with its `says` and flag... -> no check yet
-- i001 N20 -> check: golden:contract_check/n20a
-- ... and 21 more caught by a check: `evals/INBOX.md`
+- i733 N19 -> have contract_check compare each ledger quote with its saved sentence and warn when the... -> no check yet
+- ... and 22 more caught by a check: `evals/INBOX.md`
