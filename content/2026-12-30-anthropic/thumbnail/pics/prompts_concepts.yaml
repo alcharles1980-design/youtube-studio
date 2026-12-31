@@ -1,0 +1,27 @@
+# concept portraits, 30 Dec 2026: one order of six, job anthropic-image-20261231T020155-c1039a (logged in the Anthropic copy), $0.08; cut out, then brush.py on all
+images:
+  tn_dario1:
+    h: 1088
+    hard: false
+    hard_why: thumbnail portrait, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and black-framed glasses, plain dark navy sweater, three quarter view, looking to the right with one eyebrow slightly raised in a sharp questioning look. Very large close-up, head and shoulders filling the full height of the frame on the left half, the whole head inside the frame, bright cool blue rim light along the hair and the right cheek, warm key light on the face, plain smooth very dark navy background, empty on the right.
+    p: 3
+    portrait: true
+    w: 1920
+  tn_dario2:
+    h: 1088
+    hard: false
+    hard_why: thumbnail portrait, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and black-framed glasses, plain dark navy sweater, three quarter view, looking to the right, concerned and thinking hard, slight frown. Very large close-up, head and shoulders filling the full height of the frame on the left half, the whole head inside the frame, strong golden rim light from the right along the hair, cheek and shoulder, clear warm light on the face, plain smooth very dark green background, empty on the right.
+    p: 3
+    portrait: true
+    w: 1920
+  tn_dario3:
+    h: 1088
+    hard: false
+    hard_why: thumbnail portrait, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and black-framed glasses, plain dark navy sweater, front view looking straight at the viewer, calm and serious. Very large close-up, head and shoulders filling the full height of the frame on the left half, the whole head inside the frame, bright clean daylight on the face, plain smooth light grey background, empty on the right.
+    p: 3
+    portrait: true
+    w: 1920
+portrait_style: A highly finished realistic oil painting portrait by a modern master, fine smooth blended brushwork, subtle canvas texture, crisp lifelike detail in the eyes, hair and skin, cinematic studio light, rich vivid colours, clearly a fine art painting, 16:9. Portrait of
