@@ -170,3 +170,5 @@ date,area,event,real,findings,source,sha
 2026-12-30,share-page,review,0,,docs/reviews/download_page_review2.md,cd7a8e21e8ffeab8632937aeeaba7f280cb428cfc908a1287be5c3622cdfdf03
 2026-12-31,share-page,review,0,,docs/reviews/share_limit_review2.md,a59e9d31d596a565d8700d30814a4ef84da825eb823b3033a7620cbf35dc82dc
 2026-12-31,share-page,review,0,,docs/reviews/share_index_review1.md,8c4d6d454c804f316bc52a64eaab1796c86f5c0de419c6d9d917f8c29f6bd2ba
+2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review4.md,688364bf34ac3beede3ef30beaec5f0bef7c5bee0525cbb15880a5e2f91e4bfe
+2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review5.md,558103b97356028825dab8a1babf0046f13d16257f23b1b863b6b47ae120961e

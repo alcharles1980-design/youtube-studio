@@ -218,6 +218,7 @@
 - Albert: "1. V6 is excellent the story telling approach made all the difference and so did the quotes / We need to set this as our new standard and approach / Lock this into our rules".
 - Held by RULES R27 (dated line), `channel/STORY_STANDARD.md` and `contract_check.py` STORY. The limits (6 quote paragraphs, one within 320 words, no 900 words without, dated rows), the reading for other video types and the benchmark split are ours.
 - 2026-12-29 (Albert, 21:33 ET: "Yes"): a private copy of the voice engine's files is kept on our Hugging Face storage (`pipeline/voice/README.md`); made and compared the same hour.
+- 30 Dec 2026, 23:57 and 23:58 ET (Albert, chat, after being told which repo upgrades were still open and that they would save time on every later video): "Get those upgrades done urgently" and then "Get the upgrades done first". The open upgrades are done before more video work is started.
 
 ## Albert, 31 Dec 2026 02:42 and 02:56 ET: SpaceX v7 is the style to follow in every aspect
 - Albert: "Remember we need to follow our latest video spcx v7 style in every sense and aspect"; and, asked whether anything in v7 should not be copied: "V7 is great". He named nothing to leave out; it is not a yes to upload v7.
