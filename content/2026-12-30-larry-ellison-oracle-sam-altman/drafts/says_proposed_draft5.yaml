@@ -1,0 +1,32 @@
+# Proposed "says" for claims.yaml, script draft 5 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies these.
+# Only changed rows; each list is the row's WHOLE new says. No new rows. used_in becomes "script" for c236 and c286.
+# WITHDRAWN: c121 "while OpenAI's figure covers five" (it could be heard as payments spread over five years, set against rent paid over 15 to 19).
+# WITHDRAWN: c132 "about three times what it was selling itself" (now a card only). c275: the date is cut; no source dates the firings (c291).
+says:
+  c16:
+  - She told me I lacked ambition
+  - His wife divorced him
+  c45:
+  - Ellison remembered running a company with thousands of people
+  - growing so fast that it was impossible for anyone to control
+  - It was like sailing in a hurricane
+  c121:
+  - In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years
+  - made the agreement behind the 300 billion
+  - OpenAI made public how big July's agreement was, more than 300 billion dollars
+  - while the partnership OpenAI announced covers five
+  - The 300 billion is announced
+  c123:
+  - This time, OpenAI is the customer
+  - OpenAI, which Sam Altman runs, is the customer that pays to use them
+  - The terms aren't public, so we can't say who pays how much, or when
+  c132:
+  - about a third of our figure
+  c236:
+  - It didn't name the customers behind the jump
+  c262:
+  - Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes
+  c275:
+  - The managers were still the people who had built Oracle with him when it was small, and it had outgrown them
+  c286:
+  - In those six months, the building took 29.8 billion dollars more cash than the business brought in
