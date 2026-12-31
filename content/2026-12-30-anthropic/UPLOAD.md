@@ -66,10 +66,8 @@ Picture credits
 Photo: page only, US Senate, S. Hrg. 118-108
 Photo: page only, Congressional Research Service, R48646
 Photo: page only, Congressional Research Service, IF12899
-Photo: NASA, June 2022 (San Francisco Bay Area from the space station, Kjell Lindgren, iss067e102153)
-Photo: NASA, December 2017 (archive date; taken May 2010): NASA's Discover supercomputer, Pat Izzo, GSFC_20171208_Archive_e002034, maker's lettering removed
-Photo: NASA, December 2017 (archive date; taken May 2010): Discover, Pat Izzo, GSFC_20171208_Archive_e002030, maker's lettering removed
-Photo: NASA, December 2017 (archive date; taken May 2010): Discover, Pat Izzo, GSFC_20171208_Archive_e002027, brightened
+Photo: NASA, May 2010 (NASA's Discover supercomputer, Pat Izzo, GSFC_20171208_Archive_e002027, brightened)
+Photo: NASA, May 2010 (NASA's Discover supercomputer, Pat Izzo, GSFC_20171208_Archive_e002034, maker's lettering removed)
 
 Educational only. Not investment advice.
 Narrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.
