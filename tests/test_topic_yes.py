@@ -272,6 +272,21 @@ try:
     ok('to the topic, title A' in board.split('prepare and send to him next')[-1], 'no topic message: the topic box is still listed as something to send him', board[-600:])
     ok(j['action'] == 'ask' and 'approve.py ask' in j['step'] and 'RECORD' not in j['step'], 'no topic message: the engine prepares and asks, as before', j)
 
+    # ---- his yes on the opening's rounds box stands in for the fresh review only while the opening is as he saw it (third review, finding-4)
+    R = Repo(tmp, 7); v = R.start(); v.message(); v.tick(TOPIC); ok(v.record('topic').returncode == 0, 'the topic box first'); v.tick(OPENING)
+    for k in range(1, 9): v.review('FIX FIRST', k, f'Opening review: FIX FIRST {k}\n')
+    R.w(v.arg + '/script.md', 'the hook words\n'); R.w(v.arg + '/visuals/hook_page.py', 'x = 1\n')
+    git = lambda *a, **env: subprocess.run(['git', '-C', str(R.d), '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True, env=dict(__import__('os').environ, **env))
+    git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'the opening', GIT_COMMITTER_DATE='2026-12-24T01:00:00-05:00')
+    r = R.run('scripts/approve.py', 'record', v.arg, '--box', 'Fresh opening review', '--words', 'Yes, take the opening', '--date', '25 Dec 2026', '--source', 'chat, 25 Dec 2026 10:00 ET', '--overtakes')
+    ok(r.returncode == 0, 'his yes on the opening rounds box is recorded', r.stderr)
+    git('add', '-A'); git('commit', '-qm', 'his yes', GIT_COMMITTER_DATE='2026-12-25T11:00:00-05:00')
+    keep = v.text()
+    R.w(v.arg + '/visuals/hook_page.py', 'x = 2\n'); git('commit', '-qam', 'a new hook page', GIT_COMMITTER_DATE='2026-12-26T01:00:00-05:00')
+    v.snap(); r = v.record('opening'); v.refused(r, 'the hook page changed after his yes: it no longer stands in for the review'); ok('not a saved PASS' in r.stderr, 'and for that reason', r.stderr)
+    git('revert', '--no-edit', 'HEAD', GIT_COMMITTER_DATE='2026-12-24T02:00:00-05:00', GIT_AUTHOR_DATE='2026-12-24T02:00:00-05:00')
+    r = v.record('opening'); ok(r.returncode == 0, 'as he saw it, his yes past the limit stands in for the fresh review', r.stdout + r.stderr)
+
     # ---- the commands printed on the pages, taken FROM the pages, on every state: each runs or refuses as the pages say
     def build(state):
         R = Repo(tmp, 100 + len(list(tmp.iterdir()))); v = R.start()
