@@ -1,6 +1,6 @@
 # Claims ledger, video 37: Marvell (2026-12-30-nvidia-invested-billion-marvell; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Lead title "Nvidia Invested $2 Billion in Marvell. Why?"; second title "Marvell: The 10-Year Bet That Won Google". Told through Matt Murphy.
-# Until the script speaks a row it has says: [] and used_in: [outline]. The says of draft 1 were applied 30 Dec 2026 (four refused or cut: handoff 04), those of draft 2 the same day (one refused, c276: handoff 06), those of drafts 3 and 4 the same day (none refused: handoffs 08 and 10). "fact" is plain words for the story-editor, not script wording.
+# Until the script speaks a row it has says: [] and used_in: [outline]. The says of draft 1 were applied 30 Dec 2026 (four refused or cut: handoff 04), those of draft 2 the same day (one refused, c276: handoff 06), those of drafts 3 to 5 the same day (none refused: handoffs 08, 10 and 12). "fact" is plain words for the story-editor, not script wording.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 # A FIGURE NEVER WITHOUT ITS PERIOD: Marvell's fiscal 2026 ended 31 Jan 2026, its fiscal 2027 ends 30 Jan 2027. as_of is the period's last day; the note gives the length.
 # 2026 quarters are UNAUDITED. kind: own is OUR arithmetic (calc shows the working): say "our sum".
@@ -656,10 +656,9 @@ claims:
   counterparty_checked: 2026-12-30 0001104659-26-140110
 - id: c43
   fact: 'Marvell votes on record at 15 December 2026: 877,510,780 ordinary shares.'
-  says:
-  - the 878 million or so ordinary shares Marvell already had
+  says: []
   used_in:
-  - script
+  - outline
   value: 877510780
   unit: common shares
   as_of: '2026-12-15'
@@ -1936,11 +1935,9 @@ claims:
   note: Year to 28 Jan 2017 (fiscal 2017), as first reported. Later filings restate it to 2,301.0 million after businesses were sold. Down from 3.6 billion two years earlier.
 - id: c140
   fact: 'Last full year: 8.19 billion dollars of sales.'
-  says:
-  - In its last full year, all of Marvell's sales together came to about 8.2 billion
-  - far more than it sold in the year to January 2026
+  says: []
   used_in:
-  - script
+  - outline
   value: 8194600000
   unit: USD
   as_of: '2026-01-31'
@@ -2062,7 +2059,6 @@ claims:
   fact: Cavium closes on 6 July 2018.
   says:
   - That deal closed in July 2018
-  - they now included the companies he'd bought
   used_in:
   - script
   as_of: '2018-07-06'
@@ -2621,7 +2617,7 @@ claims:
 - id: c185
   fact: 'PLAN. Next fiscal year: over 22 billion dollars.'
   says:
-  - he'd raised his forecast for the year to January 2028 to over 22 billion dollars
+  - he'd raised his forecast for the year to January 2028 to over 22 billion dollars. That would be far more than it sold in the year to January 2026
   used_in:
   - script
   value: 22000000000
@@ -4117,9 +4113,10 @@ claims:
   note: A date row, for the small print on the Cavium card. "Agreed to buy" goes with this date, "announced" with 20 November.
 - id: c288
   fact: 'His verdict on Cavium and Inphi, December 2026: both worked out.'
-  says: []
+  says:
+  - Murphy later said Cavium and Inphi "both worked out as homerun combinations for us"
   used_in:
-  - outline
+  - script
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -4150,9 +4147,10 @@ claims:
   note: 'Said about the Lumentum deal, in the same answer as c204. He means customers and sales gained after a deal, not the size of the risk: do not make him say "the same bet".'
 - id: c290
   fact: OUR SUM. Nvidia's 2 billion dollars was about a quarter (24.4 percent) of Marvell's sales in its last full year.
-  says: []
+  says:
+  - That's about a quarter of everything Marvell sold in its last full year
   used_in:
-  - outline
+  - script
   value: 24.4
   unit: percent
   as_of: '2026-03-31'
@@ -4162,9 +4160,10 @@ claims:
   note: 'A comparison of size only: the price of a stake beside a year of sales, the year to 31 Jan 2026, the last full year before the payment. It is NOT a quarter of Marvell.'
 - id: c291
   fact: 'Part of the growth was bought: Cavium brought 487.1 million dollars of sales in its first seven months or so.'
-  says: []
+  says:
+  - helped by companies he bought
   used_in:
-  - outline
+  - script
   value: 487100000
   unit: USD
   as_of: '2019-02-02'
@@ -4194,9 +4193,10 @@ claims:
   note: 'The "1" is the footnote mark: last quarter times four, Marvell to 29 Jul 2017, Cavium to 30 Sep 2017. An announcement''s figure, weaker than c291, which is what was booked.'
 - id: c293
   fact: 'Inphi: Marvell itself puts the next big rise in sales down to its own growth AND the purchase of Inphi.'
-  says: []
+  says:
+  - helped by companies he bought
   used_in:
-  - outline
+  - script
   as_of: '2022-01-29'
   source: Marvell Technology, Inc., Form 10-K for the year to 29 Jan 2022 (fiscal 2022), filed 10 Mar 2022, accession 0001835632-22-000016
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563222000016/mrvl-20220129.htm
@@ -4240,9 +4240,10 @@ claims:
   note: 'An estimate: 90,684,914 Lumentum shares counted on 29 Oct 2026 x 4.5, plus a few staff shares. 20 November is the date of the PRICE beside it, not of the count. Nvidia''s Lumentum preferred shares are NOT in it.'
 - id: c296
   fact: OUR SUM. If both stakes are converted and the deal closes, Nvidia would hold about 2.6 percent of the joined company's ordinary shares.
-  says: []
+  says:
+  - only about 2.6 percent of the joined company's ordinary shares
   used_in:
-  - outline
+  - script
   value: 2.63
   unit: percent
   as_of: '2026-12-15'
