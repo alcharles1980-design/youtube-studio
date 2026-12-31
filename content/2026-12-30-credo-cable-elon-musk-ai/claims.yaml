@@ -764,7 +764,7 @@ claims:
   calc: (c47 / c48 - 1) * 100
   source: Our own sum, from the rows in calc
   stale_after: '2027-03-01'
-  note: 'With the rounding in the percentages: 16 to 19%. Fair side: a year ago another customer was at a peak (42%), and a buyer is never really "without".'
+  note: 'With the rounding in the percentages: 16 to 19%. Fair side: a year ago another customer was at a peak (42%), and a buyer is never really "without". NEVER ALONE: without Customers A AND D the rest grew about 78% (c191); section 11 says what each number means.'
 - id: c50
   fact: 'OUR SUM: three months earlier everyone else had bought about 345 million.'
   says: []
@@ -789,7 +789,7 @@ claims:
   calc: (c47 / c50 - 1) * 100
   source: Our own sum, from the rows in calc
   stale_after: '2027-03-01'
-  note: 'With rounding: 22 to 24% down. Most of it is Customer D (next rows). One quarter; Brennan says such swings are normal (section 7).'
+  note: 'With rounding: 22 to 24% down. ALL of it is Customer D (c52, c53; corrected 30 Dec 2026, it said most): without D the rest rose about 7% (c195). One quarter; Brennan says such swings are normal (section 7).'
 - id: c52
   fact: 'OUR SUM: Customer D went from about 158 million...'
   says: []
@@ -2662,3 +2662,524 @@ claims:
   stale_after: '2027-02-01'
   sensitive: true
   note: 'ALLEGED breach of the Clean Air Act by gas turbines; undecided at 22 Oct 2026; the companies oppose it. Not about cables: background only, and only with both sides.'
+
+# ===== 11. WHO THE GROWTH CAME FROM (added 30 Dec 2026, outline request 1; the filing's whole table of end customers) =====
+# Two sums, both true, neither is "the real growth". WITHOUT A: +18% (c49). WITHOUT A AND D: +78%. The first is held down because Customer D shrank; the second is lifted because it leaves out
+#   the one big buyer that shrank. Never say one without the other. The fairest single picture is the split of the increase at the end of this section: it leaves nobody out.
+# Percentages are printed as whole numbers, so every result has a range, given in its note. "Everyone else" includes sales of firms Credo bought in the year; the filing gives no figure for those.
+- id: c185
+  fact: A year earlier Customer D was 42% of sales, the biggest.
+  says: []
+  used_in:
+  - outline
+  value: 42
+  unit: percent of revenue
+  as_of: '2025-11-01'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q2/5b470829-7ca0-40a4-9a43-65c66edf7b0e.pdf
+  kind: primary
+  quote: Customer D 12 % 42 % 22 % 38 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-customer-table.txt
+  note: Second figure in the row. The Dec 2025 filing has the same 42 % under another letter (Customer C). NOT NAMED.
+- id: c186
+  fact: 'Customer E: 12% of sales in the quarter to 31 October 2026.'
+  says: []
+  used_in:
+  - outline
+  value: 12
+  unit: percent of revenue
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q2/5b470829-7ca0-40a4-9a43-65c66edf7b0e.pdf
+  kind: primary
+  quote: Customer E 12 % 24 % 13 % 22 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-customer-table.txt
+  stale_after: '2027-03-01'
+  note: Missing from our first excerpt of this table, so the first handoff did not mention it. NOT NAMED.
+- id: c187
+  fact: A year earlier Customer E was 24%.
+  says: []
+  used_in:
+  - outline
+  value: 24
+  unit: percent of revenue
+  as_of: '2025-11-01'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q2/5b470829-7ca0-40a4-9a43-65c66edf7b0e.pdf
+  kind: primary
+  quote: Customer E 12 % 24 % 13 % 22 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-customer-table.txt
+  note: Same 24 % in the Dec 2025 filing, as Customer D there.
+- id: c188
+  fact: 'Customer F: 11% a year earlier, under 10% now.'
+  says: []
+  used_in:
+  - outline
+  value: 11
+  unit: percent of revenue
+  as_of: '2025-11-01'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q2/5b470829-7ca0-40a4-9a43-65c66edf7b0e.pdf
+  kind: primary
+  quote: Customer F * 11 % * *
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-customer-table.txt
+  note: The star means less than 10% of total revenue. NOT NAMED.
+- id: c189
+  fact: 'OUR SUM: without Customers A and D, sales were about 200 million dollars in the quarter to 31 October 2026.'
+  says: []
+  used_in:
+  - outline
+  value: 199869930
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: (1 - (c26 + c36) / 100) * c37
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 100 less 51 less 12 is 37% of 540.189 million.
+- id: c190
+  fact: 'OUR SUM: a year before, without the same two, about 113 million.'
+  says: []
+  used_in:
+  - outline
+  value: 112571340
+  unit: USD
+  as_of: '2025-11-01'
+  kind: own
+  calc: (1 - (c27 + c185) / 100) * c38
+  source: Our own sum, from the rows in calc
+  note: 100 less 16 less 42 is 42% of 268.027 million.
+- id: c191
+  fact: 'OUR SUM: without the two biggest buyers, Credo grew about 78% in a year.'
+  says: []
+  used_in:
+  - outline
+  value: 77.55
+  unit: percent
+  as_of: '2026-10-31'
+  kind: own
+  calc: (c189 / c190 - 1) * 100
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'With the rounding in the percentages: 69 to 87%. MEANS: all buyers but A and D together bought about 78% more than a year before. DOES NOT MEAN: Credo''s true or underlying growth (it leaves out D, which shrank), nor that every other buyer grew (Customer E was flat). Always beside c49.'
+- id: c192
+  fact: 'OUR SUM: Customer D a year before: about 113 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 112571340
+  unit: USD
+  as_of: '2025-11-01'
+  kind: own
+  calc: c185 / 100 * c38
+  source: Our own sum, from the rows in calc
+  note: 'The same figure as c190 by chance: both are 42% of the same quarter.'
+- id: c193
+  fact: 'OUR SUM: Customer D bought about 42% less than a year before.'
+  says: []
+  used_in:
+  - outline
+  value: -42.42
+  unit: percent
+  as_of: '2026-10-31'
+  kind: own
+  calc: (c53 / c192 - 1) * 100
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'With rounding: 39 to 46% down. WHY c49 is only 18%.'
+- id: c194
+  fact: 'OUR SUM: three months earlier, without A and D: about 187 million.'
+  says: []
+  used_in:
+  - outline
+  value: 186811170
+  unit: USD
+  as_of: '2026-08-01'
+  kind: own
+  calc: (1 - (c29 + c35) / 100) * c40
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c195
+  fact: 'OUR SUM: so without A and D sales ROSE about 7% on the quarter before.'
+  says: []
+  used_in:
+  - outline
+  value: 6.99
+  unit: percent
+  as_of: '2026-10-31'
+  kind: own
+  calc: (c189 / c194 - 1) * 100
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'With rounding: 1.5 to 13%, so say "rose a little" or "about 7 percent". The fall in c51 is Customer D''s alone: D fell by about 93 million, everyone but A by about 80 million.'
+- id: c196
+  fact: 'OUR SUM: Customer E bought about 65 million dollars in the quarter.'
+  says: []
+  used_in:
+  - outline
+  value: 64822680
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c186 / 100 * c37
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c197
+  fact: 'OUR SUM: Customer E a year before: about 64 million. Flat.'
+  says: []
+  used_in:
+  - outline
+  value: 64326480
+  unit: USD
+  as_of: '2025-11-01'
+  kind: own
+  calc: c187 / 100 * c38
+  source: Our own sum, from the rows in calc
+- id: c198
+  fact: 'OUR SUM: Credo''s sales rose by about 272 million dollars in the year.'
+  says: []
+  used_in:
+  - outline
+  value: 272162000
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c37 - c38
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'The filing says the same: increased by $272.2 million.'
+- id: c199
+  fact: 'OUR SUM: Customer A''s share of that rise: about 233 million more.'
+  says: []
+  used_in:
+  - outline
+  value: 232612070
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c45 - c55
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c200
+  fact: 'OUR SUM: Customer D: about 48 million less.'
+  says: []
+  used_in:
+  - outline
+  value: -47748660
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c53 - c192
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c201
+  fact: 'OUR SUM: everyone else: about 87 million more.'
+  says: []
+  used_in:
+  - outline
+  value: 87298590
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c189 - c190
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: '233 less 48 plus 87 is 272: the three parts add up to the whole rise.'
+- id: c202
+  fact: 'OUR SUM, THE FAIREST ONE LINE: of every 100 dollars of growth, about 85 came from Customer A.'
+  says: []
+  used_in:
+  - outline
+  value: 85.47
+  unit: percent of the increase in sales
+  as_of: '2026-10-31'
+  kind: own
+  calc: c199 / c198 * 100
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'With rounding: 84 to 87. Net: the rest is everyone else''s rise less D''s fall. No buyer is left out, so it cannot be turned by the choice of who to remove.'
+
+# ===== 12. BRENNAN'S WRITTEN WORDS (added 30 Dec 2026, outline request 2; the company's own releases, safe in quotation marks) =====
+- id: c203
+  fact: '1 December 2026, in writing: what he says the opportunity is.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: Ultimately, our opportunity is not simply to connect more accelerators, but to fundamentally improve the economics of AI.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: Accelerators = AI chips. The same release does not mention that one customer was half of sales.
+- id: c204
+  fact: '1 December 2026, in writing: copper and light together.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: By delivering highly reliable, high-performance and energy-efficient copper and optical connectivity solutions, we help our customers get to first token faster
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+- id: c205
+  fact: '1 September 2026, in writing: short links and long ones.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-01'
+  source: Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal Year 2027 Financial Results", 1 Sep 2026
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Technology-Group-Holding-Ltd-Reports-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx
+  kind: primary
+  quote: Our portfolio now spans connectivity from millimeters to kilometers, with solutions across optics and copper.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-01-release-q1fy27-brennan.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: 'Strong for chapter 6: said after buying DustPhotonics.'
+- id: c206
+  fact: 13 April 2026, in writing, on buying DustPhotonics.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-04-13'
+  source: Credo, press release "Credo Agrees to Acquire DustPhotonics, Accelerating Expansion into Silicon Photonics and Next Generation Optical Connectivity", 13 Apr 2026
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Agrees-to-Acquire-DustPhotonics-Accelerating-Expansion-into-Silicon-Photonics-and-Next-Generation-Optical-Connectivity/default.aspx
+  kind: primary
+  quote: we are building a vertically integrated connectivity platform that spans from copper to optical and from chip to cluster
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-04-13-release-dustphotonics-brennan.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  counterparty: closed 2026-05-28
+  note: Said the day the deal was announced; it closed 28 May 2026 (c142).
+- id: c207
+  fact: '31 May 2023, in writing: the ground had moved.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-05-31'
+  source: Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023020320/credoq42023ex-991.htm
+  kind: primary
+  quote: Most recently, the hyperscale landscape has shifted swiftly and dramatically.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: The sentence just before c113 in the same statement, so the two may be said together. Hyperscale = the biggest data centre owners. He does not mention the lost orders.
+- id: c208
+  fact: '30 November 2022, in writing, eleven weeks before the cut: he still expected at least 200 million dollars for the year.'
+  says: []
+  used_in:
+  - outline
+  value: 200000000
+  unit: USD, at least, expected
+  as_of: '2022-11-30'
+  source: Credo, press release "Credo Technology Group Holding Ltd Reports Second Quarter of Fiscal Year 2023 Financial Results", 30 Nov 2022
+  url: https://investors.credosemi.com/news-events/news/news-details/2022/Credo-Technology-Group-Holding-Ltd-Reports-Second-Quarter-of-Fiscal-Year-2023-Financial-Results-11-30-2022/default.aspx
+  kind: primary
+  quote: In our fiscal 2023 we continue to expect we will achieve at least $200 million in revenue for the full fiscal year
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2022-11-30-release-q2fy23-brennan.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: THE STAKE OF CHAPTER 3, in his own words. The year came in at 184.2 million (next section).
+- id: c209
+  fact: '24 August 2023, in writing: growth led by several customers, a broader base.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-08-24'
+  source: Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal Year 2024 Financial Results", 24 Aug 2023
+  url: https://investors.credosemi.com/news-events/news/news-details/2023/Credo-Technology-Group-Holding-Ltd-Reports-First-Quarter-of-Fiscal-Year-2024-Financial-Results-08-24-2023/default.aspx
+  kind: primary
+  quote: We believe our growth will be led by multiple customers across our range of connectivity solutions, which would result in a more diversified revenue base as we exit fiscal 2024.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-08-24-release-q1fy24-brennan.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: 'A belief about fiscal 2024. What followed: one customer was 63% of fiscal 2025 (c33 quote). State both; no verdict.'
+- id: c210
+  fact: '2 December 2024, in writing: the AI wave arrives.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-12-02'
+  source: Credo, press release "Credo Reports Second Quarter of Fiscal Year 2025 Financial Results", 2 Dec 2024
+  url: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Reports-Second-Quarter-of-Fiscal-Year-2025-Financial-Results/default.aspx
+  kind: primary
+  quote: I am pleased to share that this turning point has arrived, and we are experiencing even greater demand than initially projected, driven by AI deployments and deepening customer relationships.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-12-02-release-q2fy25-brennan.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: Eight weeks after the 7-metre release (c01). He names no customer.
+
+# ===== 13. SALES BY YEAR, FOR THE CHART (added 30 Dec 2026, outline request 3; c98, c112 and c44 are the other years) =====
+- id: c211
+  fact: 'Sales in fiscal 2020: 53.8 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 53835000
+  unit: USD
+  as_of: '2020-04-30'
+  source: 'SEC EDGAR company facts (XBRL) for Credo, our pull of 30 Dec 2026: Revenue, 10-K filed 2022-06-08, accession 0001628280-22-016593, tag us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_CRDO.csv
+- id: c212
+  fact: 'Sales in fiscal 2021: 58.7 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 58697000
+  unit: USD
+  as_of: '2021-04-30'
+  source: 'SEC EDGAR company facts (XBRL) for Credo, our pull of 30 Dec 2026: Revenue, 10-K filed 2023-06-23, accession 0001628280-23-023187, tag us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_CRDO.csv
+- id: c213
+  fact: 'Sales in fiscal 2023: 184.2 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 184194000
+  unit: USD
+  as_of: '2023-04-29'
+  source: 'SEC EDGAR company facts (XBRL) for Credo, our pull of 30 Dec 2026: Revenue, 10-K filed 2025-07-02, accession 0001628280-25-033813, tag us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_CRDO.csv
+- id: c214
+  fact: 'Sales in fiscal 2025: 436.8 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 436775000
+  unit: USD
+  as_of: '2025-05-03'
+  source: 'SEC EDGAR company facts (XBRL) for Credo, our pull of 30 Dec 2026: Revenue, 10-K filed 2026-06-15, accession 0001628280-26-043303, tag us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_CRDO.csv
+- id: c215
+  fact: 'OUR SUM: from fiscal 2024 to fiscal 2026 sales grew 6.9 times.'
+  says: []
+  used_in:
+  - outline
+  value: 6.919
+  unit: times
+  as_of: '2026-05-02'
+  kind: own
+  calc: c44 / c112
+  source: Our own sum, from the rows in calc
+  note: Two years. Say "about seven times" or give the two figures.
+
+# ===== 14. ORACLE'S DISTANCE, AND THE EARLY BUSINESS (added 30 Dec 2026, outline requests 4 and 5) =====
+- id: c216
+  fact: Oracle wanted the same cure but its links were longer than 7 metres, he says.
+  says: []
+  used_in:
+  - outline
+  value: 7
+  unit: metres, longer than
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: our connections between the NIC and the first switch are longer than 7 meters, and we can't redesign
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Oracle Corporation
+  counterparty_checked: 2026-12-30 0001193125-26-497485
+  note: 'Brennan retelling Oracle: not a quote of Oracle. NIC = the network card beside the AI chip. The result is c148 (light links built with Oracle).'
+- id: c217
+  fact: He says Credo sold designs before it sold chips.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-09'
+  source: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+  kind: secondary
+  quote: We became a semiconductor company after we sold IP in the early days.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: IP = designs other firms pay to use.
+- id: c218
+  fact: 'The filing on the same: first licence for its designs in 2014.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2014-12-31'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2023/q4/0001628280-23-023187.pdf
+  kind: primary
+  quote: In 2014, we signed our first product contract with Non-Recurring Engineering (NRE) services as well as our first IP licensing contract.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-milestones-excerpt.txt
+  note: as_of is the year named; no day is given. The filing puts the first product contract in the SAME year, so do not say it sold only designs before.
+- id: c219
+  fact: In fiscal 2023 designs were still 17% of sales; products 83%.
+  says: []
+  used_in:
+  - outline
+  value: 17
+  unit: percent of revenue
+  as_of: '2023-04-29'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2023/q4/0001628280-23-023187.pdf
+  kind: primary
+  quote: IP license engineering services revenue represented 17% and 23% of our total revenue in fiscal 2023 and 2022, respectively
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-milestones-excerpt.txt
+- id: c220
+  fact: 'CAUTION FOR CHAPTERS 1 AND 2: Credo''s first cables, in 2018, already reached seven metres at a slower speed.'
+  says: []
+  used_in:
+  - outline
+  value: 7
+  unit: metres, up to
+  as_of: '2018-12-31'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2023/q4/0001628280-23-023187.pdf
+  kind: primary
+  quote: In 2018, we created AECs, a new category of datacenter system products, beginning with developing 400G DDC solutions up to seven meters in length.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-milestones-excerpt.txt
+  note: 'as_of is the year named; no day is given. So the 2024 cable was not the first 7-metre one: it was 7 metres at 800G, twice the speed (c01). Brennan''s "from 3 meters to 7 meters" (c15) is his account of the xAI request. Never say "nobody had built one that long". Also a filed date for c91.'
+- id: c221
+  fact: 'The filing on selling its core technology: from 2013.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2013-12-31'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2023/q4/0001628280-23-023187.pdf
+  kind: primary
+  quote: In 2013, we began commercializing our core SerDes technology by providing connectivity solutions for the electrical and optical links in data centers.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-milestones-excerpt.txt
+  note: The year Brennan took over (c83). as_of is the year named. It sold to light links from the start.

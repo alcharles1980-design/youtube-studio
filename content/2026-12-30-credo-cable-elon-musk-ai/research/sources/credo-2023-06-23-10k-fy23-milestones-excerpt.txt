@@ -1,0 +1,33 @@
+SOURCE: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187 (the company's own copy, investor site)
+URL: https://s205.q4cdn.com/511065572/files/doc_financials/2023/q4/0001628280-23-023187.pdf
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+Since our founding in 2008, we have achieved several significant milestones:
+• From 2008 to 2012, we developed our proprietary, low-power, mixed-signal SerDes architecture which could scale from 25Gbps/lane
+to 50Gbps/lane and ultimately to 100Gbps/lane.
+• In 2013, we began commercializing our core SerDes technology by providing connectivity solutions for the electrical and optical links
+in data centers.
+• In 2014, we signed our first product contract with Non-Recurring Engineering (NRE) services as well as our first IP licensing contract.
+• In 2016, we commenced production shipments of our Line Card PHY products.
+• In 2017, we developed a 3.2Tbps chiplet for high bandwidth 12.8Tbps switches. This chiplet included 64 lanes of 50Gbps SerDes
+and was built in 28nm using Chip-on-Wafer-on-Substrate (CoWoS) packaging technology from TSMC.
+• In 2018, we created AECs, a new category of datacenter system products, beginning with developing 400G DDC solutions up to
+seven meters in length.
+[...]
+During fiscal 2023 and 2022, we generated $184.2 million and $106.5 million in total revenue, respectively. Product sales and product
+engineering services revenue comprised 83% and 77% of our total revenue in fiscal 2023 and 2022, respectively, and IP license and IP
+license engineering services revenue represented 17% and 23% of our total revenue in fiscal 2023 and 2022, respectively. Geographically,
+[...]
+A summary of our revenue and associated gross margin by these revenue sources for fiscal 2023 and 2022 is presented below (in
+thousands, except percentages):
+Year Ended
+April 29, 2023 April 30, 2022
+Revenue:
+Product sales $ 141,475 $ 73,721
+Product engineering services 10,780 7,741
+Total product sales and product engineering services 152,255 81,462
+IP license 29,444 23,309
+IP license engineering services 2,495 1,706
+Total IP license and IP license engineering services 31,939 25,015
+Total revenue $ 184,194 $ 106,477

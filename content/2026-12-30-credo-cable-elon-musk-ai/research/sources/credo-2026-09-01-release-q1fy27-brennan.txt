@@ -1,0 +1,6 @@
+SOURCE: Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal Year 2027 Financial Results", 1 Sep 2026
+URL: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Technology-Group-Holding-Ltd-Reports-First-Quarter-of-Fiscal-Year-2027-Financial-Results/default.aspx
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+Bill Brennan, Credo’s President and Chief Executive Officer, stated, “During the first quarter of fiscal 2027, Credo delivered revenue of $479.0 million and non-GAAP net income of $236.3 million, representing 115% and 140% year-over-year growth respectively. Our portfolio now spans connectivity from millimeters to kilometers, with solutions across optics and copper. As AI infrastructure scales, we will continue to provide an innovative suite of reliable and energy-efficient connectivity solutions for the data center.”

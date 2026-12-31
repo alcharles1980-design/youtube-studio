@@ -1,0 +1,34 @@
+SOURCE: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748 (the company's own copy, investor site)
+URL: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q2/5b470829-7ca0-40a4-9a43-65c66edf7b0e.pdf
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+reporting purposes. As a supplement to our financial statement footnote disclosure, and to provide further insight into our end customer
+concentration, the following table summarizes our revenue by customer as a percentage of total revenue based on end customer profile, rather
+than based on the contracting parties who place purchase orders or sign revenue contracts with us:
+
+Three Months Ended Six Months Ended
+Revenue October 31, 2026 November 1, 2025 October 31, 2026 November 1, 2025
+Customer A 51 % 16 % 40 % 25 %
+Customer D 12 % 42 % 22 % 38 %
+Customer E 12 % 24 % 13 % 22 %
+Customer F * 11 % * *
+
+* Less than 10% of total revenue.
+[...]
+Three Months Ended Six Months Ended
+
+November 1, 2025 November 1, 2025
+Revenue October 31, 2026 October 31, 2026
+Customer A 51 % 16 % 40 % 25 %
+Customer B 21 % 64 % 31 % 58 %
+
+* Less than 10% of total accounts receivable or total revenue.
+
+[...]
+Revenue $ 540,189 $ 268,027 101.5 % $ 1,019,192 $ 491,101 107.5 %
+
+Total revenue for the three months ended October 31, 2026 increased by $272.2 million, compared to the same period in fiscal year 2026,
+primarily due to a significant increase in the volume of unit shipments of AEC products which contributed over 90% of the increase in revenue.
+The revenue increase was primarily driven by the ramp-up of our AEC solutions at our hyperscale data center customers during the three
+months ended October 31, 2026.

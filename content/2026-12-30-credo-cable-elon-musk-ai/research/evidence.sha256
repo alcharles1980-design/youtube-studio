@@ -1,12 +1,16 @@
 # sha256 of the saved evidence files (pipeline/qa/evidence_check.py --stamp)
 245a3d4793619b96b4a939d34bcc2cd64684753e7ab32f0aff7146cbe3cc4f7f  research/sources/broadcom-2026-03-04-q1-call-transcript-excerpt.txt
 3c682b5a658c6a64e8647a38af01283da7ea1a3724ec880c8f47036190772f6e  research/sources/credo-2022-01-27-424b4-ipo-excerpt.txt
+3b6230e428f128e6599356d28342c3849d923c38350ce672dff88b38605e1a57  research/sources/credo-2022-11-30-release-q2fy23-brennan.txt
 41575019d7e3a1d7d10805e967cfeaa0031b987e8088c78963debd923950395e  research/sources/credo-2023-02-14-8k-forecast-cut.txt
 1fc3fe1cfd4a29be8eba7e7fb9f2cb4d7bb52ed35ce6fc8a1cb77be25cbe1635  research/sources/credo-2023-03-01-call-transcript-excerpt.txt
 da7a53d2edf1f7a6736f4bad41841446e3f32faf095c6d39486c55c3a5535f79  research/sources/credo-2023-03-02-10q-q3fy23-excerpt.txt
 a75b8fb533fcadf94d4fe969afaa572c726496e1a891ca46fb1810575fc54f87  research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt
 a642049ab901ae70866a38aebf0987fe8d0dfb40e478afe71cde12ca9e1ad22b  research/sources/credo-2023-06-23-10k-fy23-excerpt.txt
+bb487b6e69a79f6768ff3df6c69e77bc07ae5f2f01372822ad22d59e067f03b2  research/sources/credo-2023-06-23-10k-fy23-milestones-excerpt.txt
+aaf8507ee5cc8672d0501b7ad03c93e178a9c3e328e93d742450a7c6645c3eef  research/sources/credo-2023-08-24-release-q1fy24-brennan.txt
 7fa8f8133c7dc0e713b29f4af6d6a03e687c0809b1eebd0ad3c561a6c996a395  research/sources/credo-2024-10-10-release-zeroflap-aec.txt
+d00b15b630d5e88f4d01d395f87285835231a1d86e5fc977b0cd95744f45490f  research/sources/credo-2024-12-02-release-q2fy25-brennan.txt
 21f4a9c115be5686bc6bc2873303852deaa5080de0ce417dbed84fcbbe4a6327  research/sources/credo-2024-12-11-barclays-transcript-excerpt.txt
 ac787a2a357dbfde5d38c053016e23378e3fb93b302c303e7fad97504acc5c7d  research/sources/credo-2025-06-02-call-transcript-excerpt.txt
 5f728a8a3b2075ded45e6e779397a7098074e7a8e82b71fe9b9e9b0572adf9bd  research/sources/credo-2025-09-03-results-q1fy26-excerpt.txt
@@ -18,6 +22,7 @@ e6ec8aca4787a97a648dd9d9ed904c1a4e80f2430b8bdd9d58cca4ef12b6cc14  research/sourc
 6daa87c837efb709da553d3dc4e9cc814847f26e98d11653a7eac45d459b6793  research/sources/credo-2026-02-25-release-tensorwave-excerpt.txt
 d0550441c725eb3e47e2180805abd52c9cb0cf093ce0ab0d5237448b55e55a5c  research/sources/credo-2026-03-02-call-transcript-excerpt.txt
 e608b94725cb72c8ef1427be696a7fa6d66e5f4b2149ff5cc29bf50afbd45dd8  research/sources/credo-2026-03-03-10q-q3fy26-excerpt.txt
+e5b08cb482f5853f883b54fc1a6008af3cd31bd53e9ff025d05334e2625d442e  research/sources/credo-2026-04-13-release-dustphotonics-brennan.txt
 390f1ae041253b1b3ef7f3938258e10f7f12abf64d7a0c6dbc4c497b3e2b7d96  research/sources/credo-2026-04-28-blog-aec-award-excerpt.txt
 7f936fd669ca086c3913fd8f97e9f88d704d29c539ae84f0bfe5cc82bf693fd7  research/sources/credo-2026-05-20-release-rebellions-excerpt.txt
 863961158195b734b41da0437b12e12119ba18d30f98d2dc2639378ba7c91f64  research/sources/credo-2026-06-01-call-transcript-excerpt.txt
@@ -26,12 +31,14 @@ e608b94725cb72c8ef1427be696a7fa6d66e5f4b2149ff5cc29bf50afbd45dd8  research/sourc
 cd892a913a072e0463f558318385d058d6a79222bd765176c2d1dd887a52ce19  research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
 816e3d14a995aef5339c6b101f09189a8aebd50168040b05bd1f5e0329f5f692  research/sources/credo-2026-08-25-proxy-excerpt.txt
 79cfcddcbcbcc5c7347eb25cf2a79345a5b9399c948aab34ff43e4a1a57d3614  research/sources/credo-2026-09-01-call-transcript-excerpt.txt
+a8172fcdf44b4f477c20c0bc2fa6a50ca376d9c9355bcec63a80bfa58009fdb2  research/sources/credo-2026-09-01-release-q1fy27-brennan.txt
 d3264345a6987133c4f99e4fb628d93e904ef224b8f9c425c20121cfdf432ae4  research/sources/credo-2026-09-02-10q-q1fy27-excerpt.txt
 5dba327142887ca57fb3b39f67ba2ef0bb794c40825606881d61917ac05a5de8  research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
 00641c1b146280c5c933304932474fe59f5c44d8fedb1c5eb9b66ae6062d0b39  research/sources/credo-2026-10-12-release-alc-excerpt.txt
 3235576488e97b2d0df5e480d3999f824f876ff567e6e5338d02df81f0f2b82d  research/sources/credo-2026-11-17-release-marvell-patents.txt
 27682cc7ba53a630031bb86b5677ab7f19a1b041ece23b4fe9313dec8818f131  research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
 f6832a64762e458b9067a7b42cb6e5e4c25f596a53a441bcb39d3dbd949c7819  research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+c81720a4e35c7985bb30f7a9ecad7a929223409ec363178f805bc6d9678f219e  research/sources/credo-2026-12-02-10q-q2fy27-customer-table.txt
 3611b9028ba49316d756c87127e3cbb81e255286f1e572346c513fed473c3433  research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
 1bfe76c6576e4f6af159616cadd8dbf2993f2d8cbf07e9b6087c323dd777d1cb  research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
 b842711bf64f90392ae3bf34314ecd465bcb986dca61154454ec5160d2dd4d21  research/sources/credo-2026-12-23-8k-board.txt

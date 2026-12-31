@@ -1,0 +1,6 @@
+SOURCE: Credo, press release "Credo Reports Second Quarter of Fiscal Year 2025 Financial Results", 2 Dec 2024
+URL: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Reports-Second-Quarter-of-Fiscal-Year-2025-Financial-Results/default.aspx
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+Bill Brennan, Credo’s President and Chief Executive Officer, stated, “In the fiscal second quarter ended November 2, 2024 Credo generated record revenue of $72.0 million, up 21% sequentially and 64% year over year. The second quarter was our most successful to date across our three main product lines and Credo delivered total product revenue of $69.1 million. For the past few quarters, we have anticipated an inflection point in our revenues during the second half of fiscal 2025. I am pleased to share that this turning point has arrived, and we are experiencing even greater demand than initially projected, driven by AI deployments and deepening customer relationships.”

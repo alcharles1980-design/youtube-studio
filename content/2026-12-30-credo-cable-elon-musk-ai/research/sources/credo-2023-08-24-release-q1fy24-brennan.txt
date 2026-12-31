@@ -1,0 +1,6 @@
+SOURCE: Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal Year 2024 Financial Results", 24 Aug 2023
+URL: https://investors.credosemi.com/news-events/news/news-details/2023/Credo-Technology-Group-Holding-Ltd-Reports-First-Quarter-of-Fiscal-Year-2024-Financial-Results-08-24-2023/default.aspx
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+Bill Brennan, Credo’s President and Chief Executive Officer, stated, “For the fiscal quarter ended July 29, 2023, Credo reported revenue of $35.1 million, an increase of 9% compared to the prior quarter. Credo’s position as a market leader for high speed connectivity solutions has been years in the making, and the technology acceleration towards high bandwidth solutions with more networking density plays into our strengths. As a result, we continue to expect sequential growth throughout fiscal 2024. We believe our growth will be led by multiple customers across our range of connectivity solutions, which would result in a more diversified revenue base as we exit fiscal 2024.”
