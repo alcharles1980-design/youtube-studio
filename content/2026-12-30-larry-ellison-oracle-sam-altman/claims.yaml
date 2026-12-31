@@ -1,5 +1,5 @@
 # Claims ledger, video 39: Oracle and Larry Ellison (2026-12-30-larry-ellison-oracle-sam-altman; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
-# Lead title "Larry Ellison's Life Story: $300 Billion on Sam Altman". Told through Larry Ellison.
+# Lead title (Albert, 30 Dec 2026, 23:22 ET): "Larry Ellison: From Near Bankruptcy to a $300 Billion Bet". Told through Larry Ellison. "Bet" is OUR word: no source calls it that.
 # THE TITLE'S NUMBER: the 300 billion dollars is OpenAI's OWN statement of 23 Sep 2025. Oracle's 10-Q never names OpenAI. Never say a filing shows it.
 # Until the script speaks a row it has says: [] and used_in: [outline]. "fact" is plain words for the story-editor, not script wording.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
@@ -357,8 +357,8 @@ claims:
   - outline
   value: 9
   unit: months
-  as_of: '2007-11-26'
-  said_on: 2007-11
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
   source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
   url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
   kind: secondary
@@ -367,7 +367,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
-  note: Said at Oracle OpenWorld, November 2007 (the day is not given).
+  note: Said at Oracle OpenWorld, Sunday 11 November 2007.
 - id: c25
   fact: 'First sale: 48,000 dollars, to the CIA, by his 2007 account.'
   says: []
@@ -583,8 +583,8 @@ claims:
   says: []
   used_in:
   - outline
-  as_of: '2007-11-26'
-  said_on: 2007-11
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
   source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
   url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
   kind: secondary
@@ -592,14 +592,14 @@ claims:
   speaker: Larry Ellison
   retrieved: '2026-12-30'
   saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
-  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  recording_check: NOT HEARD, but carried by two reporters who were in the room (the Philippine Star and the New Zealand Herald), in slightly different words. Say "he told a conference in 2007"
 - id: c40
   fact: 'None of them knew what a balance sheet was: they copied one and made up the numbers.'
   says: []
   used_in:
   - outline
-  as_of: '2007-11-26'
-  said_on: 2007-11
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
   source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
   url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
   kind: secondary
@@ -615,8 +615,8 @@ claims:
   says: []
   used_in:
   - outline
-  as_of: '2007-11-26'
-  said_on: 2007-11
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
   source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
   url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
   kind: secondary
@@ -866,7 +866,7 @@ claims:
   quote: Oracle’s market capitalization fell by 80 percent, and the company appeared to be on the verge of bankruptcy.
   retrieved: '2026-12-30'
   saved: research/sources/academy-ellison-biography-excerpt.txt
-  note: The source for "near bankruptcy" in title B. Say "appeared to be". Biography, not a filing.
+  note: 'One source for "near bankruptcy" in the lead title. Say "appeared to be". Biography, not a filing. Stronger: section 17, c60, c61.'
 - id: c59
   fact: Oracle's bankers cut its credit line from 170 million to 80 million dollars in January 1991.
   says: []
@@ -3704,3 +3704,84 @@ claims:
   retrieved: '2026-12-30'
   saved: research/data/edgar_ORCL.csv
   note: Fairness row.
+
+# ===== 17. NEAR BANKRUPTCY, IN HIS OWN WORDS (the lead title; Oracle OpenWorld, San Francisco, 11 November 2007) =====
+- id: c253
+  fact: 'Ellison took the blame: he drove the company into a brick wall.'
+  says: []
+  used_in:
+  - outline
+  value: 150
+  unit: miles per hour
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
+  source: Network World, "Show kicks off with SNL skits, mellow Ellison", November 2007 (report from Oracle OpenWorld, San Francisco)
+  url: https://www.networkworld.com/article/817686/data-center-show-kicks-off-with-snl-skits-mellow-ellison.html
+  kind: secondary
+  quote: I drove the company into a brick wall at 150 miles per hour
+  speaker: Larry Ellison
+  retrieved: '2026-12-31'
+  saved: research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt
+  recording_check: NOT HEARD, but carried by two reporters who were in the room (Network World and the New Zealand Herald), in slightly different words. Say "he told a conference in 2007"
+  note: 'THE LEAD TITLE''S QUOTE. Two reporters in the room carry it: the New Zealand Herald prints "I had driven the company into a brick wall at 150mph". Hear the recording before fixing the small words.'
+- id: c254
+  fact: His finance chief told him the company was close to bankruptcy.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-11'
+  source: Network World, "Show kicks off with SNL skits, mellow Ellison", November 2007 (report from Oracle OpenWorld, San Francisco)
+  url: https://www.networkworld.com/article/817686/data-center-show-kicks-off-with-snl-skits-mellow-ellison.html
+  kind: secondary
+  quote: Ellison was told by his CFO that company teetered on bankruptcy.
+  retrieved: '2026-12-31'
+  saved: research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt
+  note: CARRIES "NEAR BANKRUPTCY" IN THE LEAD TITLE. The reporter's words for what Ellison said on stage, not a quotation. The CFO is not named. The report says 1991.
+- id: c255
+  fact: '"It was a disaster." And he asked for a second chance.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
+  source: 'The New Zealand Herald, "Early Oracle: pizza and programming for the CIA", November 2007 (report from Oracle OpenWorld, San Francisco)'
+  url: https://nzherald.co.nz/technology/early-oracle-pizza-and-programming-for-the-cia/DYHLKJHSJZTJX6NT3BT46F6VQM
+  kind: secondary
+  quote: I said give me a second chance, I now know what a recession is.
+  speaker: Larry Ellison
+  retrieved: '2026-12-31'
+  saved: research/sources/nzherald-2007-11-ellison-openworld-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: The Herald prints "It was a disaster" just before, as his words too.
+- id: c256
+  fact: 'The start-up years: the bank about to take his house.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
+  source: 'The New Zealand Herald, "Early Oracle: pizza and programming for the CIA", November 2007 (report from Oracle OpenWorld, San Francisco)'
+  url: https://nzherald.co.nz/technology/early-oracle-pizza-and-programming-for-the-cia/DYHLKJHSJZTJX6NT3BT46F6VQM
+  kind: secondary
+  quote: The bank's about to foreclose on my house, a marine's about to shoot me. This start-up stuff was not what I thought it would be
+  speaker: Larry Ellison
+  retrieved: '2026-12-31'
+  saved: research/sources/nzherald-2007-11-ellison-openworld-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: A joke about the late 1970s, NOT about 1990. Never use it for the near bankruptcy.
+- id: c257
+  fact: The name was free because the CIA project failed.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-11'
+  said_on: '2007-11-11'
+  source: 'The New Zealand Herald, "Early Oracle: pizza and programming for the CIA", November 2007 (report from Oracle OpenWorld, San Francisco)'
+  url: https://nzherald.co.nz/technology/early-oracle-pizza-and-programming-for-the-cia/DYHLKJHSJZTJX6NT3BT46F6VQM
+  kind: secondary
+  quote: Because the project failed the name was available
+  speaker: Larry Ellison
+  retrieved: '2026-12-31'
+  saved: research/sources/nzherald-2007-11-ellison-openworld-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: He, too, says it failed; the museum record (c20) says only that they asked to keep the name.
