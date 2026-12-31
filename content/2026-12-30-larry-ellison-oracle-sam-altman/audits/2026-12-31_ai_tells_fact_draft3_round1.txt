@@ -1,0 +1,109 @@
+sentences 156, words 2656, mean 17.0, sd 6.8, short(<=5) 5, long(>=25) 21
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+    of buying back its own shares, it was now selling new ones, and borrowing more through bonds,
+    by a year of its sales, once for the crisis and once for today.
+   With Ellison still at the top, it now owed 1 dollar and 73 cents,
+   with Google, Meta and others.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   So is Larry Ellison heading for the same wall again? | We call this a bet, and the word is ours. | Ellison isn't handing 300 billion dollars to Sam Altman, who runs OpenAI.
+   His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. | "I believed until I was twelve years old that I was not adopted," he said in a 1997 interview. | Almost everyone
+   "And in fact we did," Ellison said in 1997. | Oracle brought out its database in June 1979. | IBM's first one didn't follow until February 1982.
+   Nobody could control it, as he put it, and in 1990 Oracle's numbers stopped adding up. | For the year to May 1990, Oracle had first reported a profit of 117.4 million dollars. | By our sum from a later filing, almost a t
+   Ken Jacobs, an early employee, later said the company had "a near death experience", and that it needed cash just to meet payroll. | By a reporter's account of that 2007 conference, Ellison said his finance chief had tol
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] "It's really complete gibberish." The man who had made his name by ignoring the experts was now the expert himself.
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] "Of course, the other possibility is you're crazy." So is Larry Ellison heading for the same wall?
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['adopted']: His mother was 19 and unmarried, and at nine months old he w...
+  ['found']: As a teenager, he said, he'd found that it paid him more tha...
+  ['experts']: The experts said that such a database could be built, but th...
+  ['control']: Looking back on those years, Ellison said he'd found himself...
+  ['profit']: For the year to May 1990, Oracle had first reported a profit...
+  ['later']: By our sum from a later filing, almost a third of that profi...
+  ['alleged']: Three years later, the US markets regulator, the SEC, allege...
+  ['large']: Then, in June 2024, Ellison put his name to a statement that...
+  ['altman', 'centres']: By 21 January 2025, he was at the front door, at the White H...
+  ['borrowed']: To measure how heavy that is, we did a sum of our own, divid...
+  ['cents', 'dollar']: At the end of May 1991, with Ellison as chief executive, Ora...
+  ['profit']: And while his company was losing money in the year to May 19...
+  ['leases']: By 30 November 2026, Oracle had signed 263 billion dollars o...
+  ['chips', 'group']: And when Microsoft gave back a group of chips, Oracle says i...
+  ['contracts']: In the three months to November 2026, Oracle signed 42 billi...
+  ['failure']: We do know how he says he behaves when failure comes near....
+  ['crazy', "you're"]: "When people start telling you that you're crazy, you just m...
+  ['whether']: Whether Oracle is growing too rapidly again, we can't tell y...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.40  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 18  [ear rule: one breath; keep few]
+  distinct first words: 0.42  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 0  [flag: split it, or give the listener a rest]
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+  a year -> a quarter: It wasn't living off OpenAI in the year to May 2026, because no single | In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contra
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+  300 billion: The next day, OpenAI put its price on the deal, the 300 billion. | You won't find the 300 billion in the Oracle filings we searched.
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So what happens if a big one can't? | Ellison hasn't answered that anywhere we could find, but his company's
+  So is Larry Ellison heading for the same wall? | On this record, our answer is no.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  1 of 48 multi-sentence paragraphs (2%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  3 (1.1 per 1k words): , renting, , dividing, , talking
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+  [\b(experts|analysts|critics|economists|m] The experts said that such a database could be built, but that it would never be fast enough to be useful.
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  more than billion dollars; so is larry ellison; is larry ellison heading; larry ellison heading for; ellison heading for the; heading for the same; for the same wall; billion dollars a year; the year to may; renting out computing power; year to may to; wanted him to be; year to may oracle; money in the year; he said i had
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  And that January, its banks cut its line of credit by more than half.
+  Altman said, "I think this will be the most important project of this era." That July, OpenAI and Oracle agreed to build much more.
+  From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.
+  Oracle says it took out some contracts because of a new US rule, and its finance chief said most of their value was replaced within those th
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … More than 300 billion dollars over five years is what OpenAI, the company that makes ChatGPT, said in September 2025 its deal with Larry Ellison's Oracle was wo
+   … The fastest-growing part is renting out computing power, up 77 percent in the year to May 2026, to 18.1 billion dollars, and that's what OpenAI would be paying 
+   … By a 2007 report, he put in 1,200 dollars, all the money in his pocket.
+   … The first copy sold for 48,000 dollars, by that 2007 report, and Ellison said the money took nine months to arrive.
+   … That summer, renting out computing power was still small, at 138 million dollars in three months.
+   … On 9 September 2025, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before.
+   … From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.
+   … With Ellison still at the top, it now owed 1 dollar and 73 cents, about nine times as much for each dollar of sales.
+   … And while his company was losing money in the year to May 1991, it made a profit of 9.7 billion dollars in the six months to November 2026.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

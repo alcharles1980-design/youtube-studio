@@ -1,0 +1,1 @@
+PASS  edgar_ORCL.csv: 121 rows from SEC EDGAR company facts: Oracle Corporation (CIK 1341439), pulled 2026-12-31

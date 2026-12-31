@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i132 NEW -> have `opening_check.py` NUMBER_HOLDS also flag any on-screen number that is not in the spoken... -> no check yet
 - i175 NEW -> have contract_check.py fail any claims.yaml row in the R14 section whose `says` is empty... -> no check yet
 - i591 NEW -> have build_scenes.py fail when a chart is fully drawn for under 2.5 s, when... -> no check yet
+- i729 NEW -> have contract_check.py warn when a spoken event sits in a different order from the... -> no check yet
+- i730 NEW -> have the precheck flag any spoken "the next year" or "a new rule" whose... -> no check yet
 - i002 NEW -> check: test:tests/test_review_flow.py
-- i014 NEW -> check: test:tests/test_ai_tells_lists.py
-- i015 N6 -> check: test:tests/check_repo.py
-- ... and 10 more caught by a check: `evals/INBOX.md`
+- ... and 12 more caught by a check: `evals/INBOX.md`
