@@ -7,6 +7,7 @@ The machine-readable list is in `feeds.yaml`. Check freshness with `python scrip
 | (none yet) | YouTube Analytics API | views, retention, revenue per video | daily | — | /yt-retention, business/TRACKER.md |
 | sec_edgar | SEC EDGAR company facts | a company's yearly figures from its filings | on demand, per video | `pipeline/facts/facts.py selftest` | claims.yaml of each video |
 | treasury_debt | US Treasury Fiscal Data | federal debt, daily | daily | manifest per pull | claims.yaml |
+| share_page | our download-page Worker | health only, no data | on demand | — | integrations/share-page.md |
 
 **The facts in our videos:** `data/SOURCES.md` (every kind of fact, its source, how a pull is kept, and whether it may be shown).
 
