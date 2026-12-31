@@ -1,9 +1,11 @@
-"""Albert's yes on a box, read by the check that box runs (30 Dec 2026, SpaceX v7: he had accepted the points in recorded words and contract_check still failed them).
-
-One way only for his word to count: the one written form on the check's OWN box of status.md (BOXES: the box's text starts with that label, so a check's name typed
-in a note or on another box counts for nothing), backed by a memory/APPROVALS.md row recorded for that box, still standing (no later "no" or "not yet"),
-and not older than the last change of what it accepts (git commit time; an uncommitted change is "now"; a history that cannot be read accepts nothing).
-On the same day it counts only when a matching ledger row's source gives the time ("30 Dec 2026 20:43 ET") and that time is not before the change."""
+"""THE ONE RULE for every check that lets Albert's yes stand in for a result (30-31 Dec 2026). His yes counts only when it is
+  1. for the same video,
+  2. on the exact box that names that check (written there, and backed by a memory/APPROVALS.md row recorded for that box, with no later "no" or "not yet"),
+  3. said after the thing it accepts was saved (git commit time; uncommitted is "now"; a history that cannot be read accepts nothing;
+     on the same day only a ledger row whose source gives the time, "30 Dec 2026 20:43 ET", can show it),
+  4. and it expires at any later change to what it accepted (the same comparison, made again on every run).
+Every such reader calls yes_for(). The one exception is his own (18 Dec 2026): a SCRIPT edited after he accepted it stays accepted while a current
+passing fact review covers the new text (contract_check._accepted_after, versions.review_status 'current-accepted')."""
 import datetime, pathlib, re, subprocess, sys
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -29,14 +31,6 @@ def changed_at(video, paths=('visuals',)):
     except (OSError, ValueError, subprocess.SubprocessError): return None
 
 
-def rounds_rows(video, kind):
-    """-> the ledger rows recorded for the rounds box of this kind's section: a time is never taken from another box's row."""
-    v = pathlib.Path(video); text = engine.decision_text(v, engine.ROUNDS_BOX[kind][0])
-    if not text: return []
-    head = re.sub(r'[`*]', '', approve.FORM.sub('', text))[:40]
-    return [r for r in engine.ledger_rows() if r['video'] == v.name and r['box'].startswith(head)]
-
-
 def not_before(video, day, words, since, rows):
     """True when his yes (`day`, `words`) is not older than `since`. rows: the ledger rows of the box it was said on. Same day: a readable, not-future time or nothing."""
     if since is None or day < since.date(): return False
@@ -49,20 +43,38 @@ def not_before(video, day, words, since, rows):
     return False
 
 
-def box_yes(video, check, paths=PLAN):
-    """-> (date, words) of his newest standing yes on the check's own box (BOXES[check]) of status.md, dated on or after the last change of `paths`; else None."""
+def yes_for(video, box_text, paths):
+    """-> (date, words) of his newest yes on the box with this text that accepts `paths` of this video as they are now, else None (the rule at the top)."""
+    v = pathlib.Path(video).resolve(); found = []
+    if not box_text: return None
+    rows = [r for r in approve.in_force(engine.ledger_rows()) if r['video'] == v.name and r['yn'] == 'yes' and engine.row_names_box(r, box_text)]
+    since = changed_at(v, paths)
+    for d, words in engine.albert_words(box_text):
+        mine = [r for r in rows if r['date'] == engine.day_text(d) and engine._norm(r['words']) == engine._norm(words)]
+        if mine and not_before(v, d, words, since, mine): found.append((d, words))
+    return max(found, key=lambda x: x[0]) if found else None
+
+
+def drawn_from(video, paths):
+    """`paths`, plus voice/sentences.json for a film without visuals/SCENES.yaml: its picture code (visuals/spec.py, scenes.py) places pictures by those lines."""
+    return tuple(paths) if (pathlib.Path(video) / 'visuals/SCENES.yaml').is_file() else (*paths, 'voice/sentences.json')
+
+
+def plan_paths(video):
+    """The picture plan of this film. Without SCENES.yaml the plan is written in code, so spec.py and scenes.py are part of it."""
+    return PLAN if (pathlib.Path(video) / 'visuals/SCENES.yaml').is_file() else drawn_from(video, (*PLAN, 'visuals/spec.py', 'visuals/scenes.py'))
+
+
+def box_yes(video, check):
+    """-> (date, words) of his yes on the check's own box (BOXES[check]) of status.md for the picture plan as it is now, else None."""
     v = pathlib.Path(video).resolve(); f = v / 'status.md'
     if not f.is_file(): return None
-    since = changed_at(v, paths); label = BOXES[check]
-    rows = approve.in_force(engine.ledger_rows()); found = []
+    found = []
     for line in f.read_text().splitlines():
         b = re.match(r'\s*- \[( |x|X|~)\] (.*)', line)
-        if not b or not re.sub(r'[`*]', '', b.group(2)).startswith(label): continue
-        for d, words in engine.albert_words(b.group(2)):
-            # the row is the one recorded for THIS box: approve.py cuts its label at 90 characters
-            mine = [r for r in rows if r['video'] == v.name and r['date'] == engine.day_text(d) and r['yn'] == 'yes' and engine._norm(r['words']) == engine._norm(words)
-                    and len(r['box']) >= min(89, len(label)) and r['box'][:len(label)] == label[:len(r['box'])]]
-            if mine and not_before(v, d, words, since, mine): found.append((d, words))
+        if b and re.sub(r'[`*]', '', b.group(2)).startswith(BOXES[check]):
+            word = yes_for(v, b.group(2), plan_paths(v))
+            if word: found.append(word)
     return max(found, key=lambda x: x[0]) if found else None
 
 

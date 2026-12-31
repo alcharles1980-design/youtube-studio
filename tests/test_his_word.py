@@ -21,6 +21,7 @@ def film(box=BOX, day='20 Dec 2026', words='5. Its fine', ledger=True, ledger_bo
     """A video in its own git history (visuals last changed 20 Dec 01:00 ET) with one box of status.md carrying his word; approve.LEDGER points at its ledger."""
     d = pathlib.Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, d, ignore_errors=True); v = d / 'content/2026-12-21-x'; (v / 'visuals').mkdir(parents=True)
     (v / 'visuals/SCENES.yaml').write_text(scenes)
+    (v / 'audits').mkdir(); (v / 'audits' / NM).write_text('Pictures review: FIX FIRST\n')
     (v / 'status.md').write_text(f'## 6. Pictures\n- [x] {box} **Albert ({day}):** "{words}"{after}\n' if words else f'## 6. Pictures\n- [x] {box} (showrunner: he is fine with it)\n')
     rounds = f'- [x] {ROUNDS} **Albert ({day}):** "{words}"\n' if words else f'- [ ] {ROUNDS}\n'
     (v / 'status.md').write_text((v / 'status.md').read_text() + rounds)
@@ -29,7 +30,9 @@ def film(box=BOX, day='20 Dec 2026', words='5. Its fine', ledger=True, ledger_bo
     row = lambda b: f'| {day} | {v.name} | {b} | "{words}" | yes | {source} |\n'
     approve.LEDGER.write_text(approve.HEAD + (row(label(ledger_box or box)) + row(label(ROUNDS)[:60] + ' [rounds when recorded: pictures=8]') if ledger and words else ''))
     git(d, 'init', '-q')
-    if commit: git(d, 'add', '-A'); git(d, 'commit', '-qm', 'x', GIT_COMMITTER_DATE=CHANGED)
+    if commit:      # the pictures report was saved on 18 Dec, the pictures last changed on 20 Dec
+        git(d, 'add', 'content/2026-12-21-x/audits'); git(d, 'commit', '-qm', 'r', GIT_COMMITTER_DATE='2026-12-18T01:00:00-05:00')
+        git(d, 'add', '-A'); git(d, 'commit', '-qm', 'x', GIT_COMMITTER_DATE=CHANGED)
     return v
 
 
@@ -112,8 +115,8 @@ def test_pictures_review_agrees_with_review_py():
     assert [l for l, m in pictures(v, state='current', verdict=False)] == ['PASS']
     assert [l for l, m in pictures(v, accepted=False)] == ['FAIL'], 'no word of his'
     assert [l for l, m in pictures(v, rounds=6)] == ['FAIL'], 'below the limit a new review is free'
-    assert [l for l, m in pictures(v, word='2026-12-17')] == ['FAIL'], 'older than the review'
-    old = pictures(v, word='2026-12-19')         # newer than the review, older than the picture change of 20 Dec
+    assert [l for l, m in pictures(film(day='17 Dec 2026'))] == ['FAIL'], 'older than the review'
+    old = pictures(film(day='19 Dec 2026'))         # newer than the review, older than the picture change of 20 Dec
     assert [l for l, m in old] == ['FAIL'] and 'only a new word of his' in old[0][1], old
 
 
@@ -152,16 +155,17 @@ def test_scene_events_only_his_word_on_its_own_box_drops_it():
 
 def test_pre_albert_reads_the_same_yes():
     """pre_albert.py refused the viewer test he had accepted (SpaceX v7, draft 3x) although contract_check passed it."""
-    v = film(); (v / 'script.md').write_text('x\n'); (v / 'film.mp4').write_bytes(b'x')
+    v = script_film(yes_day='20 Dec 2026', counts='cold=8 viewer=8', review_day='2026-12-19'); (v / 'film.mp4').write_bytes(b'x')
     code = ('import sys, runpy; sys.path[:0] = [{qa!r}, {sc!r}]\n'
-            'import versions, pathlib\n'
-            'versions.review_status = lambda f, key="fact_review": {{"file": pathlib.Path("2026-12-19_value_review_draft1.md"), "state": "stale", "stamp": "a", "now": "b", "verdict": True, "verdict_note": "t"}}\n'
+            'import versions, pathlib, approve\n'
+            'approve.LEDGER = pathlib.Path({ledger!r})\n'
+            'versions.review_status = lambda f, key="fact_review": {{"file": pathlib.Path("2026-12-19_value_review_draft9.md"), "state": "stale", "stamp": "a", "now": "b", "verdict": True, "verdict_note": "t"}}\n'
             'versions.round_check = lambda f, k, **kw: {{"rounds": 8, "limit": 7, "ok": True, "accepted": ACC, "decided": ACC, "word": ("2026-12-20", "1. Yes")}}\n'
             'sys.argv = ["pre_albert.py", {v!r}, "--render", {film!r}]\n'
-            'runpy.run_path({tool!r}, run_name="__main__")\n').format(qa=str(ROOT / 'pipeline/qa'), sc=str(ROOT / 'scripts'), v=str(v), film=str(v / 'film.mp4'), tool=str(ROOT / 'scripts/pre_albert.py'))
+            'runpy.run_path({tool!r}, run_name="__main__")\n').format(qa=str(ROOT / 'pipeline/qa'), sc=str(ROOT / 'scripts'), v=str(v), film=str(v / 'film.mp4'), tool=str(ROOT / 'scripts/pre_albert.py'), ledger=str(approve.LEDGER))
     said = {acc: subprocess.run([sys.executable, '-c', code.replace('ACC', acc)], capture_output=True, text=True, timeout=600).stdout for acc in ('True', 'False')}
-    assert 'VIEWER-TEST: 2026-12-19_value_review_draft1.md read script' in said['False'], said['False'][-2000:]
-    assert 'VIEWER-TEST: 2026-12-19_value_review_draft1.md read script' not in said['True'] and 'Albert accepted the work' in said['True'], said['True'][-2000:]
+    assert 'VIEWER-TEST: 2026-12-19_value_review_draft9.md read script' in said['False'], said['False'][-2000:]
+    assert 'VIEWER-TEST: 2026-12-19_value_review_draft9.md read script' not in said['True'] and 'Albert accepted the work' in said['True'], said['True'][-2000:]
 
 
 def test_a_checks_name_typed_on_another_box_counts_for_nothing():
@@ -193,7 +197,7 @@ COLD = 'Fresh agent with pipeline/qa/cold_review_prompt.md; at most 7 rounds, th
 
 def script_film(yes_day='28 Dec 2026', counts='cold=7 viewer=0', review_day='2026-12-30', at='10:00', stamp=True):
     """Real engine, real rounds rule: the cold review and the viewer test share one box."""
-    v = film(); (v / 'audits').mkdir(); (v / 'script.md').write_text('# a\n\n## Hook\n\nhello there.\n')
+    v = film(); (v / 'script.md').write_text('# a\n\n## Hook\n\nhello there.\n')
     approve.LEDGER.write_text(approve.HEAD + f'| {yes_day} | {v.name} | {COLD[:60]} [rounds when recorded: {counts}] | "I accept it" | yes | chat, {yes_day}{" " + at + " ET" if at else ""} |\n')
     (v / 'status.md').write_text(f'## 4. Script\n- [x] {COLD} **Albert ({yes_day}):** "I accept it"\n')
     sha = versions.sha(v / 'script.md') if stamp else '0' * 12
@@ -237,6 +241,136 @@ def test_pictures_pack_reads_the_same_yes():
         return [l for l in (out / 'map.md').read_text().split('\n') if l.startswith('SHOTS')]
     assert pack(film(words=''))[0].startswith('SHOTS FAIL')
     got = pack(film()); assert len(got) == 1 and got[0].startswith('SHOTS NOTE') and 'Its fine' in got[0], got
+
+
+def ledger(*rows): approve.LEDGER.write_text(approve.HEAD + ''.join(f'| {d} | 2026-12-21-x | {b} | "{w}" | {yn} | chat, {d} 03:00 ET |\n' for d, b, w, yn in rows))
+
+
+ROUNDS_ROW = ROUNDS[:60] + ' [rounds when recorded: pictures=8]'
+
+
+def test_a_yes_recorded_for_another_box_passes_nothing_on_any_day():
+    v = film()      # the rounds box carries the words, but the only row is for another box (a day AFTER the review and the last picture change)
+    ledger(('20 Dec 2026', 'Albert approves the voice spend of up to $2', '5. Its fine', 'yes'))
+    assert [l for l, m in pictures(v)] == ['FAIL']
+    v = script_film(yes_day='31 Dec 2026', counts='cold=7 viewer=7')
+    ledger(('31 Dec 2026', 'Albert approves the voice spend of up to $2', 'I accept it', 'yes'))
+    assert viewer(v)[0] == ['FAIL']
+    assert engine.albert_word(f'{ROUNDS} **Albert (31 Dec 2026):** "I accept it"', v.name) is None, 'the box itself does not count it either'
+
+
+def test_the_one_rule_needs_a_row_of_this_video_and_this_box_even_on_a_later_day():
+    import his_word
+    v = film(day='22 Dec 2026'); box = f'{ROUNDS} **Albert (22 Dec 2026):** "5. Its fine"'
+    assert his_word.yes_for(v, box, ['visuals']), 'the pictures changed on the 20th, he said it on the 22nd'
+    ledger(('22 Dec 2026', 'Albert approves the voice spend of up to $2', '5. Its fine', 'yes'))
+    assert his_word.yes_for(v, box, ['visuals']) is None, 'the only row is for another box'
+    ledger(('22 Dec 2026', ROUNDS_ROW, '5. Its fine', 'yes')); approve.LEDGER.write_text(approve.LEDGER.read_text().replace(v.name, '2026-12-22-y'))
+    assert his_word.yes_for(v, box, ['visuals']) is None, 'the only row is for another video'
+
+
+def test_the_same_short_yes_to_two_boxes_on_one_day_gets_two_rows():
+    film(ledger=False)
+    for box in ('Albert approves the script of this film', 'Albert approves the voice spend of up to $2'):
+        assert approve.ledger_add('20 Dec 2026', '2026-12-21-x', box, 'Yes', 'chat') is True, box
+    assert not approve.ledger_add('20 Dec 2026', '2026-12-21-x', 'Albert approves the voice spend of up to $2', 'Yes', 'chat'), 'the same box twice is one row'
+
+
+def test_the_box_label_must_be_the_boxs_own_start():
+    row = dict(box=ROUNDS_ROW)
+    assert engine.row_names_box(row, ROUNDS + ' (asked 30 Dec 2026) **Albert (1 Dec 2026):** "x"')
+    assert not engine.row_names_box(row, 'see the note: ' + ROUNDS), 'the label must come first'
+    assert not engine.row_names_box(dict(box='Pictures cold review'), ROUNDS), 'a few words are not a label'
+    assert not engine.row_names_box(dict(box=''), ROUNDS)
+
+
+def test_a_later_no_and_a_time_to_come_count_for_nothing():
+    v = film(); ledger(('20 Dec 2026', ROUNDS_ROW, '5. Its fine', 'yes'), ('20 Dec 2026', ROUNDS_ROW, 'no, not those', 'no'))
+    assert [l for l, m in pictures(v)] == ['FAIL'], 'taken back in the ledger'
+    import clock, datetime
+    v = film(day='31 Dec 2026', source='chat, 31 Dec 2026 23:00 ET'); git(v, 'commit', '-qm', 'y', '--allow-empty')
+    (v / 'visuals/SCENES.yaml').write_text('scenes: [1]\n'); git(v, 'add', '-A'); git(v, 'commit', '-qm', 'c', GIT_COMMITTER_DATE='2026-12-31T01:00:00-05:00')
+    keep = clock.now
+    try:
+        clock.now = lambda: datetime.datetime(2026, 12, 31, 22, 0, tzinfo=clock.TZ)
+        assert len(fails(shots(v))) > 1, 'a time that has not come yet'
+        clock.now = lambda: datetime.datetime(2026, 12, 31, 23, 30, tzinfo=clock.TZ)
+        assert len(fails(shots(v))) == 1
+    finally: clock.now = keep
+
+
+def test_his_yes_on_the_cold_review_alone_never_accepts_the_script():
+    for n in (0, 6, 7):
+        v = script_film(yes_day='30 Dec 2026', counts='cold=7 viewer=0')
+        assert script_accepted(v, n)[0] is False, n
+    v = script_film(yes_day='30 Dec 2026', counts='cold=7 viewer=7')
+    assert script_accepted(v, 7)[0] is True
+
+
+def script_accepted(v, viewer_rounds):
+    rows = [dict(video=v.name, kind=k, round=str(i), verdict='FIX FIRST', date='2026-12-27') for k, n in (('cold', 7), ('viewer', viewer_rounds)) for i in range(1, n + 1)]
+    (v / 'audits/2026-12-30_scorecard_draft9.md').write_text(f'Script sha: {versions.sha(v / "script.md")}\nVerdict: FIX FIRST\nScore: 60\n')
+    git(v, 'add', '-A'); git(v, 'commit', '-qm', 's', '--allow-empty', GIT_COMMITTER_DATE='2026-12-30T02:00:00-05:00')
+    keep = engine.gate_rows; engine.gate_rows = lambda: rows
+    try: return cc.script_accepted(v)
+    finally: engine.gate_rows = keep
+
+
+def test_a_yes_said_before_the_report_was_saved_counts_for_nothing():
+    v = script_film(yes_day='28 Dec 2026', counts='cold=7 viewer=7', review_day='2026-12-30')      # saved on the 30th
+    old = v / 'audits/2026-12-19_value_review_draft9.md'                                          # named for its launch day
+    (v / 'audits/2026-12-30_value_review_draft9.md').rename(old); git(v, 'add', '-A'); git(v, 'commit', '-qm', 'n', GIT_COMMITTER_DATE='2026-12-30T02:00:00-05:00')
+    assert viewer(v)[0] == ['FAIL']
+
+
+def edit(v, f, text='changed\n', when='2026-12-31T01:00:00-05:00'):
+    p = v / f; p.parent.mkdir(exist_ok=True); p.write_text(text); git(v, 'add', '-A'); git(v, 'commit', '-qm', 'e', GIT_COMMITTER_DATE=when)
+
+
+def test_a_film_drawn_in_code_loses_his_yes_when_the_code_changes():
+    import his_word
+    def code_film():
+        v = film(); (v / 'visuals/SCENES.yaml').unlink(); git(v, 'add', '-A'); git(v, 'commit', '-qm', 'no plan file', GIT_COMMITTER_DATE=CHANGED)
+        assert his_word.box_yes(v, 'shot_kind'); return v
+    for f in ('visuals/spec.py', 'visuals/scenes.py', 'voice/sentences.json'):
+        v = code_film(); edit(v, f, when='2026-12-21T01:00:00-05:00')
+        assert his_word.box_yes(v, 'shot_kind') is None, f
+    v = film(); edit(v, 'visuals/spec.py', when='2026-12-21T01:00:00-05:00')
+    assert his_word.box_yes(v, 'shot_kind'), 'with SCENES.yaml the builder code is not the plan'
+    v = code_film(); edit(v, 'voice/sentences.json', when='2026-12-21T01:00:00-05:00')
+    assert [l for l, m in pictures(v)] == ['FAIL']
+
+
+def test_a_script_edited_after_his_yes_needs_a_fact_review_of_the_new_text():
+    v = script_film(yes_day='30 Dec 2026', counts='cold=7 viewer=7')
+    assert viewer(v)[0] == ['PASS']
+    edit(v, 'script.md', '# a\n\n## Hook\n\nanother line.\n')
+    assert viewer(v)[0] == ['FAIL']
+    (v / 'audits/2026-12-31_fact_review_draft9.md').write_text(f'Script sha: {versions.sha(v / "script.md")}\nScope: full\n')
+    keep = versions.review_status
+    versions.review_status = lambda f, k='fact_review': {'state': 'current', 'verdict': True, 'file': None} if k == 'fact_review' else keep(f, k)
+    try: assert viewer(v)[0] == ['PASS'], 'his own exception of 18 Dec'
+    finally: versions.review_status = keep
+
+
+def test_a_stale_scorecard_is_current_accepted_only_for_a_yes_after_it_was_saved():
+    for yes_day, want in (('30 Dec 2026', 'current-accepted'), ('29 Dec 2026', 'stale')):
+        v = script_film(yes_day=yes_day, counts='cold=7 viewer=7')
+        (v / 'audits/2026-12-19_scorecard_draft9.md').write_text(f'Script sha: {"0" * 12}\nVerdict: PASS\nScore: 90\nFact integrity: PASS\n')
+        git(v, 'add', '-A'); git(v, 'commit', '-qm', 's', GIT_COMMITTER_DATE='2026-12-30T02:00:00-05:00')
+        keep = versions.review_status, versions.verdict, engine.gate_rows
+        engine.gate_rows = lambda: [dict(video=v.name, kind=k, round=str(i), verdict='FIX FIRST', date='2026-12-19') for k in ('cold', 'viewer') for i in range(1, 8)]
+        versions.verdict = lambda k, t: (True, 't')
+        versions.review_status = lambda f, k='fact_review': {'state': 'current', 'verdict': True, 'file': pathlib.Path('f.md')} if k == 'fact_review' else keep[0](f, k)
+        try: assert keep[0](v, 'scorecard')['state'] == want, (yes_day, keep[0](v, 'scorecard'))
+        finally: versions.review_status, versions.verdict, engine.gate_rows = keep
+
+
+def test_every_word_on_the_repos_own_pages_still_reads():
+    """the box rule must not turn a recorded word of an older video into "typed by hand" (words before BOX_FROM were sometimes written on a second box)."""
+    keep = approve.LEDGER; approve.LEDGER = ROOT / 'memory/APPROVALS.md'
+    try: assert {p.parent.name: engine.hand_words(p.parent) for p in ROOT.glob('content/2026-*/status.md') if engine.hand_words(p.parent)} == {}
+    finally: approve.LEDGER = keep
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 379. Left out on purpose: 11. Could not place: 8.
+Rules: 380. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -375,7 +375,7 @@ Rules: 379. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 52 rules)
+(key `every`; 53 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -407,6 +407,7 @@ Rules: 379. Left out on purpose: 11. Could not place: 8.
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
 - "As for video angles, I need you to ... -> EN:[Albert's five approvals]
+- same video; the exact box that names that ... -> EN:[Albert's five approvals]
 - 30 ET ("yes, you can work on that ... -> EN:[Albert's five approvals]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]

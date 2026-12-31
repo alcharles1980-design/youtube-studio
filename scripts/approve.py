@@ -109,10 +109,10 @@ def ledger_rows():
 def ledger_add(date, video, box, words, source, yn='yes', again=False):
     """Append one row (never edits an old one). -> False when the same date, video, words, answer and source are already there (one row per approval;
     with again=True (record --again, 19 Dec 2026) the source also has to match, so a same-day repeat of a short answer gets its own row).
-    A no or a not-yet is a repeat only on the SAME box ("1. No 2. No" is two refusals): dropped, it would leave that box's yes in force."""
+    A repeat is a repeat only on the SAME box ("1. Yes 2. Yes" is two approvals): a yes dropped that way would leave a box without its own row."""
     # a row taken from his topic message belongs to its own box: it never swallows a later `record` of the same words
     had = ledger_rows(); new = dict(video=video, box=cell(box)[:140])
-    if any((again or not r['source'].startswith("Albert's topic message, ")) and r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and (yn not in ('no', 'not-yet') or same_box(r, new)) and (not again or norm(r.get('source', source)) == norm(source))
+    if any((again or not r['source'].startswith("Albert's topic message, ")) and r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and same_box(r, new) and (not again or norm(r.get('source', source)) == norm(source))
            and not any(x['yn'] != yn and same_box(x, new) for x in had[i + 1:]) for i, r in enumerate(had)): return False      # another answer since: the same words are a new one
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
@@ -120,9 +120,14 @@ def ledger_add(date, video, box, words, source, yn='yes', again=False):
     return True
 
 
+def box_head(label):
+    """a box's label without what was written on the box after it (an answer, "(asked ...)", a note)"""
+    return re.split(r' Albert \(| +\(asked| +\(his topic message| +\[rounds when recorded', label)[0].strip()
+
+
 def same_box(a, b):
     """do two ledger rows answer the same box of the same video? The label is our own and cut short, so what was written on the box after it (an answer, "(asked ...)", a note) is left out."""
-    x, y = (re.split(r' Albert \(| +\(asked| +\(his topic message| +\[rounds when recorded', r['box'])[0].strip() for r in (a, b))
+    x, y = box_head(a['box']), box_head(b['box'])
     return a['video'] == b['video'] and (x == y or x.startswith(y + ' ') or y.startswith(x + ' '))
 
 
@@ -371,7 +376,7 @@ def close(a):
     if ask.get('video') != folder.name or not ask.get('covers'): die(f"ask {ask['id']} does not name {folder.name} and a covers phrase, so no box can stand for it; nothing was changed.")
     _, bx = e.parse_status(folder / 'status.md')
     for b in bx:
-        if ask['covers'] in b['text'] and b['state'] == 'done':
+        if ask['covers'] in b['text'] and b['state'] == 'done' and not e.went_ahead_only(folder.name, b['text']):
             w = e.albert_word(b['text'], folder.name)
             if w:
                 d = f"{w[0].day} {MONTHS[w[0].month - 1]} {w[0].year}"
