@@ -1,0 +1,61 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "7",
+  "round": 4,
+  "scored_rounds_before": 3,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_value_review_draft7.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: 6fb1a5308985",
+    "Claims sha: 455730808f58",
+    "Revision: 25833011",
+    "Claims blob: eeb56464d8eeee7ce12275c4849f05764ed3afb6",
+    "Spoken sha: ef317b98b334",
+    "Screen sha: 10752746bd91",
+    "Scope: full",
+    "Brief sha: 9fefe2351888"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2026-12-31_viewer_7/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "6fb1a5308985",
+  "script_blob": "cea3becda4c04c4f89fc53a09163cad2ed71fe43",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "25833011609672f01921e00286c4fa6ac40c7061",
+  "precheck": "precheck script PASS at 58eff8b0 (2026-12-31 00:58 ET)",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_cold_draft7_round4.txt": [
+      "??",
+      "e76954e9b41a4511"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_cold_draft7_round4.txt": [
+      "??",
+      "5ea601168ab7be52"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/2026-12-31_scorecard_draft7.json": [
+      "??",
+      "08b37f4e5818c4d8"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/old_script_11b59d354a.md": [
+      "??",
+      "bfd0fe02789b77da"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 01:13 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-31 02:28 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "d2ebf6b604230da3a16a2f69ca2084edf861292682186b36c19458d581f1c5e2"
+}

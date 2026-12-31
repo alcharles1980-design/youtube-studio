@@ -1,0 +1,59 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "7",
+  "round": 4,
+  "scored_rounds_before": 3,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_scorecard_draft7.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 6fb1a5308985",
+    "Claims sha: 455730808f58",
+    "Revision: 8e17f2a8",
+    "Claims blob: eeb56464d8eeee7ce12275c4849f05764ed3afb6",
+    "Spoken sha: ef317b98b334",
+    "Screen sha: 10752746bd91",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2026-12-31_cold_7/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "6fb1a5308985",
+  "script_blob": "cea3becda4c04c4f89fc53a09163cad2ed71fe43",
+  "tools": {
+    "ai_tells": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_cold_draft7_round4.txt",
+    "fact_diff": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_cold_draft7_round4.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "8e17f2a8cf1f3bd1fac88d9a0d82a87a63072b8a",
+  "precheck": "precheck script PASS at 58eff8b0 (2026-12-31 00:58 ET)",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_cold_draft7_round4.txt": [
+      "??",
+      "e76954e9b41a4511"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_cold_draft7_round4.txt": [
+      "??",
+      "5ea601168ab7be52"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/old_script_11b59d354a.md": [
+      "??",
+      "bfd0fe02789b77da"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 01:13 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-31 02:27 ET",
+  "verdict": "PASS",
+  "score": "86",
+  "real": 7,
+  "report_sha256": "3a2e5d872758e93876a65e4cef6e1ae1e2b38c94740ae4a1b283978dec74f594"
+}

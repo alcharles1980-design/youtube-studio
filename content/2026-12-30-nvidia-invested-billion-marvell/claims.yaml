@@ -808,9 +808,9 @@ claims:
 - id: c60
   fact: '29 July 2026: Marvell and Google enter into a commercial agreement for custom chips.'
   says:
+  - In July 2026, Google and Marvell made a commercial agreement for custom chips
   - By 2026, both Amazon and Google had custom chip agreements with his company
-  - In July 2026, the two made a commercial agreement for custom chips
-  - In August 2026, three weeks after that agreement
+  - In August 2026
   used_in:
   - script
   as_of: '2026-07-29'
@@ -826,7 +826,7 @@ claims:
 - id: c61
   fact: 'What Marvell makes for Google: chips that ATTACH TO Google''s own AI chip system, not the TPU itself.'
   says:
-  - Marvell's work alongside it. Some run AI, and others handle storage and memory
+  - Marvell's chips work alongside the TPU. Some run AI, and others handle storage and memory
   - an "expanded partnership"
   used_in:
   - script
@@ -973,9 +973,10 @@ claims:
   note: A date row.
 - id: c70
   fact: Marvell's accounts value the warrant at 8.1 billion dollars on the day it was given.
-  says: []
+  says:
+  - The accounts valued the right at 8.1 billion dollars the day it was given
   used_in:
-  - outline
+  - script
   value: 8100000000
   unit: USD
   as_of: '2026-08-18'
@@ -991,7 +992,7 @@ claims:
 - id: c71
   fact: It is booked as a cut from sales, as the sales come.
   says:
-  - Marvell's accounts take its value off sales as Google buys
+  - take that off sales as Google buys
   used_in:
   - script
   note: 'The filing uses the same words for the warrant of August 2026, the one with Google''s size and price (59.0 million shares, 206.58 dollars), and for the one of fiscal 2025.'
@@ -1072,18 +1073,19 @@ claims:
   stale_after: '2027-01-30'
   note: The right costs Google nothing if it never uses it.
 - id: c77
-  fact: OUR SUM. The whole warrant equals about 6.7 percent of Marvell's ordinary shares.
+  fact: OUR SUM. If Google used its whole right, its new shares would be about 6.3 percent of Marvell's ordinary shares.
   says:
-  - about 7 percent of the company
+  - which would be about 6 percent of the company
   used_in:
   - script
-  value: 6.71
+  value: 6.29
   unit: percent
   as_of: '2026-11-24'
   kind: own
-  calc: c63 / c78 * 100
+  calc: c63 / (c78 + c63) * 100
   tolerance: 0.02
   stale_after: '2027-03-01'
+  note: '58,970,907 over (878.2 million + 58,970,907): after the new shares exist, the same method as c45 and c296. Before 31 Dec 2026 this row divided by today''s shares only (6.71). Nvidia''s conversion is not counted in.'
 - id: c78
   fact: 'Marvell ordinary shares at 24 November 2026: 878.2 million.'
   says: []
@@ -2008,7 +2010,7 @@ claims:
 - id: c145
   fact: 'How big that was: "we spent 85% of our enterprise value to buy it".'
   says:
-  - Murphy puts that at 85 percent of Marvell's enterprise value, roughly what the whole company was worth, with its debts added and its cash taken off
+  - Murphy puts that at 85 percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash
   used_in:
   - script
   value: 85
@@ -2119,7 +2121,7 @@ claims:
 - id: c152
   fact: '14 August 2025: the car network chips go to Infineon for 2.5 billion dollars in cash.'
   says:
-  - selling off its chips for car networks
+  - selling its business in chips for car networks
   used_in:
   - script
   value: 2500000000
@@ -2306,7 +2308,7 @@ claims:
 - id: c165
   fact: 'Of which a one-off: 1.8 billion before tax from selling the car business.'
   says:
-  - much of that came from selling off its chips for car networks
+  - much of that came from selling its business in chips for car networks
   used_in:
   - script
   value: 1800000000
@@ -2793,9 +2795,10 @@ claims:
   note: 'TRAP: true only at 28 Oct prices. It is paid in shares and they fell. Never "a 115 billion dollar deal" today.'
 - id: c196
   fact: 'What the same shares came to at 20 November prices, in the filing''s own estimate: 52.0 billion dollars.'
-  says: []
+  says:
+  - That put Lumentum's price at about 52 billion dollars
   used_in:
-  - outline
+  - script
   value: 52000000000
   unit: USD
   as_of: '2026-11-20'
@@ -2839,7 +2842,7 @@ claims:
 - id: c199
   fact: 'OUR SUM. By 15 December it had won some back: down 41 percent.'
   says:
-  - the shares had won back some of that fall
+  - the shares had won back some of the lost ground
   used_in:
   - script
   value: 40.7
@@ -3659,7 +3662,7 @@ claims:
 - id: c258
   fact: 'UBS''s analyst, the harder half: Marvell''s valuation had shrunk about twice as much as the whole market''s.'
   says:
-  - Marvell's valuation had come down about twice as much
+  - Marvell's valuation, its share price measured against its business, had come down about twice as much
   used_in:
   - script
   value: 2
@@ -3676,10 +3679,9 @@ claims:
   note: '"Multiple" = the share price set against profit or sales (he does not say which). "Come in" = shrunk. "During that time" is not dated. His figure, not checked by us. The script may say: "and that Marvell''s valuation had come down about twice as much as the overall market''s". Then c259.'
 - id: c259
   fact: 'Lumentum''s chief executive answered him: we are down in line with the market.'
-  says:
-  - Hurlston, beside Murphy, countered that "we're down in line with the market"
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -3851,10 +3853,9 @@ claims:
   note: 1 less 2,317.7 over 3,637.2. Both from the one filing, on the same basis.
 - id: c271
   fact: OUR SUM. The profit of the year to January 2026 came to 99.6 percent of the five years of losses before it.
-  says:
-  - almost as much as it had lost
+  says: []
   used_in:
-  - script
+  - outline
   value: 99.6
   unit: percent
   as_of: '2026-01-31'
@@ -4501,7 +4502,7 @@ claims:
   fact: In mid-December 2026 the market price, 149.16 dollars, was below Google's fixed price of 206.58 and above the 20 November price of 122.28.
   says:
   - In mid-December 2026, Google's fixed price was higher than the market price
-  - By mid-December 2026, the shares had won back some of that fall
+  - By mid-December 2026, the shares had won back some of the lost ground
   used_in:
   - script
   as_of: '2026-12-15'
