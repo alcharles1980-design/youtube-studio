@@ -12,7 +12,7 @@ PDF = dict(C=('https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/pdf/CHRG-11
 # picture: (file, page, crop in PDF points, marked boxes in points). A crop starts where its sentence starts and keeps who says it (fact review r13); BLANK whitens a
 # neighbouring sentence's words that share a line
 PICS = {
-    'doc_p03_ceo': ('C', 10, (231, 354.5, 412, 367), [(233, 356, 411, 365.5)]),
+    'doc_p03_ceo': ('C', 10, (147, 354.5, 465, 377.5), [(151, 356, 461, 365.5), (196.5, 367, 415.5, 376)]),   # the whole heading: his title is not cut at "Chief Executive"
     'doc_p13_cover': ('C', 1, (150, 90, 468, 405), [(270, 388, 340, 399)]),
     'doc_p13_seats': ('C', 18, (140, 139, 470, 182.3), [(441, 143, 466, 153), (146, 153, 465, 163), (146, 163, 183, 173)]),
     'doc_p20_cloud': ('F', 1, (34, 234.3, 294, 270), [(75.2, 234.3, 292, 245), (36, 245.5, 286, 256.6), (36, 257, 291, 268)]),   # what a cloud is, as it sells Claude in one
@@ -28,7 +28,7 @@ GROUND = {'doc_p03_ceo': 'an_p03_05', 'doc_p13_cover': 'an_p13_01', 'doc_p13_sea
 LIGHT = 0.6
 W, H, AREA = 1920, 1080, (170, 270, 1180, 970)          # the words on screen take the right third; room round the page for the slow camera move
 WIDE = {'doc_p13_seats': (130, 270, 960, 970),          # a quotation card is wider than a label
-        'doc_p25_centre': (80, 330, 1200, 900), 'doc_p03_ceo': (80, 330, 1120, 760), 'doc_p20_cloud': (100, 330, 1180, 900), 'doc_p46_300m': (240, 230, 1200, 740)}
+        'doc_p25_centre': (80, 330, 1200, 900), 'doc_p03_ceo': (80, 330, 1180, 760), 'doc_p20_cloud': (100, 330, 1180, 900), 'doc_p46_300m': (240, 230, 1200, 740)}
 
 def page(pdf, n, dpi, tmp):
     out = pathlib.Path(tmp) / f'{pdf.stem}{n}_{dpi}'
