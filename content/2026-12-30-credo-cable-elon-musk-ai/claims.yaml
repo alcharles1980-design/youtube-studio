@@ -1,6 +1,6 @@
 # Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Buyer, Half of Credo's Quarter: Is It Elon Musk's AI?". Told through Bill Brennan (chief executive since December 2013; the IPO prospectus counts him among its founders, c260).
-# Says applied from script draft 7 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13 and 18.
+# Says applied from script draft 8 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13 and 18.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 #
 # WHAT THE xAI ANGLE RESTS ON (read this first)
@@ -41,7 +41,7 @@ claims:
   says:
   - Massine Merzouk, who worked at X and was assisting xAI, said the cables "offer the stable transport platform we need to build such massive systems"
   - One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find
-  - one engineer, in Credo's own launch release
+  - What we did find from xAI's side comes from one engineer, in Credo's own launch release
   used_in:
   - script
   as_of: '2024-10-10'
@@ -299,6 +299,7 @@ claims:
   - When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long
   - It was moving into a data centre of its own
   - Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6
+  - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
   used_in:
   - script
   as_of: '2026-09-10'
@@ -365,9 +366,10 @@ claims:
   note: 'Second-hand: Memphis staff as retold by the seller. He sets it against "six to eight weeks". Not an xAI figure.'
 - id: c20
   fact: Claimed uptime there.
-  says: []
+  says:
+  - by Brennan's account they worked
   used_in:
-  - outline
+  - script
   value: 99.9
   unit: percent
   as_of: '2026-09-10'
@@ -1728,7 +1730,8 @@ claims:
   fact: 'The forecast held: fiscal 2024 sales 193.0 million against 184.2 million.'
   says:
   - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
-  - The whole year to April 2024 came in hardly higher than the one before, and Credo lost money
+  - Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money
+  - the next full financial year brought in only a little more than the one before
   used_in:
   - script
   value: 192970000
@@ -1841,6 +1844,7 @@ claims:
   - If you can use copper, he said, you will use copper
   - Yet the man who gave that rule had already made a second bet, and this one was on light
   - The next day, Brennan was back on stage at the Barclays conference
+  - On that stage he gave his rule
   used_in:
   - script
   as_of: '2026-12-09'
@@ -2082,8 +2086,8 @@ claims:
 - id: c134
   fact: 'Fiscal 2026 net profit: 472.3 million; two years before, a loss of 28.4 million.'
   says:
-  - and Credo lost money
   - That's nearly seven times as much in two years, and along the way its loss turned into a profit
+  - and Credo lost money
   used_in:
   - script
   value: 472279000
@@ -2216,6 +2220,7 @@ claims:
   - On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light
   - So the seller of the cable and the owner of xAI had both bought into light
   - But if that day comes, the man with the copper cable already has a light company
+  - Credo already sold some parts for light, and now it would own the maker of the chips too
   used_in:
   - script
   value: 1300000000
