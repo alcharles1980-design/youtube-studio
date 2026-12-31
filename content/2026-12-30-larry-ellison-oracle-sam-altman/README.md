@@ -1,4 +1,4 @@
-# Video: Larry Ellison's Life Story: $300 Billion on Sam Altman
+# Video: Larry Ellison: From Near Bankruptcy to a $300 Billion Bet
 
 <one line: format, length>. **Read status.md first** (what is done, what is open, checklist).
 

@@ -1,6 +1,6 @@
 {
-  "title": "Larry Ellison's Life Story: $300 Billion on Sam Altman",
-  "title_b": "",
+  "title": "Larry Ellison: From Near Bankruptcy to a $300 Billion Bet",
+  "title_b": "Larry Ellison, 82, Is Building for OpenAI. Who Pays First?",
   "topic_id": 39,
   "pillar": "",
   "structure": {
@@ -12,15 +12,15 @@
     "chapters": 7,
     "twist_pct": 64,
     "ending_type": "answer_callback",
-    "title_formula": "[Name]: From [low point] to [number]",
+    "title_formula": "A: [Name]: From [low point] to [number]; B: [Name], [age], Is [doing a big thing]. Who Pays First? (statement, then question)",
     "minutes": 16,
     "planned_change": "The first spoken sentence carries the big number, by 0:03",
     "why": "The change the blueprint names for the next company story (21 Dec 2026, grade D: 6 of 9 breakouts open on a big number against 3 of 10 ordinary videos)"
   },
-  "thumbnail_text": "",
-  "thumbnail_b_text": "",
+  "thumbnail_text": "ELLISON'S / ORACLE DEBT",
+  "thumbnail_b_text": "ELLISON / THE SAME WALL?",
   "lead": "Larry Ellison",
-  "name_in_thumbnails": "",
+  "name_in_thumbnails": "ELLISON",
   "ab_test": {
     "pair_1": {
       "title": "title",

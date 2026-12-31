@@ -1,7 +1,7 @@
 # Brief: Larry Ellison: From Near Bankruptcy to a $300 Billion Bet
 
 Written 31 Dec 2026 by the story-editor, before the outline. Facts are rows of `claims.yaml` (c01-c257).
-**Titles (Albert, 30 Dec 2026; not ours to change):** lead "Larry Ellison: From Near Bankruptcy to a $300 Billion Bet"; second "Larry Ellison's Life Story: $300 Billion on Sam Altman".
+**Titles (Albert, 30 Dec 2026; not ours to change):** lead "Larry Ellison: From Near Bankruptcy to a $300 Billion Bet"; second "Larry Ellison, 82, Is Building for OpenAI. Who Pays First?" (his pick, 31 Dec 2026; it replaces "Larry Ellison's Life Story: $300 Billion on Sam Altman", which the ledger does not support).
 
 - **Type and blueprint:** A company story · `channel/blueprints/1-company-stories.md`, version 1, told through the founder (R27). Its Evidence block was read: grade D throughout; only the big-number hook counts as a lead (6 of 9 breakouts against 3 of 10 ordinary videos), and it is a guess, not proof. Type A was set at the research gate; the life-story angle does not change it.
 - **Evidence rows for this type** (`channel/EVIDENCE.md` rows 13 and 25-29, read 31 Dec 2026): nothing is proven; all are grade D. Guesses: the blueprint itself (row 13), a big-number hook (25), a first number within 3 s (26), the question by about 0:20 (27), a spoken roadmap (28); row 29 (more chapters) is withdrawn.

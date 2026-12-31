@@ -1,4 +1,4 @@
-# Upload package: Larry Ellison's Life Story: $300 Billion on Sam Altman
+# Upload package: Larry Ellison: From Near Bankruptcy to a $300 Billion Bet
 
 File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, <length>)
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
@@ -16,8 +16,8 @@ Category: Education. Audience: not made for kids. Paid promotion: none (unless t
 - Reminders after upload (ours, proposed; ask `upload-reminders`): 48 hours, 7 days, 28 days.
 
 ## Title
-A: <approved by Albert at the research gate; title.py score 85+>
-B (for the title test): <a different formula; title.py score 85+>
+A: Larry Ellison: From Near Bankruptcy to a $300 Billion Bet (Albert, 30 Dec 2026; title.py 94)
+B (for the title test): Larry Ellison, 82, Is Building for OpenAI. Who Pays First? (Albert, 31 Dec 2026; title.py 98; true until 16 August 2027, his next birthday is the 17th)
 
 ## Description (copy everything between the lines)
 ---
@@ -42,9 +42,9 @@ Narrated with a synthetic voice and illustrated with AI tools. Research, script,
 <#Person #CompanyOrEvent #Investing|#Business|#Finance|#Economy|#Stocks>
 
 ## The three searches this video should win
-1. "<search>" -> where it appears (title or first two lines)
-2. "<search>" ->
-3. "<search>" ->
+1. "Larry Ellison story" -> name in both titles; "story" goes in the first two lines
+2. "Oracle AI debt" -> first two lines (to write at gate 11)
+3. "history of Oracle" -> first two lines (to write at gate 11)
 
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
 Pairs (metadata.json ab_test): each thumbnail with the title it does not repeat (pilot: title A + thumbnail B, title B + thumbnail A). Start when the video goes public; log the result in packaging.md.
