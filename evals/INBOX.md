@@ -545,3 +545,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i692 | 2026-12-30 | retro 821dc999d682 (gotcha) | showrunner | a connector being signed in does not mean it holds the scopes a deploy needs: test the exact calls before promising a go-live time | NEW |  | open | 2027-01-06 |
 | i702 | 2026-12-31 | retro d1ed9c3379f7 (gotcha) | showrunner | Cloudflare's rate limiter is approximate and let 15 quick tries through: never rely on it alone for a lock | NEW |  | open | 2027-01-07 |
 | i703 | 2026-12-31 | retro d0365e03953d (gotcha) | showrunner | the per-page lock is shared by anyone holding the link: document it and keep sessions unaffected | NEW |  | open | 2027-01-07 |
+| i714 | 2026-12-31 | retro 346e6bfb7f99 (gotcha) | showrunner | a how-to prompt can smuggle in a new rule: check each line against an existing page | NEW |  | open | 2027-01-07 |
