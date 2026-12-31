@@ -265,7 +265,7 @@ scenes:
     seconds: 1.85
     text:
       type: key phrase
-      words: Who ends up with it?
+      words: Follow the money
       arrives_on: who ends up
       place: top right
       at_about_s: 23.7
@@ -439,8 +439,8 @@ scenes:
     words: The computers could sink him,
     seconds: 1.85
     text:
-      type: date
-      words: The computers could sink him
+      type: key phrase
+      words: Dario Amodei's warning
       arrives_on: could sink him
       place: bottom left
       at_about_s: 43.5
