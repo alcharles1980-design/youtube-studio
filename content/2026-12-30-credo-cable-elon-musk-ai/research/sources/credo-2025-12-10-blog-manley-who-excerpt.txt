@@ -1,0 +1,6 @@
+SOURCE: Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)
+URL: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Steve Manley, senior principal network engineer at Oracle, knows first-hand the challenges with scaling AI systems and optical link flap issues, and has spent a lot of time thinking about it. Steve and Credo’s senior vice president of product, Don Barnetson, started a conversation about link flaps a year and a half ago. “We love it when we hear from customers, when we hear pain points and then we can start collaborating together to talk about solutions,” said Bill. Since that initial discussion, Oracle and Credo have worked together to rethink and reimagine how to deliver much better network reliability with optical modules.

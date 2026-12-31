@@ -1,0 +1,6 @@
+SOURCE: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Quinn Bolton Analyst, Needham Hey, guys. Thanks for letting me ask a question, and congratulations on the results. Bill, I wanted to ask, there has been some concerns as we look forward to next-generation GPU and accelerator architectures that pod sizes may be coming larger and connections may be reaching across multiple racks, which could extend beyond 5 to 7 m As you look at your current AEC customer base, are you at all concerned that some of those connections move to optical? To the extent that they do move to optical, what is your opportunity to sell the ZeroFlap optics and, longer term, the ALC products that you are developing? Thank you.
