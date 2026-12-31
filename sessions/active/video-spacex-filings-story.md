@@ -10,7 +10,7 @@ Status: blocked
 
 ## This video (from its status.md through scripts/engine.py)
 - 2026-12-17-spacex-filings-story: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (media.json previews/full-v5-phone-72...
-- (other videos: 2; `python3 scripts/state.py show`)
+- (other videos: 3; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
 - [not asked yet; raised 28 Dec 2026] (spacex-v5-pictures) Watch SpaceX v6 to the end (phone copy of 29 Dec 2026, 17:17) and send your notes. You accepted it on 29 Dec 2026 at 19:03 ET and said at 19:11 that you have still to watch it. Do the pictures stand as you saw them? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]
