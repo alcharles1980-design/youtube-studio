@@ -240,6 +240,35 @@ def message_problems(message):
     return bad
 
 
+def new_areas_only(was, since, head='HEAD'):
+    """-> the names of the areas HEAD's areas file ADDS to WAS's copy, when that is all it does and every path pattern of a new area matches only
+    files that are new since SINCE. Anything else (an area changed, narrowed or removed, a pattern that reaches an older file or no file) -> []."""
+    try:
+        before, after = git('show', f'{was}:{AREAS}'), git('show', f'{head}:{AREAS}')
+        if not after.startswith(before.rstrip('\n') + '\n'): return []      # lines added at the end only: comments and old lines stay as they were
+        old, now = yaml.safe_load(before), yaml.safe_load(after)
+        if not isinstance(old, dict) or not isinstance(now, dict) or any(now.get(a) != g for a, g in old.items()): return []
+        added = [a for a in now if a not in old]
+        files = git('ls-tree', '-r', '--name-only', head).splitlines()
+        fresh = set(git('diff', '--name-only', '--no-renames', '--diff-filter=A', since, head).splitlines())
+    except (Bad, yaml.YAMLError): return []
+    if not added or any(new_globs_problem(now[a], files, fresh) for a in added): return []
+    held = [g for gs in old.values() for g in gs or []]      # a file already in an area needs no new one
+    if any(fnmatch.fnmatch(f, g) and any(fnmatch.fnmatch(f, h) for h in held) for f in files for a in added for g in now[a]): return []
+    return added
+
+
+def new_globs_problem(globs, files, fresh):
+    """-> '' when GLOBS is a list of path patterns that each match at least one of FILES and nothing outside FRESH (the files new on the branch)."""
+    if not isinstance(globs, list) or not globs or not all(isinstance(g, str) and g for g in globs): return 'a new area needs a list of path patterns'
+    for g in globs:
+        hit = [f for f in files if fnmatch.fnmatch(f, g)]
+        if not hit: return f'"{g}" matches no file of this branch'
+        older = [f for f in hit if f not in fresh]
+        if older: return f'"{g}" also matches files that are not new on this branch ({", ".join(older[:3])})'
+    return ''
+
+
 def check(base):
     """-> list of failures."""
     ar = areas(); rs = rows(); bad = []; noted = set()      # ids of every finding row in the saved reports whose hash still matches the log
@@ -297,6 +326,8 @@ def main(argv):
             bad = message_problems(pathlib.Path(argv[1]).resolve().read_text(errors='replace'))
             if bad: print('\n'.join(bad), file=sys.stderr)
             return 1 if bad else 0
+        elif cmd == 'new-areas' and len(argv) == 2:      # (ship.sh) exit 0 and the names only for a pure addition of new areas over new files
+            added = new_areas_only(argv[1], argv[1]); print(', '.join(added), end='\n' if added else ''); return 0 if added else 1
         elif cmd == 'check' and opt('--base'):
             bad = check(opt('--base'))
             print('\n'.join(bad) if bad else 'fix rounds: ok'); return 1 if bad else 0

@@ -1,14 +1,16 @@
 # After a review passes: one command (23 Dec 2026)
 
 ```
-bash scripts/after_pass.sh <report file> --task "<one line>" --agent <specialist in evals/levels.yaml> \
+bash scripts/after_pass.sh <report file> --task "<one line>" --agent <a card name in .claude/agents> \
      [--area <area>] [--gotcha "..."]... [--went-well "..."] [--commit <reviewed sha>] \
-     [--change <id>] [--work-copy <path>] [--dry-run]
+     [--change <id>] [--work-copy <path>] [--new-area "<name>: [path patterns]"] [--dry-run]
 ```
 
 It checks everything first (nothing is written if a check refuses), then: saves and logs the report, records it with
 `agents.py reviewed`, writes the retro, fills the empty lines of the session page (`state.py fill`), runs `learn.py` and the generators listed in `ship.sh`, runs the hand-off check,
 pushes, and prints `READY TO SHIP <branch> <commit>`. It never ships or merges. Stopped or killed? Run the same command again.
+A refusal lists every blocking fault it can find in one run, each with the command that fixes it (30 Dec 2026).
+A general agent's card (builder, integrator ...) is accepted for tooling work; its retro is filed under coach.
 Exit 0 ready, 1 refused or failed, 2 a check could not run, 3 only the recording is left (for the main chat).
 
 The push runs the pre-push hook: static checks, one to two minutes.
@@ -18,7 +20,15 @@ The push runs the pre-push hook: static checks, one to two minutes.
 - `REAL findings: 0` or a findings table with no REAL row.
 - Exactly one verdict line: `Verdict: PASS`.
 - It names the reviewed commit. If it names more than one commit of the branch, pass `--commit`.
-- No rule id in the text (say it in words). A finding's own name in the first cell of a table, or `<report>:<id>`, is fine.
+- No id of our rules, flaws or lessons in the text (say it in words; the refusal quotes the line). A finding's own name in the first cell of a table, or `<report>:<id>`, is fine.
+
+## A new fix area
+When no file of the change is in any area of `ops/fix_areas.yaml`, `--new-area "<name>: [path patterns]"` adds the line in
+the same step. The patterns may match only files new on the branch. Such a pure addition needs no new review and does not
+make `ship.sh` ask for `--checks-changed`; any other edit of that file still does.
+
+A stale branch on GitHub that is not the one being shipped does not stop it (30 Dec 2026, P128): a `WARNING` line gives the
+command that records why the branch waits.
 
 ## Main first
 If main added lines to an append-only file (cost rows, the review log) that the branch lacks, the push hook would refuse the
