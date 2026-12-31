@@ -248,3 +248,6 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 
 ## Added 22 Dec 2026: one orchestrator, one writer, one ship (Albert, 21 Dec 2026 23:58 ET; ours, additive)
 - 22 Dec 2026: any actor that writes to the repo takes the orchestrator lease first (`python3 scripts/agents.py lead`; a chat and its own wake-ups use the chat's own id from `agents.py whoami`, a scheduled job uses `lead <its own name>`) and gives it back with `agents.py done <name>`. Exit 3 means someone else holds it: report only, write nothing. The rules for sub-agents and shipping are in `docs/AGENTS_PARALLEL.md`. Limit: a job that runs in a fresh clone (the overnight engine) cannot see this lease, so it stays paused until that is solved.
+
+## Added 30 Dec 2026 (Albert, 23:58 ET: "Get the upgrades done first"; ours, additive)
+- **The script stage reads the templates.** It FAILs, with line numbers, on template placeholders or empty required fields in brief.md, outline.md and metadata.json.

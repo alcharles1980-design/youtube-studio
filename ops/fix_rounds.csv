@@ -170,6 +170,8 @@ date,area,event,real,findings,source,sha
 2026-12-30,share-page,review,0,,docs/reviews/download_page_review2.md,cd7a8e21e8ffeab8632937aeeaba7f280cb428cfc908a1287be5c3622cdfdf03
 2026-12-31,share-page,review,0,,docs/reviews/share_limit_review2.md,a59e9d31d596a565d8700d30814a4ef84da825eb823b3033a7620cbf35dc82dc
 2026-12-31,share-page,review,0,,docs/reviews/share_index_review1.md,8c4d6d454c804f316bc52a64eaab1796c86f5c0de419c6d9d917f8c29f6bd2ba
+2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review4.md,688364bf34ac3beede3ef30beaec5f0bef7c5bee0525cbb15880a5e2f91e4bfe
+2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review5.md,558103b97356028825dab8a1babf0046f13d16257f23b1b863b6b47ae120961e
 2026-12-31,review-gates,review,5,finding-1;finding-2;finding-3;finding-4;finding-5,docs/reviews/his_word_review1.md,326c0bdc69fb128d399d5ef5174176e81b5b3d985d4080261af92d46daf77375
 2026-12-31,review-gates,review,5,finding-1;finding-2;finding-3;finding-4;finding-5,docs/reviews/his_word_review2.md,6963555c7b2c17c438b90987e0ec20f7947916caf474a31fc6eac832afcf79e1
 2026-12-31,review-gates,review,5,finding-1;finding-2;finding-3;finding-4;finding-5,docs/reviews/his_word_review3.md,2ae639bd557d93999a3622cb05e54667fa7d145784ad3bf3839abad828dc956c

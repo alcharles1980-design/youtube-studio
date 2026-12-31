@@ -32,7 +32,7 @@ Runs, in order, and stops the send on any FAIL:
   6. (opening, 15 Dec 2026) pipeline/qa/join_check.py on voice/hook.wav: the gap and pitch step at every sentence join (flaw V13), one WARN line, never a FAIL.
 What no script can judge is listed at the end: the showrunner looks at stills every 1-2 s and listens before sending.
 Exit 0 only when every check passes."""
-import json, os, pathlib, re, subprocess, sys
+import hashlib, json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa'))
@@ -106,6 +106,9 @@ def media_check(folder, video, offline):
     return [], [f'{video.name} is on Hugging Face as {hf_folder + hit[0]} with the same sha256']
 
 
+PICTURES = ('.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg', '.mp4', '.mov', '.webm')
+
+
 def norm(t): return ' '.join(re.sub(r"[^a-z0-9$%.' ]", ' ', t.lower().replace('’', "'")).split())
 
 class Tee:
@@ -115,7 +118,28 @@ class Tee:
     def flush(self): self.real.flush()
 
 
-def save_record(folder, video, mode, text, passed):
+def judged(folder, mode):
+    """Record lines for the opening: the sha of what was there when this run started, so a later reader can see what has changed since. Every file of the video
+    folder that git would keep (audits/, handoff/, status.md, media.json left out), the voice git ignores (hook and body), one sha over the pictures and
+    clips, the newest cold and viewer reviews, and the review stamps."""
+    if mode != 'opening': return []
+    folder = pathlib.Path(folder).resolve()
+    r = subprocess.run(['git', 'ls-files', '-z', '-c', '-o', '--exclude-standard', '--', '.'], cwd=folder, capture_output=True, text=True, env=versions.git_env(), timeout=60)
+    if r.returncode: return ['- input list: not recorded (the folder is not in git)']
+    files = {p: voice_check.sha256(folder / p) for p in r.stdout.split('\0') if p and (folder / p).is_file() and not p.startswith(('audits/', 'handoff/')) and p not in ('status.md', 'media.json')}
+    files.update(voice_check.input_record(folder, 'opening'))
+    voice = sorted((folder / 'voice').glob('hook*')) + [folder / 'voice/body.wav']
+    files.update({str(p.relative_to(folder)): voice_check.sha256(p) for p in voice if p.is_file()})
+    for key in ('scorecard', 'value_review'):
+        f = versions.review_status(folder, key)['file']
+        if f: files[f'audits/{f.name}'] = voice_check.sha256(f)
+    pictures = sorted(p for d in ('visuals', 'clips') for p in (folder / d).rglob('*') if p.suffix.lower() in PICTURES and p.is_file() and not {'versions', '__pycache__'} & set(p.relative_to(folder).parts))
+    files['pictures'] = hashlib.sha256('\n'.join(f'{p.relative_to(folder)} {voice_check.sha256(p)}' for p in pictures).encode()).hexdigest()
+    stamps = [(l, x) for l, x in versions.stamp_lines(folder) if l not in ('Revision', 'Claims blob')] + [('Brief sha', versions.brief_sha(folder))]
+    return [f'- input {k}: {v}' for k, v in sorted(files.items())] + [f'- stamp {l}: {x}' for l, x in stamps]
+
+
+def save_record(folder, video, mode, text, passed, read=()):
     """audits/<date>_pre_albert_<opening|render>.md: the full output, the file's sha256, where it is stored, the contact sheet. A 'PASS' in status.md points here."""
     from clock import today, stamp
     try:
@@ -125,7 +149,7 @@ def save_record(folder, video, mode, text, passed):
     except (OSError, ValueError): digest = voice_check.sha256(video) if video.is_file() else '(no file)'; where = 'no readable media.json'
     sheet = next((str(c) for c in (video.with_name(video.stem + '-contact.jpg'), video.parent / 'opening-test-contact.jpg') if c.exists()), 'none found next to the video')
     out = folder / 'audits' / f'{today().isoformat()}_pre_albert_{mode}.md'; out.parent.mkdir(exist_ok=True)
-    out.write_text(f"# pre_albert {mode}: {'PASS' if passed else 'FAIL'} ({stamp()})\n\n- video: {video}\n- sha256: {digest}\n- stored: {where}\n- contact sheet: {sheet}\n\n```\n{text}\n```\n")
+    out.write_text(f"# pre_albert {mode}: {'PASS' if passed else 'FAIL'} ({stamp()})\n\n- video: {video}\n- sha256: {digest}\n- stored: {where}\n- contact sheet: {sheet}\n{''.join(x + chr(10) for x in read)}\n```\n{text}\n```\n")
     return out
 
 
@@ -141,6 +165,8 @@ def main():
     f = pathlib.Path(a[0]); folder = (pathlib.Path.cwd() / f if not f.is_absolute() and (pathlib.Path.cwd() / f).is_dir() else ROOT / f if not f.is_absolute() else f).resolve()
     bad, notes = [], []
     if not folder.is_dir() or not (folder / 'script.md').exists(): sys.exit(f'PRE-ALBERT: FAIL - no script.md in {folder}')
+    try: read = judged(folder, mode.lstrip('-'))      # before the checks run: what they are about to read
+    except (OSError, ValueError): read = []
     if not video.is_file(): bad.append(f'FRESH: the video {video} is not there')
     script = folder / 'script.md'
     offline = '--offline' in a
@@ -259,7 +285,7 @@ def main():
     print('nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).')
     print('PRE-ALBERT: PASS' if not bad else 'PRE-ALBERT: FAIL - do not send')
     sys.stdout = tee.real
-    try: print('record saved:', save_record(folder, video, mode.lstrip('-'), ''.join(tee.buf), not bad))
+    try: print('record saved:', save_record(folder, video, mode.lstrip('-'), ''.join(tee.buf), not bad, read))
     except OSError as e: print(f'WARN: could not save the record under audits/ ({e})')
     sys.exit(0 if not bad else 1)
 
