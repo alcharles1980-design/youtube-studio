@@ -16,13 +16,13 @@ STATUS = """# Status
 ## 3. Script
 - [ ] Read aloud as one passage
 - [ ] Every number, date, name and quote has its Sources line (document, date)
-- [ ] P30 -> scene plan before any build (no check)
+- [ ] Scene plan before any build (no check)
 
 ## 4. Script cold review (gate 4)
 - [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite)
 
 ## 6. Pictures
-- [ ] **art-director** PILOT_LESSONS 182 -> every picture labelled (shot_kind)
+- [ ] **art-director** PILOT_LESSONS 999 -> every picture labelled (shot_kind)
 """
 
 
@@ -71,7 +71,7 @@ def test_an_unfilled_file_and_a_check_that_did_not_pass_stay_open():
         rec('NOTE'); out = sync(S)
         assert not ticked(S) and 'outline.md is not filled in: outline.md line' in out and 'shot_kind NOTE' in out, out      # a NOTE is not a PASS
         rec('PASS'); sync(S)
-        assert len(ticked(S)) == 1 and 'PILOT_LESSONS 182' in ticked(S)[0] and 'precheck pictures: shot_kind PASS' in ticked(S)[0]
+        assert len(ticked(S)) == 1 and 'PILOT_LESSONS 999' in ticked(S)[0] and 'precheck pictures: shot_kind PASS' in ticked(S)[0]
     finally: S.cleanup()
 
 

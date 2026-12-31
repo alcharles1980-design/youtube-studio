@@ -202,7 +202,7 @@ Rules: 379. Left out on purpose: 11. Could not place: 8.
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
 - **P28** The same image, setting ... -> Every image once ... [contract_check] -> SF:P28 +3
 - **P29** Camera motion in place ... -> Each picture shows ... [no check] -> SF:P29 +2
-- **P30** Pictures flashing by with ... -> Scenes of one ... [test_status_sync] -> SF:P30 +3
+- **P30** Pictures flashing by with ... -> Scenes of one ... [no check] -> SF:P30 +3
 - **P31** A bent, cut or ... -> Every made picture ... [no check] -> SF:P31 +3
 - **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_facts] -> SF:P32 +3
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
