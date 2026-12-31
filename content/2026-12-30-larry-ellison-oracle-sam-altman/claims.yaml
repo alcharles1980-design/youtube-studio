@@ -15,9 +15,11 @@ claims:
 # ===== 1. CHILDHOOD AND FAMILY =====
 - id: c01
   fact: Larry Ellison was born on 17 August 1944.
-  says: []
+  says:
+  - Larry Ellison was born in New York City in 1944
+  - at 81
   used_in:
-  - outline
+  - script
   as_of: '1944-08-17'
   source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -28,9 +30,10 @@ claims:
   note: Oracle's proxy of 25 Sep 2026 gives his age as 82, which fits.
 - id: c02
   fact: Born in the Bronx, New York, by the Academy's biography. He himself says New York City, and "the lower east side of Manhattan".
-  says: []
+  says:
+  - Larry Ellison was born in New York City
   used_in:
-  - outline
+  - script
   as_of: '1944-08-17'
   source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -41,9 +44,10 @@ claims:
   note: The two do not agree on the part of the city. Say "New York City".
 - id: c03
   fact: His mother was 19 and unmarried; at nine months he went to relatives in Chicago.
-  says: []
+  says:
+  - His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him
   used_in:
-  - outline
+  - script
   value: 19
   unit: years
   as_of: '1997-05-22'
@@ -58,9 +62,10 @@ claims:
   note: He says "my maternal aunt and uncle"; the biography says HER aunt and uncle. Say "relatives".
 - id: c04
   fact: He did not know he was adopted until he was twelve.
-  says: []
+  says:
+  - I believed until I was twelve years old that I was not adopted
   used_in:
-  - outline
+  - script
   value: 12
   unit: years old
   as_of: '1997-05-22'
@@ -130,9 +135,11 @@ claims:
   recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 15:52 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "probably the single most important aspect of my personality, as far as determining my success, has been my questioning of conventional wisdom, my doubting of experts just because they''re experts, and questioning of authority". Same meaning, other words. On screen use the published words; words that are the same in both: "most important aspect of my personality, as far as determining my success"'
 - id: c09
   fact: Fear of failure drives him (his words).
-  says: []
+  says:
+  - from that 1997 interview, is his view of what drives people like him
+  - I think most overachievers are driven, not so much by the pursuit of success, but by the fear of failure
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -145,9 +152,10 @@ claims:
   note: The Academy's page also prints a tidied version ("Great achievers are driven"). Use this one.
 - id: c10
   fact: Near failure he cannot stop working (his words).
-  says: []
+  says:
+  - '"Whenever I feel even remotely close to being at risk of failure, I can''t stop working," he said in 1997'
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -188,9 +196,10 @@ claims:
   note: Two exits rest on the Academy biography, not on a filing or his own words. GCN/Route Fifty 2001 also says he dropped out of college.
 - id: c13
   fact: Everyone wanted him to be a doctor.
-  says: []
+  says:
+  - Almost everyone who mattered to him wanted him to be a doctor
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the university's own report of the speech)
   url: https://today.usc.edu/at-133rd-usc-commencement-oracle-founder-larry-ellison-urges-graduates-to-pursue-their-own-dreams/
@@ -202,9 +211,11 @@ claims:
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 1:30 of the sound file of the USC speech on The Singju Post page. The machine wrote "surely" for "virtually"; the university and the transcript both print "virtually"'
 - id: c14
   fact: '"So I decided to stop trying."'
-  says: []
+  says:
+  - he couldn't turn himself into that person
+  - In 2016, he told a crowd of graduates what he did about it. "So I decided to stop trying," he said
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the university's own report of the speech)
   url: https://today.usc.edu/at-133rd-usc-commencement-oracle-founder-larry-ellison-urges-graduates-to-pursue-their-own-dreams/
@@ -217,16 +228,17 @@ claims:
   note: USC prints it as two quotations. Voice only the words inside the quotation marks.
 - id: c15
   fact: He was 21 when he left college and drove to Berkeley with a guitar.
-  says: []
+  says:
+  - He was 21 when he left college, packed everything he owned into his car and drove to California
   used_in:
-  - outline
+  - script
   value: 21
   unit: years old
   as_of: '2016-05-13'
   source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
   url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
   kind: secondary
-  quote: I was 21 years old when I dropped out of college, packed everything I owned
+  quote: I was 21 years old when I dropped out of college, packed everything I owned – jeans, t-shirts, leather jacket, guitar – into my car, and drove from Chicago to Berkeley, California.
   speaker: Larry Ellison
   retrieved: '2026-12-30'
   saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
@@ -234,9 +246,11 @@ claims:
   note: USC's own report also gives age 21.
 - id: c16
   fact: 'His first wife left: he "lacked ambition".'
-  says: []
+  says:
+  - she told me I lacked ambition
+  - and then she divorced him
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
   url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
@@ -263,9 +277,10 @@ claims:
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 7:15 of the sound file of the USC speech on The Singju Post page'
 - id: c18
   fact: He found programming paid more than a tenured professor earned.
-  says: []
+  says:
+  - it paid him more than a tenured professor was making
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -279,9 +294,10 @@ claims:
 # ===== 3. AMPEX, THE CIA PROJECT AND THE NAME =====
 - id: c19
   fact: 'His jobs before Oracle, from Oracle''s own filing: Omex, Ampex, Amdahl.'
-  says: []
+  says:
+  - he went on to technical jobs at electronics and computer companies
   used_in:
-  - outline
+  - script
   as_of: '1994-05-31'
   source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
   url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
@@ -292,9 +308,10 @@ claims:
   note: Omex is the later name used in the filing; he and the press say Precision Instrument(s). Say "a company that made laser recording devices".
 - id: c20
   fact: 'The Oracle name: a CIA project they had worked on. They asked to keep it.'
-  says: []
+  says:
+  - whose earlier project gave Oracle its name
   used_in:
-  - outline
+  - script
   as_of: '2007-06-12'
   source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
   url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
@@ -334,9 +351,10 @@ claims:
   note: The reporter's words, not a quotation of him.
 - id: c23
   fact: The first real product shipment went to the CIA in 1979.
-  says: []
+  says:
+  - The first customer, in 1979, was the CIA
   used_in:
-  - outline
+  - script
   value: 1979
   unit: year
   as_of: '2007-06-12'
@@ -352,9 +370,11 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
 - id: c24
   fact: It took nine months to be paid.
-  says: []
+  says:
+  - Ellison said the money took nine months to arrive
+  - New orders were coming in, but the cash wasn't
   used_in:
-  - outline
+  - script
   value: 9
   unit: months
   as_of: '2007-11-11'
@@ -370,9 +390,10 @@ claims:
   note: Said at Oracle OpenWorld, Sunday 11 November 2007.
 - id: c25
   fact: 'First sale: 48,000 dollars, to the CIA, by his 2007 account.'
-  says: []
+  says:
+  - The first copy sold for 48,000 dollars, by that 2007 report
   used_in:
-  - outline
+  - script
   value: 48000
   unit: USD
   as_of: '2007-11-26'
@@ -403,9 +424,10 @@ claims:
 # ===== 4. FOUNDING, 1977, AND THE IBM PAPER =====
 - id: c27
   fact: 'Oracle''s own filing: he has been president and chief executive since May 1977.'
-  says: []
+  says:
+  - with Ellison as chief executive
   used_in:
-  - outline
+  - script
   as_of: '1994-05-31'
   source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
   url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
@@ -416,9 +438,10 @@ claims:
   note: The 2026 proxy says June 1977. Say "1977".
 - id: c28
   fact: Founded in 1977 to build a database from IBM's published design.
-  says: []
+  says:
+  - In 1977, he found something worth betting on
   used_in:
-  - outline
+  - script
   value: 1977
   unit: year
   as_of: '1994-05-31'
@@ -431,9 +454,10 @@ claims:
   saved: research/sources/oracle-1994-10k-excerpt.txt
 - id: c29
   fact: In 1970 IBM published the idea.
-  says: []
+  says:
+  - IBM had published the idea for a new kind of database
   used_in:
-  - outline
+  - script
   value: 1970
   unit: year
   as_of: '1994-05-31'
@@ -446,9 +470,10 @@ claims:
   saved: research/sources/oracle-1994-10k-excerpt.txt
 - id: c30
   fact: 'The paper: Ted Codd, "A Relational Model of Data for Large Shared Data Banks", 1970.'
-  says: []
+  says:
+  - a better way for computers to store facts and find them again
   used_in:
-  - outline
+  - script
   value: 1970
   unit: year
   as_of: '1970-06-30'
@@ -462,9 +487,10 @@ claims:
   note: The month is not on IBM's page; as_of is mid-year.
 - id: c31
   fact: First product June 1979, "the first commercially available".
-  says: []
+  says:
+  - Oracle brought out its database in June 1979
   used_in:
-  - outline
+  - script
   value: 1979
   unit: year
   as_of: '1994-05-31'
@@ -478,9 +504,10 @@ claims:
   note: 'Oracle''s own claim. IBM''s page says Ellison''s company produced the first commercial one "in 1977": the dates differ; use the filing''s June 1979.'
 - id: c32
   fact: 'IBM''s own first product came in February 1982: beaten on its own idea by two and a half years.'
-  says: []
+  says:
+  - IBM's first one didn't follow until February 1982, more than two and a half years later
   used_in:
-  - outline
+  - script
   value: 1982
   unit: year
   as_of: '1994-05-31'
@@ -506,9 +533,11 @@ claims:
   note: 'Two sides of one rivalry agree on "first". Year: see the June 1979 row.'
 - id: c34
   fact: Four men against IBM (his words).
-  says: []
+  says:
+  - Ellison and three other men set out to build one and sell it
+  - And in fact we did
   used_in:
-  - outline
+  - script
   value: 4
   unit: people
   as_of: '1997-05-22'
@@ -536,23 +565,28 @@ claims:
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 11:15 of the sound file of the USC speech on The Singju Post page'
 - id: c36
   fact: The experts said it would be too slow; he thought they were wrong.
-  says: []
+  says:
+  - it would never be fast enough to be useful
+  - I thought all those so-called computer experts were wrong
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
   url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
   kind: secondary
-  quote: I thought all those so-called computer experts were wrong.
+  quote: the collective wisdom of computer experts was that while relational databases could be built, they would never be fast enough to be useful. I thought all those so-called computer experts were wrong.
   speaker: Larry Ellison
   retrieved: '2026-12-30'
   saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 11:51 of the sound file of the USC speech on The Singju Post page'
 - id: c37
   fact: 'Being called crazy: his line, with its sting.'
-  says: []
+  says:
+  - Back in 2016, talking about his first big idea, Ellison gave those graduates a warning
+  - When people start telling you that you're crazy, you just might be on to the most important innovation in your life
+  - Of course, the other possibility is you're crazy
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
   url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
@@ -565,9 +599,10 @@ claims:
   note: 'Fits the bet on OpenAI exactly. Said in 2016, not about AI: say so.'
 - id: c38
   fact: He put in 1,200 dollars, all he had in his pocket.
-  says: []
+  says:
+  - By a 2007 report, he put in 1,200 dollars, which was all the money in his pocket
   used_in:
-  - outline
+  - script
   value: 1200
   unit: USD
   as_of: '2007-11-26'
@@ -627,9 +662,10 @@ claims:
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
 - id: c42
   fact: He never meant it to be big.
-  says: []
+  says:
+  - I never expected the company to grow beyond 50 people
   used_in:
-  - outline
+  - script
   value: 50
   unit: people
   as_of: '2016-05-13'
@@ -643,9 +679,10 @@ claims:
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 10:21 of the sound file of the USC speech on The Singju Post page'
 - id: c43
   fact: Oracle went public in 1986.
-  says: []
+  says:
+  - In 1986, Oracle sold its shares to the public for the first time
   used_in:
-  - outline
+  - script
   value: 1986
   unit: year
   as_of: '1994-05-31'
@@ -658,9 +695,10 @@ claims:
   saved: research/sources/oracle-1994-10k-excerpt.txt
 - id: c44
   fact: 'Double every year: the order he gave.'
-  says: []
+  says:
+  - Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set for them, which was to double sales every year
   used_in:
-  - outline
+  - script
   as_of: '2007-06-12'
   source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
   url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
@@ -673,9 +711,12 @@ claims:
   note: Humphries was at Oracle from 1984 to 1989.
 - id: c45
   fact: Growth he compares to a hurricane.
-  says: []
+  says:
+  - running a company with thousands of people
+  - growing so fast that it was impossible for anyone to control
+  - It was like sailing in a hurricane
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
   url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
@@ -720,9 +761,10 @@ claims:
   note: No 1990 filing is on EDGAR. Secondary.
 - id: c48
   fact: 'The first reported 1990 profit: 117.4 million dollars.'
-  says: []
+  says:
+  - For the year to May 1990, it had first reported a profit of 117.4 million dollars
   used_in:
-  - outline
+  - script
   value: 117400000
   unit: USD
   as_of: '1990-05-31'
@@ -786,9 +828,10 @@ claims:
   note: The Directory itself says "about $25 million", which does not fit its own two figures; ours uses the first figure and the filing.
 - id: c53
   fact: OUR SUM. That was 31 percent of the profit first reported.
-  says: []
+  says:
+  - almost a third of that profit came back out
   used_in:
-  - outline
+  - script
   value: 31.1
   unit: percent
   as_of: '1990-05-31'
@@ -811,9 +854,10 @@ claims:
   note: Oracle's first losing year (Directory of Company Histories). Speak it as "a loss of 12.4 million".
 - id: c55
   fact: Sales that year still passed 1 billion dollars.
-  says: []
+  says:
+  - they grew from about 1 billion dollars
   used_in:
-  - outline
+  - script
   value: 1027949000
   unit: USD
   as_of: '1991-05-31'
@@ -825,9 +869,10 @@ claims:
   saved: research/sources/oracle-1994-10k-excerpt.txt
 - id: c56
   fact: 'First losing quarter, reported in September 1990: nearly 36 million dollars.'
-  says: []
+  says:
+  - That summer brought Oracle's first losing quarter
   used_in:
-  - outline
+  - script
   value: 36000000
   unit: USD
   as_of: '1990-08-31'
@@ -869,9 +914,10 @@ claims:
   note: 'One source for "near bankruptcy" in the lead title. Say "appeared to be". Biography, not a filing. Stronger: section 17, c60, c61.'
 - id: c59
   fact: Oracle's bankers cut its credit line from 170 million to 80 million dollars in January 1991.
-  says: []
+  says:
+  - by more than half
   used_in:
-  - outline
+  - script
   value: 80000000
   unit: USD
   as_of: '1991-01-15'
@@ -882,11 +928,13 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
   counterparty: closed 1991-01-31
+  note: The directory says "the company's line of credit", not one of several, and adds that the banks granted "much-relaxed loan covenants". Do not say "one of its credit lines".
 - id: c60
   fact: A near-death experience, says an early employee who stayed.
-  says: []
+  says:
+  - a near death experience
   used_in:
-  - outline
+  - script
   as_of: '2007-06-12'
   source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
   url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
@@ -900,9 +948,11 @@ claims:
   note: A named insider on record at a museum. The strongest line on how close it was.
 - id: c61
   fact: They needed money to meet payroll.
-  says: []
+  says:
+  - Back in 1991, though, the danger was running out of money
+  - it needed cash just to meet payroll
   used_in:
-  - outline
+  - script
   as_of: '2007-06-12'
   source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
   url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
@@ -915,9 +965,10 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
 - id: c62
   fact: 'Short-term debt at 31 May 1990: 42.5 million dollars.'
-  says: []
+  says:
+  - In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars
   used_in:
-  - outline
+  - script
   value: 42501000
   unit: USD
   as_of: '1990-05-31'
@@ -929,9 +980,10 @@ claims:
   saved: research/sources/oracle-1994-10k-excerpt.txt
 - id: c63
   fact: 'Short-term debt at 31 May 1991: 180.1 million dollars.'
-  says: []
+  says:
+  - to 180.1 million
   used_in:
-  - outline
+  - script
   value: 180065000
   unit: USD
   as_of: '1991-05-31'
@@ -968,9 +1020,10 @@ claims:
   note: 'Pairs with the 2026 row in section 9. Two different companies: Oracle lost money in 1991 and earns billions now. Say that beside it.'
 - id: c66
   fact: Rescue money from Nippon Steel, agreed 9 December 1991.
-  says: []
+  says:
+  - That December, a Japanese steel maker, Nippon Steel, lent it money
   used_in:
-  - outline
+  - script
   as_of: '1991-12-09'
   happened_on: '1991-12-09'
   source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
@@ -997,9 +1050,11 @@ claims:
   counterparty: closed 1991-12-09
 - id: c68
   fact: 'The regulator''s case: the SEC alleged inaccurate reports from August 1989 to November 1990.'
-  says: []
+  says:
+  - in 1990 Oracle's numbers stopped adding up
+  - alleged that Oracle's reports had been inaccurate because its controls over its own books were too weak
   used_in:
-  - outline
+  - script
   as_of: '1993-09-24'
   happened_on: '1993-09-24'
   source: Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618-94-000011
@@ -1012,9 +1067,10 @@ claims:
   note: As Oracle's own filing describes the complaint. The complaint itself is not online.
 - id: c69
   fact: And it alleged no fraud.
-  says: []
+  says:
+  - It alleged no fraud
   used_in:
-  - outline
+  - script
   as_of: '1993-09-24'
   source: Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618-94-000011
   url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000011/0000891618-94-000011.txt
@@ -1023,12 +1079,13 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-1994-01-10q-excerpt.txt
   sensitive: true
-  note: 'MUST be said with the row above. Press and rivals say "double-billing": we hold no court text for that, so do not use it.'
+  note: 'MUST be said with the row above. Press and rivals say "double-billing": we hold no court text for that, so do not use it. As Oracle''s own filing tells it: the complaint is not online, so say whose account it is.'
 - id: c70
   fact: Oracle settled without admitting wrongdoing and paid 100,000 dollars.
-  says: []
+  says:
+  - Oracle settled without admitting anything
   used_in:
-  - outline
+  - script
   value: 100000
   unit: USD
   as_of: '1993-10-20'
@@ -1060,9 +1117,11 @@ claims:
   note: Approved by the court 24 May 1994. The suit named the company and some officers and directors; the filing names no one.
 - id: c72
   fact: '"Suddenly we hit a wall" (his words on 1990).'
-  says: []
+  says:
+  - in 1997 Ellison did say what had gone wrong
+  - We were having serious management problems all over the place
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -1075,9 +1134,11 @@ claims:
   note: 'The scout had found no words of his on 1990: they are on the same page as the biography.'
 - id: c73
   fact: The people who built it had to go.
-  says: []
+  says:
+  - I had to ask people who I had worked with for a decade to leave
+  - I had to fire people
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -1090,9 +1151,10 @@ claims:
   note: 'Told in one breath in the published text: "That means I had to ask people ...".'
 - id: c74
   fact: 'What kept him going: "I had no choice."'
-  says: []
+  says:
+  - I had no choice
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -1105,9 +1167,10 @@ claims:
   note: THE quote for the 1990 chapter.
 - id: c75
   fact: Or he had to go himself.
-  says: []
+  says:
+  - And if I couldn't make that decision, then I had to go
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -1119,9 +1182,11 @@ claims:
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 5:08 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video is https://www.youtube.com/watch?v=qriZvWzNPho)'
 - id: c76
   fact: His verdict at the time.
-  says: []
+  says:
+  - In 1991, Forbes reported him as saying that you pay a price for growing too rapidly
+  - In 1991, Ellison had talked about the price of growing too rapidly
   used_in:
-  - outline
+  - script
   as_of: '1991-12-31'
   said_on: '1991'
   source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
@@ -1149,9 +1214,10 @@ claims:
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
 - id: c78
   fact: Version 7, released in 1992, saved the company.
-  says: []
+  says:
+  - in 1992 came the new version of its database that Jacobs says saved the company
   used_in:
-  - outline
+  - script
   as_of: '2007-06-12'
   happened_on: '1992'
   source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
@@ -1162,11 +1228,13 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
   recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: 'The quote does not carry the year: 1992 is in the saved Academy of Achievement biography ("Oracle 7, released in 1992").'
 - id: c79
   fact: Within three years it was earning 283.7 million dollars.
-  says: []
+  says:
+  - the next year Oracle was making money again
   used_in:
-  - outline
+  - script
   value: 283720000
   unit: USD
   as_of: '1994-05-31'
@@ -1176,6 +1244,7 @@ claims:
   quote: Net income (loss) 283,720 98,256 61,510 (12,401) 80,877
   retrieved: '2026-12-30'
   saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: 'The year to May 1992 (61.5 million dollars) is the third figure of the quote: it carries "the next year Oracle was making money again".'
 
 # ===== 6. THE RIVALRY YEARS =====
 - id: c80
@@ -1210,9 +1279,12 @@ claims:
   note: Held's words, not Ellison's.
 - id: c82
   fact: Beating Microsoft was the job (his words).
-  says: []
+  says:
+  - In 1997, he said what he was there for
+  - to move from the number two software company in the world to become the number one software company in the world
+  - That's my job, that's what I'm paid for
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -1255,9 +1327,10 @@ claims:
 # ===== 7. THE LATE START IN THE CLOUD =====
 - id: c85
   fact: 'September 2008: cloud computing is "complete gibberish".'
-  says: []
+  says:
+  - In September 2008, according to a transcript in InformationWeek, Ellison gave his verdict. "It's really complete gibberish."
   used_in:
-  - outline
+  - script
   as_of: '2008-09-30'
   said_on: 2008-09
   source: InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'", 27 May 2010, transcribing an audio file of September 2008
@@ -1287,9 +1360,10 @@ claims:
   note: Computerworld prints "going to". The recording settles it.
 - id: c87
   fact: 'Fair to him: he also said the fashion, not the machines, was the joke; in 2012 he stopped fighting the name.'
-  says: []
+  says:
+  - by 2012 he had stopped fighting the word
   used_in:
-  - outline
+  - script
   as_of: '2012-05-30'
   source: TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage interview with Kara Swisher)
   url: https://techcrunch.com/2012/05/30/larry-ellison-cloud-computing
@@ -1301,9 +1375,10 @@ claims:
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
 - id: c88
   fact: He objected to people calling it new.
-  says: []
+  says:
+  - What he had minded, he said, was people calling it new
   used_in:
-  - outline
+  - script
   as_of: '2012-05-30'
   source: TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage interview with Kara Swisher)
   url: https://techcrunch.com/2012/05/30/larry-ellison-cloud-computing
@@ -1315,9 +1390,10 @@ claims:
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
 - id: c89
   fact: In summer 2014 renting out computing power brought in 138 million dollars a quarter.
-  says: []
+  says:
+  - renting out computing power had brought in 138 million dollars in three months
   used_in:
-  - outline
+  - script
   value: 138000000
   unit: USD
   as_of: '2014-08-31'
@@ -1330,9 +1406,10 @@ claims:
   note: June to August 2014. The make-up of this line has changed since; treat the comparison as an order of magnitude.
 - id: c90
   fact: 'Latest quarter: 10.0 billion dollars.'
-  says: []
+  says:
+  - In the autumn of 2026, it brought in about 10 billion
   used_in:
-  - outline
+  - script
   value: 10037000000
   unit: USD
   as_of: '2026-11-30'
@@ -1374,9 +1451,10 @@ claims:
 # ===== 8. STEPPING DOWN, AND WHERE HE STANDS NOW =====
 - id: c93
   fact: '18 September 2014: he gives up the chief executive job and becomes chairman and technology chief.'
-  says: []
+  says:
+  - In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief
   used_in:
-  - outline
+  - script
   as_of: '2014-09-18'
   happened_on: '2014-09-18'
   source: Oracle Corporation, "Oracle Board Appoints Larry Ellison Executive Chairman and CTO", 18 Sep 2014 (Form 8-K filed 23 Sep 2014, accession 0001193125-14-350215, Exhibit 99.1)
@@ -1402,9 +1480,10 @@ claims:
   note: 'A written statement in a release: never say he was heard saying it.'
 - id: c95
   fact: He had been chief executive from June 1977 to September 2014.
-  says: []
+  says:
+  - after 37 years, Ellison gave up the chief executive's job
   used_in:
-  - outline
+  - script
   as_of: '2026-09-25'
   source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
@@ -1414,9 +1493,10 @@ claims:
   saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
 - id: c96
   fact: He is 82, Executive Chair and Chief Technology Officer.
-  says: []
+  says:
+  - At 82, Ellison is Oracle's executive chair and technology chief
   used_in:
-  - outline
+  - script
   value: 82
   unit: years old
   as_of: '2026-09-25'
@@ -1429,9 +1509,10 @@ claims:
   stale_after: '2027-08-17'
 - id: c97
   fact: 'Two new chief executives since 22 September 2025: Clay Magouyrk and Mike Sicilia.'
-  says: []
+  says:
+  - On 22 September 2025, Oracle named two new chief executives
   used_in:
-  - outline
+  - script
   as_of: '2025-09-22'
   happened_on: '2025-09-22'
   source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
@@ -1442,9 +1523,11 @@ claims:
   saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
 - id: c98
   fact: What he said about the race that day.
-  says: []
+  says:
+  - Humanity is investing enormous resources in the race to advance Artificial Intelligence
+  - Oracle Cloud Infrastructure is playing a major part in that effort
   used_in:
-  - outline
+  - script
   as_of: '2025-09-22'
   source: Oracle Corporation, release naming Clay Magouyrk and Mike Sicilia chief executives, 22 Sep 2025 (Form 8-K, accession 0001193125-25-210089, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm
@@ -1473,9 +1556,10 @@ claims:
   note: The record date is in the proxy; options within 60 days included. The share of 38.2 percent was before the November 2026 sale of new shares.
 - id: c100
   fact: That was 38.2 percent of the company.
-  says: []
+  says:
+  - in September 2026 he held 38.2 percent of the company
   used_in:
-  - outline
+  - script
   value: 38.2
   unit: percent
   as_of: '2026-09-21'
@@ -1489,9 +1573,10 @@ claims:
   note: New shares were sold in November 2026, so today's share is a little lower.
 - id: c101
   fact: He has pledged 413 million of them for personal loans.
-  says: []
+  says:
+  - pledged as security for his personal loans
   used_in:
-  - outline
+  - script
   value: 413000000
   unit: shares
   as_of: '2026-09-21'
@@ -1506,9 +1591,10 @@ claims:
   note: Always with the board's view, next row.
 - id: c102
   fact: 'The board''s side: not a material risk.'
-  says: []
+  says:
+  - a committee of its board sees no material risk
   used_in:
-  - outline
+  - script
   as_of: '2026-09-21'
   source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
@@ -1520,9 +1606,10 @@ claims:
   sensitive: true
 - id: c103
   fact: Some shareholders worry about it, the company says.
-  says: []
+  says:
+  - Some shareholders have told Oracle that worries them
   used_in:
-  - outline
+  - script
   as_of: '2026-09-25'
   source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
@@ -1533,9 +1620,10 @@ claims:
   sensitive: true
 - id: c104
   fact: OUR SUM. About 36 of every 100 of his shares are pledged.
-  says: []
+  says:
+  - In September 2026, about 36 of every 100 of his Oracle shares were pledged
   used_in:
-  - outline
+  - script
   value: 35.65
   unit: percent
   as_of: '2026-09-21'
@@ -1620,9 +1708,10 @@ claims:
 # ===== 9. THE BET: OPENAI, WHAT IS ANNOUNCED AND WHAT IS FILED =====
 - id: c110
   fact: 'June 2024: OpenAI starts to use Oracle''s cloud, through Microsoft.'
-  says: []
+  says:
+  - That month, OpenAI turned to Oracle's computers, but only by a side door, as extra room for Microsoft's
   used_in:
-  - outline
+  - script
   as_of: '2024-06-11'
   source: Oracle Corporation, "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform", 11 Jun 2024
   url: https://www.oracle.com/news/announcement/openai-selects-oracle-cloud-infrastructure-to-extend-microsoft-azure-ai-platform-2024-06-11/
@@ -1650,9 +1739,10 @@ claims:
   note: Written statement.
 - id: c112
   fact: Ellison's words that day.
-  says: []
+  says:
+  - Then, in June 2024, Ellison put his name to a statement that began, "The race to build the world's greatest large language model is on"
   used_in:
-  - outline
+  - script
   as_of: '2024-06-11'
   source: Oracle Corporation, "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform", 11 Jun 2024
   url: https://www.oracle.com/news/announcement/openai-selects-oracle-cloud-infrastructure-to-extend-microsoft-azure-ai-platform-2024-06-11/
@@ -1680,9 +1770,10 @@ claims:
   note: Press versions differ in the small words; the event was an Oracle analyst meeting or call in the days before 14 Sep 2024. Hear it before voicing.
 - id: c114
   fact: '21 January 2025, White House: Stargate is announced: 500 billion dollars over four years.'
-  says: []
+  says:
+  - a new company that would build data centres for OpenAI
   used_in:
-  - outline
+  - script
   value: 500000000000
   unit: USD
   as_of: '2025-01-21'
@@ -1697,9 +1788,10 @@ claims:
   note: '"Intends". Oracle is one of four first equity funders.'
 - id: c115
   fact: Oracle among the first funders.
-  says: []
+  says:
+  - with Oracle among its first funders
   used_in:
-  - outline
+  - script
   as_of: '2025-01-21'
   source: OpenAI and SoftBank, "Announcing The Stargate Project", 21 Jan 2025
   url: https://openai.com/index/announcing-the-stargate-project/
@@ -1712,9 +1804,10 @@ claims:
   note: No filed Oracle figure for a stake in Stargate was found. Do not give one.
 - id: c116
   fact: Ellison at the White House.
-  says: []
+  says:
+  - under construction in Texas
   used_in:
-  - outline
+  - script
   value: 500000
   unit: square feet
   as_of: '2025-01-21'
@@ -1759,9 +1852,10 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
 - id: c119
   fact: Altman, beside him.
-  says: []
+  says:
+  - I think this will be the most important project of this era.
   used_in:
-  - outline
+  - script
   as_of: '2025-01-21'
   source: 'US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025'
   url: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
@@ -1773,9 +1867,10 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
 - id: c120
   fact: 'July 2025: the agreement for 4.5 gigawatts.'
-  says: []
+  says:
+  - That July, OpenAI and Oracle agreed to build much more together
   used_in:
-  - outline
+  - script
   value: 4.5
   unit: gigawatts
   as_of: '2025-07-22'
@@ -1790,9 +1885,13 @@ claims:
   note: The page shows no day in our copy; the 23 Sep page says "In July".
 - id: c121
   fact: '23 September 2025: OpenAI puts a price on it: more than 300 billion dollars over five years.'
-  says: []
+  says:
+  - More than 300 billion dollars over five years is what OpenAI
+  - Ellison isn't handing 300 billion dollars to Sam Altman
+  - OpenAI put its price on the deal, the 300 billion
+  - OpenAI's promise covers five
   used_in:
-  - outline
+  - script
   value: 300000000000
   unit: USD
   as_of: '2025-09-23'
@@ -1808,9 +1907,11 @@ claims:
   note: THE TITLE'S NUMBER. It is OpenAI's own statement, not a filing. Always "OpenAI said in September 2025". Terms are not public. Watch for a public S-1.
 - id: c122
   fact: Oracle's 10-Q of 15 December 2026 never uses the word OpenAI. It says "certain significant cloud contracts".
-  says: []
+  says:
+  - Its report of December 2026 never mentions OpenAI
+  - certain significant cloud contracts
   used_in:
-  - outline
+  - script
   as_of: '2026-11-30'
   source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
@@ -1837,9 +1938,10 @@ claims:
   note: The best primary bridge between Oracle's own words and the name OpenAI.
 - id: c124
   fact: Asked about OpenAI on 14 December 2026, Oracle's finance chief said they are confident, and that it is in the audited orders.
-  says: []
+  says:
+  - did say that month that OpenAI is counted in its orders, but not how large a part it is
   used_in:
-  - outline
+  - script
   as_of: '2026-12-14'
   source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
   url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
@@ -1883,11 +1985,14 @@ claims:
   saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
   stale_after: '2027-03-11'
   recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  note: 'He says what Oracle has shown, not that others WILL take the machines (31 Dec 2026: the draft''s line was refused).'
 - id: c127
   fact: 'OpenAI''s yearly sales pace at the end of 2025: more than 20 billion dollars.'
-  says: []
+  says:
+  - it ended 2025 selling at a pace of
+  - 20 billion dollars a year
   used_in:
-  - outline
+  - script
   value: 20000000000
   unit: USD a year
   as_of: '2025-12-31'
@@ -1898,12 +2003,13 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/openai-2026-01-revenue-and-compute-excerpt.txt
   stale_after: '2027-01-30'
-  note: 'ARR is a pace (the latest month times twelve), OpenAI''s own figure, not audited. A year old: no newer figure from OpenAI itself was found.'
+  note: 'ARR is a pace (the latest month times twelve), OpenAI''s own figure, not audited. A year old: no newer figure from OpenAI itself was found. "20B+" is 20 or more: say "more than 20 billion", never "just over".'
 - id: c128
   fact: OpenAI has filed confidentially to sell shares to the public.
-  says: []
+  says:
+  - OpenAI's papers for selling its shares
   used_in:
-  - outline
+  - script
   as_of: '2026-06-30'
   source: OpenAI, "OpenAI submits confidential S-1", June 2026
   url: https://openai.com/index/openai-submits-confidential-s-1/
@@ -1915,9 +2021,11 @@ claims:
   note: 'The page carries no day in our copy; press dates it early June 2026. When the S-1 is public it will give the Oracle terms: re-check on upload day.'
 - id: c129
   fact: OUR SUM. 300 billion dollars over five years is 60 billion a year.
-  says: []
+  says:
+  - that promise comes to 60 billion dollars a year
+  - The promise, at 60 billion a year
   used_in:
-  - outline
+  - script
   value: 60000000000
   unit: USD a year
   as_of: '2025-09-23'
@@ -1926,9 +2034,10 @@ claims:
   note: 'An average, not a schedule: nobody has published one. "exceeds" makes it a floor.'
 - id: c130
   fact: 'Oracle''s whole sales in the year to 31 May 2026: 67.4 billion dollars.'
-  says: []
+  says:
+  - Everything Oracle sold in the year to May 2026, to all of its customers, came to 67.4 billion
   used_in:
-  - outline
+  - script
   value: 67357000000
   unit: USD
   as_of: '2026-05-31'
@@ -1952,23 +2061,25 @@ claims:
   note: 'An announcement set against audited sales: say both labels.'
 - id: c132
   fact: OUR SUM. It is also three times what OpenAI itself was bringing in, by its own pace at the end of 2025.
-  says: []
+  says:
+  - three times that
   used_in:
-  - outline
+  - script
   value: 3.0
   unit: times
   as_of: '2025-12-31'
   kind: own
   calc: (c121 / 5) / c127
   stale_after: '2027-01-30'
-  note: 'At most three times ("20B+"). Old figure: say the date. A rival (Think School) made a like comparison.'
+  note: 'Old figure: say the date. A rival (Think School) made a like comparison. Corrected 31 Dec 2026 (it said "at most"): both figures are floors ("exceeds", "20B+"), so it is neither at most nor at least three: say "about three times".'
 
 # ===== 10. WHAT ORACLE HAS PROMISED: LEASES, ORDERS, BORROWING, SPENDING =====
 - id: c133
   fact: 'Leases signed but not yet started: 263 billion dollars.'
-  says: []
+  says:
+  - By 30 November 2026, Oracle had signed 263 billion dollars of leases, nearly all for data centres, that hadn't started yet
   used_in:
-  - outline
+  - script
   value: 263000000000
   unit: USD
   as_of: '2026-11-30'
@@ -1983,9 +2094,11 @@ claims:
   note: 'The filing discloses it: never "hidden". It names no customer: never "for OpenAI".'
 - id: c134
   fact: For 15 to 19 years.
-  says: []
+  says:
+  - They run for 15 to 19 years
+  - rents a whole building for up to 19 years
   used_in:
-  - outline
+  - script
   as_of: '2026-11-30'
   source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
@@ -2095,9 +2208,11 @@ claims:
   note: 'At most 2.9, because the guide is "above" 90. Paid over 15 to 19 years, not at once: say so.'
 - id: c142
   fact: 'Signed orders: 638 billion dollars.'
-  says: []
+  says:
+  - By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders
+  - to that 638
   used_in:
-  - outline
+  - script
   value: 638000000000
   unit: USD
   as_of: '2026-11-30'
@@ -2111,9 +2226,10 @@ claims:
   note: Contracts signed, not yet delivered. Not sales, not cash.
 - id: c143
   fact: About 15 percent of it falls due within 12 months.
-  says: []
+  says:
+  - Oracle expects only about 15 percent of that pile to become sales within twelve months
   used_in:
-  - outline
+  - script
   value: 15
   unit: percent
   as_of: '2026-11-30'
@@ -2178,9 +2294,10 @@ claims:
   note: Oracle does not say how much of the jump is OpenAI.
 - id: c148
   fact: 'Three months earlier the orders were 664 billion: they fell.'
-  says: []
+  says:
+  - from 664 billion
   used_in:
-  - outline
+  - script
   value: 664000000000
   unit: USD
   as_of: '2026-08-31'
@@ -2203,9 +2320,10 @@ claims:
   stale_after: '2027-03-11'
 - id: c150
   fact: 'Why: a new US rule of November 2026, among other things.'
-  says: []
+  says:
+  - Oracle says it took out contracts it has cancelled, or doesn't expect to serve, under a new US rule
   used_in:
-  - outline
+  - script
   as_of: '2026-11-30'
   source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
@@ -2290,9 +2408,10 @@ claims:
   note: In millions.
 - id: c156
   fact: OUR SUM. 134.9 billion dollars borrowed in all.
-  says: []
+  says:
+  - By the end of November 2026, it had borrowed 134.9 billion dollars
   used_in:
-  - outline
+  - script
   value: 134851000000
   unit: USD
   as_of: '2026-11-30'
@@ -2302,9 +2421,10 @@ claims:
   note: 'The filing states the same total in its fair-value note: 134.9 billion.'
 - id: c157
   fact: 'A year earlier, long-term: 100.0 billion.'
-  says: []
+  says:
+  - most of the debt was already there a year earlier
   used_in:
-  - outline
+  - script
   value: 99984000000
   unit: USD
   as_of: '2025-11-30'
@@ -2371,9 +2491,10 @@ claims:
   saved: research/sources/oracle-2026-12-15-10q.txt
 - id: c162
   fact: 'OUR SUM. Sales over the last twelve months: 77.8 billion dollars.'
-  says: []
+  says:
+  - against 77.8 billion of sales in twelve months
   used_in:
-  - outline
+  - script
   value: 77808000000
   unit: USD
   as_of: '2026-11-30'
@@ -2382,9 +2503,10 @@ claims:
   stale_after: '2027-03-11'
 - id: c163
   fact: OUR SUM. Today Oracle owes about 1.73 dollars for every dollar of yearly sales. In the crisis year 1991 it was 19 cents.
-  says: []
+  says:
+  - it now owed 1 dollar and 73 cents
   used_in:
-  - outline
+  - script
   value: 1.733
   unit: USD of debt per USD of sales
   as_of: '2026-11-30'
@@ -2409,9 +2531,10 @@ claims:
   stale_after: '2027-03-11'
 - id: c165
   fact: OUR SUM. 143 dollars spent on equipment and buildings for every 100 dollars of sales.
-  says: []
+  says:
+  - From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings
   used_in:
-  - outline
+  - script
   value: 143.2
   unit: USD per 100 USD
   as_of: '2026-11-30'
@@ -2435,9 +2558,10 @@ claims:
   stale_after: '2027-03-11'
 - id: c167
   fact: Of which customers paid 11.9 billion in advance.
-  says: []
+  says:
+  - Some customers paid in advance
   used_in:
-  - outline
+  - script
   value: 11867000000
   unit: USD
   as_of: '2026-11-30'
@@ -2493,9 +2617,10 @@ claims:
   note: Value is the size; it is negative.
 - id: c171
   fact: 'New shares sold in the six months: 29.8 billion dollars.'
-  says: []
+  says:
+  - it was now selling new ones
   used_in:
-  - outline
+  - script
   value: 29786000000
   unit: USD
   as_of: '2026-11-30'
@@ -2508,9 +2633,10 @@ claims:
   counterparty: closed 2026-11-04
 - id: c172
   fact: 'New bonds sold: 9.95 billion dollars.'
-  says: []
+  says:
+  - borrowing more by selling bonds
   used_in:
-  - outline
+  - script
   value: 9951000000
   unit: USD
   as_of: '2026-11-30'
@@ -2523,9 +2649,10 @@ claims:
   counterparty: closed 2026-11-04
 - id: c173
   fact: OUR SUM. Together 39.7 billion dollars raised from investors in six months.
-  says: []
+  says:
+  - investors are still putting money in
   used_in:
-  - outline
+  - script
   value: 39737000000
   unit: USD
   as_of: '2026-11-30'
@@ -2533,9 +2660,10 @@ claims:
   calc: c171 + c172
 - id: c174
   fact: The dearest of those bonds pays 8.65 percent.
-  says: []
+  says:
+  - investors are still putting money in, at a price
   used_in:
-  - outline
+  - script
   value: 8.65
   unit: percent
   as_of: '2026-11-30'
@@ -2618,9 +2746,11 @@ claims:
   stale_after: '2027-03-11'
 - id: c180
   fact: 'Profit in the same six months: 9.7 billion dollars.'
-  says: []
+  says:
+  - In those six months of 2026, even while building at that speed, it made a profit of 9.7 billion dollars
+  - in 2026 it was making it
   used_in:
-  - outline
+  - script
   value: 9718000000
   unit: USD
   as_of: '2026-11-30'
@@ -2665,9 +2795,10 @@ claims:
   stale_after: '2027-06-20'
 - id: c183
   fact: What happens if they cannot pay, in Oracle's own risk list.
-  says: []
+  says:
+  - could be locked into multi-year commitments for excess data center space
   used_in:
-  - outline
+  - script
   as_of: '2026-05-31'
   source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
@@ -2679,9 +2810,10 @@ claims:
   note: THE answer to "what if OpenAI cannot pay", from a filing. A page break falls at the dots. No customer is named.
 - id: c184
   fact: The leases run longer than the customers' contracts.
-  says: []
+  says:
+  - its leases and its customers' contracts typically don't line up
   used_in:
-  - outline
+  - script
   as_of: '2026-05-31'
   source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
@@ -2779,9 +2911,10 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
 - id: c191
   fact: Microsoft gave back a chip cluster; Oracle resold it at 12 percent more.
-  says: []
+  says:
+  - Oracle says it resold them at a higher price before they had even been returned
   used_in:
-  - outline
+  - script
   value: 12
   unit: percent
   as_of: '2026-12-14'
@@ -2830,9 +2963,10 @@ claims:
   note: A target.
 - id: c194
   fact: 'New cloud contracts in the quarter: 42 billion dollars, with Google, Meta and others.'
-  says: []
+  says:
+  - In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others
   used_in:
-  - outline
+  - script
   value: 42000000000
   unit: USD
   as_of: '2026-11-30'
@@ -3123,9 +3257,10 @@ claims:
   stale_after: '2027-03-11'
 - id: c213
   fact: 'Year to May 2026: cloud infrastructure 18.1 billion, up 77 percent.'
-  says: []
+  says:
+  - renting out computing power, up 77 percent in the year to May 2026, to 18.1 billion dollars
   used_in:
-  - outline
+  - script
   value: 18101000000
   unit: USD
   as_of: '2026-05-31'
@@ -3151,9 +3286,10 @@ claims:
   saved: research/sources/oracle-2026-06-22-10k.txt
 - id: c215
   fact: 'Year to May 2026: software support 19.8 billion.'
-  says: []
+  says:
+  - Much of what it sells is still support for software its customers already have
   used_in:
-  - outline
+  - script
   value: 19804000000
   unit: USD
   as_of: '2026-05-31'
@@ -3428,9 +3564,10 @@ claims:
 # ===== 15. ENDING: WHAT TO WATCH, AND HIS OWN LAST WORD =====
 - id: c233
   fact: 'Next results: expected 11 March 2027.'
-  says: []
+  says:
+  - Its next results, expected on 11 March 2027
   used_in:
-  - outline
+  - script
   as_of: '2026-12-14'
   source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
   url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
@@ -3457,9 +3594,10 @@ claims:
   stale_after: '2027-01-30'
 - id: c235
   fact: 'September 2025: the day the orders jumped to 455 billion dollars.'
-  says: []
+  says:
+  - On 9 September 2025, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before
   used_in:
-  - outline
+  - script
   value: 455000000000
   unit: USD
   as_of: '2025-08-31'
@@ -3472,9 +3610,10 @@ claims:
   note: Announced 9 September 2025, two weeks before OpenAI named its price.
 - id: c236
   fact: Three customers signed four of those contracts.
-  says: []
+  says:
+  - Three customers had just signed contracts worth billions each, and it didn't name them
   used_in:
-  - outline
+  - script
   as_of: '2025-09-09'
   source: Oracle Corporation, results release for the quarter to 31 Aug 2025, 9 Sep 2025 (Form 8-K, accession 0001193125-25-199175, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525199175/orcl-ex99_1.htm
@@ -3501,9 +3640,10 @@ claims:
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
 - id: c238
   fact: And his own test of the whole boom.
-  says: []
+  says:
+  - On a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold
   used_in:
-  - outline
+  - script
   as_of: '2025-09-09'
   source: 'CRN Asia, "Oracle Q1 earnings: Ellison says AI inferencing fuels company''s monster pipeline", September 2025 (report of the 9 Sep 2025 call)'
   url: https://www.crnasia.com/news-network/2025/oracle-q1-earnings-ellison-says-ai-inferencing-fuels-company
@@ -3530,9 +3670,10 @@ claims:
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 19:00 of the sound file of the USC speech on The Singju Post page'
 - id: c240
   fact: 'How it ends: he does not know.'
-  says: []
+  says:
+  - In that 2016 speech, Ellison looked back on his own years in Silicon Valley. "Like any ongoing adventure, I have no idea how it ends,"
   used_in:
-  - outline
+  - script
   as_of: '2016-05-13'
   source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
   url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
@@ -3547,9 +3688,10 @@ claims:
 # ===== 16. OUR OWN DATA PULL: TEN YEARS OF FILED FIGURES (research/data/edgar_ORCL.csv) =====
 - id: c241
   fact: 'Sales, year to 31 May 2017: 37.8 billion dollars.'
-  says: []
+  says:
+  - From the wall to 2017, they grew from about 1 billion dollars to 37.8 billion
   used_in:
-  - outline
+  - script
   value: 37792000000
   unit: USD
   as_of: '2017-05-31'
@@ -3561,9 +3703,10 @@ claims:
   saved: research/data/edgar_ORCL.csv
 - id: c242
   fact: 'Sales, year to 31 May 2021: 40.5 billion dollars. Four flat years.'
-  says: []
+  says:
+  - Everything it sold in the year to May 2021 came to 40.5 billion
   used_in:
-  - outline
+  - script
   value: 40479000000
   unit: USD
   as_of: '2021-05-31'
@@ -3589,9 +3732,10 @@ claims:
   saved: research/data/edgar_ORCL.csv
 - id: c244
   fact: 'OUR SUM. Sales grew only 7 percent in the four years to May 2021: the cost of coming late to the cloud.'
-  says: []
+  says:
+  - By the year to May 2021, sales were only 7 percent higher than four years before
   used_in:
-  - outline
+  - script
   value: 7.1
   unit: percent
   as_of: '2021-05-31'
@@ -3666,9 +3810,10 @@ claims:
   saved: research/data/edgar_ORCL.csv
 - id: c250
   fact: OUR SUM. 92.6 billion dollars spent buying back shares in four years. In the last six months Oracle sold 29.8 billion of new ones.
-  says: []
+  says:
+  - In the four years to May 2022, Oracle bought back 92.6 billion dollars of its own shares
   used_in:
-  - outline
+  - script
   value: 92562000000
   unit: USD
   as_of: '2022-05-31'
@@ -3708,9 +3853,10 @@ claims:
 # ===== 17. NEAR BANKRUPTCY, IN HIS OWN WORDS (the lead title; Oracle OpenWorld, San Francisco, 11 November 2007) =====
 - id: c253
   fact: 'Ellison took the blame: he drove the company into a brick wall.'
-  says: []
+  says:
+  - In 2007, reporters heard him tell a conference that he "drove the company into a brick wall at 150 miles per hour"
   used_in:
-  - outline
+  - script
   value: 150
   unit: miles per hour
   as_of: '2007-11-11'
@@ -3726,9 +3872,10 @@ claims:
   note: 'THE LEAD TITLE''S QUOTE. Two reporters in the room carry it: the New Zealand Herald prints "I had driven the company into a brick wall at 150mph". Hear the recording before fixing the small words.'
 - id: c254
   fact: His finance chief told him the company was close to bankruptcy.
-  says: []
+  says:
+  - A reporter at that 2007 conference wrote that Ellison's own finance chief had told him the company was teetering on bankruptcy
   used_in:
-  - outline
+  - script
   as_of: '2007-11-11'
   source: Network World, "Show kicks off with SNL skits, mellow Ellison", November 2007 (report from Oracle OpenWorld, San Francisco)
   url: https://www.networkworld.com/article/817686/data-center-show-kicks-off-with-snl-skits-mellow-ellison.html
@@ -3736,7 +3883,7 @@ claims:
   quote: Ellison was told by his CFO that company teetered on bankruptcy.
   retrieved: '2026-12-31'
   saved: research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt
-  note: CARRIES "NEAR BANKRUPTCY" IN THE LEAD TITLE. The reporter's words for what Ellison said on stage, not a quotation. The CFO is not named. The report says 1991.
+  note: 'CARRIES "NEAR BANKRUPTCY" IN THE LEAD TITLE. The reporter''s words for what Ellison said on stage, not a quotation. The CFO is not named. The report says 1991. Searched in full, 31 Dec 2026: 0 hits for "bankrupt" or "insolven" in Oracle''s 1994 10-K (accession 0000891618-94-000150). The 10-K of 2026 has the word twice, not about 1991: say "about 1991" beside "no filing we have seen uses that word".'
 - id: c255
   fact: '"It was a disaster." And he asked for a second chance.'
   says: []
@@ -3785,3 +3932,94 @@ claims:
   saved: research/sources/nzherald-2007-11-ellison-openworld-excerpt.txt
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
   note: He, too, says it failed; the museum record (c20) says only that they asked to keep the name.
+
+# ===== 18. HELPER ROWS FOR THE SCRIPT (31 Dec 2026): the same facts in the form the voice says them =====
+- id: c258
+  fact: 'The loss of the year to 31 May 1991, as a size: 12.4 million dollars.'
+  says:
+  - Oracle ended the year to May 1991 with a loss of 12.4 million dollars
+  - In 1991, his company was losing money
+  - In 1991, Oracle was losing money
+  used_in:
+  - script
+  value: 12401000
+  unit: USD
+  as_of: '1991-05-31'
+  kind: own
+  calc: -1 * c54
+  note: 'Helper row: c54''s value is negative; the voice says a loss of 12.4 million'
+- id: c259
+  fact: 'OUR SUM. c65 in cents: what Oracle owed for each dollar of yearly sales at 31 May 1991.'
+  says:
+  - At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year
+  used_in:
+  - script
+  value: 19.27
+  unit: cents of debt per USD of sales
+  as_of: '1991-05-31'
+  kind: own
+  calc: c65 * 100
+  note: 'Helper row: the voice says 19 cents; c65 holds 0.1927 dollars'
+- id: c260
+  fact: Stargate was announced at the White House on 21 January 2025; Ellison and Altman both spoke.
+  says:
+  - By 21 January 2025, he was at the front door. Ellison and Sam Altman were at the White House
+  used_in:
+  - script
+  as_of: '2025-01-21'
+  kind: primary
+  source: 'US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025'
+  url: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
+  quote: I think this will be the most important project of this era.
+  speaker: Sam Altman
+  saved: research/sources/white-house-2025-01-21-stargate-remarks-excerpt.txt
+  retrieved: '2026-12-30'
+  note: 'Helper row: the date alone: c114''s value is the 500 billion, on a card and not spoken'
+  recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
+- id: c261
+  fact: No single customer was a tenth of Oracle's sales in the years to May 2024, 2025 or 2026 (c181 without its value).
+  says:
+  - no single customer made up a tenth of its sales in any of the three years to May 2026
+  used_in:
+  - script
+  as_of: '2026-05-31'
+  kind: primary
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  quote: No single customer accounted for 10% or more of our total revenues in fiscal 2026, 2025 or 2024.
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  retrieved: '2026-12-30'
+  note: 'Helper row: c181''s value is 10 (percent); the voice says a tenth and names the years'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  stale_after: '2027-06-20'
+- id: c262
+  fact: Oracle expects free cash flow to turn positive in the second half of its year to 31 May 2028 (c193 without its value).
+  says:
+  - Oracle expects more cash to come in than go out in the second half of its year to May 2028
+  used_in:
+  - script
+  as_of: '2026-12-14'
+  kind: primary
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  quote: The company expects to reach free cash flow positive during the second half of its fiscal year 2028
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  retrieved: '2026-12-30'
+  note: 'Helper row: c193''s value is the 30 billion target, not spoken'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  stale_after: '2027-03-11'
+- id: c263
+  fact: The Academy of Achievement interview was given on 22 May 1997.
+  says:
+  - he said in a 1997 interview
+  - Ellison said in 1997
+  used_in:
+  - script
+  as_of: '1997-05-22'
+  kind: primary
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  quote: I believed until I was twelve years old that I was not adopted.
+  speaker: Larry Ellison
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  retrieved: '2026-12-30'
+  note: 'Helper row: the year of the interview: c04 and c34 carry other values (12 years old, 4 people)'
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 16:50 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho)'
