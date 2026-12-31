@@ -60,7 +60,7 @@ something only he can give (the numbers after an upload): the engine lists it un
    `content/BOARD.md` is a generated file: if a merge conflicts on it, merge main into the branch and run
    `board --write` again; never merge it by hand.
 
-**Finish before starting.** `next` always picks the video furthest along. At most `wip_limit` videos (2) are in
+**Finish before starting.** `next` always picks the video furthest along. At most `wip_limit` videos (5; Albert, 30 Dec 2026 03:24 ET: "Raise the limit to 5"; was 2) are in
 production at once (an open box before the package stage), so approvals never pile up.
 
 **Which topic comes next is Albert's to say** (PRODUCTION_PROCESS step 0b). The engine proposes the next one in the
@@ -147,7 +147,7 @@ the repo the same day (QUALITY_STANDARD section 1, item 11).
 (Added 14 Dec 2026, setup review, replaces "no tool counts them" in the row above: `python3 scripts/review.py launch|save` counts the scored rounds from `audits/` and, from the fourth round of a gate, asks for Albert's word in the one written form. A `[~]` with a reason an agent wrote is not that word.)
 
 ## 6. Settings: `ops/engine.json`
-`wip_limit` 2 · `video_budget_usd` 5 · `month_budget_usd` 40 · `max_fix_rounds` 3 · `formula_share_warn` 0.5 (warns when
+`wip_limit` 5 (Albert, 30 Dec 2026 03:24 ET: "Raise the limit to 5"; was 2) · `video_budget_usd` 5 · `month_budget_usd` 40 · `max_fix_rounds` 3 · `formula_share_warn` 0.5 (warns when
 more than half of the next ten titles use one formula) · `channel_created` false (set to true on the day Albert says
 the channel exists; until then the board says nothing can be uploaded) · `start_without_asking` false and `next_topic_asked` (section 2) ·
 `last_policy_check` and `last_demand_scan` with their intervals. These are starting values (13 Dec 2026): Albert
