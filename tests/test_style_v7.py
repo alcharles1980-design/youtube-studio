@@ -71,6 +71,10 @@ ok('measured facts, not rules' in o and all(l in o for l in style.facts('art-dir
 ok(not any('STYLE_V7' in s or 'style_v7' in s for x in reg.items for s in x['source']), 'a measured fact is indexed as a rule')
 ok(not any('style' in c for c in reg.get('V' + '7')['checks']), 'the film name is read as the voice flaw of that number')
 
+import rules
+F = 'V' + '7'      # his words about the film carry the voice flaw's id: rules.ids_in must not read them as that flaw (31 Dec 2026: the rules lint failed on his quote)
+ok(rules.ids_in(f'"{F} is great"') == [] and rules.ids_in(f'{F} rising ends') == [F], 'his words about the film are read as a voice flaw')
+
 # ---- the examples
 ok(not style.problems(), f'examples: {style.problems()[:3]}')
 for engine in (['fts5'] if rules_kb.has_fts5() else []) + ['python']:
