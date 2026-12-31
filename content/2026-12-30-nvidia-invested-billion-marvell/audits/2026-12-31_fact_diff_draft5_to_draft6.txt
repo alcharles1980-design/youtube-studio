@@ -1,0 +1,162 @@
+# Fact diff: content/2026-12-30-nvidia-invested-billion-marvell/drafts/script_draft5.md -> content/2026-12-30-nvidia-invested-billion-marvell/script.md
+
+36 fact mentions gone, 8 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `1` x2: On 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai.
+- **number** `10`: On 10 February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas.
+- **number** `18`: Three weeks later, on 18 August 2026, Marvell gave Google a warrant, a right to buy up to a set number of Marvell shares at a fixed price.
+- **number** `20` x2: When Marvell announced Matt Murphy as its next chief executive on 20 June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integra
+- **number** `2019`: Marvell settled in 2019, and neither admitted nor denied it.
+- **number** `2026` x5: Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.
+- **number** `31` x3: Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.
+- **date** `August 2026`: Three weeks later, on 18 August 2026, Marvell gave Google a warrant, a right to buy up to a set number of Marvell shares at a fixed price.
+- **date** `December 2026`: Murphy had brought better news the day before that UBS stage, on 1 December 2026.
+- **date** `January 2026`: In the year to January 2026, Marvell made a net profit of about 2.67 billion dollars, almost as much as it had lost in those five years.
+- **date** `November 2026`: On 1 November 2026, less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares.
+- **date** `October 2026`: In the three months to 31 October 2026 it sold about 3.16 billion dollars' worth.
+- **quote** `I don't think there's any sense in waiting`: "I don't think there's any sense in waiting", he said.
+- **quote** `The market's been down.`: "The market's been down." But Marvell's valuation, he said, had come down about twice as much.
+- **name** `August`: Three weeks later, on 18 August 2026, Marvell gave Google a warrant, a right to buy up to a set number of Marvell shares at a fixed price.
+- **name** `CNBC`: But Huang did give one, on CNBC that same morning.
+- **name** `December`: In December 2016, he says, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them.
+- **name** `Google` x2: What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.
+- **name** `Huang` x2: But Huang did give one, on CNBC that same morning.
+- **name** `January`: In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that.
+- **name** `Marvell`: Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.
+- **name** `Marvell Murphy`: So the more Google orders, the more of Marvell Murphy has to offer it.
+- **name** `November`: In November 2016, less than four months after he started, Marvell announced a plan to cut about 900 jobs.
+- **name** `October`: In the three months to 31 October 2026 it sold about 3.16 billion dollars' worth.
+- **absolute** `all`: It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all.
+- **absolute** `only`: To us, that looks like a bet that had cost a great deal and was only starting to pay.
+
+## New (in the new version, not the old)
+- **number** `2.4 percent`: For its 2 billion dollars, Nvidia got preferred shares, a special kind that can turn into at most about 22 million ordinary ones, or about 2.4 percent of Marvel
+- **number** `8.2 billion`: That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year.
+- **quote** `I don't think there's any sense in waiting.`: "I don't think there's any sense in waiting."
+- **name** `Avera`: So Marvell bet on custom, which means chips designed around a single customer's needs, and bought a company, Avera, to build that business.
+- **name** `Murphy` x3: You might guess that means AI chips, but Murphy told that same audience that in the data centre business, "the vast majority of our revenue actually comes from 
+- **absolute** `first`: Seagate became Marvell's first customer.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "I don't think there's any sense in waiting", he said. <- c204 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell un
+- added:   - "I don't think there's any sense in waiting." <- c204 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 
+- added:   - "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he told that Taipei crowd ten years later. <- c131 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026",
+- removed:   - "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he told the crowd in Taipei ten years later. <- c131 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026
+- removed:   - "The market's been down." <- c203 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, a
+- added:   - A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University. <- c111 (Marvell Technology Group Ltd. and Carnegie Mellon University, joint settleme
+- removed:   - A jury had found against it in a patent case brought by Carnegie Mellon University. <- c111 (Marvell Technology Group Ltd. and Carnegie Mellon University, joint settlement release, 17 Feb 2016 (Fo
+- added:   - A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS. <- c203 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside ch
+- removed:   - A month after signing, Murphy sat on a stage facing an analyst from the bank UBS. <- c203 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 De
+- removed:   - And because Marvell is paying in shares, the value of its offer fell with it. <- c48 (Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-
+- removed:   - And if Murphy gets his deal, Nvidia would end up with more of Marvell. <- c49 (our own sum: c37 * c48 = 12943867.5, as of 2026-12-22); c41 (Marvell Technology, Inc. and Lumentum Holdings Inc., joi
+- removed:   - As of 31 October 2026, Nvidia held shares that can turn into Marvell stock, and three customers, Google and Amazon among them, had been given the right to earn some. <- c09 (Marvell Technology, In
+- added:   - Asked why now, Murphy said customers were making their decisions already. <- c302 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, 
+- added:   - At the end of October 2026, Nvidia held shares that can turn into Marvell stock, and three customers, Google and Amazon among them, had rights to buy some, most still to be earned. <- c09 (Marvell
+- added:   - Back on 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai. <- c115 (Marvell Technology Group Ltd., Form 8-K dated 1 Apr 2016, filed 5 
+- added:   - Broadcom says it has a long-term agreement to develop and supply future versions of that. <- c62 (Broadcom Inc., Form 8-K dated 6 Apr 2026, accession 0001193125-26-144028, as of 2026-04-06: "have 
+- removed:   - Broadcom says it has a long-term agreement to develop and supply that. <- c62 (Broadcom Inc., Form 8-K dated 6 Apr 2026, accession 0001193125-26-144028, as of 2026-04-06: "have entered into a Long
+- removed:   - But Huang did give one, on CNBC that same morning. <- c276 (CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadca
+- removed:   - But Marvell's valuation, he said, had come down about twice as much. <- c258 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed
+- removed:   - But by early 2016, trouble was arriving from two directions. <- c112 (Marvell Technology Group Ltd. and Carnegie Mellon University, joint settlement release, 17 Feb 2016 (Form 8-K, accession 00011
+- added:   - But by his count, data centres brought in less than 10 percent of Marvell's sales when he started, so there was very little to build on. <- c134 (Marvell Technology, "Marvell CEO Matt Murphy Keyno
+- removed:   - But data centres brought in less than 10 percent of Marvell's sales when he started, he says, so there was very little to build on. <- c134 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at
+- added:   - But from 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent. <- c198 (our own sum: (1 - c197 / c35) * 100 = 51
+- added:   - But the announcement gives no reason for the cash. <- c11 (NVIDIA Newsroom, "NVIDIA AI Ecosystem Expands as Marvell Joins Forces Through NVLink Fusion", 31 Mar 2026, as of 2026-03-31: "In addition
+- removed:   - By 2026, Amazon and Google had both signed up with him for custom chips. <- c83 (Marvell Technology, Inc., Form 8-K dated 2 Dec 2024, accession 0001835632-24-000193 (Items 7.01 and 8.01; Exhibit 9
+- added:   - By 2026, both Amazon and Google had custom chip agreements with his company. <- c83 (Marvell Technology, Inc., Form 8-K dated 2 Dec 2024, accession 0001835632-24-000193 (Items 7.01 and 8.01; Exhib
+- removed:   - For its 2 billion dollars, Nvidia got a special kind of share, called preferred shares, which can turn into at most about 22 million ordinary Marvell shares. <- c02 (Marvell Technology, Inc., Form
+- added:   - For its 2 billion dollars, Nvidia got preferred shares, a special kind that can turn into at most about 22 million ordinary ones, or about 2.4 percent of Marvell's shares. <- c02 (Marvell Technolo
+- removed:   - From 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent. <- c198 (our own sum: (1 - c197 / c35) * 100 = 51.4, 
+- removed:   - Google isn't the only one. <- c81 (Marvell Technology, Inc., Form 8-K dated 2 Dec 2024, accession 0001835632-24-000193 (Items 7.01 and 8.01; Exhibit 99.1), as of 2024-12-02: "a warrant (the “Warra
+- added:   - Google would be offered something different, a right to buy Marvell shares, earned mostly by ordering its chips. <- c63 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, ac
+- removed:   - He took over a company whose big win was a toy, and he bet its future on the data centre. <- c131 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (capti
+- added:   - He took over a company whose big win, by his account, was a toy, and he bet its future on the data centre. <- c131 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 
+- added:   - He was hardly neutral, with so much of his company's money in it. <- c02 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhib
+- removed:   - He was hardly neutral, with so much of his own company's money in it. <- c02 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; E
+- added:   - Huang did, on CNBC that same morning. <- c276 (CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions k
+- added:   - Huang himself called it "a fantastic investment for us". <- c276 (CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (b
+- removed:   - In 2019 Marvell sold its Wi-Fi business. <- c151 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
+- added:   - In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that includes custom AI products. <- c83 (Marvell Technology, Inc., Form 8-K dated 2 Dec 2024, accession 0001835632-
+- removed:   - In December 2024, Marvell signed a 5-year agreement with Amazon Web Services that includes custom AI products. <- c83 (Marvell Technology, Inc., Form 8-K dated 2 Dec 2024, accession 0001835632-24-
+- added:   - In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas. <- c93 (Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010, as of 1995-02-1
+- removed:   - In July 2026, Marvell and Google signed a commercial agreement for custom chips. <- c60 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (It
+- added:   - In July 2026, the two made a commercial agreement for custom chips. <- c60 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhi
+- added:   - In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars. <- c144 (Marvell Technology Group Ltd. and Cavium, Inc., joint release, 20 Nov 2017 
+- added:   - In that same record quarter, one unnamed customer made up 22 percent of its sales, and one unnamed distributor, which sells on to others, made up another 46 percent. <- c230 (Marvell Technology, I
+- removed:   - In the partnership they announced, Marvell brings custom chips and networking, Nvidia brings other parts of the system, and Nvidia's connection technology, NVLink Fusion, ties it all together. <- 
+- removed:   - In the three months to 31 October 2026, one unnamed customer made up 22 percent of its sales, and one unnamed distributor, which sells on to others, made up another 46 percent. <- c230 (Marvell Te
+- added:   - Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. <- c194 (Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec
+- added:   - Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. <- c12 (Marvell Technology, Inc., Form 8-K dated a
+- removed:   - Marvell calls it an "expanded partnership", so Google was already a customer. <- c61 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 
+- added:   - Marvell calls it an "expanded partnership", so the two were already working together. <- c61 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-35621
+- added:   - Marvell grew to billions in yearly sales, but by early 2016 trouble was arriving from two directions. <- c139 (Marvell Technology Group Ltd., Form 10-K for the year to 28 Jan 2017 (fiscal 2017), f
+- removed:   - Marvell grew to billions of dollars in yearly sales. <- c139 (Marvell Technology Group Ltd., Form 10-K for the year to 28 Jan 2017 (fiscal 2017), filed 28 Mar 2017, accession 0001628280-17-002968,
+- added:   - Marvell is paying in shares, so its offer shrank too. <- c48 (Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034, as of 2026-11-01
+- added:   - Marvell's board later said Murphy had worked on that partnership personally, with "his counterpart at Nvidia". <- c25 (Marvell Technology, Inc., 2026 proxy statement (DEF 14A), filed 13 May 2026, 
+- removed:   - Marvell's board later said Murphy had worked on the partnership personally, with "his counterpart at Nvidia". <- c25 (Marvell Technology, Inc., 2026 proxy statement (DEF 14A), filed 13 May 2026, a
+- removed:   - Meanwhile sales had grown far beyond where he began, helped by companies he bought. <- c141 (our own sum: c140 / c139 = 3.536, as of 2026-01-31); c291 (Marvell Technology Group Ltd., Form 10-K for
+- added:   - Meanwhile yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. <- c141 (our own sum: c140 / c139 = 3.536, as of 2026-01-31); c291
+- removed:   - Murphy didn't back away. <- c204 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, ac
+- removed:   - Murphy had brought better news the day before that UBS stage, on 1 December 2026. <- c238 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 
+- removed:   - Murphy's own words, on that stage in Taipei, were "we work with everybody". <- c286 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (the recording on Ma
+- removed:   - Murphy, meanwhile, had started talks that would end with him offering a far bigger piece. <- c210 (Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3
+- added:   - Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. <- c210 (Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 42
+- added:   - Nearly four months in, its fixed price was above the market price. <- c76 (our own sum: (1 - c32 / c64) * 100 = 27.8, as of 2026-12-15); c32 (Marvell Technology, Inc. and Lumentum Holdings Inc., j
+- added:   - No filing we read adds Nvidia's two stakes together, so we did it ourselves. <- c50 (our own sum: c03 + c49 = 34721867.5, as of 2026-12-22)
+- removed:   - No filing we read adds its two stakes together, so we did it ourselves. <- c50 (our own sum: c03 + c49 = 34721867.5, as of 2026-12-22)
+- added:   - Nvidia and Marvell agreed to work on it together, and Nvidia bought its stake in a laser maker in the same month it paid Marvell. <- c13 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 
+- removed:   - Nvidia and Marvell agreed to work on it together, and in the same month it paid Marvell, Nvidia bought its stake in a laser maker. <- c13 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar
+- removed:   - On 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai. <- c115 (Marvell Technology Group Ltd., Form 8-K dated 1 Apr 2016, filed 5 Apr 2
+- removed:   - On 1 November 2026, less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. <- c194 (Marvell Technology, Inc., Form 10-Q for the quarter to 31 O
+- removed:   - On 10 February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas. <- c93 (Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010, as of 1995-0
+- removed:   - On 20 November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars. <- c144 (Marvell Technology Group Ltd. and Cavium, Inc., joint release, 20 Nov 20
+- removed:   - On CNBC, Huang called it "a fantastic investment for us". <- c276 (CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (
+- added:   - On that day's call, Murphy spoke to investors' worry that AI spending won't last. <- c238 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 
+- removed:   - On that day's call, Murphy took on investors' worry that the spending on AI won't last. <- c238 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 4
+- added:   - On that stage in Taipei, Murphy had said, "we work with everybody". <- c286 (Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (the recording on Marvell's 
+- added:   - So Marvell bet on custom, which means chips designed around a single customer's needs, and bought a company, Avera, to build that business. <- c181 (Marvell Technology, Inc., Form 10-K for the yea
+- removed:   - So Marvell bet on custom, which means chips designed around a single customer's needs. <- c181 (Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, ac
+- added:   - So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it. <- c304 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26
+- removed:   - So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it. <- ours or narration
+- added:   - So the more Google orders, the bigger the piece of Marvell that Murphy has to offer. <- c65 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217
+- removed:   - So the more Google orders, the more of Marvell Murphy has to offer it. <- c65 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; E
+- removed:   - That deal closed in July 2018, and he kept going. <- c148 (Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010, as 
+- added:   - That deal closed in July 2018. <- c148 (Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010, as of 2018-07-06: "On 
+- removed:   - That time, the announcement did say the money was to support research, future capacity and operations, and it came with a promise by Nvidia to buy. <- c260 (Lumentum Holdings Inc., Form 8-K dated 
+- added:   - That time, the announcement did say what the money was for, and it came with a promise by Nvidia to buy. <- c260 (Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 
+- removed:   - That would be far more than it sold in the year to January 2026. <- c185 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, acces
+- added:   - That would be more than two and a half times what it sold in its last full year. <- c299 (our own sum: c185 / c140 = 2.685, as of 2026-12-01); c185 (Marvell Technology, Inc., transcript of the 1 D
+- removed:   - That's about a quarter of everything Marvell sold in its last full year. <- c290 (our own sum: c02 / c140 * 100 = 24.4, as of 2026-03-31); c02 (Marvell Technology, Inc., Form 8-K dated and filed 3
+- added:   - That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year. <- c290 (our own sum: c02 / c140 * 100 = 24.4, as of 2026-03-31); c02 (Marvell Technology, Inc., Form 8
+- removed:   - The cash, though, gets one line in the announcement and no reason. <- c11 (NVIDIA Newsroom, "NVIDIA AI Ecosystem Expands as Marvell Joins Forces Through NVLink Fusion", 31 Mar 2026, as of 2026-03-
+- added:   - The day before that UBS stage, Murphy had brought better news. <- c185 (Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accessi
+- removed:   - The filing calls the purchases "discretionary", so Google doesn't have to make them, and as of 31 October 2026 none of the right had been earned. <- c67 (Marvell Technology, Inc., Form 8-K dated 1
+- added:   - The filing calls the purchases "discretionary", so Google doesn't have to make them, and by the end of October 2026 none of the right had been earned. <- c67 (Marvell Technology, Inc., Form 8-K da
+- removed:   - The next big name would be offered a right to buy one, earned mostly by shopping. <- c63 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (I
+- added:   - The next year Marvell sold its Wi-Fi business, and in October 2020 it agreed to buy Inphi, whose parts help carry data as light between computers, and to pay for it partly in Marvell shares. <- c1
+- removed:   - The third is the plain one, that Nvidia expects to make money on it. <- c276 (CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from a
+- added:   - The third is the plain one, that Nvidia expects to make money on its Marvell stake. <- ours or narration
+- added:   - The two also announced a partnership. <- c10 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Design
+- added:   - The whole market had been down, he said, but Marvell's valuation had come down about twice as much. <- c203 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fir
+- removed:   - Then came the doubts. <- c203 (Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, acces
+- removed:   - Then in October 2020 it agreed to buy Inphi, whose parts help carry data as light between computers, and to pay for it partly in Marvell shares. <- c149 (Marvell Technology Group Ltd. and Inphi Co
+- removed:   - They do count in other votes, though, and one is coming up. <- c06 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1
+- added:   - They do count in other votes. <- c06 (Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; E
+- added:   - Three weeks later, Marvell gave Google a warrant, a right to buy up to a set number of Marvell shares at a fixed price. <- c63 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2
+- removed:   - Three weeks later, on 18 August 2026, Marvell gave Google a warrant, a right to buy up to a set number of Marvell shares at a fixed price. <- c67 (Marvell Technology, Inc., Form 8-K dated 18 Aug 2
+- added:   - To us, that looks like a bet that had cost a great deal and had only just turned a profit again. <- ours or narration
+- removed:   - To us, that looks like a bet that had cost a great deal and was only starting to pay. <- ours or narration
+- added:   - Two months later, Huang joined Murphy on that stage in Taipei, and called Marvell "the next trillion-dollar company, ladies and gentlemen". <- c21 (Marvell Technology, "Marvell CEO Matt Murphy Key
+- removed:   - Two months later, Huang ran on to join Murphy during that talk in Taipei, and called Marvell "the next trillion-dollar company, ladies and gentlemen". <- c21 (Marvell Technology, "Marvell CEO Matt
+- added:   - When Marvell announced Matt Murphy as its next chief executive in June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated. <- c125 (Marvell Technology Group 
+- removed:   - When Marvell announced Matt Murphy as its next chief executive on 20 June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated. <- c125 (Marvell Technology Gro
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

@@ -1,0 +1,180 @@
+# Proposed "says" and rows for claims.yaml, script draft 6 (31 Dec 2026), from the scriptwriter: changed lines only. NOT applied by the scriptwriter.
+# Each list REPLACES that row's says. new_rows: six rows from sources already saved; read each against its source before adding.
+# Also asked (fact review, finding-4): save the prospectus's own sentence for the date of Lumentum's meeting behind c52; today it is only in the note.
+says:
+  c03:
+  - can turn into at most about 22 million ordinary ones
+  - add the 22 million or so that its Marvell stake can turn into
+  c09:
+  - At the end of October 2026, Nvidia held shares that can turn into Marvell stock
+  c10:
+  - an Nvidia technology called NVLink Fusion links the two
+  - It fits what the two companies agreed to build
+  c11:
+  - The announcement gives no reason for the cash
+  - The announcement gave no reason for the cash
+  c21:
+  - Huang joined Murphy on that stage in Taipei, and called Marvell "the next trillion-dollar company, ladies and gentlemen"
+  c25:
+  - Marvell's board later said Murphy had worked on that partnership personally, with "his counterpart at Nvidia"
+  c37:
+  - Nvidia bought its stake in a laser maker in the same month it paid Marvell
+  c45:
+  - about 2.4 percent of Marvell's shares
+  c60:
+  - By 2026, both Amazon and Google had custom chip agreements with his company
+  - In July 2026, the two made a commercial agreement for custom chips
+  c62:
+  - Broadcom says it has a long-term agreement to develop and supply future versions of that
+  c67:
+  - The filing calls the purchases "discretionary"
+  c72:
+  - by the end of October 2026 none of the right had been earned
+  c76:
+  - its fixed price was above the market price
+  c83:
+  - In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that includes custom AI products
+  - Amazon got a right like this in 2024
+  c93:
+  - In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas
+  - They used some savings and money from Dai's parents
+  c111:
+  - A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University
+  c125:
+  - When Marvell announced Matt Murphy as its next chief executive in June 2016
+  c131:
+  - '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he told that Taipei crowd ten years later. "That was our big design win."'
+  c134:
+  - by his count, data centres brought in less than 10 percent of Marvell's sales when he started
+  c140:
+  - That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year
+  c141:
+  - yearly sales had grown to about three and a half times what they were in his first year
+  c144:
+  - In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars
+  c151:
+  - The next year Marvell sold its Wi-Fi business
+  c185:
+  - he'd raised his forecast for the year to January 2028 to over 22 billion dollars
+  c194:
+  - Less than three months later, Marvell agreed to buy the whole of Lumentum
+  c203:
+  - A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS
+  - '"The market reacted fairly negatively to the deal", the analyst told him. The whole market had been down, he said'
+  c204:
+  - '"I don''t think there''s any sense in waiting."'
+  c230:
+  - In that same record quarter, one unnamed customer made up 22 percent of its sales
+  c238:
+  - Murphy spoke to investors' worry that AI spending won't last
+  c258:
+  - Marvell's valuation had come down about twice as much
+  c260:
+  - the announcement did say what the money was for
+  c276:
+  - he said Nvidia wanted to be an investor. "We want to have a stake in that future."
+  - Asked if that was why he wanted 2 billion dollars of the stock
+  - he wanted a stake in where it leads
+  - Huang himself called it "a fantastic investment for us"
+  c286:
+  - On 2 June 2026, on a stage in Taipei
+  - in many ways, "we are the Switzerland of the industry, and we work with everybody."
+  - On that stage in Taipei, Murphy had said, "we work with everybody"
+  c290:
+  - That's about a quarter of the
+new_rows:
+- id: c299
+  fact: OUR SUM. His forecast of over 22 billion dollars is more than two and a half times Marvell's last full year of sales (2.68 times).
+  says:
+  - more than two and a half times what it sold in its last full year
+  used_in:
+  - script
+  value: 2.685
+  unit: times
+  as_of: '2026-12-01'
+  kind: own
+  calc: c185 / c140
+  tolerance: 0.01
+  stale_after: '2027-03-01'
+  note: 'A forecast beside a result: year to January 2028 against year to 31 January 2026. "More than" twice over: the forecast is "over" 22 billion.'
+- id: c300
+  fact: 'The profit just before the five years of losses: 1.58 billion dollars in the year to 1 February 2020. So the year to January 2026 is NOT a first profit.'
+  says: []
+  used_in:
+  - outline
+  value: 1584391000
+  unit: USD
+  as_of: '2020-02-01'
+  source: Marvell Technology, Inc., Form 10-K filed 2022-03-10, accession 0001835632-22-000016 (XBRL us-gaap:NetIncomeLoss, year to 2020-02-01)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563222000016/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_MRVL.csv
+  note: For the first bar of the profit and loss chart. Say "first profit after five years of losses", never "first profit".
+- id: c301
+  source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
+  url: https://www.youtube.com/watch?v=DSnugwGCBrQ
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+  recording_check: 'NOT CHECKED against the recording by the scriptwriter: the captions only. Said as reported, no quotation marks.'
+  speaker: Matt Murphy
+  fact: He bought Avera to start the custom chip business.
+  says:
+  - bought a company, Avera, to build that business
+  used_in:
+  - script
+  as_of: '2026-06-02'
+  quote: we acquired Avera to establish our custom silicon business
+  counterparty: 'not a deal: Murphy looking back on a finished purchase, awaiting source-researcher'
+- id: c302
+  source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
+  speaker: Matt Murphy
+  fact: 'Why now: customers are making their decisions already.'
+  says:
+  - Asked why now, Murphy said customers were making their decisions already
+  used_in:
+  - script
+  as_of: '2026-12-02'
+  quote: And those decisions is the key thing that I think we want to communicate. They’re all being made right now.
+  counterparty: Lumentum Holdings Inc.
+  counterparty_checked: 2026-12-30 0001104659-26-140110
+  note: The analyst asked "Why and why now?". "Those decisions" follows talk of customer engagement; the analyst speaks of decisions too.
+- id: c303
+  source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-01-10q.txt
+  counterparty: Amazon Web Services (Amazon.com, Inc.)
+  fact: By 31 October 2026 about 1.4 million of Amazon's shares had been earned; none of Google's or the unnamed customer's.
+  says:
+  - most still to be earned
+  used_in:
+  - script
+  value: 1400000
+  unit: shares
+  as_of: '2026-10-31'
+  quote: A total of 1.4 million Fiscal 2025 Warrant Shares were vested as of October 31, 2026.
+  counterparty_checked: 2026-12-30 0001018724-26-000040
+  note: 1.4 million of about 64.2 million in all (c85), so "most still to be earned" holds. The filing does not name the customer; its size and price match the Amazon warrant (c81, c82).
+- id: c304
+  source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-03-31-8k-nvidia-preferred.txt
+  counterparty: NVIDIA Corporation
+  counterparty_checked: 2026-12-30 0001045810-26-000101
+  fact: 'GLOSS (PL94), NVLink Fusion: it lets a customer''s own chip work inside Nvidia''s systems.'
+  says:
+  - a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it
+  used_in:
+  - script
+  as_of: '2026-03-31'
+  quote: For customers developing custom XPUs, NVLink Fusion enables a heterogeneous AI infrastructure fully compatible with NVIDIA systems
