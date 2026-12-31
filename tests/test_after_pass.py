@@ -213,9 +213,62 @@ def test_bare_rule_id_but_finding_names_are_fine(b):
     ready(b, b.run(b.report(body=table)))
 
 
+def test_product_names_are_not_rule_ids(b):
+    """30 Dec 2026, P120: Cloudflare's R2 and other letter+digit words are not ids; a real bare id still refuses and its line is quoted"""
+    put(b.work / 'channel/RULES.md', '- **R2** Hook\n- **R18c** motion\n')
+    b.save('rules'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    refused(b, lambda: b.run(b.report(body='The hook follows R' + '2 well.')), 'in: "The hook follows R' + '2 well."')
+    refused(b, lambda: b.run(b.report(body='See R' + '18c.')), 'bare rule id')
+    words = 'Files sit in Cloudflare R2 behind a Worker; the R2 bucket is private. Also S3, H264, a 10-Q, a T4, CO2 and R99.'
+    ready(b, b.run(b.report(body=words)))
+
+
+def test_every_fault_is_said_in_one_run_with_its_fix(b):
+    """30 Dec 2026, P121: one fault a run cost three runs"""
+    put(b.work / 'code.py', 'a = 3\n'); b.save('code after the review')      # not pushed either
+    rep = b.report(head='Area: nowhere\nREAL findings: 0\n')
+    before = b.state()
+    r = b.run(rep, agent='nobody')
+    assert r.returncode == 1 and b.state() == before, r.stdout + r.stderr
+    for need in ('unknown area', '--new-area', 'has no card', 'not pushed', 'fix: git push -u origin feat/x', 'code changed after the reviewed commit', 'ready_for_review.py', 'faults'):
+        assert need in r.stderr, (need, r.stderr)
+
+
+def test_a_general_agent_card_is_accepted_and_scored_to_the_tool_owner(b):
+    put(b.work / '.claude/agents/builder.md', '---\nname: builder\n---\n'); b.save('card'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    ready(b, b.run(agent='builder'))
+    assert json.loads((b.work / 'learning/retros/feat-x.jsonl').read_text())['agents'] == ['coach']
+
+
+def new_files(b):
+    put(b.work / 'share/worker.js', 'x\n'); b.save('new files'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+
+
+def test_a_new_area_is_added_in_the_same_step(b):
+    put(b.work / 'code.py', 'a = 2\n'); new_files(b)
+    rep = b.report(head='Area: share-page\nREAL findings: 0\n')
+    r = b.run(rep, '--new-area', 'share-page: [share/*]')
+    assert r.returncode == 0 and 'READY TO SHIP' in r.stdout, r.stdout + r.stderr
+    assert (b.work / 'ops/fix_areas.yaml').read_text().endswith('share-page: [share/*]\n')
+    assert (b.common() / 'agents/reviews.json').exists() and b.g('status', '--porcelain') == ''
+    again = b.run(rep, '--new-area', 'share-page: [share/*]'); assert again.returncode == 0, again.stdout + again.stderr
+
+
+def test_a_new_area_never_takes_files_that_were_there(b):
+    new_files(b)
+    rep = b.report(head='Area: share-page\nREAL findings: 0\n')
+    for globs, why in (('[share/*, code.py]', 'not new'), ('["*"]', 'not new'), ('[later/*]', 'matches no file')):
+        refused_rep = b.run(rep, '--new-area', f'share-page: {globs}')
+        assert refused_rep.returncode == 1 and why in refused_rep.stderr, (globs, refused_rep.stderr)
+    put(b.work / 'scripts/status_now.py', 'x = 1\n'); b.save('touches a listed area'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    r = b.run(b.report(head='Area: share-page\nREAL findings: 0\n'), '--new-area', 'share-page: [share/*]')
+    assert r.returncode == 1 and 'these already do' in r.stderr and 'share-page' not in (b.work / 'ops/fix_areas.yaml').read_text(), r.stderr
+
+
 def test_agent_is_required_and_known(b):
     refused(b, lambda: b.run(agent=''), '--agent <name> is required')
     refused(b, lambda: b.run(agent='builder-of-things'), 'not a specialist')
+    refused(b, lambda: b.run(agent='builder-of-things'), 'has no card')
 
 
 def test_dirty_tree(b):

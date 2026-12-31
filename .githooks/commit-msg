@@ -23,14 +23,21 @@ head -n 1 "$MSG" | grep -Eq '^(Merge |Revert ")' && exit 0
 OWNED=$(git diff --cached --name-only 2>/dev/null | grep -E '^content/[^/]+/(script\.md|claims\.yaml|visuals/([^/]+/)*[^/]+\.py)$')   # 19 Dec 2026: visuals/parts/*.py too
 [ -z "$OWNED" ] && exit 0
 NAME=$(grep -E '^Agent: *[A-Za-z0-9_-]+ *$' "$MSG" | tail -n 1 | sed -E 's/^Agent: *//; s/ *$//')
+# Which trailer to use, said with every refusal (30 Dec 2026, P124: a helper was refused "claude" and signed with another agent's name).
+# "Agent: helper" is the general helper's own name: fine on any commit without the files listed above (they are not looked at), never on them.
+which_trailer() {
+  echo "Use the owner's name:" >&2
+  echo "$OWNED" | sed -E 's#^.*/script\.md$#  & -> Agent: scriptwriter#; s#^.*/claims\.yaml$#  & -> Agent: source-researcher (or fact-checker)#; s#^content/.*\.py$#  & -> Agent: art-director#' >&2
+  echo "A general helper signs  Agent: helper  , only on a commit with none of these files: take them out and hand them to their owner. Never sign with another agent's name." >&2
+}
 if [ -z "$NAME" ]; then
   echo "commit-msg: (our rule, 14 Dec 2026 - the setup review's, not Albert's) this commit touches files a specialist owns:" >&2; echo "$OWNED" | sed 's/^/  /' >&2
-  echo "Add a trailer line to the message, e.g.  Agent: scriptwriter   (owners: channel/TEAM.md; list: ls .claude/agents)." >&2; exit 1
+  echo "Add a trailer line to the message, e.g.  Agent: scriptwriter   (owners: channel/TEAM.md; list: ls .claude/agents)." >&2; which_trailer; exit 1
 fi
 case "$NAME" in
-  showrunner|orchestrator|main) echo "commit-msg: 'Agent: $NAME' may not own script.md, claims.yaml or visuals/*.py. Hand the change to its owner (channel/TEAM.md) and name that agent." >&2; exit 1 ;;
+  showrunner|orchestrator|main) echo "commit-msg: 'Agent: $NAME' may not own script.md, claims.yaml or visuals/*.py. Hand the change to its owner (channel/TEAM.md) and name that agent." >&2; which_trailer; exit 1 ;;
 esac
-if [ -d .claude/agents ] && [ ! -f ".claude/agents/$NAME.md" ]; then
-  echo "commit-msg: 'Agent: $NAME' is not a specialist (no .claude/agents/$NAME.md). Names: $(ls .claude/agents | sed 's/\.md$//' | tr '\n' ' ')" >&2; exit 1
+if [ "$NAME" = helper ] || { [ -d .claude/agents ] && [ ! -f ".claude/agents/$NAME.md" ]; }; then
+  echo "commit-msg: 'Agent: $NAME' is not a specialist (no .claude/agents/$NAME.md). Names: $(ls .claude/agents | sed 's/\.md$//' | tr '\n' ' ')" >&2; which_trailer; exit 1
 fi
 exit 0

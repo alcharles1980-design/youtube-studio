@@ -255,6 +255,10 @@ if [ $PREFLIGHT = 0 ]; then
 fi
 [ -z "$(git status --porcelain --untracked-files=no)" ] || soft "uncommitted changes to tracked files. Commit them first (git status)."
 
+# No review record covering HEAD = no ship, said at once: before the fetch, the ship queue and any write (30 Dec 2026, P123).
+Q=()
+if [ $PREFLIGHT = 0 ] && [ $RESUME = 0 ]; then q_review; q_stop; fi
+
 # --- main as GitHub has it now: everything below is judged against it, so a fetch that fails stops the ship (retried once) ---
 fetch_main() { timeout --foreground -k 10 "${SHIP_NET_SECONDS:-120}" git fetch -q origin +refs/heads/main:refs/remotes/origin/main 2>/dev/null; }
 FETCH_WHY=""
@@ -323,11 +327,18 @@ changed_checks() {
   out=$(git diff --name-only "$BASE" HEAD -- .github/workflows/ 2>/dev/null | sed 's/^/ /' | tr -d '\n')
   # the second line (21 Dec 2026, PILOT_LESSONS 224): a guard cannot be edited and then judge itself unseen
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
-           scripts/ship.sh .githooks/commit-msg scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py ops/fix_areas.yaml \
+           scripts/ship.sh .githooks/commit-msg scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
            .githooks/pre-push scripts/ship_state.jq; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
+  # the fix areas: a change is a stop, except a pure ADDITION of new areas whose paths match only files new on this branch (30 Dec 2026, P122)
+  local added
+  if ! git diff --quiet "$BASE" HEAD -- ops/fix_areas.yaml 2>/dev/null; then
+    if git diff --quiet "$BASE" HEAD -- scripts/fix_rounds.py 2>/dev/null && added=$(python3 -B scripts/fix_rounds.py new-areas "$BASE" 2>/dev/null) && [ -n "$added" ]; then
+      echo "ship: ops/fix_areas.yaml only adds new area(s) for files new on this branch: $added (said here, not a stop)" >&2
+    else out="$out ops/fix_areas.yaml"; fi
+  fi
   git diff --quiet "$BASE" HEAD -- scripts/ci_shards.py 2>/dev/null || out="$out scripts/ci_shards.py"    # it decides which tests each CI job runs
   git diff --quiet "$BASE" HEAD -- scripts/ci_reuse.py 2>/dev/null || out="$out scripts/ci_reuse.py"      # it decides whether main's run tests at all
   local old new

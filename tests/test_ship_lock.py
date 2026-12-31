@@ -80,6 +80,16 @@ def test_no_review_no_ship(b):
     refused(b, b.ship(), 'no fresh review')
     b.reviewed(); passed_gate(b, b.ship())
 
+
+def test_no_review_is_refused_before_the_ship_queue(b):
+    """30 Dec 2026, P123: it is said at once, even while another ship holds the queue, and the queue is never taken"""
+    hold(b, 'feat/other', os.getpid())
+    was = b.lockfile().read_text()
+    r = b.ship()
+    refused(b, r, 'no fresh review')
+    assert b.lockfile().read_text() == was and 'ship queue' not in r.stderr, r.stderr
+
+
 def test_code_after_the_review_needs_a_new_one_but_records_do_not(b):
     b.reviewed()
     (b.work / 'learning/retros').mkdir(parents=True); (b.work / 'learning/retros/feat-x.jsonl').write_text('{}\n')

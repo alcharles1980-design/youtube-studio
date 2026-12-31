@@ -26,7 +26,38 @@ def test_every_guard_is_listed():
     got = listed((ROOT / 'scripts/ship.sh').read_text()); assert set(GUARDS) <= got, f'not listed: {sorted(set(GUARDS) - got)}'
 
 
+def areas_edit(edit, new='share/worker.js'):
+    """-> ship.sh's stderr for a branch that adds one new file and rewrites ops/fix_areas.yaml with `edit` (real ship.sh and fix_rounds.py)."""
+    d = pathlib.Path(tempfile.mkdtemp())
+    try:
+        def g(*a): subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.hooksPath=/dev/null', *a], cwd=d, capture_output=True, check=True)
+        (d / 'scripts').mkdir(); (d / 'ops').mkdir()
+        for f in ('ship.sh', 'fix_rounds.py', 'clock.py'): shutil.copy(ROOT / 'scripts' / f, d / 'scripts' / f)
+        (d / 'ops/fix_areas.yaml').write_text('old: [scripts/ship.sh]\n'); g('init', '-q', '-b', 'main'); g('add', '-A'); g('commit', '-qm', 'base'); g('switch', '-q', '-c', 'work')
+        (d / new).parent.mkdir(parents=True, exist_ok=True); (d / new).write_text('x\n'); (d / 'ops/fix_areas.yaml').write_text(edit); g('add', '-A'); g('commit', '-qm', 'edit')
+        r = subprocess.run(['bash', 'scripts/ship.sh', '--preflight-fast'], cwd=d, capture_output=True, text=True, timeout=120,
+                           env={**os.environ, 'SHIP_MIN_FREE_GB': '0', 'SHIP_REPO': 'o/r', 'GH': 'false', 'GIT_CONFIG_GLOBAL': '/dev/null', 'PYTHONDONTWRITEBYTECODE': '1'})
+        return r.stderr
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+
+def test_a_new_area_for_new_files_is_said_not_stopped():
+    e = areas_edit('old: [scripts/ship.sh]\nshare-page: [share/*]\n')
+    assert 'THIS BRANCH CHANGES THE CHECKS' not in e and 'new area(s) for files new on this branch: share-page' in e, e
+
+
+def test_any_other_change_of_the_areas_still_stops():
+    for edit in ('old: [scripts/nothing]\nshare-page: [share/*]\n', 'share-page: [share/*]\n', 'old: [scripts/ship.sh]\nshare-page: [share/*, scripts/ship.sh]\n',
+                 'old: [scripts/ship.sh]\nshare-page: [later/*]\n', 'old: [scripts/ship.sh, share/*]\n'):
+        e = areas_edit(edit)
+        assert 'THIS BRANCH CHANGES THE CHECKS' in e and 'ops/fix_areas.yaml' in e, (edit, e)
+
+
 if __name__ == '__main__':
-    try: test_every_guard_is_listed()
-    except AssertionError as e: print(f'test_every_guard_is_listed: {e}'); sys.exit(1)
+    fails = []
+    for name, fn in list(globals().items()):
+        if name.startswith('test_'):
+            try: fn()
+            except AssertionError as e: fails.append(f'{name}: {e}')
+    if fails: print('\n'.join(fails)); sys.exit(1)
     print('guard list test: all good')

@@ -19,6 +19,8 @@ his word reaches a status page:
   A box that says "Albert decides" (the rounds box, "at most 3 rounds, then Albert decides") can be asked and recorded like a box marked **Albert**: yes = he accepts the work as it
       stands (box ticked, no further round without a later word); no = rework, exactly ONE more round of each kind. The tool writes the rounds scored at that moment
       beside the row in memory/APPROVALS.md ("[rounds when recorded: cold=7 viewer=4]"). A word typed by hand on a page counts for nothing (`check` fails it).
+  python3 scripts/approve.py answer --ask <id> --words "<Albert's exact words>" --date "30 Dec 2026" --source "<where and when>"
+      (30 Dec 2026) closes an open ask that names NO video box (a topic or angle question). Writes ops/asks.yaml only; an ask with a video and a covers phrase is refused (use record).
   python3 scripts/approve.py ask content/<folder> --box "<text of ONE box of his>" --question "<the one question>" [--ask <id>]
       marks that box "(asked <date>)" (an older question on it is replaced, never two open) and prints the exact message to send Albert: one box, one question,
       one phone screen. --ask <id> (28 Dec 2026, INBOX i030) also writes that day as `asked` on the open ask in ops/asks.yaml (same checks as `record --ask`). Refuses a box that is not his, one that already carries his word, a question with more than one question mark, or one over 600 characters.
@@ -366,6 +368,28 @@ def close(a):
     die(f"no ticked box of {folder.name} holding \"{ask['covers'][:40]}\" carries his word that memory/APPROVALS.md also holds; nothing was changed. Ask him, then `record --ask {ask['id']}`.")
 
 
+def answer_ask(a):
+    """`approve.py answer`: close an open ask that names NO video box (a topic or angle question) with his exact words, their date and where he said
+    them (30 Dec 2026, P125: close refused it and helpers called close_ask by hand). It writes ops/asks.yaml only: no status page, no ledger, no box."""
+    opt, pos = parse(a, ('--ask', '--words', '--date', '--source'))
+    if pos or not all(opt.get(k, '').strip() for k in ('ask', 'words', 'date', 'source')): die('usage: approve.py answer --ask <id> --words "<his exact words>" --date "30 Dec 2026" --source "<where and when he said it>"')
+    words = squash(opt['words']); d = opt['date'].strip()
+    if len(re.findall(r'[^\W\d_]', words)) < 2: die('those words hold fewer than two letters: write what he said, exactly')
+    m = re.fullmatch(r'(\d{1,2}) ' + MON + r' (\d{4})', d)
+    if not m: die('--date is like "30 Dec 2026"')
+    try: day = clock.today().replace(year=int(m.group(3)), month=MONTHS.index(m.group(2)) + 1, day=int(m.group(1)))
+    except ValueError: die(f'{d} is not a real date')
+    if day > clock.today(): die(f'{d} is in the future (today is {clock.day_text()}): his word cannot be dated ahead')
+    e = eng(); ask = next((x for x in e.load_asks() if x['id'] == opt['ask']), None)
+    if ask is None: die(f"--ask {opt['ask']}: no such id in ops/asks.yaml; nothing was changed.")
+    if ask['status'] != 'open': die(f"ask {ask['id']} is already {ask['status']}; nothing was changed.")
+    if ask.get('video') and ask.get('covers'): die(f"ask {ask['id']} names a box of {ask['video']}: his word goes on that box, with  approve.py record content/{ask['video']} --box \"{ask['covers'][:40]}\" --ask {ask['id']} ...  (or close, when it is there). Nothing was changed.")
+    source = squash(opt['source']).replace('"', "'")
+    close_ask(e, ask['id'], words, d, '-', source=f'{source} ({d})')
+    if next(x for x in e.load_asks() if x['id'] == ask['id'])['status'] != 'answered': die('internal: ops/asks.yaml does not read back as answered')
+    return 0
+
+
 STOPS = ('approval-without-words', 'month-budget', 'video-budget', 'wip-limit')
 
 
@@ -590,6 +614,7 @@ def record_topic(a):
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
     if a[0] == 'close': return close(a[1:])
+    if a[0] == 'answer': return answer_ask(a[1:])
     if a[0] == 'raise': return raise_ask(a[1:])
     if a[0] == 'topic-message': return topic_message(a[1:])
     if a[0] == 'record-topic': return record_topic(a[1:])
@@ -597,7 +622,7 @@ def main(a):
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
-    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, check, close, raise, list. See: python3 scripts/approve.py --help')
+    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, answer, check, close, raise, list. See: python3 scripts/approve.py --help')
 
 
 if __name__ == '__main__':

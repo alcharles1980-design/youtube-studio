@@ -20,8 +20,20 @@ WRITTEN = ('sessions/*', 'learning/*', 'memory/MEMORY.md', 'memory/ARCHIVE.md', 
 
 
 class Stop(Exception):
-    def __init__(self, msg, code=1):
-        super().__init__(msg); self.code = code
+    def __init__(self, msg, code=1, fix=''):
+        super().__init__(msg); self.code = code; self.fix = fix
+
+
+class Faults(list):
+    """Every blocking fault of one run, so all are said at once (30 Dec 2026, P121: three runs, one fault each)."""
+    def add(self, msg, fix='', code=1): self.append(Stop(msg, code, fix))
+
+    def ask(self, fix, fn, *a, **kw):
+        """-> fn's answer, or None with its fault noted. A check that cannot run is a fault too, never a pass."""
+        try: return fn(*a, **kw)
+        except Stop as e: e.fix = e.fix or fix; self.append(e)
+        except Exception as e: self.add(f'{type(e).__name__}: {str(e)[:500]}', fix, 2)
+        return None
 
 
 def run(cmd, what, timeout=1200, env=None, cwd=None):
@@ -67,28 +79,105 @@ def remote_head(branch):
 
 
 # ---------- 1. the report ----------
-def check_report(path, area):
-    """-> the area. Reads only."""
-    import fix_rounds, evals
-    if not path.is_file(): raise Stop(f'no such report file: {path}')
+# R2 is also Cloudflare's object store: on a line that names the product it is not our rule (30 Dec 2026, P120)
+PRODUCT_R2 = re.compile(r'(?i)cloudflare|bucket|wrangler|object[- ]stor|\bstorage\b|\bworkers?\b')
+
+
+def rule_ids():
+    """-> the R ids our rule pages hold, or None when neither page can be read (then every R<number> counts: the strict side)."""
+    ids = set()
+    for name in ('channel/RULES.md', 'channel/CURRENT_RULES.md'):
+        try: ids |= set(re.findall(r'\*\*(R\d{1,2}[a-z]{0,2})\b', (ROOT / name).read_text()))
+        except (OSError, UnicodeDecodeError): pass
+    return ids or None
+
+
+def bare_ids(text):
+    """-> [(id, the line it is on)] for every id of OUR rule families (channel/RULES.md, SCRIPT_FLAWS, PILOT_LESSONS) named bare. Finding ids are
+    names, not rule ids: the first cell of a table row, and "<report>:<id>" or "<report>#<n>"."""
+    import evals
+    rules, out = rule_ids(), {}
+    for line in text.splitlines():
+        prose = re.sub(r'^[ \t]*\|[^|\n]*\|', '|', line)
+        prose = re.sub(r'[\w.-]+[:#][A-Z]{0,3}\d+\b', '', prose)
+        named = [i for i in re.findall(r'\bR\d{1,2}[a-z]{0,2}\b', prose) if rules is None or i in rules]
+        if PRODUCT_R2.search(line): named = [i for i in named if i != 'R2']
+        for i in [i for i in evals.flaw_list(prose) if not i.startswith('R')] + named: out.setdefault(i, line.strip())
+    return list(out.items())
+
+
+def check_report(path, area, new_name, faults):
+    """-> the area ('' when the report names none). Reads only; every fault of the report is noted."""
+    import fix_rounds
     try: text = path.read_text()
-    except (OSError, UnicodeDecodeError) as e: raise Stop(f'the report cannot be read ({path}): {e}', 2)
+    except FileNotFoundError: faults.add(f'no such report file: {path}', 'give the path of the saved review report'); return ''
+    except (OSError, UnicodeDecodeError) as e: faults.add(f'the report cannot be read ({path}): {e}', f'ls -l {shlex.quote(str(path))}', 2); return ''
+    q = shlex.quote(str(path))
     first = re.fullmatch(r'Area:\s*([A-Za-z0-9_-]+)\s*', (text.splitlines() or [''])[0])
-    if not first and not area: raise Stop('the first line of the report must be "Area: <area>" (or give --area)')
-    if first and area and first.group(1) != area: raise Stop(f'--area {area} disagrees with the report\'s first line (Area: {first.group(1)})')
-    area = area or first.group(1)
-    if area not in fix_rounds.areas(): raise Stop(f'unknown area "{area}": it is not in {fix_rounds.AREAS} ({", ".join(fix_rounds.areas())})')
+    if not first and not area: faults.add('the first line of the report must be "Area: <area>" (or give --area)', f"sed -i '1i Area: <area>' {q}   (areas: {', '.join(fix_rounds.areas())})   or add  --area <area>")
+    if first and area and first.group(1) != area: faults.add(f'--area {area} disagrees with the report\'s first line (Area: {first.group(1)})', f'leave --area out, or give  --area {first.group(1)}')
+    area = area or (first.group(1) if first else '')
+    if area and area != new_name and area not in fix_rounds.areas():
+        faults.add(f'unknown area "{area}": it is not in {fix_rounds.AREAS} ({", ".join(fix_rounds.areas())})', f'when the changed files match no area, add to this command:  --new-area "{area}: [<path patterns of the new files>]"')
     verdicts = [m.group(0).rstrip() for m in re.finditer(r'(?im)^[ \t#>*_-]*verdict[ \t*_]*:.*$', text)]
     if verdicts != ['Verdict: PASS']:
-        raise Stop(f'the report needs exactly one verdict line and it must read "Verdict: PASS" (found {len(verdicts)}: {verdicts[:3]}). This script is only for a PASS.')
-    real = fix_rounds.from_report(path, area)[1]
-    if real: raise Stop(f'the report counts {real} REAL finding(s): this script is only for a PASS')
-    # finding ids are names, not rule ids: the first cell of a table row, and "<report>:<id>" or "<report>#<n>"
-    prose = re.sub(r'(?m)^[ \t]*\|[^|\n]*\|', '|', text)
-    prose = re.sub(r'[\w.-]+[:#][A-Z]{0,3}\d+\b', '', prose)
-    ids = list(dict.fromkeys(evals.flaw_list(prose) + re.findall(r'\bR\d{1,2}[a-z]?\b', prose)))
-    if ids: raise Stop(f'the report names bare rule id(s) {", ".join(ids[:8])}: say the rule or finding in words, then run again')
+        faults.add(f'the report needs exactly one verdict line and it must read "Verdict: PASS" (found {len(verdicts)}: {verdicts[:3]}). This script is only for a PASS.', 'fix the findings, then ask for a fresh review')
+    counted = faults.ask(f'grep -n "REAL" {q}', fix_rounds.from_report, path, area or 'none')
+    if counted and counted[1]: faults.add(f'the report counts {counted[1]} REAL finding(s): this script is only for a PASS', 'fix them, then ask for a fresh review')
+    bare = bare_ids(text)
+    if bare:
+        lines = ''.join(f'\n      {i} in: "{l[:200]}"' for i, l in bare[:8])
+        faults.add(f'the report names bare rule id(s) {", ".join(i for i, _ in bare[:8])}: say the rule or finding in words, then run again{lines}', f'grep -nwE "{"|".join(i for i, _ in bare[:8])}" {q}')
     return area
+
+
+# ---------- a new fix area ----------
+def parse_new_area(said):
+    """'<name>: [glob, glob]' -> (name, globs)."""
+    import yaml
+    try: d = yaml.safe_load(said)
+    except yaml.YAMLError: d = None
+    if not (isinstance(d, dict) and len(d) == 1): d = {}
+    name, globs = next(iter(d.items()), ('', None))
+    if not (re.fullmatch(r'[A-Za-z0-9_-]+', str(name)) and isinstance(globs, list) and globs and all(isinstance(g, str) and re.fullmatch(r'[A-Za-z0-9_.*?/-]+', g) for g in globs)):
+        raise Stop('--new-area is "<name>: [path patterns]", e.g.  --new-area "share-page: [workers/share/*]"')
+    return str(name), globs
+
+
+def area_line(name, globs): return f'{name}: [{", ".join(globs)}]\n'
+
+
+def check_new_area(name, globs):
+    """-> True when the line has still to be written. Allowed only when no file this branch changes is in any area, and the new patterns match
+    only files new on this branch: so a frozen area's files are never moved out of it."""
+    import fix_rounds
+    have = fix_rounds.areas()
+    base = git('merge-base', 'HEAD', 'origin/main')
+    fresh = set(git('diff', '--name-only', '--no-renames', '--diff-filter=A', base, 'HEAD').splitlines())
+    changed = git('diff', '--name-only', '--no-renames', base, 'HEAD').splitlines()
+    taken = [f'{f} ({a})' for f in changed for a, gs in have.items() if a != name and any(fnmatch.fnmatch(f, g) for g in gs or [])]
+    if taken: raise Stop(f'--new-area is only for a change whose files match no area; these already do: {", ".join(taken[:5])}', fix='use that area: leave --new-area out and name it on the report\'s first line or with --area')
+    if name in have and have[name] != globs: raise Stop(f'area "{name}" is already in {fix_rounds.AREAS} with other paths: an area is not changed here', fix='give the new area another name')
+    why = fix_rounds.new_globs_problem(globs, git('ls-files').splitlines(), fresh)
+    if why: raise Stop(f'--new-area refused: {why}', fix='git diff --name-only --diff-filter=A origin/main...HEAD   (the new files)')
+    return name not in have
+
+
+def half_written_area(files, line):
+    """True when the only uncommitted change is this run's own area line, left by a run that stopped before committing it."""
+    import fix_rounds
+    if not line or files != [fix_rounds.AREAS]: return False
+    was = must(['git', 'show', f'HEAD:{fix_rounds.AREAS}'], 'git show')
+    return (ROOT / fix_rounds.AREAS).read_text() == was.rstrip('\n') + '\n' + line
+
+
+def step_area(name, globs, sha):
+    import fix_rounds
+    f = ROOT / fix_rounds.AREAS
+    text = f.read_text()
+    if name not in fix_rounds.areas(): f.write_text(text.rstrip('\n') + '\n' + area_line(name, globs))
+    commit([x for x in dirty() if x == fix_rounds.AREAS], f'Fix area "{name}" for the new files of this change', sha)
+    print(f'  2 fix area added: {area_line(name, globs).strip()}')
 
 
 # ---------- 2. the work copy and who may record ----------
@@ -150,7 +239,7 @@ def check_main_lines():
     git('fetch', '-q', 'origin', 'main', timeout=ASK)
     code = 'import sys; sys.path.insert(0, "tests"); import test_append_only as t; p = t.check(); print(" | ".join(p)); sys.exit(1 if p else 0)'
     rc, out, err = run([sys.executable, '-c', code], 'the append-only check (tests/test_append_only.py)')
-    if rc == 1 and out.strip(): raise Stop('the push would be refused; merge main into this branch first (bash scripts/merge_main.sh), then run again: ' + out.strip()[:400])
+    if rc == 1 and out.strip(): raise Stop('the push would be refused; merge main into this branch first (bash scripts/merge_main.sh), then run again: ' + out.strip()[:400], fix='bash scripts/merge_main.sh')
     if rc: raise Stop('the append-only check could not run: ' + (err or out).strip()[-300:], 2)
 
 
@@ -196,12 +285,13 @@ def leftovers(j, files, report, sha, dest_rel):
 
 def check_pushed(branch, sha):
     head, there = git('rev-parse', 'HEAD'), remote_head(branch)
-    if not there: raise Stop(f'{branch} is not on origin: push it first')
+    push = f'git push -u origin {branch}'
+    if not there: raise Stop(f'{branch} is not on origin: push it first', fix=push)
     if there == head: return
     if run(['git', 'cat-file', '-e', there + '^{commit}'], 'git cat-file')[0] or not is_ancestor(there, head):
-        raise Stop(f'HEAD is not pushed: origin/{branch} holds {there[:8]}, which is not behind HEAD')
+        raise Stop(f'HEAD is not pushed: origin/{branch} holds {there[:8]}, which is not behind HEAD', fix=f'git fetch origin {branch} && git merge origin/{branch}, then  {push}')
     for c in git('rev-list', f'{there}..{head}').split():
-        if f'After-pass: {sha[:12]}' not in git('log', '-1', '--format=%B', c): raise Stop(f'HEAD is not pushed: commit {c[:8]} is not on origin/{branch} and this script did not make it. Push it first.')
+        if f'After-pass: {sha[:12]}' not in git('log', '-1', '--format=%B', c): raise Stop(f'HEAD is not pushed: commit {c[:8]} is not on origin/{branch} and this script did not make it. Push it first.', fix=push)
 
 
 # ---------- the steps ----------
@@ -248,7 +338,7 @@ def retro_done(branch, a):
     for line in f.read_text().splitlines() if f.is_file() else []:
         try: r = json.loads(line)
         except ValueError: continue
-        if r.get('task') == a.task and a.agent in (r.get('agents') or []) and r.get('fingerprint') == fp: return True
+        if r.get('task') == a.task and retro_agent(a.agent) in (r.get('agents') or []) and r.get('fingerprint') == fp: return True
     return False
 
 
@@ -271,7 +361,7 @@ def step_retro(branch, a, sha, gens, resumed):
         print('  5 retro already filed for this work')
         if not dirty(): return      # its commit holds the learning pages too: nothing to make again
     else:
-        cmd = [sys.executable, 'scripts/retro.py', f'--task={a.task}', '--outcome=success', f'--agent={a.agent}']
+        cmd = [sys.executable, 'scripts/retro.py', f'--task={a.task}', '--outcome=success', f'--agent={retro_agent(a.agent)}']
         cmd += [f'--gotcha={g}' for g in a.gotcha] + ([f'--went-well={a.went_well}'] if a.went_well else [])
         print(must(cmd, 'retro.py').rstrip())
     must(queued(sys.executable, 'scripts/learn.py'), 'learn.py')
@@ -325,6 +415,7 @@ def main_chat_command(a, dest, rev):
     agents_py = shlex.quote(str(ROOT / 'scripts/agents.py'))
     cmd = ['bash', str(ROOT / 'scripts/after_pass.sh'), str(dest), '--work-copy', str(ROOT), '--commit', rev, '--task', a.task, '--agent', a.agent]
     cmd += ['--change', a.change] if a.change else []
+    cmd += ['--new-area', a.new_area] if a.new_area else []
     return f'cd {shlex.quote(main)} && AGENT_ID=$(python3 {agents_py} whoami) ' + shlex.join(cmd)
 
 
@@ -333,11 +424,21 @@ def parse(argv):
     ap.add_argument('report'); ap.add_argument('--area', default=''); ap.add_argument('--task', required=True); ap.add_argument('--agent', default='')
     ap.add_argument('--change', default=''); ap.add_argument('--work-copy', default='')
     ap.add_argument('--gotcha', action='append', default=[]); ap.add_argument('--went-well', default=''); ap.add_argument('--commit', default=''); ap.add_argument('--dry-run', action='store_true')
-    a = ap.parse_args(argv)
-    if not a.task.strip() or '\n' in a.task: raise Stop('--task must be one line of words')
-    if a.change and not re.fullmatch(r'[A-Za-z0-9._-]+', a.change): raise Stop('--change is one word of letters, digits, . _ -')
-    if not a.agent.strip(): raise Stop('--agent <name> is required: a retro lesson with no agent name fails the ship later')
-    return a
+    ap.add_argument('--new-area', default='', help='"<name>: [path patterns]": add a fix area for files new on this branch, when the changed files match none')
+    return ap.parse_args(argv)
+
+
+# A general agent's card (builder, integrator, reviewer ...) is a real name for tooling work, but only a specialist is scored and owns lessons
+# (evals/levels.yaml), so its retro is filed under the one who handles changes to the repo's tools and agents.
+TOOLING_OWNER = 'coach'
+
+
+def cards(): return {p.stem for p in (ROOT / '.claude/agents').glob('*.md')}
+
+
+def retro_agent(name):
+    import evals
+    return name if name in evals.specialists() else TOOLING_OWNER if name in cards() else ''
 
 
 def common_dir(d):
@@ -366,46 +467,74 @@ def main(argv):
     os.chdir(ROOT)
     sys.path.insert(0, str(ROOT / 'scripts'))
     report = report.resolve()
+    import fix_rounds
+    faults = Faults()
+    if not a.task.strip() or '\n' in a.task: faults.add('--task must be one line of words', '--task "<one line>"')
+    if a.change and not re.fullmatch(r'[A-Za-z0-9._-]+', a.change): faults.add('--change is one word of letters, digits, . _ -', '--change <one-word>')
+    new = faults.ask('', parse_new_area, a.new_area) if a.new_area else None
     # 1: the report
-    area = check_report(report, a.area)
-    import fix_rounds, evals
-    if a.agent not in evals.specialists(): raise Stop(f'--agent "{a.agent}" is not a specialist in evals/levels.yaml ({", ".join(sorted(evals.specialists()))})')
+    area = faults.ask('', check_report, report, a.area, new[0] if new else '', faults)
+    if not a.agent.strip(): faults.add('--agent <name> is required: a retro lesson with no agent name fails the ship later', '--agent <a card name: ls .claude/agents>')
+    elif not retro_agent(a.agent): faults.add(f'--agent "{a.agent}" is not a specialist in evals/levels.yaml and has no card in .claude/agents', f'--agent <one of: {", ".join(sorted(cards()))}>')
     takes_change = '--change' in (ROOT / 'scripts/review.py').read_text()
-    if takes_change and not a.change: raise Stop('--change <id> is required: this copy\'s review.py counts review rounds per change')
-    # 2: the work copy
+    if takes_change and not a.change: faults.add('--change <id> is required: this copy\'s review.py counts review rounds per change', 'add  --change <id>')
+    # 2: the work copy (without a branch of its own there is nothing more to ask)
     branch = git('branch', '--show-current')
-    if not branch or branch in ('main', 'master'): raise Stop(f'you are on {branch or "no branch"}: work on the reviewed branch')
+    if not branch or branch in ('main', 'master'):
+        faults.add(f'you are on {branch or "no branch"}: work on the reviewed branch', 'git switch <the reviewed branch>')
+        return refuse(faults)
     lock = open(journal_path().with_name('after_pass.lock'), 'w')
     try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: raise Stop('another after_pass run is at work in this work copy')
-    sha = fix_rounds.file_sha(report)
+    there = report.is_file()
+    sha = fix_rounds.file_sha(report) if there else ''
     dest = ROOT / fix_rounds.REVIEWS / report.name
     rel = str(dest.relative_to(ROOT))
     files = dirty()
-    resumed = leftovers(journal(), files, report, sha, rel) if files else None
-    if LOG not in files: fix_rounds.rows()      # a damaged log refuses here, not after a write
-    check_pushed(branch, sha)
-    if dest.is_file() and dest.read_bytes() != report.read_bytes() and rel not in files:
-        raise Stop(f'{rel} already holds another report: give this one its own name')
-    rev = reviewed_commit(report, a.commit)
-    can_record = check_agents(report, branch, rev, not recorded(branch, rev, sha))
-    saved = not files and dest.is_file() and any(r['event'] == 'review' and r['sha'] == sha for r in fix_rounds.rows())
-    if marked() or not (saved and retro_done(branch, a)):      # something will be committed and pushed here
-        check_main_lines()
-        must([sys.executable, 'scripts/agents.py', 'hook-commit'], 'the commit check (agents.py hook-commit): you cannot commit in this work copy (let its builder run this first, or take the lead)')
-    gens = generators()
+    if new and half_written_area(files, area_line(*new)):
+        if not a.dry_run: git('checkout', '-q', 'HEAD', '--', fix_rounds.AREAS)      # written again below, after the checks
+        files = []
+    resumed = faults.ask('git status   then  git add <files> && git commit  (or remove them)', leftovers, journal(), files, report, sha, rel) if files and there else None
+    if files and not there: faults.add('the tree is not clean: ' + ', '.join(files[:8]) + '. Commit or remove these first.', 'git status')
+    if LOG not in files: faults.ask(f'git log -p -3 -- {LOG}', fix_rounds.rows)      # a damaged log refuses here, not after a write
+    unreachable = False
+    if faults.ask('', check_pushed, branch, sha) is None and faults:
+        unreachable = any('asking origin' in str(f) for f in faults)
+    if there and dest.is_file() and dest.read_bytes() != report.read_bytes() and rel not in files:
+        faults.add(f'{rel} already holds another report: give this one its own name', f'mv {shlex.quote(str(report))} {shlex.quote(str(report.with_name(report.stem + "_2.md")))}')
+    write_area = faults.ask('', check_new_area, *new) if new else False
+    rev = faults.ask('give  --commit <the reviewed sha>', reviewed_commit, report, a.commit) if there else None
+    can_record = True
+    if rev: can_record = faults.ask('python3 scripts/ready_for_review.py, have a fresh agent review that commit, then run this with the new report', check_agents, report, branch, rev, not recorded(branch, rev, sha))
+    saved = there and not files and dest.is_file() and faults.ask('', lambda: any(r['event'] == 'review' and r['sha'] == sha for r in fix_rounds.rows()))
+    if not unreachable and (marked() or not (saved and retro_done(branch, a))):      # something will be committed and pushed here
+        faults.ask('bash scripts/merge_main.sh', check_main_lines)
+        faults.ask('AGENT_ID=<your id> (python3 scripts/agents.py list), or python3 scripts/agents.py lead', must, [sys.executable, 'scripts/agents.py', 'hook-commit'], 'the commit check (agents.py hook-commit): you cannot commit in this work copy (let its builder run this first, or take the lead)')
+    gens = faults.ask('grep -n "^GENERATORS=" scripts/ship.sh', generators)
+    if faults: return refuse(faults)
     if a.change and not takes_change: print('  note: this review.py does not take --change yet, so it is not passed on')
+    if retro_agent(a.agent) != a.agent: print(f'  note: {a.agent} is a general agent card, not a scored specialist: the retro is filed under {TOOLING_OWNER}')
     if a.dry_run:
         who = 'records it' if can_record else 'leaves the recording to the main chat'
-        print(f'dry run: every check passed ({branch}, reviewed {rev[:8]}, area {area}). A real run saves the review, {who}, files the retro, runs {len(gens)} generators, pushes and queues. Nothing was written.')
+        adds = f' adds the fix area "{new[0]}",' if write_area else ''
+        print(f'dry run: every check passed ({branch}, reviewed {rev[:8]}, area {area}). A real run{adds} saves the review, {who}, files the retro, runs {len(gens)} generators, pushes and queues. Nothing was written.')
         return 0
     print(f'after_pass: {branch}, reviewed {rev[:8]}, area {area}: checks passed')
     ready = ready_line(rev)
     if ready.endswith('NOT on record'): print(f'  note: {ready} for {rev[:8]}. This review stands; next time run  python3 scripts/ready_for_review.py  before asking for one')
+    if write_area: step_area(*new, sha)
     step_save(report, area, sha, dest, a.change if takes_change else '', ready)
     if can_record: step_record(branch, dest, rev, sha)
     step_retro(branch, a, sha, gens, resumed)
     return finish(branch, '' if can_record else main_chat_command(a, dest, rev), dest, rev, sha)
+
+
+def refuse(faults):
+    n = len(faults)
+    print('after_pass: STOPPED: ' + ('' if n == 1 else f'{n} faults, all of them below; nothing was written:'), end='' if n == 1 else '\n', file=sys.stderr)
+    for i, f in enumerate(faults, 1):
+        print(('' if n == 1 else f'  {i}. ') + str(f) + (f'\n     fix: {f.fix}' if f.fix else ''), file=sys.stderr)
+    return 2 if any(f.code == 2 for f in faults) else 1
 
 
 if __name__ == '__main__':

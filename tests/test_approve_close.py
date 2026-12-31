@@ -45,6 +45,20 @@ try:
         .read_text().count('| "go ahead" |'); before = n()
     ok(rec('chat, 28 Dec 2026 09:05 ET').returncode != 0 and n() == before, 'the same word again without --again is refused')
     r = rec('chat, 28 Dec 2026 09:05 ET', '--again'); ok(r.returncode == 0 and n() == before + 1, 'record --again keeps his second "go ahead" as its own row: ' + (r.stdout + r.stderr)[-200:])
+    # P125 (30 Dec 2026): an ask that names no video box (a topic or angle question) is answered with `answer`
+    (S / 'ops/asks.yaml').write_text(ASK + ASK.replace('"a1"', '"t1"').replace('  video: "x"\n  covers: "approved the opening"\n', ''))
+    y = lambda: (S / 'ops/asks.yaml').read_text()
+    an = lambda i, w, d, *x: ap('answer', '--ask', i, '--words', w, '--date', d, *x)
+    src = ('--source', 'chat, 30 Dec 2026 10:00 ET')
+    was = y()
+    for why, r in (('a box ask needs record', an('a1', 'angle 1', '16 Dec 2026', *src)), ('unknown id', an('nope', 'angle 1', '16 Dec 2026', *src)),
+                   ('no source', an('t1', 'angle 1', '16 Dec 2026')), ('no letters', an('t1', '1', '16 Dec 2026', *src)), ('a date ahead', an('t1', 'angle 1', '16 Dec 2099', *src))):
+        ok(r.returncode != 0 and y() == was, f'answer must refuse ({why}) and change nothing: ' + r.stderr[-150:])
+    ledger = (S / 'memory/APPROVALS.md').read_text(); page = st.read_text()
+    r = an('t1', 'Credo, angle 1', '16 Dec 2026', *src)
+    ok(r.returncode == 0 and 'answer: "Credo, angle 1"' in y() and 'chat, 30 Dec 2026 10:00 ET (16 Dec 2026)' in y(), 'answer closes a topic ask: ' + (r.stdout + r.stderr)[-200:])
+    ok((S / 'memory/APPROVALS.md').read_text() == ledger and st.read_text() == page, 'answer writes no ledger row and no status page')
+    ok(an('t1', 'angle 2', '16 Dec 2026', *src).returncode != 0, 'an answered ask is not answered twice')
 finally: shutil.rmtree(tmp, ignore_errors=True)
 if bad: print('approve close test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('approve close test: all good')
