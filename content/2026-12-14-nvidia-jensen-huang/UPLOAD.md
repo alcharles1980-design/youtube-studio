@@ -5,10 +5,12 @@ File: previews/full-v2-upload-1080p.mp4 on Hugging Face (see media.json) (1920x1
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Category: Education. Audience: not made for kids. Language: English. Paid promotion: none. Visibility on upload: private.
 
-## YouTube's AI question ("altered or synthetic content"): Albert decides
+## YouTube's AI question ("altered or synthetic content"): No
+- Altered or synthetic content (YouTube Studio): **No** (decided by Albert, 31 Dec 2026 17:32 ET, in his words "3. No").
 - **The rule:** YouTube asks for the label when AI content looks realistic; drawings do not need it (channel/POLICY.md, "AI labels").
 - **This film:** ink drawings made with AI, no realistic pictures or clips, no AI music, and a synthetic narrator. By the rule, the label is not required.
-- **What is left open:** the film draws real people, Jensen Huang among them, in imagined scenes. Our suggestion is Yes, to be safe; a Yes adds a label and does not change recommendations or earnings. This is the open question `yt-ai-question`.
+- **The question he answered:** "AI-disclosure setting for Nvidia and Buffett: declare 'altered or synthetic content' or not? The rule exempts drawings, but it is your call."
+- **Background, not in that question:** the film draws real people, Jensen Huang among them, in imagined scenes. Our earlier suggestion was Yes, to be safe.
 - Do not repeat the words "copies no real person" from the generated block below: where the voice came from is not known (channel/RIGHTS.md).
 
 ## Title
@@ -92,6 +94,6 @@ Made from the voice timings and `metadata.json` (video length 13:33).
 Which of the three bets took the most nerve: the game chips, CUDA or the data centre, and why?
 
 ## Before it can go up
-- Albert's word on the pictures rounds (`nvidia-pictures-rounds`), title B, both thumbnails, the description and the AI question.
+- Albert's word on the pictures rounds (`nvidia-pictures-rounds`), title B, both thumbnails and the description.
 - Chapter 7: its facts were due a re-check after 28 Dec 2026 (claims.yaml `stale_after`). Read NVIDIA's newest filings and releases on upload day; if anything has changed, add a dated line to the description. The questions `chapter7-wording` and `chapter7-lawyer` are also open.
 - The safety check has 1 FAIL (a ledger row for one chapter 7 clause) and the compliance review (gate 11b) has not been run.

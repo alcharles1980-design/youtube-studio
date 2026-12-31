@@ -93,6 +93,6 @@
   "language": "en",
   "chapters_status": "each time is the start of the chapter's first sentence (voice/hook_durs.json 25.2 s plus body_sentences.json), rounded down; looked at on frames of full video v2 either side of each start, 31 Dec 2026",
   "pinned_comment": "Which of the three bets took the most nerve: the game chips, CUDA or the data centre, and why?",
-  "ai_disclosure": null,
-  "ai_disclosure_reason": "NOT DECIDED: Albert's (ask yt-ai-question). The rule (channel/POLICY.md, 'AI labels'): disclosure is required when altered or synthetic content looks realistic; drawn or clearly unrealistic content does not need it. This film: ink drawings made with AI, no realistic pictures, no AI clips, no AI music, a synthetic narrator. By that rule it does not need the label. Left open: it draws real people (Jensen Huang and others) in imagined scenes; our suggestion there is Yes, to be safe. contains_synthetic_media is the template's starting value and follows his answer."
+  "ai_disclosure": false,
+  "ai_disclosure_reason": "No: decided by Albert, 31 Dec 2026 17:32 ET, in his words \"3. No\" (ask yt-ai-question). The rule (channel/POLICY.md, 'AI labels'): disclosure is required when altered or synthetic content looks realistic; drawn or clearly unrealistic content does not need it. This film: ink drawings made with AI, no realistic pictures, no AI clips, no AI music, a synthetic narrator. By that rule it does not need the label. Background, not in the question he answered: it draws real people (Jensen Huang and others) in imagined scenes; our earlier suggestion was Yes, to be safe. contains_synthetic_media stays false, as he answered."
 }
