@@ -115,11 +115,24 @@ class Tee:
     def flush(self): self.real.flush()
 
 
-def judged(folder, mode):
-    """The record lines of what this run judged, by content (status_sync.py compares them with the files now): the film's inputs and the review stamps."""
+def judged(folder, mode, video=None):
+    """The record lines of what this run judged, by content (status_sync.py compares them with the files now): every file of the video folder that git would
+    keep (audits/, handoff/, status.md, media.json left out), the hook voice git ignores, the pictures, the newest cold and viewer reviews, the stamps."""
     if mode != 'opening': return []
+    folder = pathlib.Path(folder).resolve()
+    r = subprocess.run(['git', 'ls-files', '-z', '-c', '-o', '--exclude-standard', '--', '.'], cwd=folder, capture_output=True, text=True, env=versions.git_env(), timeout=60)
+    if r.returncode: return []      # no record of what was judged: status_sync refuses
+    files = {p: voice_check.sha256(folder / p) for p in r.stdout.split('\0') if p and (folder / p).is_file() and not p.startswith(('audits/', 'handoff/')) and p not in ('status.md', 'media.json')}
+    files.update(voice_check.opening_inputs(folder))
+    for key in ('scorecard', 'value_review'):
+        f = versions.review_status(folder, key)['file']
+        if f: files[f'audits/{f.name}'] = voice_check.sha256(f)
+    files['pictures'] = voice_check.pictures_sha(folder)
+    if video:
+        try: files['film pictures'] = json.loads(pathlib.Path(str(video) + '.inputs.json').read_text()).get('pictures')
+        except (OSError, ValueError, AttributeError): pass
     stamps = [(l, x) for l, x in versions.stamp_lines(folder) if l not in ('Revision', 'Claims blob')] + [('Brief sha', versions.brief_sha(folder))]
-    return [f'- input {k}: {v}' for k, v in sorted(voice_check.opening_inputs(folder).items())] + [f'- stamp {l}: {x}' for l, x in stamps]
+    return [f'- input {k}: {v}' for k, v in sorted(files.items())] + [f'- stamp {l}: {x}' for l, x in stamps]
 
 
 def save_record(folder, video, mode, text, passed, read=()):
@@ -148,7 +161,7 @@ def main():
     f = pathlib.Path(a[0]); folder = (pathlib.Path.cwd() / f if not f.is_absolute() and (pathlib.Path.cwd() / f).is_dir() else ROOT / f if not f.is_absolute() else f).resolve()
     bad, notes = [], []
     if not folder.is_dir() or not (folder / 'script.md').exists(): sys.exit(f'PRE-ALBERT: FAIL - no script.md in {folder}')
-    try: read = judged(folder, mode.lstrip('-'))      # before the checks run: what they are about to read
+    try: read = judged(folder, mode.lstrip('-'), video)      # before the checks run: what they are about to read
     except (OSError, ValueError): read = []
     if not video.is_file(): bad.append(f'FRESH: the video {video} is not there')
     script = folder / 'script.md'

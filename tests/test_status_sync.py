@@ -33,7 +33,7 @@ def fake_review(monkeypatch, v, tmp_path, text='x\nREAL: 0\n', state='current', 
     return f
 
 
-@pytest.mark.parametrize('box', [ss.box_fact, ss.box_pictures])
+@pytest.mark.parametrize('box', [ss.box_fact])
 def test_a_review_box_needs_a_current_saved_committed_pass_with_no_real_finding(tmp_path, monkeypatch, box):
     v = video(tmp_path); c = ss.Ctx(v)
     fake_review(monkeypatch, v, tmp_path); assert 'REAL' in box(c)
@@ -106,34 +106,61 @@ def test_structure_words_and_filled_files(tmp_path):
 def test_a_precheck_row_counts_only_for_this_version_and_only_as_pass(tmp_path, monkeypatch):
     v = video(tmp_path); c = ss.Ctx(v)
     monkeypatch.setattr(precheck, 'ROOT', tmp_path); monkeypatch.setenv('YS_PRECHECK_DIR', str(tmp_path / 'stamps'))
+    (tmp_path / '.git/info/exclude').write_text('*.jpg\nstamps/\n'); (v / 'visuals/a.jpg').write_bytes(b'1'); local = {}
     def rec(h, status):
-        f = precheck.last_path(v, 'pictures'); f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(dict(stage='pictures', hash=h, head='abcdef12', ts=1, rows=[['shot_kind', status]])))
-    rec(precheck.video_hash(v), 'PASS'); assert 'shot_kind PASS' in c.precheck_rows(['shot_kind'])
+        f = precheck.last_path(v, 'pictures'); f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(dict(stage='pictures', hash=h, head='abcdef12', ts=1, rows=[['shot_kind', status]], **local)))
+    rec(precheck.video_hash(v), 'PASS'); assert 'kept no record' in left(c.precheck_rows, ['shot_kind'])
+    local['local'] = precheck.local_sha(v); rec(precheck.video_hash(v), 'PASS'); assert 'shot_kind PASS' in c.precheck_rows(['shot_kind'])
+    (v / 'visuals/a.jpg').write_bytes(b'2'); assert 'git does not see changed' in left(c.precheck_rows, ['shot_kind'])
+    (v / 'visuals/a.jpg').write_bytes(b'1'); assert c.precheck_rows(['shot_kind'])
     rec('another', 'PASS'); assert 'no precheck result for this version' in left(c.precheck_rows, ['shot_kind'])
     rec(precheck.video_hash(v), 'NOTE'); assert 'shot_kind NOTE' in left(c.precheck_rows, ['shot_kind'])
 
 
-def test_opening_review_is_refused_once_the_hook_is_voiced_again(tmp_path, monkeypatch):
+def test_opening_review_is_proved_only_for_the_film_it_heard(tmp_path, monkeypatch):
     v = video(tmp_path, {'voice/hook_gaps.json': '[1]', 'visuals/hook_page.py': '1\n'}); c = ss.Ctx(v)
+    (tmp_path / '.git/info/exclude').write_text('*.wav\n*.jpg\n*.mp4*\n'); (v / 'voice/hook_mix.wav').write_bytes(b'mix 1'); (v / 'visuals/bg.jpg').write_bytes(b'bg 1')
+    cut = tmp_path / 'cut.mp4'; cut.write_bytes(b'film'); voice_check.write_record(cut, v, 'opening')
     f = fake_review(monkeypatch, v, tmp_path)
-    assert 'does not say what the opening was made of' in left(ss.box_opening, c)
-    (v / 'audits/_launch' / (f.stem + '.json')).write_text(json.dumps(dict(film_inputs=voice_check.opening_inputs(v))))
-    assert 'as it heard them' in ss.box_opening(c)
+    def launch(film=cut): (v / 'audits/_launch' / (f.stem + '.json')).write_text(json.dumps(voice_check.film_facts(v, film)))
+    assert 'does not say what its film was made of' in left(ss.box_opening, c)
+    launch(None); assert 'does not say' in left(ss.box_opening, c)
+    other = tmp_path / 'other.mp4'; other.write_bytes(b'x'); pathlib.Path(str(other) + '.inputs.json').write_text(pathlib.Path(str(cut) + '.inputs.json').read_text())
+    launch(other); assert 'does not say' in left(ss.box_opening, c)      # the record of another film
+    launch(); assert 'as they are now' in ss.box_opening(c)
+    (v / 'voice/hook_mix.wav').write_bytes(b'mix 2'); launch()      # mixed again BEFORE the launch: the reviewer heard the old mix
+    assert 'voice/hook_mix.wav' in left(ss.box_opening, c)
+    (v / 'voice/hook_mix.wav').write_bytes(b'mix 1'); launch(); ss.box_opening(c)
     (v / 'voice/hook_gaps.json').write_text('[2]'); assert 'voice/hook_gaps.json' in left(ss.box_opening, c)
+    (v / 'voice/hook_gaps.json').write_text('[1]'); (v / 'visuals/bg.jpg').write_bytes(b'bg 2'); assert 'pictures' in left(ss.box_opening, c)
+    (v / 'visuals/bg.jpg').write_bytes(b'bg 1'); (v / 'voice/hook_mix.wav').unlink(); voice_check.write_record(cut, v, 'opening'); launch()
+    assert 'not made with a voice file of this folder' in left(ss.box_opening, c)
+
+
+def test_review_launch_keeps_the_films_own_record():
+    """The wiring in review.py: what is stored is the film's record, not the folder as it stands at launch."""
+    src = (R / 'scripts/review.py').read_text()
+    assert "rec.update(voice_check.film_facts(folder, args.get('cut')))" in src
 
 
 def test_pre_albert_record_is_judged_by_what_it_read(tmp_path):
-    v = video(tmp_path, {'visuals/hook_page.py': '1\n', 'brief.md': 'After watching, the viewer can explain\n1. a\n', 'claims.yaml': 'scope: all\n'}); c = ss.Ctx(v)
+    v = video(tmp_path, {'visuals/hook_page.py': '1\n', 'brief.md': 'After watching, the viewer can explain\n1. a\n', 'claims.yaml': 'scope: all\n', 'voice/lines.json': '[1]',
+                         'outline.md': 'o\n', 'metadata.json': '{}', 'research/own.py': '1\n'}); c = ss.Ctx(v)
+    (tmp_path / '.git/info/exclude').write_text('*.wav\n*.jpg\n'); (v / 'voice/hook_mix.wav').write_bytes(b'm'); (v / 'visuals/bg.jpg').write_bytes(b'1')
     assert 'no pre_albert' in left(ss.box_pre_albert, c)
-    film = tmp_path / 'f.mp4'; film.write_bytes(b'x')
-    def record(passed=True, read=True):
-        pre_albert.save_record(v, film, 'opening', 't', passed, pre_albert.judged(v, 'opening') if read else ()); commit(tmp_path)
+    film = tmp_path / 'f.mp4'; film.write_bytes(b'x'); voice_check.write_record(film, v, 'opening')
+    def record(passed=True, read=True, text='t'):
+        pre_albert.save_record(v, film, 'opening', text, passed, pre_albert.judged(v, 'opening', film) if read else ()); commit(tmp_path)
     record(False); assert 'not a PASS' in left(ss.box_pre_albert, c)
     record(read=False); assert 'does not say what it judged' in left(ss.box_pre_albert, c)
-    record(); assert 'PASS' in ss.box_pre_albert(c)
-    for name in ('visuals/hook_page.py', 'brief.md', 'claims.yaml'):
-        record(); (v / name).write_text((v / name).read_text() + '2. b\n'); commit(tmp_path)      # changed after, committed: the record's own commit date says nothing
+    record(text='NOTE WARN: --offline: x was NOT checked'); assert '--offline' in left(ss.box_pre_albert, c)
+    record(); assert 'inputs it recorded are unchanged' in ss.box_pre_albert(c)
+    for name in ('visuals/hook_page.py', 'brief.md', 'claims.yaml', 'voice/lines.json', 'outline.md', 'metadata.json', 'research/own.py', 'voice/hook_mix.wav', 'visuals/bg.jpg'):
+        old = (v / name).read_bytes(); record(); (v / name).write_bytes(old + b'\n2. b\n'); commit(tmp_path)      # changed after: the record's own commit date says nothing
         assert 'judged another version' in left(ss.box_pre_albert, c), name
+        (v / name).write_bytes(old); commit(tmp_path)
+    (v / 'visuals/bg.jpg').write_bytes(b'new'); record()      # the film was made with the OLD picture: the record was written after the picture moved
+    assert 'the film it judged' in left(ss.box_pre_albert, c)
 
 
 # every box below begins like a rule, so only the guard named beside it can refuse it
@@ -145,6 +172,7 @@ STATUS = """# Status
 - [ ] outline.md filled in (no check)
 - [ ] outline.md filled in (asked 30 Dec 2026)
 - [ ] A box no rule knows
+- [ ] outline.md filled in (promise) - NOT ticked: another ending first
 - [x] outline.md filled in already
 
 ## Notes
@@ -152,11 +180,16 @@ STATUS = """# Status
 """
 
 
+def test_no_rule_calls_the_pictures_review_provable(tmp_path):
+    assert not any(__import__('re').match(rx, 'Pictures cold review by a fresh agent (x)') for rx, _ in ss.RULES)
+
+
 def test_the_report_names_lines_and_writes_nothing(tmp_path):
     v = video(tmp_path, {'status.md': STATUS, 'outline.md': (R / 'content/2026-12-17-spacex-filings-story/outline.md').read_text()})
     rows = ss.report(v)
-    assert [r[1] for r in rows] == [4, 5, 6, 7, 8], rows
-    assert [r[0] for r in rows] == [True, False, False, False, False], rows
+    assert [r[1] for r in rows] == [4, 5, 6, 7, 8, 9], rows
+    assert [r[0] for r in rows] == [True, False, False, False, False, False], rows
+    assert 'left it open' in rows[5][4]
     assert rows[0][4].startswith('- [x] outline.md filled in (promise) (') and 'status_sync: ' in rows[0][4] and 'commit ' in rows[0][4], rows[0][4]
     assert "Albert's box" in rows[1][4] and '(no check)' in rows[2][4] and 'put to Albert' in rows[3][4], rows
     ss.main([str(v)])

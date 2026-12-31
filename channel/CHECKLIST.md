@@ -200,7 +200,8 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Speed-up tools (added 20 Dec 2026, PILOT_LESSONS 116-119; Albert 15:41 ET)
 - [ ] PILOT_LESSONS 116 -> stills and a 2-minute sample sent to Albert before any full render (preview)
 - [ ] PILOT_LESSONS 117: a look at the whole film is a draft (`render_video.py ... --draft`, 720p, own folder and cache), never a second 1080p render
-- [ ] PILOT_LESSONS 118: `python3 scripts/precheck.py content/<folder> --stage <script|pictures|render>` PASS before `scripts/review.py launch` (it refuses without the stamp); before the opening review `--stage opening --cut <film>`
+- [ ] PILOT_LESSONS 118: `python3 scripts/precheck.py content/<folder> --stage <script|pictures|render>` PASS before `scripts/review.py launch` (it refuses without the stamp)
+- [ ] Before the opening review: `python3 scripts/precheck.py content/<folder> --stage opening --cut <film>` PASS
 - [ ] PILOT_LESSONS 119: low on disk: `python3 scripts/media_prune.py clean` (dry run) and, when its list is right, `--apply`; only verified-on-Hugging-Face files go
 
 ## Documentary imagery, R18 (added 20 Dec 2026, PILOT_LESSONS 150-156; Albert 16:10 ET)

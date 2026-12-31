@@ -84,6 +84,7 @@ class Ctx:
             if h and rec.get('hash') == h and rec.get('rows'): found.append(rec)
         if not found: raise Left(f'no precheck result for this version on this machine: python3 scripts/precheck.py content/{self.v.name} --stage pictures')
         rec = max(found, key=lambda r: r.get('ts', 0)); rows = dict(rec['rows'])
+        if not rec.get('local') or rec['local'] != precheck.local_sha(self.v): raise Left(f'pictures, voice or review files git does not see changed since precheck {rec["stage"]} ran (or it kept no record of them): run it again')
         bad = [f'{n} {rows.get(n, "not run")}' for n in names if rows.get(n) != 'PASS']
         if bad: raise Left(f'precheck {rec["stage"]} at {rec["head"][:8]}: ' + ', '.join(bad))
         return f'precheck {rec["stage"]}: {", ".join(names)} PASS'
@@ -187,20 +188,22 @@ def box_viewer(c):      # its brief asks for no REAL line: the verdict decides
     f, note = c.review('viewer', real=False); return f'{note} ({f.name})'
 
 
-def box_pictures(c):
-    f, note = c.review('pictures'); return f'{note} ({f.name}), 0 REAL'
-
-
 def box_opening(c):
-    """The review hears the hook: its launch record keeps what the opening was made of, and that must be what is there now."""
+    """The review hears a film: its launch record keeps what THAT film was made of, and that must be what is there now. No rule for the pictures review:
+    nothing records what its stills were made from, so a person ticks it."""
     f, note = c.review('opening')
-    try: was = json.loads((c.v / 'audits/_launch' / (f.stem + '.json')).read_text()).get('film_inputs')
-    except (OSError, ValueError): was = None
-    if not was: raise Left(f'the launch record of {f.name} does not say what the opening was made of: review it again')
-    now = voice_check.opening_inputs(c.v)
-    moved = sorted(k for k in set(was) | set(now) if was.get(k) != now.get(k))
-    if moved: raise Left(f'changed since {f.name} was launched: {", ".join(moved[:4])}')
-    return f'{note} ({f.name}), 0 REAL, hook voice and screens as it heard them'
+    try: rec = json.loads((c.v / 'audits/_launch' / (f.stem + '.json')).read_text())
+    except (OSError, ValueError): rec = {}
+    was = rec.get('film_inputs')
+    if not was: raise Left(f'the launch record of {f.name} does not say what its film was made of: review it again')
+    now = voice_check.input_record(c.v, 'opening')
+    moved = {k for k in set(was) | set(now) if was.get(k) != now.get(k)}
+    hooks, at = voice_check.hook_files(c.v), rec.get('hook_files') or {}
+    moved |= {k for k in (set(hooks) | set(at)) - set(was) - set(now) if hooks.get(k) != at.get(k)}
+    if moved: raise Left(f'changed since the film {f.name} reviewed: {", ".join(sorted(moved)[:4])}')
+    if not voice_check.has_narration(was): raise Left('the film was not made with a voice file of this folder, so nothing shows its voice is current')
+    if rec.get('film_pictures') != voice_check.pictures_sha(c.v): raise Left(f'the pictures are not shown to be the ones in the film {f.name} reviewed (changed since, or not recorded when it was filmed)')
+    return f'{note} ({f.name}), 0 REAL, its film was made of the voice, hook page and pictures as they are now'
 
 
 def box_pre_albert(c):
@@ -212,11 +215,14 @@ def box_pre_albert(c):
     if not text.startswith('# pre_albert opening: PASS'): raise Left(f'the newest record ({f.name}) is not a PASS')
     was = [l for l in text.split('```')[0].splitlines() if l.startswith(('- input ', '- stamp '))]
     if not was: raise Left(f'{f.name} does not say what it judged: run pre_albert.py --opening again')
+    if 'WARN: --offline' in text: raise Left(f'{f.name} was made with --offline: the film was not checked on Hugging Face')
     now = pre_albert.judged(c.v, 'opening')
-    moved = sorted({l.split(': ')[0].split(' ', 2)[2] for l in set(was) ^ set(now)})
+    film = [l for l in was if l.startswith('- input film pictures: ')]
+    moved = sorted({l.split(': ')[0].split(' ', 2)[2] for l in (set(was) - set(film)) ^ set(now)})
+    if film != [f'- input film pictures: {voice_check.pictures_sha(c.v)}']: moved.append('the pictures in the film it judged')
     if moved: raise Left(f'{f.name} judged another version of {", ".join(moved[:4])}: run pre_albert.py --opening again')
     c.committed(f)
-    return f'pre_albert opening PASS (audits/{f.name}), every input it judged unchanged'
+    return f'pre_albert opening PASS (audits/{f.name}), the inputs it recorded are unchanged'
 
 
 def box_contract_voice(c):
@@ -267,7 +273,6 @@ RULES = [(r'Brief written \(brief\.md\)', lambda c: filled(c, 'brief.md')),
          (r'Fresh opening review', box_opening),
          (r'`python3 scripts/pre_albert\.py [^`]*--opening', box_pre_albert),
          (CC + r'--stage voice`', box_contract_voice),
-         (r'Pictures cold review by a fresh agent', box_pictures),
          (CC + r'`( \(on trial\))?: 0 FAIL before the pictures review', box_contract_before_review),
          (r'\(on trial\) ' + CC + r'` again, now with the voice timings', box_contract_timings)]
 
@@ -278,6 +283,7 @@ def judge(ctx, box):
     if box['albert'] or engine.ALBERT.search(text): return False, "Albert's box: only approve.py writes it"
     if '(asked' in text: return False, 'it has been put to Albert'
     if '(no check' in text: return False, 'marked "(no check)"'
+    if re.search(r'\bnot (ticked|done)\b', text, re.I): return False, 'a person left it open on purpose'
     fn = next((f for rx, f in RULES if re.match(rx, text)), None) or box_lesson(text)
     if fn is None: return False, 'no machine-readable check'
     try:

@@ -45,6 +45,15 @@ def video_hash(folder):
     return hashlib.sha256('\n'.join(sorted(rows)).encode()).hexdigest()[:24]
 
 
+def local_sha(folder):
+    """sha256 over what a check reads and video_hash does not: every untracked file of the video folder (git-ignored pictures and voice too), audits/ and media.json. '' when not in git."""
+    folder = pathlib.Path(folder).resolve(); rel = str(folder.relative_to(ROOT))
+    other, tracked = git('ls-files', '-z', '-o', '--', rel), git('ls-files', '-z', '--', f'{rel}/audits', f'{rel}/media.json')
+    if other.returncode or tracked.returncode: return ''
+    rows = [f'{p} {file_sha(ROOT / p)}' for p in sorted(set((other.stdout + tracked.stdout).split('\0')) - {''}) if '__pycache__' not in p and '/audits/_launch/' not in p]
+    return hashlib.sha256('\n'.join(rows).encode()).hexdigest()[:24]
+
+
 def stamp_path(folder, stage): return STAMP_DIR() / f'{pathlib.Path(folder).name}.{stage}.json'
 
 
@@ -84,7 +93,11 @@ def stamp_ok(folder, kind, cut=None):
         if not f.exists(): continue
         try: s = json.loads(f.read_text())
         except ValueError: continue
-        if s.get('result') == 'PASS' and h and s.get('hash') == h and (st != 'opening' or cut is None or s.get('cut_sha') == file_sha(cut)): return True, f"precheck {st} PASS at {s.get('head', '')[:8]} ({s.get('when', '')})"
+        if s.get('result') == 'PASS' and h and s.get('hash') == h and (st != 'opening' or cut is None or s.get('cut_sha') == file_sha(cut)):
+            if st == 'opening' and cut is not None:      # the version hash cannot see the voice (git ignores it): ask the film's own record
+                said, detail = made_from(pathlib.Path(folder), {'cut': pathlib.Path(cut)})
+                if said != 'PASS': return False, f'this cut is not of the files as they are now: {detail}'
+            return True, f"precheck {st} PASS at {s.get('head', '')[:8]} ({s.get('when', '')})"
     cmd = f'python3 scripts/precheck.py content/{pathlib.Path(folder).name} --stage {need}' + (f' --cut {cut or "WORK/opening-test.mp4"}' if need == 'opening' else '')
     later = '' if need == 'opening' else ' or later'
     return False, f'no precheck PASS for this video as committed now{" and this cut" if need == "opening" else ""} (stage {need}{later}; a change to the script, pictures or ledger needs a new one, and the files must be committed first). Run: {cmd}'
@@ -178,28 +191,57 @@ def has(v, rel): return (pathlib.Path(v) / rel).exists()
 TOKEN = re.compile(r'<[^<>\n`]{1,200}>')
 STRUCTURE_FIELDS = ('type', 'blueprint', 'blueprint_version', 'hook_type', 'order', 'chapters', 'ending_type', 'title_formula', 'minutes', 'planned_change')      # twist_pct: the codebook says blank if none
 COMPLETE_FROM = '2026-12-29'      # videos from here are held to the template's sections and fields; older ones were written before them
-MARKS = re.compile(r'<TODO[^<>\n]*>?|\bTODO\b|\bTBC\b')
+MARKS = re.compile(r'<TODO[^<>\n]*>?|\bTODO\b|\bTBC\b|\bTBD\b')
 # (file, the start of a heading or bold label that must be there, with text under it); matched without numbering and case
 NEEDED = {'brief.md': ('type and blueprint', 'format', 'the one question', 'the person the story is told through', 'viewer', 'after watching', 'why now', 'original angle', 'our own data',
                        'our own analysis', 'two ', 'realistic ai footage', 'budget'),
           'outline.md': ('type and structure', 'promise', 'opening', 'chapter', 'the person the story', 'money, plans', 'ending')}
 
 
-def missing(name, lines):
-    """-> the needed headings (outline) or bold labels (brief) that are absent or have nothing after them."""
+def _hintless(text):
+    """A field's text without bracketed hints, "<...>" and spare spaces."""
+    text = TOKEN.sub(' ', text)
+    while True:
+        cut = re.sub(r'\([^()]*\)', ' ', text)
+        if cut == text: return ' '.join(text.split())
+        text = cut
+
+
+def missing(name, lines, tpl=()):
+    """-> the needed headings (outline) or bold labels (brief) that are absent or hold nothing of the writer's: the template's own lines and hints, a
+    bracketed note, a sub-heading, list numbers and punctuation are not an answer."""
     head = re.compile(r'##\s+(?:\d+[a-z]?\.\s*)?(.*)') if name == 'outline.md' else re.compile(r'(?:- )?\*\*(.+?)\*\*(.*)')
     stop = re.compile(r'##\s') if name == 'outline.md' else re.compile(r'##\s|(?:- )?\*\*')
+    boiler = {l.strip() for l in tpl if l.strip()}
+    hints = {m.group(1).strip().lower(): _hintless(m.group(2)) for m in map(head.match, tpl) if m and name == 'brief.md'}
     held = {}
     for i, line in enumerate(lines):
         m = head.match(line)
         if not m: continue
+        label = m.group(1).strip().lower()
         body = [m.group(2)] if name == 'brief.md' else []
         for nxt in lines[i + 1:]:
             if stop.match(nxt): break
-            body.append(nxt)
-        held.setdefault(m.group(1).strip().lower(), []).append(bool(re.sub(r'[\s|:.\-#*]', '', ''.join(body))))
+            if nxt.strip() not in boiler and not nxt.lstrip().startswith('#'): body.append(nxt)
+        text = _hintless(' '.join(body))
+        text = ''.join(re.sub(r'(?<!\S)\d+[.)](?!\S)', ' ', text).split())
+        hint = ''.join(next((h for l, h in hints.items() if l[:12] == label[:12]), '').split())
+        if hint: text = text.replace(hint, '')
+        held.setdefault(label, []).append(bool(re.search(r'[^\W_]', text)))
     has = lambda k, w: k.startswith(w) or (name == 'outline.md' and re.search(r'\b' + re.escape(w), k))      # "6. Payoff and ending" holds the ending
     return [w for w in NEEDED[name] if not any(has(k, w) and any(v) for k, v in held.items())]
+
+
+def no_questions(folder):
+    """-> why brief.md lacks the viewer's three questions, or None: contract_check's own reading of them (three different lines of 20 letters or more)."""
+    if str(QA) not in sys.path: sys.path.insert(0, str(QA))
+    said = []
+    try:
+        import contract_check
+        contract_check.check_value(pathlib.Path(folder), lambda level, msg: said.append((level, msg)), 'render')
+    except Exception as e:
+        if not said: return f'the viewer questions could not be read ({type(e).__name__})'
+    return next((m for level, m in said if level != 'PASS' and m.startswith('VALUE: brief.md needs')), None)
 DOCS = ('brief.md', 'outline.md', 'metadata.json')
 
 
@@ -217,7 +259,8 @@ def unfilled(folder, name):
     if name == 'metadata.json':
         try: m = json.loads(text); s = m.get('structure') or {}
         except (ValueError, AttributeError): return [f'{name}: it is not valid JSON']
-        empty = [k for k in ('title',) if not m.get(k)] + [f'structure.{k}' for k in STRUCTURE_FIELDS if s.get(k) in (None, '')]
+        blank = lambda x: x is None or not str(x).strip()
+        empty = [k for k in ('title',) if blank(m.get(k))] + [f'structure.{k}' for k in STRUCTURE_FIELDS if blank(s.get(k))]
         def where(k): return next((i for i, l in enumerate(lines, 1) if f'"{k.split(".")[-1]}"' in l), 1)
         out = [f'{name} line {where(k)}: "{k}" is empty' for k in empty]
         for i, l in enumerate(lines, 1):      # only the template's "<...>" or a whole value "<words>": a description may say "from <10 to >5" or link <https://...>
@@ -237,8 +280,12 @@ def unfilled(folder, name):
             out.append(f'{name} line {i}: still the template\'s line, not filled in ("{line.strip()[:50]}")')
         elif name == 'brief.md' and re.match(r'- \*\*[^*]+:\*\*\s*$', line) and not nxt.strip(): out.append(f'{name} line {i}: empty field {line.strip()[:50]}')
     if not text.strip(): return [f'{name} line 1: the file is empty']
+    out += [f'{name} line {i}: the title is empty' for i, l in enumerate(lines, 1) if name == 'brief.md' and re.match(r'#\s*Brief:?\s*$', l)]
     day = re.match(r'\d{4}-\d{2}-\d{2}', pathlib.Path(folder).resolve().name)
-    if not day or day.group(0) >= COMPLETE_FROM: out += [f'{name} line -: missing or empty "{w.strip()}"' for w in missing(name, lines)]
+    if not day or day.group(0) >= COMPLETE_FROM:
+        out += [f'{name} line -: missing or empty "{w.strip()}"' for w in missing(name, lines, tpl)]
+        why = no_questions(folder) if name == 'brief.md' else None
+        if why: out.append(f'{name} line {next((i for i, l in enumerate(lines, 1) if "After watching" in l), "-")}: the three viewer questions are not filled in')
     return out
 
 
@@ -259,6 +306,7 @@ def made_from(v, ctx):
     except (OSError, ValueError): return 'FAIL', f'no {cut.name}.inputs.json: film the opening with render_video.py --opening'
     if rec.get('mode') != 'opening' or rec.get('film_sha256') != voice_check.sha256(cut): return 'FAIL', 'the record is not of this opening film: film it again'
     was, now = rec.get('inputs') or {}, voice_check.input_record(v, 'opening')
+    if not voice_check.has_narration(now): return 'FAIL', 'voice/hook_mix.wav (or hook.wav) is not in the video folder, so nothing shows the film has the current voice'
     moved = sorted(n for n in set(was) | set(now) if was.get(n) != now.get(n))
     if moved or not now: return 'FAIL', f'changed since the cut was filmed: {", ".join(moved[:4]) or "no input files found"}: film it again'
     return 'PASS', f'made from the current {len(now)} input files'
@@ -291,7 +339,8 @@ def opening_checks(v, ctx):
     ok = bool(ctx.get('cut')) and ctx['cut'].is_file()
     why = 'no opening film: --cut WORK/opening-test.mp4 (render_video.py --opening makes it)'
     def need(fn): return fn if ok else (lambda v_, c: ('FAIL', why))
-    return [(n, fn, True, '') for n, fn in (('opening_check', need(opening_cut)), ('made_from', need(made_from)), ('hook text_fit', need(hook_text_fit)),
+    text = checks(v, 'script')      # everything the script stage runs: the reviewer reads the same text files, and none of it needs the voice or the pictures
+    return text + [(n, fn, True, '') for n, fn in (('opening_check', need(opening_cut)), ('made_from', need(made_from)), ('hook text_fit', need(hook_text_fit)),
                                            ('contract voice', contract('voice')), ('screens reviewed', screens_reviewed),
                                            *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet'])) for n in ('archive_sources', 'ai_disclosure')])]
 
@@ -367,6 +416,7 @@ def main(a):
         import datetime; sys.path.insert(0, str(ROOT / 'scripts')); import clock
         rec = dict(video=v.name, stage=stage, result='FAIL' if fails else 'PASS', hash=h, head=git('rev-parse', 'HEAD').stdout.strip(), when=clock.stamp(), ts=time.time(), rows=[[n, s] for n, s, *_ in rows])
         if stage == 'opening': rec['cut_sha'] = file_sha(cut)
+        rec['local'] = local_sha(v)
         f = last_path(v, stage); f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(dict(rec, fails=len(fails), total=len(rows)), indent=1))
     if not fails:

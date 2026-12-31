@@ -419,7 +419,7 @@ def launch(kind, folder, args):
                head=head_sha(), precheck=pre, tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
                frames=frames)
     if kind == 'opening':
-        import voice_check; rec['film_inputs'] = voice_check.opening_inputs(folder)      # status_sync: a hook voiced again after this review is seen
+        import voice_check; rec.update(voice_check.film_facts(folder, args.get('cut')))      # status_sync: the review is of this film; a hook voiced again after it is seen
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))
     print(brief(rec, folder))
