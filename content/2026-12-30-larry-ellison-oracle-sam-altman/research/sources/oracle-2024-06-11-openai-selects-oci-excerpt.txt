@@ -1,0 +1,8 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform", 11 Jun 2024
+URL: https://www.oracle.com/news/announcement/openai-selects-oracle-cloud-infrastructure-to-extend-microsoft-azure-ai-platform-2024-06-11/
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Oracle, Microsoft, and OpenAl are partnering to extend the Microsoft Azure Al platform to Oracle Cloud Infrastructure (OCI) to provide additional capacity for OpenAl.
+[...]
+“We are delighted to be working with Microsoft and Oracle. OCI will extend Azure’s platform and enable OpenAI to continue to scale,” said Sam Altman, Chief Executive Officer, OpenAI.
+“The race to build the world’s greatest large language model is on, and it is fueling unlimited demand for Oracle’s Gen2 AI infrastructure,” said Larry Ellison, Oracle Chairman and CTO. “Leaders like OpenAI are choosing OCI because it is the world’s fastest and most cost-effective AI infrastructure.”

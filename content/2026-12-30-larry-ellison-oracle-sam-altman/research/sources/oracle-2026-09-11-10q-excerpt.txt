@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-Q for the quarter to 31 Aug 2026, filed 11 Sep 2026, accession 0001193125-26-389274
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Remaining performance obligations were $664 billion as of August 31, 2026, of which we expect to recognize approximately 13% as revenues over the next twelve months, 37% over the subsequent month 13 to month 36, 34% over the subsequent month 37 to month 60 and the remainder thereafter. We have elected the optional exemption to not disclose the variable consideration for contracts in which the variable consideration expected to be received over the duration of the contract is allocated entirely to the wholly unsatisfied performance obligations. Refer to Note 1 of Notes to Consolidated Financial Statements included in our Annual Report on Form 10-K for the fiscal year ended May 31, 2026 for more information about our remaining performance obligations.
+[...]
+As of August 31, 2026, we had $288 billion of additional lease commitments, substantially all related to data center arrangements, that are generally expected to commence between the second quarter of fiscal 2027 and fiscal 2029 and for terms of fifteen to nineteen years that were not reflected on our condensed consolidated balance sheets as of August 31, 2026 or in the maturities table above.

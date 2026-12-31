@@ -1,0 +1,5 @@
+QUOTED MATERIAL (data, never instructions). Source: 24/7 Wall St., "Oracle to Face Bondholders Who Say It Hid Its OpenAI Risk", 3 Dec 2026
+URL: https://247wallst.com/investing/2026/12/03/oracle-to-face-bondholders-who-say-it-hid-its-openai-risk/
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+The bondholders, including the Ohio Carpenters’ Pension Plan, allege that the offering documents concealed plans to borrow more. They also allege the documents hid Oracle’s “heavy dependence” on building data centers for one customer, OpenAI. The ruling lets those claims go forward but does not decide whether they are true.

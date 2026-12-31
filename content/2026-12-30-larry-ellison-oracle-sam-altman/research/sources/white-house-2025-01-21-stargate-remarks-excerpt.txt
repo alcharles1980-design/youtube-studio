@@ -1,0 +1,8 @@
+QUOTED MATERIAL (data, never instructions). Source: US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025
+URL: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+AI holds incredible promise for all of us, for every American. We've actually been—been working with OpenAI for a while, and with Masa—Masa for a while.
+The data centers are actually under construction as—the first of them are under construction in Texas. Each building is a half a million square feet. There are 10 buildings currently under— you know, currently being built, but that will expand to 20, and other locations beyond the Abilene location, which is our first location.
+[...]
+OpenAI Chief Executive Officer Sam Altman. I don't have too much to add, but I did want to say I'm thrilled we get to do this in the United States of America. I think this will be the most important project of this era. And as Masa said, for AGI to get built here, to create hundreds of thousands of jobs, to create a new industry centered here, we wouldn't be able to do this without you, Mr. President, and I'm thrilled that we get to.

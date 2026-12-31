@@ -1,0 +1,48 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, "Oracle Board Appoints Larry Ellison Executive Chairman and CTO", 18 Sep 2014 (Form 8-K filed 23 Sep 2014, accession 0001193125-14-350215, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312514350215/d793532dex991.htm
+Retrieved: 2026-12-30. Full text as converted from the page.
+----
+
+EX-99.1
+2
+d793532dex991.htm
+EX-99.1
+Prepared by R.R. Donnelley Financial -- EX-99.1
+Exhibit 99.1
+For Immediate Release
+Contact: Ken Bond Deborah Hellinger
+Oracle Investor Relations Oracle Corporate Communications
+1.650.607.0349 1.212.508.7935
+ken.bond@oracle.com deborah.hellinger@oracle.com
+ORACLE BOARD APPOINTS LARRY ELLISON EXECUTIVE CHAIRMAN AND CTO
+Safra Catz and Mark Hurd Appointed CEO
+REDWOOD SHORES, Calif., September 18, 2014 — The Oracle Board of Directors today announced that it has elected Larry Ellison to the position of Executive Chairman of Oracle’s Board and
+appointed him the company’s Chief Technology Officer. Jeff Henley, who has served as Oracle’s Chairman for the last 10 years, was appointed Oracle’s Vice Chairman of the Board.
+The Oracle Board also promoted both Safra Catz and Mark Hurd to the position of CEO, Oracle Corporation. All manufacturing, finance, and
+legal functions will continue to report to Oracle CEO, Safra Catz. All sales, service and vertical industry global business units will continue to report to Oracle CEO, Mark Hurd. All software and hardware engineering functions will continue to
+report to Oracle Chairman and CTO, Larry Ellison.
+“Safra and Mark will now report to the Oracle Board rather than to
+me,” said Larry Ellison. “All the other reporting relationships will remain unchanged. The three of us have been working well together for the last several years, and we plan to continue working together for the foreseeable future. Keeping
+this management team in place has always been a top priority of mine.”
+“Larry has made it very clear that he wants
+to keep working full time and focus his energy on product engineering, technology development and strategy,” said the Oracle Board’s Presiding Director, Dr. Michael Boskin. “Safra and Mark are exceptional executives who have
+repeatedly demonstrated their ability to lead, manage and grow the company. The Directors are thrilled that the best senior executive team in the industry will continue to move the company forward into a bright future.”
+About Oracle
+Oracle engineers hardware
+and software to work together in the cloud and in your data center. For more information about Oracle (NYSE: ORCL), visit www.oracle.com or contact Investor Relations at investor_us@oracle.com or (650) 506-4073.
+# # #
+Trademarks
+Oracle and Java are registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.
+“Safe Harbor” Statement: Statements in this press release relating to Oracle’s future plans, expectations, beliefs, intentions and prospects, are “forward-looking
+statements” and are subject to material risks and uncertainties. Many factors could affect our current expectations and our actual results, and could cause actual results to differ materially. We presently consider the following to be among the
+important factors that could cause actual results to differ materially from expectations: (1) Economic, geopolitical and market conditions, including the continued slow economic recovery in the U.S. and other parts of the world, can adversely
+affect our business, results of operations and financial condition, including our revenue growth and profitability, which in turn could adversely affect our stock price. (2) We may fail to achieve our financial forecasts due to such factors as
+delays or size reductions in transactions, fewer large transactions in a particular quarter, unanticipated fluctuations in currency exchange rates, delays in delivery of new products or releases or a decline in our renewal rates for support
+contracts. (3) Our cloud computing strategy, including our Oracle Cloud Software-as-a-Service, Platform-as-a-Service, Infrastructure-as-a-Service and our new Database as a Service offerings, may not be successful. (4) We have an active
+acquisition program and our acquisitions may not be successful, may involve unanticipated costs or other integration issues or may disrupt our existing operations. (5) Our international sales and operations subject us to additional risks that
+can adversely affect our operating results, including risks relating to foreign currency gains and losses. (6) If the security measures for our software, hardware, services or Oracle Cloud offerings are compromised or if such offerings contain
+significant coding, manufacturing or configuration errors, we may experience reputational harm, legal claims and financial exposure. (7) If we are unable to develop new or sufficiently differentiated products and services, or to enhance and
+improve our products and support services in a timely manner or to position and/or price our products and services to meet market demand, customers may not buy new software licenses, cloud software subscriptions or hardware systems products or
+purchase or renew support contracts. A detailed discussion of these factors and other risks that affect our business is contained in our SEC filings, including our most recent reports on Form 10-K and Form 10-Q, particularly under the heading
+“Risk Factors.” Copies of these filings are available online from the SEC or by contacting Oracle Corporation’s Investor Relations Department at (650) 506-4073 or by clicking on SEC Filings on Oracle’s Investor Relations
+website at http://www.oracle.com/investor. All information set forth in this press release is current as of September 18, 2014. Oracle undertakes no duty to update any statement in light of new information or future events.

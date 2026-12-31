@@ -1,0 +1,5 @@
+QUOTED MATERIAL (data, never instructions). Source: Tom's Hardware, "Elon Musk and Larry Ellison begged Nvidia CEO Jensen Huang for AI GPUs at dinner", 14 Sep 2024
+URL: https://www.tomshardware.com/tech-industry/elon-musk-and-oracle-founder-begged-nvidia-ceo-jensen-huang-for-ai-gpus-at-dinner
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+During the company's latest earnings call, Oracle founder Larry Ellison admitted (via Barron’s) that he had to beg Nvidia CEO Jensen Huang to supply his company with its latest GPUs. “In Nobu Palo Alto, I went to dinner with Elon Musk, Jensen Huang, and I would describe the dinner as me and Elon begging Jensen for GPUs. Please take our money; no, take more of it. You’re not taking enough of it; we need you to take more of our money, please,” Ellison said during the call. “It went okay; it worked.”

@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: Insurance Journal (Reuters), "Oracle Sued by Bondholders Over Losses Tied to AI Buildout", 15 Jan 2026
+URL: https://www.insurancejournal.com/news/national/2026/01/15/854381.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+The proposed class action was filed in a New York state court in Manhattan on behalf of investors who said they bought $18 billion of senior notes and bonds that Oracle issued on September 25, shortly after the software and cloud computing company signed a $300 billion, five-year contract to supply Sam Altman’s OpenAI with computing power.
+[...]
+Oracle declined to comment. Lawyers for the bondholders did not immediately respond to requests for comment.

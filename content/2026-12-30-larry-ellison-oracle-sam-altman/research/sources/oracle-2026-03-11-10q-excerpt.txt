@@ -1,0 +1,5 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-Q for the quarter to 28 Feb 2026, filed 11 Mar 2026, accession 0001193125-26-101045
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+As of February 28, 2026, we had $261 billion of additional lease commitments, substantially all related to data center arrangements, that are generally expected to commence between the fourth quarter of fiscal 2026 and fiscal 2028 and for terms of fifteen to nineteen years that were not reflected on our condensed consolidated balance sheets as

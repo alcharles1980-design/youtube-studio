@@ -1,0 +1,11 @@
+{
+  "file": "edgar_ORCL.csv",
+  "source": "SEC EDGAR company facts: Oracle Corporation (CIK 1341439)",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+  "retrieved_utc": "2026-12-31T04:07:18Z",
+  "rows": 121,
+  "sha256": "58504b1dfcd145514956150728b020baf7e372a689ec10dcc3ba11934ff40cdd",
+  "tool": "pipeline/facts/facts.py v1",
+  "licence": "Public filing content: free to access and reuse (SEC webmaster FAQ, read 14 Dec 2026)",
+  "may_show_on_screen": "yes, with the filing named"
+}

@@ -1,0 +1,92 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+URL: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+In 1970, International Business Machines Corporation ("IBM") published a
+proposed theoretical model for a relational DBMS.  The comparative advantage of
+a relational DBMS is that users need not know how or where their data is stored
+in the computer.  To access data, users simply specify what data they desire,
+not how to retrieve it.  Relational systems navigate automatically to the data,
+making database information readily accessible by users of all experience
+levels.  Regardless of how the data is actually stored in the computer memory,
+the results of database queries are always presented to users in familiar,
+two-dimensional tables of rows and columns of data.  Relational DBMSs therefore
+have been widely used for management information and decision-support systems
+which require flexible access to data.  Because they facilitate applications
+development and maintenance, relational DBMSs also have become widely used in
+mid-range and low-end transaction processing environments.  As their
+performance and
+
+[...]
+
+In 1976, IBM published the specifications for a simple, English-like command
+language called SQL (pronounced "sequel"), with which users define, retrieve,
+manipulate, and control data stored in a relational DBMS.  In 1977, the Company
+was formed to develop a relational DBMS using IBM's published specifications
+for the SQL language.  Two years later, in June 1979, the Company introduced
+the ORACLE relational DBMS, the first commercially available relational DBMS.
+IBM's first relational product, SQL/DS, was released in February 1982.  In
+1985,  IBM announced DB2, its second relational DBMS product, and its second
+product to implement SQL.  SQL has become the industry standard command
+language for relational DBMS products.  In October 1986, the American National
+Standards Institute ("ANSI") approved a standard definition for the SQL command
+language, which was also adopted by the International Standards Organization
+("ISO").  The SQL standard was updated with additional capabilities in 1989,
+and a second enhanced standard ("SQL2") was finalized in 1992.
+
+[...]
+
+On February 1, 1993, all parties entered into agreements to settle the class
+action and derivative lawsuits.  The class agreement provided for payment by
+the Company of $23.25 million in five installments to a custodial account for
+disbursement upon order of the Court.  As of May 31, 1994, all installment
+payments had been made.  The derivative agreement provided for payment by the
+Company of up to $750,000 in attorney's fees if so ordered by the Court.
+
+[...]
+
+Mr. Ellison, 49, is one of the Company's founders and has been President and
+Chief Executive Officer of the Company since May 1977.  He served as Chairman
+of the Board from April 1990 to September 1992. Prior to 1977, Mr. Ellison
+served as Vice President of Systems Development at Omex Corporation, a
+manufacturer of laser recording devices for image processing, and in various
+technical positions at Ampex Corporation, Advanced Research Division, an
+electronics manufacturer, and Amdahl Corporation, an IBM-compatible computer
+manufacturer.   Mr. Ellison is also a director of NeXT Computer, Inc., a
+computer software company.
+
+[...]
+
+The Company's Common Stock has been traded in the over-the-counter market and
+the NASDAQ National Market System since the Company's initial public offering
+in 1986. According to records of the Company's transfer agent, the Company had
+approximately 3,300 stockholders of record as of May 31, 1994.  Because many of
+such shares are held by brokers and other institutions on behalf of
+stockholders, the Company is unable to estimate the total number of
+stockholders represented by these record holders.  The following table sets
+forth the low and high sale price of the Company's Common Stock in each of the
+Company's last eight fiscal quarters.
+
+[...]
+
+<TABLE>
+<CAPTION>
+                                                                 Year Ended May 31,
+                                                                 ------------------
+                                               1994         1993         1992        1991         1990
+                                               ----         ----         ----        ----         ----
+                                                       (in thousands, except per share data)
+<S>                                       <C>           <C>         <C>          <C>            <C>
+Revenues                                  $2,001,147    $1,502,768  $1,178,496   $1,027,949     $916,390
+Operating income                             419,953       216,979     113,663       17,907      135,341
+Net income (loss)                            283,720        98,256      61,510     (12,401)       80,877
+Earnings (loss) per share                        .96           .34         .22         (.05)         .30
+Total assets                               1,594,984     1,184,020     955,572      857,640      764,198
+Short-term debt                                6,898        10,684      16,512      180,065       42,501
+Long-term debt                                82,845        86,380      95,935       17,991       89,129
+Stockholders' equity                         740,553       528,039     435,034      344,685      336,813
+</TABLE>
+
+[...]
+
+ 4.08 (11)       Subordinated Note by and between Oracle Corporation and Nippon Steel U.S.A., dated December 9, 1991.

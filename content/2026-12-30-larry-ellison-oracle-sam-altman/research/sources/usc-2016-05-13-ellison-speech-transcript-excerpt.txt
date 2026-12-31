@@ -1,0 +1,21 @@
+QUOTED MATERIAL (data, never instructions). Source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+URL: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+I was 21 years old when I dropped out of college, packed everything I owned – jeans, t-shirts, leather jacket, guitar – into my car, and drove from Chicago to Berkeley, California. I guess one small part of that University of Southern California dream was mine after all, the California part. Berkeley in the 1960s was at the center of everything: the anti-war movement, the free speech movement, the human rights movement.
+[...]
+My wife said this was the single stupidest idea she had ever heard in her entire life. She accused me of being irresponsible, and she told me I lacked ambition. She kicked me out, and then she divorced me. This was a pivotal moment in my life.
+[...]
+My goal was to create the perfect job for me, a job I truly loved. I never expected the company to grow beyond 50 people. So maybe I really did lack ambition or vision back then. I don’t know.
+[...]
+Well, at first we did exactly what we set out to do, hire the most talented software engineers in Silicon Valley. We assembled an all-star team of gifted programmers who were among the best in the world at what they did. That team plus one crazy idea gave birth to a giant company. I call it a crazy idea because at the time everyone told me it was a crazy idea.
+The idea was to build the world’s first relational database. Several theoretical papers about relational databases had already been published and IBM was building a prototype in their research labs. But back then, the collective wisdom of computer experts was that while relational databases could be built, they would never be fast enough to be useful. I thought all those so-called computer experts were wrong.
+And when you start telling people that all the experts are wrong, at first they call you arrogant and then they say you’re crazy. So remember this, graduates: When people start telling you that you’re crazy, you just might be on to the most important innovation in your life. Of course, the other possibility is you’re crazy.
+[...]
+I attempted to create an environment that I could completely control. Instead I was running a company with thousands and thousands of people that was growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane. Then we went public.
+[...]
+Staring unblinkingly into my eyes, Steve said, “Larry, this is why it’s so important that I’m your friend. You don’t need any more money.” I said, “Yeah, I know, I know.” Then I said, “But we don’t have to keep it. We could give it all away.” I was whining. Steve just shook his head and said, “I’m not doing this for the money. I don’t want to get paid. If I do this, I need to do this standing on the moral high ground.”
+[...]
+The lesson here is very clear to me. Steve was right. After a certain point, it can’t be about the money. After a certain point, you can’t spend it no matter how hard you try. I know. I’ve tried hard, but it’s impossible. In the end, the only practical option is to give nearly all of it away.
+[...]
+That’s exactly how I feel about my years in Silicon Valley, an interesting, challenging, all-consuming adventure. Like any ongoing adventure, I have no idea how it ends, but I know it will, for me, and a long, long time from now, for all of you.

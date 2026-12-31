@@ -1,0 +1,5 @@
+QUOTED MATERIAL (data, never instructions). Source: OpenAI, "A business that scales with the value of intelligence", January 2026
+URL: https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Looking back on the past three years, our ability to serve customers—as measured by revenue—directly tracks available compute: Compute grew 3X year over year or 9.5X from 2023 to 2025: 0.2 GW in 2023, 0.6 GW in 2024, and ~1.9 GW in 2025. While revenue followed the same curve growing 3X year over year, or 10X from 2023 to 2025: $2B ARR in 2023, $6B in 2024, and $20B+ in 2025. This is never-before-seen growth at such scale. And we firmly believe that more compute in these periods would have led to faster customer adoption and monetization.

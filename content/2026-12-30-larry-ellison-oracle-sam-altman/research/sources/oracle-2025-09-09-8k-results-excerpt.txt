@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, results release for the quarter to 31 Aug 2025, 9 Sep 2025 (Form 8-K, accession 0001193125-25-199175, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312525199175/orcl-ex99_1.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+•Q1 Remaining Performance Obligations $455 billion, up 359% in both USD and constant currency
+[...]
+“We signed four multi-billion-dollar contracts with three different customers in Q1,” said Oracle CEO, Safra Catz. “This resulted in RPO contract backlog increasing 359% to $455 billion. It was an astonishing quarter—and demand for Oracle Cloud Infrastructure continues to build. Over the next few months, we expect to sign-up several additional multi-billion-dollar customers and RPO is likely to exceed half-a-trillion dollars. The scale of our recent RPO growth enables us to make a large upward revision to the Cloud Infrastructure portion of Oracle’s overall financial plan which we will be presenting in detail next month at the Financial Analyst Meeting. As a bit of a preview, we expect Oracle Cloud Infrastructure revenue to grow 77% to $18 billion this fiscal year—and then increase to $32 billion, $73 billion, $114 billion, and $144 billion over the subsequent four years. Most of the revenue in this 5-year forecast is already booked in our reported RPO. Oracle is off to a brilliant start to FY26.”

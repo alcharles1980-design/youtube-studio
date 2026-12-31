@@ -1,0 +1,11 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2025, filed 11 Dec 2025, accession 0001193125-25-315925
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Notes payable and other borrowings, current $ 8,091 $ 7,271
+[...]
+Notes payable and other borrowings, non-current 99,984 85,297
+[...]
+As of November 30, 2025, we had $248 billion of additional lease commitments, substantially all related to data centers and cloud capacity arrangements, that are generally expected to commence between the third quarter of fiscal 2026 and fiscal 2028 and for terms of fifteen to nineteen years that were not reflected on our condensed consolidated balance sheets as of November 30, 2025.
+[...]
+Remaining performance obligations were $523.3 billion and $97.3 billion as of November 30, 2025 and 2024, respectively. The increase in remaining performance obligations as of November 30, 2025 in comparison to November 30, 2024 was primarily attributable to certain significant cloud contracts that were entered into during the period. For more information about our remaining performance obligations, see Note 1 of Notes to Condensed Consolidated Financial Statements included elsewhere in this Quarterly Report.

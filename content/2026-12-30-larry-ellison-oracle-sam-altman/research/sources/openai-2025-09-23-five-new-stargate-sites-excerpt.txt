@@ -1,0 +1,5 @@
+QUOTED MATERIAL (data, never instructions). Source: OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites", 23 Sep 2025
+URL: https://openai.com/index/five-new-stargate-sites/
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+In July, OpenAI and Oracle entered an agreement to develop up to 4.5 gigawatts of additional Stargate capacity. This represents a partnership that exceeds $300 billion between the two companies over the next five years. The three new sites—located in Shackelford County, Texas; Doña Ana County, New Mexico; and a site in the Midwest, which we expect to announce soon; combined with an additional potential expansion of 600 megawatts near the flagship Stargate site in Abilene, Texas—can deliver over 5.5 gigawatts of capacity. Together, these sites are expected to create over 25,000 onsite jobs, and tens of thousands of additional jobs across the U.S. We remain in the process of evaluating additional sites.

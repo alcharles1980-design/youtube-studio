@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: CRN Asia, "Oracle Q1 earnings: Ellison says AI inferencing fuels company's monster pipeline", September 2025 (report of the 9 Sep 2025 call)
+URL: https://www.crnasia.com/news-network/2025/oracle-q1-earnings-ellison-says-ai-inferencing-fuels-company
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+‘People are running out of inferencing capacity,’ Oracle CTO and co-founder Larry Ellison said.
+[...]
+“People are running out of inferencing capacity,” Ellison said on the call. “In the end, all this money we’re spending on (AI model) training is going to have to be translated into products that are sold, which is all inferencing. And the inferencing market, again, is much larger than the training market.”

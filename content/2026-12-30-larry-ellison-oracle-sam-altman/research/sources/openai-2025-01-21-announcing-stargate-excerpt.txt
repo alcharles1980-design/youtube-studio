@@ -1,0 +1,6 @@
+QUOTED MATERIAL (data, never instructions). Source: OpenAI and SoftBank, "Announcing The Stargate Project", 21 Jan 2025
+URL: https://openai.com/index/announcing-the-stargate-project/
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+The Stargate Project is a new company which intends to invest $500 billion over the next four years building new AI infrastructure for OpenAI in the United States. We will begin deploying $100 billion immediately. This infrastructure will secure American leadership in AI, create hundreds of thousands of American jobs, and generate massive economic benefit for the entire world. This project will not only support the re-industrialization of the United States but also provide a strategic capability to protect the national security of America and its allies.
+The initial equity funders in Stargate are SoftBank, OpenAI, Oracle, and MGX. SoftBank and OpenAI are the lead partners for Stargate, with SoftBank having financial responsibility and OpenAI having operational responsibility. Masayoshi Son will be the chairman.

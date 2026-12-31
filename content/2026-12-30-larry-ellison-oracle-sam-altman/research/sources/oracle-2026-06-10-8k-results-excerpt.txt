@@ -1,0 +1,5 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, results release for the year to 31 May 2026, 10 Jun 2026 (Form 8-K, accession 0001193125-26-265848, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-ex99_1.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Oracle’s capital investment program supports the pursuit of unprecedented opportunities in AI Cloud Infrastructure as described at our most recent Financial Analyst Meeting. In fiscal year 2026, Oracle raised $43 billion in debt financing and $5 billion in equity financing. In fiscal year 2027, Oracle expects to raise approximately $40 billion through a combination of debt and equity financing including its previously announced $20 billion at-the-market equity issuance. Oracle does not expect to issue additional debt in calendar year 2026.

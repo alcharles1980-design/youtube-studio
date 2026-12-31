@@ -1,0 +1,118 @@
+QUOTED MATERIAL (data, never instructions). Source: Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007
+URL: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Ken Jacobs: I was there early. I joined in 1981 as employee #18 and numbers 2 through 17
+have left so when Larry leaves, the place is mine. The board doesn’t know that though.
+Actually I know a lot of the initial stories, although I wasn’t there at the time. Certainly what had
+happened was that they were inspired by the IBM paper on SQL, made contact with the System
+R team at IBM and set out to build an SQL implementation. This was after the founding of what
+became Oracle as a consulting business. They wanted to become a product business, saw the
+opportunity to go into database, saw the potential of relational, and the importance of being IBM
+compatible. The company had some extra funding from a consulting project that they had
+completed early and under budget. And so they built their first database product. Their
+background had been in large scale memory devices. Larry Ellison had been working on a
+terabit memory project for Ampex. And the idea of a large memory was quite different then. But
+they had worked as well on a CIA project called “Oracle” and they asked if they could use the
+name for the product and subsequently changed the name of the company.
+
+[...]
+
+Jacobs:        And RDS became Informix, I think, Relational Data Systems. We were RSI until
+about 1983 or so. They built the SQL product and provided it to their first customer, the CIA, in
+1979, and that was the first real product shipment.
+
+[...]
+
+CHM Ref: X4069.2007               © 2007 Computer History Museum                       Page 4 of 39
+Humphries: It was probably a machine that would fit on a submarine or something because it
+was the CIA that was behind the initial project. Let me tell you what Bob Miner said. We all
+heard different things at Oracle because it was that kind of company. Bob Miner told me that
+they had two projects in front of them that were big projects and were the kind of things they
+wanted to do. Remember, they were kind of a development company. One of them was writing
+a new compiler for somebody for the PDP4. The other one was the CIA customer for a
+relational database product. Bob said, basically, “We flipped a coin.” Ken knows Larry better
+than I do. But I know Larry well enough to know that he wouldn’t allow the coin flip to determine
+the result. Larry already knew what he wanted to do, I’m sure, and the coin may have just
+happened to end up on the database. But that’s what they ended up doing. .
+
+[...]
+
+Jacobs:          It’s a single level but the undo itself is protected by redo because it’s stored in the
+database. So in a sense the redo log has enough information to reconstruct not only the data
+but the undo information to roll back that data. And this particular model has allowed us to do a
+number of things, not only the clustering implementation that we have today, but something we
+call “flashback.” We’re now in the 1990s so I don’t have to get into that. But the ability to look
+back in time, an arbitrary amount of time, is a very important technology. But this notion of
+parallelism and clustering has been something Oracle started back in the mid-1980s with this
+parallel server on version 5 and subsequently the implementation of version 6. At the same
+time we were interested in parallelism and in massively parallel computers like the Ncube. And
+Larry invested in the hardware platform; and it was in the mid-1980s where we started
+implementing parallel query and starting to take advantage of that parallel hardware. So let me
+get back to my timeline. In Version 6 we threw away and rewrote half of the product and in so
+doing addressed the scalability issues because of locking and SMP scalability. But we had
+serious reliability problems. And it took us a long time to stabilize it. And at the same time we
+started to have some financial challenges. And so in 1991 the company had a near death
+experience because of its aggressive accounting,
+
+[...]
+
+CHM Ref: X4069.2007                © 2007 Computer History Museum                         Page 20 of 39
+scalability of Oracle. And this was interesting because at the time Sybase was making a lot of
+hay about its performance and its locking which was page level and Oracle was still on table
+level. But their biggest selling point was their stored procedures and triggers and so forth which
+we didn’t have at all in version 6. But what Sybase did not have was SMP scalability and they
+did not have role-level locking. So we were able to address those things. So version 6 was a
+pretty important release despite these stability problems. Version 7 is really the release that
+everybody would acknowledge saved the company’s cookies. As I said, in 1991 the company
+really had a near death experience. We needed to get some funding to meet payroll and sold
+an interest to a Japanese steel company to get some funding. But we developed version 7 and
+outdid Sybase in terms of stored procedures, distributed technology, referential integrity,
+declarative rather than programmatic which Sybase had at the time. And it was a killer product.
+
+[...]
+
+Humphries: Well, I think the most important thing to remember is that the marketplace drove
+a lot of Oracle’s behavior. Larry had set the goal that we were going to double in revenues
+every year. Once you decide that, it drives all kinds of other behavior. You have to look for new
+channels. You have to look for new markets. So from the business side, independent of our
+releases and other things which were making sure that they raced to stay up with this voracious
+drive to be able to double every year, we were looking at what other ways we could sell. So we
+put a big European organization in place and in other spots around the world grew pretty
+quickly. CERN was a big customer.
+
+[...]
+
+Held:           I think the 1980s were a time of pretty heady growth for everybody. So you
+picked a competitor, but everybody was growing up. Sybase was growing like crazy. Ingres
+was still doing pretty well. Oracle was doubling every year. And it was probably okay for
+everybody. You compete with everybody, but you’re all doing well. It was good times for the
+database industry. But when I came around in the early 1990s, the wheels came off, and
+Oracle put them back on and brought in some really terrific managers, Jeff Henley and Ray
+Lane and others. So, the company was coming back and starting to go to another level. And, I
+think, that period of 1993 to 1997 to 1998 when I was there, it was the period of not just
+compete with, but eliminate the other competitors that were the independent relational database
+guys. And Larry’s philosophy was very clear: you only compete with one company per year.
+When I took over the database group, it was just the end of eliminating of Ingres. Ingres was
+basically dead and bloodied on the floor never to be heard from again, in terms of being a
+serious competitor. And they’ve been resurrected as an open source, but not a real threat in
+any way. And each year, as I went into Larry’s office for the planning meeting, it was the
+question of who is it this year? So, next year, it was Sybase. And you actually get up and give
+speeches about, “Well Informix is doing some pretty good stuff,” to take the pressure off, and
+every ounce of effort was focused around how do you basically eliminate Sybase? And, it was
+not good enough for Oracle to win. It was important for somebody else to lose.
+
+[...]
+
+Humphries: And this was building for a long time. A number of us who left at the end of the
+1980s, we thought we were all Superman, because we were part of Oracle and we thought we
+could go anywhere and do the same thing. But, we also felt something uncomfortable because
+when you grow 100% a year, you have to have tremendous incentives for everybody to be able
+to do it, stock incentives, as well as compensation. The sales force and most other people were
+compensated on reaching goals and had huge amounts of money at stake if you exceeded
+those goals. That’s how Larry helped drive 100% growth. So, what happens is when you’re
+doing that and you’ve got a lot of money at stake, you go right up to the edge, to the line, on the
+rules. And, then, you look at the money that’s available and you start thinking, “Well, maybe it’s
+okay to go over that line.” This is why Phil White ended up in jail, I think, because they did the
+same thing there. You started having very aggressive bookings, and sometimes, in order to get
+a booking, a sales guy will do something with the paperwork or other things.

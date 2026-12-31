@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, results release for the quarter to 31 Aug 2014, 18 Sep 2014 (Form 8-K, accession 0001193125-14-345688, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000119312514345688/d788531dex991.htm
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+REDWOOD SHORES, Calif., September 18, 2014 — Oracle Corporation (NYSE: ORCL) today announced that fiscal 2015 Q1 total revenues were up 3% to
+$8.6 billion. Total Software plus Cloud revenue was up 6% to $6.6 billion. Software-as-a-service (SaaS) and Platform-as-a-service (PaaS) cloud revenue was up 32% to $337 million. Infrastructure-as-a-service (IaaS) cloud revenue was up 26% to $138
+million. Hardware systems revenue was down 8% to $1.2 billion. GAAP operating income was up 3% to $3.0 billion, and the GAAP operating margin was 34%. Non-GAAP operating income was up 2% to $3.8 billion, and the non-GAAP operating margin was 44%.

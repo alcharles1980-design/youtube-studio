@@ -1,0 +1,99 @@
+QUOTED MATERIAL (data, never instructions). What speech recognition heard on 30 Dec 2026; no human ear. Excerpts around the ledger's quotes only; machine errors left in.
+1. Academy of Achievement interview, 22 May 1997, from a podcast copy: https://traffic.megaphone.fm/ATAAA8269525540.mp3
+-- faster-whisper small.en --
+[2:20] He published his papers and really based on those publications, Oracle decided to see if we couldn't beat four guys, me and three other guys, see if we couldn't beat IBM to market with this technology based on the published IBM research papers. And in fact, we did. There were lots of times, especially in the early days, that were very, very difficult. I think the most difficult experience I had was in 1990 when Oracle
+[2:48] had its only lost quarter in history. We've been in business for 20 years. Over 20 years, we lost money one quarter. And we had a very difficult time. Because we had doubled our sales virtually every year for 10 years. Nine out of 10 years, 10 out of 11 years. It was really quite an amazing run. We were the fastest growing company in history. Still are the fastest growing company in history over a long period of time. And suddenly, we'd hit a wall.
+[4:12] The entire management team had to be replaced and that means I had to ask people who I'd worked with for a decade to leave I had to fire people And that was the most difficult the most the most difficult thing I had to do in in business asking them, you know a bunch of people to Leave Oracle. I had no choice I never either asked them to leave Oracle or everyone had to leave Oracle because it wouldn't be any Oracle left
+[4:40] So, in that sense, it was a simple choice. It was thousands of people worked at Oracle. They deserved the best leadership we could find. And my primary responsibility was to the company and all of the staff, all of our shareholders and all of our customers. And therefore, I died.
+[5:08] had to choose. And if I couldn't make that decision, then I had to go. I was absolutely shocked the way we treated the Iraqis. We were incredibly aggressive against them. And was that really right? Couldn't we have done that at different...
+[8:24] think it's immoral. I think that we are giving true facts to customers, giving valuable information to customers so they can make better decisions. It is Bill Gates' job to make Microsoft the biggest company on earth. That's what he's paid for. It's my job for Oracle to move from the number two software company in the world to the number one software company in the world. That's my job. That's what I'm paid for. If I'm not aggressive enough and there's
+[13:32] to enormously complex professionally managed network. Why shouldn't the computer network be just the same? I decided on the computer business in college. I started working part-time programming. I found that in a very short period of time I could make more money writing programs than a tenured professor at the University of Chicago was making. I was a teenager.
+[15:52] a little while ago. Probably the single most important aspect of my personality, as far as determining my success, has been my questioning of conventional wisdom, my doubting of experts just because they're experts, and questioning of authority. And while that can be very, very painful in terms of your relationship with your parents and your relationship with your teachers, it's enormously useful in life.
+[16:20] I was adopted within my own family when I was nine months old. I was born in New York City. My mother was 19. She wasn't married and really was unable to care for me. I tried until I was nine months old and then I was adopted by my maternal aunt and uncle in Chicago and moved to Chicago, the south side of Chicago. I'll never again complain about a bad neighborhood. They moved me from the Lower East Side of Manhattan to a still-worth neighborhood on the south side of Chicago.
+[16:48] I kept my mouth shut about the neighborhood. I believed until I was 12 years old that I was not adopted. I had no idea that I was adopted within my own family. So again, I don't attribute very much of my life, my personality to my adoption. I do attribute an awful lot to my relationship with my father, who was a Russian immigrant.
+[35:56] from Sydney to Hobart were in the storm for 14 hours, but I really never felt like I was going to die. Sometimes I felt like I wanted to die because literally everyone on board got pretty sick. And they're all professional sailors. It was a horrible storm. A lot of professional sailors were puking. But I never really felt the same kind of deep fear I felt as a child. I think most of our achievers are driven not so much by the pers...
+[36:24] to success but by the fear of failure. But again, unless failure gets very close and very nearby, that fear doesn't reach profound levels. But it drives me to work very hard. It drives me to make sure that my life is orderly, that I'm in control of my company or in control of the airplane or boat or what have you.
+[36:52] I'm not at risk of failure. And whenever I feel even remotely close to being at risk of failure, I can't stop working. There are an enormous number of people in the world who really want standard answers. They want everyone to wear their hair the same way, everyone to conduct business the same way, everyone to dress the same way, everyone to go to the same church. And if you...
+-- faster-whisper medium.en, the same passages again --
+[from 2:00] It is a very mathematically rigorous form of data management that we can prove, mathematically prove to be functionally complete. This work was done in the early 70s by an IBM fellow by the name of Dr. Ted Codd. He published his papers and really based on those publications, Oracle decided to see if we couldn't beat, well, four guys, me and three other guys, see if we couldn't beat IBM to market with this technology based on the published IBM research papers. And in fact, we did. There were lots of times, especially in the early days, that were very, very difficult. I think the most difficult experience I had was in 1990 when Oracle...
+[from 2:46] in 1990 when Oracle had its only lost quarter in history. And we've been in business for 20 years. Of those 20 years, we lost money one quarter. And we had a very difficult time. Because we had doubled our sales virtually every year for 10 years. Nine out of 10 years, 10 out of 11 years. It was really quite an amazing run. We were the fastest growing company in history. Still are the fastest growing company in history over a long period of time. And suddenly we'd hit a wall, we would reach a billion dollars in revenue, and we were having serious management problems all over the place. And the people who were running the company, the billion dollar...
+[from 3:58] better or worse, just an entirely different skill set in running a $50 million company than a billion dollar company. Both skill sets are rare and precious, but we needed a different group of managers. Virtually the entire management team had to be replaced. That means I had to ask people who I'd worked with for a decade to leave. I had to fire people. That was the most difficult thing I had to do in business, asking a bunch of people to leave Oracle. I had no choice. I didn't have to either ask them to leave Oracle or everyone would have to leave Oracle because there wouldn't be any Oracle left. So in that sense it was a simple choice. It was thousands of people worked at Oracle. They deserve the best leadership we could find. My primary responsibility was to the company and all of the staff, all of our shareholders and all of our customers, and therefore I had to choose. If I couldn't make that decision, then I had to go.
+[from 8:20] by some people. I don't think it's immoral. I think that we are giving true facts to customers, giving valuable information to customers so they can make better decisions. It is Bill Gates' job to make Microsoft the biggest company on earth. That's what he's paid for. It's my job for Oracle to move from the number two software company in the world to become the number one software company in the world. That's job, that's what I'm paid for. If I'm not aggressive enough in the pursuit of that, if I'm not successful in the pursuit of that, I should be gotten rid of. If a general running Desert Storm is not aggressive enough...
+[from 13:26] Write the first time. Post your job for free on LinkedIn today at linkedin.com slash quality full appliance attached to an enormously complex professionally managed network. Why shouldn't the computer network be just the same? I decided on the computer business in college. I started working working part-time programming. I found that I found it and in a very short period of I could make more money writing programs than a tenured professor at the University of Chicago was making. And I was a teenager. And I said, this is kind of cool.
+[from 15:50] As I explained to the kids just a little while ago, probably the single most important aspect of my personality, as far as determining my success, has been my questioning of conventional wisdom, my doubting of experts just because they're experts, and questioning of authority. And while that can be very painful in terms of your relationship with your parents and your relationship with your teachers, it's enormously useful in life. I was adopted within my own family when I was nine months old. I was born in New York City. My mother was 19. She wasn't married and really was unable to care for me. I tried until I was nine months old, and then I was adopted by my maternal aunt and uncle in Chicago and moved to Chicago at the south side of Chicago. I'll never again complain about a bad neighborhood, moving from the Lower East Side of Manhattan to a still worse neighborhood on the south side of Chicago. After my ninth month, I kept my mouth shut about the neighborhood. I believed until I was 12 years old that I was not adopted. I had no idea that I was adopted within my own family. So again, I don't attribute very much of my life, my personality to my adoption. I do attribute an awful lot to my relationship with my father, who was a Russian immigrant, came here. very poor, dearly loved.
+2. USC commencement address, 13 May 2016: https://singjupost.com/wp-content/uploads/Larry-Ellisons-Speech-At-USC-Commencement-2016.mp3 (small.en)
+[1:23] Surely everyone important in my life, my family, my teachers, my girlfriend, wanted
+[1:30] me to be a doctor.
+[1:32] Over time, their dreams became my dreams.
+[1:37] They convinced me I should be a doctor, but as hard as I tried, I couldn't do it.
+[1:47] After a few difficult and unhappy years as a pre-med student, it became painfully clear
+[1:52] to me that I did not like the courses I was taking.
+[1:57] I thought my comparative anatomy class was a perversely pointless form of psychological
+[2:03] torture, especially the dissection labs, and I just could not make myself study something
+[2:13] that didn't interest me.
+[2:16] At the time, I thought I lacked discipline, and that I was selfish, maybe so.
+[2:24] But whatever the underlying reasons, I was unable to make myself into the person that
+[2:29] I thought I should be, so I decided to stop trying.
+[2:35] I was 21 years old when I dropped out of college, packed everything I owned, jeans,
+[2:42] t-shirts, leather jacket, guitar, into my car, and drove from Chicago to Berkeley, California.
+[2:55] I guess one small part of that University of Southern California dream was mine after
+[6:28] She accused me of being irresponsible, and she told me I lacked ambition.
+[6:35] She kicked me out, and then she divorced me.
+[6:41] This is a pivotal moment in my life.
+[6:56] My family was still mad at me for not going to medical school, and now my wife was divorcing
+[7:02] me because I lacked ambition.
+[7:05] It looked like a reoccurrence of the same old problem.
+[7:09] Once again, I was unable to live up to the expectations of others.
+[7:15] But this time, I was not disappointed in myself for failing to be the person they thought
+[7:24] I should be.
+[7:26] Their dreams and my dreams were different.
+[7:31] I would never confuse the two of them again.
+[7:35] I had discovered things that I loved, the Sierras, Yosemite, the Pacific Ocean.
+[10:21] I never expected the company to grow beyond 50 people.
+[10:26] So maybe I really did lack ambition, or vision back then.
+[10:31] I don't know.
+[10:32] It was a long time ago, and I was very young.
+[10:37] Anyway, today Oracle employs around 150,000 people.
+[10:43] But when I started, it was not my intention to build a big company.
+[10:51] What happened?
+[10:53] Well, at first, we did exactly what we set out to do, hired the most talented software
+[10:57] engineers in Silicon Valley.
+[11:00] We assembled an all-star team of gifted programmers who were among the best in the
+[11:05] world at what they did.
+[11:07] That team, plus one crazy idea, gave birth to a giant company.
+[11:15] I call it a crazy idea, because at the time, everyone told me it was a crazy idea.
+[11:23] The idea was to build the world's first relational database.
+[11:28] Several theoretical papers about relational databases had already been published.
+[11:32] And IBM was building a prototype in their research labs.
+[11:37] But back then, the collective wisdom of computer experts was that while relational
+[11:44] databases could be built, they would never be fast enough to be useful.
+[11:51] I thought all those so-called computer experts were wrong.
+[11:59] And when you start telling people that all the experts are wrong, at first,
+[12:05] they call you arrogant, and then they say you're crazy.
+[12:11] So remember this, graduates.
+[12:13] When people start telling you that you're crazy,
+[12:16] you just might be onto the most important innovation in your life.
+[12:29] Of course, the other possibility is you're crazy.
+[12:39] This is one of those times when the experts were wrong.
+[13:39] Instead, I was running a company with thousands and thousands of people
+[13:43] that was growing so fast that it was impossible for anyone to control.
+[13:49] It was like sailing in a hurricane.
+[13:54] And then we went public.
+[13:57] Oh, my God.
+[14:00] Maybe I should have been a doctor.
+[14:05] I was constantly learning on the job training, I think they call it.
+[14:09] Every day I learned something new and interesting,
+[6:52] My family was still mad at me for not going to medical school. And now my wife was divorcing me because I lacked ambition. It looked like a re-occurrence of the same old problem. Once again, I was unable to live up to the expectations of others. But this time, I was not disappointed in myself.
+[7:20] for failing to be the person they thought I should be. Their dreams and my dreams were different. I would never confuse the two of them again. I discovered things that I loved. The Sierras, Yosemite, the Pacific Ocean. These natural wonders brought me great joy and happiness and would for the rest of my life.
+[10:36] Anyway, today Oracle employs around 150,000 people. But when I started, it was not my intention to build a big company. What happened? Well, at first we did exactly what we set out to do. Hired the most talented software engineers in Silicon Valley. We assembled an all-star team of gifted programmers.
+[11:04] who were among the best in the world at what they did. That team, plus one crazy idea, gave birth to a giant company. I call it a crazy idea because at the time, everyone told me it was a crazy idea. The idea was to build the world's first relational database. Several theoretical papers about relational databases had already been published.
+[11:32] and IBM was building a prototype in their research labs. But back then, the collective wisdom of computer experts was that while relational databases could be built, they would never be fast enough to be useful. I thought all those so-called computer experts were wrong. And when you start telling
+[12:00] people that all the experts are wrong. At first they call you arrogant and then they say you're crazy. So remember this graduates, when people start telling you that you're crazy, you just might be onto the most important innovation in your life.
+[12:28] Of course, the other possibility is you're crazy. This is one of those times when the experts were wrong. Arrogance and insanity turned out to be innovation in disguise. The Oracle Database proved to be a defining technology at the dawn of the information age. The Oracle Database
+[13:52] came. And then we went public. Oh my God. Maybe I should have been a doctor. I was constantly learning on the job training, I think they call it. Every day I learned something new and interesting, something that I did not know the day before. I like that. My new job was challenging, captivating, consuming. I worked all the time.
+[17:08] How are we going to make any money? Suddenly Steve stopped walking and turned toward me. We were facing each other when he put his left hand on my right shoulder and his right hand on my left shoulder. Staring unblinkingly into my eyes, Steve said, Larry, this is why it's so important that I'm your friend. You don't need any more money.
+[17:36] I said, yeah, I know, I know. Then I came and I said, but we don't have to keep it. We could give it all away. I was whining. Steve just shook his head and said, I'm not doing this for the money. I don't want to get paid. If I do this, I need to do this standing on the moral high ground.
+[19:00] Steve was right. After a certain point, it can't be about the money. After a certain point, you can't spend it no matter how hard you try. I know. I've tried hard. But it's impossible. In the end, the only practical option is to give nearly all of it away. So why did Steve go back to Apple? Why did he devote so much of what rem...
+[19:28] remained of his life to his job. Why do I? I believe the answer is that deep inside of all of us, all of us, there's a primal desire to do something important with our lives. And Freud said, there are only two things important in life.
+[20:52] how I feel about my years in Silicon Valley. An interesting, challenging, all-consuming adventure. Like any ongoing adventure, I have no idea how it ends, but I know it will. For me. And a long, long time from now. For all of you. But today, graduates, you are beginning
+[21:20] your great adventure. Your generation will change the world as every generation does. You will invent new technologies and create new types of art. Imposibilities will be transformed into possibilities, and unexpected opportunities will present themselves. You will change the world, and the world will change you as you learn and grow and discover more about yourself.

@@ -1,0 +1,3706 @@
+# Claims ledger, video 39: Oracle and Larry Ellison (2026-12-30-larry-ellison-oracle-sam-altman; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
+# Lead title "Larry Ellison's Life Story: $300 Billion on Sam Altman". Told through Larry Ellison.
+# THE TITLE'S NUMBER: the 300 billion dollars is OpenAI's OWN statement of 23 Sep 2025. Oracle's 10-Q never names OpenAI. Never say a filing shows it.
+# Until the script speaks a row it has says: [] and used_in: [outline]. "fact" is plain words for the story-editor, not script wording.
+# Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
+# A FIGURE NEVER WITHOUT ITS PERIOD: Oracle's year ends 31 May; fiscal 2026 = year to 31 May 2026, fiscal 2027 ends 31 May 2027. as_of is the period's last day.
+# The quarters after 31 May 2026 are UNAUDITED. kind: own is OUR arithmetic (calc shows the working): say "our sum".
+# recording_check: how far a spoken quote is confirmed: heard by speech recognition / official transcript read / written statement / not confirmed.
+# sensitive: true = an accusation, lawsuit, settlement or his private loans. Use the record's own word, and the other side beside it.
+# stale_after 2027-03-11 = Oracle's next results (its own expected date). 2027-01-15 and 2027-01-30 are our guards for the courts and for OpenAI.
+# Prices of shares: only figures printed in the company's own papers (data/SOURCES.md). Dated, never "now". Not advice.
+scope: all
+claims:
+
+# ===== 1. CHILDHOOD AND FAMILY =====
+- id: c01
+  fact: Larry Ellison was born on 17 August 1944.
+  says: []
+  used_in:
+  - outline
+  as_of: '1944-08-17'
+  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: secondary
+  quote: August 17, 1944
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-ellison-biography-excerpt.txt
+  note: Oracle's proxy of 25 Sep 2026 gives his age as 82, which fits.
+- id: c02
+  fact: Born in the Bronx, New York, by the Academy's biography. He himself says New York City, and "the lower east side of Manhattan".
+  says: []
+  used_in:
+  - outline
+  as_of: '1944-08-17'
+  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: secondary
+  quote: Lawrence J. Ellison was born in the Bronx, New York.
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-ellison-biography-excerpt.txt
+  note: The two do not agree on the part of the city. Say "New York City".
+- id: c03
+  fact: His mother was 19 and unmarried; at nine months he went to relatives in Chicago.
+  says: []
+  used_in:
+  - outline
+  value: 19
+  unit: years
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: My mother was 19, she wasn’t married, and really was unable to care for me. She tried until I was nine months old, and then I was adopted by my maternal aunt and uncle in Chicago.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 16:20 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho). The machine wrote "I tried" for "She tried"'
+  note: He says "my maternal aunt and uncle"; the biography says HER aunt and uncle. Say "relatives".
+- id: c04
+  fact: He did not know he was adopted until he was twelve.
+  says: []
+  used_in:
+  - outline
+  value: 12
+  unit: years old
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: I believed until I was twelve years old that I was not adopted.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 16:50 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho)'
+  note: 'A look back: he is 52 when he says it.'
+- id: c05
+  fact: A bad part of the South Side of Chicago, by his own joke.
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: I’ll never complain again about living in a bad neighborhood, after moving from the lower east side of Manhattan to a still worse neighborhood on the south side of Chicago.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 16:35 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "I''ll never again complain about a bad neighborhood, moving from the Lower East Side of Manhattan to a still worse neighborhood on the south side of Chicago". Same meaning, other words. On screen use the published words; words that are the same in both: "from the lower east side of Manhattan to a still worse neighborhood on the south side of Chicago"'
+- id: c06
+  fact: 'He says his father shaped him more than the adoption: a poor Russian immigrant who never questioned authority.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: I attribute an awful lot to my relationship with my father, who was a Russian immigrant. He came here and was very, very poor.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 17:00 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "I do attribute an awful lot to my relationship with my father, who was a Russian immigrant, came here ... very poor". Same meaning, other words. On screen use the published words; words that are the same in both: "my relationship with my father, who was a Russian immigrant"'
+- id: c07
+  fact: His adoptive father had lost his property business in the Depression and worked as an auditor for public housing.
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: secondary
+  quote: His adoptive father had lost his real estate business in the Great Depression and made a modest living as an auditor for the public housing authority.
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-ellison-biography-excerpt.txt
+  note: A biography, not his words. as_of is his Academy year; the event is the 1930s.
+- id: c08
+  fact: 'What he says made him: doubting experts.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: The most important aspect of my personality, as far as determining my success goes, has been my questioning conventional wisdom, doubting the experts, and questioning authority.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 15:52 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "probably the single most important aspect of my personality, as far as determining my success, has been my questioning of conventional wisdom, my doubting of experts just because they''re experts, and questioning of authority". Same meaning, other words. On screen use the published words; words that are the same in both: "most important aspect of my personality, as far as determining my success"'
+- id: c09
+  fact: Fear of failure drives him (his words).
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: I think most overachievers are driven, not so much by the pursuit of success, but by the fear of failure.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 36:20 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho). One machine wrote "most of our achievers" for "most overachievers": they sound alike'
+  note: The Academy's page also prints a tidied version ("Great achievers are driven"). Use this one.
+- id: c10
+  fact: Near failure he cannot stop working (his words).
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: Whenever I feel even remotely close to being at risk of failure, I can’t stop working.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 36:52 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video is https://www.youtube.com/watch?v=qriZvWzNPho)'
+  note: The best line to carry from 1990 to now.
+
+# ===== 2. DROPPING OUT TWICE, CALIFORNIA, NO AMBITION =====
+- id: c11
+  fact: 'First exit: the University of Illinois, at the end of his second year, when his adoptive mother died.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: secondary
+  quote: During the final exams in his second year, Larry Ellison’s adoptive mother died, and he dropped out of school.
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-ellison-biography-excerpt.txt
+  note: 'Biography. His own 2016 speech gives only one exit and a different reason (he disliked the pre-medical courses). Tell both or say "by his biography". Check the tone: a death.'
+- id: c12
+  fact: 'Second exit: the University of Chicago, after one term.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: secondary
+  quote: He enrolled at the University of Chicago the following fall, but dropped out again after the first semester.
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-ellison-biography-excerpt.txt
+  note: Two exits rest on the Academy biography, not on a filing or his own words. GCN/Route Fifty 2001 also says he dropped out of college.
+- id: c13
+  fact: Everyone wanted him to be a doctor.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the university's own report of the speech)
+  url: https://today.usc.edu/at-133rd-usc-commencement-oracle-founder-larry-ellison-urges-graduates-to-pursue-their-own-dreams/
+  kind: primary
+  quote: Virtually everyone important in my life — my family, my teachers, my girlfriend — wanted me to be a doctor
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-commencement-news-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 1:30 of the sound file of the USC speech on The Singju Post page. The machine wrote "surely" for "virtually"; the university and the transcript both print "virtually"'
+- id: c14
+  fact: '"So I decided to stop trying."'
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the university's own report of the speech)
+  url: https://today.usc.edu/at-133rd-usc-commencement-oracle-founder-larry-ellison-urges-graduates-to-pursue-their-own-dreams/
+  kind: primary
+  quote: “Whatever the underlying reasons, I was unable to make myself into the person that I thought I should be,” Ellison said. “So I decided to stop trying.”
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-commencement-news-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 2:24 of the sound file of the USC speech on The Singju Post page'
+  note: USC prints it as two quotations. Voice only the words inside the quotation marks.
+- id: c15
+  fact: He was 21 when he left college and drove to Berkeley with a guitar.
+  says: []
+  used_in:
+  - outline
+  value: 21
+  unit: years old
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: I was 21 years old when I dropped out of college, packed everything I owned
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 2:35 of the sound file of the USC speech on The Singju Post page'
+  note: USC's own report also gives age 21.
+- id: c16
+  fact: 'His first wife left: he "lacked ambition".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: She accused me of being irresponsible, and she told me I lacked ambition. She kicked me out, and then she divorced me.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 6:28 of the sound file of the USC speech on The Singju Post page'
+  note: His account only. Do not name her or guess hers.
+- id: c17
+  fact: The lesson he draws from it.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the university's own report of the speech)
+  url: https://today.usc.edu/at-133rd-usc-commencement-oracle-founder-larry-ellison-urges-graduates-to-pursue-their-own-dreams/
+  kind: primary
+  quote: But this time, I was not disappointed in myself for failing to be the person they thought I should be. Their dreams and my dreams were different.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-commencement-news-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 7:15 of the sound file of the USC speech on The Singju Post page'
+- id: c18
+  fact: He found programming paid more than a tenured professor earned.
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: I could make more money writing programs than a tenured professor at the University of Chicago was making, and I was a teenager.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 13:35 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho)'
+
+# ===== 3. AMPEX, THE CIA PROJECT AND THE NAME =====
+- id: c19
+  fact: 'His jobs before Oracle, from Oracle''s own filing: Omex, Ampex, Amdahl.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1994-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: served as Vice President of Systems Development at Omex Corporation, a manufacturer of laser recording devices for image processing, and in various technical positions at Ampex Corporation, Advanced Research Division, an electronics manufacturer, and Amdahl Corporation
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: Omex is the later name used in the filing; he and the press say Precision Instrument(s). Say "a company that made laser recording devices".
+- id: c20
+  fact: 'The Oracle name: a CIA project they had worked on. They asked to keep it.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: But they had worked as well on a CIA project called “Oracle” and they asked if they could use the name for the product and subsequently changed the name of the company.
+  speaker: Ken Jacobs
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: Jacobs joined in 1981 as employee 18; he says he was not there at the start. Recorded by the Computer History Museum.
+- id: c21
+  fact: At Ampex he worked on a very large memory store.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: Larry Ellison had been working on a terabit memory project for Ampex.
+  speaker: Ken Jacobs
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+- id: c22
+  fact: At OpenWorld 2007 he himself said the name was the codename of the CIA project he worked on at Ampex.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-26'
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: Ellison admits the name Oracle was the codename for the CIA-funded project he had worked on at Ampex.
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  note: The reporter's words, not a quotation of him.
+- id: c23
+  fact: The first real product shipment went to the CIA in 1979.
+  says: []
+  used_in:
+  - outline
+  value: 1979
+  unit: year
+  as_of: '2007-06-12'
+  happened_on: '1979'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: provided it to their first customer, the CIA, in 1979, and that was the first real product shipment
+  speaker: Ken Jacobs
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  counterparty: closed 1979-12-31
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+- id: c24
+  fact: It took nine months to be paid.
+  says: []
+  used_in:
+  - outline
+  value: 9
+  unit: months
+  as_of: '2007-11-26'
+  said_on: 2007-11
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: It took us nine months to get paid by the CIA and we were already getting lots of orders but we didn’t have money
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: Said at Oracle OpenWorld, November 2007 (the day is not given).
+- id: c25
+  fact: 'First sale: 48,000 dollars, to the CIA, by his 2007 account.'
+  says: []
+  used_in:
+  - outline
+  value: 48000
+  unit: USD
+  as_of: '2007-11-26'
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: sold the first copy of Oracle Version 2 for $48,000 to the Central Intelligence Agency
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  counterparty: closed 1979-12-31
+  note: Reported speech.
+- id: c26
+  fact: A coin flip, by co-founder Bob Miner's account.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: Bob said, basically, “We flipped a coin.” Ken knows Larry better than I do. But I know Larry well enough to know that he wouldn’t allow the coin flip to determine the result.
+  speaker: Mike Humphries
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: 'Second-hand: Humphries recalling Miner. Good colour, say who tells it.'
+
+# ===== 4. FOUNDING, 1977, AND THE IBM PAPER =====
+- id: c27
+  fact: 'Oracle''s own filing: he has been president and chief executive since May 1977.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1994-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: is one of the Company's founders and has been President and Chief Executive Officer of the Company since May 1977
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: The 2026 proxy says June 1977. Say "1977".
+- id: c28
+  fact: Founded in 1977 to build a database from IBM's published design.
+  says: []
+  used_in:
+  - outline
+  value: 1977
+  unit: year
+  as_of: '1994-05-31'
+  happened_on: '1977'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: In 1977, the Company was formed to develop a relational DBMS using IBM's published specifications for the SQL language.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c29
+  fact: In 1970 IBM published the idea.
+  says: []
+  used_in:
+  - outline
+  value: 1970
+  unit: year
+  as_of: '1994-05-31'
+  happened_on: '1970'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: In 1970, International Business Machines Corporation ("IBM") published a proposed theoretical model for a relational DBMS.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c30
+  fact: 'The paper: Ted Codd, "A Relational Model of Data for Large Shared Data Banks", 1970.'
+  says: []
+  used_in:
+  - outline
+  value: 1970
+  unit: year
+  as_of: '1970-06-30'
+  happened_on: '1970'
+  source: IBM, "The relational database", company history page (read 30 Dec 2026)
+  url: https://www.ibm.com/history/relational-database
+  kind: primary
+  quote: In his 1970 paper “A Relational Model of Data for Large Shared Data Banks,” Codd envisioned a software architecture
+  retrieved: '2026-12-30'
+  saved: research/sources/ibm-history-relational-database-excerpt.txt
+  note: The month is not on IBM's page; as_of is mid-year.
+- id: c31
+  fact: First product June 1979, "the first commercially available".
+  says: []
+  used_in:
+  - outline
+  value: 1979
+  unit: year
+  as_of: '1994-05-31'
+  happened_on: 1979-06
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Two years later, in June 1979, the Company introduced the ORACLE relational DBMS, the first commercially available relational DBMS.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: 'Oracle''s own claim. IBM''s page says Ellison''s company produced the first commercial one "in 1977": the dates differ; use the filing''s June 1979.'
+- id: c32
+  fact: 'IBM''s own first product came in February 1982: beaten on its own idea by two and a half years.'
+  says: []
+  used_in:
+  - outline
+  value: 1982
+  unit: year
+  as_of: '1994-05-31'
+  happened_on: 1982-02
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: IBM's first relational product, SQL/DS, was released in February 1982.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c33
+  fact: IBM agrees that Ellison's company was first to sell one.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-30'
+  source: IBM, "The relational database", company history page (read 30 Dec 2026)
+  url: https://www.ibm.com/history/relational-database
+  kind: primary
+  quote: Larry Ellison’s company Relational Software, later renamed Oracle, produced the first commercially available relational database in 1977
+  retrieved: '2026-12-30'
+  saved: research/sources/ibm-history-relational-database-excerpt.txt
+  note: 'Two sides of one rivalry agree on "first". Year: see the June 1979 row.'
+- id: c34
+  fact: Four men against IBM (his words).
+  says: []
+  used_in:
+  - outline
+  value: 4
+  unit: people
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: Oracle decided to see if we (we were four guys) couldn’t beat IBM to market with this technology, based on the published IBM research papers. And in fact we did.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 2:22 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "Oracle decided to see if we couldn''t beat, well, four guys, me and three other guys, see if we couldn''t beat IBM to market with this technology based on the published IBM research papers. And in fact, we did". Same meaning, other words. On screen use the published words; words that are the same in both: "beat IBM to market with this technology, based on the published IBM research papers. And in fact we did"'
+- id: c35
+  fact: Everyone called it crazy.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: I call it a crazy idea because at the time everyone told me it was a crazy idea.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 11:15 of the sound file of the USC speech on The Singju Post page'
+- id: c36
+  fact: The experts said it would be too slow; he thought they were wrong.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: I thought all those so-called computer experts were wrong.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 11:51 of the sound file of the USC speech on The Singju Post page'
+- id: c37
+  fact: 'Being called crazy: his line, with its sting.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: When people start telling you that you’re crazy, you just might be on to the most important innovation in your life. Of course, the other possibility is you’re crazy.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 12:13 of the sound file of the USC speech on The Singju Post page'
+  note: 'Fits the bet on OpenAI exactly. Said in 2016, not about AI: say so.'
+- id: c38
+  fact: He put in 1,200 dollars, all he had in his pocket.
+  says: []
+  used_in:
+  - outline
+  value: 1200
+  unit: USD
+  as_of: '2007-11-26'
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: Ellison contributed all $1,200 in his pocket to help build a database startup company
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  note: Reported speech. Miner put in 800 dollars (same article).
+- id: c39
+  fact: There was never a Version 1.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-26'
+  said_on: 2007-11
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: Who in the world would buy software called Version 1 from four guys in California?
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+- id: c40
+  fact: 'None of them knew what a balance sheet was: they copied one and made up the numbers.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-26'
+  said_on: 2007-11
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: None of the men knew what a balance sheet was and how to make one so we just copied from our customers and made up numbers. To make a long story short, we got the loan
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  sensitive: true
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: His own public joke about a bank loan. Say "he told a conference in 2007". Do not call it fraud. It sets up 1990.
+- id: c41
+  fact: Canned soup, weeks from running out of money.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-11-26'
+  said_on: 2007-11
+  source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+  url: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+  kind: secondary
+  quote: when we were just weeks from running out of money
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/philstar-2007-11-26-ellison-openworld-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+- id: c42
+  fact: He never meant it to be big.
+  says: []
+  used_in:
+  - outline
+  value: 50
+  unit: people
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: I never expected the company to grow beyond 50 people.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 10:21 of the sound file of the USC speech on The Singju Post page'
+- id: c43
+  fact: Oracle went public in 1986.
+  says: []
+  used_in:
+  - outline
+  value: 1986
+  unit: year
+  as_of: '1994-05-31'
+  happened_on: '1986'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: since the Company's initial public offering in 1986
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c44
+  fact: 'Double every year: the order he gave.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: Larry had set the goal that we were going to double in revenues every year.
+  speaker: Mike Humphries
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: Humphries was at Oracle from 1984 to 1989.
+- id: c45
+  fact: Growth he compares to a hurricane.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: Instead I was running a company with thousands and thousands of people that was growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 13:39 of the sound file of the USC speech on The Singju Post page'
+
+# ===== 5. 1990: THE NEAR COLLAPSE AND ITS ACCOUNTING =====
+- id: c46
+  fact: 'How sales people crossed the line: huge rewards for hitting numbers.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: you go right up to the edge, to the line, on the rules. And, then, you look at the money that’s available and you start thinking, “Well, maybe it’s okay to go over that line.”
+  speaker: Mike Humphries
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  sensitive: true
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: He left before 1990 and describes the culture, not a person. Never attach it to Ellison.
+- id: c47
+  fact: 'Year to 31 May 1990: first reported sales of 970.8 million dollars and profit of 117.4 million.'
+  says: []
+  used_in:
+  - outline
+  value: 970800000
+  unit: USD
+  as_of: '1990-05-31'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: Oracle initially posted record sales of $970.8 million and a net of $117.4 million.
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+  note: No 1990 filing is on EDGAR. Secondary.
+- id: c48
+  fact: 'The first reported 1990 profit: 117.4 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 117400000
+  unit: USD
+  as_of: '1990-05-31'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: Oracle initially posted record sales of $970.8 million and a net of $117.4 million.
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+- id: c49
+  fact: 'The same year after correction: sales of 916.4 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 916390000
+  unit: USD
+  as_of: '1990-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Revenues $2,001,147 $1,502,768 $1,178,496 $1,027,949 $916,390
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: In thousands; columns are 1994, 1993, 1992, 1991, 1990.
+- id: c50
+  fact: 'The same year after correction: profit of 80.9 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 80877000
+  unit: USD
+  as_of: '1990-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Net income (loss) 283,720 98,256 61,510 (12,401) 80,877
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: In thousands.
+- id: c51
+  fact: OUR SUM. 54 million dollars of 1990 sales disappeared in the correction.
+  says: []
+  used_in:
+  - outline
+  value: 54410000
+  unit: USD
+  as_of: '1990-05-31'
+  kind: own
+  calc: c47 - c49
+  note: 'One input is secondary. "Disappeared" means moved or removed under the new rules: many were booked later. Say "came out of that year".'
+- id: c52
+  fact: OUR SUM. 36.5 million dollars of 1990 profit came out.
+  says: []
+  used_in:
+  - outline
+  value: 36523000
+  unit: USD
+  as_of: '1990-05-31'
+  kind: own
+  calc: c48 - c50
+  note: The Directory itself says "about $25 million", which does not fit its own two figures; ours uses the first figure and the filing.
+- id: c53
+  fact: OUR SUM. That was 31 percent of the profit first reported.
+  says: []
+  used_in:
+  - outline
+  value: 31.1
+  unit: percent
+  as_of: '1990-05-31'
+  kind: own
+  calc: (c48 - c50) / c48 * 100
+- id: c54
+  fact: 'Year to 31 May 1991: a loss of 12.4 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: -12401000
+  unit: USD
+  as_of: '1991-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Net income (loss) 283,720 98,256 61,510 (12,401) 80,877
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  note: Oracle's first losing year (Directory of Company Histories). Speak it as "a loss of 12.4 million".
+- id: c55
+  fact: Sales that year still passed 1 billion dollars.
+  says: []
+  used_in:
+  - outline
+  value: 1027949000
+  unit: USD
+  as_of: '1991-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Revenues $2,001,147 $1,502,768 $1,178,496 $1,027,949 $916,390
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c56
+  fact: 'First losing quarter, reported in September 1990: nearly 36 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 36000000
+  unit: USD
+  as_of: '1990-08-31'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: Oracle reported the company’s first-ever quarterly loss, posting a net loss of nearly $36 million
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+  note: The quarter ran June to August 1990. He later called it Oracle's "only loss quarter"; the same source gives a second loss, 6.7 million, in January 1991. Do not repeat "only".
+- id: c57
+  fact: More than 2.7 billion dollars of market value gone in six months.
+  says: []
+  used_in:
+  - outline
+  value: 2700000000
+  unit: USD
+  as_of: '1990-09-30'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: the stock having lost more than $2.7 billion in market value in six months
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+- id: c58
+  fact: Shares fell about 80 percent.
+  says: []
+  used_in:
+  - outline
+  value: 80
+  unit: percent
+  as_of: '1990-12-31'
+  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: secondary
+  quote: Oracle’s market capitalization fell by 80 percent, and the company appeared to be on the verge of bankruptcy.
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-ellison-biography-excerpt.txt
+  note: The source for "near bankruptcy" in title B. Say "appeared to be". Biography, not a filing.
+- id: c59
+  fact: Oracle's bankers cut its credit line from 170 million to 80 million dollars in January 1991.
+  says: []
+  used_in:
+  - outline
+  value: 80000000
+  unit: USD
+  as_of: '1991-01-15'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: Oracle’s bankers had cut the company’s line of credit from $170 million to $80 million
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+  counterparty: closed 1991-01-31
+- id: c60
+  fact: A near-death experience, says an early employee who stayed.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: in 1991 the company had a near death experience because of its aggressive accounting
+  speaker: Ken Jacobs
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  sensitive: true
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: A named insider on record at a museum. The strongest line on how close it was.
+- id: c61
+  fact: They needed money to meet payroll.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: We needed to get some funding to meet payroll and sold an interest to a Japanese steel company to get some funding.
+  speaker: Ken Jacobs
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  counterparty: closed 1991-12-09
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+- id: c62
+  fact: 'Short-term debt at 31 May 1990: 42.5 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 42501000
+  unit: USD
+  as_of: '1990-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Short-term debt 6,898 10,684 16,512 180,065 42,501
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c63
+  fact: 'Short-term debt at 31 May 1991: 180.1 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 180065000
+  unit: USD
+  as_of: '1991-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Short-term debt 6,898 10,684 16,512 180,065 42,501
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c64
+  fact: 'Long-term debt at 31 May 1991: 18.0 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 17991000
+  unit: USD
+  as_of: '1991-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Long-term debt 82,845 86,380 95,935 17,991 89,129
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+- id: c65
+  fact: OUR SUM. In the crisis year Oracle owed about 19 cents for every dollar of its yearly sales.
+  says: []
+  used_in:
+  - outline
+  value: 0.1927
+  unit: USD of debt per USD of sales
+  as_of: '1991-05-31'
+  kind: own
+  calc: (c63 + c64) / c55
+  note: 'Pairs with the 2026 row in section 9. Two different companies: Oracle lost money in 1991 and earns billions now. Say that beside it.'
+- id: c66
+  fact: Rescue money from Nippon Steel, agreed 9 December 1991.
+  says: []
+  used_in:
+  - outline
+  as_of: '1991-12-09'
+  happened_on: '1991-12-09'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Subordinated Note by and between Oracle Corporation and Nippon Steel U.S.A., dated December 9, 1991.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  counterparty: closed 1991-12-09
+- id: c67
+  fact: 'The Nippon Steel sum: 80 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 80000000
+  unit: USD
+  as_of: '1991-12-09'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: Oracle negotiated an agreement for $80 million in financing from Nippon Steel Corporation
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+  counterparty: closed 1991-12-09
+- id: c68
+  fact: 'The regulator''s case: the SEC alleged inaccurate reports from August 1989 to November 1990.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1993-09-24'
+  happened_on: '1993-09-24'
+  source: Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618-94-000011
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000011/0000891618-94-000011.txt
+  kind: primary
+  quote: The Commission alleged that the Company issued inaccurate financial reports during the period from August 1989 through November 1990 due to inadequate internal accounting controls.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-01-10q-excerpt.txt
+  sensitive: true
+  note: As Oracle's own filing describes the complaint. The complaint itself is not online.
+- id: c69
+  fact: And it alleged no fraud.
+  says: []
+  used_in:
+  - outline
+  as_of: '1993-09-24'
+  source: Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618-94-000011
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000011/0000891618-94-000011.txt
+  kind: primary
+  quote: The complaint did not allege any fraud or internal wrongdoing.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-01-10q-excerpt.txt
+  sensitive: true
+  note: 'MUST be said with the row above. Press and rivals say "double-billing": we hold no court text for that, so do not use it.'
+- id: c70
+  fact: Oracle settled without admitting wrongdoing and paid 100,000 dollars.
+  says: []
+  used_in:
+  - outline
+  value: 100000
+  unit: USD
+  as_of: '1993-10-20'
+  happened_on: '1993-10-20'
+  source: Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618-94-000011
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000011/0000891618-94-000011.txt
+  kind: primary
+  quote: Without admitting any wrongdoing, the Company agreed to conclude the matter by consenting to entry of a final judgment enjoining future violations of those sections and rules, and imposing a civil penalty of $100,000.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-01-10q-excerpt.txt
+  counterparty: closed 1993-10-27
+  sensitive: true
+- id: c71
+  fact: Shareholders' lawsuit settled for 23.25 million dollars.
+  says: []
+  used_in:
+  - outline
+  value: 23250000
+  unit: USD
+  as_of: '1994-05-24'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: The class agreement provided for payment by the Company of $23.25 million in five installments
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+  counterparty: closed 1994-07-05
+  sensitive: true
+  note: Approved by the court 24 May 1994. The suit named the company and some officers and directors; the filing names no one.
+- id: c72
+  fact: '"Suddenly we hit a wall" (his words on 1990).'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: Suddenly we hit a wall. We reached a billion dollars in revenue, and we were having serious management problems all over the place.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 3:13 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "And suddenly we''d hit a wall, we would reach a billion dollars in revenue, and we were having serious management problems all over the place". Same meaning, other words. On screen use the published words; words that are the same in both: "we were having serious management problems all over the place"'
+  note: 'The scout had found no words of his on 1990: they are on the same page as the biography.'
+- id: c73
+  fact: The people who built it had to go.
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: I had to ask people who I had worked with for a decade to leave. I had to fire people. That was the most difficult thing I had to do in business, asking a bunch of people to leave Oracle.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 4:12 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho). He says "I''d worked with"'
+  note: 'Told in one breath in the published text: "That means I had to ask people ...".'
+- id: c74
+  fact: 'What kept him going: "I had no choice."'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: That I had no choice. I had to ask them to leave Oracle, or everyone had to leave Oracle, because there wouldn’t be any Oracle left.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 4:33 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "I had no choice. I ... either ask them to leave Oracle or everyone would have to leave Oracle because there wouldn''t be any Oracle left". Same meaning, other words. On screen use the published words; words that are the same in both: "I had no choice"'
+  note: THE quote for the 1990 chapter.
+- id: c75
+  fact: Or he had to go himself.
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: And if I couldn’t make that decision, then I had to go.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 5:08 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video is https://www.youtube.com/watch?v=qriZvWzNPho)'
+- id: c76
+  fact: His verdict at the time.
+  says: []
+  used_in:
+  - outline
+  as_of: '1991-12-31'
+  said_on: '1991'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: You pay a price for growing too rapidly.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: To Forbes in 1991, quoted by the Directory; the Forbes issue was not seen. The best hinge from 1990 to 2026.
+- id: c77
+  fact: His comment on the year's results, July 1991.
+  says: []
+  used_in:
+  - outline
+  as_of: '1991-07-10'
+  source: Computer Business Review (now Tech Monitor), "Despite falling sales in last quarter, Oracle feels much happier about itself now", 10 Jul 1991
+  url: https://techmonitor.ai/technology/despite_falling_sales_in_last_quarter_oracle_feels_much_happier_about_itself_now
+  kind: secondary
+  quote: Fiscal 1991 was a difficult challenging year which forced us to re-examine our growth objectives
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/computer-business-review-1991-07-10-oracle-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+- id: c78
+  fact: Version 7, released in 1992, saved the company.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  happened_on: '1992'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: Version 7 is really the release that everybody would acknowledge saved the company’s cookies.
+  speaker: Ken Jacobs
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+- id: c79
+  fact: Within three years it was earning 283.7 million dollars.
+  says: []
+  used_in:
+  - outline
+  value: 283720000
+  unit: USD
+  as_of: '1994-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Net income (loss) 283,720 98,256 61,510 (12,401) 80,877
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-1994-10k-excerpt.txt
+
+# ===== 6. THE RIVALRY YEARS =====
+- id: c80
+  fact: One rival a year.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: 'And Larry’s philosophy was very clear: you only compete with one company per year.'
+  speaker: Jerry Held
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: Held ran the database group from 1993 to 1997.
+- id: c81
+  fact: Somebody else had to lose.
+  says: []
+  used_in:
+  - outline
+  as_of: '2007-06-12'
+  source: 'Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, reference X4069.2007'
+  url: https://archive.computerhistory.org/resources/access/text/2012/12/102746581-05-01-acc.pdf
+  kind: primary
+  quote: And, it was not good enough for Oracle to win. It was important for somebody else to lose.
+  speaker: Jerry Held
+  retrieved: '2026-12-30'
+  saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
+  note: Held's words, not Ellison's.
+- id: c82
+  fact: Beating Microsoft was the job (his words).
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: It’s my job for Oracle — to move from the number two software company in the world to become the number one software company in the world. That’s my job, that’s what I’m paid for.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 8:35 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho)'
+- id: c83
+  fact: Or be fired.
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: If I’m not aggressive enough in the pursuit of that, if I’m not successful in the pursuit of that, I should be gotten rid of.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 8:45 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho)'
+- id: c84
+  fact: Steve Jobs told him he did not need more money.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: Larry, this is why it’s so important that I’m your friend. You don’t need any more money.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 17:08 of the sound file of the USC speech on The Singju Post page'
+  note: Ellison quoting Jobs in 2016 about a walk in mid-1995. Say "as he tells it". USC's own report prints the same words.
+
+# ===== 7. THE LATE START IN THE CLOUD =====
+- id: c85
+  fact: 'September 2008: cloud computing is "complete gibberish".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2008-09-30'
+  said_on: 2008-09
+  source: InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'", 27 May 2010, transcribing an audio file of September 2008
+  url: https://www.informationweek.com/it-sectors/global-cio-oracle-s-larry-ellison-embraces-cloud-computing-s-idiocy-
+  kind: secondary
+  quote: maybe I'm an idiot--but I have NO idea what anyone's talking about! It's really complete gibberish
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/informationweek-2010-05-27-ellison-cloud-2008-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: InformationWeek's own transcription of an audio file, capitals theirs. The day in September is not given.
+- id: c86
+  fact: '"When is this idiocy going to stop?"'
+  says: []
+  used_in:
+  - outline
+  as_of: '2008-09-30'
+  said_on: 2008-09
+  source: InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'", 27 May 2010, transcribing an audio file of September 2008
+  url: https://www.informationweek.com/it-sectors/global-cio-oracle-s-larry-ellison-embraces-cloud-computing-s-idiocy-
+  kind: secondary
+  quote: WHEN is this IDIOCY gonna STOP??
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/informationweek-2010-05-27-ellison-cloud-2008-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: Computerworld prints "going to". The recording settles it.
+- id: c87
+  fact: 'Fair to him: he also said the fashion, not the machines, was the joke; in 2012 he stopped fighting the name.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2012-05-30'
+  source: TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage interview with Kara Swisher)
+  url: https://techcrunch.com/2012/05/30/larry-ellison-cloud-computing
+  kind: secondary
+  quote: I’m no longer resisting the name. Call it what you want.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/techcrunch-2012-05-30-ellison-cloud-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+- id: c88
+  fact: He objected to people calling it new.
+  says: []
+  used_in:
+  - outline
+  as_of: '2012-05-30'
+  source: TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage interview with Kara Swisher)
+  url: https://techcrunch.com/2012/05/30/larry-ellison-cloud-computing
+  kind: secondary
+  quote: I objected to some people saying it was new. I like it because it’s a charismatic brand for the next generation of computing.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/techcrunch-2012-05-30-ellison-cloud-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+- id: c89
+  fact: In summer 2014 renting out computing power brought in 138 million dollars a quarter.
+  says: []
+  used_in:
+  - outline
+  value: 138000000
+  unit: USD
+  as_of: '2014-08-31'
+  source: Oracle Corporation, results release for the quarter to 31 Aug 2014, 18 Sep 2014 (Form 8-K, accession 0001193125-14-345688, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312514345688/d788531dex991.htm
+  kind: primary
+  quote: Infrastructure-as-a-service (IaaS) cloud revenue was up 26% to $138 million.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2014-09-18-8k-results-excerpt.txt
+  note: June to August 2014. The make-up of this line has changed since; treat the comparison as an order of magnitude.
+- id: c90
+  fact: 'Latest quarter: 10.0 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 10037000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Cloud infrastructure 10,037 146% 146% 4,079
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: September to November 2026, unaudited, in millions.
+- id: c91
+  fact: OUR SUM. About 73 times as much, twelve years later.
+  says: []
+  used_in:
+  - outline
+  value: 72.7
+  unit: times
+  as_of: '2026-11-30'
+  kind: own
+  calc: c90 / c89
+  stale_after: '2027-03-11'
+  note: The line's definition changed on the way. Say "roughly 70 times".
+- id: c92
+  fact: 'Fiscal 2026: cloud infrastructure passed half of all cloud sales.'
+  says: []
+  used_in:
+  - outline
+  value: 53
+  unit: percent
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Our cloud infrastructure revenues represented 53%, 42% and 35% of our total cloud revenues during fiscal 2026, 2025 and 2024, respectively.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+
+# ===== 8. STEPPING DOWN, AND WHERE HE STANDS NOW =====
+- id: c93
+  fact: '18 September 2014: he gives up the chief executive job and becomes chairman and technology chief.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2014-09-18'
+  happened_on: '2014-09-18'
+  source: Oracle Corporation, "Oracle Board Appoints Larry Ellison Executive Chairman and CTO", 18 Sep 2014 (Form 8-K filed 23 Sep 2014, accession 0001193125-14-350215, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312514350215/d793532dex991.htm
+  kind: primary
+  quote: elected Larry Ellison to the position of Executive Chairman of Oracle’s Board and appointed him the company’s Chief Technology Officer
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2014-09-18-8k-ellison-cto.txt
+- id: c94
+  fact: His words that day.
+  says: []
+  used_in:
+  - outline
+  as_of: '2014-09-18'
+  source: Oracle Corporation, "Oracle Board Appoints Larry Ellison Executive Chairman and CTO", 18 Sep 2014 (Form 8-K filed 23 Sep 2014, accession 0001193125-14-350215, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312514350215/d793532dex991.htm
+  kind: primary
+  quote: Safra and Mark will now report to the Oracle Board rather than to me
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2014-09-18-8k-ellison-cto.txt
+  recording_check: 'WRITTEN STATEMENT in a company release: never spoken aloud, so nothing to hear'
+  note: 'A written statement in a release: never say he was heard saying it.'
+- id: c95
+  fact: He had been chief executive from June 1977 to September 2014.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-25'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: Mr. Ellison served as our CEO from June 1977, when he founded Oracle, until September 2014.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+- id: c96
+  fact: He is 82, Executive Chair and Chief Technology Officer.
+  says: []
+  used_in:
+  - outline
+  value: 82
+  unit: years old
+  as_of: '2026-09-25'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: Lawrence J. Ellison Executive Chair, Chief Technology Officer (CTO) and Founder, Oracle Corporation 82 1977
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  stale_after: '2027-08-17'
+- id: c97
+  fact: 'Two new chief executives since 22 September 2025: Clay Magouyrk and Mike Sicilia.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-22'
+  happened_on: '2025-09-22'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: Mr. Magouyrk and Mr. Sicilia were each appointed as CEO on September 22, 2025.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+- id: c98
+  fact: What he said about the race that day.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-22'
+  source: Oracle Corporation, release naming Clay Magouyrk and Mike Sicilia chief executives, 22 Sep 2025 (Form 8-K, accession 0001193125-25-210089, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500dex991.htm
+  kind: primary
+  quote: Humanity is investing enormous resources in the race to advance Artificial Intelligence. Oracle Cloud Infrastructure is playing a major part in that effort.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-09-22-8k-new-ceos.txt
+  recording_check: 'WRITTEN STATEMENT in a company release: never spoken aloud, so nothing to hear'
+  note: Written statement.
+- id: c99
+  fact: He holds 1.158 billion Oracle shares.
+  says: []
+  used_in:
+  - outline
+  value: 1158375174
+  unit: shares
+  as_of: '2026-09-21'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: Lawrence J. Ellison (2) 1,158,375,174 38.2%
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  stale_after: '2027-09-30'
+  note: The record date is in the proxy; options within 60 days included. The share of 38.2 percent was before the November 2026 sale of new shares.
+- id: c100
+  fact: That was 38.2 percent of the company.
+  says: []
+  used_in:
+  - outline
+  value: 38.2
+  unit: percent
+  as_of: '2026-09-21'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: Lawrence J. Ellison (2) 1,158,375,174 38.2%
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  stale_after: '2027-09-30'
+  note: New shares were sold in November 2026, so today's share is a little lower.
+- id: c101
+  fact: He has pledged 413 million of them for personal loans.
+  says: []
+  used_in:
+  - outline
+  value: 413000000
+  unit: shares
+  as_of: '2026-09-21'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: had pledged 413 million shares of Oracle common stock as collateral to secure certain personal indebtedness
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  stale_after: '2027-09-30'
+  sensitive: true
+  note: Always with the board's view, next row.
+- id: c102
+  fact: 'The board''s side: not a material risk.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-21'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: the Governance Committee believes that Mr. Ellison’s pledging arrangements do not pose a material risk to stockholders or to Oracle
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  stale_after: '2027-09-30'
+  sensitive: true
+- id: c103
+  fact: Some shareholders worry about it, the company says.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-25'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: Some stockholders continued to express concern that Mr. Ellison’s pledging of Oracle common stock could pose a risk to Oracle and its stockholders.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  sensitive: true
+- id: c104
+  fact: OUR SUM. About 36 of every 100 of his shares are pledged.
+  says: []
+  used_in:
+  - outline
+  value: 35.65
+  unit: percent
+  as_of: '2026-09-21'
+  kind: own
+  calc: c101 / c99 * 100
+  stale_after: '2027-09-30'
+- id: c105
+  fact: Oracle sold new shares at 116 dollars in November 2026.
+  says: []
+  used_in:
+  - outline
+  value: 116
+  unit: USD per share
+  as_of: '2026-11-04'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: 86.2 million shares of common stock at $116.00 per share
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  counterparty: closed 2026-11-04
+  note: A price from the company's own release, so it may be shown. Dated, never "now".
+- id: c106
+  fact: OUR SUM. At that price his holding was worth about 134 billion dollars.
+  says: []
+  used_in:
+  - outline
+  value: 134371520184
+  unit: USD
+  as_of: '2026-11-04'
+  kind: own
+  calc: c99 * c105
+  note: 'Holding of 21 Sep 2026 at the 4 Nov 2026 offering price. Not his wealth: he has other assets and loans.'
+- id: c107
+  fact: 'His pay: a 50 million dollar option award with no value at year end.'
+  says: []
+  used_in:
+  - outline
+  value: 280.07
+  unit: USD per share
+  as_of: '2026-05-31'
+  source: Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001193125-26-402816
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm
+  kind: primary
+  quote: The stock options, including the PSOs, had no intrinsic value at fiscal year end because the exercise price of $280.07 exceeded Oracle’s stock price
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-25-proxy-excerpt.txt
+  note: 'A filing''s own price: 280.07 dollars at the grant, against 116 dollars for the shares sold in November 2026.'
+- id: c108
+  fact: '10 December 2026: he testified before a House committee about the veterans'' health records contract.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-10'
+  happened_on: '2026-12-10'
+  source: Stars and Stripes, on the House Veterans' Affairs Committee hearing of 10 Dec 2026, 11 Dec 2026
+  url: https://www.stripes.com/veterans/2026-12-11/house-va-committee-oracle-health-records-23729902.html
+  kind: secondary
+  quote: Committee members had issued a subpoena for Ellison to testify
+  retrieved: '2026-12-30'
+  saved: research/sources/stripes-2026-12-11-ellison-va-hearing-excerpt.txt
+  stale_after: '2027-01-30'
+  counterparty: 'not a deal: a hearing before Congress, reviewed by source-researcher, 2026-12-30'
+  sensitive: true
+  note: Not about AI or OpenAI. The outline should give it one line or leave it out. Accusations were made and he denied asking for the increase; the official transcript is not out.
+- id: c109
+  fact: His name is not among the speakers on the 14 December 2026 results call.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: Joining me on the call today are Chief Executive Officer, Clay Magouyrk; Chief Executive Officer, Mike Sicilia; and Chief Financial Officer, Hilary Maxson.
+  speaker: Bill Choi
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  note: Do not guess why.
+
+# ===== 9. THE BET: OPENAI, WHAT IS ANNOUNCED AND WHAT IS FILED =====
+- id: c110
+  fact: 'June 2024: OpenAI starts to use Oracle''s cloud, through Microsoft.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-06-11'
+  source: Oracle Corporation, "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform", 11 Jun 2024
+  url: https://www.oracle.com/news/announcement/openai-selects-oracle-cloud-infrastructure-to-extend-microsoft-azure-ai-platform-2024-06-11/
+  kind: primary
+  quote: Oracle, Microsoft, and OpenAl are partnering to extend the Microsoft Azure Al platform to Oracle Cloud Infrastructure (OCI) to provide additional capacity for OpenAl.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2024-06-11-openai-selects-oci-excerpt.txt
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: The page writes OpenAl with a small L; copied as it stands.
+- id: c111
+  fact: Altman's words that day.
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-06-11'
+  source: Oracle Corporation, "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform", 11 Jun 2024
+  url: https://www.oracle.com/news/announcement/openai-selects-oracle-cloud-infrastructure-to-extend-microsoft-azure-ai-platform-2024-06-11/
+  kind: primary
+  quote: We are delighted to be working with Microsoft and Oracle. OCI will extend Azure’s platform and enable OpenAI to continue to scale
+  speaker: Sam Altman
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2024-06-11-openai-selects-oci-excerpt.txt
+  recording_check: 'WRITTEN STATEMENT in a company release: never spoken aloud, so nothing to hear'
+  note: Written statement.
+- id: c112
+  fact: Ellison's words that day.
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-06-11'
+  source: Oracle Corporation, "OpenAI Selects Oracle Cloud Infrastructure to Extend Microsoft Azure AI Platform", 11 Jun 2024
+  url: https://www.oracle.com/news/announcement/openai-selects-oracle-cloud-infrastructure-to-extend-microsoft-azure-ai-platform-2024-06-11/
+  kind: primary
+  quote: The race to build the world’s greatest large language model is on, and it is fueling unlimited demand for Oracle’s Gen2 AI infrastructure
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2024-06-11-openai-selects-oci-excerpt.txt
+  recording_check: 'WRITTEN STATEMENT in a company release: never spoken aloud, so nothing to hear'
+  note: Written statement.
+- id: c113
+  fact: 'September 2024: the sushi dinner where he and Elon Musk begged Jensen Huang for chips.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-09-14'
+  source: Tom's Hardware, "Elon Musk and Larry Ellison begged Nvidia CEO Jensen Huang for AI GPUs at dinner", 14 Sep 2024
+  url: https://www.tomshardware.com/tech-industry/elon-musk-and-oracle-founder-begged-nvidia-ceo-jensen-huang-for-ai-gpus-at-dinner
+  kind: secondary
+  quote: I would describe the dinner as me and Elon begging Jensen for GPUs. Please take our money; no, take more of it.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/tomshardware-2024-09-14-ellison-huang-dinner-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: Press versions differ in the small words; the event was an Oracle analyst meeting or call in the days before 14 Sep 2024. Hear it before voicing.
+- id: c114
+  fact: '21 January 2025, White House: Stargate is announced: 500 billion dollars over four years.'
+  says: []
+  used_in:
+  - outline
+  value: 500000000000
+  unit: USD
+  as_of: '2025-01-21'
+  source: OpenAI and SoftBank, "Announcing The Stargate Project", 21 Jan 2025
+  url: https://openai.com/index/announcing-the-stargate-project/
+  kind: primary
+  quote: The Stargate Project is a new company which intends to invest $500 billion over the next four years building new AI infrastructure for OpenAI in the United States.
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2025-01-21-announcing-stargate-excerpt.txt
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: '"Intends". Oracle is one of four first equity funders.'
+- id: c115
+  fact: Oracle among the first funders.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-01-21'
+  source: OpenAI and SoftBank, "Announcing The Stargate Project", 21 Jan 2025
+  url: https://openai.com/index/announcing-the-stargate-project/
+  kind: primary
+  quote: The initial equity funders in Stargate are SoftBank, OpenAI, Oracle, and MGX.
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2025-01-21-announcing-stargate-excerpt.txt
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: No filed Oracle figure for a stake in Stargate was found. Do not give one.
+- id: c116
+  fact: Ellison at the White House.
+  says: []
+  used_in:
+  - outline
+  value: 500000
+  unit: square feet
+  as_of: '2025-01-21'
+  source: 'US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025'
+  url: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
+  kind: primary
+  quote: the first of them are under construction in Texas. Each building is a half a million square feet.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/white-house-2025-01-21-stargate-remarks-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
+  note: Official US government record.
+- id: c117
+  fact: 'Ellison: ten buildings, going to twenty.'
+  says: []
+  used_in:
+  - outline
+  value: 10
+  unit: buildings
+  as_of: '2025-01-21'
+  source: 'US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025'
+  url: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
+  kind: primary
+  quote: There are 10 buildings currently under— you know, currently being built, but that will expand to 20
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/white-house-2025-01-21-stargate-remarks-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
+- id: c118
+  fact: 'Ellison: working with OpenAI for a while.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-01-21'
+  source: 'US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025'
+  url: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
+  kind: primary
+  quote: We've actually been—been working with OpenAI for a while
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/white-house-2025-01-21-stargate-remarks-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
+- id: c119
+  fact: Altman, beside him.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-01-21'
+  source: 'US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157: Remarks on Artificial Intelligence Infrastructure Development and an Exchange With Reporters, 21 Jan 2025'
+  url: https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm
+  kind: primary
+  quote: I think this will be the most important project of this era.
+  speaker: Sam Altman
+  retrieved: '2026-12-30'
+  saved: research/sources/white-house-2025-01-21-stargate-remarks-excerpt.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (US government record), not heard
+- id: c120
+  fact: 'July 2025: the agreement for 4.5 gigawatts.'
+  says: []
+  used_in:
+  - outline
+  value: 4.5
+  unit: gigawatts
+  as_of: '2025-07-22'
+  source: OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", July 2025
+  url: https://openai.com/index/stargate-advances-with-partnership-with-oracle/
+  kind: primary
+  quote: Oracle and OpenAI have entered an agreement to develop 4.5 gigawatts of additional Stargate data center capacity in the U.S.
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2025-07-22-stargate-oracle-4-5-gw-excerpt.txt
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: The page shows no day in our copy; the 23 Sep page says "In July".
+- id: c121
+  fact: '23 September 2025: OpenAI puts a price on it: more than 300 billion dollars over five years.'
+  says: []
+  used_in:
+  - outline
+  value: 300000000000
+  unit: USD
+  as_of: '2025-09-23'
+  source: OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites", 23 Sep 2025
+  url: https://openai.com/index/five-new-stargate-sites/
+  kind: primary
+  quote: This represents a partnership that exceeds $300 billion between the two companies over the next five years.
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2025-09-23-five-new-stargate-sites-excerpt.txt
+  stale_after: '2027-01-30'
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: THE TITLE'S NUMBER. It is OpenAI's own statement, not a filing. Always "OpenAI said in September 2025". Terms are not public. Watch for a public S-1.
+- id: c122
+  fact: Oracle's 10-Q of 15 December 2026 never uses the word OpenAI. It says "certain significant cloud contracts".
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: primarily attributable to certain significant cloud contracts that were entered into during the period
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: 'Searched in full, 30 Dec 2026: 0 hits for OpenAI in this 10-Q, the 10-Q of 11 Sep 2026, the 10-K of 22 Jun 2026, the proxy and the December results release. Never say a filing shows the 300 billion.'
+- id: c123
+  fact: Oracle itself does name OpenAI as a customer, in a release of 1 February 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-01'
+  source: Oracle Corporation, "Oracle announces Equity and Debt Financing Plan for Calendar Year 2026", 1 Feb 2026 (Oracle release carried by PR Newswire)
+  url: https://www.prnewswire.com/news-releases/oracle-announces-equity-and-debt-financing-plan-for-calendar-year-2026-302675778.html
+  kind: primary
+  quote: the contracted demand from our largest Oracle Cloud Infrastructure customers, including AMD, Meta, NVIDIA, OpenAI, TikTok, xAI and others
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-02-01-financing-plan-excerpt.txt
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: The best primary bridge between Oracle's own words and the name OpenAI.
+- id: c124
+  fact: Asked about OpenAI on 14 December 2026, Oracle's finance chief said they are confident, and that it is in the audited orders.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: we feel confident in providing the compute that we are to them plus reflecting what we have for them in our audited RPO
+  speaker: Hilary Maxson
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  note: Oracle gives no figure for OpenAI's part.
+- id: c125
+  fact: And that they watch its finances.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: when it comes to OpenAI, specifically, we follow closely how they're doing in terms of financial results
+  speaker: Hilary Maxson
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c126
+  fact: 'The chief executive: other customers would take the machines.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: And we've shown our ability to very rapidly take our very flexible infrastructure and deploy it for other customers.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c127
+  fact: 'OpenAI''s yearly sales pace at the end of 2025: more than 20 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 20000000000
+  unit: USD a year
+  as_of: '2025-12-31'
+  source: OpenAI, "A business that scales with the value of intelligence", January 2026
+  url: https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/
+  kind: primary
+  quote: $2B ARR in 2023, $6B in 2024, and $20B+ in 2025
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2026-01-revenue-and-compute-excerpt.txt
+  stale_after: '2027-01-30'
+  note: 'ARR is a pace (the latest month times twelve), OpenAI''s own figure, not audited. A year old: no newer figure from OpenAI itself was found.'
+- id: c128
+  fact: OpenAI has filed confidentially to sell shares to the public.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-30'
+  source: OpenAI, "OpenAI submits confidential S-1", June 2026
+  url: https://openai.com/index/openai-submits-confidential-s-1/
+  kind: primary
+  quote: We recently submitted a confidential S-1.
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2026-confidential-s1-excerpt.txt
+  stale_after: '2027-01-30'
+  note: 'The page carries no day in our copy; press dates it early June 2026. When the S-1 is public it will give the Oracle terms: re-check on upload day.'
+- id: c129
+  fact: OUR SUM. 300 billion dollars over five years is 60 billion a year.
+  says: []
+  used_in:
+  - outline
+  value: 60000000000
+  unit: USD a year
+  as_of: '2025-09-23'
+  kind: own
+  calc: c121 / 5
+  note: 'An average, not a schedule: nobody has published one. "exceeds" makes it a floor.'
+- id: c130
+  fact: 'Oracle''s whole sales in the year to 31 May 2026: 67.4 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 67357000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Total revenues $ 67,357 17% 16% $ 57,399
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  note: In millions. Also in the SEC data pull, research/data/edgar_ORCL.csv.
+- id: c131
+  fact: OUR SUM. One customer's promise is worth about 89 cents a year for every dollar Oracle sold in all of last year.
+  says: []
+  used_in:
+  - outline
+  value: 0.891
+  unit: USD per USD
+  as_of: '2026-05-31'
+  kind: own
+  calc: (c121 / 5) / c130
+  note: 'An announcement set against audited sales: say both labels.'
+- id: c132
+  fact: OUR SUM. It is also three times what OpenAI itself was bringing in, by its own pace at the end of 2025.
+  says: []
+  used_in:
+  - outline
+  value: 3.0
+  unit: times
+  as_of: '2025-12-31'
+  kind: own
+  calc: (c121 / 5) / c127
+  stale_after: '2027-01-30'
+  note: 'At most three times ("20B+"). Old figure: say the date. A rival (Think School) made a like comparison.'
+
+# ===== 10. WHAT ORACLE HAS PROMISED: LEASES, ORDERS, BORROWING, SPENDING =====
+- id: c133
+  fact: 'Leases signed but not yet started: 263 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 263000000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: As of November 30, 2026, we had $263 billion of additional lease commitments, substantially all related to data center arrangements
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  counterparty: 'not a deal: a total in a filing, reviewed by source-researcher, 2026-12-30'
+  note: 'The filing discloses it: never "hidden". It names no customer: never "for OpenAI".'
+- id: c134
+  fact: For 15 to 19 years.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: for terms of 15 to 19 years that were not reflected on our condensed consolidated balance sheets
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: '"Not on the balance sheet" is ordinary accounting: a lease goes on when it starts.'
+- id: c135
+  fact: Three months earlier it was 288 billion.
+  says: []
+  used_in:
+  - outline
+  value: 288000000000
+  unit: USD
+  as_of: '2026-08-31'
+  source: Oracle Corporation, Form 10-Q for the quarter to 31 Aug 2026, filed 11 Sep 2026, accession 0001193125-26-389274
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+  kind: primary
+  quote: As of August 31, 2026, we had $288 billion of additional lease commitments
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-11-10q-excerpt.txt
+  note: Later replaced by 263. The filing gives no reason for the fall.
+- id: c136
+  fact: 'At 31 May 2026: 260 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 260000000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: As of May 31, 2026, we had $260 billion of additional lease commitments
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+- id: c137
+  fact: 'At 28 February 2026: 261 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 261000000000
+  unit: USD
+  as_of: '2026-02-28'
+  source: Oracle Corporation, Form 10-Q for the quarter to 28 Feb 2026, filed 11 Mar 2026, accession 0001193125-26-101045
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/orcl-20260228.htm
+  kind: primary
+  quote: As of February 28, 2026, we had $261 billion of additional lease commitments
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-03-11-10q-excerpt.txt
+- id: c138
+  fact: 'A year ago: 248 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 248000000000
+  unit: USD
+  as_of: '2025-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2025, filed 11 Dec 2025, accession 0001193125-25-315925
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm
+  kind: primary
+  quote: As of November 30, 2025, we had $248 billion of additional lease commitments
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-12-11-10q-excerpt.txt
+  note: 'Five dates in a row: our own chart.'
+- id: c139
+  fact: OUR SUM. It fell by 25 billion dollars in one quarter.
+  says: []
+  used_in:
+  - outline
+  value: 25000000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c135 - c133
+  stale_after: '2027-03-11'
+  note: Leases leave this line when they start (and go on the balance sheet) or when a plan changes. The filing does not say which. Do not call it a cancellation.
+- id: c140
+  fact: Oracle guides to more than 90 billion dollars of sales this year.
+  says: []
+  used_in:
+  - outline
+  value: 90000000000
+  unit: USD
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: Oracle continues to expect total revenue above $90 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  note: Year to 31 May 2027. A forecast.
+- id: c141
+  fact: OUR SUM. The leases are worth just under three years of this year's expected sales.
+  says: []
+  used_in:
+  - outline
+  value: 2.92
+  unit: years
+  as_of: '2026-11-30'
+  kind: own
+  calc: c133 / c140
+  stale_after: '2027-03-11'
+  note: 'At most 2.9, because the guide is "above" 90. Paid over 15 to 19 years, not at once: say so.'
+- id: c142
+  fact: 'Signed orders: 638 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 638000000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Remaining performance obligations were $638 billion as of November 30, 2026
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: Contracts signed, not yet delivered. Not sales, not cash.
+- id: c143
+  fact: About 15 percent of it falls due within 12 months.
+  says: []
+  used_in:
+  - outline
+  value: 15
+  unit: percent
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: of which we expect to recognize approximately 15% as revenues over the next twelve months, 39% over the subsequent month 13 to month 36, 33% over the subsequent month 37 to month 60 and the remainder thereafter
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c144
+  fact: OUR SUM. That is about 96 billion dollars in the next 12 months.
+  says: []
+  used_in:
+  - outline
+  value: 95700000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c142 * c143 / 100
+  stale_after: '2027-03-11'
+  note: '"Approximately 15%": say "roughly 96 billion".'
+- id: c145
+  fact: OUR SUM. The orders are worth about nine and a half years of last year's sales.
+  says: []
+  used_in:
+  - outline
+  value: 9.47
+  unit: years
+  as_of: '2026-11-30'
+  kind: own
+  calc: c142 / c130
+  stale_after: '2027-03-11'
+- id: c146
+  fact: 'Orders a year earlier: 523 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 523000000000
+  unit: USD
+  as_of: '2025-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Remaining performance obligations were $638 billion and $523 billion as of November 30, 2026 and 2025, respectively.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+- id: c147
+  fact: 'Orders two years earlier, before the OpenAI agreement: 97.3 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 97300000000
+  unit: USD
+  as_of: '2024-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2025, filed 11 Dec 2025, accession 0001193125-25-315925
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm
+  kind: primary
+  quote: Remaining performance obligations were $523.3 billion and $97.3 billion as of November 30, 2025 and 2024, respectively.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-12-11-10q-excerpt.txt
+  note: Oracle does not say how much of the jump is OpenAI.
+- id: c148
+  fact: 'Three months earlier the orders were 664 billion: they fell.'
+  says: []
+  used_in:
+  - outline
+  value: 664000000000
+  unit: USD
+  as_of: '2026-08-31'
+  source: Oracle Corporation, Form 10-Q for the quarter to 31 Aug 2026, filed 11 Sep 2026, accession 0001193125-26-389274
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+  kind: primary
+  quote: Remaining performance obligations were $664 billion as of August 31, 2026
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-09-11-10q-excerpt.txt
+- id: c149
+  fact: OUR SUM. The orders fell by 26 billion dollars in one quarter.
+  says: []
+  used_in:
+  - outline
+  value: 26000000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c148 - c142
+  stale_after: '2027-03-11'
+- id: c150
+  fact: 'Why: a new US rule of November 2026, among other things.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: we reduced remaining performance obligations associated with certain contracts that we have canceled or under which we do not expect to provide further services as a result of this new rule
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-02-01'
+  note: Customers from designated places. Not about OpenAI. A 90-day grace period is running.
+- id: c151
+  fact: 'Oracle must give back prepayments: 6.5 billion dollars within a year.'
+  says: []
+  used_in:
+  - outline
+  value: 6500000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Related refundable prepayments of $6.5 billion and $6.8 billion are included in other current liabilities and other non-current liabilities, respectively
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c152
+  fact: And 6.8 billion later.
+  says: []
+  used_in:
+  - outline
+  value: 6800000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Related refundable prepayments of $6.5 billion and $6.8 billion are included in other current liabilities and other non-current liabilities, respectively
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c153
+  fact: OUR SUM. 13.3 billion dollars to hand back in all.
+  says: []
+  used_in:
+  - outline
+  value: 13300000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c151 + c152
+  stale_after: '2027-03-11'
+- id: c154
+  fact: 'Borrowings due after a year: 124.9 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 124927000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Notes payable and other borrowings, non-current 124,927 122,342
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: In millions.
+- id: c155
+  fact: 'Borrowings due within a year: 9.9 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 9924000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Notes payable and other borrowings, current $ 9,924 $ 7,199
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: In millions.
+- id: c156
+  fact: OUR SUM. 134.9 billion dollars borrowed in all.
+  says: []
+  used_in:
+  - outline
+  value: 134851000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c154 + c155
+  stale_after: '2027-03-11'
+  note: 'The filing states the same total in its fair-value note: 134.9 billion.'
+- id: c157
+  fact: 'A year earlier, long-term: 100.0 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 99984000000
+  unit: USD
+  as_of: '2025-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2025, filed 11 Dec 2025, accession 0001193125-25-315925
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm
+  kind: primary
+  quote: Notes payable and other borrowings, non-current 99,984
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-12-11-10q-excerpt.txt
+- id: c158
+  fact: 'A year earlier, short-term: 8.1 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 8091000000
+  unit: USD
+  as_of: '2025-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2025, filed 11 Dec 2025, accession 0001193125-25-315925
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm
+  kind: primary
+  quote: Notes payable and other borrowings, current $ 8,091
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-12-11-10q-excerpt.txt
+- id: c159
+  fact: OUR SUM. 27 billion dollars more borrowed than a year before.
+  says: []
+  used_in:
+  - outline
+  value: 26776000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: (c154 + c155) - (c157 + c158)
+  stale_after: '2027-03-11'
+- id: c160
+  fact: 'Six months to 30 November 2026: sales of 41.4 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 41434000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Total revenues 22,089 16,058 41,434 30,983
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: 'In millions, unaudited: quarter, year-ago quarter, six months, year-ago six months.'
+- id: c161
+  fact: 'Same six months a year earlier: 31.0 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 30983000000
+  unit: USD
+  as_of: '2025-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Total revenues 22,089 16,058 41,434 30,983
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+- id: c162
+  fact: 'OUR SUM. Sales over the last twelve months: 77.8 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 77808000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c130 + c160 - c161
+  stale_after: '2027-03-11'
+- id: c163
+  fact: OUR SUM. Today Oracle owes about 1.73 dollars for every dollar of yearly sales. In the crisis year 1991 it was 19 cents.
+  says: []
+  used_in:
+  - outline
+  value: 1.733
+  unit: USD of debt per USD of sales
+  as_of: '2026-11-30'
+  kind: own
+  calc: (c154 + c155) / (c130 + c160 - c161)
+  stale_after: '2027-03-11'
+  note: 'Borrowings only, no leases, both years. MUST carry the other side: in 1991 Oracle was losing money and could not pay easily; now it earned 9.7 billion in six months and has signed orders. A contrast, not a forecast.'
+- id: c164
+  fact: 'Spent on equipment and buildings in those six months: 59.3 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 59324000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Capital expenditures ( 59,324 ) ( 20,535 )
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c165
+  fact: OUR SUM. 143 dollars spent on equipment and buildings for every 100 dollars of sales.
+  says: []
+  used_in:
+  - outline
+  value: 143.2
+  unit: USD per 100 USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c164 / c160 * 100
+  stale_after: '2027-03-11'
+- id: c166
+  fact: 'Cash from the business itself in those six months: 29.5 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 29510000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Net cash provided by operating activities 29,510 10,206
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c167
+  fact: Of which customers paid 11.9 billion in advance.
+  says: []
+  used_in:
+  - outline
+  value: 11867000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Increase in deferred revenues and other liabilities from customer prepayments 11,867
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c168
+  fact: OUR SUM. Without the advance payments the business brought in 17.6 billion, about 30 cents for each dollar spent building.
+  says: []
+  used_in:
+  - outline
+  value: 0.297
+  unit: USD per USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: (c166 - c167) / c164
+  stale_after: '2027-03-11'
+- id: c169
+  fact: 'Cash left after building, six months: minus 29.8 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: -29814000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Free cash flow $ (29,814 ) 189% $ (10,329 )
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: Speak it as "29.8 billion more went out than came in".
+- id: c170
+  fact: 'In the quarter alone: minus 24.4 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 24400000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: Free cash flow for the quarter was negative $24.4 billion reflecting the accelerated capital expenditures.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  note: Value is the size; it is negative.
+- id: c171
+  fact: 'New shares sold in the six months: 29.8 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 29786000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Proceeds from issuances of common stock via public offerings, net of issuance costs 29,786
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  counterparty: closed 2026-11-04
+- id: c172
+  fact: 'New bonds sold: 9.95 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 9951000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Proceeds from issuances of senior notes, net of issuance costs 9,951 17,880
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  counterparty: closed 2026-11-04
+- id: c173
+  fact: OUR SUM. Together 39.7 billion dollars raised from investors in six months.
+  says: []
+  used_in:
+  - outline
+  value: 39737000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c171 + c172
+- id: c174
+  fact: The dearest of those bonds pays 8.65 percent.
+  says: []
+  used_in:
+  - outline
+  value: 8.65
+  unit: percent
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: $1.5 billion of 8.65% senior notes due November 2046
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  counterparty: closed 2026-11-04
+- id: c175
+  fact: 'Interest bill, six months: 2.96 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2959000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Interest expense ( 1,531 ) ( 1,057 ) ( 2,959 ) ( 1,980 )
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c176
+  fact: OUR SUM. About 16 million dollars of interest a day.
+  says: []
+  used_in:
+  - outline
+  value: 16169000
+  unit: USD a day
+  as_of: '2026-11-30'
+  kind: own
+  calc: c175 / 183
+  stale_after: '2027-03-11'
+  note: 183 days, 1 June to 30 November.
+- id: c177
+  fact: 'What its bonds and loans were worth in the market: 105.5 billion against 134.9 billion owed.'
+  says: []
+  used_in:
+  - outline
+  value: 105500000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Level 2 inputs at November 30, 2026 and May 31, 2026 were $105.5 billion and $114.4 billion, respectively
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: 'The company''s own fair-value estimate. Old low-interest bonds always trade below face value when rates rise, so not all of it is worry about Oracle: say so or leave it out.'
+- id: c178
+  fact: OUR SUM. Oracle's debt was priced at about 78 cents on the dollar.
+  says: []
+  used_in:
+  - outline
+  value: 0.782
+  unit: USD per USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c177 / (c154 + c155)
+  stale_after: '2027-03-11'
+  note: Same warning as the row above.
+- id: c179
+  fact: 'Plan for the year: 90 to 95 billion dollars of building, about 70 billion of it Oracle''s own cash.'
+  says: []
+  used_in:
+  - outline
+  value: 70000000000
+  unit: USD
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: full-year fiscal 2027 capital expenditures guidance of $90 to $95 billion and net cash outlay for capital expenditures of approximately $70 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+- id: c180
+  fact: 'Profit in the same six months: 9.7 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 9718000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Net income $ 4,958 $ 6,135 $ 9,718 $ 9,062
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: 'Fairness row: Oracle is profitable.'
+
+# ===== 11. WHAT THE FILINGS SAY ABOUT DEPENDING ON A FEW CUSTOMERS =====
+- id: c181
+  fact: Today no customer is a tenth of sales.
+  says: []
+  used_in:
+  - outline
+  value: 10
+  unit: percent
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: No single customer accounted for 10% or more of our total revenues in fiscal 2026, 2025 or 2024.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+  note: 'True of sales so far, not of future orders. MUST be said: it corrects "Oracle lives off OpenAI".'
+- id: c182
+  fact: But the cloud arm leans on a number of large customers.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: In certain OCI offerings, we are more concentrated among a number of large customers, which could increase these risks.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+- id: c183
+  fact: What happens if they cannot pay, in Oracle's own risk list.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: if we overestimate customer demand or any of our key customers are unable to pay or ... otherwise perform under their contracts with us, we could be locked into multi-year commitments for excess data center space and related capital expenditures, as well as associated financings, without receiving corresponding revenue
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+  note: THE answer to "what if OpenAI cannot pay", from a filing. A page break falls at the dots. No customer is named.
+- id: c184
+  fact: The leases run longer than the customers' contracts.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: the terms, renewal options and pricing adjustments in our long-term data center leases typically do not align with the duration and pricing of customer contracts
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+  note: 'The mechanism in one line: five years of promise (OpenAI''s words) against 15 to 19 years of rent.'
+- id: c185
+  fact: Some customers may themselves be deep in debt.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: some of our customers may be highly leveraged and subject to their own operating and regulatory risks
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+- id: c186
+  fact: The returns depend on key customers keeping their word.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: The economic returns on these investments are dependent on customer demand and the ability of our key customers to meet their contractual obligations.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+- id: c187
+  fact: A downgrade could make it all dearer.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: changes to our outlook or credit rating or a withdrawal by any rating agency could negatively affect the value of both our debt and equity securities and increase the interest amounts we pay on certain outstanding or future debt
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  stale_after: '2027-06-20'
+
+# ===== 12. THE OTHER SIDE: THE BULL CASE IN THE COMPANY'S OWN WORDS =====
+- id: c188
+  fact: Fully funded until 2030, says Oracle.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: Oracle confirms that it is fully funded for its fiscal 2027 through fiscal 2030 investment cycle, excluding refinancing of existing debt
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  note: The company's claim. "Excluding refinancing" belongs with it.
+- id: c189
+  fact: Customers and suppliers carry 110 billion dollars of the upfront bill.
+  says: []
+  used_in:
+  - outline
+  value: 110000000000
+  unit: USD
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: Oracle expects to defer approximately $110 billion in upfront cash outlays through $40 billion in contracted customer prepayments, $45 billion in contracted customer provided hardware, and $25 billion in contracted vendor financing
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  counterparty: 'not a deal: a total over many contracts, reviewed by source-researcher, 2026-12-30'
+- id: c190
+  fact: Demand is still higher than supply, says the chief executive.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: we have a higher demand environment right now than we've actually ever seen in from actually a wider variety of customers
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c191
+  fact: Microsoft gave back a chip cluster; Oracle resold it at 12 percent more.
+  says: []
+  used_in:
+  - outline
+  value: 12
+  unit: percent
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: Before the GPUs were even returned, we resold the cluster at a 12% premium to what Microsoft was paying us.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  counterparty: closed 2026-12-14
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  note: 'The best answer to "what if a customer leaves", on a small scale. Microsoft''s side was not checked: say "Oracle says".'
+- id: c192
+  fact: In the new customer's hands in six and a half hours.
+  says: []
+  used_in:
+  - outline
+  value: 6.5
+  unit: hours
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: The cluster was returned, securely reprovisioned, and in a new customer's hands in 6.5 hours.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c193
+  fact: Cash flow turns positive in the second half of the year to May 2028, Oracle expects.
+  says: []
+  used_in:
+  - outline
+  value: 30000000000
+  unit: USD
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: The company expects to reach free cash flow positive during the second half of its fiscal year 2028 and is targeting more than $30 billion in free cash flow in fiscal year 2029.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  note: A target.
+- id: c194
+  fact: 'New cloud contracts in the quarter: 42 billion dollars, with Google, Meta and others.'
+  says: []
+  used_in:
+  - outline
+  value: 42000000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: new Cloud Infrastructure contracts totaling $42 billion were signed with Google, Meta and several other customers
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  counterparty: Google (Alphabet) and Meta
+  counterparty_checked: 2026-12-30 0001652044-26-000084
+  note: Shows it is not only OpenAI. Alphabet's 10-Q (29 Oct) and Meta's (22 Oct 2026, 0001628280-26-066773) do not name Oracle; both came before the quarter ended.
+- id: c195
+  fact: 'Abilene, Texas, is finished: a gigawatt-scale campus, ahead of schedule.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: Completed gigawatt-scale AI datacenter ahead of schedule in Abilene, Texas
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  note: 'The first place Ellison named at the White House in January 2025: announced, then built. The fairest scene for the bull case.'
+- id: c196
+  fact: 455,000 chips there.
+  says: []
+  used_in:
+  - outline
+  value: 455000
+  unit: chips
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: Abilene, Texas is now fully delivered with 455,000 GB200s across 832 megawatts of IT load.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c197
+  fact: New Mexico is harder.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: New Mexico, I think is obviously been trickier for us.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-01-30'
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  note: One of the sites OpenAI named in 2025. Permits and power still open.
+- id: c198
+  fact: Late delivery carries no penalty, mostly.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: we don't have penalties for late delivery, particularly in the large contracts
+  speaker: Hilary Maxson
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+
+# ===== 13. LAWSUITS: ALLEGATIONS, BOTH SIDES =====
+- id: c199
+  fact: 'Shareholders'' suit in Delaware: filed 3 February 2026, it names Ellison as technology chief.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-14'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: filed an amended class action complaint against us, our Chief Technology Officer, one of our Chief Executive Officers, two other Oracle executives and one member of the Board
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-01-15'
+  sensitive: true
+  note: The filing gives the title, not the name; the technology chief is Ellison. Civil, not criminal.
+- id: c200
+  fact: What it alleges.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-07-14'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: alleging that the defendants made or are responsible for false and misleading statements regarding Oracle’s cloud infrastructure business
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-01-15'
+  sensitive: true
+  note: Say "alleges". No finding.
+- id: c201
+  fact: Oracle's answer.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: We believe that we have meritorious defenses against this action, and we will continue to vigorously defend it.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-01-15'
+  sensitive: true
+  note: Always with the two rows above. A motion to dismiss was filed on 16 September 2026.
+- id: c202
+  fact: 'Bondholders'' suit in New York: decided 1 December 2026 on Oracle''s motion to dismiss. Ellison is a defendant.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  happened_on: '2026-12-01'
+  source: Supreme Court, New York County, Ohio Carpenters' Pension Plan v. Oracle Corporation et al, 2026 NY Slip Op 52072(U), Index No. 150612/2026, decided 1 Dec 2026 (caption only, on Leagle; the text is behind a subscription)
+  url: https://www.leagle.com/decision/innyco20261204432
+  kind: secondary
+  quote: Supreme Court, New York County.
+  retrieved: '2026-12-30'
+  saved: research/sources/ny-supreme-court-2026-12-01-oracle-bondholders-caption-excerpt.txt
+  stale_after: '2027-01-15'
+  sensitive: true
+  note: The caption lists Lawrence J. Ellison among the defendants. The text of the ruling was not readable (subscription; the court's own site refused us). Reported date in the press is 2 December.
+- id: c203
+  fact: The judge let it go on; that decides nothing about whether it is true.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-02'
+  source: 24/7 Wall St., "Oracle to Face Bondholders Who Say It Hid Its OpenAI Risk", 3 Dec 2026
+  url: https://247wallst.com/investing/2026/12/03/oracle-to-face-bondholders-who-say-it-hid-its-openai-risk/
+  kind: secondary
+  quote: The ruling lets those claims go forward but does not decide whether they are true.
+  retrieved: '2026-12-30'
+  saved: research/sources/247wallst-2026-12-03-oracle-bondholders-excerpt.txt
+  stale_after: '2027-01-15'
+  sensitive: true
+  note: Press. A person must read the order (2026 NY Slip Op 52072(U)) before the script speaks this.
+- id: c204
+  fact: 'What the bondholders allege: the papers hid plans to borrow more and a heavy dependence on OpenAI.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-02'
+  source: 24/7 Wall St., "Oracle to Face Bondholders Who Say It Hid Its OpenAI Risk", 3 Dec 2026
+  url: https://247wallst.com/investing/2026/12/03/oracle-to-face-bondholders-who-say-it-hid-its-openai-risk/
+  kind: secondary
+  quote: They also allege the documents hid Oracle’s “heavy dependence” on building data centers for one customer, OpenAI.
+  retrieved: '2026-12-30'
+  saved: research/sources/247wallst-2026-12-03-oracle-bondholders-excerpt.txt
+  stale_after: '2027-01-15'
+  sensitive: true
+  note: An allegation. Oracle declined to comment in January 2026 (Reuters); it had not commented on the ruling (24/7 Wall St.).
+- id: c205
+  fact: 'Oracle''s side: no comment.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-15'
+  source: Insurance Journal (Reuters), "Oracle Sued by Bondholders Over Losses Tied to AI Buildout", 15 Jan 2026
+  url: https://www.insurancejournal.com/news/national/2026/01/15/854381.htm
+  kind: secondary
+  quote: Oracle declined to comment.
+  retrieved: '2026-12-30'
+  saved: research/sources/insurance-journal-2026-01-15-oracle-bondholders-excerpt.txt
+  sensitive: true
+  note: On the day the suit was reported. The 10-Q of 15 December 2026 does not describe this case by name; it says other litigation is not expected to be material.
+- id: c206
+  fact: 'The bonds in question: 18 billion dollars, September 2025.'
+  says: []
+  used_in:
+  - outline
+  value: 18000000000
+  unit: USD
+  as_of: '2025-09-25'
+  source: Insurance Journal (Reuters), "Oracle Sued by Bondholders Over Losses Tied to AI Buildout", 15 Jan 2026
+  url: https://www.insurancejournal.com/news/national/2026/01/15/854381.htm
+  kind: secondary
+  quote: they bought $18 billion of senior notes and bonds that Oracle issued on September 25
+  retrieved: '2026-12-30'
+  saved: research/sources/insurance-journal-2026-01-15-oracle-bondholders-excerpt.txt
+  counterparty: closed 2025-09-26
+  sensitive: true
+
+# ===== 14. MONEY, PLANS AND DEALS (R14): EVERY REVENUE LINE, PLAN, INVESTMENT AND PARTNERSHIP =====
+- id: c207
+  fact: 'Revenue line, quarter: cloud (infrastructure and applications) 14.3 billion dollars, 65 percent of sales.'
+  says: []
+  used_in:
+  - outline
+  value: 14328000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Cloud $ 14,328 $ 7,977 $ 25,936 $ 15,162
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c208
+  fact: 'Revenue line, quarter: cloud applications 4.3 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 4291000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Cloud applications $ 4,291 10% 10% $ 3,898
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c209
+  fact: 'Revenue line, quarter: software 5.6 billion (support 4.8, licences 0.8).'
+  says: []
+  used_in:
+  - outline
+  value: 5637000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Software 5,637 5,877 11,187 11,598
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  note: 'Falling 4 percent. The old database money: still a quarter of sales.'
+- id: c210
+  fact: 'Revenue line, quarter: hardware 0.7 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 723000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Hardware 723 776 1,496 1,446
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c211
+  fact: 'Revenue line, quarter: services 1.4 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 1401000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Services 1,401 1,428 2,815 2,777
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+- id: c212
+  fact: 'Whole quarter: 22.1 billion dollars, up 38 percent.'
+  says: []
+  used_in:
+  - outline
+  value: 22100000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: Q2 Total Revenues up 38% in USD and constant currency to $22.1 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+- id: c213
+  fact: 'Year to May 2026: cloud infrastructure 18.1 billion, up 77 percent.'
+  says: []
+  used_in:
+  - outline
+  value: 18101000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Cloud infrastructure 18,101 77% 75% 10,234
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+- id: c214
+  fact: 'Year to May 2026: cloud applications 15.9 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 15888000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Cloud applications $ 15,888 11% 10% $ 14,272
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+- id: c215
+  fact: 'Year to May 2026: software support 19.8 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 19804000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Software support 19,804 1% -1% 19,523
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  note: The steady money behind the bet.
+- id: c216
+  fact: 'Year to May 2026: software licences 4.7 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 4737000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Software license 4,737 -9% -10% 5,201
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+- id: c217
+  fact: 'Year to May 2026: hardware 3.1 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 3084000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Hardware 3,084 5% 3% 2,936
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+- id: c218
+  fact: 'Year to May 2026: services 5.7 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 5743000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Services 5,743 10% 8% 5,233
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+- id: c219
+  fact: 'Plan: 225 billion dollars of sales in the year to May 2030.'
+  says: []
+  used_in:
+  - outline
+  value: 225000000000
+  unit: USD
+  as_of: '2026-10-28'
+  source: 'Oracle Corporation, "Oracle Investor Day 2026: Accelerating Value Creation", 28 Oct 2026 (Form 8-K, accession 0001193125-26-435853, Exhibit 99.1)'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm
+  kind: primary
+  quote: Set long-term outlook for FY30 of $225 billion+ in total revenue
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-10-28-8k-investor-day.txt
+  stale_after: '2027-03-11'
+- id: c220
+  fact: OUR SUM. That would be 3.3 times last year's sales in four years.
+  says: []
+  used_in:
+  - outline
+  value: 3.34
+  unit: times
+  as_of: '2026-10-28'
+  kind: own
+  calc: c219 / c130
+  stale_after: '2027-03-11'
+- id: c221
+  fact: 'Plan: growth pays for itself from the year to May 2029.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-28'
+  source: 'Oracle Corporation, "Oracle Investor Day 2026: Accelerating Value Creation", 28 Oct 2026 (Form 8-K, accession 0001193125-26-435853, Exhibit 99.1)'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm
+  kind: primary
+  quote: Confirmed that growth will be self-funded beginning in FY29
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-10-28-8k-investor-day.txt
+  stale_after: '2027-03-11'
+- id: c222
+  fact: 'Plan: building peaks in the years to May 2027 and 2028.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-28'
+  source: 'Oracle Corporation, "Oracle Investor Day 2026: Accelerating Value Creation", 28 Oct 2026 (Form 8-K, accession 0001193125-26-435853, Exhibit 99.1)'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm
+  kind: primary
+  quote: Following a period of peak capex in FY27-FY28, capital expenditures are expected to step-down in FY29
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-10-28-8k-investor-day.txt
+  stale_after: '2027-03-11'
+- id: c223
+  fact: A supplier lends up to 15.7 billion dollars to buy its equipment.
+  says: []
+  used_in:
+  - outline
+  value: 15700000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: we entered into a secured delayed draw term loan credit agreement with a supplier that provides for aggregate commitments of up to $15.7 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  counterparty: 'Broadcom Inc. (our reading: neither filing names the other)'
+  counterparty_checked: 2026-12-30 0001730168-26-000094
+  note: At 5.5 percent, secured on the equipment. Nothing drawn at 30 November 2026.
+- id: c224
+  fact: Broadcom's own annual report describes a loan of the same size to a customer, for AI racks.
+  says: []
+  used_in:
+  - outline
+  value: 15700000000
+  unit: USD
+  as_of: '2026-11-01'
+  source: Broadcom Inc., Form 10-K for the year to 1 Nov 2026, filed 16 Dec 2026, accession 0001730168-26-000094
+  url: https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm
+  kind: primary
+  quote: we entered into a secured delayed draw term loan credit agreement with a customer that provides for aggregate commitments of up to $15.7 billion to facilitate the customer’s AI rack purchases for its data center deployments
+  retrieved: '2026-12-30'
+  saved: research/sources/broadcom-2026-12-16-10k-excerpt.txt
+  stale_after: '2027-03-11'
+  counterparty: 'Oracle Corporation (our reading: neither filing names the other)'
+  counterparty_checked: 2026-12-30 0001193125-26-497485
+  note: 'Same wording, same sum, same autumn. "The two filings match" is our reading, say so. Press (CNBC, 30 Dec 2026) says the chips are OpenAI''s: headline only, no row, do not use yet.'
+- id: c225
+  fact: 'Investment: 15 percent of TikTok''s US business.'
+  says: []
+  used_in:
+  - outline
+  value: 15
+  unit: percent
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: with TikTok USDS Joint Venture LLC, an equity method investee in which we have an ownership interest of 15%
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  counterparty: TikTok USDS Joint Venture LLC
+  counterparty_checked: '2026-12-30 none files: private company'
+- id: c226
+  fact: 'Investment sold: Ampere, a chip maker, for a 2.7 billion dollar gain.'
+  says: []
+  used_in:
+  - outline
+  value: 2700000000
+  unit: USD
+  as_of: '2025-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: included a $2.7 billion gain from the sale of our investment in Ampere Computing Holdings LLC
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  counterparty: closed 2025-11-30
+- id: c227
+  fact: 'Promised to suppliers for parts and power: 62.2 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 62196000000
+  unit: USD
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: Total $ 62,196
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-03-11'
+  counterparty: 'not a deal: a total in a filing, reviewed by source-researcher, 2026-12-30'
+- id: c228
+  fact: Oracle stood behind up to 3.3 billion dollars of a landlord's borrowing (31 May 2026).
+  says: []
+  used_in:
+  - outline
+  value: 3300000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: a lease for which we have guaranteed up to $3.3 billion of the lessor’s borrowing, which matures in September 2026
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  counterparty: closed 2026-09-30
+  note: Not mentioned in the November 10-Q.
+- id: c229
+  fact: 'Partnership: Google''s own chips will run in Oracle''s cloud, and Google will rent from Oracle.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: We'll expand that partnership to deploy large-scale TPU clusters on OCI. Google will also rent GPU clusters from OCI to help meet the extraordinary demand for Gemini.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  counterparty: Google (Alphabet)
+  counterparty_checked: 2026-12-30 0001652044-26-000084
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c230
+  fact: 'Partnership: Meta has more than 100,000 chips from Oracle.'
+  says: []
+  used_in:
+  - outline
+  value: 100000
+  unit: chips
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: We've also provided Meta with more than 100,000 GPUs to support the continued growth of Muse.
+  speaker: Clay Magouyrk
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  counterparty: Meta Platforms
+  counterparty_checked: 2026-12-30 0001628280-26-066773
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+- id: c231
+  fact: 'Plan of 1 February 2026: raise 45 to 50 billion dollars in the year.'
+  says: []
+  used_in:
+  - outline
+  value: 50000000000
+  unit: USD
+  as_of: '2026-02-01'
+  source: Oracle Corporation, "Oracle announces Equity and Debt Financing Plan for Calendar Year 2026", 1 Feb 2026 (Oracle release carried by PR Newswire)
+  url: https://www.prnewswire.com/news-releases/oracle-announces-equity-and-debt-financing-plan-for-calendar-year-2026-302675778.html
+  kind: primary
+  quote: Oracle expects to raise $45 to $50 billion of gross cash proceeds during the 2026 calendar year.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-02-01-financing-plan-excerpt.txt
+  note: Value is the top of the range.
+- id: c232
+  fact: In the year to May 2026 it raised 43 billion in debt.
+  says: []
+  used_in:
+  - outline
+  value: 43000000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: Oracle Corporation, results release for the year to 31 May 2026, 10 Jun 2026 (Form 8-K, accession 0001193125-26-265848, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526265848/orcl-ex99_1.htm
+  kind: primary
+  quote: In fiscal year 2026, Oracle raised $43 billion in debt financing and $5 billion in equity financing.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-10-8k-results-excerpt.txt
+  counterparty: closed 2026-05-31
+
+# ===== 15. ENDING: WHAT TO WATCH, AND HIS OWN LAST WORD =====
+- id: c233
+  fact: 'Next results: expected 11 March 2027.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: we expect our Q3 fiscal 2027 earnings results will be announced on March 11, 2027
+  speaker: Bill Choi
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  stale_after: '2027-03-11'
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  note: 'What to watch 1: the 263 billion, the 638 billion and cash after building.'
+- id: c234
+  fact: 'What to watch 2: OpenAI''s share sale papers, no date.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-30'
+  source: OpenAI, "OpenAI submits confidential S-1", June 2026
+  url: https://openai.com/index/openai-submits-confidential-s-1/
+  kind: primary
+  quote: We have not decided on timing yet; it may be a while
+  retrieved: '2026-12-30'
+  saved: research/sources/openai-2026-confidential-s1-excerpt.txt
+  stale_after: '2027-01-30'
+- id: c235
+  fact: 'September 2025: the day the orders jumped to 455 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 455000000000
+  unit: USD
+  as_of: '2025-08-31'
+  source: Oracle Corporation, results release for the quarter to 31 Aug 2025, 9 Sep 2025 (Form 8-K, accession 0001193125-25-199175, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525199175/orcl-ex99_1.htm
+  kind: primary
+  quote: Q1 Remaining Performance Obligations $455 billion, up 359% in both USD and constant currency
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-09-09-8k-results-excerpt.txt
+  note: Announced 9 September 2025, two weeks before OpenAI named its price.
+- id: c236
+  fact: Three customers signed four of those contracts.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-09'
+  source: Oracle Corporation, results release for the quarter to 31 Aug 2025, 9 Sep 2025 (Form 8-K, accession 0001193125-25-199175, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525199175/orcl-ex99_1.htm
+  kind: primary
+  quote: We signed four multi-billion-dollar contracts with three different customers in Q1
+  speaker: Safra Catz
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2025-09-09-8k-results-excerpt.txt
+  recording_check: 'WRITTEN STATEMENT in a company release: never spoken aloud, so nothing to hear'
+  note: Then chief executive. No names given.
+- id: c237
+  fact: 'His words on that call: running out of capacity.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-09'
+  source: 'CRN Asia, "Oracle Q1 earnings: Ellison says AI inferencing fuels company''s monster pipeline", September 2025 (report of the 9 Sep 2025 call)'
+  url: https://www.crnasia.com/news-network/2025/oracle-q1-earnings-ellison-says-ai-inferencing-fuels-company
+  kind: secondary
+  quote: People are running out of inferencing capacity
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/crn-asia-2025-09-ellison-inferencing-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+- id: c238
+  fact: And his own test of the whole boom.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-09'
+  source: 'CRN Asia, "Oracle Q1 earnings: Ellison says AI inferencing fuels company''s monster pipeline", September 2025 (report of the 9 Sep 2025 call)'
+  url: https://www.crnasia.com/news-network/2025/oracle-q1-earnings-ellison-says-ai-inferencing-fuels-company
+  kind: secondary
+  quote: In the end, all this money we’re spending on (AI model) training is going to have to be translated into products that are sold, which is all inferencing.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/crn-asia-2025-09-ellison-inferencing-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: 'THE turn: Ellison himself says the money must come back as products sold. The brackets are CRN''s: leave them out only after hearing it.'
+- id: c239
+  fact: It cannot be about the money.
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: After a certain point, it can’t be about the money.
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 19:00 of the sound file of the USC speech on The Singju Post page'
+- id: c240
+  fact: 'How it ends: he does not know.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2016-05-13'
+  source: Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unofficial)
+  url: https://singjupost.com/full-transcript-larry-ellisons-speech-at-usc-commencement-2016/
+  kind: secondary
+  quote: Like any ongoing adventure, I have no idea how it ends
+  speaker: Larry Ellison
+  retrieved: '2026-12-30'
+  saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
+  recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 20:52 of the sound file of the USC speech on The Singju Post page'
+  note: 'The ending. Said in 2016 about his years in Silicon Valley, not about OpenAI: keep the year.'
+
+# ===== 16. OUR OWN DATA PULL: TEN YEARS OF FILED FIGURES (research/data/edgar_ORCL.csv) =====
+- id: c241
+  fact: 'Sales, year to 31 May 2017: 37.8 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 37792000000
+  unit: USD
+  as_of: '2017-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2017-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c242
+  fact: 'Sales, year to 31 May 2021: 40.5 billion dollars. Four flat years.'
+  says: []
+  used_in:
+  - outline
+  value: 40479000000
+  unit: USD
+  as_of: '2021-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2021-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c243
+  fact: 'Sales, year to 31 May 2026: 67.4 billion dollars (the same figure as in the 10-K row).'
+  says: []
+  used_in:
+  - outline
+  value: 67357000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,2026-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c244
+  fact: 'OUR SUM. Sales grew only 7 percent in the four years to May 2021: the cost of coming late to the cloud.'
+  says: []
+  used_in:
+  - outline
+  value: 7.1
+  unit: percent
+  as_of: '2021-05-31'
+  kind: own
+  calc: (c242 / c241 - 1) * 100
+  note: 'The figures are the filings''; "the cost of coming late" is our reading: say so.'
+- id: c245
+  fact: OUR SUM. And 66 percent in the five years after.
+  says: []
+  used_in:
+  - outline
+  value: 66.4
+  unit: percent
+  as_of: '2026-05-31'
+  kind: own
+  calc: (c243 / c242 - 1) * 100
+- id: c246
+  fact: Oracle spent 36.1 billion dollars buying back its own shares in the year to 31 May 2019.
+  says: []
+  used_in:
+  - outline
+  value: 36140000000
+  unit: USD
+  as_of: '2019-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:PaymentsForRepurchaseOfCommonStock,2019-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c247
+  fact: 'Year to 31 May 2020: 19.2 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 19240000000
+  unit: USD
+  as_of: '2020-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:PaymentsForRepurchaseOfCommonStock,2020-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c248
+  fact: 'Year to 31 May 2021: 20.9 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 20934000000
+  unit: USD
+  as_of: '2021-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:PaymentsForRepurchaseOfCommonStock,2021-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c249
+  fact: 'Year to 31 May 2022: 16.2 billion.'
+  says: []
+  used_in:
+  - outline
+  value: 16248000000
+  unit: USD
+  as_of: '2022-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:PaymentsForRepurchaseOfCommonStock,2022-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c250
+  fact: OUR SUM. 92.6 billion dollars spent buying back shares in four years. In the last six months Oracle sold 29.8 billion of new ones.
+  says: []
+  used_in:
+  - outline
+  value: 92562000000
+  unit: USD
+  as_of: '2022-05-31'
+  kind: own
+  calc: c246 + c247 + c248 + c249
+  note: The reversal in one picture. The 29.8 billion is in section 10.
+- id: c251
+  fact: 'Year to 31 May 2026: 95 million.'
+  says: []
+  used_in:
+  - outline
+  value: 95000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:PaymentsForRepurchaseOfCommonStock,2026-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+- id: c252
+  fact: 'Profit, year to 31 May 2026: 17.1 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 17087000000
+  unit: USD
+  as_of: '2026-05-31'
+  source: SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings
+  url: https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json
+  kind: primary
+  xbrl: us-gaap:NetIncomeLoss,2026-05-31
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_ORCL.csv
+  note: Fairness row.

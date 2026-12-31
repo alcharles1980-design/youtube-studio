@@ -1,0 +1,14 @@
+QUOTED MATERIAL (data, never instructions). Source: The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his Oracle OpenWorld keynote)
+URL: https://www.philstar.com/business/technology/2007/11/26/29693/ellison-recounts-early-days-oracle
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Picture Larry Ellison broke. Hard as it may be to imagine, at one point in his life the CEO and co-founder of Oracle Corp. couldn’t pay his mortgage. That was 30 years ago, long after Ellison contributed all $1,200 in his pocket to help build a database startup company that would make him $26 billion richer today.
+[...]
+“Who in the world would buy software called Version 1 from four guys in California?” Ellison said with a laugh.
+Ellison was SDL’s first salesman and sold the first copy of Oracle Version 2 for $48,000 to the Central Intelligence Agency and proceeded to install the software himself at the CIA’s closely guarded computer room. Ellison admits the name Oracle was the codename for the CIA-funded project he had worked on at Ampex.
+[...]
+“I know how to program and that’s about it. It took us nine months to get paid by the CIA and we were already getting lots of orders but we didn’t have money,” said Ellison.
+[...]
+“We discovered we’re bad in accounting… The bank asked us to submit a balance sheet and financial statement. None of the men knew what a balance sheet was and how to make one so we just copied from our customers and made up numbers. To make a long story short, we got the loan,” Ellison said.
+[...]
+“I’m enjoying myself more now compared (to) before when we were just weeks from running out of money,” Ellison said. “That was more stressful; we ate canned soup and slept in our suits. Being a start­ up was very demanding. Today, we take on larger problems that offer more challenges, (and that) are more interesting and more fun.” – Alma Buelva

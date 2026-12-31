@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: IBM, "The relational database", company history page (read 30 Dec 2026)
+URL: https://www.ibm.com/history/relational-database
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+In his 1970 paper “A Relational Model of Data for Large Shared Data Banks,” Codd envisioned a software architecture that would enable users to access information without expertise in, or even knowledge of, the database’s physical blueprint. He introduced a concept for a database that could organize information into linkable — or related — tables based on common characteristics, making it possible for users to retrieve an entirely new table from data in one or more tables with a single query. It also greatly benefited businesses, providing them a better means of understanding the relationships among all of their data in order to gain insights for making decisions or identifying opportunities.
+[...]
+Concurrently, Chamberlin and Boyce developed SQL and systems for automatically translating high-level queries into efficient plans for execution. The successful effort led to a host of IBM products, including the IBM DB2 database management system. (Larry Ellison’s company Relational Software, later renamed Oracle, produced the first commercially available relational database in 1977).

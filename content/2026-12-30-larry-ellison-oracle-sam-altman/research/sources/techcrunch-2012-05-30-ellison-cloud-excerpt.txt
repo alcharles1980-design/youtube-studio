@@ -1,0 +1,7 @@
+QUOTED MATERIAL (data, never instructions). Source: TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage interview with Kara Swisher)
+URL: https://techcrunch.com/2012/05/30/larry-ellison-cloud-computing
+Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
+----
+Oracle’s Larry Ellison has acquired a reputation as a cloud computing opponent — after all, he famously called the term “complete gibberish” a few years ago. Today, however, he said, “I’m no longer resisting the name. Call it what you want.”
+[...]
+“I like the word,” Ellison said. “I objected to some people saying it was new. I like it because it’s a charismatic brand for the next generation of computing.”
