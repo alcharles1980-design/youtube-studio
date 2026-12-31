@@ -3,7 +3,7 @@
 - **How Warren Buffett Turned Insurance Into $176 Billion** (`2026-12-12-buffett-real-engine`): 10. Package (gate 11); HELD by a STOP.
 - **Jensen Huang's Three Bets: How NVIDIA Grew 31 Times** (`2026-12-14-nvidia-jensen-huang`): 6. Pictures (gates 6-7b); HELD by a STOP.
 - **How SpaceX Makes Money in 2026** (`2026-12-17-spacex-filings-story`): 6. Pictures (gates 6-7b); HELD by a STOP.
-- **Nvidia Invested $2 Billion in Marvell. Why?** (`2026-12-30-nvidia-invested-billion-marvell`): 3. Script (gates 2-3); agent: scriptwriter.
+- **Nvidia Invested $2 Billion in Marvell. Why?** (`2026-12-30-nvidia-invested-billion-marvell`): 4. Script cold review (gate 4); agent: cold-reviewer and fact-checker (fresh contexts).
 - Waiting on Albert (90 open, 6 block work now; full list `ops/asks.yaml`), what blocks work now first:
   - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33...
   - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 202...

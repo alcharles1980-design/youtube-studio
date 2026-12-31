@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/nvidia-invested-billion-marvell)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "3. Script (gates 2-3): Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per...",
+  "current_task": "4. Script cold review (gate 4): Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 ro...",
   "project": "youtube-studio",
   "branch": "video/nvidia-invested-billion-marvell",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/engine.py next  (stage: 3. Script (gates 2-3); then do the box named there)",
+  "next_step": "python3 scripts/engine.py next  (stage: 4. Script cold review (gate 4); then do the box named there)",
   "blockers": [],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
@@ -128,10 +128,10 @@
     },
     {
       "folder": "2026-12-30-nvidia-invested-billion-marvell",
-      "stage": "3. Script (gates 2-3)",
+      "stage": "4. Script cold review (gate 4)",
       "who": "agent",
       "held": false,
-      "next": "Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29) (31 Dec 2026, showrunner: OP...",
+      "next": "Fresh agent with `pipeline/qa/cold_review_prompt.md`, saved in audits/: scorecard **85+** and **fact integrity PASS**; every REAL finding fixed; at most 3 rounds, then Albert decides (any departure...",
       "command": "python3 scripts/engine.py next"
     }
   ],
