@@ -269,26 +269,13 @@ scenes:
       arrives_on: who ends up
       place: top right
       at_about_s: 23.7
-    layout: chart
+    layout: photo
     credit: ILLUSTRATION
-    graphic:
-      kind: who_paid
-      title: THREE DOORS
-      payers:
-      - name: Front door
-        when: ''
-        state: empty
-      - name: Side door
-        when: ''
-        state: empty
-      - name: Back door
-        when: ''
-        state: empty
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: chart
+      kind: photo
       tone: cool
 - paragraph: 3
   scene: h03
@@ -594,7 +581,8 @@ scenes:
       at_about_s: 56.8
       who: Dario Amodei
       when: 13 February 2026
-      where: 'Dwarkesh Podcast. Supposed: $1 trillion of computers, $800bn of sales. Hedge: protection if a bet goes wrong'
+      where: Dwarkesh Podcast
+      note: 'Supposed case. Hedge: protection if a bet goes wrong'
       design: side
     layout: photo
     rows:
@@ -618,7 +606,8 @@ scenes:
       at_about_s: 61.75
       who: Dario Amodei
       when: 13 February 2026
-      where: Dwarkesh Podcast, on that supposed case
+      where: Dwarkesh Podcast
+      note: On that supposed case
       design: side
     layout: photo
     rows:

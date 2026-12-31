@@ -451,8 +451,8 @@ for j, i in enumerate(use):
         tx, times = pic['text'], quote_times(s)
         if not times: sys.exit(f'V5 BUILD FAIL: {key} shows a quotation whose words are not spoken in its paragraph: {tx["words"]}')
         start = t + min(lead(s), 0.3)
-        el = dict(k='say', design=tx.get('design', 'lower'), side='right' if 'right' in tx['place'] else 'left', who=esc(tx['who']), when=esc(tx['when']), where=esc(where_line(tx)),
-                  words=[[esc(w), round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(quote_parts(tx['words'])[1].split(), times)], quote_start=round(start, 3))
+        el = dict(k='say', design=tx.get('design', 'lower'), side='right' if 'right' in tx['place'] else 'left', who=esc(tx['who']), when=esc(tx['when']), where=esc(where_line(tx)), note=esc(tx.get('note', '')),
+                  words=[[esc(w), 0.0 if s['p'] < HOOK_N else round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(quote_parts(tx['words'])[1].split(), times)], quote_start=round(start, 3))
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
         el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912, w=1700)

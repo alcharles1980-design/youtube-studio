@@ -1,0 +1,7 @@
+Art-director checks after opening review draft 11 r2 (31 Dec 2026). Local silent film of the hook page: WORK/art51/hook_v.mp4
+PACE PASS: 37.8 changes a minute, longest still 3.8 s. LOUDNESS not measurable (silent film).
+NUMBER HOLDS: 7 declared, all 2.5 s+: PASS (the three-doors card is no longer a graphic).
+TEXTFIT (hook page): 50 steps, 252 boxes, 0 FAIL.
+card_sweep 0 FAIL; card_sources 0 FAIL; shot_kind, near_copy, layout_variety PASS; info_check exit 0; note_screen 0 FAIL.
+Quote cards, longest run with the whole quote lit, measured on the film: 2.9 s, 3.4 s, 2.7 s (closing).
+The film predates one revert of a chart label ("$1 trillion" back to "A trillion", card_sources); page rebuilt, not refilmed.

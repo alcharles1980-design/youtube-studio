@@ -8,7 +8,6 @@ NUMBER_HOLDS = [
     (2.32, 5.5, '$17 billion of sales'),
     (12.02, 14.845, 'More than 2023, 2024 and 2025 together'),
     (16.845, 20.025, 'About $900bn'),
-    (24.328, 26.848, 'Who ends up with it?'),
     (31.961, 36.121, 'Most did not serve paying customers'),
     (38.721, 42.301, 'Sold shares of his own three times'),
     (47.24, 50.07, 'Supposed case: a trillion dollars a year of computers'),
