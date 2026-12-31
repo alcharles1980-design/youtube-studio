@@ -5,7 +5,7 @@
   "pillar": "",
   "structure": {
     "type": "A",
-    "blueprint": "channel/blueprints/1-company-stories.md",
+    "blueprint": "1-company-stories.md",
     "blueprint_version": 1,
     "hook_type": "big_number",
     "order": "now_then_back",
