@@ -32,7 +32,7 @@ case "$NAME" in
 esac
 # The ledger is the source-researcher's (channel/TEAM.md). One exception (30 Dec 2026): the scriptwriter may commit what scripts/ledger_apply.py
 # writes, a change of `says` alone that passes the tool's own safety rules. Checked here on the staged file, so no trailer or word is trusted.
-if [ "$NAME" = scriptwriter ] && [ -f scripts/ledger_apply.py ]; then
+if [ "$NAME" = scriptwriter ] && [ -f scripts/ledger_apply.py ] && git rev-parse -q --verify HEAD >/dev/null 2>&1; then      # a first commit holds no ledger change
   for L in $(printf '%s\n' "$OWNED" | grep '/claims\.yaml$'); do
     python3 scripts/ledger_apply.py "${L%/claims.yaml}" --verify-staged || { echo "commit-msg: 'Agent: scriptwriter' may change claims.yaml only as scripts/ledger_apply.py does (safe 'says' changes and nothing else). Hand the rest to the source-researcher." >&2; exit 1; }
   done
