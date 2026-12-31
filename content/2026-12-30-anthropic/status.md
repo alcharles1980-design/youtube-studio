@@ -83,6 +83,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (30 Dec 2026, render-engineer: WORK/anthropic/opening-test.mp4, hook only 69.8 s (body not voiced); frames filmed on Hugging Face (cloud_render.py on the hook page, $0.012 for both takes), joined and checked by render_video --opening; opening_check PASS, -16.2 LUFS)
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-30-anthropic`, then `review.py save opening content/2026-12-30-anthropic`): REAL findings fixed
 - [ ] `python3 scripts/pre_albert.py content/2026-12-30-anthropic --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
+  (31 Dec 2026, render-engineer: opening v2 filmed on Hugging Face, WORK/anthropic/opening-test-v2.mp4; opening_check FAIL on pace only, 4.2 s still from 10.4 s; audits/2026-12-31_opening_v2_checks.md; handoff 48; pre_albert not run)
   (30 Dec 2026, render-engineer: FAIL, one line: VIEWER-TEST, audits/2026-12-30_value_review_draft9.md read script 4dc1a64ff56d, not the current 544645ae1875; audits/2026-12-30_pre_albert_opening.md)
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
 - [x] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent

@@ -11,7 +11,7 @@ NUMBER_HOLDS = [
     (24.328, 26.848, 'Who ends up with it?'),
     (32.321, 36.481, 'Most did not serve paying customers'),
     (38.481, 42.061, 'Sold shares of his own three times'),
-    (47.295, 50.125, 'Supposed case: a trillion dollars a year of computers'),
+    (47.275, 50.125, 'Supposed case: a trillion dollars a year of computers'),
     (52.125, 55.705, 'Supposed: sales of only $800 billion'),
 ]
 
