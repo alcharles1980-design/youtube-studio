@@ -15,6 +15,11 @@ try:
             if r.returncode == 0 or 'NO DATA' not in r.stderr or 'Traceback' in r.stderr or list(out.rglob('winners.csv')): bad.append(f'study, answer {says!r} ({script}): {r.returncode} {r.stderr[-200:]}')
             r = subprocess.run([sys.executable, str(ROOT / script), 'topics', 'marvell'], env=env, capture_output=True, text=True, timeout=60)
             if r.returncode or 'NO DATA' not in r.stdout: bad.append(f'topics, answer {says!r} ({script}): {r.returncode} {r.stderr[-200:]}')
+        for says in ('{"entries": null}', '{"entries": [null]}'):      # review 1, finding-10: the same answers reach ytr.py
+            for cmd in (['search', 'marvell'], ['channels', 'someone']):
+                env = {**os.environ, 'PATH': f'{tmp}/bin:{os.environ["PATH"]}', 'YT_SAYS': says, 'YTR_REPO': str(tmp / 'out'), 'PYTHONPATH': str(tmp), 'PYTHONDONTWRITEBYTECODE': '1'}
+                r = subprocess.run([sys.executable, str(ROOT / script).replace('prevideo.py', 'ytr.py'), *cmd], env=env, cwd=tmp, capture_output=True, text=True, timeout=60)
+                if 'TypeError' in r.stderr or 'AttributeError' in r.stderr: bad.append(f'ytr {cmd[0]}, answer {says} ({script}): {r.stderr[-200:]}')
 finally: shutil.rmtree(tmp, ignore_errors=True)
 if bad: print('prevideo empty-result test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('prevideo empty-result test: all good')

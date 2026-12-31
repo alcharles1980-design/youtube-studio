@@ -79,30 +79,38 @@ def remote_head(branch):
 
 
 # ---------- 1. the report ----------
-# R2 is also Cloudflare's object store: on a line that names the product it is not our rule (30 Dec 2026, P120)
-PRODUCT_R2 = re.compile(r'(?i)cloudflare|bucket|wrangler|object[- ]stor|\bstorage\b|\bworkers?\b')
+# R2 is also Cloudflare's object store. ONLY these exact product words are set aside before looking for ids (30 Dec 2026, P120): no other word
+# on the line excuses anything.
+PRODUCT_R2 = re.compile(r"(?i)\bcloudflare(?:'s)? R2\b|\bR2 (?:buckets?|storage|objects?)\b")
+ANY_ID = r'\b(?:PL|[A-Z])\d{1,3}[a-z]{0,2}\b'
+# a table row's first cell is a finding's own name only when another cell of that row labels it
+FINDING_ROW = re.compile(r'^[ \t]*\|[^|\n]*\|(?=(?:.*\|)?[ \t]*\**(?:REAL|cosmetic|safe-but-noted|fixed|not addressed|open)\b)', re.I)
 
 
-def rule_ids():
-    """-> the R ids our rule pages hold, or None when neither page can be read (then every R<number> counts: the strict side)."""
-    ids = set()
+def defined_ids():
+    """-> every id our rule pages DEFINE: the R ids written in bold or as a heading (channel/RULES.md, CURRENT_RULES.md) and the first cell of
+    every row of channel/SCRIPT_FLAWS.md (letter suffixes included). evals.flaw_list adds the PILOT_LESSONS rows. None when no rule page can be read."""
+    rules, flaws = set(), set()
     for name in ('channel/RULES.md', 'channel/CURRENT_RULES.md'):
-        try: ids |= set(re.findall(r'\*\*(R\d{1,2}[a-z]{0,2})\b', (ROOT / name).read_text()))
+        try: rules |= set(re.findall(r'(?m)(?:\*\*|^#{1,6} +)(R\d{1,3}[a-z]{0,2})\b', (ROOT / name).read_text()))
         except (OSError, UnicodeDecodeError): pass
-    return ids or None
+    try: flaws = set(re.findall(r'(?m)^\|[ \t]*\**([A-Z]\d{1,3}[a-z]?)\**[ \t]*\|', (ROOT / 'channel/SCRIPT_FLAWS.md').read_text()))
+    except (OSError, UnicodeDecodeError): pass
+    return rules, flaws
 
 
 def bare_ids(text):
-    """-> [(id, the line it is on)] for every id of OUR rule families (channel/RULES.md, SCRIPT_FLAWS, PILOT_LESSONS) named bare. Finding ids are
-    names, not rule ids: the first cell of a table row, and "<report>:<id>" or "<report>#<n>"."""
+    """-> [(id, the line it is on)] for every id of OUR rule families named bare. Finding ids are names, not rule ids: the first cell of a
+    finding row, and "<review report>:<id>" or "<review report>#<n>"."""
     import evals
-    rules, out = rule_ids(), {}
+    (rules, flaws), out = defined_ids(), {}
     for line in text.splitlines():
-        prose = re.sub(r'^[ \t]*\|[^|\n]*\|', '|', line)
-        prose = re.sub(r'[\w.-]+[:#][A-Z]{0,3}\d+\b', '', prose)
-        named = [i for i in re.findall(r'\bR\d{1,2}[a-z]{0,2}\b', prose) if rules is None or i in rules]
-        if PRODUCT_R2.search(line): named = [i for i in named if i != 'R2']
-        for i in [i for i in evals.flaw_list(prose) if not i.startswith('R')] + named: out.setdefault(i, line.strip())
+        prose = FINDING_ROW.sub('|', line)
+        prose = re.sub(r'[\w.-]*(?:review|attack)[\w.-]*[:#][A-Z]{0,3}\d+\b', '', prose)
+        prose = PRODUCT_R2.sub(' ', prose)
+        # no rule page readable = every R<number> counts (the strict side)
+        named = [i for i in re.findall(ANY_ID, prose) if i in flaws or i in rules or (not rules and re.fullmatch(r'R\d+[a-z]*', i))]
+        for i in named + [i for i in evals.flaw_list(prose) if i.startswith('PL')]: out.setdefault(i, line.strip())
     return list(out.items())
 
 
@@ -139,12 +147,16 @@ def parse_new_area(said):
     except yaml.YAMLError: d = None
     if not (isinstance(d, dict) and len(d) == 1): d = {}
     name, globs = next(iter(d.items()), ('', None))
-    if not (re.fullmatch(r'[A-Za-z0-9_-]+', str(name)) and isinstance(globs, list) and globs and all(isinstance(g, str) and re.fullmatch(r'[A-Za-z0-9_.*?/-]+', g) for g in globs)):
-        raise Stop('--new-area is "<name>: [path patterns]", e.g.  --new-area "share-page: [workers/share/*]"')
-    return str(name), globs
+    how = '--new-area is "<name>: [path patterns]" (the name starts with a letter; quote a pattern that starts with *), e.g.  --new-area "share-page: [workers/share/*]"'
+    if not (isinstance(name, str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*', name) and isinstance(globs, list) and globs
+            and all(isinstance(g, str) and re.fullmatch(r'[A-Za-z0-9_.*?/-]+', g) for g in globs)): raise Stop(how)
+    try: same = yaml.safe_load(area_line(name, globs)) == {name: globs}
+    except yaml.YAMLError: same = False
+    if not same: raise Stop(f'"{name}" cannot be written as that area and read back: choose another name. ' + how)
+    return name, globs
 
 
-def area_line(name, globs): return f'{name}: [{", ".join(globs)}]\n'
+def area_line(name, globs): return f'{name}: {json.dumps(globs)}\n'
 
 
 def check_new_area(name, globs):
@@ -172,10 +184,15 @@ def half_written_area(files, line):
 
 
 def step_area(name, globs, sha):
-    import fix_rounds
+    import fix_rounds, yaml
     f = ROOT / fix_rounds.AREAS
     text = f.read_text()
-    if name not in fix_rounds.areas(): f.write_text(text.rstrip('\n') + '\n' + area_line(name, globs))
+    if name not in fix_rounds.areas():
+        new = text.rstrip('\n') + '\n' + area_line(name, globs)
+        try: good = yaml.safe_load(new) == {**yaml.safe_load(text), name: globs}      # the whole file, read back BEFORE it is written
+        except yaml.YAMLError: good = False
+        if not good: raise Stop(f'adding "{name}" would leave {fix_rounds.AREAS} unreadable or changed, so nothing was written')
+        f.write_text(new)
     commit([x for x in dirty() if x == fix_rounds.AREAS], f'Fix area "{name}" for the new files of this change', sha)
     print(f'  2 fix area added: {area_line(name, globs).strip()}')
 

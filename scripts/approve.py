@@ -52,7 +52,8 @@ his word reaches a status page:
   python3 scripts/approve.py --help
 
 Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
-import datetime, hashlib, os, pathlib, re, sys
+import datetime, hashlib, json, os, pathlib, re, sys
+PUT_OFF = re.compile(r"^\W*(not yet|not now|not sure|wait|later|hold|pending|maybe|undecided)\b|\b(ask me (later|again)|i(?:'ll| will) (shortly|later|decide|think)|let me think)\b", re.I)      # a deferral however long it runs on
 DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -244,7 +245,8 @@ def close_ask(e, ask_id, words, d, video, source=None):
         if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
         if inside and re.match(r'  (answer|answered|answer_source):', ln): continue          # an older answer is replaced, never two
         if inside and re.match(r'  status:', ln):
-            out += ['  status: "answered"', f'  answer: "{words.replace(chr(34), chr(39))}"', f'  answered: "{clock.today().isoformat()}"', f'  answer_source: "{source or f"memory/APPROVALS.md, {d}, {video}"}"']; done = True; continue
+            q = lambda t: json.dumps(t.replace('"', "'"), ensure_ascii=False)      # a backslash or a control character cannot break the file
+            out += ['  status: "answered"', f'  answer: {q(words)}', f'  answered: "{clock.today().isoformat()}"', f'  answer_source: {q(source or f"memory/APPROVALS.md, {d}, {video}")}']; done = True; continue
         out.append(ln)
     if not done: die(f'--ask {ask_id}: no status line found in ops/asks.yaml')
     path.write_text('\n'.join(out)); print(f'ask {ask_id}: set to answered in ops/asks.yaml')
@@ -371,10 +373,12 @@ def close(a):
 def answer_ask(a):
     """`approve.py answer`: close an open ask that names NO video box (a topic or angle question) with his exact words, their date and where he said
     them (30 Dec 2026, P125: close refused it and helpers called close_ask by hand). It writes ops/asks.yaml only: no status page, no ledger, no box."""
-    opt, pos = parse(a, ('--ask', '--words', '--date', '--source'))
+    opt, pos = parse(a, ('--ask', '--words', '--date', '--source'), ('--no-box',))
     if pos or not all(opt.get(k, '').strip() for k in ('ask', 'words', 'date', 'source')): die('usage: approve.py answer --ask <id> --words "<his exact words>" --date "30 Dec 2026" --source "<where and when he said it>"')
     words = squash(opt['words']); d = opt['date'].strip()
     if len(re.findall(r'[^\W\d_]', words)) < 2: die('those words hold fewer than two letters: write what he said, exactly')
+    if '?' in words or DEFER.match(words) or PUT_OFF.search(words): die(f'"{words}" is a question, a refusal or a deferral, not an answer: the ask stays open. Nothing was changed.')
+    if len(re.findall(r'\w', opt['source'])) < 6: die('--source is required: where and when he said it (for example "chat, 30 Dec 2026 09:40 ET")')
     m = re.fullmatch(r'(\d{1,2}) ' + MON + r' (\d{4})', d)
     if not m: die('--date is like "30 Dec 2026"')
     try: day = clock.today().replace(year=int(m.group(3)), month=MONTHS.index(m.group(2)) + 1, day=int(m.group(1)))
@@ -384,7 +388,8 @@ def answer_ask(a):
     if ask is None: die(f"--ask {opt['ask']}: no such id in ops/asks.yaml; nothing was changed.")
     if ask['status'] != 'open': die(f"ask {ask['id']} is already {ask['status']}; nothing was changed.")
     if ask.get('video') and ask.get('covers'): die(f"ask {ask['id']} names a box of {ask['video']}: his word goes on that box, with  approve.py record content/{ask['video']} --box \"{ask['covers'][:40]}\" --ask {ask['id']} ...  (or close, when it is there). Nothing was changed.")
-    source = squash(opt['source']).replace('"', "'")
+    if ask.get('video') and not opt.get('no-box'): die(f"ask {ask['id']} names the video {ask['video']}: if one of its boxes waits for this word, use  approve.py record content/{ask['video']} --box ... --ask {ask['id']} . Only when NO box stands for it, add  --no-box . Nothing was changed.")
+    source = squash(opt['source'])
     close_ask(e, ask['id'], words, d, '-', source=f'{source} ({d})')
     if next(x for x in e.load_asks() if x['id'] == ask['id'])['status'] != 'answered': die('internal: ops/asks.yaml does not read back as answered')
     return 0

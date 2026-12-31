@@ -3,17 +3,37 @@
 
   python3 scripts/commit_for.py <agent> <path> [<path> ...] -m "<message>" [--by "<who commits>"]
 
-Adds the trailers  "Agent: <agent>"  and  "Committed-by: <who>"  (default: the main chat). Only the paths given are committed, only files that
-agent owns (OWNS below, from its card), and only for an agent whose card lists no Bash. Every hook still runs."""
-import argparse, pathlib, re, subprocess, sys
+Adds the trailers  "Agent: <agent>"  and  "Committed-by: <AGENT_ID, or the main chat>". Only the paths given are committed, only files that
+ops/file_owners.tsv gives that agent, and only for an agent whose card lists no Bash. Every hook still runs."""
+import argparse, json, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = r'content/[^/]+/'
-OWNS = {      # what each no-shell card says it writes (.claude/agents/<name>.md); a new no-shell agent gets a line here
-    'story-editor': [V + r'outline\.md', V + r'metadata\.json', V + r'handoff/[^/]*-story-editor-to-[^/]+\.md'],
-    'cold-reviewer': [V + r'audits/[^/]+\.md'],
-    'planner': [r'sessions/active/[^/]+\.md'],
-}
+TABLE = 'ops/file_owners.tsv'
+
+
+def owns(agent, branch):
+    """-> the path patterns (whole path) the table gives this agent here."""
+    out = []
+    for line in (ROOT / TABLE).read_text().splitlines():
+        if line.startswith('#') or '\t' not in line: continue
+        rx, who = line.split('\t', 1)
+        if agent not in who.split(): continue
+        if '{reports}' in rx:      # the names review.py gives this agent's own reports, never another reviewer's
+            sys.dont_write_bytecode = True; sys.path.insert(0, str(ROOT / 'scripts')); import review
+            names = sorted(k['name'] for k in review.KINDS.values() if k['agent'] == agent)
+            if not names: continue
+            rx = rx.replace('{reports}', '(' + '|'.join(map(re.escape, names)) + ')')
+        out.append(rx.replace('{branch}', re.escape(re.sub(r'[/ ]', '-', branch))))
+    return out
+
+
+def only_structure(rel):
+    """True when the story-editor's change of a metadata.json touches its `structure` key alone."""
+    was = git('show', f'HEAD:{rel}')
+    try:
+        old, new = json.loads(was.stdout), json.loads((ROOT / rel).read_text())
+        return {k: v for k, v in old.items() if k != 'structure'} == {k: v for k, v in new.items() if k != 'structure'}
+    except (ValueError, OSError, AttributeError): return False
 
 
 def die(msg): print(f'commit_for: REFUSED: {msg}', file=sys.stderr); sys.exit(1)
@@ -29,23 +49,29 @@ def has_shell(card):
 
 def main(argv):
     ap = argparse.ArgumentParser(prog='commit_for.py', description=__doc__.split('\n')[0])
-    ap.add_argument('agent'); ap.add_argument('paths', nargs='+'); ap.add_argument('-m', '--message', required=True); ap.add_argument('--by', default='the main chat')
+    ap.add_argument('agent'); ap.add_argument('paths', nargs='+'); ap.add_argument('-m', '--message', required=True); 
     a = ap.parse_args(argv)
+    by = os.environ.get('AGENT_ID') or 'the main chat'      # who commits is never taken from an argument
     card = ROOT / '.claude/agents' / f'{a.agent}.md'
     if not re.fullmatch(r'[a-z0-9-]+', a.agent) or not card.is_file(): die(f'no agent card .claude/agents/{a.agent}.md')
     if has_shell(card): die(f'{a.agent} has a shell: it commits its own work, under its own name')
-    if a.agent not in OWNS: die(f'{a.agent} has no files listed in scripts/commit_for.py (OWNS), so nothing can be committed for it')
-    if not a.message.strip() or re.search(r'(?im)^(agent|committed-by)\s*:', a.message) or not a.by.strip() or '\n' in a.by: die('give a message without its own Agent: or Committed-by: lines, and --by as one line')
+    branch = git('branch', '--show-current').stdout.strip()
+    try: mine = owns(a.agent, branch)
+    except OSError as e: die(f'{TABLE} cannot be read: {e}')
+    if not mine: die(f'{a.agent} has no files in {TABLE}, so nothing can be committed for it')
+    if not a.message.strip() or re.search(r'(?im)^(agent|committed-by)\s*:', a.message) or not re.fullmatch(r'[A-Za-z0-9._ -]+', by): die('give a message without its own Agent: or Committed-by: lines (AGENT_ID is one plain word)')
     paths = []
     for p in a.paths:
         f = (pathlib.Path.cwd() / p).resolve()
         rel = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else p
-        if not any(re.fullmatch(rx, rel) for rx in OWNS[a.agent]): die(f'{rel} is not a file {a.agent} owns. Its files: {"  ".join(x.replace("[^/]+", "*").replace("[^/]*", "*").replace(chr(92), "") for x in OWNS[a.agent])}')
-        st = git('status', '--porcelain', '--untracked-files=all', '--', rel)
-        if st.returncode or not st.stdout.strip(): die(f'{rel} has no change to commit')
+        if not any(re.fullmatch(rx, rel) for rx in mine): die(f'{rel} is not a file {a.agent} owns here. Its patterns ({TABLE}): {"  ".join(mine)}')
+        st = git('status', '--porcelain', '--untracked-files=all', '--', rel).stdout
+        if not st.strip(): die(f'{rel} has no change to commit')
+        if '/audits/' in rel and git('cat-file', '-e', f'HEAD:{rel}').returncode == 0: die(f'{rel} is a report already committed: a reviewer writes a new one, never over an old one')
+        if a.agent == 'story-editor' and rel.endswith('/metadata.json') and not only_structure(rel): die(f'{rel}: the story-editor fills only "structure" there; other keys changed (the packager owns the file)')
         paths.append(rel)
     if git('add', '--', *paths).returncode: die('git add failed')
-    r = git('commit', '-q', '-m', f'{a.message.strip()}\n\nAgent: {a.agent}\nCommitted-by: {a.by.strip()}', '--', *paths)
+    r = git('commit', '-q', '-m', f'{a.message.strip()}\n\nAgent: {a.agent}\nCommitted-by: {by}', '--', *paths)
     print((r.stdout + r.stderr).strip())
     if r.returncode:
         git('reset', '-q', '--', *paths)

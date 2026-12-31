@@ -244,13 +244,18 @@ def new_areas_only(was, since, head='HEAD'):
     """-> the names of the areas HEAD's areas file ADDS to WAS's copy, when that is all it does and every path pattern of a new area matches only
     files that are new since SINCE. Anything else (an area changed, narrowed or removed, a pattern that reaches an older file or no file) -> []."""
     try:
-        old = yaml.safe_load(git('show', f'{was}:{AREAS}')); now = yaml.safe_load(git('show', f'{head}:{AREAS}'))
+        before, after = git('show', f'{was}:{AREAS}'), git('show', f'{head}:{AREAS}')
+        if not after.startswith(before.rstrip('\n') + '\n'): return []      # lines added at the end only: comments and old lines stay as they were
+        old, now = yaml.safe_load(before), yaml.safe_load(after)
         if not isinstance(old, dict) or not isinstance(now, dict) or any(now.get(a) != g for a, g in old.items()): return []
         added = [a for a in now if a not in old]
         files = git('ls-tree', '-r', '--name-only', head).splitlines()
         fresh = set(git('diff', '--name-only', '--no-renames', '--diff-filter=A', since, head).splitlines())
     except (Bad, yaml.YAMLError): return []
-    return added if added and not any(new_globs_problem(now[a], files, fresh) for a in added) else []
+    if not added or any(new_globs_problem(now[a], files, fresh) for a in added): return []
+    held = [g for gs in old.values() for g in gs or []]      # a file already in an area needs no new one
+    if any(fnmatch.fnmatch(f, g) and any(fnmatch.fnmatch(f, h) for h in held) for f in files for a in added for g in now[a]): return []
+    return added
 
 
 def new_globs_problem(globs, files, fresh):

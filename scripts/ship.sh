@@ -329,7 +329,7 @@ changed_checks() {
   for f in scripts/repo_ci.sh tests/check_repo.py tests/tree_guard.py ops/kept_branches.txt scripts/agents.py .githooks/pre-commit \
            scripts/ship.sh .githooks/commit-msg scripts/fix_rounds.py scripts/failfirst.py scripts/evidence_lint.py scripts/tempcap.py pipeline/render/engine/heavylock.py scripts/ids.py \
            pipeline/render/engine/diskcheck.py scripts/approve.py tests/temp_caps.txt tests/evidence_baseline.txt tests/slow_tests.txt \
-           .githooks/pre-push scripts/ship_state.jq; do
+           .githooks/pre-push scripts/ship_state.jq scripts/commit_for.py ops/file_owners.tsv; do
     git diff --quiet "$BASE" HEAD -- "$f" 2>/dev/null || out="$out $f"
   done
   # the fix areas: a change is a stop, except a pure ADDITION of new areas whose paths match only files new on this branch (30 Dec 2026, P122)

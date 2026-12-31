@@ -249,7 +249,7 @@ def test_a_new_area_is_added_in_the_same_step(b):
     rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
     r = b.run(rep, '--new-area', 'new-bits: [freshdir/*]')
     assert r.returncode == 0 and 'READY TO SHIP' in r.stdout, r.stdout + r.stderr
-    assert (b.work / 'ops/fix_areas.yaml').read_text().endswith('new-bits: [freshdir/*]\n')
+    assert (b.work / 'ops/fix_areas.yaml').read_text().endswith('new-bits: ["freshdir/*"]\n')
     assert (b.common() / 'agents/reviews.json').exists() and b.g('status', '--porcelain') == ''
     again = b.run(rep, '--new-area', 'new-bits: [freshdir/*]'); assert again.returncode == 0, again.stdout + again.stderr
 
@@ -263,6 +263,44 @@ def test_a_new_area_never_takes_files_that_were_there(b):
     put(b.work / 'scripts/status_now.py', 'x = 1\n'); b.save('touches a listed area'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
     r = b.run(b.report(head='Area: new-bits\nREAL findings: 0\n'), '--new-area', 'new-bits: [freshdir/*]')
     assert r.returncode == 1 and 'these already do' in r.stderr and 'new-bits' not in (b.work / 'ops/fix_areas.yaml').read_text(), r.stderr
+
+
+def test_a_pattern_that_starts_with_a_star_is_written_so_the_file_still_parses(b):
+    """review 1, finding-3"""
+    put(b.work / 'freshdir/a_worker.js', 'x\n'); b.save('new files'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
+    r = b.run(rep, '--new-area', 'new-bits: ["*_worker.js"]')
+    assert r.returncode == 0, r.stdout + r.stderr
+    import yaml
+    assert yaml.safe_load((b.work / 'ops/fix_areas.yaml').read_text())['new-bits'] == ['*_worker.js']
+
+
+def test_a_name_that_is_not_text_writes_nothing(b):
+    new_files(b); before = b.state(); was = (b.work / 'ops/fix_areas.yaml').read_text()
+    for name in ('2026', 'on', 'null', '1x'):
+        r = b.run(b.report(head=f'Area: {name}\nREAL findings: 0\n'), '--new-area', f'{name}: [freshdir/*]')
+        assert r.returncode == 1 and '--new-area' in r.stderr, (name, r.stdout + r.stderr)
+    assert b.state() == before and (b.work / 'ops/fix_areas.yaml').read_text() == was
+
+
+def test_every_id_the_rule_pages_define_is_known(b):
+    """review 1, finding-1 and finding-2; asked of the REAL pages"""
+    import re
+    sys.path.insert(0, str(ROOT / 'scripts')); import after_pass
+    rules, flaws = after_pass.defined_ids()
+    for page, rx, have in (('channel/RULES.md', r'(?m)^#{1,6} +(R\d+[a-z]{0,2})\b', rules), ('channel/RULES.md', r'(?m)^- \*\*(R\d+[a-z]{0,2})\b', rules),
+                           ('channel/CURRENT_RULES.md', r'\*\*(R\d+[a-z]{0,2})\*\*', rules), ('channel/SCRIPT_FLAWS.md', r'(?m)^\| *\**([A-Z]\d+[a-z]?)\** *\|', flaws)):
+        want = set(re.findall(rx, (ROOT / page).read_text()))
+        assert want and want <= have, (page, sorted(want - have))
+    assert {'R' + '21', 'R' + '2'} <= rules
+    found = lambda t: [i for i, _ in after_pass.bare_ids(t)]
+    for i in sorted(rules | flaws):
+        assert found(f'It breaks {i}.') == [i], i
+    r2 = 'R' + '2'
+    for line in (f'{r2} is broken: the worker script skips the check', f'{r2} is not held in the storage step', f'the bucket breaks {r2}', f'Cloudflare R2 holds it, against {r2}',
+                 f'see Rule:{r2}', f'| {r2} | the hook is weak |'):
+        assert r2 in found(line), line
+    assert not found('Cloudflare R2, an R2 bucket, R2 storage and R2 objects; Cloudflare\'s R2. See thing_review1:R' + '2.')
 
 
 def test_agent_is_required_and_known(b):

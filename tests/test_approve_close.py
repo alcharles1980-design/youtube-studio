@@ -54,6 +54,17 @@ try:
     for why, r in (('a box ask needs record', an('a1', 'angle 1', '16 Dec 2026', *src)), ('unknown id', an('nope', 'angle 1', '16 Dec 2026', *src)),
                    ('no source', an('t1', 'angle 1', '16 Dec 2026')), ('no letters', an('t1', '1', '16 Dec 2026', *src)), ('a date ahead', an('t1', 'angle 1', '16 Dec 2099', *src))):
         ok(r.returncode != 0 and y() == was, f'answer must refuse ({why}) and change nothing: ' + r.stderr[-150:])
+    # review 1, finding-4
+    for why, r in (('not yet', an('t1', 'not yet, ask me later', '16 Dec 2026', *src)), ('a long deferral', an('t1', 'not yet, I want to read all of it again over the weekend before I say', '16 Dec 2026', *src)),
+                   ('later', an('t1', 'I will decide later', '16 Dec 2026', *src)), ('a question', an('t1', 'which one is that?', '16 Dec 2026', *src)), ('a source of "."', an('t1', 'angle 1', '16 Dec 2026', '--source', '.'))):
+        ok(r.returncode != 0 and y() == was, f'answer must refuse ({why}): ' + r.stderr[-150:])
+    (S / 'ops/asks.yaml').write_text(was + ASK.replace('"a1"', '"v1"').replace('  covers: "approved the opening"\n', ''))
+    two = y(); ok(an('v1', 'angle 1', '16 Dec 2026', *src).returncode != 0 and y() == two, 'an ask that names a video needs --no-box')
+    ok(an('v1', 'angle 1', '16 Dec 2026', *src, '--no-box').returncode == 0, 'with --no-box it is answered')
+    r = an('t1', 'the \\x one', '16 Dec 2026', *src)
+    import yaml
+    ok(r.returncode == 0 and [a for a in yaml.safe_load(y()) if a['id'] == 't1'] != [], 'a backslash in his words leaves the file readable: ' + r.stderr[-200:])
+    (S / 'ops/asks.yaml').write_text(was)
     ledger = (S / 'memory/APPROVALS.md').read_text(); page = st.read_text()
     r = an('t1', 'Credo, angle 1', '16 Dec 2026', *src)
     ok(r.returncode == 0 and 'answer: "Credo, angle 1"' in y() and 'chat, 30 Dec 2026 10:00 ET (16 Dec 2026)' in y(), 'answer closes a topic ask: ' + (r.stdout + r.stderr)[-200:])
