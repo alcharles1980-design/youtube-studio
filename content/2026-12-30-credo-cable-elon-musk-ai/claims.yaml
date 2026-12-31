@@ -39,9 +39,9 @@ claims:
 - id: c02
   fact: PRIMARY PROOF OF THE LINK. In that same release an X network engineer working for xAI vouches for the cables.
   says:
-  - One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find
-  - What we did find from xAI's side comes from one engineer, in Credo's own launch release
-  - said the cables "offer the stable transport platform we need to build such massive systems"
+  - 'One engineer praised the cables in public, but xAI itself hasn''t told that story anywhere we could find'
+  - 'The only praise that turned up from xAI''s side comes from one engineer, in Credo''s own launch release'
+  - 'the cables "offer the stable transport platform we need to build such massive systems"'
   used_in:
   - script
   as_of: '2024-10-10'
@@ -113,10 +113,10 @@ claims:
 - id: c06
   fact: 'Same call: xAI changed wholesale from light to copper.'
   says:
-  - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
-  - So why did Musk's company swap light for Brennan's copper cable, and how safe is Credo?
-  - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
-  - xAI changed over wholesale, Brennan says, from light to copper
+  - 'Brennan said he wasn''t concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on'
+  - 'By Brennan''s account, because its links kept dropping, and because its row of machines folded up until copper could reach across it'
+  - 'xAI changed over wholesale, Brennan says, from light to copper'
+  - 'So why did Musk''s company swap light-carrying cables for Brennan''s copper ones, and how safe is Credo?'
   used_in:
   - script
   as_of: '2026-12-01'
@@ -218,11 +218,11 @@ claims:
 - id: c12
   fact: '10 December 2025: xAI came to Credo frustrated, about 18 to 20 months earlier (so about spring 2024).'
   says:
-  - The story starts in the spring of 2024, when xAI came to Credo very frustrated
-  - When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long
-  - This row ran on light
-  - The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI
-  - the customer that had come to him very frustrated
+  - 'The story starts in the spring of 2024, when xAI came to Credo very frustrated'
+  - 'When xAI came asking, its machines stood in a data centre that wasn''t its own, in a row 18 racks long'
+  - 'The page doesn''t name the customer, but on stage that same month he told the same story, and there it was xAI'
+  - 'the customer that had come to him very frustrated'
+  - 'This row ran on light, known in the trade as optics'
   used_in:
   - script
   as_of: '2025-12-10'
@@ -386,8 +386,8 @@ claims:
 - id: c21
   fact: 'Credo''s own page on the unnamed customer: 20 to 30 percent of productive time lost.'
   says:
-  - At worst, that's 30 hours of every 100 gone
-  - On Credo's page, Brennan puts a figure on it. His customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly"
+  - 'At worst, that''s 30 hours of every 100 gone'
+  - 'Brennan has put a figure on it. His customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly"'
   used_in:
   - script
   value: 30
@@ -405,9 +405,9 @@ claims:
 - id: c22
   fact: 'The same page: they used light for everything before.'
   says:
-  - This row ran on light
   - '"They were using all optics previously", Brennan says on a page of Credo''s website dated December 2025'
-  - The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI
+  - 'The page doesn''t name the customer, but on stage that same month he told the same story, and there it was xAI'
+  - 'This row ran on light, known in the trade as optics'
   used_in:
   - script
   as_of: '2025-12-10'
@@ -895,10 +895,10 @@ claims:
 - id: c55
   fact: 'OUR SUM: Customer A, quarter to 1 Nov 2025: about 43 million.'
   says:
-  - That jump begins at a low point, though
-  - We followed the buyer back through six quarters of filings
-  - The quarter the jump starts from was the smallest of the six, at about 43 million dollars
-  - Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter
+  - 'We followed the buyer back through six quarters of filings'
+  - 'The quarter the jump starts from was the smallest of the six, at about 43 million dollars'
+  - 'Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter'
+  - 'That buyer''s jump begins at a low point, though'
   used_in:
   - script
   value: 42884320
@@ -1138,8 +1138,8 @@ claims:
 - id: c72
   fact: 'Oracle''s network engineer: the bigger, the worse.'
   says:
-  - xAI wasn't the only one fighting them
-  - On the same page, Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size
+  - 'xAI wasn''t the only one fighting them'
+  - 'Steve Manley, a network engineer at Oracle, says what wasn''t a problem in one system becomes a very big one at ten times the size'
   used_in:
   - script
   as_of: '2025-12-10'
@@ -1173,9 +1173,9 @@ claims:
 - id: c74
   fact: Is 7 metres the limit? In September 2025 he said yes.
   says:
-  - One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short
-  - In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five
-  - Some of Credo's customers had links longer than seven metres, Brennan says, and that was too far for his copper
+  - 'One thing that could slow a buyer is the cable''s reach, because copper only wins while the distance stays short'
+  - 'In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five'
+  - 'That was too far for his copper'
   used_in:
   - script
   as_of: '2025-09-10'
@@ -1420,9 +1420,9 @@ claims:
 - id: c91
   fact: 'THE DECISION, about 2017 or 2018: make the whole cable, or there is no product.'
   says:
-  - So Brennan and his team made a bet
-  - Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it
-  - They'd realised that otherwise the product might never exist
+  - 'Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it'
+  - 'They''d realised that otherwise the product might never exist'
+  - 'So, in about 2017 or 2018, Brennan and his team made a bet'
   used_in:
   - script
   as_of: '2025-12-10'
@@ -1688,7 +1688,7 @@ claims:
 - id: c109
   fact: Brennan on the call, 1 March 2023.
   says:
-  - The orders and the forecast he'd had in his hand had made him more confident, he said, and now they were learning that things can change
+  - 'The orders and the forecast he''d had in his hand had made him more confident, and now they were learning that things can change'
   used_in:
   - script
   as_of: '2023-03-01'
@@ -1703,7 +1703,7 @@ claims:
 - id: c110
   fact: And what he had believed.
   says:
-  - The orders and the forecast he'd had in his hand had made him more confident, he said, and now they were learning that things can change
+  - 'The orders and the forecast he''d had in his hand had made him more confident, and now they were learning that things can change'
   used_in:
   - script
   as_of: '2023-03-01'
@@ -1878,10 +1878,9 @@ claims:
 - id: c121
   fact: Brennan on the worry that customers will need longer links.
   says:
-  - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
-  - But he also said that designs can change and connections can become longer
-  - That, he said, was why he was so upbeat about the range of products Credo had put together
-  - On the December 2026 call, an analyst asked him whether customers might move to light
+  - 'Brennan said he wasn''t concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on'
+  - 'On the December 2026 call, an analyst asked him whether customers might move to light'
+  - 'But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together'
   used_in:
   - script
   as_of: '2026-12-01'
@@ -2569,8 +2568,9 @@ claims:
 - id: c166
   fact: No promise to keep buying.
   says:
-  - '"We generally do not obtain long-term commitments with our customers", says Credo''s annual report from June 2026'
-  - Credo says its customers generally make no long-term commitments
+  - 'Credo says its customers generally make no long-term commitments'
+  - 'And in general, Credo''s customers aren''t tied down by much'
+  - 'Credo''s annual report from June 2026 puts it this way: "We generally do not obtain long-term commitments with our customers"'
   used_in:
   - script
   as_of: '2026-06-15'
@@ -3021,7 +3021,7 @@ claims:
 - id: c198
   fact: 'OUR SUM: Credo''s sales rose by about 272 million dollars in the year.'
   says:
-  - Credo's sales had gone up by about 272 million dollars, and that buyer alone bought about 233 million more than before
+  - 'Credo''s sales for the quarter had gone up by about 272 million dollars in a year'
   used_in:
   - script
   value: 272162000
@@ -3035,9 +3035,7 @@ claims:
 - id: c199
   fact: 'OUR SUM: Customer A''s share of that rise: about 233 million more.'
   says:
-  - That extra 233 million is about 85 percent of the whole rise
-  - We took each customer's share from the filing, turned it into dollars and compared the quarter with the same one a year earlier
-  - Credo's sales had gone up by about 272 million dollars, and that buyer alone bought about 233 million more than before
+  - 'So we worked out, from the shares in the filing, how much of the growth came from that one buyer'
   used_in:
   - script
   value: 232612070
@@ -3050,9 +3048,9 @@ claims:
 - id: c200
   fact: 'OUR SUM: Customer D: about 48 million less.'
   says:
-  - We took each customer's share from the filing, turned it into dollars and compared the quarter with the same one a year earlier
-  - One other big buyer shrank, and everyone else, taken together, grew
-  - It's the big buyer whose purchases fell in the comparison just now
+  - 'One other big buyer shrank, and everyone else, taken together, grew'
+  - 'It''s the big buyer whose purchases fell in the comparison just now'
+  - 'So we worked out, from the shares in the filing, how much of the growth came from that one buyer'
   used_in:
   - script
   value: -47748660
@@ -3065,8 +3063,8 @@ claims:
 - id: c201
   fact: 'OUR SUM: everyone else: about 87 million more.'
   says:
-  - We took each customer's share from the filing, turned it into dollars and compared the quarter with the same one a year earlier
-  - One other big buyer shrank, and everyone else, taken together, grew
+  - 'One other big buyer shrank, and everyone else, taken together, grew'
+  - 'So we worked out, from the shares in the filing, how much of the growth came from that one buyer'
   used_in:
   - script
   value: 87298590
@@ -3080,8 +3078,7 @@ claims:
 - id: c202
   fact: 'OUR SUM, THE FAIREST ONE LINE: of every 100 dollars of growth, about 85 came from Customer A.'
   says:
-  - That extra 233 million is about 85 percent of the whole rise
-  - So most of that growth hung on what one customer decided to buy
+  - 'About 85 percent of that rise came from this buyer alone'
   used_in:
   - script
   value: 85.47
@@ -3126,7 +3123,7 @@ claims:
 - id: c205
   fact: '1 September 2026, in writing: short links and long ones.'
   says:
-  - '"Our portfolio now spans connectivity from millimeters to kilometers", Brennan wrote on 1 September 2026'
+  - 'On 1 September 2026, Brennan wrote about Credo: "Our portfolio now spans connectivity from millimeters to kilometers"'
   used_in:
   - script
   as_of: '2026-09-01'
@@ -3175,9 +3172,9 @@ claims:
 - id: c208
   fact: '30 November 2022, in writing, eleven weeks before the cut: he still expected at least 200 million dollars for the year.'
   says:
-  - What Brennan did have to talk about, that first year on the stock market, was a big number
-  - In November 2022 he wrote that "we continue to expect we will achieve at least $200 million in revenue" for the full financial year
-  - The year Brennan had expected to bring in at least 200 million dollars ended at 184 million
+  - 'What Brennan did have to talk about, that first year on the stock market, was a big number'
+  - 'The year Brennan had expected to bring in at least 200 million dollars ended at 184 million'
+  - 'In November 2022 Brennan put it in his own words, for the full financial year: "we continue to expect we will achieve at least $200 million in revenue"'
   used_in:
   - script
   value: 200000000
@@ -3195,8 +3192,8 @@ claims:
 - id: c209
   fact: '24 August 2023, in writing: growth led by several customers, a broader base.'
   says:
-  - 'Later that summer he wrote: "We believe our growth will be led by multiple customers"'
-  - And after a year in which one buyer had mattered so much, he described a different kind of growth
+  - 'And after a year in which one buyer had mattered so much, he described a different kind of growth'
+  - 'In August 2023, Brennan wrote: "We believe our growth will be led by multiple customers"'
   used_in:
   - script
   as_of: '2023-08-24'
@@ -3212,9 +3209,10 @@ claims:
 - id: c210
   fact: '2 December 2024, in writing: the AI wave arrives.'
   says:
-  - The turning point had arrived, Brennan wrote in December 2024, and "we are experiencing even greater demand than initially projected"
-  - He put that down to AI, and to deeper ties with customers
-  - AI would later help to change those numbers
+  - 'He put that down to AI, and to deeper ties with customers'
+  - 'AI would later help to change those numbers'
+  - 'Brennan wrote in December 2024 that the turning point had arrived'
+  - 'In his words: "we are experiencing even greater demand than initially projected"'
   used_in:
   - script
   as_of: '2024-12-02'
@@ -3577,7 +3575,7 @@ claims:
   note: Proposed by the scriptwriter, 30 Dec 2026; checked against the source 31 Dec 2026. Both figures are in c72.
   source: Our own sum, from the rows in calc and note
   says:
-  - On the same page, Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size
+  - 'Steve Manley, a network engineer at Oracle, says what wasn''t a problem in one system becomes a very big one at ten times the size'
   used_in:
   - script
 - id: c236
@@ -3952,7 +3950,7 @@ claims:
   recording_check: 'NOT CONFIRMED against the recording (the replay asks for a registration in a person''s name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.'
   counterparty: Space Exploration Technologies Corp. (owner of xAI)
   counterparty_checked: 2026-12-30 0001628280-26-066880
-  note: 'He says "customers"; the next sentence is c18 ("That is why we did 7 m cables, was because xAI in particular asked us"). So: customers, xAI among them, by his account. No source gives the length of xAI''s own old links. By transcript only.'
+  note: 'He says "customers"; the next sentence is c18 ("That is why we did 7 m cables, was because xAI in particular asked us"). He never says xAI''s own old links were longer than seven metres: that xAI was one of these customers is OUR reading of the two sentences together, and the script must mark it as ours (handoff 29). No source gives the length of xAI''s own old links. By transcript only.'
 - id: c260
   fact: 'WHO THE FOUNDERS ARE, in the IPO prospectus: four people, William Brennan among them.'
   says: []
