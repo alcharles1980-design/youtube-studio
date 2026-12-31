@@ -5,10 +5,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / 'scripts')]
 import contract_check as cc, versions
 KEEP = versions.round_check, versions.review_status, versions.tool_saved
-NAME = pathlib.Path('2026-12-30_value_review_draft9.md')
+NAME = pathlib.Path('2026-12-29_value_review_draft9.md')
 
-def run(rounds, accepted, day='2026-12-30', state='stale', verdict=True):
-    versions.round_check = lambda v, kind, **k: {'rounds': rounds, 'limit': 7, 'ok': accepted or rounds < 7, 'accepted': accepted, 'word': (day, '1. Yes') if accepted else None}
+def run(rounds, accepted, day='2026-12-30', state='stale', verdict=True, decided=True):
+    versions.round_check = lambda v, kind, **k: {'rounds': rounds, 'limit': 7, 'ok': accepted or rounds < 7, 'accepted': accepted, 'word': (day, '1. Yes') if accepted else None, 'decided': decided}
     versions.review_status = lambda v, key='fact_review': {'file': NAME, 'state': state, 'stamp': 'aa', 'now': 'bb', 'verdict': verdict, 'verdict_note': 'test', 'note': ''}
     versions.tool_saved = lambda *a: (True, '')
     out = []
@@ -26,7 +26,8 @@ def test_past_the_limit_as_before():
 def test_nothing_else_opens():
     assert run(7, False) == ['FAIL'], 'no word of his'
     assert run(6, True) == ['FAIL'], 'below the limit another round is free: run it'
-    assert run(7, True, day='2026-12-29') == ['FAIL'], 'his yes is older than the review'
+    assert run(7, True, day='2026-12-28') == ['FAIL'], 'his yes is older than the review'
+    assert run(7, True, decided=False) == ['FAIL'], 'his yes decided the other review on that box'
 
 if __name__ == '__main__':
     for n, f in list(globals().items()):

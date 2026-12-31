@@ -303,8 +303,8 @@ def round_check(folder, kind, new_round=False):
     if new_round and d['accepted'] and kind in d['decided']: ok = False
     elif n <= limit: ok = True
     elif new_round: ok = n <= d['allowed'][kind]
-    else: ok = d['accepted'] or n <= d['allowed'][kind]
-    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, box=ROUNDS_BOX[kind], accepted=d['accepted'])
+    else: ok = (d['accepted'] and kind in d['decided']) or n <= d['allowed'][kind]      # his yes on the box decides only the kinds that were waiting for him
+    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, box=ROUNDS_BOX[kind], accepted=d['accepted'], decided=kind in d['decided'])
 
 
 def rounds_allowed(folder, rounds_box_text=None):
