@@ -3,10 +3,10 @@ Objective: Faster video production (Albert: get the upgrades done first)
 Current task: ledger_apply.py and outline_check.py: built, with tests; ready for review
 Project: youtube-studio
 Branch: ops/ledger-apply
-Status: building
+Status: reviewing
 
 ## Next step
-- python3 scripts/state.py show
+- a fresh reviewer reads `git diff origin/main...ops/ledger-apply`, then `python3 scripts/agents.py reviewed ops/ledger-apply <report> <commit>`
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -24,7 +24,7 @@ Status: building
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: Faster video production (Albert: get the upgrades done first)
 Current task: ledger_apply.py and outline_check.py: built, with tests; ready for review
-Status: building
-Next step: <the exact next command>
+Status: reviewing
+Next step: a fresh reviewer reads `git diff origin/main...ops/ledger-apply`, then `python3 scripts/agents.py reviewed ops/ledger-apply <report> <commit>`
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
