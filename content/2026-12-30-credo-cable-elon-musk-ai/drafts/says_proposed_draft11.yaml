@@ -1,0 +1,28 @@
+# Proposed "says" for claims.yaml, script draft 11 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a sentence changed since draft 10 touches. Each list REPLACES that row's says. No new rows.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c20:
+  - On that figure, the customer that had come to him very frustrated was now losing almost no time
+  - 'And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime'
+  c112:
+  - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
+  - Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money
+  c134:
+  - That's nearly seven times as much in two years, and along the way its loss turned into a profit
+  - it makes a profit
+  - and Credo lost money
+  c166:
+  - '"We generally do not obtain long-term commitments with our customers", says Credo''s annual report from June 2026'
+  - And customers like these aren't tied down by much
+  - Credo says its customers generally make no long-term commitments
+  c168:
+  - And customers like these aren't tied down by much
+  - in some cases can cancel orders at relatively short notice, without penalty
+  c209:
+  - 'Later that summer he wrote: "We believe our growth will be led by multiple customers"'
+  - And after a year in which one buyer had mattered so much, he described a different kind of growth
+  c210:
+  - The turning point had arrived, Brennan wrote in December 2024, and "we are experiencing even greater demand than initially projected"
+  - He put that down to AI, and to deeper ties with customers
+  - AI would later help to change those numbers
