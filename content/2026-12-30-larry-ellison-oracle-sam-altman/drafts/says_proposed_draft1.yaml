@@ -1,0 +1,189 @@
+# Proposed "says" for claims.yaml, script draft 1 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher
+# applies these, then runs contract_check --stage script. Each entry: id -> the words exactly as they stand in script.md. Rows not listed keep
+# says: [] and used_in: [outline] (on a card in a picture note, or unused). Try it: contract_check.py <folder> --stage script --says <this file>
+# Rows wanted (nothing spoken rests on them) are listed in handoff/03-scriptwriter-to-source-researcher.md.
+says:
+  c121: ["More than 300 billion dollars over five years is what OpenAI", "Ellison isn't handing 300 billion dollars to Sam Altman", "OpenAI put its price on the deal, the 300 billion", "OpenAI's promise covers five"]
+  c253: ["In 2007, reporters heard him tell a conference that he \"drove the company into a brick wall at 150 miles per hour\""]
+  c129: ["that promise comes to 60 billion dollars a year", "The promise, at 60 billion a year"]
+  c130: ["Everything Oracle sold in the year to May 2026, to all of its customers, came to 67.4 billion"]
+  c96: ["At 82, Ellison is Oracle's executive chair and technology chief"]
+  c100: ["in September 2026 he held 38.2 percent of the company"]
+  c215: ["Much of what it sells is still support for software its customers already have"]
+  c213: ["renting out computing power, up 77 percent in the year to May 2026, to 18.1 billion dollars"]
+  c01: ["Larry Ellison was born in New York City in 1944", "why, at 81, he would start building on this scale"]
+  c02: ["Larry Ellison was born in New York City"]
+  c03: ["His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him"]
+  c04: ["I believed until I was twelve years old that I was not adopted"]
+  c13: ["Almost everyone who mattered to him wanted him to be a doctor"]
+  c14: ["he couldn't turn himself into that person", "In 2016, he told a crowd of graduates what he did about it. \"So I decided to stop trying,\" he said"]
+  c15: ["He was 21 when he left college, packed everything he owned into his car and drove to California"]
+  c16: ["she told me I lacked ambition", "and then she divorced him"]
+  c18: ["it paid him more than a tenured professor was making"]
+  c19: ["he went on to technical jobs at electronics and computer companies"]
+  c27: ["with Ellison as chief executive"]
+  c28: ["In 1977, he found something worth betting on"]
+  c29: ["IBM had published the idea for a new kind of database"]
+  c30: ["a better way for computers to store facts and find them again"]
+  c34: ["Ellison and three other men set out to build one and sell it", "And in fact we did"]
+  c38: ["By a 2007 report, he put in 1,200 dollars, which was all the money in his pocket"]
+  c36: ["it would never be fast enough to be useful", "I thought all those so-called computer experts were wrong"]
+  c23: ["The first customer, in 1979, was the CIA"]
+  c20: ["whose earlier project gave Oracle its name"]
+  c25: ["The first copy sold for 48,000 dollars, by that 2007 report"]
+  c24: ["Ellison said the money took nine months to arrive", "New orders were coming in, but the cash wasn't"]
+  c31: ["Oracle brought out its database in June 1979"]
+  c32: ["IBM's first one didn't follow until February 1982, more than two and a half years later"]
+  c42: ["I never expected the company to grow beyond 50 people"]
+  c44: ["Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set for them, which was to double sales every year"]
+  c43: ["In 1986, Oracle sold its shares to the public for the first time"]
+  c45: ["running a company with thousands of people", "growing so fast that it was impossible for anyone to control", "It was like sailing in a hurricane"]
+  c48: ["For the year to May 1990, it had first reported a profit of 117.4 million dollars"]
+  c53: ["almost a third of that profit came back out"]
+  c56: ["That summer brought Oracle's first losing quarter"]
+  c68: ["in 1990 Oracle's numbers stopped adding up", "alleged that Oracle's reports had been inaccurate because its controls over its own books were too weak"]
+  c69: ["It alleged no fraud"]
+  c70: ["Oracle settled without admitting anything"]
+  c62: ["In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars"]
+  c63: ["to 180.1 million"]
+  c59: ["its banks cut one of its credit lines by more than half"]
+  c60: ["a near death experience"]
+  c61: ["Back in 1991, though, the danger was running out of money", "it needed cash just to meet payroll"]
+  c254: ["A reporter at that 2007 conference wrote that Ellison's own finance chief had told him the company was teetering on bankruptcy"]
+  c72: ["in 1997 Ellison did say what had gone wrong", "We were having serious management problems all over the place"]
+  c73: ["I had to ask people who I had worked with for a decade to leave", "I had to fire people"]
+  c74: ["I had no choice"]
+  c75: ["And if I couldn't make that decision, then I had to go"]
+  c54: []
+  c66: ["That December, a Japanese steel maker, Nippon Steel, lent it money"]
+  c78: ["in 1992 came the new version of its database that Jacobs says saved the company"]
+  c76: ["In 1991, Forbes reported him as saying that you pay a price for growing too rapidly", "In 1991, Ellison had talked about the price of growing too rapidly"]
+  c79: ["the next year Oracle was making money again"]
+  c82: ["In 1997, he said what he was there for", "to move from the number two software company in the world to become the number one software company in the world", "That's my job, that's what I'm paid for"]
+  c85: ["In September 2008, according to a transcript in InformationWeek, Ellison gave his verdict. \"It's really complete gibberish.\""]
+  c87: ["by 2012 he had stopped fighting the word"]
+  c88: ["What he had minded, he said, was people calling it new"]
+  c93: ["In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief"]
+  c95: ["after 37 years, Ellison gave up the chief executive's job"]
+  c89: ["renting out computing power had brought in 138 million dollars in three months"]
+  c90: ["In the autumn of 2026, it brought in about 10 billion"]
+  c55: ["they grew from about 1 billion dollars"]
+  c241: ["From the wall to 2017, they grew from about 1 billion dollars to 37.8 billion"]
+  c244: ["By the year to May 2021, sales were only 7 percent higher than four years before"]
+  c250: ["In the four years to May 2022, Oracle bought back 92.6 billion dollars of its own shares"]
+  c242: ["Everything it sold in the year to May 2021 came to 40.5 billion"]
+  c112: ["Then, in June 2024, Ellison put his name to a statement that began, \"The race to build the world's greatest large language model is on\""]
+  c110: ["That month, OpenAI turned to Oracle's computers, but only by a side door, as extra room for Microsoft's"]
+  c114: ["a new company that would build data centres for OpenAI"]
+  c115: ["with Oracle among its first funders"]
+  c116: ["under construction in Texas"]
+  c119: ["I think this will be the most important project of this era."]
+  c120: ["That July, OpenAI and Oracle agreed to build much more together"]
+  c235: ["On 9 September 2025, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before"]
+  c236: ["Three customers had just signed contracts worth billions each, and it didn't name them"]
+  c97: ["On 22 September 2025, Oracle named two new chief executives"]
+  c98: ["Humanity is investing enormous resources in the race to advance Artificial Intelligence", "Oracle Cloud Infrastructure is playing a major part in that effort"]
+  c127: ["it ended 2025 selling at a pace of just over 20 billion dollars a year"]
+  c132: ["was up to three times that"]
+  c122: ["Its report of December 2026 never mentions OpenAI", "certain significant cloud contracts"]
+  c124: ["did say that month that OpenAI is counted in its orders, but not how large a part it is"]
+  c09: ["from that 1997 interview, is his view of what drives people like him", "I think most overachievers are driven, not so much by the pursuit of success, but by the fear of failure"]
+  c142: ["By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders", "to that 638"]
+  c143: ["Oracle expects only about 15 percent of that pile to become sales within twelve months"]
+  c165: ["From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings"]
+  c167: ["Some customers paid in advance"]
+  c171: ["it was now selling new ones"]
+  c172: ["borrowing more by selling bonds"]
+  c65: []
+  c156: ["By the end of November 2026, it had borrowed 134.9 billion dollars"]
+  c162: ["against 77.8 billion of sales in twelve months"]
+  c163: ["it now owed 1 dollar and 73 cents"]
+  c157: ["most of the debt was already there a year earlier"]
+  c180: ["In those six months of 2026, even while building at that speed, it made a profit of 9.7 billion dollars", "in 2026 it was making it"]
+  c183: ["could be locked into multi-year commitments for excess data center space"]
+  c133: ["By 30 November 2026, Oracle had signed 263 billion dollars of leases, nearly all for data centres, that hadn't started yet"]
+  c134: ["They run for 15 to 19 years", "rents a whole building for up to 19 years"]
+  c184: ["its leases and its customers' contracts typically don't line up"]
+  c181: []
+  c126: ["if a customer leaves, it says, others will take the machines"]
+  c191: ["Oracle says it resold them at a higher price before they had even been returned"]
+  c194: ["In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others"]
+  c148: ["from 664 billion"]
+  c150: ["Oracle says it took out contracts it has cancelled, or doesn't expect to serve, under a new US rule"]
+  c104: ["In September 2026, about 36 of every 100 of his Oracle shares were pledged"]
+  c101: ["pledged as security for his personal loans"]
+  c103: ["Some shareholders have told Oracle that worries them"]
+  c102: ["a committee of its board sees no material risk"]
+  c10: ["\"Whenever I feel even remotely close to being at risk of failure, I can't stop working,\" he said in 1997"]
+  c238: ["On a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold"]
+  c37: ["Back in 2016, talking about his first big idea, Ellison gave those graduates a warning", "When people start telling you that you're crazy, you just might be on to the most important innovation in your life", "Of course, the other possibility is you're crazy"]
+  c173: ["investors are still putting money in"]
+  c174: ["investors are still putting money in, at a price"]
+  c193: []
+  c233: ["Its next results, expected on 11 March 2027"]
+  c128: ["OpenAI's papers for selling its shares"]
+  c240: ["In that 2016 speech, Ellison looked back on his own years in Silicon Valley. \"Like any ongoing adventure, I have no idea how it ends,\""]
+# Six helper rows: the check cannot match a loss with a negative value, "19 cents" with 0.1927, or a date with a row whose value is something else.
+new_rows:
+  - id: c258
+    why: "c54's value is negative; the voice says a loss of 12.4 million"
+    fact: "The loss of the year to 31 May 1991, as a size: 12.4 million dollars."
+    says: ["Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year", "In 1991, his company was losing money", "In 1991, Oracle was losing money"]
+    value: 12401000
+    unit: "USD"
+    as_of: "1991-05-31"
+    kind: "own"
+    calc: "-1 * c54"
+  - id: c259
+    why: "the voice says 19 cents; c65 holds 0.1927 dollars"
+    fact: "OUR SUM. c65 in cents: what Oracle owed for each dollar of yearly sales at 31 May 1991."
+    says: ["At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year"]
+    value: 19.27
+    unit: "cents of debt per USD of sales"
+    as_of: "1991-05-31"
+    kind: "own"
+    calc: "c65 * 100"
+  - id: c260
+    why: "the date alone: c114's value is the 500 billion, on a card and not spoken"
+    fact: "Stargate was announced at the White House on 21 January 2025; Ellison and Altman both spoke."
+    says: ["By 21 January 2025, he was at the front door. Ellison and Sam Altman were at the White House"]
+    as_of: "2025-01-21"
+    kind: "primary"
+    source: "US Government Publishing Office, Compilation of Presidential Documents, DCPD-202500157, 21 Jan 2025"
+    url: "https://www.govinfo.gov/content/pkg/DCPD-202500157/html/DCPD-202500157.htm"
+    quote: "I think this will be the most important project of this era."
+    speaker: "Sam Altman"
+    saved: "research/sources/white-house-2025-01-21-stargate-remarks-excerpt.txt"
+    retrieved: "2026-12-30"
+  - id: c261
+    why: "c181's value is 10 (percent); the voice says a tenth and names the years"
+    fact: "No single customer was a tenth of Oracle's sales in the years to May 2024, 2025 or 2026 (c181 without its value)."
+    says: ["no single customer made up a tenth of its sales in any of the three years to May 2026"]
+    as_of: "2026-05-31"
+    kind: "primary"
+    source: "Oracle Corporation, Form 10-K for the year to 31 May 2026, filed 22 Jun 2026"
+    quote: "No single customer accounted for 10% or more of our total revenues in fiscal 2026, 2025 or 2024."
+    saved: "research/sources/oracle-2026-06-22-10k.txt"
+    retrieved: "2026-12-30"
+  - id: c262
+    why: "c193's value is the 30 billion target, not spoken"
+    fact: "Oracle expects free cash flow to turn positive in the second half of its year to 31 May 2028 (c193 without its value)."
+    says: ["Oracle expects more cash to come in than go out in the second half of its year to May 2028"]
+    as_of: "2026-12-14"
+    kind: "primary"
+    source: "Oracle Corporation, results release of 14 Dec 2026 (Form 8-K)"
+    quote: "The company expects to reach free cash flow positive during the second half of its fiscal year 2028"
+    saved: "research/sources/oracle-2026-12-14-8k-results.txt"
+    retrieved: "2026-12-30"
+  - id: c263
+    why: "the year of the interview: c04 and c34 carry other values (12 years old, 4 people)"
+    fact: "The Academy of Achievement interview was given on 22 May 1997."
+    says: ["he said in a 1997 interview", "Ellison said in 1997"]
+    as_of: "1997-05-22"
+    kind: "primary"
+    source: "Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997"
+    url: "https://www.achievement.org/achiever/larry-j-ellison/"
+    quote: "And in fact we did."
+    speaker: "Larry Ellison"
+    saved: "research/sources/academy-1997-05-22-ellison-interview-excerpt.txt"
+    retrieved: "2026-12-30"
