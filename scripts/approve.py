@@ -512,14 +512,21 @@ def topic_record(folder):
     return dict(date=d, words=words, source=source), None
 
 
-# what his yes on the opening accepts, beside the latest opening review: the words, the hook page and the hook's voice lines
-OPENING = ('script.md', 'visuals/hook_page.py', 'voice/lines.json', 'voice/hook_sentences.json', 'voice/hook_joined_lines.json')
+# what his yes on the opening accepts, beside the latest opening review: everything the opening film is built from. The render's own list (voice_check.input_names, what
+# render_video.py --opening records) and the picture plan (his_word.plan_paths), plus what the film's build steps read that neither names. A name with no file yet is kept:
+# adding or deleting it after his yes is a change too.
+OPENING_ALSO = ('voice/lines.json', 'voice/hook_joined_lines.json', 'voice/hook_gaps.json', 'visuals/spec.py', 'visuals/scene.yaml', 'visuals/v5')
+
+
+def opening_inputs(folder):
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import his_word, voice_check
+    return tuple(dict.fromkeys((*voice_check.input_names(folder, 'opening'), *his_word.plan_paths(folder), *OPENING_ALSO)))
 
 
 def opening_yes(e, folder, report):
     """True when his yes on the opening's rounds box covers the opening as it is now (his_word.yes_for, the one rule)."""
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import his_word
-    paths = OPENING + ((str(report),) if report.is_file() else ())
+    paths = opening_inputs(folder) + ((str(report),) if report.is_file() else ())
     return bool(his_word.yes_for(folder, e.decision_text(folder, '4b'), paths))
 
 
