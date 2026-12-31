@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""STYLE V7: how close is a video to the finished SpaceX v7 (channel/STYLE_V7.md)? A report, NOT a gate: it never exits 1 on a difference
+(exit 2 = the video cannot be read). Albert, 31 Dec 2026 02:42 ET: "we need to follow our latest video spcx v7 style in every sense and aspect".
+
+  python3 pipeline/qa/style_v7_check.py content/<folder>                 one line per measure: PASS | WARN | FAIL, this video, v7
+  python3 pipeline/qa/style_v7_check.py content/<folder> --work WORK     holds and transitions from the built pages (hook.html, page.html) in WORK
+  python3 pipeline/qa/style_v7_check.py content/<folder> --numbers       only the measurements, as JSON (how channel/style_v7.json was made)
+
+Reads visuals/SCENES.yaml, visuals/shots.json (or the plan's own `shot:`), voice/lines.json and metadata.json; it writes nothing. The v7 values and
+the bands are in channel/style_v7.json, the one place they live. The bands are OURS, awaiting Albert: PASS = inside the band, WARN = outside it,
+FAIL = past the outer limit. A measure the video has no data for prints NOT MEASURED, never PASS. Holds come from the plan's own seconds unless --work is given, and
+are then compared with v7's plan seconds, like with like."""
+import collections, json, pathlib, re, statistics, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+TARGETS = ROOT / 'channel/style_v7.json'
+OPENING_S = 45.0
+QUOTED = re.compile(r'["\u201c]([^"\u201c\u201d]+)["\u201d]')
+
+
+def n_words(text): return len(re.findall(r"[^\s/]*[A-Za-z0-9][^\s/]*", str(text or '')))
+def r(x, n=1): return None if x is None else round(x, n)
+def share(part, whole): return r(100 * part / whole) if whole else None
+
+
+def load(video):
+    import yaml
+    f = video / 'visuals/SCENES.yaml'
+    if not f.is_file(): raise ValueError(f'no {f}: this check reads scene films only')
+    d = yaml.load(f.read_text(), Loader=getattr(yaml, 'CSafeLoader', yaml.SafeLoader))
+    if not isinstance(d, dict) or not d.get('scenes'): raise ValueError(f'{f} holds no scenes')
+    return d
+
+
+def film_times(work):
+    """-> [(start, seconds, transition, is a full-frame graphic)] of every picture on the video clock, from the built hook and body pages."""
+    out, end = [], 0.0
+    for page, meta in (('hook.html', 'hook_meta.json'), ('page.html', 'meta.json')):
+        f = pathlib.Path(work) / page
+        if not f.is_file(): raise ValueError(f'no {f}')
+        s = f.read_text(); i = s.find('const BEATS=')
+        if i < 0: raise ValueError(f'{f} holds no BEATS')
+        beats = json.JSONDecoder().raw_decode(s[i + len('const BEATS='):])[0]
+        t0 = json.loads((f.parent / meta).read_text()).get('T0', 0.0) if (f.parent / meta).is_file() else end
+        for b in beats:
+            bg = next((e for e in b.get('add', []) if e.get('k') == 'bgm'), None)
+            if bg: out.append((t0 + b['t0'], b['dur'], bg.get('tr', 'dis'), bool(bg.get('soft')))); end = t0 + b['t0'] + b['dur']
+    return out
+
+
+def script_numbers(video, minutes):
+    f = video / 'voice/lines.json'
+    if not f.is_file(): return {}
+    L = json.loads(f.read_text()); by, order, paras = collections.Counter(), [], collections.defaultdict(list)
+    for x in L:
+        if x['sec'] not in order: order.append(x['sec'])
+        by[x['sec']] += n_words(x['text']); paras[x['p']].append(x['text'])
+    chapters = [s for s in order if re.match(r'Chapter \d', s)]; total = sum(by.values()); quotes, first, seen = [], None, 0
+    for p in sorted(paras):
+        t = ' '.join(paras[p]); q = QUOTED.findall(t)
+        if q and first is None: first = seen + n_words(t[:t.find(q[0])])
+        if q: quotes.append(p)
+        seen += n_words(t)
+    figs = [len(re.findall(r'\d[\d,.]*', x['text'])) for x in L]
+    return {'words': total, 'words_a_minute': r(total / minutes) if minutes else None, 'hook_words': by.get('Hook'), 'chapters': len(chapters),
+            'chapter_words_median': r(statistics.median(by[c] for c in chapters)) if chapters else None, 'chapter_words_max': max((by[c] for c in chapters), default=None),
+            'sentence_words_median': r(statistics.median(n_words(x['text']) for x in L)), 'paragraphs_with_a_quote': len(quotes),
+            'words_before_the_first_quote': first, 'sentences_with_a_figure_pct': share(sum(1 for n in figs if n), len(figs)), 'figures_in_a_sentence_max': max(figs)}
+
+
+def measure(video, work=None):
+    """-> {measure: number or None}. Nothing is judged here."""
+    video = pathlib.Path(video); d = load(video); S = d['scenes']; P = [(s, p) for s in S for p in s['pictures']]; n = len(P)
+    seconds = sum(float(p['seconds']) for _, p in P); minutes = seconds / 60; m = {'minutes': r(minutes, 2)}
+    m.update(script_numbers(video, minutes))
+    text = lambda p: p.get('text') or {}; full = lambda p: p.get('layout', 'photo') not in ('photo', 'quote')
+    paragraphs = len({s['paragraph'] for s in S}); files = [p['file'] for _, p in P]
+    m.update(pictures=n, pictures_a_minute=r(n / minutes), pictures_a_paragraph=r(n / paragraphs), scenes=len(S), scenes_a_minute=r(len(S) / minutes),
+             scene_seconds_median=r(statistics.median(sum(float(p['seconds']) for p in s['pictures']) for s in S)),
+             pictures_a_scene=r(n / len(S)), pictures_used_twice=len(files) - len(set(files)))
+    at = open_n = 0.0
+    for _, p in P:
+        if at < OPENING_S: open_n += 1
+        at += float(p['seconds'])
+    m['opening_pictures_a_minute'] = r(open_n / (OPENING_S / 60))
+    # what is on screen
+    m['graphic_pct'] = share(sum(full(p) for _, p in P), n)
+    m['graphic_kinds'] = len({k for _, p in P for k in [graphic_kind(p)] if k})
+    credit = [str(p.get('credit', '')) for _, p in P]
+    m['made_pct'] = share(sum(c.startswith('ILLUSTRATION') for c in credit), n); m['photograph_pct'] = share(sum(c.startswith('Photo') for c in credit), n)
+    m['portraits'] = sum(c.startswith('PAINTED') for c in credit)
+    m['pictures_without_text'] = sum(not text(p).get('words') for _, p in P); m['scenes_without_a_headline'] = sum(not s.get('headline') for s in S)
+    W = [n_words(text(p)['words']) for _, p in P if text(p).get('words')]; plain = [n_words(text(p)['words']) for _, p in P if text(p).get('words') and text(p).get('type') != 'quote']
+    m['card_words_median'] = r(statistics.median(plain)) if plain else None; m['card_words_max'] = max(plain, default=None); m['cards_a_minute'] = r(len(W) / minutes)
+    m['headline_words_median'] = r(statistics.median(n_words(s['headline']) for s in S if s.get('headline')))
+    m['quote_cards'] = sum(text(p).get('type') == 'quote' for _, p in P); m['quote_words_max'] = max((n_words(text(p)['words']) for _, p in P if text(p).get('type') == 'quote'), default=None)
+    m['quotes_with_name_date_place_pct'] = share(sum(all(text(p).get(k) for k in ('who', 'when', 'where')) for _, p in P if text(p).get('type') == 'quote'), m['quote_cards'])
+    m['scenes_with_a_source_pct'] = share(sum(bool(s.get('source_line')) for s in S), len(S))
+    # shot labels
+    import shot_kind; L = shot_kind.labels_of(video)
+    shot = [p.get('shot') or L.get(pathlib.Path(p['file']).stem) for _, p in P]; shot = [x for x in shot if x]
+    m['shots_labelled_pct'] = share(len(shot), n)
+    if len(shot) >= 0.9 * n:
+        for field, value in (('framing', 'wide'), ('framing', 'medium'), ('framing', 'close'), ('place', 'outside'), ('angle', 'aerial'), ('tone', 'warm')):
+            m[f'{value}_pct'] = share(sum(x.get(field) == value for x in shot), len(shot))
+    # how long a picture holds
+    film = film_times(work) if work else None
+    if film is not None and len(film) != n: raise ValueError(f'the built pages in {work} hold {len(film)} pictures and the plan {n}: not the same film')
+    tail = float((d.get('end') or {}).get('tail_s') or 0); m['end_tail_s'] = tail; key = 'film' if film else 'plan'
+    holds = [(x[1], x[3]) for x in film] if film else [(float(p['seconds']), full(p)) for _, p in P]
+    if film and tail: holds[-1] = (holds[-1][0] - tail, holds[-1][1])
+    a = sorted(h for h, _ in holds); photo = [h for h, g in holds if not g]; graph = [h for h, g in holds if g]
+    m.update({f'{key}_hold_median_s': r(statistics.median(a)), f'{key}_hold_shortest_s': r(a[0]), f'{key}_photo_hold_longest_s': r(max(photo)), f'{key}_graphic_hold_median_s': r(statistics.median(graph)) if graph else None,
+              f'{key}_graphic_hold_longest_s': r(max(graph)) if graph else None})
+    if film:
+        c = collections.Counter(x[2] for x in film); m['hard_cuts'] = c['cut'] - (film[0][2] == 'cut'); m['cross_dissolve_pct'] = share(c['dis'], n)
+    # the package
+    f = video / 'metadata.json'
+    if f.is_file():
+        M = json.loads(f.read_text())
+        for k, name in (('thumbnail_text', 'thumbnail_words'), ('thumbnail_b_text', 'thumbnail_b_words')): m[name] = n_words(M[k]) if M.get(k) else None
+        for k, name in (('title', 'title_characters'), ('title_b', 'title_b_characters')): m[name] = len(M[k]) if M.get(k) else None
+    return m
+
+
+def graphic_kind(p):
+    g = p.get('graphic') or {}
+    if g.get('kind') == 'who_paid': return 'payers'
+    for k in ('bars', 'terms', 'rings', 'points', 'places', 'list', 'lines'):
+        if k in g: return k
+    return g.get('design')
+
+
+def judge(value, row):
+    """band [low, high]: PASS inside it; limit [low, high]: FAIL outside it; None = no bound on that side."""
+    if value is None: return 'NOT MEASURED'
+    out = lambda b: (b[0] is not None and value < b[0]) or (b[1] is not None and value > b[1])
+    return 'FAIL' if row.get('limit') and out(row['limit']) else 'WARN' if out(row['band']) else 'PASS'
+
+
+def compare(m, targets):
+    """-> [(verdict, measure, this video, v7, the row)] in the order of channel/style_v7.json. The other clock's hold rows (plan or film) are left out."""
+    skip = 'film_' if any(k.startswith('plan_') for k in m) else 'plan_'; rows = []
+    for k, row in targets['measures'].items():
+        if 'band' not in row or k.startswith(skip) or (skip == 'film_' and k in ('hard_cuts', 'cross_dissolve_pct')): continue
+        rows.append((judge(m.get(k), row), k, m.get(k), row['v7'], row))
+    return rows
+
+
+def bounds(row):
+    a, b = row['band']; return f'{a} or more' if b is None else f'{b} or fewer' if a is None else f'{a} to {b}' if a != b else str(a)
+
+
+def main(argv=None):
+    a = list(sys.argv[1:] if argv is None else argv); work = None
+    if '--work' in a:
+        i = a.index('--work')
+        if i + 1 >= len(a): print(__doc__); return 2
+        work = a[i + 1]; del a[i:i + 2]
+    numbers = '--numbers' in a; a = [x for x in a if x != '--numbers']
+    if len(a) != 1 or a[0].startswith('-'): print(__doc__); return 2
+    try: m = measure(a[0], work); T = None if numbers else json.loads(TARGETS.read_text())
+    except (ValueError, OSError, KeyError, TypeError) as e: print(f'STYLE V7: cannot measure {a[0]}: {e!r}'); return 2
+    if numbers: print(json.dumps(m, indent=1)); return 0
+    rows = compare(m, T); c = collections.Counter(x[0] for x in rows)
+    print(f'STYLE V7 (a report, not a gate; bands are ours, awaiting Albert): {pathlib.Path(a[0]).resolve().name}, holds from the {"built pages" if work else "plan"}')
+    for v, k, x, v7, row in rows: print(f'{v:<13}{row["what"]}: {"-" if x is None else x} | v7 {v7} | band {bounds(row)} | STYLE_V7 {row["line"]}')
+    print(f'STYLE V7: {c["PASS"]} PASS, {c["WARN"]} WARN, {c["FAIL"]} FAIL, {c["NOT MEASURED"]} NOT MEASURED'); return 0
+
+
+if __name__ == '__main__': sys.exit(main())

@@ -1,0 +1,101 @@
+# The v7 style: SpaceX v7, measured (31 Dec 2026)
+
+Albert, 31 Dec 2026 02:42 ET: "Remember we need to follow our latest video spcx v7 style in every sense and aspect". So this is the style of every new video.
+Your checklist: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py find "<words>"`. Compare a video: `python3 pipeline/qa/style_v7_check.py content/<folder>`. Machine numbers and bands: `channel/style_v7.json`.
+
+**How to read it.** Each line has a number, what v7 does, the file it was measured from, and what it rests on. "Albert" = his recorded words. "Ours" = we measured it or chose it and he has not said he wants it: copy it, but it is not a rule of his. A new content rule waits for his yes.
+**He has not yet sent notes after a full watch of v7** (checked 31 Dec 2026 03:00 ET). He accepted v7's pictures and picture order (30 Dec), and called v6 "excellent" (29 Dec) and v5 "very good" (28 Dec); v7 keeps their look and voice. His v7 notes win over this page. The paths and measuring method are at the end.
+
+## Script (`voice/lines.json`, `script.md` draft 6e)
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.1 | 17:25 long: 17:17 of voice and 8 s of silent last picture | audits/2026-12-30_final_check_v7.md, SCENES.yaml `end` | ours |
+| v7.2 | 2,804 words; 162 a minute over the whole film, pauses included | voice/lines.json | ours |
+| v7.3 | Hook: 99 words, 37.5 s, 4 paragraphs: the big number, what it exceeds, the first failure, the question | voice/lines.json, hook_mix.wav | ours |
+| v7.4 | Promise (2 paragraphs), 7 chapters, Payoff, Close. A chapter is 320 words and 119 s in the middle; shortest 246 words and 91 s, longest 443 words and 163 s | voice/lines.json, metadata.json chapters | ours |
+| v7.5 | 62 paragraphs, 42 words in the middle, longest 146. Sentences: 14 words in the middle | voice/lines.json | ours |
+| v7.6 | Real quotes in 12 paragraphs, 10 of them the founder's own words; the first at word 238 (1:28). By chapter: 5, 3, 1, 1, 0, 3, 1 | voice/lines.json | Albert, 29 Dec: "the story telling approach made all the difference and so did the quotes"; the counts are ours |
+| v7.7 | Each change of who pays is a moment in the founder's life: what was at stake, what went wrong, what he decided, what came of it (p6, p8, p14, p17, p20, p22, p35) | script.md | Albert, same words; the shape is ours |
+| v7.8 | A quote is led in by when and to whom ("Two years later, he told the US Senate"); a look back gives its later year | script.md p6, p14, p17 | ours |
+| v7.9 | A figure is in 34% of sentences, at most 4 in one. It comes with its period, then a comparison the ear can hold ("about one dollar in every eight", "2 dollars and 18 cents" per dollar of sales) | voice/lines.json p5, p44 | ours |
+| v7.10 | A chapter's first sentence picks up the last one's thought ("A rocket that can fly that often still needs something to carry.") | voice/lines.json | ours |
+| v7.11 | The payoff asks the hook's question again and answers it payer by payer, says what is our reading, then what is still to come. The close says where the figures come from, "not investment advice", and asks the viewer one question | voice/lines.json p57 to p61 | ours |
+
+## Pictures (`visuals/SCENES.yaml`, `visuals/shots.json`, the built pages)
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.20 | 267 pictures: 15.4 a minute, 4.3 a paragraph | SCENES.yaml | Albert, 28 Dec 19:52: yes to at least 3 a paragraph; the count is ours |
+| v7.21 | 123 scenes: 7.1 a minute, 8.1 s each in the middle, 2.2 pictures a scene. One scene = one thought = one headline | SCENES.yaml | ours |
+| v7.22 | No picture is used twice | SCENES.yaml | Albert, 27 Dec: "completely use of different images as unique" |
+| v7.23 | Each picture shows the thing the words name at that moment, and is cut on those words | SCENES.yaml `from_words` | Albert, 28 Dec: "they need to have links to whats being said" |
+| v7.24 | 72% made pictures, 25% real NASA photographs, 8 painted portraits (3%) | SCENES.yaml `credit` | ours |
+| v7.25 | Made pictures look like full-frame documentary photographs: natural texture, one clear light, one big subject, vivid. Middle saturation 35%, brightness 58% (the NASA photographs: 26% and 46%); the page adds 10% saturation and 4% contrast | visuals/imagery.json, picture files, v5/page2.html | Albert, 27 Dec: "a more realistic video and not cartoony"; the numbers are ours |
+| v7.26 | Framing: 42% wide, 38% medium, 21% close. 59% outside, 17% from the air. Light: 52% warm, 48% cool | visuals/shots.json, imagery_plan.json | ours |
+| v7.27 | A setting belongs to one passage and does not come back. Three passages use an office, where our limit is two: he accepted it for this film only | APPROVALS, 30 Dec 03:23 | Albert, 27 Dec: "no going back to reusing the same setting and style of image" |
+| v7.28 | 60 full-screen graphics (22% of pictures) in 8 kinds: bars 16, lists 10, sums 12, who-has-paid cards 8, rings 5, maps 4, timelines 3, documents 2. Another 21 photographs carry a small chart panel | SCENES.yaml `graphic`, built pages | Albert, 28 Dec 19:52: no limit on full-screen pictures; the mix is ours |
+| v7.29 | A graphic sits over that moment's own photograph, blurred and darkened, never on white. Its parts arrive on their spoken words, each drawn to scale | v5/page2.html, v5/build_scenes.py | ours |
+| v7.30 | One graphic returns and fills up: six "who has paid" cards, all question marks at 0:30, lit one by one, whole at the payoff | SCENES.yaml `who_paid` (8 times) | ours |
+| v7.31 | Holds: 3.5 s in the middle, never under 2.5 s. Longest photograph 5.9 s; graphics 4.8 s in the middle, longest 10.7 s | built pages | Albert, 28 Dec 19:52: a picture up to 6 s, a building chart up to 12; the rest is ours |
+| v7.32 | Soft joins: inside a scene a 0.45 s cross-dissolve (56% of all joins); a new scene slides, wipes or rises for 0.6 s (40%); a chapter fades through dark for 0.6 s. Two hard cuts in the whole film (0:38 and 11:06) | built pages, v5/page2.html | Albert, 28 Dec: "relevance and smooth transitions"; the lengths are ours |
+| v7.35 | On the finished film: 31 visible changes a minute; nothing stands still over 4 s before 0:52. Later 70 stretches pass 4 s, most a graphic being explained; the longest is 13.6 s at 11:53 | pace_check.py on the phone copy, 31 Dec 2026 | ours |
+| v7.33 | A slow drift only: 6% of zoom and 24 pixels sideways across the whole hold | v5/page2.html | Albert, 28 Dec: "the constant motion is not a substitute for punch"; the amount is ours |
+| v7.34 | Never: 3D depth or parallax, flashing, cartoon or ink drawing, a white card, a number on a white box, fake lettering, a logo in a made picture, cut or melted hands and objects | V5_LOOK.md, V6_NOTES.md, visual reviews | Albert, 27-28 Dec: "not cartoony", "i dont need just pictures flashing", the "half chopped folder"; no 3D: STYLE.md; logos and lettering are ours |
+
+## People, quotes and documents on screen
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.40 | A real person is only ever a realistic oil painting: visible brush strokes and canvas, bright, head and shoulders, one strong two-colour painted ground, no invented scene around them | visuals/imagery.json `portrait_style`, image_notes.yaml | Albert, 27 Dec 23:41: "Yes for both" (the painted Musk style); the ground is ours |
+| v7.41 | One portrait about every two minutes, each a new painting with a new ground colour (jade, violet and amber, crimson and gold, lemon and cobalt, copper and teal) | SCENES.yaml, image_notes.yaml | ours |
+| v7.42 | A founder's quote stands across an empty scene of that moment (a hearing room, a beach at dawn, a black telephone), with no likeness there. All words are dim from the start; each lights as the voice says it | SCENES.yaml `who`, v5/page2.html `O.say` | Albert, 29 Dec (quotes); the design is ours |
+| v7.43 | Four quote designs in turn: big centred, half-frame side, note card, low band. Name in cyan, date in yellow, setting in small white, all three on each of the 10 founder quotes; the company's own 7 short phrases stand on a plain dark card. At most 12 words; it stays 1.3 s or more after its last word begins | SCENES.yaml `design`, page2.html, build_scenes.py | ours |
+| v7.44 | A document is a dark blue sheet, tilted a little, over its blurred photograph. The document's name on top, then 2 to 4 of its own short phrases, each on a yellow highlighter strip as it is spoken; grey bars stand for the rest | SCENES.yaml p36.1, p51.2, page2.html `gdoc` | ours |
+| v7.45 | A map is dark with thin cyan coastlines, one yellow pin and name, and moves in once over about 1.4 s | SCENES.yaml `places`, build_scenes.py | ours |
+
+## Text on screen (1920 x 1080)
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.50 | Every picture has text tied to what is said | SCENES.yaml: 0 of 267 without | Albert, 28 Dec: "there isn't enough text on the screen", "we need text on them" |
+| v7.51 | A headline chip stays top left for the whole scene: black capitals on yellow #FFD21F, Anton 74 px, 4 words in the middle, 44 characters at most; 7.9 s on screen in the middle | SCENES.yaml, page2.html `O.head` | ours |
+| v7.52 | One card a picture: 5 words in the middle, 10 at most, 15.4 a minute. White Anton capitals, 50 to 86 px (68 most often), on near-black with a coloured edge. It arrives on its own spoken word | SCENES.yaml, built pages | ours |
+| v7.53 | The edge colour says what it is: cyan a label or phrase, yellow a figure, orange a date, lime a name | build_scenes.py `text_el` | ours |
+| v7.54 | Cards sit in four places: bottom left (71), top right (64), bottom right (38), low centre under a graphic (18). Never over the subject; a pointer line touches the object when the card names one (28 times) | built pages | ours |
+| v7.55 | 98% of scenes end with a small source line, bottom right (left when the card is right): "Facts: ..." and the document with its date, Inter 26 px. Photographs carry "Photo: NASA, month year", top right | SCENES.yaml `source_line`, built pages | ours |
+| v7.56 | No label on made pictures. One line at the end: "Most pictures in this video are illustrations made with AI." | SCENES.yaml `end` | Albert, 28 Dec 23:23: "I think we can just have one at the end" |
+| v7.57 | A chapter opens with its name in small yellow letters above the first headline, as the picture fades up | page2.html `kick` | ours |
+| v7.58 | Headlines, figures and quotes in Anton; everything else in Inter, both from our own font files | page2.html | ours |
+| v7.59 | Weak point, do not copy: half the cards are up for only 1.6 s, because they wait for their word. Aim for 2 s or more | built pages | ours, awaiting Albert |
+
+## Voice
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.60 | Chatterbox on our Fenrir reference clip, version A settings, as the engine made it: takes joined, one gain, no equaliser, compressor, echo, stretch or pitch change | voice/v5_settings.json `chain` | Albert, 28 Dec: "Much better i prefer 5 voice A raw take.mp3" |
+| v7.61 | The tone changes by paragraph: curious 16, energy 13, warm 12, grave 11, brisk 10, never more than three alike in a row. Expression 0.45 to 0.75, guidance 0.33 to 0.45 | voice/v5_settings.json | Albert, 27 Dec: "We need varied pitch, pace, and tonality"; the settings are ours |
+| v7.62 | Whole passages are read in one take (87 takes for 62 paragraphs), about six tries each. The pick is by words right first, then clear sound, level, and no breath or lifted ending; never sentence by sentence | voice/takes_directed.json, directed_A_job*.json | ours |
+| v7.63 | Pauses: 0.4 s between sentences, about 0.3 s between paragraphs, 0.76 s between chapters (0.57 to 0.97) | voice/narration_words.json, monotony report | ours |
+| v7.64 | -16.6 LUFS, highest peak -3.0 dBTP, no music, no added sound in the body | final_check_v7.md | ours |
+| v7.65 | No scrap of voice before a first word or at a join: 0 in 87 takes | audits/2026-12-30_v7_scrap_check.md | Albert, 28 Dec 23:23: "a voice being cut off or spoken word being cut off" |
+| v7.66 | Our own monotony report still calls v7 FLAT (6 of its limits missed, 2 flat stretches: 3:12 and 15:51 of the body). He called v5 and v6 very good and excellent after that voice. Its limits are guesses: read the report, do not chase it | audits/2026-12-30_monotony_body.md | ours |
+
+## The opening
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.70 | 15 pictures start in the first 45 s: 20 a minute, 6 scenes in the hook | SCENES.yaml | ours |
+| v7.71 | The figure is on screen from 0:00.2 in the headline ("SpaceX spent $19.6bn on building") and spoken by 0:05 | built hook page | ours |
+| v7.72 | The first two pictures are real rocket photographs; the first graphic comes at 0:09 | SCENES.yaml p00.1 to p00.3 | ours |
+| v7.73 | The question is on screen and in the voice at 0:30, over six empty question-mark cards | SCENES.yaml p03.1 | ours |
+| v7.74 | Dissolves only in the hook, no slides or wipes; each number stays 2.5 s or more | build_scenes.py, hook_page.py | ours |
+
+## The package
+| Line | What v7 does | Measured from | Rests on |
+|---|---|---|---|
+| v7.80 | Thumbnail, concept 3: one real scene of the film fills the frame, close and at night, lit by its own colour (a satellite over blue Earth; dark server racks with red lights) | thumbnail/make_concepts.py | Albert, 30 Dec 21:55: "1.for spcx v3"; 20:58: "Make it more real and modern" |
+| v7.81 | The founder is a finely finished painting on the right, cut out, taking a little over half the width: the head nearly the full height, cropped at the hair and shoulder, eyes looking to the words, the scene's light on the far edge of hair and neck | same | Albert, same words; the placing is ours |
+| v7.82 | 3 words on each: the name small in white, the other two very large in yellow #FFD91A, stacked on the left, Anton, soft shadow, no outline, no box | same | ours |
+| v7.83 | No Analyst, no logo, no chart, no arrow, no white ground, no loose oil-paint look | thumbnail.png, thumbnail-b.png | Albert, 30 Dec 20:43: "No need thumbnail to match video images and style"; the list is ours |
+| v7.84 | Title A is the search phrase ("How SpaceX Makes Money in 2026", 30 characters); title B is the film's own question with the founder's name (39). Neither repeats its thumbnail | metadata.json | Albert approved both, 29 Dec; the forms are ours |
+| v7.85 | Description, about 5,000 characters: two search lines, the founder's story with his dated words, chapters, every source with its date, what is our arithmetic, credits, the education line, how voice and pictures are made, 3 hashtags | metadata.json | ours; not put to him in words |
+
+## Where it was measured
+- The film's folder: `content/2026-12-17-spacex-filings-story/`, version v7, commit 42e1c909 for the film and the thumbnails of 30 Dec 2026 21:07 ET (branch `video/spacex-v7-prep`; not on main on 31 Dec 2026, so main's copy of the folder is older). Built pages: that film's work folder. The film: `previews/full-v7-phone-720p.mp4` on the private store (media.json).
+- Plan numbers: `style_v7_check.py --numbers`; film numbers: the same with `--work`. Colour: every picture shrunk to 96 x 54, middle value.
+- Not measured: anything by ear, and the film watched whole by a fresh reviewer.
