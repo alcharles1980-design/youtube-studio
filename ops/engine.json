@@ -1,5 +1,5 @@
 {
-  "wip_limit": 2,
+  "wip_limit": 5,
   "run_limit_usd": 3,
   "video_budget_usd": 7.5,
   "video_budgets": {

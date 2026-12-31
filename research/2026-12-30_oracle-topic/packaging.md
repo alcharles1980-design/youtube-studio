@@ -21,3 +21,5 @@ Every one over 40 characters draws the tool's mobile-cut warning: check that the
   as a stack of chips; an unpaid bill on Ellison's side.
 - **B, with title B:** OPENAI'S LANDLORD. A drawn Ellison holding a giant key in front of rows of server halls in Texas
   desert light. No logos, no photos of real people.
+
+(30 Dec 2026, 22:49 ET) Albert asked for the life story in the title as well: titles A and B above are replaced; the five new candidates with scores are in `titles_life_story.md`.
