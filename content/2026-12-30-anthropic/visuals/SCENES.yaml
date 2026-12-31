@@ -101,16 +101,34 @@ scenes:
   t0: 9.27
   dur: 4.81
   pictures:
-  - file: visuals/backgrounds/an_p00_05.jpg
+  - file: visuals/backgrounds/an_p03_05.jpg
     from_words: and it's more than
-    words: and it's more than it sold in 2023, 2024 and 2025 put together.
-    seconds: 4.81
+    words: and it's more than it sold
+    seconds: 2.22
+    text:
+      type: key phrase
+      words: More than it sold
+      arrives_on: more than
+      place: bottom left
+      at_about_s: 9.98
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: aerial
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/an_p00_05.jpg
+    from_words: in 2023,
+    words: in 2023, 2024 and 2025 put together.
+    seconds: 2.59
     text:
       type: sum
       words: More than 2023, 2024 and 2025 together
       arrives_on: 2023, 2024 and 2025
       place: lower band, full width
-      at_about_s: 11.59
+      at_about_s: 11.72
       number_style: B
     layout: chart
     rows:
@@ -122,21 +140,9 @@ scenes:
     graphic:
       title: SALES
       bars:
-      - label: '2023'
-        value: 41000000
-        shown: $41m
-        claim: c43
-        'on': '2023'
-        colour: cyan
-      - label: '2024'
-        value: 386000000
-        shown: $386m
-        claim: c44
-        'on': '2023'
-        colour: cyan
-      - label: '2025'
-        value: 4585000000
-        shown: $4.6bn
+      - label: 2023 + 2024 + 2025
+        value: 5012000000
+        shown: $41m + $386m + $4.6bn
         claim: c45
         'on': '2023'
         colour: cyan

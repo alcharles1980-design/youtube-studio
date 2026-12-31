@@ -87,7 +87,7 @@ shots[0]['t'] = 0.0
 # ---------- 2. balance: every picture long enough; a chart or graphic holds whole for HOLD s ----------
 LEAD, STEP, MIN = 0.1, 0.2, 2.52                                     # seconds (stops.HOLD: a chart whole on screen); element after picture; between parts; shortest picture
 SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
-hold = lambda kind: SOFT.get(kind, HOLD)
+hold = lambda kind, key=None: HOLD_BY.get(key, SOFT.get(kind, HOLD))      # graphics.yaml `hold:` for one picture
 GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4}
 def full(pic): return pic.get('layout', 'photo') not in (None, 'photo')
 def parts(pic):
@@ -158,8 +158,8 @@ def need(sh):
         said = [w for w in (word_at(sh, x.get('on')) for x in ps) if w is not None]
         late = max(said) - sh['t'] - EARLY + GROW[kind] if said else 0
         # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
-        sh['base'] = max(MIN, lead(sh) + build + hold(kind) + 0.03)
-        return max(sh['base'], min(late + hold(kind) + 0.03, sh['room'] + WAIT))
+        sh['base'] = max(MIN, lead(sh) + build + hold(kind, key) + 0.03)
+        return max(sh['base'], min(late + hold(kind, key) + 0.03, sh['room'] + WAIT))
     if pic['text'].get('who'):          # a spoken quotation: its picture stays until the last quoted word has been said, and a little longer
         times = quote_times(sh)
         return max(least(pic), times[-1] - sh['t'] + (0.5 if runs_on(shots.index(sh)) else QUOTE_HOLD)) if times else least(pic)
@@ -175,11 +175,14 @@ def need(sh):
     if key in HOLD_TAG: a = max(a, 0.3 + 0.03 - lead(sh))          # its figure comes with the picture and then stays HOLD s (P27)
     return max(MIN, lead(sh) + a + HOLD + 0.02) if a else least(pic)
 HOLD_TAG = set(GRAPH.get('hold_tag', []))
+HOLD_BY, MIN_S = GRAPH.get('hold', {}), GRAPH.get('min_s', {})
 VIEWS = GRAPH.get('views', {})
 WAIT = float(os.environ.get('V5_WAIT', 0.5))                          # seconds a graphic may take from the next pictures to wait for a word
 SPLIT = GRAPH.get('split', {})
 for i_, x in enumerate(shots): x['room'] = (shots[i_ + 1]['t'] if i_ + 1 < len(shots) else END) - x['t']
-M = [need(x) for x in shots]
+M = [max(need(x), MIN_S.get(f"{x['sc']['scene']}.{x['pi']}", 0)) for x in shots]
+# a quotation's length is counted from its ideal start; one that starts later needs less (the loop below still keeps QUOTE_AFTER after its last word)
+M = [min(m_, GRAPH.get('max_s', {}).get(f"{x['sc']['scene']}.{x['pi']}", m_)) for x, m_ in zip(shots, M)]
 for i_, x in enumerate(shots):                                        # a label stays up until its own noun has been said
     tx_ = x['pic']['text']
     if full(x['pic']) or tx_['type'] not in ('label', 'name'): continue
@@ -332,7 +335,7 @@ def full_el(shot, pic, key, t, end):
     for i, x in enumerate(ps):
         at = word_at(shot, x.get('on'))
         d = (at - T0 - t0 - EARLY) if at is not None else STEP + i * 0.6
-        d = min(d, end - hold(kind) - GROW[kind] - t0)                     # no room: early rather than gone too soon
+        d = min(d, end - hold(kind, key) - GROW[kind] - t0)                     # no room: early rather than gone too soon
         d = max(d, STEP + (i * STEP if at is None else 0))
         delays[id(x)] = prev = round(d, 3)
         if at is not None: PARTS.append((key, x.get('on'), round(t0 + d + T0 - at, 2)))
@@ -462,8 +465,10 @@ for j, i in enumerate(use):
     if pic['text']['type'] in ('label', 'name') and not isfull and not label_spoken(pic['text']['words'], W, s['t'], s['end']): UNSPOKEN.append(f"{key} \"{pic['text']['words']}\" ({s['t']:.1f}-{s['end']:.1f}: " + " ".join(w[0] for w in W if s['t'] - 0.5 <= w[1] <= s['end'] + 0.3) + ")")
     at, _ = find(s['p'], pic['text']['arrives_on'], max(0, s['k'] - 3))
     at = (at - T0 - 0.05) if at is not None else t + 0.4
-    read_ = 1.6 if re.search(r'\d', pic['text']['words']) else 1.0      # how long a card must stand before the cut; a card with no figure may wait for its word
-    el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - read_)), 3); el['t1'] = round(end - 0.02, 3)
+    # how long a card stands before the cut (31 Dec 2026, opening v2: cards of 1.0 s were full for 0.5 s): full for 0.25 s a word, never under 1.3 s,
+    # plus the 0.52 s it takes to fade in and out; a card whose word comes later than that arrives before its word
+    read_ = max(1.3, 0.25 * len(pic['text']['words'].split())) + 0.52
+    el['t0'] = round(min(max(at, t + 0.3), max(t + 0.02, end - read_, at - 0.9)), 3); el['t1'] = round(end - 0.02, 3)      # early for reading, never more than 1 s before its word
     if key in HOLD_TAG or key in GRAPH.get('with_picture', []): el['t0'] = round(t + 0.02, 3)               # not on its word: too late to be read for HOLD s (or says what the photograph is)
     if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
@@ -488,7 +493,7 @@ for j, i in enumerate(use):
         if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline
         if ge['k'] == 'gchart' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and any(len(str(i_[0])) > 32 for i_ in ge['items']):
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 60]                    # a bar label on two lines stays above the source line
-        WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0])))
+        WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0], key)))
     g = None if isfull else GRAPH.get(key)
     if g:
         ge = graphic(g, pic['text']['place'], has_kick)
@@ -512,7 +517,7 @@ for j, i in enumerate(use):
     if sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
         # over a made picture a news outlet's name reads as a photo credit: "Facts: " says what the line is (safety review of v6)
         cited = ('Facts: ' if pic['credit'].startswith(MADE) and not sc['source_line'].startswith('Facts:') else '') + sc['source_line']
-        add.append(dict(k='src', t=esc(cited), left=bottom_right, t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
+        add.append(dict(k='src', t=esc(cited), left=bottom_right, t0=round(t + 0.05, 3), t1=round(end - 0.02, 3)))
     if isfull and pic['text'].get('small'):     # a full-frame graphic has no card to hold the plan's small print: it gets its own line, in the free bottom corner
         add.append(dict(k='src', size=36, t=esc(pic['text']['small']), left=not (sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and bottom_right), t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
     said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)

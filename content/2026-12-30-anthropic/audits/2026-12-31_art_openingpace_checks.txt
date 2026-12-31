@@ -1,0 +1,119 @@
+Art-director checks, opening plan after handoff 48 (31 Dec 2026). Local film of the hook page, no sound: WORK/art49/hook_v.mp4
+--- opening_check.py (loudness not measurable on a silent film)
+43 visible changes in 69.8 s = 37.0 a minute (target 25+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 3.8 s (target <= 4 s)
+PACE: PASS
+LOUDNESS: None LUFS (target -16 +/- 1): FAIL
+CONTACT SHEET (a still every second; look at every one): WORK/art49/contact.jpg
+NUMBER HOLDS: 8 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
+  NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
+OPENING CHECK: FAIL
+--- text fit, hook page
+TEXTFIT: 50 step(s) measured, 248 text boxes 0 FAIL
+
+--- full-visible seconds of the opening's texts
+== h00.0 0.00-2.32 (2.32)
+   head   9.15s  0.20-10.00  Anthropic: $17bn in one quarter
+   tag    1.48s  0.30-2.30  Anthropic, the maker of Claude
+== h00.1 2.32-5.50 (3.18)
+   gsum   2.42-5.48 last part at +0.2; all parts full 2.36s
+== h00.2 5.50-8.02 (2.52)
+   tag    1.28s  6.20-8.00  July to September 2026
+== h00.3 8.02-10.02 (2.00)
+   tag    1.14s  8.34-10.00  Sales, not profit
+   src    1.03s  8.07-10.00  Facts: Anthropic final prospectus (424B4), 18 Nov 2026.
+== h00b.0 10.02-12.02 (2.00)
+   head   3.95s  10.22-14.82  More than three years together
+   tag    1.28s  10.20-12.00  More than it sold
+== h00b.1 12.02-14.84 (2.83)
+   gchart 12.12-14.82 last part at +0.2; all parts full 2.00s
+   src    1.85s  12.07-14.82  Facts: Anthropic final prospectus (424B4), 18 Nov 2026.
+== h01.0 14.85-16.84 (2.00)
+   head   6.48s  15.04-22.17  A $900bn promise
+   tag    1.02s  15.29-16.82  A promise to spend
+== h01.1 16.84-20.02 (3.18)
+   gsum   16.95-20.00 last part at +0.23; all parts full 2.33s
+== h01.2 20.02-22.19 (2.17)
+   tag    1.33s  20.32-22.17  Nearly all for computers
+   src    1.20s  20.07-22.17  Facts: Anthropic final prospectus (424B4), 18 Nov 2026.
+== h02.0 22.19-24.33 (2.14)
+   head   3.79s  22.39-26.83  Who ends up with the money?
+   tag    1.12s  22.67-24.31  Money goes in
+== h02.1 24.33-26.85 (2.52)
+   gwho   24.43-26.83 last part at +0.1; all parts full 1.80s
+== h03.0 26.85-29.30 (2.46)
+   head   1.59s  27.05-29.29  Two awkward facts
+   tag    1.46s  27.30-29.29  The computer bill and the share sales
+== h03b.0 29.30-31.96 (2.66)
+   head   5.95s  29.50-36.10  Where the computer bill went
+   tag    1.52s  29.91-31.94  January to September 2026
+== h03b.1 31.96-36.12 (4.16)
+   gshare 32.06-36.10 last part at +0.56; all parts full 2.98s
+   src    3.19s  32.01-36.10  Facts: Anthropic final prospectus (424B4), 18 Nov 2026; our sum.
+== h03c.0 36.12-38.72 (2.60)
+   head   5.31s  36.32-42.28  Its chief sold shares
+   tag    2.04s  36.14-38.70  Dario Amodei, chief executive
+   src    1.48s  36.32-38.70  PAINTED PORTRAIT
+== h03c.1 38.72-42.30 (3.58)
+   gline  38.82-42.28 last part at +0.63; all parts full 2.33s
+   src    2.61s  38.77-42.28  Facts: Anthropic final prospectus (424B4), 18 Nov 2026.
+== h04.0 42.30-44.30 (2.00)
+   head   4.05s  42.50-47.20  The computers could sink him
+   tag    1.28s  42.48-44.28  The computers could sink him
+== h04.1 44.30-47.22 (2.92)
+   tag    1.74s  44.95-47.20  Dwarkesh Podcast, February 2026
+   src    1.95s  44.35-47.20  Facts: Dwarkesh Podcast transcript, 13 Feb 2026.
+== h04b.0 47.22-50.07 (2.85)
+   head   7.56s  47.42-55.63  A supposed trillion-dollar order
+   tag    2.29s  47.24-50.05  Supposed case: a trillion dollars a year of computers
+== h04b.1 50.07-52.87 (2.80)
+   tag    2.24s  50.09-52.85  Compute: the computers that run AI | Shown: NASA's Discover supercomputer, 2010
+   src    1.68s  50.27-52.85  Photo: NASA, May 2010
+== h04b.2 52.87-55.65 (2.78)
+   gchart 52.97-55.63 last part at +0.2; all parts full 1.96s
+   src    1.81s  52.92-55.63  Facts: Dwarkesh Podcast transcript, 13 Feb 2026.
+== h04c.0 55.65-59.15 (3.50)
+   head   6.66s  55.85-63.16  No hedge on earth, he said
+   quote card up 3.38s; last word lights at +2.395
+== h04c.1 59.15-63.19 (4.04)
+   quote card up 3.91s; last word lights at +1.935
+   src    3.06s  59.20-63.16  Facts: Dwarkesh Podcast transcript, 13 Feb 2026.
+== h05.0 63.19-66.53 (3.34)
+   head   5.72s  63.38-69.75  But still buying
+   tag    2.30s  63.69-66.50  February 2026: why he would not buy that much
+== h05.1 66.53-69.78 (3.25)
+   quote card up 3.13s; last word lights at +2.25
+   src    2.28s  66.58-69.75  Facts: Dwarkesh Podcast transcript, 13 Feb 2026.
+--- static checks
+== card_sweep exit 0 / 0
+card_sweep: 625 on-screen texts, 0 FAIL, 15 WARN
+== shot_kind exit 0 / 0
+SHOT_KIND: PASS (0 FAIL, 1 WARN; R19 strict)
+== near_copy exit 0 / 0
+NEAR_COPY: PASS (0 FAIL, 1 WARN; R19 strict)
+== layout_variety exit 0 / 0
+LAYOUT_VARIETY: PASS (0 FAIL, 0 WARN; R18 strict)
+== note_match exit 0 / 0
+2026-12-30-anthropic: 0 FAIL, 1 WARN
+== note_screen exit 0 / 0
+NOTE-SCREEN: 0 FAIL, 54 WARN (46 body paragraphs read)
+== archive_sources exit 0 / 0
+ARCHIVE_SOURCES: PASS (0 FAIL, 0 WARN; R18 strict)
+== card_sources exit 0 / 0
+== ai_disclosure exit 0 / 0
+AI_DISCLOSURE: PASS (0 FAIL, 0 WARN; R18 strict)
+== info_check exit 0 / 0
+--- contract_check --stage render, FAIL lines
+FAIL  SCREEN-CHANGED: 2026-12-31_fact_review_draft11_r4.md: Screen sha d3c2436e7e30 is not the screens now (add03758b4c5): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+FAIL  SCENE-PAGE: no built page to compare with visuals/SCENES.yaml (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> builds it)
+FAIL  VARIETY MOTION: no built page holds the scene file's pictures, so movement was NOT measured
+FAIL  CHART-COMPLETE: no built page holds the scene file's pictures, so nothing was measured (run the pictures pack)
+FAIL  GRAPHIC-EMPTY: no built page holds the scene file's pictures, so nothing was measured (run the pictures pack)
+FAIL  CARD-OVERLAP: no built page holds the scene file's pictures, so nothing was measured (run the pictures pack)
+FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
+FAIL  UNIQUE: how long pictures stay was NOT measured on a built page (build it: python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)
+FAIL  TEXTFIT: this video's text was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> measures it; or text_fit.py measure)
+FAIL  SCENES: 5 of 286 pictures have no embedding yet (e.g. nasa_gsfc_e002027, doc_p13_seats, nasa_gsfc_e002034); run python3 pipeline/qa/scene_similarity.py content/<folder> --embed (CPU)
+FAIL  PACE: no pictures pack of this video yet, so its pace was never measured (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)
+FAIL  SCRAPS: no report of the opening and the body as it is timed now (0 report(s) in audits/): python3 pipeline/voice/scrap_check.py NARRATION.wav content/2026-12-30-anthropic/voice/sentences.json --out content/2026-12-30-anthropic/audits/<date>_scrap_check.md (V18)
+FAIL  PICTURES-REVIEW: no pictures review in audits/ (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>); a gate closes on a saved fresh report, never on the showrunner's own look
