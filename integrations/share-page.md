@@ -24,7 +24,7 @@
 |---|---|---|---|---|
 | `/api/v/<page>/<file>` (GET, PUT, multipart, DELETE) | upload, verify, delete | none | 100,000 requests a day (account-wide) | 40 MB parts |
 | `/api/usage` | bytes stored | R2 list cursor, read to the end | same | the script refuses above 9 GB |
-| `/p/<page>` and `/p/<page>/f/<file>` | page and downloads (Range, resume) | none | login: 5 a minute per address | |
+| `/p/<page>` and `/p/<page>/f/<file>` | page and downloads (Range, resume) | none | login: 10 tries a page per 15 minutes | counted in `v/<page>/tries.json` |
 | `/health` | all bindings and secrets present | none | none | |
 
 ## Free-plan fit (Cloudflare's docs, read 30 Dec 2026)
@@ -41,7 +41,10 @@ Above the free storage R2 bills (USD 0.0185 a GB-month from 1 Jan 2027): take pa
 
 ## Gotchas (each one cost us time)
 - Cloudflare answers 403 to Python's default User-Agent: send our own.
-- The rate limit is approximate and counted per Cloudflare location (their docs): the long random password is the real protection.
+- Cloudflare's rate limit binding is approximate: per location, counts updated in the background (their docs). On the real account, 30 Dec 2026, it
+  let 15 quick tries through. It is only a first filter. The guarantee is ours: each page takes 10 password tries (right or wrong) per 15 minutes,
+  counted in the bucket before the password is looked at; then 429, also for the right password. Open sessions go on. It clears by itself.
+  Someone holding a link can lock that page's login for 15 minutes; they cannot get in.
 - Passwords are checked as a plain SHA-256 because the free plan gives 10 ms of CPU: keep them long and random (`init` makes them).
 
 ## Health check

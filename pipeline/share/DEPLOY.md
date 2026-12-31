@@ -21,7 +21,8 @@ What passes through the connector are SHA-256 hashes of long random values, whic
       {"type": "secret_text", "name": "SESSION_KEY", "text": "<random>"}]}
    ```
    Make `SESSION_KEY` inside the connector's code (32 bytes from `crypto.getRandomValues`, as hex) and do not return or print it.
-   A later code-only upload adds `"keep_bindings": ["secret_text"]` and leaves the `secret_text` entry out.
+   A later code-only upload sends the same `metadata` with `"keep_bindings": ["secret_text"]` added and the `secret_text` entry left out
+   (the `r2_bucket` and `ratelimit` entries stay in `bindings`).
 3. `POST /accounts/A/workers/scripts/cu-share/subdomain` with `{"enabled": true, "previews_enabled": false}`; `GET /accounts/A/workers/subdomain` gives `S`.
 4. In the workspace that will publish: `SHARE_PAGE_URL=https://cu-share.S.workers.dev python3 scripts/share_page.py init`.
    It makes the upload token and password, saves them (mode 600) and prints `PASSWORD_HASH` and `UPLOAD_TOKEN_HASH`.
@@ -30,9 +31,9 @@ What passes through the connector are SHA-256 hashes of long random values, whic
 5. Check: `curl -s -A capital-unwrapped-share/1.0 https://cu-share.S.workers.dev/health` answers `{"ok":true}` (503 = a binding or secret is missing).
 6. First real page, in a workspace with the Hugging Face token and about 400 MB free:
    `python3 scripts/share_page.py content/2026-12-17-spacex-filings-story`, then the same with `--verify`. It logs in itself, downloads and
-   resumes the film, tries wrong passwords and checks that the Hugging Face film store is private; it prints PASS/FAIL lines only.
+   resumes the film, locks a throwaway page with wrong passwords and checks that the Hugging Face film store is private; it prints PASS/FAIL lines only.
    Paste those lines into the card.
-7. Only for a video Albert approved, and a minute after `--verify` (the login limit): the same command with `--handout`, run by the main chat,
+7. Only for a video Albert approved, and a minute after `--verify` (Cloudflare's login limit): the same command with `--handout`, run by the main chat,
    prints the link and password once. Relay it to him; write it in no file.
 
 With Wrangler instead of the connector (needs Albert's `wrangler login` or an API token), steps 1 to 4, from `pipeline/share/`:

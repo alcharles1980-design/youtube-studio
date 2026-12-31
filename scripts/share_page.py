@@ -13,13 +13,14 @@ The film is the one UPLOAD.md's "File:" line names; it must be listed in media.j
 Hugging Face store unless --film gives a local copy. An incomplete package is refused and nothing is uploaded.
 Only --handout prints the link and password, and only once per password. The values live in ~/.config/cu/share.env (mode 600): never open or print that file.
 Setup and deploy: pipeline/share/DEPLOY.md. Exit 0 ready, 1 failed, 2 package incomplete or not set up."""
-import datetime, hashlib, hmac, json, os, pathlib, re, secrets, sys, urllib.error, urllib.parse, urllib.request
+import datetime, hashlib, hmac, json, os, pathlib, re, secrets, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/share')); sys.path.insert(0, str(ROOT / 'scripts'))
 import client as share  # noqa: E402
 
 WORKER = 'cu-share'
+PAUSE = 1.1
 LIMIT = 9_000_000_000           # stay under R2's free 10 GB-month: no spend
 ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'      # no 0/o, 1/l/i: it is typed on a phone
 CATEGORIES = {'27': 'Education', '25': 'News & Politics', '22': 'People & Blogs', '28': 'Science & Technology'}
@@ -191,7 +192,21 @@ def login(url, password):
     return status, (headers.get('set-cookie') or '').split(';')[0] if status == 303 else ''
 
 
-def verify(url, password, film, store_repo):
+def lockout(cl, password):
+    """Hammer a throwaway page, so the real one is never locked. -> True when a 429 came within 11 tries and the right password was then refused."""
+    probe = secrets.token_hex(16)
+    url = f'{cl.base}/p/{probe}'
+    cl.put_bytes(probe, 'manifest.json', json.dumps({'title': 'check', 'created': '', 'files': [], 'texts': []}).encode())
+    try:
+        for _ in range(11):
+            if login(url, 'not-the-password')[0] == 429: return login(url, password)[0] == 429
+            time.sleep(PAUSE)      # the store takes one write a second to one name: faster tries would be refused for that, not for the count
+        return False
+    finally:
+        cl.take_down(probe)
+
+
+def verify(url, password, film, store_repo, cl):
     """Check the live page without showing anything secret. -> 0 when every line is PASS."""
     bad = []
 
@@ -218,9 +233,7 @@ def verify(url, password, film, store_repo):
         status, _, r = share.web(url + '/f/film.mp4', headers={'Cookie': cookie, 'Range': f'bytes={start}-{start + len(middle) - 1}'})
         say(bool(middle) and status == 206 and r.read() == middle, 'a download resumes from the middle with the same bytes')
     say(login(url, 'not-the-password')[0] == 401, 'a wrong password is refused')
-    codes = []
-    while len(codes) < 15 and 429 not in codes: codes.append(login(url, 'not-the-password')[0])
-    say(429 in codes, 'repeated tries are stopped (429)')
+    say(lockout(cl, password), 'repeated tries are stopped (429), the right password too (tried on a throwaway page)')
     private = hf_private(store_repo)
     say(private is True, 'the film store on Hugging Face is private' if private else 'the film store on Hugging Face ' + ('is PUBLIC' if private is False else 'could not be asked'))
     return 1 if bad else 0
@@ -236,7 +249,7 @@ def handout(folder, url, cl, page, password):
         print('share_page: already shown once for this password. To send it again: python3 scripts/share_page.py init --new-password', file=sys.stderr); return 1
     if not cl.head(page, 'manifest.json'): raise share.ShareError('there is no page for this video: publish it first')
     status, cookie = login(url, password)
-    if status == 429: raise share.ShareError('too many tries just now: wait a minute and run it again')
+    if status == 429: raise share.ShareError('too many tries just now: wait (up to 15 minutes) and run it again')
     if not cookie: raise share.ShareError(f'the Worker does not accept the password yet (status {status}): set PASSWORD_HASH (share_page.py init)')
     private_write(mark, now)
     print(f'Relay this to the owner; it is not shown again.\nLink: {url}\nPassword: {password}')
@@ -298,7 +311,7 @@ def main(a):
         cl = share.Client(cfg['SHARE_PAGE_URL'], cfg['SHARE_UPLOAD_TOKEN'])
         page = page_id(cfg['SHARE_UPLOAD_TOKEN'], v.name)
         url = f'{cl.base}/p/{page}'
-        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], pack['film'], pack['film']['repo'])
+        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], pack['film'], pack['film']['repo'], cl)
         if mode == 'handout': return handout(v.name, url, cl, page, cfg['SHARE_PAGE_PASSWORD'])
         if mode == 'take-down':
             n = cl.take_down(page); shown_file(v.name).unlink(missing_ok=True)

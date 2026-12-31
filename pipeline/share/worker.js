@@ -7,6 +7,8 @@
 const ID = /^[a-f0-9]{32}$/;
 const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
 const SESSION_S = 12 * 3600;
+const MAX_TRIES = 10;          // password tries a page takes in one window, right or wrong
+const LOCK_S = 15 * 60;        // the window
 const enc = new TextEncoder();
 
 const BASE_HEADERS = {
@@ -198,6 +200,23 @@ async function readCapped(request, cap) {
   }
 }
 
+// Cloudflare's rate limit is approximate and let 15 quick tries through (30 Dec 2026), so the page counts its own, in the bucket.
+// A try is counted BEFORE the password is looked at, with a write that only succeeds if nobody else wrote in between, so tries
+// sent together cannot all be looked at. Anything unsure (a lost write, a store error) refuses.
+async function takeTry(env, id) {
+  const key = `v/${id}/tries.json`, now = Math.floor(Date.now() / 1000);
+  try {
+    const old = await env.BUCKET.get(key);
+    let s = old ? await old.json() : null;
+    if (!s || now - s.since >= LOCK_S) s = { since: now, n: 0 };
+    if (s.n >= MAX_TRIES) return false;
+    const onlyIf = old ? { etagMatches: old.etag } : new Headers({ 'if-none-match': '*' });
+    return Boolean(await env.BUCKET.put(key, JSON.stringify({ since: s.since, n: s.n + 1 }), { onlyIf }));
+  } catch {
+    return false;
+  }
+}
+
 export async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -216,6 +235,9 @@ export async function handle(request, env) {
     const form = await readCapped(request, 2000);
     if (form === null) return reply('Too large', 413);
     const password = (new URLSearchParams(form).get('password') || '').trim();
+    // no page, no check: otherwise a made-up address would answer "right or wrong" without any count
+    if (!(await env.BUCKET.head(`v/${id}/manifest.json`))) return loginPage(id, 'Wrong password.', 401);
+    if (!(await takeTry(env, id))) return loginPage(id, 'Too many tries. Wait 15 minutes.', 429);
     if (!same(await sha256(password), env.PASSWORD_HASH)) return loginPage(id, 'Wrong password.', 401);
     const exp = Math.floor(Date.now() / 1000) + SESSION_S;
     return reply(null, 303, {

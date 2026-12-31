@@ -1,6 +1,6 @@
 """The private download page (scripts/share_page.py, pipeline/share/). No Cloudflare and no internet: the Worker runs under node on 127.0.0.1
 with an in-memory store. Without node the Worker half says NOT RUN."""
-import contextlib, hashlib, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, contextlib, hashlib, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/share'))
@@ -154,7 +154,14 @@ def test_worker_end_to_end(tmp):
         for secret in secrets_: assert secret not in text, 'verify printed a secret'
         share_page.hf_private = lambda repo: False
         rc, text = run(v, '--verify'); assert rc == 1 and 'FAIL the film store' in text, text
-        restart()      # the checks used up the login limit
+        os.environ['LIMITER'] = 'off'; restart()
+        share_page.hf_private = lambda repo: True
+        rc, text = run(v, '--verify'); assert rc == 0 and 'PASS repeated tries are stopped' in text, text
+        st = http(f'{os.environ["SHARE_PAGE_URL"]}/p/{page}/login', 'POST', urllib.parse.urlencode({'password': s['SHARE_PAGE_PASSWORD']}).encode(),
+                  {'Content-Type': 'application/x-www-form-urlencoded'})[0]
+        assert st == 303, f'--verify locked the real page ({st})'
+        assert len([k for k, _ in json.loads((tmp / 'r2.json').read_text()) if k.endswith('manifest.json')]) == 1, '--verify left its probe page behind'
+        os.environ.pop('LIMITER'); restart()      # the checks used up the login limit
         # the link and password are shown once, only after the Worker accepts the password
         rc, text = run(v, '--handout'); assert rc == 0 and os.environ['SHARE_PAGE_URL'] + f'/p/{page}' in text and s['SHARE_PAGE_PASSWORD'] in text, text
         rc, text = run(v, '--handout'); assert rc == 1 and s['SHARE_PAGE_PASSWORD'] not in text and page not in text, text
@@ -176,6 +183,8 @@ def test_worker_end_to_end(tmp):
         assert http(url + '/f/film.mp4')[0] == 401
         assert http(url + '/f/film.mp4', headers={'Cookie': f's_{page}=9999999999.{"0" * 64}'})[0] == 401
         form = {'Content-Type': 'application/x-www-form-urlencoded'}
+        clear = lambda: share.Client(os.environ['SHARE_PAGE_URL'], s['SHARE_UPLOAD_TOKEN']).remove(page, 'tries.json')      # a fresh 15 minutes
+        clear()
         assert http(url + '/login', 'POST', b'password=wrong', form)[0] == 401
         st, h, _ = http(url + '/login', 'POST', urllib.parse.urlencode({'password': s['SHARE_PAGE_PASSWORD']}).encode(), form)
         assert st == 303 and 'HttpOnly' in h['set-cookie'] and 'Secure' in h['set-cookie']
@@ -195,6 +204,29 @@ def test_worker_end_to_end(tmp):
         # the sixth try in a minute is refused, even with the right password (two used above)
         codes = [http(url + '/login', 'POST', b'password=wrong', form)[0] for _ in range(4)]
         assert codes == [401, 401, 401, 429], codes
+        # Cloudflare's limiter let 15 quick tries through on the real account: the page's own count must hold without it
+        os.environ['LIMITER'] = 'off'
+        restart(); base = os.environ['SHARE_PAGE_URL']; url = f'{base}/p/{page}'
+        owner = share.Client(base, s['SHARE_UPLOAD_TOKEN'])
+        right = urllib.parse.urlencode({'password': s['SHARE_PAGE_PASSWORD']}).encode()
+        old_tries = lambda n: owner.put_bytes(page, 'tries.json', json.dumps({'since': 1, 'n': n}).encode())
+        old_tries(0)
+        codes = [http(url + '/login', 'POST', b'password=wrong', form)[0] for _ in range(11)]
+        assert codes == [401] * 10 + [429], codes
+        assert http(url + '/login', 'POST', right, form)[0] == 429, 'a locked page took the right password'
+        assert http(url, headers=c)[0] == 200, 'the lock must not end an open session'
+        assert http(url + '/f/tries.json', headers=c)[0] == 404
+        old_tries(10)      # a lock from long ago is over
+        assert http(url + '/login', 'POST', right, form)[0] == 303
+        old_tries(0)
+        with concurrent.futures.ThreadPoolExecutor(30) as pool:
+            codes = list(pool.map(lambda _: http(url + '/login', 'POST', b'password=wrong', form)[0], range(30)))
+        assert 1 <= codes.count(401) <= 10 and set(codes) == {401, 429}, codes
+        # a link that leads to no page never says whether a password is right, and writes nothing
+        ghost = 'ab' * 16
+        assert http(f'{base}/p/{ghost}/login', 'POST', right, form)[0] == 401
+        assert owner.head(ghost, 'tries.json') is None
+        os.environ.pop('LIMITER')
         cl = share.Client(base, 'not-the-token')
         try: cl.take_down(page); raise AssertionError('wrong token accepted')
         except share.ShareError: pass
@@ -203,6 +235,7 @@ def test_worker_end_to_end(tmp):
         conn = http_client.HTTPConnection('127.0.0.1', int(base.rsplit(':', 1)[1]), timeout=30)
         conn.request('POST', f'/p/{page}/login', body=iter([b'password=' + b'a' * 100_000] * 5), headers=form, encode_chunked=True)
         assert conn.getresponse().status == 413; conn.close()
+        clear()
         assert http(url + '/login', 'POST', b'{"password": 1}', {'Content-Type': 'application/json'})[0] == 401
         rc, text = run(v, '--take-down'); assert rc == 0, text
         assert http(url, headers=c)[0] == 404 and http(url + '/f/film.mp4', headers=c)[0] == 404
