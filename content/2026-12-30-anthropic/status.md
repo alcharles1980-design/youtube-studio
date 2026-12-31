@@ -72,8 +72,10 @@ Dated lines (17 Dec 2026 ET, agent audit):
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
   (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
-- [ ] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
-- [ ] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
+- [x] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
+  (30 Dec 2026, voice-producer: prep_lines and say.py --check as in handoff 27; contract_check --stage voice 0 FAIL. The separate names test is still to run (the guard refuses it until the opening is approved): the hook's own names were checked on the picked takes by phoneme model and medium.en: Anthropic, Claude, Amodei ("-day") and Dwarkesh.)
+- [x] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
+  (30 Dec 2026, voice-producer: 7 joined passages, 13 sentences, 69.8 s, raw chain; 4 takes each, passage 4 from the one retake of 8; hook_mix -16.2 LUFS, equal to hook.wav (no punches or effects yet); scrap_check PASS; listen_check 0 NUMBER?, 3 soft flags kept (`audits/2026-12-30_listen_hook.md`); close listen 0 missed; voice_check PASS. Monotony report: pace variation 0.075 under its provisional 0.13, 0 flat stretches.)
   (24 Dec 2026 ET: the box above needs no new yes of his: R13 -> joined passages are the standard (RULES))
 - [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
 - [ ] `python pipeline/render/engine/render_video.py content/2026-12-30-anthropic WORK --opening` made `WORK/opening-test.mp4`

@@ -1,0 +1,23 @@
+[
+ {
+  "t0": 47.41,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +13%",
+  "text": "Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
+  "heard": "Suppose  he  ordered  a  trillion  dollars  a  year  of  compute,  meaning  the  computers  that  run  AI,  and  sales  came  to  only  $800  billion."
+ },
+ {
+  "t0": 55.83,
+  "sim": 1.0,
+  "flags": "UNCLEAR? earth,",
+  "text": "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+  "heard": "There's  no  force  on  earth,  there's  no  hedge  on  earth  that  could  stop  me  from  going  bankrupt  if  I  buy  that  much  compute."
+ },
+ {
+  "t0": 8.27,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"together.\" 0.36s",
+  "text": "That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.",
+  "heard": "That's  sales,  not  profit.  And  it's  more  than  it  sold  in  2023,  2024,  and  2025  put  together."
+ }
+]

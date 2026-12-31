@@ -1,0 +1,96 @@
+[
+ {
+  "passage": 0,
+  "take": "000_00",
+  "acc": 1.0,
+  "clarity": 9.13,
+  "breaths": [
+   [
+    0.96,
+    -22
+   ],
+   [
+    3.29,
+    -26
+   ],
+   [
+    14.99,
+    -29
+   ]
+  ],
+  "level": -16.13,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 1,
+  "take": "001_03",
+  "acc": 0.977,
+  "clarity": 8.79,
+  "breaths": [],
+  "level": -17.07,
+  "scraps": []
+ },
+ {
+  "passage": 2,
+  "take": "002_02",
+  "acc": 1.0,
+  "clarity": 9.9,
+  "breaths": [],
+  "level": -16.53,
+  "scraps": []
+ },
+ {
+  "passage": 3,
+  "take": "003_00",
+  "acc": 0.979,
+  "clarity": 8.61,
+  "breaths": [
+   [
+    2.9,
+    -29
+   ],
+   [
+    10.05,
+    -27
+   ]
+  ],
+  "level": -15.7,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 4,
+  "take": "004_07r9",
+  "acc": 0.935,
+  "clarity": 9.26,
+  "breaths": [
+   [
+    5.55,
+    -29
+   ]
+  ],
+  "level": -17.66,
+  "scraps": []
+ },
+ {
+  "passage": 5,
+  "take": "005_02",
+  "acc": 1.0,
+  "clarity": 8.54,
+  "breaths": [],
+  "level": -17.24,
+  "scraps": []
+ },
+ {
+  "passage": 6,
+  "take": "006_01",
+  "acc": 1.0,
+  "clarity": 8.69,
+  "breaths": [],
+  "level": -16.44,
+  "scraps": []
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.913,
+  "flags": "",
+  "text": "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.",
+  "heard": "Anthropic, the company behind the AI called Claude, sold $17 billion of it in the 3 months  to September 2026.  That's sales."
+ },
+ {
+  "t0": 22.44,
+  "sim": 1.0,
+  "flags": "",
+  "text": "So when money goes into Anthropic, who ends up with it?",
+  "heard": "So when money goes into anthropic, who ends up with it?"
+ }
+]

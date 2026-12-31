@@ -2,6 +2,27 @@
   "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
   "repo_id": "Greattests/youtube-studio-media",
   "folder": "videos/2026-12-30-anthropic/",
-  "files": {},
+  "files": {
+    "voice/v1/final/hook_mix.wav": {
+      "what": "narration",
+      "sha256": "f56fcdc454ded5e38a73254cfee6ec17a6c635c58227e44044e3e50ca1dff8be",
+      "size": 6698482
+    },
+    "voice/v1/final/hook_sentences.json": {
+      "what": "narration",
+      "sha256": "bcabe05e338bf0b0a380e0c22493d27d054383a843978cec35421bc66f29552e",
+      "size": 8279
+    },
+    "voice/v1/final/hook_durs.json": {
+      "what": "narration",
+      "sha256": "641689d2c3261942da3f1ba6602cb0ee1fa41de280157d6e93c93bc40841a71e",
+      "size": 1285
+    },
+    "voice/v1/takes/hook_takes.tar": {
+      "what": "hook takes (j1, j9 retake) for the film assembly",
+      "sha256": "d899263091eb60ed6a8858de4fbf03f671d2a013a5c1634672f230be9885b04f",
+      "size": 37038080
+    }
+  },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
 }

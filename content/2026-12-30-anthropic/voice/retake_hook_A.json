@@ -1,0 +1,252 @@
+[
+ {
+  "p": 0,
+  "say": "Anthropic, the company behind the AI called Claude, sold seventeen billion dollars of it in the three months to September twenty twenty-six. That's sales, not profit, and it's more than it sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put together.",
+  "idx": [
+   0,
+   1
+  ],
+  "text": "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026. That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.",
+  "sec": "Hook",
+  "para": 0,
+  "full_row": 0,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Anthropic, the company behind the AI called Claude, sold seventeen billion dollars of it in the three months to September twenty twenty-six. That's sales, not profit, and it's more than it sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put together.",
+    "seed": 5001
+   }
+  ]
+ },
+ {
+  "p": 1,
+  "say": "It has also promised to spend about nine hundred billion, nearly all of it on the computers that run its AI.",
+  "idx": [
+   2
+  ],
+  "text": "It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 1,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It has also promised to spend about nine hundred billion, nearly all of it on the computers that run its AI.",
+    "seed": 5101
+   }
+  ]
+ },
+ {
+  "p": 2,
+  "say": "So when money goes into Anthropic, who ends up with it?",
+  "idx": [
+   3
+  ],
+  "text": "So when money goes into Anthropic, who ends up with it?",
+  "sec": "Hook",
+  "para": 2,
+  "full_row": 2,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So when money goes into Anthropic, who ends up with it?",
+    "seed": 5201
+   }
+  ]
+ },
+ {
+  "p": 3,
+  "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "idx": [
+   4,
+   5,
+   6
+  ],
+  "text": "Following the money turns up two awkward facts. In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "sec": "Hook",
+  "para": 3,
+  "full_row": 3,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+    "seed": 5301
+   }
+  ]
+ },
+ {
+  "p": 4,
+  "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+  "idx": [
+   7,
+   8
+  ],
+  "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
+  "sec": "Hook",
+  "para": 4,
+  "full_row": 4,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5401
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5402
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5403
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5404
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5405
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5406
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5407
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+    "seed": 5408
+   }
+  ]
+ },
+ {
+  "p": 4,
+  "say": "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
+  "idx": [
+   9
+  ],
+  "text": "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+  "sec": "Hook",
+  "para": 4,
+  "full_row": 5,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
+    "seed": 5501
+   }
+  ]
+ },
+ {
+  "p": 5,
+  "say": "That was why he wouldn't buy that much. But in the same interview he said, We're buying a lot. We're buying a hell of a lot.",
+  "idx": [
+   10,
+   11,
+   12
+  ],
+  "text": "That was why he wouldn't buy that much. But in the same interview he said, \"We're buying a lot. We're buying a hell of a lot.\"",
+  "sec": "Hook",
+  "para": 5,
+  "full_row": 6,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.52,
+    "cfg": 0.32,
+    "say": "That was why he wouldn't buy that much. But in the same interview he said, We're buying a lot. We're buying a hell of a lot.",
+    "seed": 5601
+   }
+  ]
+ },
+ {
+  "p": 6,
+  "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "idx": [
+   13,
+   14,
+   15
+  ],
+  "text": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 6,
+  "full_row": 7,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   }
+  ]
+ }
+]
