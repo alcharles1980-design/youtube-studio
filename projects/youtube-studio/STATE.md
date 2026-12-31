@@ -3,6 +3,7 @@
 - **How Warren Buffett Turned Insurance Into $176 Billion** (`2026-12-12-buffett-real-engine`): 10. Package (gate 11); HELD by a STOP.
 - **Jensen Huang's Three Bets: How NVIDIA Grew 31 Times** (`2026-12-14-nvidia-jensen-huang`): 6. Pictures (gates 6-7b); HELD by a STOP.
 - **How SpaceX Makes Money in 2026** (`2026-12-17-spacex-filings-story`): 6. Pictures (gates 6-7b); HELD by a STOP.
+- **Where Does Anthropic's $17 Billion Go?** (`2026-12-30-anthropic`): 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md); agent: render-engineer.
 - Waiting on Albert (90 open, 6 block work now; full list `ops/asks.yaml`), what blocks work now first:
   - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33...
   - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 202...

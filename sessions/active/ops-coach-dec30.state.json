@@ -129,6 +129,14 @@
       "held": true,
       "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (media.json previews/full-v5-phone-720p...",
       "command": ""
+    },
+    {
+      "folder": "2026-12-30-anthropic",
+      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
+      "who": "agent",
+      "held": false,
+      "next": "Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-30-anthropic`, then `review.py save opening content/2026-12-30-anthropic`): REAL findings fixed",
+      "command": "python3 scripts/review.py launch opening content/2026-12-30-anthropic"
     }
   ],
   "schedules": [
