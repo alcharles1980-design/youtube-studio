@@ -1,0 +1,301 @@
+# Proposed "says" for claims.yaml, script draft 7 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c01:
+  - Credo launched its new family of seven-metre cables
+  c02:
+  - Massine Merzouk, who worked at X and was assisting xAI, said the cables "offer the stable transport platform we need to build such massive systems"
+  - One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find
+  - What there is from xAI's side comes from one engineer, in Credo's own launch release
+  c04:
+  - On the December 2026 call
+  - But later on that call he named xAI as the customer that had surged
+  c05:
+  - Brennan told investors that a single customer had come to about half of the quarter's sales
+  c06:
+  - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
+  - So why did Musk's company swap light for Brennan's copper cable, and how safe is Credo?
+  - By December 2026 he was saying it had changed over wholesale, from light to copper
+  - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
+  c07:
+  - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
+  - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
+  c09:
+  - In June 2026 he said xAI was the only customer he could call fully deployed
+  - We found no figure for how much of xAI runs on these cables, and no words from Musk about them
+  c12:
+  - The story starts in the spring of 2024, when xAI came to Credo very frustrated
+  - When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long
+  - This row ran on light
+  - The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI
+  c13:
+  - Back at xAI, the row itself was about to change
+  - Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6
+  c14:
+  - If Credo could do that, xAI told him, it could build a group of machines whose links don't drop
+  c15:
+  - In a row of just six racks, seven metres would reach every link
+  - But the cable Credo was offering reached only three
+  - So xAI asked him to stretch it from three metres to seven
+  - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
+  - What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough
+  c16:
+  - When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long
+  - It was moving into a data centre of its own
+  - Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6
+  c18:
+  - What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet
+  - So xAI asked him to stretch it from three metres to seven
+  - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
+  - What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough
+  c20: []
+  c21:
+  - At worst, that's 30 hours of every 100 gone
+  - The customer on Credo's page was losing "about 20 to 30% of their productivity", Brennan says, because it was "fighting link flaps constantly"
+  c22:
+  - This row ran on light
+  - '"They were using all optics previously", Brennan says on a page of Credo''s website dated December 2025'
+  - The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI
+  c23:
+  - Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6
+  - In a row of just six racks, seven metres would reach every link
+  - What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough
+  c26:
+  - That's about half of everything Credo sold
+  - Its filing gives no name
+  - One buyer was far bigger than the rest that quarter
+  - He didn't name it there, and the filing says only Customer A
+  - One is Credo's biggest buyer slowing down
+  c28:
+  - Its filing gives no name
+  - He didn't name it there, and the filing says only Customer A
+  c29:
+  - Credo doesn't always give a customer the same letter, so the matching is ours
+  c32:
+  - Credo doesn't always give a customer the same letter, so the matching is ours
+  c36:
+  - The next two in the filing's table were about 12 percent each, so no other buyer came close
+  c37: []
+  c39:
+  - Credo's sales doubled
+  c45:
+  - In the three months to October 2026, one customer bought about 275 million dollars' worth from Credo
+  - We followed the buyer back through six quarters of filings
+  - Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter
+  c46: []
+  c54:
+  - We followed the buyer back through six quarters of filings
+  - Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter
+  c55:
+  - That jump begins at a low point, though
+  - We followed the buyer back through six quarters of filings
+  - The quarter the jump starts from was the smallest of the six, at about 43 million dollars
+  - Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter
+  c58:
+  - We followed the buyer back through six quarters of filings
+  - Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter
+  c60:
+  - The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal
+  c61:
+  - The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal
+  c62:
+  - One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short
+  - Linking racks is the very job Credo's cable does, up to seven metres
+  - Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light
+  c63: []
+  c64:
+  - Neither is further than today
+  c65:
+  - There were two older ways to join machines like that
+  - Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power
+  c69:
+  - The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point
+  c70:
+  - The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point
+  c72:
+  - xAI wasn't the only one fighting them
+  - What wasn't a problem in a smaller system, he says on Credo's site, becomes a very big one at ten times the size
+  c73:
+  - At the back of a data hall he sees buckets of the plug-in parts that send and receive the light
+  - '"They''re full of optics", he says, and nobody can tell him what''s wrong with any of them'
+  - Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says
+  c74:
+  - One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short
+  - In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five
+  - Customers had been using layouts with links longer than seven metres, Brennan says, and that was too far for his copper
+  c75:
+  - at the next speed up it would probably drop to five
+  - Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once
+  c77:
+  - What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet
+  c79:
+  - Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year
+  c80:
+  - Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year
+  c81:
+  - Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year
+  c83:
+  - Brennan was still at Marvell then, where he spent 11 years, and he took over at Credo in December 2013
+  c84:
+  - Brennan was still at Marvell then, where he spent 11 years, and he took over at Credo in December 2013
+  - Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026
+  c91:
+  - So Brennan and his team made a bet
+  - Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it
+  - Without that, he says, the product might never have existed
+  c92:
+  - People laughed at them, he said in December 2026, and even friendly rivals suggested it might not be the smartest move
+  c99:
+  - When Credo listed its shares, Brennan said in December 2024, they were hardly talking about AI
+  c101:
+  - Credo didn't say who it was, so we won't guess
+  - Then, on 14 February 2023, Credo put out a short filing
+  - Its largest customer had cut its forecast, "for reasons Credo understands are unrelated to Credo's performance"
+  - In 2023 his largest customer cut its forecast, and sales fell by about two fifths in a quarter
+  - But Brennan was talking about customers who speed up, and in February 2023 one had slowed down
+  - That happened in 2023, when sales fell by about two fifths in a quarter and then barely grew for a whole year
+  c104:
+  - In the three months to 28 January 2023, a single customer made up 52 percent of Credo's sales
+  - Credo's chief, Bill Brennan, has leaned on one buyer before
+  c105:
+  - Sales went from 54 million dollars in one quarter to 32 million in the next
+  c106:
+  - Sales went from 54 million dollars in one quarter to 32 million in the next
+  c107:
+  - sales fell by about two fifths in a quarter
+  - sales fell by about two fifths in a quarter
+  c112:
+  - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
+  - It didn't show in his sales straight away
+  - The whole year to April 2024 came in hardly higher than the one before, and Credo lost money
+  - then barely grew for a whole year
+  c113:
+  - On the day those results came out, 31 May 2023, Brennan was already writing about where computing was heading
+  - '"Compute is now facing a new horizon – generative AI", he told investors'
+  c117:
+  - Not everyone insists on copper between racks, either
+  - In March 2026 its chief, Hock Tan, said they're fine with light for linking one rack to another
+  c119:
+  - If you can use copper, he said, you will use copper
+  - Yet the man who gave that rule had already made a second bet, and this one was on light
+  - The next day, Brennan was back on stage at the Barclays conference
+  - Then he gave his rule
+  c121:
+  - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
+  - On the call of 1 December 2026, an analyst asked him whether customers might move to light
+  - But he also said that designs can change and connections can become longer
+  - That, he said, was why he was so upbeat about the range of products Credo had put together
+  - The other is the distance growing past what copper can reach
+  c123:
+  - On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines
+  - But Brennan was talking about customers who speed up, and in February 2023 one had slowed down
+  c126:
+  - Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026
+  c127:
+  - With an optional extra, Marvell claims up to 12 metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up
+  c128:
+  - Marvell expects its cables to be on general sale in the first three months of 2027
+  - So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't
+  c130:
+  - Broadcom is on Credo's own list of rivals
+  c131:
+  - SpaceX's filing doesn't say that Mesh will replace a single cable
+  - So the seller of the cable and the owner of xAI had both bought into light
+  - On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares
+  c133: []
+  c134:
+  - and Credo lost money
+  - That's nearly seven times as much in two years, and along the way its loss turned into a profit
+  c137:
+  - Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth
+  c142:
+  - The deal closed on 28 May 2026, and it was worth 1.3 billion dollars
+  - Yet the man who gave that rule had already made a second bet, and this one was on light
+  - On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light
+  - So the seller of the cable and the owner of xAI had both bought into light
+  - But if that day comes, the man with the copper cable already has a light company
+  c156:
+  - Part of his pay rides on Credo's sales and its share price
+  c182:
+  - SpaceX already owned xAI
+  c185:
+  - Credo doesn't always give a customer the same letter, so the matching is ours
+  c186:
+  - The next two in the filing's table were about 12 percent each, so no other buyer came close
+  c198:
+  - Credo's sales had gone up by about 272 million dollars, and that buyer alone bought about 233 million more than before
+  c199:
+  - That extra 233 million is about 85 percent of the whole rise
+  - We took each customer's share from the filing, turned it into dollars and compared the quarter with the same one a year earlier
+  - Credo's sales had gone up by about 272 million dollars, and that buyer alone bought about 233 million more than before
+  c200:
+  - We took each customer's share from the filing, turned it into dollars and compared the quarter with the same one a year earlier
+  - One other big buyer shrank, and everyone else, taken together, grew
+  - It's the big buyer whose purchases fell in the comparison just now
+  c201:
+  - We took each customer's share from the filing, turned it into dollars and compared the quarter with the same one a year earlier
+  - One other big buyer shrank, and everyone else, taken together, grew
+  c202:
+  - That extra 233 million is about 85 percent of the whole rise
+  - That puts one buyer's extra purchases close to the growth of the whole company
+  c206:
+  - On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light
+  - Credo was building a platform that runs from copper to light, Brennan wrote that day
+  - Credo already sold some parts for light, and now it would own the maker of the chips too
+  c207: []
+  c209:
+  - 'On 24 August 2023 he wrote: "We believe our growth will be led by multiple customers"'
+  c210:
+  - By December 2024 Brennan could write that "we are experiencing even greater demand than initially projected"
+  c215:
+  - That's nearly seven times as much in two years, and along the way its loss turned into a profit
+  c216:
+  - Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says
+  - But its links were longer than seven metres, and it couldn't redesign
+  c220:
+  - so by the time xAI asked, Credo had been working on them for about six years
+  - Credo had reached seven metres before, but only at half the speed
+  c225:
+  - Credo had reached seven metres before, but only at half the speed
+  c229:
+  - Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light
+  c230: []
+  c231:
+  - In the year to May 2025, a different customer made up 63 percent of its sales, nearly two dollars in every three
+  - It's the big buyer whose purchases fell in the comparison just now
+  c234:
+  - People laughed at them, he said in December 2026, and even friendly rivals suggested it might not be the smartest move
+  c235:
+  - What wasn't a problem in a smaller system, he says on Credo's site, becomes a very big one at ten times the size
+  c236:
+  - On 10 October 2024, Credo launched its new family of seven-metre cables, and by Brennan's account they worked
+  c237:
+  - The first of these cables came in 2018, so by the time xAI asked, Credo had been working on them for about six years
+  c239:
+  - in the latest quarter, to October 2026
+  - The filing doesn't say how much came from the seven-metre one
+  c240:
+  - Links of light can drop for many reasons, from heat and faulty parts to damage during fitting
+  c241:
+  - By December 2026 he was speaking of seven metres or six for that next speed
+  - Neither is further than today
+  c242:
+  - In the year to May 2025, a different customer made up 63 percent of its sales, nearly two dollars in every three
+  c243:
+  - It's the big buyer whose purchases fell in the comparison just now
+  c244:
+  - It's the big buyer whose purchases fell in the comparison just now
+  c245:
+  - Credo already sold some parts for light, and now it would own the maker of the chips too
+  c246:
+  - The story starts in the spring of 2024, when xAI came to Credo very frustrated
+  c256:
+  - Steve Manley is a network engineer at Oracle
+  c257:
+  - On the call of 1 December 2026, an analyst asked him whether customers might move to light
+  c258:
+  - 'It was there to solve "the two constraints that matter most at scale: reliability and power efficiency"'
+  - In plain words, he was after links that don't drop, on less power
+  c259:
+  - Customers had been using layouts with links longer than seven metres, Brennan says, and that was too far for his copper
