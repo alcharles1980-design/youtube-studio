@@ -241,28 +241,28 @@ def test_a_general_agent_card_is_accepted_and_scored_to_the_tool_owner(b):
 
 
 def new_files(b):
-    put(b.work / 'share/worker.js', 'x\n'); b.save('new files'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
+    put(b.work / 'freshdir/worker.js', 'x\n'); b.save('new files'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
 
 
 def test_a_new_area_is_added_in_the_same_step(b):
     put(b.work / 'code.py', 'a = 2\n'); new_files(b)
-    rep = b.report(head='Area: share-page\nREAL findings: 0\n')
-    r = b.run(rep, '--new-area', 'share-page: [share/*]')
+    rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
+    r = b.run(rep, '--new-area', 'new-bits: [freshdir/*]')
     assert r.returncode == 0 and 'READY TO SHIP' in r.stdout, r.stdout + r.stderr
-    assert (b.work / 'ops/fix_areas.yaml').read_text().endswith('share-page: [share/*]\n')
+    assert (b.work / 'ops/fix_areas.yaml').read_text().endswith('new-bits: [freshdir/*]\n')
     assert (b.common() / 'agents/reviews.json').exists() and b.g('status', '--porcelain') == ''
-    again = b.run(rep, '--new-area', 'share-page: [share/*]'); assert again.returncode == 0, again.stdout + again.stderr
+    again = b.run(rep, '--new-area', 'new-bits: [freshdir/*]'); assert again.returncode == 0, again.stdout + again.stderr
 
 
 def test_a_new_area_never_takes_files_that_were_there(b):
     new_files(b)
-    rep = b.report(head='Area: share-page\nREAL findings: 0\n')
-    for globs, why in (('[share/*, code.py]', 'not new'), ('["*"]', 'not new'), ('[later/*]', 'matches no file')):
-        refused_rep = b.run(rep, '--new-area', f'share-page: {globs}')
+    rep = b.report(head='Area: new-bits\nREAL findings: 0\n')
+    for globs, why in (('[freshdir/*, code.py]', 'not new'), ('["*"]', 'not new'), ('[later/*]', 'matches no file')):
+        refused_rep = b.run(rep, '--new-area', f'new-bits: {globs}')
         assert refused_rep.returncode == 1 and why in refused_rep.stderr, (globs, refused_rep.stderr)
     put(b.work / 'scripts/status_now.py', 'x = 1\n'); b.save('touches a listed area'); b.g('push', '-q', 'origin', 'feat/x'); b.sha = b.g('rev-parse', 'HEAD')
-    r = b.run(b.report(head='Area: share-page\nREAL findings: 0\n'), '--new-area', 'share-page: [share/*]')
-    assert r.returncode == 1 and 'these already do' in r.stderr and 'share-page' not in (b.work / 'ops/fix_areas.yaml').read_text(), r.stderr
+    r = b.run(b.report(head='Area: new-bits\nREAL findings: 0\n'), '--new-area', 'new-bits: [freshdir/*]')
+    assert r.returncode == 1 and 'these already do' in r.stderr and 'new-bits' not in (b.work / 'ops/fix_areas.yaml').read_text(), r.stderr
 
 
 def test_agent_is_required_and_known(b):
