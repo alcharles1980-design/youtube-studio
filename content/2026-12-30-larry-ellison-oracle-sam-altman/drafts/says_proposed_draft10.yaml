@@ -1,0 +1,222 @@
+# Proposed "says" for claims.yaml, script draft 10 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies this.
+# Only changed rows; each list is the row's WHOLE new says. Rows with an empty list are on cards only (used_in stays "script").
+# c09 (the fear of failure quote) is no longer in the script at all: used_in back to "outline".
+# used_in becomes "script" for c117, c237 and c149. No row's fact or value changes.
+# NEW ROWS WANTED (five: c296 and c297 quote a filing we already hold; c298, c299 and c300 are helper rows on sources already in the ledger): see new_rows below.
+says:
+  c01:
+  - Larry Ellison was born in New York City in 1944
+  - why, in his eighties, he would build on this scale
+  - Ellison, at 80, was still
+  c09: []
+  c10:
+  - Whenever I feel even remotely close to being at risk of failure, I can't stop working
+  - But back in 1997, he did say what keeps him working
+  c16:
+  - His marriage didn't last either
+  - She told me I lacked ambition
+  - about the wife who divorced him
+  c20: []
+  c49:
+  - along with sales it had already counted
+  c55:
+  - about 1 billion dollars in the year to May 1991
+  c59:
+  - its banks cut its line of credit, the most they would lend it, by more than half
+  - its banks were pulling back
+  c68:
+  - in 1990, Oracle's numbers stopped adding up
+  - The SEC had alleged that weak accounting controls made Oracle's reports inaccurate
+  c69:
+  - In 1993, Oracle settled with the SEC, the US markets regulator
+  - it alleged no fraud, Oracle said
+  c70:
+  - without admitting any wrongdoing
+  c72:
+  - And in 1997, he said what had gone wrong
+  - We were having serious management problems all over the place
+  c76:
+  - You pay a price for growing too rapidly
+  - That year, Ellison gave Forbes his own verdict
+  - 'In 1991, Ellison had said "you pay a price for growing too rapidly"'
+  c82:
+  - in 1997 he said his job was
+  - to become the number one software company in the world
+  - That's my job, that's what I'm paid for
+  c85:
+  - In September 2008, Ellison said what he made of all the talk. "It's really complete gibberish."
+  - The man who had called the talk of the cloud gibberish
+  c88: []
+  c89: []
+  c98:
+  - Humanity is investing enormous resources in the race to advance Artificial Intelligence
+  - Oracle Cloud Infrastructure is playing a major part in that effort
+  - Ellison stayed on
+  c110:
+  - OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's
+  c112:
+  - Then, in June 2024, Ellison put his name to a statement that began, "The race to build the world's greatest large language model is on"
+  - fueling unlimited demand
+  c114:
+  - a new company that would build data centres for OpenAI
+  - the money Stargate intends to invest
+  c116: []
+  c117:
+  - There were already 10 buildings going up in Texas
+  - but that will expand to 20
+  - And Texas was only the start
+  c119: []
+  c121:
+  - In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years
+  - made the agreement behind the 300 billion
+  - OpenAI made public its own number for July's agreement, more than 300 billion dollars
+  - the size of a partnership between the two companies
+  - while the partnership OpenAI announced covers five
+  - The 300 billion is announced
+  c127:
+  - ended 2025 selling at a pace of more than 20 billion dollars a year
+  c128:
+  - OpenAI has filed papers to sell its shares, still confidential
+  c129:
+  - it averages 60 billion a year
+  c132:
+  - one average year of this partnership is about three times what OpenAI was selling in a year, at that pace
+  c134:
+  - The leases run for 15 to 19 years
+  c142:
+  - By 30 November 2026, the pile stood at 638 billion dollars
+  - work that customers have agreed to buy and Oracle hasn't delivered yet
+  c143:
+  - Oracle itself expects most of it to become sales only after more than a year
+  c148: []
+  c149:
+  - it shrank by about 26 billion dollars
+  c150:
+  - it took some contracts out, because a US rule of November 2026
+  - an order can leave the pile without becoming a sale
+  c156:
+  - It's the whole company's
+  c163:
+  - At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents
+  - Now it wouldn't cover it once
+  c167:
+  - Even with some customers paying in advance
+  c171:
+  - it was now selling new ones
+  c173: []
+  c174: []
+  c180:
+  - with a profit of 9.7 billion dollars in the six months to November 2026
+  - This time it's making money
+  - Oracle is making money now
+  c213: []
+  c215:
+  - The biggest part of what Oracle sells is still support for software its customers already have
+  c235:
+  - In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before
+  c237:
+  - People are running out of inferencing capacity
+  - meaning computers to run AI once it has been trained
+  - telling investors there weren't enough computers to go round
+  c238:
+  - On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence
+  - is going to have to be translated into products that are sold
+  c241:
+  - they had grown to 37.8 billion by the year to May 2017
+  c254:
+  - That's how one reporter heard him tell it, at that 2007 conference
+  - Ellison's own finance chief told him the company was teetering on bankruptcy
+  - By his own account, Ellison had already come close to losing that company once
+  c253:
+  - In 2007, reporters heard him tell a conference that he "drove the company into a brick wall at 150 miles per hour"
+  - He took the blame, too, as the man who had driven it into that wall
+  c259:
+  - At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year
+  - a year of sales would have covered the debt several times over
+  c264: []
+  c267:
+  - Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count
+  - Oracle gives two reasons
+  c268:
+  - it owes far more for each dollar it sells
+  c269: []
+  c272:
+  - it was already well over half that size before OpenAI used its computers
+  c286:
+  - the building took far more cash than the business brought in
+  c293: []
+  c295:
+  - Some orders turned into sales, as it says happens every quarter
+new_rows:
+- id: c296
+  fact: The cost of a building or machine is taken off profit a part each year over its useful life, not all at once (depreciation).
+  says:
+  - a building's cost is counted against profit bit by bit, over the years it's in use
+  used_in:
+  - script
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: it is amortized using the straight-line method of depreciation based on estimated useful lives of the assets, which range from one to 40 years
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  note: Gloss row (PILOT_LESSONS 94) for cold finding 6, how Oracle can report a profit while building takes more cash than the business brings in. The asset starts to be charged when it is ready for use.
+- id: c297
+  fact: Oracle rents data centres from outside companies on long leases, as well as building.
+  says:
+  - As well as building data centres, Oracle rents them from others
+  used_in:
+  - script
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: we have entered, and expect to continue to enter, into long-term lease commitments with third-party data center providers
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  note: Same paragraph as c183. For cold finding 7.
+- id: c298
+  fact: OUR SUM. In June to August 2014, renting out computing power brought in about 1.6 cents of every dollar Oracle sold.
+  says:
+  - renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold
+  used_in:
+  - script
+  as_of: '2014-08-31'
+  source: 'Oracle Corporation, results release for the quarter to 31 August 2014 (Form 8-K, 18 Sep 2014)'
+  kind: primary
+  quote: Infrastructure-as-a-service (IaaS) cloud revenue was up 26% to $138 million.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2014-09-18-8k-results-excerpt.txt
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312514345688/d788531dex991.htm
+  note: Helper row with no value, as c261, because the voice says "less than 2" and the sum gives 1.605 (c89 / c269 * 100). Three months against three months. What Oracle counts in this line has changed since (c89), so the voice makes no comparison with today. "Less than 2 cents" is the spoken form of 1.6.
+- id: c299
+  fact: From June to November 2026 investors put new money into Oracle, through shares and bonds (c173 without its value, which is now on a card only).
+  says:
+  - from June to November 2026 investors put more in
+  used_in:
+  - script
+  as_of: '2026-11-30'
+  source: 'Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  quote: Proceeds from issuances of common stock via public offerings, net of issuance costs 29,786
+  note: Helper row. Line 74 is unchanged from draft 9; c173 needs its number spoken and draft 10 no longer says 39.7 billion aloud.
+- id: c300
+  fact: Oracle's sales from renting out computing power rose 77 percent in the year to 31 May 2026 (c213's own second figure).
+  says:
+  - In the year to May 2026, sales from renting out computing power rose 77 percent
+  used_in:
+  - script
+  value: 77
+  unit: percent
+  as_of: '2026-05-31'
+  source: 'Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521'
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  quote: Cloud infrastructure 18,101 77% 75% 10,234
+  note: Helper row. The 18.1 billion (c213) is on the card at line 55.
