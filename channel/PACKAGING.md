@@ -38,6 +38,7 @@ Sources: YouTube Help "A/B test titles & thumbnails" (answer 16391400), "Test & 
    evidence in `packaging.md`. **Albert approves title A** at the research gate.
 
 ## 2. Thumbnails A and B (A/B test on every early long video)
+**Since 30 Dec 2026 both thumbnails follow the v7 look, `channel/STYLE_V7.md` v7.80 to v7.83** (Albert, 20:58 ET: "Make it more real and modern"; 21:55 ET: concept 3). The two recipes "A, our layout 6" and "B, drawn scene" below, with the Analyst and the ink caricature, are kept as history; the words, the name, the test and the phone-size check still hold.
 The words are planned at gate 1; the images are made at gate 11 from the finished video. Both follow CONTENT_GUIDE.md
 section 4 and STYLE.md.
 - **Words (both):** 2-4 words, and **the person's name is on both thumbnails** (Albert, 13 Dec 2026), e.g. "BUFFETT'S

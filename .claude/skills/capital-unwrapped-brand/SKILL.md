@@ -29,7 +29,7 @@ finds goes into SCRIPT_FLAWS (and RULES or the checklists if needed) in the same
 
 (Correction, 15 Dec 2026: the list of gates above puts the opening test after the voice. The order is `channel/AGENT_STANDARDS.md` section 2a, the one source: the opening test comes straight after the script cold review, before lines, pictures and voice. [stage-order: 4 > 4b > 5 > 6 > 7 > 9])
 
-**The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6** for numbers; SpaceX v6 for story and quotes (29 Dec 2026). `channel/BENCHMARK.md` gives its numbers (17.5 visual
+**The benchmark (Albert, 13 Dec 2026): the Buffett pilot v6** for numbers; SpaceX v7 for style in every aspect (31 Dec 2026, `channel/STYLE_V7.md`). `channel/BENCHMARK.md` gives its numbers (17.5 visual
 changes a minute, 0 holds into a chapter, 0 number misreads, -16 LUFS, QA report 0 CRITICAL / 0 HIGH...) and where it
 is still not the ceiling (scorecard 80, hook question at 37 s). A new video's **first cut** must meet or beat it.
 `channel/FIRST_CUT.md` is the playbook for passing every gate first time: bridge lines and last-line pictures planned in

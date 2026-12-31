@@ -143,12 +143,12 @@ def test_short_quotes_curly_marks_and_the_place_in_the_paragraph():
         assert any('0 spoken quote(s)' in m for _, m in got), got
 
 
-def test_the_benchmark_pages_name_the_story_film():
+def test_the_benchmark_pages_name_the_story_film():      # v7 since 31 Dec 2026 (Albert: "V7 is great"); it was v6
     pages = ['channel/QUALITY_STANDARD.md', 'channel/AGENT_STANDARDS.md', 'channel/BENCHMARK.md', 'content/_template/README.md', 'content/_template/status.md',
              'content/README.md', 'projects/youtube-studio/RUNBOOK.md', '.claude/skills/capital-unwrapped-brand/SKILL.md']
     for p in pages:
         named = [l for l in (ROOT / p).read_text().splitlines() if 'pilot' in l.lower() and ('benchmark' in l.lower() or 'bar is' in l.lower())]
-        assert named and 'SpaceX v6' in named[0], (p, named[:1])
+        assert named and 'SpaceX v7' in named[0], (p, named[:1])
 
 
 if __name__ == '__main__':

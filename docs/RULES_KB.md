@@ -8,6 +8,7 @@ Every rule, lesson and checklist line of this repo, searchable and filtered by a
 |---|---|
 | The rules for my role at my step | `python3 scripts/rules.py for <agent> <stage>` |
 | An answer to a question | `python3 scripts/rules.py find "voice pace"` (`--domain`, `--stage`, `--k`, `--json`) |
+| An example from the model film (SpaceX v7) | `python3 scripts/style.py find "<words>"`; `find` also prints the three nearest under the rules |
 | One rule in full, with every page that states it | `python3 scripts/rules.py show PL110` |
 | Rules no check enforces | `python3 scripts/rules.py coverage` |
 | Guesses that need a human look | `python3 scripts/rules.py guesses` |
@@ -30,6 +31,7 @@ Every rule, lesson and checklist line of this repo, searchable and filtered by a
 - **Checks** are computed live: first the files the rule's own line names (`check: `tests/test_x.py``; a file that does not exist counts for nothing), then a tool, test or golden case that names the rule id (in a test, an id inside a string that writes page text, such as `**R20q Old**` or a table row, is test data and does not count). A mention is not proof that it blocks. None = `manual`: you are the only guard.
 - **Ids:** R13, R18h, F1, V14, PL110 as on the pages; other lines get a prefix (CL box, DL dated line, ST standard, CR correction, HR hard rule, KB reference page) and a hash of their words. A reworded line gets a new id.
 - Reference pages (POLICY, RIGHTS, STYLE, voice, VALUE, PACKAGING, QUALITY_STANDARD) are found by `find` and `show`; they are NOT listed by `for`. Read your stage's pages too.
+- The v7 style checklists (`channel/STYLE_V7_CHECKLISTS.md`) are served by `for` to the one agent and stage in their heading, first in the list. Examples are in `channel/style_v7_examples.yaml`; they are not rules and have no status.
 - Search is SQLite FTS5 (BM25), with a small pure-Python BM25 where FTS5 is missing. No model, no network.
 
 ## When you add or change a rule

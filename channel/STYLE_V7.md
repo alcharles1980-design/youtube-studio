@@ -3,8 +3,12 @@
 Albert, 31 Dec 2026 02:42 ET: "Remember we need to follow our latest video spcx v7 style in every sense and aspect". So this is the style of every new video.
 Your checklist: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py find "<words>"`. Compare a video: `python3 pipeline/qa/style_v7_check.py content/<folder>`. Machine numbers and bands: `channel/style_v7.json`.
 
-**How to read it.** Each line has a number, what v7 does, the file it was measured from, and what it rests on. "Albert" = his recorded words. "Ours" = we measured it or chose it and he has not said he wants it: copy it, but it is not a rule of his. A new content rule waits for his yes.
-**He has not yet sent notes after a full watch of v7** (checked 31 Dec 2026 03:00 ET). He accepted v7's pictures and picture order (30 Dec), and called v6 "excellent" (29 Dec) and v5 "very good" (28 Dec); v7 keeps their look and voice. His v7 notes win over this page. The paths and measuring method are at the end.
+**Albert, 31 Dec 2026 02:56 ET: "V7 is great"** (chat, relayed by the main chat), answering whether anything in v7 should not be copied. He named nothing to leave out: v7 as delivered is the model. It is not a yes to upload it.
+
+**How to read it.** Each line has a number, what v7 does, the file it was measured from, and what it rests on.
+- What v7 does rests on "V7 is great" as a whole. "Albert" with a quote = he also spoke of that very thing. "Ours" = he did not name it: the number, the wording or the choice is our reading of the film.
+- Anything that goes beyond what v7 does is marked "ours, awaiting Albert": it is not a rule. So are the bands of the check.
+- He watched v7 all the way through: asked that and for any notes, he said "yes, no notes" (31 Dec 2026 02:56 ET; `memory/DECISIONS.md` on branch `video/spacex-v7-prep`). A later note of his wins over this page.
 
 ## Script (`voice/lines.json`, `script.md` draft 6e)
 | Line | What v7 does | Measured from | Rests on |
@@ -37,7 +41,7 @@ Your checklist: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/sty
 | v7.30 | One graphic returns and fills up: six "who has paid" cards, all question marks at 0:30, lit one by one, whole at the payoff | SCENES.yaml `who_paid` (8 times) | ours |
 | v7.31 | Holds: 3.5 s in the middle, never under 2.5 s. Longest photograph 5.9 s; graphics 4.8 s in the middle, longest 10.7 s | built pages | Albert, 28 Dec 19:52: a picture up to 6 s, a building chart up to 12; the rest is ours |
 | v7.32 | Soft joins: inside a scene a 0.45 s cross-dissolve (56% of all joins); a new scene slides, wipes or rises for 0.6 s (40%); a chapter fades through dark for 0.6 s. Two hard cuts in the whole film (0:38 and 11:06) | built pages, v5/page2.html | Albert, 28 Dec: "relevance and smooth transitions"; the lengths are ours |
-| v7.35 | On the finished film: 31 visible changes a minute; nothing stands still over 4 s before 0:52. Later 70 stretches pass 4 s, most a graphic being explained; the longest is 13.6 s at 11:53 | pace_check.py on the phone copy, 31 Dec 2026 | ours |
+| v7.35 | On the finished film: 31 visible changes a minute; nothing stands still over 4 s before 0:52. Later 73 stretches pass 4 s, most a graphic being explained; the longest is 13.6 s at 11:53 | pace_check.py on the phone copy, 31 Dec 2026 | ours |
 | v7.33 | A slow drift only: 6% of zoom and 24 pixels sideways across the whole hold | v5/page2.html | Albert, 28 Dec: "the constant motion is not a substitute for punch"; the amount is ours |
 | v7.34 | Never: 3D depth or parallax, flashing, cartoon or ink drawing, a white card, a number on a white box, fake lettering, a logo in a made picture, cut or melted hands and objects | V5_LOOK.md, V6_NOTES.md, visual reviews | Albert, 27-28 Dec: "not cartoony", "i dont need just pictures flashing", the "half chopped folder"; no 3D: STYLE.md; logos and lettering are ours |
 
@@ -63,7 +67,7 @@ Your checklist: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/sty
 | v7.56 | No label on made pictures. One line at the end: "Most pictures in this video are illustrations made with AI." | SCENES.yaml `end` | Albert, 28 Dec 23:23: "I think we can just have one at the end" |
 | v7.57 | A chapter opens with its name in small yellow letters above the first headline, as the picture fades up | page2.html `kick` | ours |
 | v7.58 | Headlines, figures and quotes in Anton; everything else in Inter, both from our own font files | page2.html | ours |
-| v7.59 | Weak point, do not copy: half the cards are up for only 1.6 s, because they wait for their word. Aim for 2 s or more | built pages | ours, awaiting Albert |
+| v7.59 | Half the cards are up for only 1.6 s, because they wait for their word. Our idea, not v7: give each 2 s or more | built pages | ours, awaiting Albert |
 
 ## Voice
 | Line | What v7 does | Measured from | Rests on |

@@ -57,7 +57,7 @@ DOMAIN_WORDS = {
 PAGE_DOMAINS = {'RULES.md': ['content'], 'SCRIPT_FLAWS.md': ['script'], 'PILOT_LESSONS.md': ['content'], 'CHECKLIST.md': ['content'],
                 'AGENT_STANDARDS.md': ['agents'], 'PRODUCTION_PROCESS.md': ['agents'], 'ENGINE.md': ['agents'], 'AGENTS.md': ['agents'],
                 'CLAUDE.md': ['agents'], 'POLICY.md': ['safety'], 'RIGHTS.md': ['rights'], 'STYLE.md': ['presentation'], 'voice.md': ['audio'],
-                'VALUE.md': ['content'], 'PACKAGING.md': ['packaging'], 'QUALITY_STANDARD.md': ['content']}
+                'STYLE_V7.md': ['presentation'], 'STYLE_V7_CHECKLISTS.md': ['presentation'], 'VALUE.md': ['content'], 'PACKAGING.md': ['packaging'], 'QUALITY_STANDARD.md': ['content']}
 LETTER_DOMAIN = {'F': 'script', 'M': 'script', 'N': 'facts', 'V': 'audio', 'P': 'imagery'}
 # stage keys for the rules R14 on (rules.RULE_STAGE has R1-R13 and R20)
 RULE_STAGE = dict(rules.RULE_STAGE, R14='outline', R15='pictures', R16='script', R17='pictures', R18='pictures', R19='pictures', R21='every')
@@ -70,7 +70,10 @@ STAGE_OWNERS = {'start': ['showrunner'], 'research': ['scout', 'source-researche
 WORK_STAGES = {'ship': {'ship', 'money', 'safety'}, 'infra': {'infra', 'money', 'safety'}}
 # reference pages: searchable with `find`; not listed by `for` (hard-rule sections of the two entry files are listed)
 REFERENCE = ['channel/POLICY.md', 'channel/RIGHTS.md', 'channel/STYLE.md', 'channel/voice.md', 'channel/VALUE.md',
-             'channel/PACKAGING.md', 'channel/QUALITY_STANDARD.md']
+             'channel/PACKAGING.md', 'channel/QUALITY_STANDARD.md', 'channel/STYLE_V7.md']
+# the v7 style checklists (31 Dec 2026): a heading "### <agent> at <stage>" and its boxes; `for` gives them to that agent at that stage only
+STYLE_LISTS = 'channel/STYLE_V7_CHECKLISTS.md'
+STYLE_HEAD = re.compile(r'^([a-z-]+) at ([a-z0-9-]+)$')
 HARD = [('AGENTS.md', r'^Non-negotiable rules'), ('.claude/CLAUDE.md', r'^Hard rules')]
 SUBRULE = re.compile(r'^- \*\*(R\d+[a-z])\b\s*([^*]*)\*\*(.*)')
 CHECK_NAME = re.compile(r'\b((?:test_)?[a-z0-9_]+?)(?:\.py)?\b')
@@ -141,7 +144,13 @@ def all_units(root):
             for head, n, text in bullets(p):
                 if len(text.split()) < 5: continue
                 u = rules.Unit(p.name, head, n, text, 'ref'); u.stage = None; add(u, f'~{rel}:{n}', 'reference')
-    added = [u for u in units if u.kind in ('hard', 'ref', 'subrule')]      # build_model has marked the rest: every indexed line gets a status
+    p = root / STYLE_LISTS
+    if p.is_file():
+        for head, n, text in bullets(p):
+            m = STYLE_HEAD.match(head)
+            if not m: continue
+            u = rules.Unit(p.name, head, n, text, 'style'); u.agent, u.stage = m.groups(); add(u, f'~{STYLE_LISTS}:{n}', 'rule')
+    added = [u for u in units if u.kind in ('hard', 'ref', 'subrule', 'style')]      # build_model has marked the rest: every indexed line gets a status
     rules.mark_status(added, rules.read_meta(root), rules.records(root), root)
     rules.supersede_named(units)      # once more over both lists: a dated line may retire a sub-rule, and the other way round
     seen = {}
@@ -187,6 +196,7 @@ def guess(u, names):
     agents = [a for a in names if re.search(rf'(?<![\w-]){re.escape(a)}(?![\w-])', text)]
     if stages and stages[0] != 'every':
         agents = sorted(set(agents) | (set(STAGE_OWNERS.get(stages[0], [])) & set(names)))
+    if u.kind == 'style': agents, st_conf = [u.agent], 'high'
     r = dict(id=u.uid, src=rel_of(u), domains=domains, stages=stages, agents=agents, date=first_date(text_of(u)),
              guessed=True, confidence=dict(domain=dom_conf, stage=st_conf))
     return r
@@ -272,7 +282,7 @@ class Registry:
             for k in ('stages', 'agents'):
                 new.meta = dict(new.meta, **{k: list(dict.fromkeys((new.meta.get(k) or []) + (old.meta.get(k) or [])))})
         self.enf = rules.Enforcers(root)
-        self.check_files = {f.stem for pat in ('pipeline/qa/*.py', 'tests/*.py', 'scripts/*.py') for f in root.glob(pat)}
+        self.check_files = {f.stem for pat in ('pipeline/qa/*.py', 'tests/*.py', 'scripts/*.py', 'pipeline/voice/*.py') for f in root.glob(pat)}
         self.words = albert_record(root)
         self.items = [self._item(k) for k in self.order]
         blob = json.dumps([[i['id'], i['text'], i['status'], i['approved_by'], i['stages'], i['domains'], i['agents']] for i in self.items], sort_keys=True)
@@ -325,7 +335,7 @@ class Registry:
         if not proposal and live:
             m = next((m for m in (re.search(r'\bproposal:\s*([^|]+)', u.full()) for u in use) if m), None)
             proposal = m.group(1).strip() if m else None
-        return dict(id=rid, ids=[u.uid for u in us], status=status, approved_by=approved, approval_ref=ref if approved == 'albert' else None,
+        return dict(id=rid, ids=[u.uid for u in us], status=status, style=use[0].kind == 'style', approved_by=approved, approval_ref=ref if approved == 'albert' else None,
                     part_awaits=bool(waits) and approved == 'albert', scope=use[0].scope, domains=union('domains'), stages=union('stages'),
                     agents=union('agents'), agents_confirmed=any(u.record and 'agents' in u.record for u in use), checks=checks, action=action_of(lead),
                     open_proposal=proposal, basis=next((u.record['basis'] for u in us if u.record and u.record.get('basis')), None),
@@ -355,11 +365,12 @@ class Registry:
         if key is None: raise KeyError(f'no such stage {stage!r}: use a number, or one of {" ".join(rules.KEYS + sorted(WORK_STAGES))}')
         if agent not in agents_list(self.root): raise KeyError(f'no such agent {agent!r}: see .claude/agents/')
         live = [x for x in self.items if x['status'] in LIVE and x['scope'] == 'rule']
+        live = [x for x in live if not x['style'] or agent in x['agents']]      # a style checklist belongs to one agent
         mine = lambda x: not x['agents_confirmed'] or agent in x['agents']
         if key in WORK_STAGES:
             here = [x for x in live if set(x['domains'][:2]) & WORK_STAGES[key]]
         else:
-            here = [x for x in live if key in x['stages']]
+            here = sorted((x for x in live if key in x['stages']), key=lambda x: not x['style'])      # the short style checklist first: a brief names what is past its budget from the end
         got = {x['id'] for x in here}
         cross = [] if key == 'every' else [x for x in live if x['id'] not in got and 'every' in x['stages'] and mine(x)]
         return here, cross
@@ -481,7 +492,7 @@ def note_of(x):
 
 
 def shown_id(x):
-    return bool(re.match(r'(?:PL|[A-Z])\d', x['id'])) and not re.match(r'(CL|DL|ST|CR|HR|KB)-', x['id'])
+    return bool(re.match(r'(?:PL|[A-Z])\d', x['id'])) and not re.match(r'(CL|DL|ST|CR|HR|KB|SV)-', x['id'])
 
 
 def line_of(x):
@@ -640,6 +651,8 @@ def main(argv, root=ROOT):
                 flag = f' [{x["status"].upper()}, not in force: {x["why_out"]}]' if dead else ''
                 whole = dead or x['scope'] == 'reference'      # the note that kills or limits a line sits at its end: never clip it
                 print(f"{x['id']}{flag}{note_of(x)}  {x['text'] if whole else x['action']}\n    {x['status']}; approved: {x['approved_by']} | check: {', '.join(x['checks'][:3])} | {x['source'][0]}")
+            import style
+            for e in style.find(' '.join(argv), root, k=3): print('EXAMPLE ' + style.line_of(e))
             for c in past_problems(root, ' '.join(argv)): print(f'PAST PROBLEM {c[0]} ({c[1]}): {rules.clip(c[2], 34)}\n    fix: {rules.clip(c[4], 34) if len(c) > 4 else "none written"}')
             return 0
         if cmd == 'show':

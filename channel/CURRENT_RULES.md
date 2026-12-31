@@ -11,7 +11,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 (key `research`; 10 rules)
 - **R9** Research is not copying -> RU:R9 +1
 - **PL94** Plain-word glosses were written from general knowledge ... [no check] -> PL:PL94 +1
-- Facts (source-researcher): contract_check --stage script; facts.py check; dates get their own value-less row -> AS:[Every stage: what]
+- Facts (source-researcher): contract_check --stage script; facts.py check; dates get their own value-less row ... -> AS:[Every stage: what]
 - Topic (scout): prevideo.py no "NO DATA"; 10 title candidates linted 85+ (title.py); top ... -> AS:[Every stage: what]
 - Answers one money question a normal person has ... -> CL:[Topic]
 - Fits one of the nine winning formats (explain ... -> CL:[Topic]
@@ -253,7 +253,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
 - **V5** Even pauses -> assemble.py pause rules [scene_limits] -> SF:V5
 - **V6** Lines sound like different ... -> pipeline/voice/pick_takes.py picks the ... [no check] -> SF:V6 +1
-- **V7** A statement ends going ... -> pick_takes.py penalises rising ... [no check] -> SF:V7
+- **V7** A statement ends going ... -> pick_takes.py penalises rising ... [style_v7_check] -> SF:V7
 - **V8** One fixed tiny gap ... -> Gaps by meaning ... [no check] -> SF:V8
 - **V9** Sped up too much -> At most ~1.04 ... [no check] -> SF:V9
 - **V10** A number dropped or ... -> listen_check.py now compares ... [no check] -> SF:V10 +1
@@ -332,7 +332,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **PL131** SpaceX v3 draft 4: the big-number card ... [card_overlap] -> PL:PL131 +1
 - **PL203** Three different sums of costs.csv; a union-merged ... [spend] -> PL:PL203 +1
 - **PL216** SpaceX spend read $3.69 for $4.14: minute-stamped ... [no check] -> PL:PL216 +1
-- Package (packager), safety (compliance-officer): package_check; safety_check -> AS:[Every stage: what]
+- Package (packager), safety (compliance-officer): package_check; safety_check; v7 list -> AS:[Every stage: what]
 - About 10 words, with a clear payoff, a ... -> CL:[Title]
 - At most one word in capitals, for stress -> CL:[Title]
 - Title and thumbnail say different things that fit ... -> CL:[Title]

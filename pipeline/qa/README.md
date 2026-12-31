@@ -2,6 +2,9 @@
 
 **First, the cloud (30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py pictures content/<folder>` on the pushed commit; do not run the pack on this machine (a local run holds the heavy lock the film needs). This holds wherever this page names the pack.
 
+## How close to the model film? (31 Dec 2026; a report, not a gate)
+`style_v7_check.py content/<folder> [--work WORK]` measures the plan (and, with WORK, the built pages) against SpaceX v7, one PASS / WARN / FAIL line each with v7's value: `channel/STYLE_V7.md`, numbers in `channel/style_v7.json` (bands ours, awaiting Albert). It never stops a step. Test: `tests/test_style_v7.py`.
+
 ## Before the voice: the two early reads (scene films, 30 Dec 2026; advice, no check calls them)
 | Command | Then a fresh reader takes | What you get | Test |
 |---|---|---|---|

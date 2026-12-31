@@ -3,7 +3,7 @@
 **Every video meets `channel/QUALITY_STANDARD.md` (the minimum standard and the order of work). Its gates are the boxes in the video's `status.md`.**
 
 Every step, who does it and the tool: `channel/PRODUCTION_PROCESS.md`. Start a new video with the research gate (`yt-video-research` skill; it writes `<folder>/research/`), then copy `_template/`.
-The bar is the pilot v6 for numbers and SpaceX v6 for story and quotes (`channel/BENCHMARK.md`); how to reach it first time: `channel/FIRST_CUT.md`. Each folder holds everything a person or any AI needs to understand, change and
+The bar is the pilot v6 for numbers and SpaceX v7 for style in every aspect (`channel/BENCHMARK.md`); how to reach it first time: `channel/FIRST_CUT.md`. Each folder holds everything a person or any AI needs to understand, change and
 rebuild that video: `README.md` (file map + how to change things), `status.md` (checklist and current state), `brief.md`,
 `script.md`, `voice/`, `visuals/`, `thumbnail/`, `metadata.json`, `UPLOAD.md`, `audits/`, `drafts/`.
 Text and small images live here in git. Big media (narration audio, renders, final videos) does not: it goes to the private
