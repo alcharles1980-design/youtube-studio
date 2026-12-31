@@ -73,6 +73,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
   (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
 - [ ] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
+  (31 Dec 2026, voice-producer: PART done, not ticked. `voice/lines.json` 172 rows, hook rows 0-5 read right as text; `say.py --check` read; 19 test lines in `voice/name_test_lines.json` written, NOT voiced; marks in `voice/stress.json`. No paid job: `contract_check.py --stage voice` 1 FAIL, SCORECARD 83. See `handoff/33-voice-producer-to-showrunner.md`.)
 - [ ] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
   (24 Dec 2026 ET: the box above needs no new yes of his: R13 -> joined passages are the standard (RULES))
 - [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
