@@ -4362,3 +4362,90 @@ claims:
   retrieved: '2026-12-31'
   saved: research/sources/oracle-2025-06-18-10k-sales-excerpt.txt
   note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).
+
+# ===== 21. ROWS FROM SCRIPT DRAFT 4 (31 Dec 2026): c286 to c289 asked for by the scriptwriter; c290 and c291 found while checking them =====
+- id: c286
+  fact: OUR SUM, a size only. In the six months to 30 November 2026, Oracle's buildings and equipment took 29.8 billion dollars more cash than its business brought in.
+  says: []
+  used_in:
+  - outline
+  value: 29814000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: -1 * c169
+  note: 'Helper row for c169 (free cash flow, negative). Draft 4 said "29.8 billion dollars more went out than came in": refused 31 Dec 2026, since Oracle''s cash rose by 5.2 billion in those months once investors'' money is counted (same cash flow statement). Say: "In those six months, the building took 29.8 billion dollars more cash than the business brought in."'
+  stale_after: '2027-03-11'
+- id: c287
+  fact: 'The US rule of November 2026: it restricts some advanced computing services for customers based in designated locations.'
+  says:
+  - A US rule of November 2026 restricts some advanced computing services for customers based in certain places
+  used_in:
+  - script
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession 0001193125-26-497485
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  kind: primary
+  quote: In November 2026, the U.S. government issued a rule restricting the provision of certain advanced computing services to customers headquartered or with an ultimate parent company headquartered in designated locations.
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-15-10q.txt
+  stale_after: '2027-02-01'
+  note: Same page as c150. The filing names neither the rule nor the locations. The rule itself is c290.
+- id: c288
+  fact: 'Oracle''s sales of the year to 31 May 2026 (c130 without its value: the figure is on the card).'
+  says:
+  - everything Oracle sold in the year to May 2026
+  used_in:
+  - script
+  as_of: '2026-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026, accession 0001193125-26-277521
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm
+  kind: primary
+  quote: Total revenues $ 67,357 17% 16% $ 57,399
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-06-22-10k.txt
+  note: 'Helper row, as c261: names the period only'
+- id: c289
+  fact: 'Oracle''s expected sales of its year to 31 May 2027 (c140 without its value: above 90 billion, on the card).'
+  says:
+  - what it expects to sell in its year to May 2027
+  used_in:
+  - script
+  as_of: '2026-12-14'
+  source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
+  kind: primary
+  quote: For fiscal year 2027, Oracle continues to expect total revenue above $90 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-8k-results.txt
+  stale_after: '2027-03-11'
+  note: 'Helper row, as c262: names the period only.'
+- id: c290
+  fact: 'The US rule by name: the Commerce Department''s "Addressing Remote Access to Advanced Semiconductors", in force from 19 November 2026, aimed at computing supplied to companies based in Macau or the countries of its "Country Group D:5".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-19'
+  source: US Department of Commerce, Bureau of Industry and Security, "Addressing Remote Access to Advanced Semiconductors", interim final rule, 19 Nov 2026, 91 FR 74970
+  url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm
+  kind: primary
+  quote: First, this rule establishes new restrictions which will apply for exports, reexports, or transfers (in-country) to overseas data centers that remotely supply significant volumes of compute to companies headquartered in Country Group D:5 or Macau.
+  retrieved: '2026-12-31'
+  saved: research/sources/federal-register-2026-11-19-remote-access-semiconductors-excerpt.txt
+  stale_after: '2027-01-19'
+  note: 'THE MATCH WITH ORACLE''S 10-Q (c150, c287) IS OURS: the 10-Q names no rule. Both speak of November 2026, of 90 days and of customers "headquartered, or with an ultimate parent headquartered" in listed places. It is an interim rule, open to comment until 19 January 2027. Country names are not in the passage saved: do not list them.'
+- id: c291
+  fact: 'He dates his decision on the managers to 1990: that year he realised he would have to change the management team (his words). The firings themselves have no date in any source we hold.'
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: It was a very painful realization in 1990 that I was going to have to change the management team.
+  speaker: Larry Ellison
+  retrieved: '2026-12-31'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'NOT CHECKED word for word against the recording: published transcript only. Tell it, do not voice it as a quotation'
+  note: Supports "In 1990, Ellison realised he'd have to change the people running it". Never "in 1990 he fired them".

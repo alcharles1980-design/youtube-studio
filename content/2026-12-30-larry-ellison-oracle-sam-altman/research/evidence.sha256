@@ -1,12 +1,13 @@
 # sha256 of the saved evidence files (pipeline/qa/evidence_check.py --stamp)
 4fbfbf245e39d351888e124af7077199ce0295a5f33998bb16e09d0cadbf95d9  research/sources/247wallst-2026-12-03-oracle-bondholders-excerpt.txt
-30cccd98612ddbc182cf681aa4f8c60dad21db200b59771667be1829daad8735  research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
-5c9320ee61f932b62d8431140e00b449b46d82e1700173b4dab2e00f4788f599  research/sources/academy-ellison-biography-excerpt.txt
+2f980f6a89546553ce9740d84ff4f99c290865d66ee36d4420ce3e95866be7f7  research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+fd49f9c5644fbac6b383230aa33d5b51f336bc13d24a0e0345edee717d51213a  research/sources/academy-ellison-biography-excerpt.txt
 b598267453504e87d2625cc37b91868e4afd0c8df8680d06c49eb7c967988bba  research/sources/broadcom-2026-12-16-10k-excerpt.txt
 d2852e9bd086efd932ad0cfc21916f40d8b710d6d9dfd1933de2b0b5cee8b54e  research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
 aedf223a4f9d0635cbc3baa4c94b1833903594146ff6cc87ca89a0ec333be588  research/sources/computer-business-review-1991-07-10-oracle-excerpt.txt
 5383f8503f7b5e6fe754dab15b9908b9ed885e71268015540b779e94a26afe5c  research/sources/crn-asia-2025-09-ellison-inferencing-excerpt.txt
 d81341a26d9670aae4eb11469f10725fe570e89992166141ab9926319219968b  research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+221cbf60d23f5e4b0256496ce5ac9070ba557ff079a0651ddfe468db5933c891  research/sources/federal-register-2026-11-19-remote-access-semiconductors-excerpt.txt
 2b6b515244f490bf53c0213bba6720a51a45bd47626522abdf27ad11746cd8b8  research/sources/ibm-history-relational-database-excerpt.txt
 d7f8770438e95d1ab17734a06a64f05fa1fd790b329e3fb4a6ebbacb73597cc3  research/sources/informationweek-2010-05-27-ellison-cloud-2008-excerpt.txt
 934e487c535676856d0e50d4fc4d44a352f12ac66dd70c1074af81df930ed28c  research/sources/insurance-journal-2026-01-15-oracle-bondholders-excerpt.txt
@@ -15,7 +16,7 @@ fce8c827df8fbb01a4a8261f6421edb1dbee4442ce53e7e5be7876718c9f76c2  research/sourc
 0e06ecf4d0aabbb3a046b52eea84baa2b641150fd04da9ce381c1647905868dd  research/sources/ny-supreme-court-2026-12-01-oracle-bondholders-caption-excerpt.txt
 28c7c0ace73eb47d4d04eb8226a86de77015071ed269be5baf9eac2a79ca5537  research/sources/nzherald-2007-11-ellison-openworld-excerpt.txt
 6fb468bb5b29118530f29d69b863b8aab477975f69815626dd5a9c3dced18e23  research/sources/openai-2025-01-21-announcing-stargate-excerpt.txt
-26f56579a2751c15adf395f7d89090016e6140438fd526754897898e81ceb689  research/sources/openai-2025-07-22-stargate-oracle-4-5-gw-excerpt.txt
+799970908468ee287e5810a6dc06d00a721e5cef5e0c83cc5081a75882823884  research/sources/openai-2025-07-22-stargate-oracle-4-5-gw-excerpt.txt
 8b469241edfdf22af3ee92e6956a3f367a3201e0e177e5e880b6aa8d9b479dbd  research/sources/openai-2025-09-23-five-new-stargate-sites-excerpt.txt
 bbb9ae28ef33df4d9cf7f5cfd8ecb9fc12d574b69f52b74b1d7e2af690296027  research/sources/openai-2026-01-revenue-and-compute-excerpt.txt
 1096562a743f005c125336ca51ba00fd658ffc6784f081ca8a36ca8f52a9c36d  research/sources/openai-2026-confidential-s1-excerpt.txt
