@@ -28,16 +28,16 @@ Albert, 31 Dec 2026 02:42 ET: "Remember we need to follow our latest video spcx 
 | Line | v7 measured | Measured from | Rests on |
 |---|---|---|---|
 | v7.20 | 267 pictures: 15.4 a minute, 4.3 a paragraph | SCENES.yaml | ours |
-| v7.21 | 123 scenes: 7.1 a minute, 8.1 s each in the middle, the longest 14.6 s, 2.2 pictures a scene (one to four). One scene = one thought = one headline | SCENES.yaml | ours |
+| v7.21 | 123 scenes: 7.1 a minute, 8.1 s each in the middle, the longest 14.6 s, 2.2 pictures a scene (one to four). One scene = one thought = one headline | SCENES.yaml, built pages | ours |
 | v7.22 | No picture is used twice | SCENES.yaml | Albert, 27 Dec: "completely use of different images as unique" |
 | v7.23 | Each picture shows the thing the words name at that moment, and is cut on those words | SCENES.yaml `from_words` | Albert, 28 Dec: "they need to have links to whats being said" |
 | v7.24 | 72% made pictures, 25% real NASA photographs, 8 painted portraits (3%) | SCENES.yaml `credit` | ours |
 | v7.25 | Made pictures look like full-frame documentary photographs: natural texture, one clear light, one big subject, vivid. Middle saturation 35%, brightness 58% (the NASA photographs: 26% and 46%); the page adds 10% saturation and 4% contrast | visuals/imagery.json, picture files (average of each picture, then the middle picture), v5/page2.html | Albert, 27 Dec: "a more realistic video and not cartoony"; the numbers are ours |
 | v7.26 | Framing: 42% wide, 38% medium, 21% close. 59% outside, 17% from the air. Light: 52% warm, 48% cool | visuals/shots.json, imagery_plan.json | ours |
 | v7.27 | A setting belongs to one passage and does not come back. Three passages use an office (p12, p17, p54) | visuals/imagery_plan.json, shots.json | Albert, 27 Dec: "no going back to reusing the same setting and style of image" |
-| v7.28 | 60 full-screen graphics (22% of pictures) in 8 kinds: bars 16, lists 10, sums 12, who-has-paid cards 8, rings 5, maps 4, timelines 3, documents 2. Another 21 photographs carry a small chart panel | SCENES.yaml `graphic`, built pages | ours |
+| v7.28 | 60 full-screen graphics (22% of pictures) in 8 kinds: bars 16, lists 10, sums 12, who-has-paid cards 8, rings 5, maps 4, timelines 3, documents 2. Another 21 pictures carry a small chart panel (13 made, 7 NASA photographs, 1 painting) | SCENES.yaml `graphic`, built pages | ours |
 | v7.29 | A graphic sits over that moment's own photograph, blurred and darkened; none is on white. Its parts arrive on their spoken words; bars and shares are drawn to scale | v5/page2.html, v5/build_scenes.py | ours |
-| v7.30 | One graphic returns 8 times and fills up: six "who has paid" cards, all question marks at 0:30, lit one by one, whole at the payoff | SCENES.yaml `who_paid` (8 times) | ours |
+| v7.30 | One graphic returns 8 times and fills up: six "who has paid" cards, all question marks at 0:30, lit one by one, whole at the payoff | SCENES.yaml `who_paid` (8 times), built pages | ours |
 | v7.31 | Holds: 3.5 s in the middle, none under 2.5 s. Longest photograph 5.9 s; graphics 4.8 s in the middle, longest 10.7 s | built pages | ours |
 | v7.32 | Soft joins: inside a scene a 0.45 s cross-dissolve (56% of all joins); a new scene slides, wipes or rises for 0.6 s (40%); a chapter fades through dark for 0.6 s. Two hard cuts in the whole film (0:38 and 11:06) | built pages, v5/page2.html | Albert, 28 Dec: "relevance and smooth transitions"; the lengths are ours |
 | v7.35 | On the finished film: 31 visible changes a minute after the hook, 32 in the first 45 s, where nothing stands still over 4.0 s. After that the longest still stretch is 10.4 s on a chart and 5.4 s on a single picture (a change = 25% or more of the picture moves) | the film file, 31 Dec 2026 | ours |
@@ -59,11 +59,11 @@ Albert, 31 Dec 2026 02:42 ET: "Remember we need to follow our latest video spcx 
 |---|---|---|---|
 | v7.50 | Every picture has text tied to what is said | SCENES.yaml: 0 of 267 without | Albert, 28 Dec: "there isn't enough text on the screen", "we need text on them" |
 | v7.51 | A headline chip stays top left for the whole scene: black capitals on yellow #FFD21F, Anton 74 px, 4 words in the middle, the longest 44 characters; 7.9 s on screen in the middle | SCENES.yaml, page2.html `O.head` | ours |
-| v7.52 | One card a picture: 5 words in the middle, the longest 10, 15.4 a minute. White Anton capitals, 50 to 86 px (68 most often), on near-black with a coloured edge. It arrives on its own spoken word | SCENES.yaml, built pages | ours |
-| v7.53 | The edge colour says what it is: cyan a label or phrase, yellow a figure, orange a date, lime a name | build_scenes.py `text_el` | ours |
-| v7.54 | Cards sit in four places: bottom left (71), top right (64), bottom right (38), low centre under a graphic (18). The plan places them clear of the subject (not counted on the film); a pointer line touches the object when the card names one (28 times) | built pages | ours |
-| v7.55 | 98% of scenes end with a small source line, bottom right (left when the card is right): "Facts: ..." and the document with its date, Inter 26 px. 55 of the 68 photographs carry "Photo: NASA, month year", top right; the other 13, most of them blurred behind a graphic, carry none | SCENES.yaml `source_line`, built pages, package check of 30 Dec | ours |
-| v7.56 | No label on made pictures. One line at the end: "Most pictures in this video are illustrations made with AI." | SCENES.yaml `end` | Albert, 28 Dec 23:23: "I think we can just have one at the end" |
+| v7.52 | One text a picture (207 cards, 17 quotes, 43 inside a graphic): 5 words in the middle, the longest 10, 15.4 a minute. White Anton capitals, 50 to 86 px (68 most often), on near-black with a coloured edge. It arrives on its own spoken word | SCENES.yaml, built pages | ours |
+| v7.53 | The edge colour says what it is: cyan a label or phrase, yellow a figure, orange a date (two dates are yellow), lime a name | build_scenes.py `text_el`, built pages | ours |
+| v7.54 | Most of the 207 cards sit in four places: bottom left (71), top right (64), bottom right (38), low centre under a graphic (18); 16 elsewhere. The plan places them clear of the subject (not counted on the film); a pointer line touches the object when the card names one (28 times) | built pages | ours |
+| v7.55 | 98% of scenes end with a small source line, bottom right (left when the card is right): "Facts: ..." and the document with its date, Inter 26 px. 55 of the 67 photographs carry "Photo: NASA, month year", top right; the other 12, all blurred behind a full-screen graphic, carry none | SCENES.yaml `source_line` and `credit`, built pages | ours |
+| v7.56 | No label on the made photographs; the 8 paintings carry "PAINTED PORTRAIT". One line at the end: "Most pictures in this video are illustrations made with AI." | SCENES.yaml `end` | Albert, 28 Dec 23:23: "I think we can just have one at the end" |
 | v7.57 | A chapter opens with its name in small yellow letters above the first headline, as the picture fades up | page2.html `kick` | ours |
 | v7.58 | Headlines, figures and quotes in Anton; everything else in Inter, both from our own font files | page2.html | ours |
 | v7.59 | A card arrives on its word and leaves with its picture. Half the cards are up for only 1.6 s; the shortest card with a figure 1.6 s | built pages | ours |
@@ -75,7 +75,7 @@ Albert, 31 Dec 2026 02:42 ET: "Remember we need to follow our latest video spcx 
 | v7.61 | The tone changes by paragraph: curious 16, energy 13, warm 12, grave 11, brisk 10, never more than three alike in a row. Expression 0.45 to 0.75, guidance 0.33 to 0.45 | voice/v5_settings.json | Albert, 27 Dec: "We need varied pitch, pace, and tonality"; the settings are ours |
 | v7.62 | Whole passages are read in one take (87 takes for 62 paragraphs), about six tries each. The pick is by words right first, then clear sound, level, and no breath or lifted ending; not sentence by sentence | voice/takes_directed.json, directed_A_job*.json | ours |
 | v7.63 | Pauses: 0.4 s between sentences, about 0.3 s between paragraphs, 0.76 s between chapters (0.57 to 0.97) | voice/narration_words.json, monotony report | ours |
-| v7.64 | -16.6 LUFS, highest peak -3.0 dBTP, no music, no added sound in the body | final_check_v7.md | ours |
+| v7.64 | Loudness -16.6 LUFS, highest peak -3.0 dBTP, no music, no added sound in the body | final_check_v7.md | ours |
 | v7.65 | No scrap of voice before a first word or at a join: 0 in 87 takes | audits/2026-12-30_v7_scrap_check.md | Albert, 28 Dec 23:23: "a voice being cut off or spoken word being cut off" |
 
 ## The opening
@@ -83,14 +83,14 @@ Albert, 31 Dec 2026 02:42 ET: "Remember we need to follow our latest video spcx 
 |---|---|---|---|
 | v7.70 | 15 pictures start in the first 45 s: 20 a minute, 6 scenes in the hook | built pages | ours |
 | v7.71 | The figure is on screen from 0:00.2 in the headline ("SpaceX spent $19.6bn on building") and spoken by 0:05 | built hook page | ours |
-| v7.72 | The first two pictures are real rocket photographs; the first graphic comes at 0:09 | SCENES.yaml p00.1 to p00.3 | ours |
-| v7.73 | The question is on screen at 0:30 over six empty question-mark cards; the voice asks it from 0:30.2 to 0:36.6 | SCENES.yaml p03.1 | ours |
+| v7.72 | The first two pictures are real rocket photographs; the first graphic comes at 0:09 | SCENES.yaml p00.1 to p00.3, built pages | ours |
+| v7.73 | The question is on screen at 0:30 over six empty question-mark cards; the voice asks it from 0:30.2 to 0:36.6 | SCENES.yaml p03.1, built pages | ours |
 | v7.74 | Dissolves only in the hook, no slides or wipes; each listed figure stays 2.5 s or more | build_scenes.py, hook_page.py | ours |
 
 ## The package
 | Line | v7 measured | Measured from | Rests on |
 |---|---|---|---|
-| v7.80 | Thumbnail, concept 3: one real scene of the film fills the frame, close and at night, lit by its own colour (a satellite over blue Earth; dark server racks with red lights) | thumbnail/make_concepts.py | Albert, 30 Dec 21:55: "1.for spcx v3"; 20:58: "Make it more real and modern" |
+| v7.80 | Thumbnail, concept 3: one real scene of the film fills the frame, close, lit by its own colour (A: a satellite over sunlit blue Earth; B: dark server racks with red lights) | thumbnail/make_concepts.py | Albert, 30 Dec 21:55: "1.for spcx v3"; 20:58: "Make it more real and modern" |
 | v7.81 | The founder is a finely finished painting on the right, cut out, taking a little over half the width: the head nearly the full height, cropped at the hair and shoulder, eyes looking to the words, the scene's light on the far edge of hair and neck | same | Albert, same words; the placing is ours |
 | v7.82 | 3 words on each: the name small in white, the other two very large in yellow #FFD91A, stacked on the left, Anton, soft shadow, no outline, no box | same | ours |
 | v7.83 | No Analyst, no logo, no chart, no arrow, no white ground, no loose oil-paint look | thumbnail.png, thumbnail-b.png | Albert, 30 Dec 20:43: "No need thumbnail to match video images and style"; the list is ours |

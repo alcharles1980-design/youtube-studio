@@ -40,7 +40,7 @@ Examples: `python3 scripts/style.py find "<words>"`.
 - v7.27 -> a setting belongs to one passage and does not come back; three passages use an office
 - v7.31 -> a picture holds 3.5 s in the middle, the longest photograph 5.9 s, the longest graphic 10.7 s
 - v7.50 -> every picture has text tied to what is said
-- v7.40 -> real people appear as oil paintings only
+- v7.40 -> the two named people shown (Musk, Shotwell) appear as oil paintings
 - v7.20 -> 15.4 pictures a minute, 4.3 a paragraph
 - v7.24 -> 72% made, 25% real photographs, 8 portraits
 - v7.25 -> made pictures look like vivid documentary photographs, one big subject
@@ -50,7 +50,7 @@ Examples: `python3 scripts/style.py find "<words>"`.
 - v7.42 -> 10 of the 11 founder quote pictures stand across an empty scene of that moment
 - v7.43 -> those 10 carry name, date and setting
 - v7.44 -> a document is a dark blue sheet, its own phrases on yellow strips
-- v7.52 -> one card a picture, 5 words in the middle, the longest 10
+- v7.52 -> one text a picture, 5 words in the middle, the longest 10
 - v7.53 -> card colour by kind: cyan label, yellow figure, orange date, lime name
 
 ### voice-producer at voice
@@ -70,7 +70,7 @@ Examples: `python3 scripts/style.py find "<words>"`.
 ### render-engineer at render
 - v7.35 -> 31 visible changes a minute after the hook
 - v7.64 -> -16.6 LUFS, highest peak -3.0 dBTP, no music
-- v7.56 -> no label on made pictures; one AI line at the end
+- v7.56 -> no label on made photographs, "PAINTED PORTRAIT" on the paintings; one AI line at the end
 - v7.32 -> 0.45 s dissolves inside a scene, 0.6 s moves between scenes, fades at chapters
 - v7.33 -> a slow drift, 6% of zoom
 - v7.51 -> headline chip top left for the whole scene, Anton on yellow
@@ -95,10 +95,10 @@ Examples: `python3 scripts/style.py find "<words>"`.
 ### qc-inspector at render
 - v7.35 -> 31 visible changes a minute after the hook, the longest still chart 10.4 s, the longest still picture 5.4 s
 - v7.55 -> 98% of scenes end with a small source line
-- v7.54 -> cards in four places; 28 pointers to the thing named
+- v7.54 -> most cards in four places; 28 pointers to the thing named
 - v7.59 -> half of all cards are up for 1.6 s
 
 ### compliance-officer at package
-- v7.56 -> no label on made pictures; one line at the end says most are made with AI
-- v7.40 -> real people appear as oil paintings only
+- v7.56 -> no label on made photographs, "PAINTED PORTRAIT" on the paintings; one line at the end says most are made with AI
+- v7.40 -> the two named people shown (Musk, Shotwell) appear as oil paintings
 - v7.11 -> the close says where the figures come from and "not investment advice"

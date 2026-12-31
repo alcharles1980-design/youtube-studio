@@ -26,7 +26,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Thumbnail
 - [ ] One big idea, readable on a phone at a glance
 - [ ] Five words or fewer (three is better), saying something the title doesn't
-- [ ] A face showing a clear emotion, drawn in our own style (no real photos of famous people)
+- [ ] A face showing a clear emotion (no real photos of famous people), in the film's own look since 30 Dec 2026
 - [ ] Or one simple chart, ideally past vs now ("2008" vs "2026") with "we are here"
 - [ ] One device at most: a split "vs", an arrow, or a big round number
 - [ ] Red for danger, yellow for the key word, white or dark background chosen on purpose

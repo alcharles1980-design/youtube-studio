@@ -29,6 +29,8 @@ Next step: a fresh reviewer reads `git diff origin/main...ops/style-v7`; then th
 
 - This change describes v7 only: no value of our rules, no verdict, no question to Albert. `tests/test_style_v7.py` fails when a rule value or a removed name comes back.
 - Five fresh reviews failed (33fe64c0, 0cbed12c, 2247b800, 15a9b574, 702d1a71), each time on our own rules restated wrongly. The table, its check, the list of misses and all six questions are on branch `ops/style-v7-rules` (702d1a71), for a later change with a generated table.
+- Review 6 (9b998ab7): FIX FIRST, 3 REAL, all fixed: photographs recounted from the built pages (67, 12 uncredited behind graphics) with every other count of that section; the old thumbnail look marked as history in all blueprints, the checklist and the guide; an invented instruction out of the research skill.
+- Still drawing the old thumbnail look, code for a separate change (P130): `content/_template/thumbnail/make_thumbnail.py` and `make_thumbnail_b.py`, `pipeline/thumbnail/thumb_b.py`, `channel/brand/brand.py` and the brand skill's `scripts/brand.py`.
 - The later change must ask Albert about: the rules v7 differs from, our own bands, card time, founder quotes, still time, portraits of new people.
 - The numbers come from the finished v7 on branch `video/spacex-v7-prep` (main's copy of the folder is older). `python3 scripts/style.py check <v7 folder>` proves every example against the film's own plan.
 

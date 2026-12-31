@@ -65,7 +65,7 @@ Open `content/<slug>/research/thumbnails.jpg` (Read it as an image). In `researc
 - Common features of the faceless / drawn-style winners: style, the hero, words, colours, symbols, background.
   Note photo-based media thumbnails separately: we never use photos of real people (RULES.md R6).
 - Our two briefs for the A/B test (`channel/PACKAGING.md` section 2, since 30 Dec 2026): both in the film's own realistic look;
-  for each, which scene of the film, what the person looks at, and 2-4 words. Words must not repeat the title.
+  for each, which scene of the film, who is shown (if anyone), and 2-4 words. Words must not repeat the title.
 
 ## Step 4. Structure: how are the winning videos built?
 Study the top 2-3 videos in `watchlist.json` (pick by views and outlier, and include at least one faceless explainer).

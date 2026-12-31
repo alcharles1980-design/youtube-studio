@@ -81,7 +81,7 @@ for engine in (['fts5'] if rules_kb.has_fts5() else []) + ['python']:
     for q, want in (('founder quote across an empty scene', 'quote card'), ('document crop highlighted phrases', 'document crop'), ('painted portrait of the founder', 'portrait'), ('opening first 45 seconds', 'hook'),
                     ('thumbnail words and face', 'thumbnail'), ('bars chart to scale', 'figure card'), ('chapter bridge', 'chapter bridge'), ('map with a pin', 'map'), ('payoff paragraph', 'payoff')):
         ok(any(want in e['kind'] for e in style.find(q, k=3, engine=engine)), f'{engine}: "{q}" finds no {want} example in its first three')
-    ok('v7.64' in [r[0] for r in style.measured('loudness peak music', engine=engine)], f'{engine}: the measured lines are not searched')
+    ok('v7.64' in [r[0] for r in style.measured('loudness', engine=engine)], f'{engine}: the measured lines are not searched')
 ok('EXAMPLE quote' in out_of(rules_kb.main, 'find', 'quote card over a scene'), '`rules.py find` prints no example')
 ok('v7 measured, v7.' in out_of(style.main, 'find', 'quote card'), '`style.py find` prints no measured line')
 with tempfile.TemporaryDirectory() as d: ok(style.find('quote', pathlib.Path(d)) == [] == style.facts('scout', 'research', d) == style.measured('quote', d), 'a repo with no style files is not an empty answer')

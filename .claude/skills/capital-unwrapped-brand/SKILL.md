@@ -64,8 +64,8 @@ Setup once: `pip install --break-system-packages playwright kokoro-onnx soundfil
 ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
 
 - **Video thumbnails since 30 Dec 2026: the film's own realistic look, `channel/PACKAGING.md` section 2.** The two makers below draw the old look and are history for videos.
-- Thumbnail A (layout 6): `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
-  Thumbnail B (drawn scene, a caricature of the real person, never a photo): `pipeline/thumbnail/thumb_b.py` in the repo.
+- Old look, thumbnail A (layout 6): `python scripts/brand.py thumb "THE TRUTH ABOUT" "INDEX FUNDS" 7 out.png` (face number 1-15).
+  Old look, thumbnail B (drawn scene, a caricature of the real person, never a photo): `pipeline/thumbnail/thumb_b.py` in the repo.
   Every video gets both for YouTube's A/B test; the whole packaging process is `channel/PACKAGING.md`.
   Look at the PNG before sending: long key words wrap to two lines and shrink; keep them short.
 - Whole kit (icon-800, banner-2560x1440, watermark-150, three logo files): `python scripts/brand.py kit OUTDIR`.

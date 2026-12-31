@@ -91,6 +91,7 @@ changes with the search wording): Theranos 13, Costco and BlackRock 7-9, JPMorga
 Images: `research/data/2026-12-13_format-scan/thumbnails_top_a.jpg` and `thumbnails_top_b.jpg`.
 
 ### Common features (use as the thumbnail checklist)
+(What the winners of Dec 2026 did. Since 30 Dec 2026 our own thumbnails take the film's look: `channel/PACKAGING.md` section 2 wins over the drawing styles here.)
 - **Drawn, never a photo** (10 of 10). Two styles:
   - *Storybook illustration* for "ENTIRE History": the founder on the left, arms crossed; the company's world drawn
     behind; the name in big serif capitals with a year range on the right.

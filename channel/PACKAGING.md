@@ -42,6 +42,7 @@ Sources: YouTube Help "A/B test titles & thumbnails" (answer 16391400), "Test & 
 **Real people on it.** His recorded words cover painted portraits of three people: Elon Musk ("Yes for both", 27 Dec 2026), Gwynne Shotwell ("All are good of her", 28 Dec 2026), and Dario Amodei on the Anthropic thumbnail ("As for Anthropic number 2, can Claude pay?", 30 Dec 2026). For everyone else the written rules stay as they are (`channel/RULES.md`, the section on people, and `channel/POLICY.md`). Never a photograph.
 What concept 3 looks like: `channel/STYLE_V7.md` v7.80 to v7.83 and `python3 scripts/style.py find "thumbnail"`. Its maker is the SpaceX film's own `make_concepts.py` (branch `video/spacex-v7-prep`, not on main yet); `make_thumbnail.py`, `make_thumbnail_b.py`, `brand.py thumb` and `thumb_b.py` still draw the old look.
 The recipes "A, our layout 6" and "B, drawn scene" below are history. The words, the name, never a photo of a real person, the test and the phone-size check still hold.
+
 The words are planned at gate 1; the images are made at gate 11 from the finished video. Both follow CONTENT_GUIDE.md
 section 4 and STYLE.md.
 - **Words (both):** 2-4 words, and **the person's name is on both thumbnails** (Albert, 13 Dec 2026), e.g. "BUFFETT'S

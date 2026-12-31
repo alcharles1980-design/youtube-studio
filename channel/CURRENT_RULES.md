@@ -339,7 +339,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - The promise is fully kept in the video -> CL:[Title]
 - One big idea, readable on a phone at ... -> CL:[Thumbnail]
 - Five words or fewer (three is better), saying ... -> CL:[Thumbnail]
-- A face showing a clear emotion, drawn in ... -> CL:[Thumbnail]
+- A face showing a clear emotion (no real ... -> CL:[Thumbnail]
 - Or one simple chart, ideally past vs now ... -> CL:[Thumbnail]
 - One device at most: a split "vs", an ... -> CL:[Thumbnail]
 - Red for danger, yellow for the key word ... -> CL:[Thumbnail]
