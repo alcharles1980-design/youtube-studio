@@ -1,5 +1,5 @@
-"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 9; draft 8's version is in git, commit a494e9d2).
-usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft9.md and drafts/says_proposed_draft9.yaml; with --land also script.md
+"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 10; draft 9's version is in git, commit a6d86e07).
+usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft10.md and drafts/says_proposed_draft10.yaml; with --land also script.md
 Each spoken sentence carries the ledger rows it rests on; "" = narration, a question or our own opinion."""
 import re, sys, yaml, pathlib
 V = pathlib.Path(__file__).resolve().parents[1]
@@ -11,13 +11,12 @@ NOPIC = 'No drawn person (R6).'
 sec('Hook')
 p('Number scene: a counter climbs to $275 MILLION, tag ONE CUSTOMER, THREE MONTHS TO 31 OCTOBER 2026, stamp OUR SUM: 51% OF $540.2M, small print ALL ITS PURCHASES, NOT ONLY CABLES (c239); tag CREDO: SELLS COPPER CABLES FOR DATA CENTRES; beside the counter, to the same scale, a slightly smaller bar, ALL OF CREDO, SAME THREE MONTHS OF 2025: $268.0M, card MORE THAN ALL OF CREDO SOLD IN THE SAME MONTHS OF 2025 (c46). Source: Credo Form 10-Q, 2 Dec 2026; our sum.',
   ("In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer.", 'c45'),
-  ("That's about half of everything it sold.", 'c26'))
+  ("That's about half its total.", 'c26'))
 p('The filing\'s customer table, the line CUSTOMER A 51% lit, the name space blank; the name XAI? slides in beside it, stamp OUR READING, small print ARGUED IN CHAPTER 4. '+NOPIC+' Source: Credo Form 10-Q, 2 Dec 2026.',
   ("Its official report gives no name.", 'c26 c28'),
   ("We think it's xAI, Elon Musk's AI company.", ''))
 p('A desk telephone in an emptying office at dusk; tag BILL BRENNAN, CHIEF EXECUTIVE OF CREDO; then two bars to scale, $54.3M, QUARTER TO JANUARY 2023 and $32.1M, QUARTER TO APRIL 2023, tag DOWN 41%, OUR SUM (c107), small print A WEAKER ECONOMY PLAYED A PART TOO, CREDO SAID (c227). '+NOPIC+' Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Form 10-Q, 2 Mar 2023.',
-  ("Credo's chief, Bill Brennan, has leaned on one buyer before.", 'c104'),
-  ("In 2023 his largest customer cut its forecast, and sales fell by about two fifths in a quarter.", 'c101 c107'))
+  ("In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.", 'c101 c107'))
 p('The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?',
   ("So why did Musk's company swap light for Brennan's copper cable, and how safe is Credo?", 'c06'))
 
@@ -259,7 +258,7 @@ SAYS_PART = {   # (row, start of sentence): the piece of the sentence that row h
  ('c239', 'And it was still'): "in the latest quarter, to October 2026",
  ('c04', 'On the December 2026 call, Brennan'): "On the December 2026 call",
  ('c75', 'In September 2025'): "at the next speed up it would probably drop to five",
- ('c107', 'In 2023 his'): "sales fell by about two fifths in a quarter",
+ ('c107', 'In 2023 Credo'): "sales fell by about two fifths in a quarter",
  ('c107', "When Credo's largest"): "sales fell by about two fifths in a quarter",
  ('c101', "When Credo's largest"): "When Credo's largest customer cut its forecast in 2023",
  ('c227', "When Credo's largest"): "in a weaker economy too",
@@ -319,7 +318,7 @@ def log(led, prev):
     return out
 
 def sources(says_rows, led):
-    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft9.yaml.', '']
+    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft10.yaml.', '']
     for t, ps in S:
         out.append(f'- **{t}**')
         for _, ss in ps:
@@ -345,12 +344,13 @@ if __name__ == '__main__':
         new = [part(i, s) for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and (s not in prev or any(i == m and s.startswith(b) for m, b in MOVED))]
         keep = [x for x in keep if not any(x in n for n in new)]
         if new or len(keep) != len(c.get('says') or []): says[i] = keep + new
-    head = '''# Proposed "says" for claims.yaml, script draft 9 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
-# Only the rows that a changed sentence touches. Each list REPLACES that row's says. One new row is proposed: c262 (what X is).
+    head = '''# Proposed "says" for claims.yaml, script draft 10 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# ONE FILE FOR DRAFTS 9 AND 10: it replaces says_proposed_draft9.yaml, which was never applied; do not apply that one.
+# Only the rows that a sentence changed since draft 8 touches. Each list REPLACES that row's says. One new row is proposed: c262 (what X is).
 # Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
 '''
-    (V/'drafts/says_proposed_draft9.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:]))), 'new_rows': [dict(NEW_ROWS[0], says=says['c262'])]}, sort_keys=False, allow_unicode=True, width=1000))
-    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 9 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
+    (V/'drafts/says_proposed_draft10.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:]))), 'new_rows': [dict(NEW_ROWS[0], says=says['c262'])]}, sort_keys=False, allow_unicode=True, width=1000))
+    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 10 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
     n = 0
     for t, ps in S:
         body.append('## ' + t); w = 0
@@ -358,5 +358,5 @@ if __name__ == '__main__':
             sp = ' '.join(s for s, _ in ss); w += len(sp.split()); body.append(f'[{note}] {sp}')
         body.append(''); n += w; print(f'{w:5} {n:5}  {t}')
     txt = '\n'.join(body) + '\n' + sources(says, led) + '\n'
-    (V/'drafts/script_draft9.md').write_text(txt)
+    (V/'drafts/script_draft10.md').write_text(txt)
     if '--land' in sys.argv: (V/'script.md').write_text(txt)

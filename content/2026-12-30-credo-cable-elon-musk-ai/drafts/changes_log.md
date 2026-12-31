@@ -1,5 +1,9 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 10 (31 Dec 2026): draft 9 with only the hook shortened, 86 words to 79. 2 sentences reworded; "Credo's chief, Bill Brennan, has leaned on one buyer before." is cut, its facts now in the 2023 sentence:
+- That's about half its total. <- c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"
+- In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter. <- c107: our own sum, (c106 / c105 - 1) * 100; c101 (research/sources/credo-2023-02-14-8k-forecast-cut.txt): "largest customer has reduced its demand forecast for certain Credo products for reasons Credo understands are unrelated to Credo’s performance"; c106 (research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt): "Total revenue 32,088 54,270 37,526 184,194 106,477"; c105 (research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt): "Total revenue 32,088 54,270 37,526 184,194 106,477"
+
 Draft 9 (31 Dec 2026): draft 8 with the round 3 findings fixed (11 REAL of the cold review, 2 cards of the fact review, the viewer's glosses). 48 spoken sentences are new or reworded:
 - In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer. <- c45: our own sum, c26 / 100 * c37; c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"; c37 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Revenue $ 540,189 $ 268,027 101.5 %"
 - That's about half of everything it sold. <- c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"
