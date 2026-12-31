@@ -1,5 +1,5 @@
-"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 13; draft 12's version is in git, commit e683fb5a).
-usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft13.md and drafts/says_proposed_draft13.yaml; with --land also script.md
+"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 14; draft 13's version is in git, commit 208cb8f9).
+usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft14.md and drafts/says_proposed_draft14.yaml; with --land also script.md
 Each spoken sentence carries the ledger rows it rests on; "" = narration, a question or our own opinion."""
 import re, sys, yaml, pathlib
 V = pathlib.Path(__file__).resolve().parents[1]
@@ -60,8 +60,8 @@ p('The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running thr
   ('It was moving into a data centre of its own.', 'c16'),
   ('Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6.', 'c13 c16 c23'),
   ("That changed how far the links had to run.", ''),
-  ("Brennan says some of his customers, xAI among them, were moving away from rows with links longer than seven metres.", 'c259 c18'),
-  ("That was too far for his copper.", 'c74'),
+  ("Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.", 'c259'),
+  ("His copper couldn't reach that far.", 'c74'),
   ("But in xAI's new row of just six racks, seven metres would reach every link.", 'c15 c23'),
   ('The trouble was that the cable Credo was offering reached only three.', 'c15'))
 p('The purple cable stretches from 3 METRES to 7 METRES and touches the last of the six cabinets, stamp WHAT XAI ASKED FOR, BY BRENNAN\'S ACCOUNT; then two purple cables of the same length on a bench: OLDER, 400G and NEW, 800G, small print UP TO 7 METRES BOTH TIMES (c220, c01); a dial turns from 400 to 800 and a plain copper wire beside it shrinks, small print FASTER TENDS TO MEAN SHORTER: BRENNAN\'S POINT, SEPTEMBER 2025 (c75). Source: Goldman Sachs conference transcripts, 10 Sep 2025 and 10 Sep 2026; Barclays conference transcript, 10 Dec 2025; Credo Form 10-K, 23 Jun 2023; Credo release, 10 Oct 2024.',
@@ -283,7 +283,7 @@ LOG_ROWS = {   # sentences that need no row of their own: the rows whose source 
  'That changed how far': 'c259 c15', 'Then the numbers came': 'c106', 'When the growth did': 'c210', "That's why we take": 'c04 c05 c26',
  'If a filing ever': 'c28', 'What swings up': 'c54 c45', '"They were using': 'c21', 'As for how safe': 'c101 c121', 'Under Brennan, Credo': 'c231',
 }
-MOVED = [('c166', 'And in general'), ('c72', 'Steve Manley'), ('c235', 'Steve Manley'), ('c256', 'Steve Manley')]   # sentences unchanged since draft 8 that now name one more row
+MOVED = []   # draft 14: none; draft 13's four moves are applied in claims.yaml
 NEW_ROWS = []   # c262 is in the ledger since 31 Dec 2026
 NOT_SAYS = {('c168', "And in general, Credo's customers aren't tied down by much.")}   # handoff 25 puts these words on c166 only
 def part(i, s):
@@ -311,7 +311,7 @@ def log(led, prev):
     return out
 
 def sources(says_rows, led):
-    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft13.yaml.', '']
+    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft14.yaml.', '']
     for t, ps in S:
         out.append(f'- **{t}**')
         for _, ss in ps:
@@ -330,19 +330,19 @@ if __name__ == '__main__':
     led = {c['id']: c for c in yaml.safe_load(open(V/'claims.yaml'))['claims'] + NEW_ROWS}
     old = {i: c.get('says') or [] for i, c in led.items()}
     script = ' '.join(s for _, ps in S for _, ss in ps for s, _ in ss)
-    prev = (V/'drafts/script_draft12.md').read_text().split('## Sources')[0]
+    prev = (V/'drafts/script_draft13.md').read_text().split('## Sources')[0]
     says = {}       # only rows a changed sentence touches: the ledger's says that are still spoken, plus the new sentences
     for i, c in led.items():
         keep = [x for x in c.get('says') or [] if x in script]
         new = [part(i, s) for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and (i, s) not in NOT_SAYS and (s not in prev or any(i == m and s.startswith(b) for m, b in MOVED))]
         keep = [x for x in keep if not any(x in n for n in new)]
         if new or len(keep) != len(c.get('says') or []): says[i] = keep + new
-    head = '''# Proposed "says" for claims.yaml, script draft 13 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
-# Only the rows that a sentence changed since draft 12 touches. Each list REPLACES that row's says. No new rows.
+    head = '''# Proposed "says" for claims.yaml, script draft 14 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a sentence changed since draft 13 touches. Each list REPLACES that row's says. No new rows.
 # Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
 '''
-    (V/'drafts/says_proposed_draft13.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
-    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 13 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
+    (V/'drafts/says_proposed_draft14.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
+    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 14 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
     n = 0
     for t, ps in S:
         body.append('## ' + t); w = 0
@@ -350,5 +350,5 @@ if __name__ == '__main__':
             sp = ' '.join(s for s, _ in ss); w += len(sp.split()); body.append(f'[{note}] {sp}')
         body.append(''); n += w; print(f'{w:5} {n:5}  {t}')
     txt = '\n'.join(body) + '\n' + sources(says, led) + '\n'
-    (V/'drafts/script_draft13.md').write_text(txt)
+    (V/'drafts/script_draft14.md').write_text(txt)
     if '--land' in sys.argv: (V/'script.md').write_text(txt)

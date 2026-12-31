@@ -1,5 +1,9 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 14 (31 Dec 2026): draft 13 with line 21 corrected to handoff 29's wording. 2 spoken sentences reworded, nothing else:
+- Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. <- c259 (research/sources/credo-2026-06-04-bofa-transcript-excerpt.txt): "we had customers that were converting their rack architecture or a row architecture from connections that were longer than 7 m"; that xAI is one of them is our reading
+- His copper couldn't reach that far. <- c74 (research/sources/credo-2025-09-10-goldman-transcript-excerpt.txt): "I think 7 m is going to be the max."
+
 Draft 13 (31 Dec 2026): draft 12 with the 16 card corrections of handoff 27 (picture notes and source lines only) and the 5 REAL findings of the round 4 cold review. 21 spoken sentences are new or reworded:
 - So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? <- c06 (research/sources/credo-2026-12-01-call-transcripts-excerpt.txt): "There are examples that we can point to, xAI being one of them, where there was a wholesale change from optics to AECs, from optics to copper."
 - This row ran on light, known in the trade as optics. <- c12 (research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt): "they came to us very frustrated because they were building an 18-rack, not very dense row that was connected with optics, laser-based optics"; c22 (research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt): "They were using all optics previously,"

@@ -1,0 +1,10 @@
+# Proposed "says" for claims.yaml, script draft 14 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a sentence changed since draft 13 touches. Each list REPLACES that row's says. No new rows.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c74:
+  - One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short
+  - In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five
+  - His copper couldn't reach that far
+  c259:
+  - Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them
