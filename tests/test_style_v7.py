@@ -45,8 +45,10 @@ for i, chk in boxes:
 J = json.loads((ROOT / 'channel/style_v7.json').read_text()); T = J['measures']
 for k, r in T.items():      # one judge a number: the rule where one exists, a band of ours only where none was found (31 Dec 2026: three review rounds on this one fault)
     ok(r['line'] in ids, f'style_v7.json {k}: {r["line"]} is no line of STYLE_V7.md')
-    ok(r['kind'] in ('rule', 'covered', 'proposal', 'count') and ('band' in r) == (r['kind'] in ('rule', 'proposal')) and bool(r['rule']) == (r['kind'] in ('rule', 'covered')), f'style_v7.json {k}: its kind, its band and its rule do not fit together')
-    ok('the words are gone' not in check.cites(r), f'style_v7.json {k}: the rule it cites no longer says that: {check.cites(r)}. Read the page, then correct the row')
+    ok(r['kind'] in ('rule', 'covered', 'proposal', 'count') and ('band' in r) == (r['kind'] == 'proposal') and bool(r.get('stated')) == (r['kind'] == 'rule') and (r['kind'] != 'covered' or r['rule']), f'style_v7.json {k}: its kind, its band and its rule do not fit together')
+    for q in [r] + r.get('stated', []): ok('the words are gone' not in check.cites(q), f'style_v7.json {k}: a page it cites no longer says that: {check.cites(q)}. Read the page, then correct the row')
+    for q in r.get('stated', []): ok(q['rule'] and q['says'] and len(q['band']) == 2, f'style_v7.json {k}: a stated value has no page, no words or no band')
+    ok(r['kind'] != 'rule' or check.live(r), f'style_v7.json {k}: every stated value is marked as not judged')
     ok(r['kind'] != 'covered' or not r['judged_by'] or T[r['judged_by']]['kind'] == 'rule', f'style_v7.json {k}: judged by a row that is no rule')
     ok(r['kind'] not in ('proposal', 'count') or r['near'], f'style_v7.json {k}: does not say what was looked for and not found')
 for d in ('film', 'plan'):
@@ -56,11 +58,26 @@ for d in ('film', 'plan'):
 for k, c in J['constants'].items():
     ok('the words are gone' not in check.cites(c) and (not hasattr(check, k) or list(check.__dict__[k]) == c['value'] if isinstance(c['value'], list) else getattr(check, k, c['value']) == c['value']), f'constant {k} differs from the table')
 ok((ROOT / 'channel/STYLE_V7_RULES.md').read_text() == check.table(J), 'channel/STYLE_V7_RULES.md is not what the tool makes now: python3 pipeline/qa/style_v7_check.py --table > channel/STYLE_V7_RULES.md')
-missed = {k for k, r in T.items() if r['kind'] == 'rule' and check.judge(r['v7'], r) != 'PASS'}
-ok(missed == {'film_minutes', 'words_a_minute', 'hook_seconds', 'chapters', 'chapter_minutes_median', 'amounts_a_chapter_median', 'scenes_over_9_s', 'scenes_under_5_s', 'scenes_not_2_or_3_pictures', 'number_cards_under_2_5_s', 'number_styles',
-              'office_passages', 'founder_quotes_without_date_and_place'}, f'the rules v7 misses changed: {missed}')
+for e in J['elsewhere']: ok('the words are gone' not in check.cites(e) and e['rule'] and e['by'], f'a rule named below the table no longer stands where it says: {e["what"]}: {check.cites(e)}')
+ok([q for r in T.values() for q in r.get('stated', []) if q.get('not_judged')] != [], 'no replaced value is kept in sight')
+missed = {k for k, r in T.items() if check.true_miss(r)}; split = {k for k, r in T.items() if r['kind'] == 'rule' and not check.true_miss(r) and check.judge(r['v7'], r) != 'PASS'}
+ok(missed == {'film_minutes', 'chapters', 'chapter_minutes_median', 'flat_run_of_sentences', 'different_first_words_pct', 'paragraphs_over_120_words', 'amounts_a_chapter_median', 'scenes_over_9_s', 'scenes_under_5_s', 'scenes_not_2_or_3_pictures',
+              'number_cards_under_2_5_s', 'number_styles', 'office_passages', 'founder_quotes_without_date_and_place', 'title_words', 'title_b_words'}, f'the rules v7 misses changed: {missed}')
+ok(split == {'words_a_minute', 'hook_seconds', 'question_by_s', 'longest_still_s'}, f'the rows where v7 meets one page and misses another changed: {split}')
+PIN = {'film_minutes': [[12, 16], [11, 17]], 'words_a_minute': [[140, 160], [150, 170]], 'hook_seconds': [[None, 30], [None, 40], [None, 45]], 'question_by_s': [[None, 30], [None, 40]], 'first_amount_by_s': [[None, 10]], 'chapters': [[3, 3], [3, 6]],
+       'chapter_minutes_median': [[2.5, 3.5]], 'sentence_words_mean': [[14, None]], 'sentences_8_to_25_words_pct': [[50, None]], 'sentences_of_30_or_more_words': [[None, 0]], 'sentence_length_variation': [[0.35, None]], 'flat_run_of_sentences': [[None, 4]],
+       'different_first_words_pct': [[60, None]], 'short_last_sentences_pct': [[None, 59.9]], 'paragraphs_over_120_words': [[None, 0]], 'amounts_a_chapter_median': [[None, 3]], 'paragraphs_with_a_quote': [[6, None]], 'words_before_the_first_quote': [[None, 320]],
+       'words_without_a_quote_max': [[None, 900]], 'pictures_a_minute': [[15, None]], 'pictures_a_paragraph': [[3, None], [4, None], [8, None]], 'scene_seconds_median': [[5, 9]], 'scenes_over_9_s': [[None, 0]], 'scenes_under_5_s': [[None, 0]], 'pictures_a_scene': [[2, 3]],
+       'scenes_not_2_or_3_pictures': [[None, 0]], 'uses_of_one_picture_max': [[None, 1], [None, 2], [None, 3]], 'opening_changes_a_minute': [[25, None]], 'opening_longest_still_s': [[None, 4]], 'changes_a_minute': [[30, None], [15, None], [26, None]],
+       'longest_still_s': [[None, 5], [None, 4], [None, 8]], 'hold_median_s': [[3, 4], [2, 4]], 'hold_average_s': [[None, 4]], 'hold_shortest_s': [[1.5, None], [2.5, None]], 'photo_hold_longest_s': [[None, 6]], 'graphic_hold_longest_s': [[None, 12]],
+       'number_pictures_under_2_5_s': [[None, 0]], 'number_cards_under_2_5_s': [[None, 0]], 'number_styles': [[6, None]], 'office_passages': [[None, 2]], 'shots_labelled_pct': [[100, None]], 'hard_cuts_a_minute': [[None, 6]], 'pictures_without_text': [[None, 0]],
+       'scenes_without_a_headline': [[None, 0]], 'cards_a_minute': [[15, None]], 'card_words_max': [[None, 30]], 'quote_cards': [[6, None]], 'founder_quotes_without_date_and_place': [[None, 0]], 'figure_scenes_without_a_source': [[None, 0]],
+       'end_tail_s': [[8, 20], [5, 20], [15, 20]], 'thumbnail_words': [[2, 4], [None, 5], [None, 3]], 'thumbnail_b_words': [[2, 4], [None, 5], [None, 3]], 'title_characters': [[None, 60], [None, 40], [None, 100]], 'title_b_characters': [[None, 60], [None, 40], [None, 100]],
+       'title_words': [[8, 12]], 'title_b_words': [[8, 12]], 'title_capital_words': [[None, 1], [None, 2]], 'title_b_capital_words': [[None, 1], [None, 2]]}      # a band loosened in the json is caught here: change both only after reading the page
+for k, r in T.items():
+    if r['kind'] == 'rule': ok([q['band'] for q in r['stated']] == PIN.get(re.sub('^(film|plan)_(?=.*hold)', '', k)), f'style_v7.json {k}: a value differs from the one read on the page: {[q["band"] for q in r["stated"]]}')
 misses = spec[spec.index('## Where v7 does not meet our own rules'):spec.index('## Albert decides')]
-for word in ('41 of the 123 scenes', '10 more scenes', '19 of the 123', '22 of the 31', '37.6 s', '162 words a minute', '7, of 2.0 minutes', '4 spoken amounts', '17.4 minutes', '3 office passages', 'no date or setting', '3 styles used'):
+for word in ('41 of the 123 scenes', '10 more scenes', '19 of the 123', '22 of the 31', '37.6 s', '162 words a minute', '7, of 2.0 minutes', '146 words', '6 sentences in a row', '6 and 7 words', 'Where our own pages disagree', '4 spoken amounts', '17.4 minutes', '3 office passages', 'no date or setting', '3 styles used'):
     ok(word in misses, f'STYLE_V7.md does not list a rule v7 misses: {word}')
 ok(all(r['v7'] is not None and check.judge(r['v7'], r) == 'PASS' for r in T.values() if r['kind'] == 'proposal'), 'v7 is outside a band drawn around it')
 for k in ('words', 'words_a_minute', 'hook_words', 'pictures', 'pictures_a_minute', 'pictures_a_paragraph', 'scenes', 'scenes_a_minute', 'scene_seconds_median', 'pictures_a_scene', 'portraits', 'film_hold_median_s',
@@ -68,7 +85,7 @@ for k in ('words', 'words_a_minute', 'hook_words', 'pictures', 'pictures_a_minut
     v = T[k]['v7']; row = next(w for i, w in lines if i == T[k]['line']).replace(',', '')
     ok(any(re.search(rf'(?<![\d.]){re.escape(s)}(?![\d]|\.\d)', row) for s in {str(v), f'{v:g}', f'{v:.0f}'}) or k == 'office_passages' and 'Three' in row, f'STYLE_V7.md {T[k]["line"]} does not give the measured {k}: {v}')
 for i, chk in boxes:
-    if 'style_v7_check' in chk: ok(any(r['line'] == i and 'band' in r for r in T.values()), f'checklist {i} names style_v7_check, which measures nothing for it')
+    if 'style_v7_check' in chk: ok(any(r['line'] == i and r['kind'] in ('rule', 'proposal') for r in T.values()), f'checklist {i} names style_v7_check, which measures nothing for it')
 
 # ---- the look-up: a list goes to its own agent and stage only, and comes first
 reg = rules_kb.Registry(ROOT); heads = re.findall(r'^### ([a-z-]+) at ([a-z-]+)$', lists, re.M)
@@ -97,13 +114,13 @@ with contextlib.redirect_stdout(b): rules_kb.main(['find', 'quote card over a sc
 ok('EXAMPLE quote' in b.getvalue(), '`rules.py find` prints no example')
 with tempfile.TemporaryDirectory() as d: ok(style.find('quote', pathlib.Path(d)) == [], 'a repo with no example file is not an empty answer')
 
-# ---- the five questions to Albert: each says what the rule is today and where it stands (31 Dec 2026: two did not, and a review round went on it)
+# ---- the six questions to Albert: each says what the rule is today and where it stands (31 Dec 2026: two did not, and a review round went on it)
 for a in re.split(r'\n(?=- id: )', (ROOT / 'ops/asks.yaml').read_text()):
     if not re.match(r'- id: "style-v7-', a) or 'status: "open"' not in a: continue
-    cited = re.findall(r'(channel/[A-Z_a-z0-9]+\.md):(\d+)', a)
+    cited = re.findall(r'((?:channel|content/_template|pipeline/qa)/[A-Z_a-z0-9]+\.(?:md|py)):(\d+)', a)
     ok(re.search(r'ask: "[^"]*\btoday\b', a, re.I) and cited or 'STYLE_V7_RULES.md' in a, f'{a[7:40]}: does not say today\'s rule with its page and line, or point to the table that shows there is none')
     ok(not re.search(r'no rule (?:sets|of ours)?', a, re.I) or 'STYLE_V7_RULES.md' in a, f'{a[7:40]}: says there is no rule and does not point to the table')
-    for f, n in cited: ok(int(n) <= len((ROOT / f).read_text().splitlines()), f'{f}:{n} is not a line')
+    for f, n in cited: ok(f'{f}:{n}' in (ROOT / 'channel/STYLE_V7_RULES.md').read_text() or f in ('channel/POLICY.md', 'channel/RULES.md') and int(n) <= len((ROOT / f).read_text().splitlines()), f'{a[7:40]} cites {f}:{n}, which the table does not')
 
 # ---- the check, on a small film
 def film(d, n=10, seconds=4.0, **pic):
@@ -121,7 +138,7 @@ with tempfile.TemporaryDirectory() as d:
     ok(code == 0 and 'NOT MEASURED' in out and re.search(r'^FAIL +Kinds of graphic', out, re.M), f'a difference must be printed, and never exit 1: {code}\n{out[-400:]}')
     ok('Hard cuts' not in out, 'film-only rows are printed without the built pages')
     ok(check.measure(film(d, seconds=9.0))['plan_photo_hold_longest_s'] == 9.0 and re.search(r'^FAIL +Longest hold of a photograph', run(d)[1], re.M), 'a 9 s photograph is not a FAIL')
-    ok(check.measure(film(d, file='same.jpg'))['pictures_used_twice'] == 19 and re.search(r'^FAIL +Pictures used twice', run(d)[1], re.M), 'a repeated picture is not a FAIL')
+    ok(check.measure(film(d, file='same.jpg'))['pictures_used_twice'] == 19 and re.search(r'^FAIL +Times one picture is used', run(d)[1], re.M), 'a repeated picture is not a FAIL')
     film(d, seconds=1.0, text=dict(type='figure', words='$5 billion'))      # the built pages, on the film's own clock, and pages of another film
     beats = [dict(t0=i * 4.0, dur=4.0, add=[dict(k='bgm', img='x', tr='cut' if i in (0, 5) else 'dis', soft=int(i == 3)), dict(k='tag', t='x', t0=i * 4.0, t1=i * 4.0 + (1.5 if i == 1 else 3.0))]) for i in range(20)]
     w = pathlib.Path(d) / 'work'; w.mkdir()
@@ -142,6 +159,11 @@ with tempfile.TemporaryDirectory() as d:
     ok(run(d)[0] == 2, 'a video with no scene plan must exit 2, never pass')
 for v, row, want in ((5, dict(band=[3, 6]), 'PASS'), (7, dict(band=[3, 6], limit=[None, 8]), 'WARN'), (9, dict(band=[3, 6], limit=[None, 8]), 'FAIL'), (None, dict(band=[3, 6]), 'NOT MEASURED'), (0, dict(band=[1, None], limit=[1, None]), 'FAIL')):
     ok(check.judge(v, row) == want, f'judge({v}, {row}) is not {want}')
+
+two = dict(kind='rule', v7=7, stated=[dict(says='about 5', band=[4, 6], about=True), dict(says='6 to 8', band=[6, 8]), dict(says='old', band=[1, 2], not_judged='replaced')])
+for v, want in ((6, 'PASS'), (7, 'WARN'), (5, 'WARN'), (9, 'FAIL'), (None, 'NOT MEASURED')): ok(check.judge(v, two) == want, f'two pages: judge({v}) is not {want}')
+ok(not check.true_miss(two) and check.true_miss(dict(two, v7=9)) and check.disagree(two), 'a rule is missed only when every stated value is missed')
+ok(check.judge(17, T['film_minutes'], 'B') == 'PASS' and check.judge(17, T['film_minutes'], 'A') == 'WARN' and check.judge(18, T['film_minutes']) == 'FAIL', 'the length of a founder film is not read from its own blueprint')
 
 for f in fails: print('FAIL', f)
 print(f'test_style_v7: {len(fails)} failures'); sys.exit(1 if fails else 0)

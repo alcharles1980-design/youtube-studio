@@ -26,8 +26,8 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 - [ ] RULE v7.7 -> the money story hangs on the founder; STORY_STANDARD point 4 (no check)
 - [ ] RULE v7.6 -> 6 founder-quote paragraphs, the first within 320 words; STORY_STANDARD (story_check)
 - [ ] RULE v7.10 -> each chapter opens with a bridge; SCRIPT_FLAWS M19 (no check)
-- [ ] RULE v7.3 -> the hook fits in 30 seconds; STRUCTURE spine. v7 took 37.6 (style_v7_check)
-- [ ] RULE v7.4 -> three chapters of about 3 minutes, a starting point; STRUCTURE spine. v7 has 7 of 2 minutes (style_v7_check)
+- [ ] RULE v7.3 -> the hook fits in 30 seconds; RULES R2. The outline sheet allows 40, RULES wins. v7 took 37.6 (style_v7_check)
+- [ ] RULE v7.4 -> three chapters of about 3 minutes; STRUCTURE spine. The outline sheet says 3 to 6. v7 has 7 of 2 minutes (style_v7_check)
 - [ ] RULE v7.9 -> three spoken figures a chapter; AGENT_STANDARDS story row. v7 has about 4 (style_v7_check)
 - FACT v7.3 -> v7 measured: hook of 99 words: the figure, what it exceeds, the first failure, the question (style_v7_check)
 - FACT v7.4 -> v7 measured: promise, 7 chapters of 320 words in the middle, payoff, close (style_v7_check)
@@ -37,9 +37,10 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 ### scriptwriter at script
 - [ ] RULE v7.8 -> say who, when and where around each quote; STORY_STANDARD point 2 (no check)
 - [ ] RULE v7.9 -> each figure is followed by what it means; RULES R16 (no check)
-- [ ] RULE v7.2 -> about 150 words a minute; STRUCTURE spine, BENCHMARK numbers table. v7 has 162 (style_v7_check)
+- [ ] RULE v7.2 -> about 150 words a minute; STRUCTURE spine. The outline sheet says 150 to 170: our pages disagree. v7 has 162 (style_v7_check)
 - [ ] RULE v7.1 -> 12 to 16 minutes, or the blueprint's range; CHECKLIST Body. v7 runs 17.4 (style_v7_check)
-- [ ] RULE v7.5 -> most sentences 8 to 25 words; SCRIPT_FLAWS F14 (style_v7_check)
+- [ ] RULE v7.5 -> most sentences 8 to 25 words, the average 14 or more; SCRIPT_FLAWS F12, F14. v7: 14.5 (style_v7_check)
+- [ ] RULE v7.5 -> no five sentences in a row of one length, 60% different first words; SCRIPT_FLAWS F14. v7 misses both (ai_tells, style_v7_check)
 - FACT v7.2 -> v7 measured: 2,804 words, 162 a minute (style_v7_check)
 - FACT v7.3 -> v7 measured: 99 words in the hook (style_v7_check)
 - FACT v7.9 -> v7 measured: a figure in 34% of sentences, 4 in one sentence at most (style_v7_check)
@@ -83,8 +84,8 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 
 ### render-engineer at opening
 - [ ] RULE v7.70 -> 25 or more visible changes a minute, no still stretch over 4 s; RULES R1 (pace_check)
-- [ ] RULE v7.71 -> the big number made concrete by 0:10; RULES R2 (no check)
-- [ ] RULE v7.73 -> the question said out loud by 0:30; RULES R2. v7 starts it at 0:30.2 (no check)
+- [ ] RULE v7.71 -> the big number made concrete by 0:10; RULES R2 (style_v7_check)
+- [ ] RULE v7.73 -> the question said out loud by 0:30; RULES R2. v7 starts it at 0:30.2 (style_v7_check)
 - [ ] RULE v7.74 -> a picture with a figure holds about 2.5 s; SCRIPT_FLAWS P27 (opening_check)
 - FACT v7.70 -> v7 measured: 32 changes and 20 new pictures a minute in the first 45 s (style_v7_check)
 - FACT v7.74 -> v7 measured: dissolves only in the hook (no check)
@@ -101,6 +102,7 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 ### packager at package
 - [ ] RULE v7.82 -> 2 to 4 words with the founder's name on both thumbnails; PACKAGING section 2 (package_check)
 - [ ] RULE v7.80 -> thumbnails match the film's own images and style; PACKAGING section 2, Albert, 30 Dec 2026 (no check)
+- [ ] RULE v7.84 -> a title of about 10 words; CHECKLIST Title. v7 has 6 and 7 (style_v7_check)
 - [ ] RULE v7.85 -> 3 hashtags, 8 to 15 tags, the fixed lines; PACKAGING sections 3 to 5 (package_check)
 - FACT v7.80 -> v7 measured: one real scene of the film, close, in its own light (no check)
 - FACT v7.81 -> v7 measured: the founder finely painted on the right, over half the width, looking to the words (no check)

@@ -11,8 +11,9 @@
 
 Reads visuals/SCENES.yaml, visuals/shots.json (or the plan's own `shot:`), voice/lines.json, voice/hook_durs.json and metadata.json; it writes nothing.
 channel/style_v7.json is the one place the numbers live. Where a rule exists the row is judged by that rule and nothing else, so v7 itself can miss it; a band
-of ours stands only where no rule was found (PROPOSAL, NOT IN FORCE). PASS = as the rule says, WARN = outside an "about" or advice rule or near a proposal's band,
-FAIL = outside. No data prints NOT MEASURED, never PASS."""
+of ours stands only where no rule was found (PROPOSAL, NOT IN FORCE). A row holds every value our pages state for it (channel, templates, agent cards, skills, prompts,
+numbers in code). PASS = meets them all; WARN = meets some and misses others, because our pages disagree, or misses only "about" or advice values; FAIL = misses every
+one. A value another page has replaced is shown, not judged. No data prints NOT MEASURED, never PASS."""
 import collections, json, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -71,11 +72,26 @@ def script_numbers(video, minutes):
         seen += n_words(t)
     figs = [len(re.findall(r'\d[\d,.]*', x['text'])) for x in L]; said = collections.Counter(); size = [n_words(x['text']) for x in L]
     for x in L: said[x['sec']] += len(AMOUNT.findall(x['text']))
-    f = video / 'voice/hook_durs.json'; hook = sum(json.loads(f.read_text())['durs']) if f.is_file() else by.get('Hook', 0) / (total / minutes) * 60 if minutes and total else None
+    f = video / 'voice/hook_durs.json'; durs = json.loads(f.read_text())['durs'] if f.is_file() else None; opening = [x for x in L if x['sec'] == 'Hook']; at = {}
+    if not durs or len(durs) != len(opening): durs = [n_words(x['text']) / (total / minutes) * 60 for x in opening] if minutes and total else []      # no recorded hook: an estimate from the words
+    hook = sum(durs) if durs else None
+    for i, x in enumerate(opening[:len(durs)]):      # seconds until the first spoken amount, and until the last question of the hook, have been said
+        if AMOUNT.search(x['text']): at.setdefault('amount', sum(durs[:i + 1]))
+        if x['text'].rstrip().endswith('?'): at['question'] = sum(durs[:i + 1])
+    long = [len(x['text'].split()) for x in L]; firsts = [x['text'].split()[0].lower().strip('",') for x in L if x['text'].split()]; run = flat = 1      # as ai_tells.py counts them
+    for a, b in zip(long, long[1:]): run = run + 1 if abs(a - b) <= 3 else 1; flat = max(flat, run)
+    several = [t for t in paras.values() if len(t) > 1]; gap, seen_q, count = 0, 0, 0
+    for p in sorted(paras):
+        if p in quotes: gap = max(gap, count - seen_q); seen_q = count
+        count += n_words(' '.join(paras[p]))
+    gap = max(gap, count - seen_q)
     return {'words': total, 'words_a_minute': r(total / minutes) if minutes else None, 'hook_words': by.get('Hook'), 'chapters': len(chapters),
             'chapter_words_median': r(statistics.median(by[c] for c in chapters)) if chapters else None, 'chapter_words_max': max((by[c] for c in chapters), default=None),
             'chapter_minutes_median': r(statistics.median(by[c] for c in chapters) / (total / minutes)) if chapters and minutes else None, 'hook_seconds': r(hook),
             'amounts_a_chapter_median': r(statistics.median(said[c] for c in chapters)) if chapters else None, 'sentences_8_to_25_words_pct': share(sum(8 <= w <= 25 for w in size), len(size)),
+            'sentence_words_mean': r(statistics.mean(long)), 'sentence_length_variation': r(statistics.pstdev(long) / statistics.mean(long), 2), 'flat_run_of_sentences': flat,
+            'different_first_words_pct': share(len(set(firsts)), len(firsts)), 'sentences_of_30_or_more_words': sum(w >= 30 for w in long), 'paragraphs_over_120_words': sum(len(' '.join(t).split()) > 120 for t in paras.values()),
+            'short_last_sentences_pct': share(sum(len(t[-1].split()) <= 4 for t in several), len(several)), 'words_without_a_quote_max': gap, 'first_amount_by_s': r(at.get('amount')), 'question_by_s': r(at.get('question')),
             'sentence_words_median': r(statistics.median(n_words(x['text']) for x in L)), 'paragraphs_with_a_quote': len(quotes),
             'words_before_the_first_quote': first, 'sentences_with_a_figure_pct': share(sum(1 for n in figs if n), len(figs)), 'figures_in_a_sentence_max': max(figs)}
 
@@ -105,7 +121,7 @@ def measure(video, work=None, pace=None, opening=None):
     m.update(pictures=n, pictures_a_minute=r(n / minutes), pictures_a_paragraph=r(n / paragraphs), scenes=len(S), scenes_a_minute=r(len(S) / minutes),
              scene_seconds_median=r(statistics.median(of_scene.values())),
              scenes_over_9_s=sum(x > SCENE_S[1] + .05 for x in of_scene.values()), scenes_under_5_s=sum(x < SCENE_S[0] - .05 for x in of_scene.values()), scenes_not_2_or_3_pictures=sum(len(s['pictures']) not in (2, 3) for s in S),
-             pictures_a_scene=r(n / len(S)), pictures_used_twice=len(files) - len(set(files)))
+             pictures_a_scene=r(n / len(S)), pictures_used_twice=len(files) - len(set(files)), uses_of_one_picture_max=max(collections.Counter(files).values()))
     at = open_n = 0.0
     for x in D:
         if at < OPENING_S: open_n += 1
@@ -160,7 +176,8 @@ def measure(video, work=None, pace=None, opening=None):
         if name: m['founder_quotes_without_date_and_place'] = sum(text(p).get('type') == 'quote' and not all(text(p).get(k) for k in ('who', 'when', 'where'))
                                                                  and (str(text(p).get('who') or '') + ' ' + str(text(p)['words']).split('"')[0]).lower().find(name.lower()) >= 0 for _, p in P)
         for k, name in (('thumbnail_text', 'thumbnail_words'), ('thumbnail_b_text', 'thumbnail_b_words')): m[name] = n_words(M[k]) if M.get(k) else None
-        for k, name in (('title', 'title_characters'), ('title_b', 'title_b_characters')): m[name] = len(M[k]) if M.get(k) else None
+        for k, name in (('title', 'title'), ('title_b', 'title_b')):
+            t = M.get(k); m[name + '_characters'] = len(t) if t else None; m[name + '_words'] = n_words(t) if t else None; m[name + '_capital_words'] = sum(len(w) > 2 and w.isupper() for w in t.split()) if t else None
     return m
 
 
@@ -172,11 +189,31 @@ def graphic_kind(p):
     return g.get('design')
 
 
-def judge(value, row):
-    """band [low, high]: PASS inside it; limit [low, high]: FAIL outside it; None = no bound on that side."""
+def video_type(video):
+    """the story type of the video (A company, B founder, C disaster, M markets, E economy): some of our pages give each its own length."""
+    try: return str((json.loads((pathlib.Path(video) / 'metadata.json').read_text()).get('structure') or {}).get('type') or 'A')
+    except (OSError, ValueError, AttributeError): return 'A'
+
+
+def outside(value, b): return (b[0] is not None and value < b[0]) or (b[1] is not None and value > b[1])
+def band_of(q, kind='A'): return q.get('by_type', {}).get(kind, q['band'])
+def live(row): return [q for q in row['stated'] if not q.get('not_judged')]
+
+
+def judge(value, row, kind='A'):
+    """a rule row: against every value our pages state. A proposal: band = PASS, beyond limit = FAIL. None = no bound on that side."""
     if value is None: return 'NOT MEASURED'
-    out = lambda b: (b[0] is not None and value < b[0]) or (b[1] is not None and value > b[1])
-    return 'FAIL' if row.get('limit') and out(row['limit']) else 'WARN' if out(row['band']) else 'PASS'
+    if 'stated' not in row: return 'FAIL' if row.get('limit') and outside(value, row['limit']) else 'WARN' if outside(value, row['band']) else 'PASS'
+    missed = [q for q in live(row) if outside(value, band_of(q, kind))]
+    if not missed: return 'PASS'
+    return 'WARN' if len(missed) < len(live(row)) or all(q.get('about') for q in missed) else 'FAIL'
+
+
+def disagree(row): return len(row.get('stated', [])) > 1 and not row.get('side_by_side')      # our own pages give more than one value for one thing
+
+
+def true_miss(row, kind='A'):      # v7 is outside every value any page states and none has replaced
+    return row['kind'] == 'rule' and row['v7'] is not None and all(outside(row['v7'], band_of(q, kind)) for q in live(row))
 
 
 def cites(row):
@@ -188,48 +225,75 @@ def cites(row):
     return ', '.join(dict.fromkeys(out))
 
 
+def bounds(b):
+    a, z = b; return 'none' if b == [None, 0] else f'{a} or more' if z is None else f'{z} or fewer' if a is None else f'{a} to {z}' if a != z else str(a)
+
+
+def stated(row, value=None, kind='A', pages=True):
+    """every value our pages state, each with what counts as meeting it, its pages, and whether this value meets it."""
+    out = []
+    for n, q in enumerate(row['stated']):
+        mark = f' ({q["not_judged"]}, not judged)' if q.get('not_judged') else '' if value is None else f' ({"misses" if outside(value, band_of(q, kind)) else "meets"} it)'
+        out.append((f'({chr(97 + n)}) ' if len(row['stated']) > 1 else '') + f'{q["says"]} [counted as {bounds(band_of(q, kind))}]{mark}' + (f': {cites(q)}' if pages else ''))
+    return '; '.join(out) + (f'. {"OUR PAGES DISAGREE. " if disagree(row) else ""}{row.get("note", "")}'.rstrip() if disagree(row) or row.get('note') else '')
+
+
 FILM_ONLY = ('hard_cuts_a_minute', 'cross_dissolve_pct', 'number_cards_under_2_5_s', 'number_pictures_under_2_5_s')      # need --work
 ASKED = ('changes_a_minute', 'longest_still_s', 'opening_changes_a_minute', 'opening_longest_still_s')      # need --pace or --opening
 
 
-def compare(m, targets):
+def compare(m, targets, kind='A'):
     """-> [(verdict, measure, this video, v7, the row)]: the judged rows only (rule and proposal). Rows that need the film are left out when it was not given."""
     skip = 'film_' if any(k.startswith('plan_') for k in m) else 'plan_'; rows = []
     for k, row in targets['measures'].items():
-        if 'band' not in row or k.startswith(skip + 'hold') or k.startswith((skip + 'photo', skip + 'graphic')) or (skip == 'film_' and k in FILM_ONLY) or (k in ASKED and k not in m): continue
-        rows.append((judge(m.get(k), row), k, m.get(k), row['v7'], row))
+        if row['kind'] not in ('rule', 'proposal') or k.startswith(skip + 'hold') or k.startswith((skip + 'photo', skip + 'graphic')) or (skip == 'film_' and k in FILM_ONLY) or (k in ASKED and k not in m): continue
+        rows.append((judge(m.get(k), row, kind), k, m.get(k), row['v7'], row))
     return rows
 
 
-def bounds(row):
-    a, b = row['band']; return f'{a} or more' if b is None else f'{b} or fewer' if a is None else f'{a} to {b}' if a != b else str(a)
-
-
 def table(targets):
-    """The page channel/STYLE_V7_RULES.md: every number of the json and of this file, the rule that covers it, and whether v7 meets it."""
-    M = targets['measures']; out = []; say = {'PASS': 'yes', 'WARN': 'no, near', 'FAIL': 'NO'}
+    """The page channel/STYLE_V7_RULES.md: every number of the json and of this file, every value our pages state for it, and whether v7 meets it."""
+    M = targets['measures']; out = []; clock = lambda k: ' (film)' if k.startswith('film_') else ' (plan)' if k.startswith('plan_') else ''; clash, missed = [], []
     for n, (k, row) in enumerate(M.items(), 1):
-        c = cites(row); kind = row['kind']; clock = ' (film)' if k.startswith('film_') else ' (plan)' if k.startswith('plan_') else ''
-        by = row.get('judged_by'); note = f"; judged by \"{M[by]['what']}\"" if by else ''
-        rule = {'rule': row.get('says', ''), 'covered': row.get('says', '') + note}.get(kind, 'none found' + (f": {row['near']}" if row.get('near') else ''))
-        if kind == 'proposal': rule += f'. Our band, PROPOSAL, NOT IN FORCE: {bounds(row)}'
-        if kind == 'count': rule = 'a count, not judged: ' + row['near']
-        meets = say[judge(row['v7'], row)] if kind == 'rule' else '-'
-        out.append(f"| {n} | {row['what']}{clock} | {c or '-'} | {rule} | {row['v7']} | {meets} |")
-    for k, c in targets['constants'].items(): n += 1; out.append(f"| {n} | In the check itself, {k}: {c['what']} | {cites(c) or '-'} | {c['says'] or 'none: a setting of the tool'} | uses {c['value']} | - |")
+        kind = row['kind']; by = row.get('judged_by'); meets = '-'
+        if kind == 'rule':
+            v = judge(row['v7'], row); some = len(live(row)) > 1 and v != 'PASS' and not true_miss(row); rule = stated(row, row['v7'] if len(row['stated']) > 1 else None)
+            meets = 'yes' if v == 'PASS' else 'some: our pages disagree' if some else 'NO' if v == 'FAIL' else 'NO ("about" or advice)'
+            if disagree(row): clash.append(f"{n} {row['what']}" + (': v7 meets them all' if v == 'PASS' else ': v7 misses every value' if true_miss(row) else ': v7 meets one and misses another'))
+            if true_miss(row): missed.append(f"{n} {row['what']}: {row['v7']}")
+        elif kind == 'covered': rule = row['says'] + (f"; judged by \"{M[by]['what']}\"" if by else '') + f': {cites(row)}'
+        elif kind == 'proposal': rule = f"none found: {row['near']}. Our band, PROPOSAL, NOT IN FORCE: {bounds(row['band'])}" + (f' ({cites(row)})' if row['rule'] else '')
+        else: rule = 'a count, not judged: ' + row['near'] + (f' ({cites(row)})' if row['rule'] else '')
+        out.append(f"| {n} | {row['what']}{clock(k)} | {rule} | {row['v7']} | {meets} |")
+    for k, c in targets['constants'].items(): n += 1; out.append(f"| {n} | In the check itself, {k}: {c['what']} | {c['says'] + ': ' + cites(c) if c['rule'] else 'none: a setting of the tool'} | uses {c['value']} | - |")
     kinds = collections.Counter(r['kind'] for r in M.values()); kc = sum(bool(c['rule']) for c in targets['constants'].values())
-    head = f"""# Every number of the v7 style and the rule that covers it (31 Dec 2026)
+    head = f"""# Every number of the v7 style and every rule that covers it (31 Dec 2026)
 
 Made by `python3 pipeline/qa/style_v7_check.py --table` from `channel/style_v7.json`; do not edit by hand. The page that explains the style: `channel/STYLE_V7.md`.
 **Where a rule exists, it is the only judge; v7 may miss it and the rule stays.** A band of ours appears only where no rule was found, and it is not in force.
-Read end to end for this table, besides the look-up: RULES, SCRIPT_FLAWS, QUALITY_STANDARD, STORY_STANDARD, BENCHMARK, STYLE, PACKAGING, CHECKLIST, STRUCTURE, FIRST_CUT, voice and the company blueprint. Line numbers are looked up when the page is made.
+Searched for each row, by words and by numbers: every page in `channel/` and its blueprints, `content/_template/`, the agent cards, the skills, the review prompts and the limits written in the code of `pipeline/qa` and `scripts`. Line numbers are looked up when the page is made.
+"Counted as" is how the check reads the words. Where two pages give different values both stand here: v7 misses a rule only when it misses every value still in force. No winner is picked unless a page says which one wins.
 
 {n} rows: {kinds['rule'] + kinds['covered'] + kc} covered by an existing rule ({kinds['rule']} judged by it, {kinds['covered']} judged in another row, {kc} settings of the check), {kinds['proposal']} with no rule (our proposals), {kinds['count'] + len(targets['constants']) - kc} counts and tool settings.
 
-| # | What is measured | Rule, page and line | What the rule says | v7 | Meets it |
-|---|---|---|---|---|---|
+## Rules v7 misses ({len(missed)})
+{chr(10).join('- ' + x for x in missed)}
+
+## Rows where our own pages disagree ({len(clash)})
+{chr(10).join('- ' + x for x in clash)}
+
+## Every row
+| # | What is measured | What our pages say, and where | v7 | Meets it |
+|---|---|---|---|---|
 """
-    return head + '\n'.join(out) + '\n'
+    tail = """
+
+## Rules with a number that this check does not measure
+Named here so that nobody reads their absence as "no rule". The last column says what does look at them.
+| Rule | What it says, and where | Looked at by |
+|---|---|---|
+""" + '\n'.join(f"| {e['what']} | {e['says']}: {cites(e)} | {e['by']} |" for e in targets['elsewhere'])
+    return head + '\n'.join(out) + tail + '\n'
 
 
 def main(argv=None):
@@ -246,14 +310,14 @@ def main(argv=None):
     try: m = measure(a[0], work, pace, opening); T = None if numbers else json.loads(TARGETS.read_text())
     except (ValueError, OSError, KeyError, TypeError) as e: print(f'STYLE v7: cannot measure {a[0]}: {e!r}'); return 2
     if numbers: print(json.dumps(m, indent=1)); return 0
-    rows = compare(m, T); c = collections.Counter(x[0] for x in rows)
+    kind = video_type(a[0]); rows = compare(m, T, kind)
     print(f'STYLE v7 (a report, not a gate; it stops nothing): {pathlib.Path(a[0]).resolve().name}, times from the {"built pages" if work else "plan"}')
-    for kind, title in (('rule', 'Existing rules, in force:'), ('proposal', 'No rule found; our bands, PROPOSALS, NOT IN FORCE, awaiting Albert:')):
+    for group, title in (('rule', 'Existing rules, in force:'), ('proposal', 'No rule found; our bands, PROPOSALS, NOT IN FORCE, awaiting Albert:')):
         print(title)
         for v, k, x, v7, row in rows:
-            if row['kind'] != kind: continue
-            print(f'{v:<13}{row["what"]}: {"-" if x is None else x} | ' + (f'rule: {row["says"]} ({cites(row)})' if kind == 'rule' else f'band: {bounds(row)}') + f' | v7 {v7} | STYLE_V7.md {row["line"]}')
-    by = lambda kind: ', '.join(f'{sum(1 for x in rows if x[0] == v and x[4]["kind"] == kind)} {v}' for v in ('PASS', 'WARN', 'FAIL', 'NOT MEASURED'))
+            if row['kind'] != group: continue
+            print(f'{v:<13}{row["what"]}: {"-" if x is None else x} | ' + (f'rule: {stated(row, x if len(row["stated"]) > 1 else None, kind)}' if group == 'rule' else f'band: {bounds(row["band"])}') + f' | v7 {v7} | STYLE_V7.md {row["line"]}')
+    by = lambda group: ', '.join(f'{sum(1 for x in rows if x[0] == v and x[4]["kind"] == group)} {v}' for v in ('PASS', 'WARN', 'FAIL', 'NOT MEASURED'))
     print(f'STYLE v7: rules {by("rule")}; proposals {by("proposal")}'); return 0
 
 

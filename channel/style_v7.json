@@ -1,5 +1,5 @@
 {
- "note": "SpaceX v7 in numbers, read by pipeline/qa/style_v7_check.py (a report, not a gate). v7 = measured 31 Dec 2026 on the finished film's own times. kind: rule = an existing rule covers it and is the only judge (page + words; the line is looked up when printed); covered = the same rule, judged in the row named in judged_by; proposal = no rule found after reading the rule pages end to end, a band of ours, NOT IN FORCE, awaiting Albert; count = a total, not judged. band = PASS, beyond limit = FAIL, between them WARN. The table for people: channel/STYLE_V7_RULES.md (made from this file: style_v7_check.py --table).",
+ "note": "SpaceX v7 in numbers, read by pipeline/qa/style_v7_check.py (a report, not a gate). v7 = measured 31 Dec 2026 on the finished film's own times. kind: rule = our pages state it; `stated` holds EVERY value they give, each with its band and its pages (page + words; the line is looked up when printed); about = the page says about, or only advises; not_judged = another page replaced it, with the reason; by_type = the value for that story type; side_by_side = the values hold together, no disagreement. v7 or a new film misses a rule only when it misses every judged value. covered = the same rule, judged in the row named in judged_by. proposal = no rule found in any page, card, skill, prompt or tool; a band of ours, NOT IN FORCE, awaiting Albert (band = PASS, beyond limit = FAIL, between them WARN). count = a total, not judged. elsewhere = rules with a number this check does not measure. The table for people: channel/STYLE_V7_RULES.md (made from this file: style_v7_check.py --table).",
  "film": "content/2026-12-17-spacex-filings-story (v7, commit 42e1c909; branch video/spacex-v7-prep)",
  "constants": {
   "OPENING_S": {
@@ -7,10 +7,7 @@
    "what": "The opening, seconds",
    "says": "the first 45 seconds",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "25 changes a minute in the first 45 seconds"
-    }
+    {"page": "channel/RULES.md", "words": "25 changes a minute in the first 45 seconds"}
    ]
   },
   "SCENE_S": {
@@ -18,10 +15,7 @@
    "what": "A scene of one thought, seconds",
    "says": "5 to 9",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "scenes of one thought, 5 to 9 s"
-    }
+    {"page": "channel/RULES.md", "words": "scenes of one thought, 5 to 9 s"}
    ]
   },
   "CARD_S": {
@@ -29,10 +23,7 @@
    "what": "Shortest time for a figure, seconds",
    "says": "about 2.5, less the two frames a card leaves before its picture",
    "rule": [
-    {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "any card with a number on screen under ~2.5 s"
-    }
+    {"page": "channel/SCRIPT_FLAWS.md", "words": "any card with a number on screen under ~2.5 s"}
    ]
   },
   "LABELLED": {
@@ -47,19 +38,45 @@
    "kind": "rule",
    "line": "v7.1",
    "what": "Length of the film, minutes",
-   "says": "12 to 16 (his saved decision of 12 Dec 2026); other pages say 11 to 17; open question to him",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/CHECKLIST.md",
-     "words": "Long videos 12-16 minutes"
+     "says": "12 to 16 for a company story; founders 12 to 18, markets 9 to 16, economy 12 to 15",
+     "band": [12, 16],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "Long videos 12-16 minutes"},
+      {"page": "channel/STRUCTURE.md", "words": "The spine of every long video (12-16 min"},
+      {"page": "channel/voice.md", "words": "Long videos: 12-16 minutes"},
+      {"page": "channel/blueprints/1-company-stories.md", "words": "**Length:** 12-16 min"},
+      {"page": "channel/blueprints/README.md", "words": "| 1 | Company stories | main pillar | 12-16 min"},
+      {"page": "channel/blueprints/2-famous-investors.md", "words": "**Length:** 12-18 min"},
+      {"page": "channel/blueprints/3-markets-investing-explained.md", "words": "**Length:** 9-16 min"},
+      {"page": "channel/blueprints/4-economy-news.md", "words": "**Length:** 12-15 min"},
+      {"page": "channel/blueprints/6-money-disasters.md", "words": "**Length:** 12-16 min"}
+     ],
+     "by_type": {
+      "B": [12, 18],
+      "C": [12, 16],
+      "M": [9, 16],
+      "E": [12, 15]
+     }
     },
     {
-     "page": "channel/CONTENT_GUIDE.md",
-     "words": "11-17 minutes (almost every winner)"
+     "says": "11 to 17",
+     "band": [11, 17],
+     "rule": [
+      {"page": "channel/CONTENT_GUIDE.md", "words": "a **famous name**, **11-17 minutes**"},
+      {"page": "channel/CONTENT_GUIDE.md", "words": "11-17 minutes (almost every winner)"},
+      {"page": "channel/STRUCTURE.md", "words": "Length: 11-17 minutes is the channel"},
+      {"page": "channel/CHANNEL.md", "words": "Long videos 11-17 min"},
+      {"page": "channel/BENCHMARK.md", "words": "| 11-17 min (CONTENT_GUIDE) |"},
+      {"page": "channel/EVIDENCE.md", "words": "Length 11-17 minutes"},
+      {"page": "content/_template/brief.md", "words": "Long (16:9, 11-17 min"},
+      {"page": ".claude/skills/yt-video-research/SKILL.md", "words": "Famous names only, 11-17 minutes"},
+      {"page": ".claude/skills/capital-unwrapped-brand/SKILL.md", "words": "Long videos 11-1"}
+     ]
     }
    ],
-   "band": [12, 16],
-   "limit": [11, 17],
+   "note": "CONTENT_GUIDE and CHECKLIST both let the blueprint give its own range, so a company story is 12 to 16; one range for all is an open question to him (video-length-range)",
    "v7": 17.43
   },
   "minutes": {
@@ -67,19 +84,17 @@
    "line": "v7.1",
    "what": "Minutes of voice and pictures",
    "near": "the length without the silent end; judged by the length of the film",
-   "v7": 17.3,
-   "rule": []
+   "rule": [],
+   "v7": 17.3
   },
   "words": {
    "kind": "covered",
    "line": "v7.2",
    "what": "Spoken words",
-   "says": "follows from length and pace: 12 to 16 minutes at about 150 a minute is 1,800 to 2,400",
+   "says": "follows from length and pace: 12 to 16 minutes at 150 to 170 a minute is 1,800 to 2,720",
    "rule": [
-    {
-     "page": "channel/STRUCTURE.md",
-     "words": "about 150 spoken words a minute"
-    }
+    {"page": "channel/STRUCTURE.md", "words": "about 150 spoken words a minute"},
+    {"page": "content/_template/outline.md", "words": "minutes x 150-170 words"}
    ],
    "judged_by": "words_a_minute",
    "v7": 2804
@@ -88,38 +103,61 @@
    "kind": "rule",
    "line": "v7.2",
    "what": "Words a minute, pauses included",
-   "says": "about 150 (we read \"about\" as within 10)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/STRUCTURE.md",
-     "words": "about 150 spoken words a minute"
+     "says": "about 150",
+     "band": [140, 160],
+     "rule": [
+      {"page": "channel/STRUCTURE.md", "words": "about 150 spoken words a minute"},
+      {"page": "channel/BENCHMARK.md", "words": "~150 words a minute"},
+      {"page": "channel/PRODUCTION_PROCESS.md", "words": "written to length (about 150 words a minute)"},
+      {"page": ".claude/agents/scriptwriter.md", "words": "about 150 words a minute"},
+      {"page": ".claude/skills/yt-script/SKILL.md", "words": "at 150 words per minute"},
+      {"page": ".claude/skills/capital-unwrapped-brand/SKILL.md", "words": "about 150 words a minute: a 2,400-word"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/BENCHMARK.md",
-     "words": "~150 words a minute"
+     "says": "150 to 170, a punchy explainer pace",
+     "band": [150, 170],
+     "rule": [
+      {"page": "content/_template/outline.md", "words": "minutes x 150-170 words"}
+     ]
     }
    ],
-   "band": [140, 160],
-   "limit": null,
+   "note": "No page says which wins. The tools estimate with 156 to 162 (stills_prep.py, story_check.py, early_look.py): estimates, not limits",
    "v7": 162.1
   },
   "hook_seconds": {
    "kind": "rule",
    "line": "v7.3",
    "what": "Length of the hook, seconds",
-   "says": "30",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/STRUCTURE.md",
-     "words": "| 0:00-0:30 | Hook"
+     "says": "30",
+     "band": [null, 30],
+     "rule": [
+      {"page": "channel/STRUCTURE.md", "words": "| 0:00-0:30 | Hook"},
+      {"page": "channel/RULES.md", "words": "then a twist, all in 30 seconds"}
+     ]
     },
     {
-     "page": "channel/RULES.md",
-     "words": "then a twist, all in 30 seconds"
+     "says": "up to 40: the last beat of the opening is 20 to 40 s",
+     "band": [null, 40],
+     "rule": [
+      {"page": "content/_template/outline.md", "words": "| 20-40 s | The misconception and the main question"}
+     ]
+    },
+    {
+     "says": "about 30 to 45",
+     "band": [null, 45],
+     "rule": [
+      {"page": "content/_template/README.md", "words": "the opening ~30-45 s"},
+      {"page": "channel/PRODUCTION_PROCESS.md", "words": "only the hook (the first 45 s)"}
+     ]
     }
    ],
-   "band": [null, 30],
-   "limit": [null, 30],
+   "note": "RULES says at its top that it wins where its number is stricter (AGENT_STANDARDS section 5 reads that for every page), so 30 stands",
    "v7": 37.6
   },
   "hook_words": {
@@ -128,46 +166,109 @@
    "what": "Words in the hook",
    "says": "30 seconds, about 75 words at 150 a minute",
    "rule": [
-    {
-     "page": "channel/STRUCTURE.md",
-     "words": "| 0:00-0:30 | Hook"
-    }
+    {"page": "channel/STRUCTURE.md", "words": "| 0:00-0:30 | Hook"}
    ],
    "judged_by": "hook_seconds",
    "v7": 99
+  },
+  "first_amount_by_s": {
+   "kind": "rule",
+   "line": "v7.71",
+   "what": "The first big number has been said by, seconds",
+   "stated": [
+    {
+     "says": "10",
+     "band": [null, 10],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "By 0:10: one big number"},
+      {"page": "channel/CHECKLIST.md", "words": "Big number made concrete by 0:10, twist"},
+      {"page": "channel/CHECKLIST.md", "words": "Opens on a big number made concrete by 0:10"},
+      {"page": "channel/STRUCTURE.md", "words": "big number made concrete by 0:10"},
+      {"page": "content/_template/status.md", "words": "biggest number by 0:10"}
+     ]
+    }
+   ],
+   "note": "Counted to the end of its sentence (v7 says the figure itself by 5 s). The outline sheet gives 0 to 5 s to \"a concrete number or image\": a picture may carry it, so it is not judged here",
+   "v7": 9.2
+  },
+  "question_by_s": {
+   "kind": "rule",
+   "line": "v7.73",
+   "what": "The question of the film has been said by, seconds",
+   "stated": [
+    {
+     "says": "30",
+     "band": [null, 30],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "By 0:30: the question the video answers"},
+      {"page": "channel/CHECKLIST.md", "words": "twist and the question by 0:30"},
+      {"page": "channel/CHECKLIST.md", "words": "twist and question by 0:30"},
+      {"page": "channel/STRUCTURE.md", "words": "twist + the question by 0:30"},
+      {"page": "channel/FIRST_CUT.md", "words": "main question by 0:30"},
+      {"page": "channel/PRODUCTION_PROCESS.md", "words": "question by 0:30, chapters that turn"},
+      {"page": "channel/BENCHMARK.md", "words": "R2 (question by 0:30)"},
+      {"page": "content/_template/status.md", "words": "twist and question by 0:30"},
+      {"page": "content/_template/script.md", "words": "Hook: question by 0:30"},
+      {"page": ".claude/agents/story-editor.md", "words": "the question by 0:30"}
+     ]
+    },
+    {
+     "says": "40",
+     "band": [null, 40],
+     "rule": [
+      {"page": "content/_template/outline.md", "words": "| 20-40 s | The misconception and the main question"}
+     ]
+    }
+   ],
+   "note": "RULES says at its top that it wins where its number is stricter (AGENT_STANDARDS section 5 reads that for every page), so 30 stands. Counted to the end of the pause after the question. The outline sheet also wants the viewer to wonder by 0:03: not measured. EVIDENCE notes 0:20 as a lead to test, no rule",
+   "v7": 37.6
   },
   "chapters": {
    "kind": "rule",
    "line": "v7.4",
    "what": "Chapters",
-   "says": "three (a starting point, not a proven formula, says the same page)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/STRUCTURE.md",
-     "words": "Three chapters, about 3 min each"
+     "says": "three",
+     "band": [3, 3],
+     "rule": [
+      {"page": "channel/STRUCTURE.md", "words": "Three chapters, about 3 min each"},
+      {"page": "channel/blueprints/1-company-stories.md", "words": "Chapter 3, now:"},
+      {"page": "channel/blueprints/2-famous-investors.md", "words": "Chapter 3, the method"},
+      {"page": "channel/blueprints/3-markets-investing-explained.md", "words": "Chapter 3: when it goes wrong"},
+      {"page": "channel/blueprints/6-money-disasters.md", "words": "Chapter 3, the collapse"},
+      {"page": "content/_template/script.md", "words": "## Chapter 3: <title>"},
+      {"page": "content/_template/visuals/spec.py", "words": "promise, 3 chapters"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/blueprints/1-company-stories.md",
-     "words": "Chapter 3, now:"
+     "says": "3 to 6",
+     "band": [3, 6],
+     "rule": [
+      {"page": "content/_template/outline.md", "words": "## Chapters (3-6;"}
+     ]
     }
    ],
-   "band": [3, 3],
-   "limit": null,
+   "note": "STRUCTURE calls its three a starting point, not a proven formula. The \"at least 3\" of PACKAGING and UPLOAD is YouTube's minimum of chapter marks, another thing. EVIDENCE notes winners with about 6: a lead to test, no rule",
    "v7": 7
   },
   "chapter_minutes_median": {
    "kind": "rule",
    "line": "v7.4",
    "what": "Length of a chapter (middle), minutes",
-   "says": "about 3 (we read \"about\" as within half a minute)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/STRUCTURE.md",
-     "words": "Three chapters, about 3 min each"
+     "says": "about 3",
+     "band": [2.5, 3.5],
+     "rule": [
+      {"page": "channel/STRUCTURE.md", "words": "Three chapters, about 3 min each"},
+      {"page": "channel/blueprints/1-company-stories.md", "words": "Chapter 2, the rise"},
+      {"page": "channel/EVIDENCE.md", "words": "three chapters of about three minutes"}
+     ],
+     "about": true
     }
    ],
-   "band": [2.5, 3.5],
-   "limit": null,
    "v7": 2.0
   },
   "chapter_words_median": {
@@ -176,10 +277,7 @@
    "what": "Words in a chapter (middle)",
    "says": "about 3 minutes, about 450 words",
    "rule": [
-    {
-     "page": "channel/STRUCTURE.md",
-     "words": "Three chapters, about 3 min each"
-    }
+    {"page": "channel/STRUCTURE.md", "words": "Three chapters, about 3 min each"}
    ],
    "judged_by": "chapter_minutes_median",
    "v7": 320
@@ -190,27 +288,42 @@
    "what": "Words in the longest chapter",
    "says": "about 3 minutes, about 450 words",
    "rule": [
-    {
-     "page": "channel/STRUCTURE.md",
-     "words": "Three chapters, about 3 min each"
-    }
+    {"page": "channel/STRUCTURE.md", "words": "Three chapters, about 3 min each"}
    ],
    "judged_by": "chapter_minutes_median",
    "v7": 443
+  },
+  "sentence_words_mean": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Words in a sentence (average)",
+   "stated": [
+    {
+     "says": "under about 14 is too choppy",
+     "band": [14, null],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "script mean sentence length under ~14 words"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 14.5
   },
   "sentences_8_to_25_words_pct": {
    "kind": "rule",
    "line": "v7.5",
    "what": "Sentences of 8 to 25 words, %",
-   "says": "most",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "keep most spoken sentences to one breath (about 8-25 words)"
+     "says": "most",
+     "band": [50, null],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "keep most spoken sentences to one breath (about 8-25 words)"},
+      {"page": "pipeline/qa/cold_review_prompt.md", "words": "mostly one-breath sentences"}
+     ],
+     "about": true
     }
    ],
-   "band": [50, null],
-   "limit": null,
    "v7": 79.9
   },
   "sentence_words_median": {
@@ -219,31 +332,130 @@
    "what": "Words in a sentence (middle)",
    "says": "most sentences 8 to 25 words",
    "rule": [
-    {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "keep most spoken sentences to one breath (about 8-25 words)"
-    }
+    {"page": "channel/SCRIPT_FLAWS.md", "words": "keep most spoken sentences to one breath (about 8-25 words)"}
    ],
    "judged_by": "sentences_8_to_25_words_pct",
    "v7": 14.0
+  },
+  "sentences_of_30_or_more_words": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Sentences of 30 words or more",
+   "stated": [
+    {
+     "says": "none: split them",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "sentences of 30+ words chained with \"and\""}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 0
+  },
+  "sentence_length_variation": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Variation of sentence length",
+   "stated": [
+    {
+     "says": "under 0.35 is flat",
+     "band": [0.35, null],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "Sentence-length variation (CV) under 0.35"},
+      {"page": "pipeline/qa/cold_review_prompt.md", "words": "flat rhythm (CV < 0.35)"},
+      {"page": "pipeline/qa/ai_tells.py", "words": "flag < 0.35"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 0.43
+  },
+  "flat_run_of_sentences": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Sentences in a row of nearly one length (most)",
+   "stated": [
+    {
+     "says": "5 or more is flat",
+     "band": [null, 4],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "5+ sentences in a row of nearly equal length"},
+      {"page": "pipeline/qa/ai_tells.py", "words": "flag >= 5"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 6
+  },
+  "different_first_words_pct": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Different first words of sentences, %",
+   "stated": [
+    {
+     "says": "under 60 is monotonous",
+     "band": [60, null],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "under 60% distinct first words"},
+      {"page": "pipeline/qa/ai_tells.py", "words": "flag < 0.6 when"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 54.6
+  },
+  "short_last_sentences_pct": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Paragraphs that end on a sentence of 4 words or fewer, %",
+   "stated": [
+    {
+     "says": "60 or more is a habit",
+     "band": [null, 59.9],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "Most paragraphs ending on a punchy 2-4 word line"},
+      {"page": "pipeline/qa/ai_tells.py", "words": "flag if >= 60% of paragraphs"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 0.0
+  },
+  "paragraphs_over_120_words": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Spoken paragraphs over 120 words",
+   "stated": [
+    {
+     "says": "none: split it, or give a rest",
+     "band": [null, 0],
+     "rule": [
+      {"page": "pipeline/qa/ai_tells.py", "words": "spoken paragraphs over 120 words"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 1
   },
   "amounts_a_chapter_median": {
    "kind": "rule",
    "line": "v7.9",
    "what": "Spoken amounts in a chapter (middle)",
-   "says": "three (our count takes sums, shares and sizes, not dates)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/AGENT_STANDARDS.md",
-     "words": "three spoken figures a chapter"
-    },
-    {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "to keep three a chapter"
+     "says": "three",
+     "band": [null, 3],
+     "rule": [
+      {"page": "channel/AGENT_STANDARDS.md", "words": "three spoken figures a chapter"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "to keep three a chapter"},
+      {"page": "channel/PILOT_LESSONS.md", "words": "so a chapter keeps three spoken figures"},
+      {"page": ".claude/agents/source-researcher.md", "words": "so a chapter keeps three spoken figures"}
+     ],
+     "about": true
     }
    ],
-   "band": [null, 3],
-   "limit": null,
+   "note": "Our count takes sums, shares and sizes, not dates. STRUCTURE asks for one worked number or chart in each chapter as well",
    "v7": 4
   },
   "sentences_with_a_figure_pct": {
@@ -252,10 +464,7 @@
    "what": "Sentences with a figure, %",
    "says": "three spoken figures a chapter",
    "rule": [
-    {
-     "page": "channel/AGENT_STANDARDS.md",
-     "words": "three spoken figures a chapter"
-    }
+    {"page": "channel/AGENT_STANDARDS.md", "words": "three spoken figures a chapter"}
    ],
    "judged_by": "amounts_a_chapter_median",
    "v7": 34.0
@@ -266,84 +475,132 @@
    "what": "Most figures in one sentence",
    "band": [null, 4],
    "limit": [null, 6],
-   "near": "no number; a run of figures needs a sentence that ties it together (RULES, every number lands with context)",
-   "v7": 4,
-   "rule": []
+   "near": "no number; each number must land with its context",
+   "rule": [],
+   "v7": 4
   },
   "paragraphs_with_a_quote": {
    "kind": "rule",
    "line": "v7.6",
    "what": "Paragraphs with a spoken quote",
-   "says": "6 of the lead person (this count takes every speaker; the story check counts the lead alone)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "at least 6 paragraphs with a spoken quote of the lead"
-    },
-    {
-     "page": "channel/STORY_STANDARD.md",
-     "words": "fewer than 6 paragraphs with a spoken quote of the lead"
+     "says": "6 of the lead person",
+     "band": [6, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "at least 6 paragraphs with a spoken quote of the lead"},
+      {"page": "channel/STORY_STANDARD.md", "words": "fewer than 6 paragraphs with a spoken quote of the lead"},
+      {"page": "pipeline/qa/story_check.py", "words": "MIN_MOMENTS = 6"}
+     ]
     }
    ],
-   "band": [6, null],
-   "limit": [6, null],
+   "note": "This count takes every speaker; story_check.py counts the lead alone (10 in v7)",
    "v7": 12
   },
   "words_before_the_first_quote": {
    "kind": "rule",
    "line": "v7.6",
    "what": "Words before the first quote",
-   "says": "320",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "one in the first 320 words"
-    },
-    {
-     "page": "channel/STORY_STANDARD.md",
-     "words": "none in the first 320 words"
+     "says": "320",
+     "band": [null, 320],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "one in the first 320 words"},
+      {"page": "channel/STORY_STANDARD.md", "words": "none in the first 320 words"},
+      {"page": "pipeline/qa/story_check.py", "words": "FIRST_WITHIN = 320"}
+     ]
     }
    ],
-   "band": [null, 320],
-   "limit": [null, 320],
    "v7": 238
+  },
+  "words_without_a_quote_max": {
+   "kind": "rule",
+   "line": "v7.6",
+   "what": "Longest stretch without a quote, words",
+   "stated": [
+    {
+     "says": "900",
+     "band": [null, 900],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "no stretch over 900 words without"},
+      {"page": "channel/STORY_STANDARD.md", "words": "more than 900 words"},
+      {"page": "pipeline/qa/story_check.py", "words": "MAX_STRETCH = 900"}
+     ]
+    }
+   ],
+   "note": "Every speaker counted, from paragraph to paragraph",
+   "v7": 651
   },
   "pictures": {
    "kind": "count",
    "line": "v7.20",
    "what": "Pictures",
    "near": "a total; the rate is judged",
-   "v7": 267,
-   "rule": []
+   "rule": [],
+   "v7": 267
   },
   "pictures_a_minute": {
    "kind": "rule",
    "line": "v7.20",
-   "what": "Pictures a minute",
-   "says": "15 beats in the plan (every picture is a beat)",
-   "rule": [
+   "what": "Pictures a minute in the plan",
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "the visual beat list has at least 15 beats a minute"
+     "says": "15 beats",
+     "band": [15, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "the visual beat list has at least 15 beats a minute"},
+      {"page": "channel/CHECKLIST.md", "words": "at least 15 beats a minute"},
+      {"page": "content/_template/status.md", "words": "at least 15 picture changes a minute (R1)"}
+     ]
     }
    ],
-   "band": [15, null],
-   "limit": [15, null],
    "v7": 15.4
   },
   "pictures_a_paragraph": {
    "kind": "rule",
    "line": "v7.20",
-   "what": "Pictures a paragraph",
-   "says": "3 on average",
-   "rule": [
+   "what": "Pictures a paragraph (average)",
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "at least 3 different pictures a paragraph on average"
+     "says": "3",
+     "band": [3, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "at least 3 different pictures a paragraph on average"},
+      {"page": "channel/imagery_targets.json", "words": "\"per_paragraph_avg_min\": 3.0"},
+      {"page": "pipeline/qa/scene_limits.py", "words": "at least 3 different pictures a paragraph on average"}
+     ]
+    },
+    {
+     "says": "4",
+     "band": [4, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "on average at least 4 distinct images a paragraph"},
+      {"page": "channel/CHECKLIST.md", "words": "4+ distinct images a paragraph"},
+      {"page": "channel/FIRST_CUT.md", "words": "4-5 different images a paragraph"},
+      {"page": "content/_template/status.md", "words": "4+ images a paragraph"},
+      {"page": ".claude/agents/art-director.md", "words": "4+ distinct images a paragraph"}
+     ],
+     "not_judged": "replaced for films made from a scene file"
+    },
+    {
+     "says": "8, aim 16",
+     "band": [8, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "at least 8 DIFFERENT images per paragraph"},
+      {"page": "channel/CHECKLIST.md", "words": "8+ different images a paragraph"},
+      {"page": "channel/FIRST_CUT.md", "words": "8+ different images a paragraph (aim 16)"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "8+ different images a paragraph"},
+      {"page": "channel/PRODUCTION_PROCESS.md", "words": "about 16 different images a paragraph"},
+      {"page": "content/_template/status.md", "words": "8+ different images a paragraph"},
+      {"page": ".claude/agents/art-director.md", "words": "8+ different images a paragraph"},
+      {"page": ".claude/agents/qc-inspector.md", "words": "fewer than 8 different images in a paragraph"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "fewer than about 8 different pictures"}
+     ],
+     "not_judged": "replaced for films made from a scene file"
     }
    ],
-   "band": [3, null],
-   "limit": [3, null],
+   "note": "RULES says so in its dated lines of 28 Dec 2026 (\"the count of R19a is replaced\"); the other pages do not mention it",
    "v7": 4.3
   },
   "scenes": {
@@ -351,8 +608,8 @@
    "line": "v7.21",
    "what": "Scenes (headlines)",
    "near": "a total; the length of a scene is judged",
-   "v7": 123,
-   "rule": []
+   "rule": [],
+   "v7": 123
   },
   "scenes_a_minute": {
    "kind": "covered",
@@ -360,10 +617,7 @@
    "what": "Scenes (new headlines) a minute",
    "says": "a scene of 5 to 9 s is 6.7 to 12 a minute",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "scenes of one thought, 5 to 9 s"
-    }
+    {"page": "channel/RULES.md", "words": "scenes of one thought, 5 to 9 s"}
    ],
    "judged_by": "scene_seconds_median",
    "v7": 7.1
@@ -372,128 +626,176 @@
    "kind": "rule",
    "line": "v7.21",
    "what": "Length of a scene (middle), seconds",
-   "says": "5 to 9",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "scenes of one thought, 5 to 9 s"
+     "says": "5 to 9",
+     "band": [5, 9],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "scenes of one thought, 5 to 9 s"}
+     ]
     }
    ],
-   "band": [5, 9],
-   "limit": [5, 9],
    "v7": 8.1
   },
   "scenes_over_9_s": {
    "kind": "rule",
    "line": "v7.21",
    "what": "Scenes longer than 9 s",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "scenes of one thought, 5 to 9 s"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "scenes of one thought, 5 to 9 s"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 41
   },
   "scenes_under_5_s": {
    "kind": "rule",
    "line": "v7.21",
    "what": "Scenes shorter than 5 s",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "scenes of one thought, 5 to 9 s"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "scenes of one thought, 5 to 9 s"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 10
   },
   "pictures_a_scene": {
    "kind": "rule",
    "line": "v7.21",
    "what": "Pictures a scene (average)",
-   "says": "2 or 3",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "2 or 3 pictures a scene"
-    },
-    {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "2 or 3 pictures a scene"
+     "says": "2 or 3",
+     "band": [2, 3],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "2 or 3 pictures a scene"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "2 or 3 pictures a scene"}
+     ]
     }
    ],
-   "band": [2, 3],
-   "limit": [2, 3],
    "v7": 2.2
   },
   "scenes_not_2_or_3_pictures": {
    "kind": "rule",
    "line": "v7.21",
    "what": "Scenes with fewer than 2 or more than 3 pictures",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "2 or 3 pictures a scene"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "2 or 3 pictures a scene"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "2 or 3 pictures a scene"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 19
   },
-  "pictures_used_twice": {
+  "uses_of_one_picture_max": {
    "kind": "rule",
    "line": "v7.22",
-   "what": "Pictures used twice",
-   "says": "none allowed",
-   "rule": [
+   "what": "Times one picture is used (most)",
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "no scene image used twice in a video"
+     "says": "once",
+     "band": [null, 1],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "no scene image used twice in a video"},
+      {"page": "channel/RULES.md", "words": "no scene picture used twice"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "Every image once"},
+      {"page": "channel/CHECKLIST.md", "words": "no scene image used twice"},
+      {"page": "channel/FIRST_CUT.md", "words": "none twice"},
+      {"page": "content/_template/status.md", "words": "no image twice"},
+      {"page": ".claude/agents/art-director.md", "words": "no scene image twice"},
+      {"page": "channel/imagery_targets.json", "words": "\"max_uses_per_image\": 1"}
+     ]
     },
     {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "Every image once"
+     "says": "twice at most",
+     "band": [null, 2],
+     "rule": [
+      {"page": "channel/QUALITY_STANDARD.md", "words": "A background is used at most twice"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "At most twice per video"},
+      {"page": "channel/FIRST_CUT.md", "words": "none used more than twice"},
+      {"page": "content/_template/status.md", "words": "No background used more than twice"},
+      {"page": "channel/POLICY.md", "words": "no background used more than twice"},
+      {"page": "channel/PILOT_LESSONS.md", "words": "a background at most twice"}
+     ]
+    },
+    {
+     "says": "three times at most",
+     "band": [null, 3],
+     "rule": [
+      {"page": "content/_template/status.md", "words": "one scene <=3x"},
+      {"page": "pipeline/qa/variety_check.py", "words": "MAX_NEUTRAL, MAX_SCENE_USES"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
+   "note": "RULES says at its top that it wins where its number is stricter (AGENT_STANDARDS section 5 reads that for every page), so once stands",
+   "v7": 1
+  },
+  "pictures_used_twice": {
+   "kind": "covered",
+   "line": "v7.22",
+   "what": "Pictures used twice",
+   "says": "every picture once",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "no scene image used twice in a video"}
+   ],
+   "judged_by": "uses_of_one_picture_max",
    "v7": 0
   },
   "opening_changes_a_minute": {
    "kind": "rule",
    "line": "v7.70",
    "what": "Visible changes a minute in the first 45 s, on the film",
-   "says": "25",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "25+ visible changes a minute, no stretch over 4 s"
+     "says": "25",
+     "band": [25, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "at least 25 changes a minute in the first 45 seconds"},
+      {"page": "channel/RULES.md", "words": "25+ visible changes a minute, no stretch over 4 s"},
+      {"page": "channel/QUALITY_STANDARD.md", "words": "25+ in the first 45 s"},
+      {"page": "channel/CHECKLIST.md", "words": "25+ in the opening 45 s"},
+      {"page": "channel/CHECKLIST.md", "words": "25+ visible changes a minute, no 4 s stretch"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "opening 25+ visible changes a minute"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "| Pace, opening | 25+ a minute"},
+      {"page": "channel/BENCHMARK.md", "words": "25+ in the first 45 s"},
+      {"page": "channel/GROWTH.md", "words": "25+ changes a minute"},
+      {"page": "content/_template/status.md", "words": "25+ in the first 45 s"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "25+ visible changes a minute"},
+      {"page": "pipeline/qa/pace_targets.json", "words": "\"min_changes_per_minute\": 25"}
+     ]
     }
    ],
-   "band": [25, null],
-   "limit": [25, null],
    "v7": 32.0
   },
   "opening_longest_still_s": {
    "kind": "rule",
    "line": "v7.35",
    "what": "Longest still stretch in the first 45 s, seconds",
-   "says": "4",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "25+ visible changes a minute, no stretch over 4 s"
+     "says": "4",
+     "band": [null, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "25+ visible changes a minute, no stretch over 4 s"},
+      {"page": "channel/QUALITY_STANDARD.md", "words": "no gap over 4 s"},
+      {"page": "channel/CHECKLIST.md", "words": "no 4 s stretch without one"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "25+ a minute; no gap over 4 s"},
+      {"page": "pipeline/qa/pace_targets.json", "words": "\"max_gap_s\": 4.0"}
+     ]
     }
    ],
-   "band": [null, 4],
-   "limit": [null, 4],
    "v7": 4.0
   },
   "opening_pictures_a_minute": {
@@ -502,10 +804,7 @@
    "what": "Pictures a minute in the first 45 s",
    "says": "25 visible changes a minute, text counted: measured on the film",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "The opening still 25+ visible changes in 45 s, text events counted"
-    }
+    {"page": "channel/RULES.md", "words": "The opening still 25+ visible changes in 45 s, text events counted"}
    ],
    "judged_by": "opening_changes_a_minute",
    "v7": 20.0
@@ -514,190 +813,279 @@
    "kind": "rule",
    "line": "v7.35",
    "what": "Visible changes a minute after the hook, on the film",
-   "says": "30",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "at least 30 picture changes a minute"
+     "says": "30",
+     "band": [30, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "at least 30 picture changes a minute"},
+      {"page": "channel/FIRST_CUT.md", "words": "30+ changes a minute"},
+      {"page": ".claude/agents/art-director.md", "words": "PACE (30+ a minute"},
+      {"page": "pipeline/qa/pace_targets.json", "words": "\"min_changes_per_minute\": 30"}
+     ]
+    },
+    {
+     "says": "15",
+     "band": [15, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "on every full render (15+ a minute"},
+      {"page": "channel/QUALITY_STANDARD.md", "words": "At least 15 visual changes a minute"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "body 15+, no 8 s stretch"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "| Pace, body | 15+"},
+      {"page": "channel/BENCHMARK.md", "words": "15+ (RULES)"},
+      {"page": "content/_template/status.md", "words": "pace 15+"},
+      {"page": "pipeline/qa/pace_check.py", "words": "body >= 15"}
+     ]
+    },
+    {
+     "says": "about 26, the NVIDIA film",
+     "band": [26, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "about 26 changes a minute on the fixed pace check"}
+     ]
     }
    ],
-   "band": [30, null],
-   "limit": [30, null],
+   "note": "He raised it to 30 on 20 Dec 2026 (RULES, dated addition), so 30 stands; the older pages still say 15",
    "v7": 31.2
   },
   "longest_still_s": {
    "kind": "rule",
    "line": "v7.35",
    "what": "Longest still stretch after the hook, seconds",
-   "says": "5; a stretch inside one picture up to 6, inside a chart still building up to 12",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "nothing still for more than 5 seconds"
+     "says": "5; up to 6 inside one picture and 12 inside a chart still building",
+     "band": [null, 5],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "nothing still for more than 5 seconds"},
+      {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"},
+      {"page": "channel/RULES.md", "words": "a still stretch inside ONE normal picture may last as long as the picture may"},
+      {"page": "channel/FIRST_CUT.md", "words": "no still over 5 s in the body"},
+      {"page": ".claude/agents/art-director.md", "words": "no still over 5 s"},
+      {"page": "pipeline/qa/pace_targets.json", "words": "\"max_gap_s\": 5.0"}
+     ]
     },
     {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+     "says": "about 4: the flaw a reviewer looks for on the stills",
+     "band": [null, 4],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "A picture that sits still for more than ~4 s"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "a picture still for more than about 4 s"},
+      {"page": "channel/FIRST_CUT.md", "words": "a new overlay or picture at least every ~4 s"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "any sentence of 4+ s with no new overlay"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/RULES.md",
-     "words": "a still stretch inside ONE normal picture may last as long as the picture may"
+     "says": "8",
+     "band": [null, 8],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "Nothing static for more than 8 seconds"},
+      {"page": "channel/RULES.md", "words": "stretch over 8 s). The opening"},
+      {"page": "channel/QUALITY_STANDARD.md", "words": "Nothing still for more than 8 s"},
+      {"page": "channel/CHECKLIST.md", "words": "no static shot over 8 s"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "nothing still over 8 s"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "no stretch over 8 s without one"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "body 15+, no 8 s stretch"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "nothing new on screen for more than about 8 s"},
+      {"page": "pipeline/qa/pace_check.py", "words": "minute and no gap over 8 s"}
+     ],
+     "not_judged": "replaced for the body by RULES, dated addition of 20 Dec 2026"
     }
    ],
-   "band": [null, 5],
-   "limit": [null, 5],
+   "note": "AGENT_STANDARDS section 3a says these numbers measure different things and none replaces another. The figure leaves out one long picture and the charts still building (24, the longest 10.4 s), which the 6 and 12 allow",
    "v7": 5.0
   },
   "film_hold_median_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Hold of a picture (middle), seconds",
-   "says": "about 3 to 4",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "about 3 to 4 s each, our number"
+     "says": "about 3 to 4",
+     "band": [3, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "about 3 to 4 s each, our number"},
+      {"page": "channel/RULES.md", "words": "other pictures change about every 3 to 4 s"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/RULES.md",
-     "words": "other pictures change about every 3 to 4 s"
+     "says": "2 to 4",
+     "band": [2, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "the picture changes every 2-4 seconds"},
+      {"page": "channel/STRUCTURE.md", "words": "something new on screen every 2-4 seconds (RULES R1); a re-hook"},
+      {"page": "channel/GROWTH.md", "words": "a new picture every 2-4 s"},
+      {"page": "channel/blueprints/README.md", "words": "pace every 2-4 s"},
+      {"page": ".claude/skills/capital-unwrapped-brand/SKILL.md", "words": "pace every 2-4 s"}
+     ],
+     "about": true
     }
    ],
-   "band": [3, 4],
-   "limit": null,
+   "note": "RULES says its line of 28 Dec 2026 (3 to 4) wins over the older ones",
    "v7": 3.5
   },
   "plan_hold_median_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Hold of a picture (middle), seconds",
-   "says": "about 3 to 4",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "about 3 to 4 s each, our number"
+     "says": "about 3 to 4",
+     "band": [3, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "about 3 to 4 s each, our number"},
+      {"page": "channel/RULES.md", "words": "other pictures change about every 3 to 4 s"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/RULES.md",
-     "words": "other pictures change about every 3 to 4 s"
+     "says": "2 to 4",
+     "band": [2, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "the picture changes every 2-4 seconds"},
+      {"page": "channel/STRUCTURE.md", "words": "something new on screen every 2-4 seconds (RULES R1); a re-hook"},
+      {"page": "channel/GROWTH.md", "words": "a new picture every 2-4 s"},
+      {"page": "channel/blueprints/README.md", "words": "pace every 2-4 s"},
+      {"page": ".claude/skills/capital-unwrapped-brand/SKILL.md", "words": "pace every 2-4 s"}
+     ],
+     "about": true
     }
    ],
-   "band": [3, 4],
-   "limit": null,
+   "note": "RULES says its line of 28 Dec 2026 (3 to 4) wins over the older ones",
    "v7": 3.5
   },
   "film_hold_average_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Hold of a picture (average), seconds",
-   "says": "4 or less",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "Average shot or graphic: 4 seconds or less"
+     "says": "4 or less",
+     "band": [null, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "Average shot or graphic: 4 seconds or less"}
+     ]
     }
    ],
-   "band": [null, 4],
-   "limit": [null, 4],
    "v7": 3.89
   },
   "plan_hold_average_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Hold of a picture (average), seconds",
-   "says": "4 or less",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "Average shot or graphic: 4 seconds or less"
+     "says": "4 or less",
+     "band": [null, 4],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "Average shot or graphic: 4 seconds or less"}
+     ]
     }
    ],
-   "band": [null, 4],
-   "limit": [null, 4],
    "v7": 3.89
   },
   "film_hold_shortest_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Shortest hold, seconds",
-   "says": "2.5 (a later line narrows it to pictures with a number)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "may not change sooner than 2.5 s"
+     "says": "1.5 to 2 in a quick run of pictures",
+     "band": [1.5, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "Montages: 1.5-2 s a cut"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/RULES.md",
-     "words": "the 2.5 s floor holds for a picture with a number or a comparison only"
+     "says": "2.5 for every picture",
+     "band": [2.5, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "may not change sooner than 2.5 s"},
+      {"page": "channel/FIRST_CUT.md", "words": "never by cutting faster than 2.5 s"},
+      {"page": ".claude/agents/art-director.md", "words": "never by cutting faster than 2.5 s"},
+      {"page": ".claude/agents/render-engineer.md", "words": "never by cutting faster than 2.5 s"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "faster than every 2.5 s"}
+     ],
+     "not_judged": "narrowed to pictures with a number by RULES, 28 Dec 2026"
     }
    ],
-   "band": [2.5, null],
-   "limit": null,
+   "note": "Pictures with a number have their own row. The planner scene_plan.py spaces pictures 2.6 s apart: a setting",
    "v7": 2.5
   },
   "plan_hold_shortest_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Shortest hold, seconds",
-   "says": "2.5 (a later line narrows it to pictures with a number)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "may not change sooner than 2.5 s"
+     "says": "1.5 to 2 in a quick run of pictures",
+     "band": [1.5, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "Montages: 1.5-2 s a cut"}
+     ],
+     "about": true
     },
     {
-     "page": "channel/RULES.md",
-     "words": "the 2.5 s floor holds for a picture with a number or a comparison only"
+     "says": "2.5 for every picture",
+     "band": [2.5, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "may not change sooner than 2.5 s"},
+      {"page": "channel/FIRST_CUT.md", "words": "never by cutting faster than 2.5 s"},
+      {"page": ".claude/agents/art-director.md", "words": "never by cutting faster than 2.5 s"},
+      {"page": ".claude/agents/render-engineer.md", "words": "never by cutting faster than 2.5 s"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "faster than every 2.5 s"}
+     ],
+     "not_judged": "narrowed to pictures with a number by RULES, 28 Dec 2026"
     }
    ],
-   "band": [2.5, null],
-   "limit": null,
+   "note": "Pictures with a number have their own row. The planner scene_plan.py spaces pictures 2.6 s apart: a setting",
    "v7": 2.5
   },
   "film_photo_hold_longest_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Longest hold of a photograph, seconds",
-   "says": "6",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+     "says": "6",
+     "band": [null, 6],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"},
+      {"page": "channel/imagery_targets.json", "words": "\"picture_max_s\": 6.0"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "stays the same for more than 6 s"}
+     ]
     }
    ],
-   "band": [null, 6],
-   "limit": [null, 6],
    "v7": 5.9
   },
   "plan_photo_hold_longest_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Longest hold of a photograph, seconds",
-   "says": "6",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+     "says": "6",
+     "band": [null, 6],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"},
+      {"page": "channel/imagery_targets.json", "words": "\"picture_max_s\": 6.0"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "stays the same for more than 6 s"}
+     ]
     }
    ],
-   "band": [null, 6],
-   "limit": [null, 6],
    "v7": 5.9
   },
   "film_graphic_hold_median_s": {
    "kind": "covered",
    "line": "v7.31",
    "what": "Hold of a graphic (middle), seconds",
-   "says": "2.5 at least, 12 at most",
+   "says": "2.5 at least with a number, 12 at most",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "holds about 2.5 s or more, long enough to read aloud"
-    },
-    {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
-    }
+    {"page": "channel/RULES.md", "words": "holds about 2.5 s or more, long enough to read aloud"},
+    {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"}
    ],
    "judged_by": "film_graphic_hold_longest_s",
    "v7": 4.8
@@ -706,16 +1094,10 @@
    "kind": "covered",
    "line": "v7.31",
    "what": "Hold of a graphic (middle), seconds",
-   "says": "2.5 at least, 12 at most",
+   "says": "2.5 at least with a number, 12 at most",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "holds about 2.5 s or more, long enough to read aloud"
-    },
-    {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
-    }
+    {"page": "channel/RULES.md", "words": "holds about 2.5 s or more, long enough to read aloud"},
+    {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"}
    ],
    "judged_by": "plan_graphic_hold_longest_s",
    "v7": 4.8
@@ -724,60 +1106,75 @@
    "kind": "rule",
    "line": "v7.31",
    "what": "Longest hold of a graphic, seconds",
-   "says": "12, with a new part every 6",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+     "says": "12, with a new part every 6",
+     "band": [null, 12],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"},
+      {"page": "channel/imagery_targets.json", "words": "\"graphic_max_s\": 12.0"}
+     ]
     }
    ],
-   "band": [null, 12],
-   "limit": [null, 12],
    "v7": 10.7
   },
   "plan_graphic_hold_longest_s": {
    "kind": "rule",
    "line": "v7.31",
    "what": "Longest hold of a graphic, seconds",
-   "says": "12, with a new part every 6",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+     "says": "12, with a new part every 6",
+     "band": [null, 12],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"},
+      {"page": "channel/imagery_targets.json", "words": "\"graphic_max_s\": 12.0"}
+     ]
     }
    ],
-   "band": [null, 12],
-   "limit": [null, 12],
    "v7": 10.7
   },
   "number_pictures_under_2_5_s": {
    "kind": "rule",
    "line": "v7.59",
    "what": "Pictures with a figure up under about 2.5 s",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "holds about 2.5 s or more, long enough to read aloud"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "holds about 2.5 s or more, long enough to read aloud"},
+      {"page": "channel/RULES.md", "words": "A number or comparison still holds about 2.5 s or more"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "holds at least ~2.5 s"},
+      {"page": "channel/CHECKLIST.md", "words": "holds ~2.5 s+"},
+      {"page": "channel/AGENT_STANDARDS.md", "words": "| A picture with a number or comparison | holds about 2.5 s or more"},
+      {"page": "channel/BENCHMARK.md", "words": "about 2.5 s or more |"},
+      {"page": "content/_template/status.md", "words": "number pictures held ~2.5 s"},
+      {"page": ".claude/agents/art-director.md", "words": "a number or comparison picture holds ~2.5 s or more"},
+      {"page": ".claude/agents/render-engineer.md", "words": "a number or comparison picture holds ~2.5 s"},
+      {"page": "pipeline/qa/visual_review_prompt.md", "words": "screen under about 2.5 s"},
+      {"page": "pipeline/qa/pace_targets.json", "words": "\"number_hold_min_s\": 2.5"},
+      {"page": "pipeline/qa/chart_complete.py", "words": "MIN_S, HOLD_S = 0.3, 2.5"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 0
   },
   "number_cards_under_2_5_s": {
    "kind": "rule",
    "line": "v7.59",
    "what": "Cards with a figure up under about 2.5 s",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "any card with a number on screen under ~2.5 s"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "any card with a number on screen under ~2.5 s"},
+      {"page": ".claude/agents/qc-inspector.md", "words": "a number or comparison card under ~2.5 s is a finding"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
+   "note": "The other pages ask it of the picture, the row above",
    "v7": 22
   },
   "number_cards": {
@@ -785,16 +1182,19 @@
    "line": "v7.59",
    "what": "Cards with a figure",
    "near": "cards typed as a figure or a sum, or holding money, a share or a size; dates and numbered labels are not counted",
-   "v7": 31,
-   "rule": []
+   "rule": [],
+   "v7": 31
   },
   "card_seconds_median": {
    "kind": "count",
    "line": "v7.59",
    "what": "Seconds a text card is up (middle)",
-   "near": "no rule for a card without a number (the reading times in pipeline/qa/picture_targets.json are proposals)",
-   "v7": 1.58,
-   "rule": []
+   "near": "no rule in force for a card without a number; legibility.py only warns, with a proposal: 2 s, or 0.3 s a word if longer",
+   "rule": [
+    {"page": "pipeline/qa/picture_targets.json", "words": "\"min_s\": 2.0"},
+    {"page": "pipeline/qa/picture_targets.json", "words": "\"seconds_per_word\": 0.3"}
+   ],
+   "v7": 1.58
   },
   "graphic_pct": {
    "kind": "covered",
@@ -802,10 +1202,7 @@
    "what": "Full-screen graphics, % of pictures",
    "says": "no limit on their number",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "no limit on the number of full-screen pictures"
-    }
+    {"page": "channel/RULES.md", "words": "no limit on the number of full-screen pictures"}
    ],
    "judged_by": "",
    "v7": 22.5
@@ -816,27 +1213,26 @@
    "what": "Kinds of graphic",
    "band": [6, null],
    "limit": [4, null],
-   "near": "the six layout types of R18d do not apply to scene films; ways to show numbers are judged in their own row",
-   "v7": 8,
-   "rule": []
+   "near": "the six layout types of RULES, the status sheet and FIRST_CUT do not apply to scene films (RULES, 28 Dec 2026); ways to show numbers are judged in their own row",
+   "rule": [],
+   "v7": 8
   },
   "number_styles": {
    "kind": "rule",
    "line": "v7.28",
    "what": "Ways of showing numbers, as labelled in the plan",
-   "says": "6",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "at least six ways to show numbers"
-    },
-    {
-     "page": "channel/RULES.md",
-     "words": "6+ number styles"
+     "says": "6",
+     "band": [6, null],
+     "rule": [
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "at least six ways to show numbers"},
+      {"page": "channel/RULES.md", "words": "6+ number styles"},
+      {"page": "channel/imagery_targets.json", "words": "\"min_number_styles\": 6"}
+     ]
     }
    ],
-   "band": [6, null],
-   "limit": [6, null],
+   "note": "ANIMATION_IDEAS proposes three in any two minutes: not a rule",
    "v7": 3
   },
   "made_pct": {
@@ -846,8 +1242,8 @@
    "band": [60, 85],
    "limit": [null, 97],
    "near": "no share is set",
-   "v7": 71.9,
-   "rule": []
+   "rule": [],
+   "v7": 71.9
   },
   "photograph_pct": {
    "kind": "proposal",
@@ -855,9 +1251,9 @@
    "what": "Real photographs, %",
    "band": [10, 40],
    "limit": [1, null],
-   "near": "no share is set; a chapter about a real thing needs 1 archive picture (RULES, real archive), judged by archive_sources.py",
-   "v7": 25.1,
-   "rule": []
+   "near": "no share is set; a chapter about a real thing needs 1 archive picture, listed below the table",
+   "rule": [],
+   "v7": 25.1
   },
   "portraits": {
    "kind": "proposal",
@@ -866,37 +1262,43 @@
    "band": [5, 10],
    "limit": [3, 14],
    "near": "no number is set; how people may be shown is the open question style-v7-portraits",
-   "v7": 8,
-   "rule": []
+   "rule": [],
+   "v7": 8
   },
   "office_passages": {
    "kind": "rule",
    "line": "v7.27",
    "what": "Passages with an office or boardroom",
-   "says": "2",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "at most 2 office passages"
+     "says": "2",
+     "band": [null, 2],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "at most 2 office passages"},
+      {"page": "channel/SOURCES_YAML.md", "words": "at most two office or boardroom passage"},
+      {"page": "channel/imagery_targets.json", "words": "\"max_office_passages\": 2"}
+     ]
     }
    ],
-   "band": [null, 2],
-   "limit": [null, 2],
    "v7": 3
   },
   "shots_labelled_pct": {
    "kind": "rule",
    "line": "v7.26",
    "what": "Pictures with a shot label, %",
-   "says": "all (advice only for scene films)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "the art-director labels every picture in the picture plan"
+     "says": "all",
+     "band": [100, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "the art-director labels every picture in the picture plan"},
+      {"page": "channel/FIRST_CUT.md", "words": "label every picture"},
+      {"page": "content/_template/status.md", "words": "every picture labelled"}
+     ],
+     "about": true
     }
    ],
-   "band": [100, null],
-   "limit": null,
+   "note": "Advice only for scene films (RULES, 29 Dec 2026)",
    "v7": 100.0
   },
   "wide_pct": {
@@ -905,9 +1307,9 @@
    "what": "Wide shots, %",
    "band": [30, 50],
    "limit": [20, 60],
-   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
-   "v7": 41.6,
-   "rule": []
+   "near": "no share is set; how often a kind of shot may repeat is listed below the table",
+   "rule": [],
+   "v7": 41.6
   },
   "medium_pct": {
    "kind": "proposal",
@@ -915,9 +1317,9 @@
    "what": "Medium shots, %",
    "band": [28, 48],
    "limit": [18, 58],
-   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
-   "v7": 37.8,
-   "rule": []
+   "near": "no share is set; how often a kind of shot may repeat is listed below the table",
+   "rule": [],
+   "v7": 37.8
   },
   "close_pct": {
    "kind": "proposal",
@@ -925,9 +1327,9 @@
    "what": "Close shots, %",
    "band": [13, 35],
    "limit": [8, 45],
-   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
-   "v7": 20.6,
-   "rule": []
+   "near": "no share is set; how often a kind of shot may repeat is listed below the table",
+   "rule": [],
+   "v7": 20.6
   },
   "outside_pct": {
    "kind": "proposal",
@@ -935,9 +1337,9 @@
    "what": "Outside, %",
    "band": [45, 70],
    "limit": [30, 85],
-   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
-   "v7": 59.2,
-   "rule": []
+   "near": "no share is set; how often a kind of shot may repeat is listed below the table",
+   "rule": [],
+   "v7": 59.2
   },
   "aerial_pct": {
    "kind": "proposal",
@@ -945,9 +1347,9 @@
    "what": "From the air, %",
    "band": [8, 25],
    "limit": [3, 35],
-   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
-   "v7": 16.9,
-   "rule": []
+   "near": "no share is set; how often a kind of shot may repeat is listed below the table",
+   "rule": [],
+   "v7": 16.9
   },
   "warm_pct": {
    "kind": "proposal",
@@ -955,27 +1357,25 @@
    "what": "Warm light, %",
    "band": [38, 65],
    "limit": [25, 75],
-   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
-   "v7": 51.7,
-   "rule": []
+   "near": "no share is set; how often a kind of shot may repeat is listed below the table",
+   "rule": [],
+   "v7": 51.7
   },
   "hard_cuts_a_minute": {
    "kind": "rule",
    "line": "v7.32",
    "what": "Hard cuts a minute",
-   "says": "a rare accent; the film check warns above 6",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "hard cuts only as a rare accent"
-    },
-    {
-     "page": "pipeline/qa/scene_check.py",
-     "words": "CUTS_A_MINUTE = 6.0"
+     "says": "a rare accent; the film check warns above 6",
+     "band": [null, 6],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "hard cuts only as a rare accent"},
+      {"page": "pipeline/qa/scene_check.py", "words": "CUTS_A_MINUTE = 6.0"}
+     ],
+     "about": true
     }
    ],
-   "band": [null, 6],
-   "limit": null,
    "v7": 0.1
   },
   "hard_cuts": {
@@ -984,10 +1384,7 @@
    "what": "Hard cuts after the first picture",
    "says": "a rare accent",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "hard cuts only as a rare accent"
-    }
+    {"page": "channel/RULES.md", "words": "hard cuts only as a rare accent"}
    ],
    "judged_by": "hard_cuts_a_minute",
    "v7": 2
@@ -999,60 +1396,59 @@
    "band": [45, 75],
    "limit": [30, null],
    "near": "soft dissolves and matched moves are asked for, no share is set",
-   "v7": 55.8,
-   "rule": []
+   "rule": [],
+   "v7": 55.8
   },
   "pictures_without_text": {
    "kind": "rule",
    "line": "v7.50",
    "what": "Pictures with no text",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "on every picture a text element tied to the spoken word"
-    },
-    {
-     "page": "channel/SCRIPT_FLAWS.md",
-     "words": "a text element tied to the spoken word on every picture"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "on every picture a text element tied to the spoken word"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "a text element tied to the spoken word on every picture"},
+      {"page": "content/_template/status.md", "words": "something to read on every screen"},
+      {"page": "pipeline/qa/scene_check.py", "words": "a picture with no text or no credit"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 0
   },
   "scenes_without_a_headline": {
    "kind": "rule",
    "line": "v7.51",
    "what": "Scenes with no headline",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "with a headline that stays"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "with a headline that stays"},
+      {"page": "channel/SCRIPT_FLAWS.md", "words": "a headline that stays"},
+      {"page": "pipeline/qa/scene_check.py", "words": "a scene with no headline"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 0
   },
   "cards_a_minute": {
    "kind": "rule",
    "line": "v7.52",
    "what": "Text cards a minute",
-   "says": "something new at least every 4 s, so 15",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/FIRST_CUT.md",
-     "words": "a new overlay or picture at least every ~4 s"
-    },
-    {
-     "page": "channel/STRUCTURE.md",
-     "words": "something new on screen every 2-4 seconds"
+     "says": "something new at least every 4 s, so 15",
+     "band": [15, null],
+     "rule": [
+      {"page": "channel/FIRST_CUT.md", "words": "a new overlay or picture at least every ~4 s"},
+      {"page": "channel/STRUCTURE.md", "words": "something new on screen every 2-4 seconds (RULES R1); a re-hook"}
+     ],
+     "about": true
     }
    ],
-   "band": [15, null],
-   "limit": null,
    "v7": 15.4
   },
   "card_words_median": {
@@ -1061,19 +1457,26 @@
    "what": "Words on a card (middle)",
    "band": [3, 6],
    "limit": [2, 8],
-   "near": "no number for a card on a picture; it must fit its box and be readable aloud",
-   "v7": 5.0,
-   "rule": []
+   "near": "no number for the usual card; it must fit its box and be readable aloud",
+   "rule": [],
+   "v7": 5.0
   },
   "card_words_max": {
-   "kind": "proposal",
+   "kind": "rule",
    "line": "v7.52",
    "what": "Most words on a card",
-   "band": [null, 10],
-   "limit": [null, 14],
-   "near": "no number for a card on a picture",
-   "v7": 10,
-   "rule": []
+   "stated": [
+    {
+     "says": "30; and at most 5 words a second on a card of 12 or more",
+     "band": [null, 30],
+     "rule": [
+      {"page": "pipeline/qa/card_sweep.py", "words": "WPS, LONG, MANY = 5.0, 12, 30"}
+     ],
+     "about": true
+    }
+   ],
+   "note": "A list for a reader, no gate",
+   "v7": 10
   },
   "headline_words_median": {
    "kind": "proposal",
@@ -1082,26 +1485,23 @@
    "band": [3, 5],
    "limit": [2, 7],
    "near": "no number is set",
-   "v7": 4,
-   "rule": []
+   "rule": [],
+   "v7": 4
   },
   "quote_cards": {
    "kind": "rule",
    "line": "v7.43",
    "what": "Quote pictures",
-   "says": "6: each spoken quote is also on screen",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "Short quotes, spoken and on screen"
-    },
-    {
-     "page": "channel/STORY_STANDARD.md",
-     "words": "The lead's own words, spoken and on screen"
+     "says": "6: each spoken quote is also on screen",
+     "band": [6, null],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "Short quotes, spoken and on screen"},
+      {"page": "channel/STORY_STANDARD.md", "words": "The lead's own words, spoken and on screen"}
+     ]
     }
    ],
-   "band": [6, null],
-   "limit": [6, null],
    "v7": 17
   },
   "quote_words_max": {
@@ -1110,27 +1510,28 @@
    "what": "Most words in one quote picture",
    "band": [null, 14],
    "limit": [null, 20],
-   "near": "\"short\" and \"split long quotes\" (SCRIPT_FLAWS, the overlay held too long) give no number; open question quote-limit",
-   "v7": 12,
-   "rule": []
+   "near": "\"short\" and \"split long quotes\" give no number (the example of a flaw is a 30-word card held 15 s); open question quote-limit",
+   "rule": [
+    {"page": "channel/SCRIPT_FLAWS.md", "words": "A 30-word quote card held for 15 s"},
+    {"page": "channel/RULES.md", "words": "Short quotes, spoken and on screen"}
+   ],
+   "v7": 12
   },
   "founder_quotes_without_date_and_place": {
    "kind": "rule",
    "line": "v7.43",
    "what": "Founder quote pictures without date and setting",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/STORY_STANDARD.md",
-     "words": "Name, setting and date under them"
-    },
-    {
-     "page": "channel/RULES.md",
-     "words": "each with its date and setting"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/STORY_STANDARD.md", "words": "Name, setting and date under them"},
+      {"page": "channel/RULES.md", "words": "each with its date and setting"},
+      {"page": ".claude/agents/art-director.md", "words": "with name, setting and date"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 1
   },
   "quotes_with_name_date_place_pct": {
@@ -1139,10 +1540,7 @@
    "what": "Quote pictures of any speaker with name, date and setting, %",
    "says": "asked for the lead person",
    "rule": [
-    {
-     "page": "channel/STORY_STANDARD.md",
-     "words": "Name, setting and date under them"
-    }
+    {"page": "channel/STORY_STANDARD.md", "words": "Name, setting and date under them"}
    ],
    "judged_by": "founder_quotes_without_date_and_place",
    "v7": 58.8
@@ -1151,15 +1549,16 @@
    "kind": "rule",
    "line": "v7.55",
    "what": "Scenes that show a figure and no source line",
-   "says": "none allowed",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/RULES.md",
-     "words": "A small source line on screen for every chart and figure"
+     "says": "none allowed",
+     "band": [null, 0],
+     "rule": [
+      {"page": "channel/RULES.md", "words": "A small source line on screen for every chart and figure"},
+      {"page": "channel/CHECKLIST.md", "words": "Every figure dated, with unit and source on screen"}
+     ]
     }
    ],
-   "band": [null, 0],
-   "limit": [null, 0],
    "v7": 0
   },
   "scenes_with_a_source_pct": {
@@ -1168,10 +1567,7 @@
    "what": "Scenes with a source line, %",
    "says": "asked for every chart and figure",
    "rule": [
-    {
-     "page": "channel/RULES.md",
-     "words": "A small source line on screen for every chart and figure"
-    }
+    {"page": "channel/RULES.md", "words": "A small source line on screen for every chart and figure"}
    ],
    "judged_by": "figure_scenes_without_a_source",
    "v7": 97.6
@@ -1180,80 +1576,454 @@
    "kind": "rule",
    "line": "v7.1",
    "what": "Silent last picture, seconds",
-   "says": "8 (YouTube allows 5 to 20; 15 to 20 is proposed, not in force)",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/PILOT_LESSONS.md",
-     "words": "last picture holds about 8 s more"
+     "says": "about 8",
+     "band": [8, 20],
+     "rule": [
+      {"page": "channel/PILOT_LESSONS.md", "words": "last picture holds about 8 s more"},
+      {"page": "channel/CHECKLIST.md", "words": "last picture holds 8 s for the end screen"},
+      {"page": "content/_template/status.md", "words": "holds 8 s"}
+     ]
     },
     {
-     "page": "channel/GROWTH.md",
-     "words": "15-20 seconds"
+     "says": "at least 5, at most 20 (YouTube)",
+     "band": [5, 20],
+     "rule": [
+      {"page": "channel/POLICY.md", "words": "End screens fill the last 5-20 seconds"},
+      {"page": "pipeline/qa/scene_check.py", "words": "END_S = 5.0"}
+     ]
+    },
+    {
+     "says": "15 to 20",
+     "band": [15, 20],
+     "rule": [
+      {"page": "channel/GROWTH.md", "words": "on screen for 15-20 seconds"},
+      {"page": "channel/GROWTH.md", "words": "an end card held 15-20 s"},
+      {"page": "channel/CHECKLIST.md", "words": "aim 15-20 s, proposed"},
+      {"page": "content/_template/status.md", "words": "aim 15-20 s, proposed"},
+      {"page": "content/_template/script.md", "words": "aim 15-20 s, proposed"},
+      {"page": "content/_template/visuals/spec.py", "words": "aim 15-20 s, proposed"},
+      {"page": "channel/PILOT_LESSONS.md", "words": "holds the end card 15-20 s"}
+     ],
+     "not_judged": "proposed 13 Dec 2026, not in force"
     }
    ],
-   "band": [8, 20],
-   "limit": [5, 20],
+   "note": "8 is inside what YouTube allows, so it stands",
    "v7": 8.0
   },
   "thumbnail_words": {
    "kind": "rule",
    "line": "v7.82",
    "what": "Words on thumbnail A",
-   "says": "2 to 4",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/PACKAGING.md",
-     "words": "2-4 words, and"
+     "says": "2 to 4",
+     "band": [2, 4],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "2-4 words, and"},
+      {"page": "channel/CONTENT_GUIDE.md", "words": "2-4 words at most"},
+      {"page": "channel/CONTENT_GUIDE.md", "words": "2-4 Anton words"},
+      {"page": "channel/CHECKLIST.md", "words": "thumbnail words 2-4"},
+      {"page": "content/_template/packaging.md", "words": "Words (2-4"},
+      {"page": "channel/blueprints/6-money-disasters.md", "words": "2-4 Anton words"},
+      {"page": ".claude/skills/yt-video-research/SKILL.md", "words": "and 2-4 words"}
+     ]
+    },
+    {
+     "says": "5 or fewer, three is better",
+     "band": [null, 5],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "Five words or fewer (three is better)"},
+      {"page": "channel/STYLE.md", "words": "five words or fewer (three is better)"},
+      {"page": "channel/STYLE.md", "words": "up to 5 words"}
+     ]
+    },
+    {
+     "says": "3 at most",
+     "band": [null, 3],
+     "rule": [
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "Three words maximum on the thumbnail"},
+      {"page": ".claude/skills/yt-package/title.py", "words": "three is the ceiling at feed size"}
+     ],
+     "not_judged": "a skill; every agent card says the channel pages win over a skill"
     }
    ],
-   "band": [2, 4],
-   "limit": [2, 4],
+   "note": "AGENTS.md sends thumbnails to PACKAGING, so 2 to 4 stands. The markets blueprint asks for three or fewer in its own type",
    "v7": 3
   },
   "thumbnail_b_words": {
    "kind": "rule",
    "line": "v7.82",
    "what": "Words on thumbnail B",
-   "says": "2 to 4",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/PACKAGING.md",
-     "words": "2-4 words, and"
+     "says": "2 to 4",
+     "band": [2, 4],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "2-4 words, and"},
+      {"page": "channel/CONTENT_GUIDE.md", "words": "2-4 words at most"},
+      {"page": "channel/CONTENT_GUIDE.md", "words": "2-4 Anton words"},
+      {"page": "channel/CHECKLIST.md", "words": "thumbnail words 2-4"},
+      {"page": "content/_template/packaging.md", "words": "Words (2-4"},
+      {"page": "channel/blueprints/6-money-disasters.md", "words": "2-4 Anton words"},
+      {"page": ".claude/skills/yt-video-research/SKILL.md", "words": "and 2-4 words"}
+     ]
+    },
+    {
+     "says": "5 or fewer, three is better",
+     "band": [null, 5],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "Five words or fewer (three is better)"},
+      {"page": "channel/STYLE.md", "words": "five words or fewer (three is better)"},
+      {"page": "channel/STYLE.md", "words": "up to 5 words"}
+     ]
+    },
+    {
+     "says": "3 at most",
+     "band": [null, 3],
+     "rule": [
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "Three words maximum on the thumbnail"},
+      {"page": ".claude/skills/yt-package/title.py", "words": "three is the ceiling at feed size"}
+     ],
+     "not_judged": "a skill; every agent card says the channel pages win over a skill"
     }
    ],
-   "band": [2, 4],
-   "limit": [2, 4],
+   "note": "AGENTS.md sends thumbnails to PACKAGING, so 2 to 4 stands. The markets blueprint asks for three or fewer in its own type",
    "v7": 3
   },
   "title_characters": {
    "kind": "rule",
    "line": "v7.84",
    "what": "Characters in title A",
-   "says": "about 60 show in search; 100 at most",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/PACKAGING.md",
-     "words": "up to 100 characters"
+     "says": "about 60 show in search",
+     "band": [null, 60],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "About 60 show in desktop search"},
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "**60 characters**"},
+      {"page": ".claude/skills/yt-package/title.py", "words": "desktop search cuts near"},
+      {"page": ".claude/skills/yt-video-research/SKILL.md", "words": "under 60 characters"},
+      {"page": "pipeline/qa/package_check.py", "words": "len(title) <= 60"}
+     ],
+     "about": true
+    },
+    {
+     "says": "about 40 show on a phone",
+     "band": [null, 40],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "about 40 on a phone feed"},
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "**40** is a mobile home feed"}
+     ],
+     "about": true
+    },
+    {
+     "says": "100 at most",
+     "band": [null, 100],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "up to 100 characters"}
+     ]
     }
    ],
-   "band": [null, 60],
-   "limit": [null, 100],
+   "side_by_side": true,
    "v7": 30
+  },
+  "title_words": {
+   "kind": "rule",
+   "line": "v7.84",
+   "what": "Words in title A",
+   "stated": [
+    {
+     "says": "about 10",
+     "band": [8, 12],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "About 10 words, with a clear payoff"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 6
+  },
+  "title_capital_words": {
+   "kind": "rule",
+   "line": "v7.84",
+   "what": "Words in capitals in title A",
+   "stated": [
+    {
+     "says": "1 at most",
+     "band": [null, 1],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "At most one word in capitals"}
+     ]
+    },
+    {
+     "says": "2 at most",
+     "band": [null, 2],
+     "rule": [
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "Two all-caps words is the ceiling"},
+      {"page": ".claude/skills/yt-package/title.py", "words": "two is the ceiling before it reads as spam"}
+     ],
+     "not_judged": "a skill; every agent card says the channel pages win over a skill"
+    }
+   ],
+   "v7": 0
   },
   "title_b_characters": {
    "kind": "rule",
    "line": "v7.84",
    "what": "Characters in title B",
-   "says": "about 60 show in search; 100 at most",
-   "rule": [
+   "stated": [
     {
-     "page": "channel/PACKAGING.md",
-     "words": "up to 100 characters"
+     "says": "about 60 show in search",
+     "band": [null, 60],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "About 60 show in desktop search"},
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "**60 characters**"},
+      {"page": ".claude/skills/yt-package/title.py", "words": "desktop search cuts near"},
+      {"page": ".claude/skills/yt-video-research/SKILL.md", "words": "under 60 characters"},
+      {"page": "pipeline/qa/package_check.py", "words": "len(title) <= 60"}
+     ],
+     "about": true
+    },
+    {
+     "says": "about 40 show on a phone",
+     "band": [null, 40],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "about 40 on a phone feed"},
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "**40** is a mobile home feed"}
+     ],
+     "about": true
+    },
+    {
+     "says": "100 at most",
+     "band": [null, 100],
+     "rule": [
+      {"page": "channel/PACKAGING.md", "words": "up to 100 characters"}
+     ]
     }
    ],
-   "band": [null, 60],
-   "limit": [null, 100],
+   "side_by_side": true,
    "v7": 39
+  },
+  "title_b_words": {
+   "kind": "rule",
+   "line": "v7.84",
+   "what": "Words in title B",
+   "stated": [
+    {
+     "says": "about 10",
+     "band": [8, 12],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "About 10 words, with a clear payoff"}
+     ],
+     "about": true
+    }
+   ],
+   "v7": 7
+  },
+  "title_b_capital_words": {
+   "kind": "rule",
+   "line": "v7.84",
+   "what": "Words in capitals in title B",
+   "stated": [
+    {
+     "says": "1 at most",
+     "band": [null, 1],
+     "rule": [
+      {"page": "channel/CHECKLIST.md", "words": "At most one word in capitals"}
+     ]
+    },
+    {
+     "says": "2 at most",
+     "band": [null, 2],
+     "rule": [
+      {"page": ".claude/skills/yt-package/SKILL.md", "words": "Two all-caps words is the ceiling"},
+      {"page": ".claude/skills/yt-package/title.py", "words": "two is the ceiling before it reads as spam"}
+     ],
+     "not_judged": "a skill; every agent card says the channel pages win over a skill"
+    }
+   ],
+   "v7": 0
   }
- }
+ },
+ "elsewhere": [
+  {
+   "what": "Loudness and peak",
+   "says": "full film -17 to -12 LUFS, aim -16; peak at or under -1 dBTP",
+   "rule": [
+    {"page": "channel/AGENT_STANDARDS.md", "words": "| Loudness |"},
+    {"page": "channel/CHECKLIST.md", "words": "loudness -17 to -12 LUFS"}
+   ],
+   "by": "final_check.py, pre_albert.py"
+  },
+  {
+   "what": "A picture held into a chapter break",
+   "says": "fails at 4.5 s, warns at 3.5; elsewhere warns at 8",
+   "rule": [
+    {"page": "channel/AGENT_STANDARDS.md", "words": "into a chapter break: FAIL at 4.5 s"}
+   ],
+   "by": "plan_holds.py, final_check.py"
+  },
+  {
+   "what": "Kinds of scene",
+   "says": "at least 12, none over 15% of the pictures; no near-copy within 30 s",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "at least 12 types, no type over 15%"},
+    {"page": "content/_template/status.md", "words": "12+ scene types, none over 15%"},
+    {"page": "channel/imagery_targets.json", "words": "\"min_types\": 12"}
+   ],
+   "by": "scene_similarity.py, near_copy.py"
+  },
+  {
+   "what": "Change of framing",
+   "says": "at least 3 framings and 3 kinds a chapter, at most 2 alike in a row; advice for scene films",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "each chapter uses at least 3 framings and 3 kinds"},
+    {"page": "pipeline/qa/visual_review_prompt.md", "words": "fewer than 3 framings or 3 kinds"}
+   ],
+   "by": "shot_kind.py"
+  },
+  {
+   "what": "A setting",
+   "says": "one passage only, never again",
+   "rule": [
+    {"page": "channel/SCRIPT_FLAWS.md", "words": "every setting in one passage only"},
+    {"page": "channel/SOURCES_YAML.md", "words": "one passage only, never again"}
+   ],
+   "by": "shot_kind.py"
+  },
+  {
+   "what": "Real archive pictures",
+   "says": "at least 1 in each chapter about a real thing",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "has at least 1 archive item"},
+    {"page": "channel/imagery_targets.json", "words": "\"min_items_per_real_subject_chapter\": 1"}
+   ],
+   "by": "archive_sources.py"
+  },
+  {
+   "what": "Made video clips",
+   "says": "at most 10",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "at most 10 a video, only on scenes tagged"},
+    {"page": "content/_template/status.md", "words": "at most 10 AI clips"}
+   ],
+   "by": "clips_check.py"
+  },
+  {
+   "what": "Loose metaphors in pictures",
+   "says": "about 10 a film at most",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "at most about 10 metaphors a video"}
+   ],
+   "by": "no check; the pictures review"
+  },
+  {
+   "what": "A chart that builds",
+   "says": "a new part at least every 6 s",
+   "rule": [
+    {"page": "channel/RULES.md", "words": "a new part drawn at least every 6 s"},
+    {"page": "channel/imagery_targets.json", "words": "\"new_part_max_s\": 6.0"}
+   ],
+   "by": "scene_limits.py"
+  },
+  {
+   "what": "Flashes",
+   "says": "warns above 1 a minute (v7: 0)",
+   "rule": [
+    {"page": "pipeline/qa/scene_check.py", "words": "FLASHES_A_MINUTE = 1.0"}
+   ],
+   "by": "scene_check.py film"
+  },
+  {
+   "what": "Zoom, and an empty graphic",
+   "says": "at most 1.25 times; at most 1 s empty",
+   "rule": [
+    {"page": "pipeline/qa/scene_drawn.py", "words": "EMPTY_MAX_S, FLASH_S, ZOOM_MAX = 1.0, 1.0, 1.25"}
+   ],
+   "by": "scene_drawn.py"
+  },
+  {
+   "what": "Size of text on a phone",
+   "says": "proposals, warn only",
+   "rule": [
+    {"page": "pipeline/qa/picture_targets.json", "words": "\"min_px_720\": 24"}
+   ],
+   "by": "legibility.py"
+  },
+  {
+   "what": "A re-hook",
+   "says": "about every 60 to 90 s",
+   "rule": [
+    {"page": "channel/STRUCTURE.md", "words": "about every 60-90 seconds; one or two light jokes"},
+    {"page": "channel/STRUCTURE.md", "words": "Re-hook about every 60-90 seconds"}
+   ],
+   "by": "no check; the cold review"
+  },
+  {
+   "what": "The twist",
+   "says": "about 6:30, near the middle",
+   "rule": [
+    {"page": "channel/STRUCTURE.md", "words": "| about 6:30 | The twist"},
+    {"page": "channel/blueprints/1-company-stories.md", "words": "| 6:30 | Twist"}
+   ],
+   "by": "no check; the outline review"
+  },
+  {
+   "what": "Light jokes",
+   "says": "one or two",
+   "rule": [
+    {"page": "channel/STRUCTURE.md", "words": "one or two light jokes"},
+    {"page": "channel/CHECKLIST.md", "words": "One or two light jokes"}
+   ],
+   "by": "no check"
+  },
+  {
+   "what": "Short questions the voice answers itself, and fake suspense",
+   "says": "one of each at most",
+   "rule": [
+    {"page": "channel/SCRIPT_FLAWS.md", "words": "At most one in a video; otherwise just say it"},
+    {"page": "channel/SCRIPT_FLAWS.md", "words": "at most once, at the biggest reveal"}
+   ],
+   "by": "ai_tells.py"
+  },
+  {
+   "what": "Speeding the voice up",
+   "says": "4% at most",
+   "rule": [
+    {"page": "channel/QUALITY_STANDARD.md", "words": "at most a 4% speed-up"},
+    {"page": "channel/AGENT_STANDARDS.md", "words": "| Voice speed-up | at most 4%"},
+    {"page": "content/_template/status.md", "words": "speed-up at most 4%"}
+   ],
+   "by": "no check"
+  },
+  {
+   "what": "Slammed phrases in the hook",
+   "says": "2 to 3 at most",
+   "rule": [
+    {"page": "content/_template/status.md", "words": "at most 2-3 slammed phrases"}
+   ],
+   "by": "no check"
+  },
+  {
+   "what": "Score of a title, title candidates",
+   "says": "85 or more; 10 candidates",
+   "rule": [
+    {"page": "channel/PACKAGING.md", "words": "Keep scores of 85+"},
+    {"page": "channel/PACKAGING.md", "words": "**Write 10 candidates.**"}
+   ],
+   "by": "title.py"
+  },
+  {
+   "what": "Tags, hashtags, chapter marks",
+   "says": "8 to 15 tags, exactly 3 hashtags, at least 3 marks of 10 s or more",
+   "rule": [
+    {"page": "channel/PACKAGING.md", "words": "- 8-15 tags"},
+    {"page": "channel/PACKAGING.md", "words": "- **Exactly 3**"},
+    {"page": "channel/PACKAGING.md", "words": "there are at least 3, each lasts 10 seconds or more"}
+   ],
+   "by": "package_check.py"
+  }
+ ]
 }
