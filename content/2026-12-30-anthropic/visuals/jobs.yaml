@@ -76,3 +76,10 @@ jobs:
   est_usd: 0.1
   actual_usd: 0.0821
   note: 6 thumbnail portraits, 3 for this film and 3 for SpaceX (thumbnail/pics), job 6b35b79496fdc27e8a624e34, COMPLETED
+- id: anthropic-image-20261231T034336-46b11f
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.11
+  actual_usd: 0.1
+  note: 9 for the thumbnails (6 likeness portraits, 3 data centres; thumbnail/pics), job 6b35cfa68ed4b5948f9f64f0, COMPLETED

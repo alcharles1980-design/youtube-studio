@@ -1,0 +1,70 @@
+images:
+  tn_v2_1a:
+    p: 3
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, full soft rounded face, fair light skin with a little pink in the cheeks, soft wide jaw, light short stubble, high broad forehead with faint lines, thick medium length brown curly hair, frizzy and pushed up and back from the forehead, shorter at the sides, thin dark rectangular glasses with rounded corners, navy blue suit jacket over an open collared light blue shirt, three quarter view turned to the left, eyes looking to the left, one eyebrow slightly raised, alert questioning look, mouth closed. Very large close-up on the right half of the frame, head and shoulders filling the full height, the whole head and hair inside the frame, clear soft white light on the face, bright cool blue rim light along the hair and shoulder, plain smooth dark slate blue background, empty on the left.
+    w: 1920
+    h: 1088
+    portrait: true
+    hard: false
+    hard_why: thumbnail likeness candidate, one version each
+  tn_v2_1b:
+    p: 3
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, full soft rounded face, fair light skin with a little pink in the cheeks, soft wide jaw, light short stubble, high broad forehead with faint lines, thick medium length brown curly hair, frizzy and pushed up and back from the forehead, shorter at the sides, thin dark rectangular glasses with rounded corners, navy blue suit jacket over an open collared light blue shirt, three quarter view turned slightly to the left, eyes looking at the viewer, brow slightly furrowed, concerned, thinking hard, lips slightly parted as if speaking. Very large close-up on the right half of the frame, head and shoulders filling the full height, the whole head and hair inside the frame, clear soft white light on the face, bright cool blue rim light along the hair and shoulder, plain smooth dark slate blue background, empty on the left.
+    w: 1920
+    h: 1088
+    portrait: true
+    hard: false
+    hard_why: thumbnail likeness candidate, one version each
+  tn_v2_2a:
+    p: 3
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket over an open collared white shirt, three quarter view turned to the left, eyes looking to the left, one eyebrow slightly raised, alert questioning look, mouth closed. Very large close-up on the right half of the frame, head and shoulders filling the full height, the whole head and hair inside the frame, clear soft white light on the face, bright cool blue rim light along the hair and shoulder, plain smooth dark slate blue background, empty on the left.
+    w: 1920
+    h: 1088
+    portrait: true
+    hard: false
+    hard_why: thumbnail likeness candidate, one version each
+  tn_v2_2b:
+    p: 3
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket over an open collared white shirt, three quarter view turned slightly to the left, eyes looking at the viewer, brow slightly furrowed, concerned, thinking hard, lips slightly parted as if speaking. Very large close-up on the right half of the frame, head and shoulders filling the full height, the whole head and hair inside the frame, clear soft white light on the face, bright cool blue rim light along the hair and shoulder, plain smooth dark slate blue background, empty on the left.
+    w: 1920
+    h: 1088
+    portrait: true
+    hard: false
+    hard_why: thumbnail likeness candidate, one version each
+  tn_v2_3a:
+    p: 3
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, broad oval face, fair skin, soft full cheeks, five o'clock shadow, high forehead, wavy curly chestnut brown hair with a few grey strands, medium length and untidy, dark tortoiseshell glasses with softly rectangular lenses, plain charcoal blazer over a plain grey t-shirt, three quarter view turned to the left, eyes looking to the left, one eyebrow slightly raised, alert questioning look, mouth closed. Very large close-up on the right half of the frame, head and shoulders filling the full height, the whole head and hair inside the frame, clear soft white light on the face, bright cool blue rim light along the hair and shoulder, plain smooth dark slate blue background, empty on the left.
+    w: 1920
+    h: 1088
+    portrait: true
+    hard: false
+    hard_why: thumbnail likeness candidate, one version each
+  tn_v2_3b:
+    p: 3
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, broad oval face, fair skin, soft full cheeks, five o'clock shadow, high forehead, wavy curly chestnut brown hair with a few grey strands, medium length and untidy, dark tortoiseshell glasses with softly rectangular lenses, plain charcoal blazer over a plain grey t-shirt, three quarter view turned slightly to the left, eyes looking at the viewer, brow slightly furrowed, concerned, thinking hard, lips slightly parted as if speaking. Very large close-up on the right half of the frame, head and shoulders filling the full height, the whole head and hair inside the frame, clear soft white light on the face, bright cool blue rim light along the hair and shoulder, plain smooth dark slate blue background, empty on the left.
+    w: 1920
+    h: 1088
+    portrait: true
+    hard: false
+    hard_why: thumbnail likeness candidate, one version each
+  tn_dc1:
+    p: 45
+    note: the inside of a brand new modern data centre seen from low in the middle of a wide server aisle, tall glossy black server cabinets with glass doors on both sides, rows of small bright blue and white status lights, long white light strips on the ceiling running to the far end, polished floor reflecting the cool blue light, deep perspective.
+    w: 1920
+    h: 1088
+    hard: false
+    hard_why: thumbnail background, one version each
+  tn_dc2:
+    p: 45
+    note: a huge modern data centre hall seen along a long row of open server racks filled with computer units, neat bundles of cyan cables, bright cyan and violet light glowing between the racks, polished dark floor with reflections, deep perspective.
+    w: 1920
+    h: 1088
+    hard: false
+    hard_why: thumbnail background, one version each
+  tn_dc3:
+    p: 45
+    note: a modern data centre aisle with tall server racks on the left running into the distance, dense rows of glowing cool white and blue lights, clean white ceiling light, light haze, polished floor.
+    w: 1920
+    h: 1088
+    hard: false
+    hard_why: thumbnail background, one version each

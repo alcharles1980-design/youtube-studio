@@ -53,8 +53,10 @@ Dropped from 29 Dec: "BOLD BUT SANE?" (beside his name it can read as asking whe
 
 | | Words | Shown with | Picture (portrait made for the thumbnail, object from the film) | File |
 |---|---|---|---|---|
-| A | AMODEI: / WHO KEEPS IT? | title A | painted Dario Amodei on orange and turquoise (pics/tp_a1.jpg); one computer cut out of an_p48_02 | thumbnail/thumbnail.png |
-| B | AMODEI: / CAN CLAUDE PAY? | title B | painted Dario Amodei on coral and violet (pics/tp_b2.jpg); the big gold coin of an_p09_03 | thumbnail/thumbnail-b.png |
+| A | AMODEI: / WHO KEEPS IT? | title A | Dario Amodei painted as he looks now (pics/tn_v2_1a.png), the film's data centre aisle (an_p14_07) | thumbnail/thumbnail.png |
+| B | AMODEI: / CAN CLAUDE PAY? | title B | the same painted face, another view (pics/tn_v2_1b.png), a data centre aisle made for it (pics/tn_dc1.jpg) | thumbnail/thumbnail-b.png |
+
+**Remade again 30 Dec 2026, late, in concept 3 (as SpaceX), after Albert (22:01 ET): "for Anthropic, the likeness to the founder is not very familiar, so you need to use a more recent picture and change the background to more of a data center setting."** Three likenesses in thumbnail/seen/concepts_v2.jpg, number 1 used; older, fuller face than before. Painted from a written description (no photo was used or opened), so the likeness is not checked against a photo: Albert judges it. NOT yet approved. The paragraph below is about the pair this one replaces.
 
 **Remade 30 Dec 2026 after Albert's no (20:43 ET: "No need thumbnail to match video images and style (same as spcx video style)").** The first pair (flat red ground, torn edge, till of gold, receipt) is replaced. Both now follow MUSK'S PROFIT ENGINE: one loose two-colour oil ground, the painted founder at the left looking to the words, one real object at the lower right, white line then yellow line. Four portraits made with the film's tool and portrait style ($0.08; prompts in thumbnail/pics/prompts.yaml), two used. Beside the SpaceX pair and at 168 px: thumbnail/seen/four-up.jpg. No logo, no dollar figure, no photo of a person; he touches nothing. NOT yet approved.
 - **True to the film:** A: "who ends up with it?" (hook) is answered in the payoff, the companies that own the computers. B: whether the customers will keep paying is chapters 4 to 6, and the payoff says it is still unknown.
