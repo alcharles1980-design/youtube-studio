@@ -8,12 +8,20 @@ const dump = process.argv[3], store = new Map(), uploads = new Map();
 if (dump && fs.existsSync(dump)) for (const [k, o] of JSON.parse(fs.readFileSync(dump))) store.set(k, { data: Buffer.from(o.data, 'base64'), meta: o.meta });
 const save = () => dump && fs.writeFileSync(dump, JSON.stringify([...store].map(([k, o]) => [k, { data: o.data.toString('base64'), meta: o.meta }])));
 const bytes = async (v) => Buffer.from(await new Response(v).arrayBuffer());
-const info = (key, o) => ({ key, size: o.data.length, customMetadata: o.meta, httpEtag: `"${createHash('md5').update(o.data).digest('hex')}"` });
+const info = (key, o) => { const etag = createHash('md5').update(o.data).digest('hex'); return { key, size: o.data.length, customMetadata: o.meta, etag, httpEtag: `"${etag}"` }; };
 const BUCKET = {
-  async put(key, v, opt = {}) { const o = { data: await bytes(v), meta: opt.customMetadata || {} }; store.set(key, o); return info(key, o); },
+  async put(key, v, opt = {}) {
+    if (process.env.FAIL_TRIES && key.endsWith('/tries.json')) throw new Error('store down');
+    const o = { data: await bytes(v), meta: opt.customMetadata || {} }, c = opt.onlyIf, old = store.get(key);      // no await below: check and write are one step, as in R2
+    if (c && (c instanceof Headers ? c.get('if-none-match') === '*' && old : !old || info(key, old).etag !== c.etagMatches)) return null;
+    store.set(key, o); return info(key, o);
+  },
   async head(key) { const o = store.get(key); return o ? info(key, o) : null; },
   async get(key, opt) {
-    const o = store.get(key); if (!o) return null;
+    const o = store.get(key);
+    // the wait comes AFTER the read, so tries sent together all see the same old count, as they can for real
+    if (key.endsWith('/tries.json')) await new Promise((r) => setTimeout(r, 100));
+    if (!o) return null;
     const d = opt && opt.range ? o.data.subarray(opt.range.offset, opt.range.offset + opt.range.length) : o.data;
     return { ...info(key, o), body: new Response(d).body, json: async () => JSON.parse(o.data.toString()) };
   },
@@ -31,7 +39,15 @@ const BUCKET = {
 const hits = new Map();
 const env = {
   BUCKET,
-  LOGIN_LIMITER: { async limit({ key }) { hits.set(key, (hits.get(key) || 0) + 1); return { success: hits.get(key) <= 5 }; } },
+  // off: as seen on the real account, 30 Dec 2026. Otherwise 5 a window (60 s unless LIMITER_MS says), as the binding is meant to work
+  LOGIN_LIMITER: {
+    async limit({ key }) {
+      const now = Date.now(), win = Number(process.env.LIMITER_MS || 60000);
+      let h = hits.get(key); if (!h || now - h.at >= win) { h = { at: now, n: 0 }; hits.set(key, h); }
+      h.n += 1;
+      return { success: process.env.LIMITER === 'off' || h.n <= 5 };
+    },
+  },
   PASSWORD_HASH: process.env.PASSWORD_HASH, UPLOAD_TOKEN_HASH: process.env.UPLOAD_TOKEN_HASH, SESSION_KEY: process.env.SESSION_KEY,
 };
 

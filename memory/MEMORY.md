@@ -115,6 +115,8 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-30 · A fault found late was usually there early: sweep for its kind over the whole script at the first find _(ops/claims-sweep, unknown)_
 - 2026-12-30 · Stopping processes by name reaches other agents: stop only your own, by number _(ops/coach-dec30, unknown)_
 - 2026-12-30 · a connector being signed in does not mean it holds the scopes a deploy needs: test the exact calls before promising a go-live time _(ops/download-page, unknown)_
+- 2026-12-31 · Cloudflare's rate limiter is approximate and let 15 quick tries through: never rely on it alone for a lock _(ops/share-limit, unknown)_
+- 2026-12-31 · the per-page lock is shared by anyone holding the link: document it and keep sessions unaffected _(ops/share-limit, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

@@ -7,6 +7,8 @@
 const ID = /^[a-f0-9]{32}$/;
 const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/;
 const SESSION_S = 12 * 3600;
+const MAX_TRIES = 10;          // password tries a page takes in one window, right or wrong
+const LOCK_S = 15 * 60;        // the window
 const enc = new TextEncoder();
 
 const BASE_HEADERS = {
@@ -39,11 +41,16 @@ async function sign(env, id, exp) {
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(`${id}.${exp}.${env.PASSWORD_HASH}`)));
 }
 
-async function loggedIn(request, env, id) {
-  const m = (request.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)s_${id}=(\\d+)\\.([a-f0-9]{64})`));
+// Two kinds of session. A page's login opens that page (cookie s_<id>). The index's login opens the index and every page it lists
+// (cookie __Host-set, signed for "set", which is never a page id). Both end after 12 hours or with a new password.
+async function goodCookie(request, env, name, subject) {
+  const m = (request.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)${name}=(\\d+)\\.([a-f0-9]{64})`));
   if (!m || Number(m[1]) < Date.now() / 1000) return false;
-  return same(m[2], await sign(env, id, m[1]));
+  return same(m[2], await sign(env, subject, m[1]));
 }
+
+const inSet = (request, env) => goodCookie(request, env, '__Host-set', 'set');
+const loggedIn = async (request, env, id) => (await goodCookie(request, env, `s_${id}`, id)) || inSet(request, env);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -63,8 +70,8 @@ input{font:inherit;padding:11px;width:100%;box-sizing:border-box;margin-bottom:1
   });
 }
 
-const loginPage = (id, msg = '', status = 200) => html(`<h1>Private download page</h1>${msg ? `<p>${esc(msg)}</p>` : ''}
-<form method="post" action="/p/${id}/login"><input type="password" name="password" placeholder="Password" autocomplete="current-password" autocapitalize="off" required>
+const loginPage = (kind, id, msg = '', status = 200) => html(`<h1>Private download page</h1>${msg ? `<p>${esc(msg)}</p>` : ''}
+<form method="post" action="/${kind}/${id}/login"><input type="password" name="password" placeholder="Password" autocomplete="current-password" autocapitalize="off" required>
 <button class="b">Open</button></form>`, status);
 
 const COPY_JS = `document.querySelectorAll('button[data-copy]').forEach(function(b){b.addEventListener('click',function(){
@@ -77,7 +84,43 @@ function videoPage(id, m) {
   const files = (m.files || []).map((f) => `<section><h2>${esc(f.label)}</h2>${f.image ? `<img src="/p/${id}/f/${esc(f.name)}" alt="${esc(f.label)}">` : ''}
 <a class="b" href="/p/${id}/f/${esc(f.name)}" download>Download</a> <small>${mb(f.size)}</small></section>`).join('');
   const texts = (m.texts || []).map((t, i) => `<section><h2>${esc(t.label)}</h2><pre id="t${i}">${esc(t.text)}</pre><button class="b" data-copy="t${i}">Copy</button></section>`).join('');
-  return html(`<h1>${esc(m.title)}</h1><p><small>Prepared ${esc(m.created)}</small></p>${files}${texts}`, 200, COPY_JS);
+  const missing = (m.missing || []).length ? `<section><h2>Missing from this pack</h2><ul>${m.missing.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>` : '';
+  return html(`<h1>${esc(m.title)}</h1><p><small>Prepared ${esc(m.created)}</small></p>${missing}${files}${texts}`, 200, COPY_JS);
+}
+
+// what the index shows of a page, kept beside its manifest so that listing does not read every page
+function summary(m) {
+  const missing = [];
+  let size = 0;
+  for (const t of m.missing || []) {
+    size += String(t).length;
+    if (size > 1200) { missing.push(`and ${m.missing.length - missing.length} more (see the folder)`); break; }
+    missing.push(String(t));
+  }
+  return { title: String(m.title || '').slice(0, 200), created: String(m.created || '').slice(0, 40), files: String((m.files || []).length), missing: JSON.stringify(missing) };
+}
+
+// Every published page, read from the bucket each time: never out of date, and a removed page is gone at once.
+async function folders(env) {
+  const out = [];
+  for (const o of await listAll(env, 'v/', ['customMetadata'])) {
+    const m = /^v\/([a-f0-9]{32})\/manifest\.json$/.exec(o.key);
+    if (!m) continue;
+    let s = o.customMetadata || {};
+    if (s.files === undefined) {      // published before the index existed
+      const manifest = await getManifest(env, m[1]);
+      if (!manifest) continue;
+      s = summary(manifest);
+    }
+    if (Number(s.files) > 0) out.push({ id: m[1], title: s.title, created: s.created, missing: JSON.parse(s.missing || '[]') });   // no files: a check's throwaway page
+  }
+  return out.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+function indexPage(list) {
+  const folder = (f) => `<section><h2>${esc(f.title)}</h2><p><small>Prepared ${esc(f.created)}</small></p>${f.missing.length
+    ? `<p>Not complete. Missing:</p><ul>${f.missing.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p>Complete</p>'}<a class="b" href="/p/${f.id}">Open folder</a></section>`;
+  return html(`<h1>Videos (${list.length})</h1>${list.map(folder).join('') || '<p>No video is published.</p>'}`);
 }
 
 const getManifest = async (env, id) => {
@@ -128,11 +171,11 @@ async function download(request, env, id, name) {
   return new Response(body, { status, headers });
 }
 
-async function listAll(env, prefix) {
+async function listAll(env, prefix, include) {
   const out = [];
   let cursor;
   do {
-    const page = await env.BUCKET.list({ prefix, cursor, limit: 1000 });
+    const page = await env.BUCKET.list({ prefix, cursor, limit: 1000, include });
     out.push(...page.objects);
     cursor = page.truncated ? page.cursor : undefined;
   } while (cursor);
@@ -152,8 +195,9 @@ async function api(request, env, url) {
   const [kind, id, name] = parts;
   if (kind !== 'v' || !ID.test(id || '') || parts.length > 3) return notFound();
   if (name === undefined) {
-    if (method !== 'DELETE') return notFound();
+    if (method !== 'DELETE' && method !== 'GET') return notFound();
     const all = await listAll(env, `v/${id}/`);
+    if (method === 'GET') return json({ names: all.map((o) => o.key.slice(`v/${id}/`.length)) });   // the uploader clears old copies
     await env.BUCKET.delete(`v/${id}/manifest.json`);   // the page goes first
     for (let i = 0; i < all.length; i += 1000) await env.BUCKET.delete(all.slice(i, i + 1000).map((o) => o.key));
     return json({ deleted: all.length });
@@ -179,7 +223,13 @@ async function api(request, env, url) {
     if (method === 'DELETE') { await up.abort(); return json({ aborted: true }); }
     return notFound();
   }
-  if (method === 'PUT') return json({ size: (await env.BUCKET.put(key, await request.arrayBuffer(), meta)).size });
+  if (method === 'PUT') {
+    const data = await request.arrayBuffer();
+    if (name === 'manifest.json') {
+      try { Object.assign(meta.customMetadata, summary(JSON.parse(new TextDecoder().decode(data)))); } catch { /* the index reads the manifest itself then */ }
+    }
+    return json({ size: (await env.BUCKET.put(key, data, meta)).size });
+  }
   if (method === 'DELETE') { await env.BUCKET.delete(key); return json({ deleted: 1 }); }
   return notFound();
 }
@@ -198,6 +248,23 @@ async function readCapped(request, cap) {
   }
 }
 
+// Cloudflare's rate limit is approximate and let 15 quick tries through (30 Dec 2026), so the page counts its own, in the bucket.
+// A try is counted BEFORE the password is looked at, with a write that only succeeds if nobody else wrote in between, so tries
+// sent together cannot all be looked at. Anything unsure (a lost write, a store error) refuses.
+async function takeTry(env, id) {
+  const key = `v/${id}/tries.json`, now = Math.floor(Date.now() / 1000);
+  try {
+    const old = await env.BUCKET.get(key);
+    let s = old ? await old.json() : null;
+    if (!s || now - s.since >= LOCK_S) s = { since: now, n: 0 };
+    if (s.n >= MAX_TRIES) return false;
+    const onlyIf = old ? { etagMatches: old.etag } : new Headers({ 'if-none-match': '*' });
+    return Boolean(await env.BUCKET.put(key, JSON.stringify({ since: s.since, n: s.n + 1 }), { onlyIf }));
+  } catch {
+    return false;
+  }
+}
+
 export async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -206,25 +273,35 @@ export async function handle(request, env) {
   if (path === '/health') return json({ ok: ready }, ready ? 200 : 503);
   if (!ready) return reply('Not available', 503);
   if (path.startsWith('/api/')) return api(request, env, url);
-  const m = /^\/p\/([a-f0-9]{32})(?:\/(login)|\/f\/([^/]+))?$/.exec(path);
-  if (!m) return notFound();   // no index, no listing
-  const [, id, login, name] = m;
+  const m = /^\/(p|i)\/([a-f0-9]{32})(?:\/(login)|\/f\/([^/]+))?$/.exec(path);
+  if (!m) return notFound();   // no listing without a password
+  const [, kind, id, login, name] = m;
+  if (kind === 'i' && name !== undefined) return notFound();
+  const marker = `v/${id}/${kind === 'i' ? 'index.json' : 'manifest.json'}`;     // an address is an index or a page, never both
   if (login) {
     if (request.method !== 'POST') return notFound();
     const { success } = await env.LOGIN_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
-    if (!success) return loginPage(id, 'Too many tries. Wait a minute.', 429);
+    if (!success) return loginPage(kind, id, 'Too many tries. Wait a minute.', 429);
     const form = await readCapped(request, 2000);
     if (form === null) return reply('Too large', 413);
     const password = (new URLSearchParams(form).get('password') || '').trim();
-    if (!same(await sha256(password), env.PASSWORD_HASH)) return loginPage(id, 'Wrong password.', 401);
+    // nothing there, no check: otherwise a made-up address would answer "right or wrong" without any count
+    if (!(await env.BUCKET.head(marker))) return loginPage(kind, id, 'Wrong password.', 401);
+    if (!(await takeTry(env, id))) return loginPage(kind, id, 'Too many tries. Wait 15 minutes.', 429);
+    if (!same(await sha256(password), env.PASSWORD_HASH)) return loginPage(kind, id, 'Wrong password.', 401);
     const exp = Math.floor(Date.now() / 1000) + SESSION_S;
+    const [cookie, subject, scope] = kind === 'i' ? ['__Host-set', 'set', '/'] : [`s_${id}`, id, `/p/${id}`];
     return reply(null, 303, {
-      location: `/p/${id}`,
-      'set-cookie': `s_${id}=${exp}.${await sign(env, id, exp)}; Path=/p/${id}; Max-Age=${SESSION_S}; HttpOnly; Secure; SameSite=Lax`,
+      location: `/${kind}/${id}`,
+      'set-cookie': `${cookie}=${exp}.${await sign(env, subject, exp)}; Path=${scope}; Max-Age=${SESSION_S}; HttpOnly; Secure; SameSite=Lax`,
     });
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') return notFound();
-  if (!(await loggedIn(request, env, id))) return name ? reply('Open the download page and enter the password first.', 401) : loginPage(id);
+  if (kind === 'i') {
+    if (!(await inSet(request, env))) return loginPage(kind, id);
+    return (await env.BUCKET.head(marker)) ? indexPage(await folders(env)) : notFound();
+  }
+  if (!(await loggedIn(request, env, id))) return name ? reply('Open the download page and enter the password first.', 401) : loginPage(kind, id);
   if (name) return NAME.test(name) ? download(request, env, id, name) : notFound();
   const manifest = await getManifest(env, id);
   return manifest ? videoPage(id, manifest) : notFound();
