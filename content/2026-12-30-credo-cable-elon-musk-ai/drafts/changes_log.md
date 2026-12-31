@@ -1,5 +1,8 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 12 (31 Dec 2026): draft 11 with one sentence reworded, line 48 (handoff 25). "And customers like these" claimed more than the filing, which speaks of customers in general:
+- And in general, Credo's customers aren't tied down by much. <- c166 (research/sources/credo-2026-06-15-10k-fy26-excerpt.txt): "We generally do not obtain long-term commitments with our customers or commitments for minimum purchases from our customers."; c168 (research/sources/credo-2026-06-15-10k-fy26-excerpt.txt): "In some cases, our customers may cancel purchase orders on relatively short notice to us and without penalty to them"
+
 Draft 11 (31 Dec 2026): draft 10 with the points of handoff 23 fixed. 5 sentences reworded, "But he had to wait for it." cut; the card of chapter 4 on the finance chief now reads "ABOVE 10% OF SALES IN THE COMING QUARTERS" (c124, "three to five customers will be greater than 10% of revenue in the coming quarters"):
 - And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime. <- c20 (research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt): "They've achieved 99.9% uptime."
 - AI would later help to change those numbers. <- c210 (research/sources/credo-2024-12-02-release-q2fy25-brennan.txt): "I am pleased to share that this turning point has arrived, and we are experiencing even greater demand than initially projected, driven by AI deployments and deepening customer relationships."

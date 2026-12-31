@@ -1,5 +1,5 @@
-"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 11; draft 10's version is in git, commit f71a305b).
-usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft11.md and drafts/says_proposed_draft11.yaml; with --land also script.md
+"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 12; draft 11's version is in git, commit e15c1384).
+usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft12.md and drafts/says_proposed_draft12.yaml; with --land also script.md
 Each spoken sentence carries the ledger rows it rests on; "" = narration, a question or our own opinion."""
 import re, sys, yaml, pathlib
 V = pathlib.Path(__file__).resolve().parents[1]
@@ -167,7 +167,7 @@ p('A loading bay with one lorry leaving in a hurry and others waiting, a wall cl
   ('His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.', 'c124'))
 p('Two quarters side by side, 52%, TO JANUARY 2023 and 51%, TO OCTOBER 2026; then the annual report open at one lit line, "WE GENERALLY DO NOT OBTAIN LONG-TERM COMMITMENTS WITH OUR CUSTOMERS" (c166), small card IN SOME CASES, ORDERS CAN BE CANCELLED AT RELATIVELY SHORT NOTICE, WITHOUT PENALTY (c168). Source: Credo Form 10-K, 15 Jun 2026; Forms 10-Q, 2 Mar 2023 and 2 Dec 2026.',
   ('But Brennan was talking about customers who speed up, and in February 2023 one had slowed down.', 'c123 c101'),
-  ("And customers like these aren't tied down by much.", 'c166 c168'),
+  ("And in general, Credo's customers aren't tied down by much.", 'c166 c168'),
   ('"We generally do not obtain long-term commitments with our customers", says Credo\'s annual report from June 2026.', 'c166'))
 
 sec('Chapter 5: The eighth metre')
@@ -286,6 +286,7 @@ LOG_ROWS = {   # sentences that need no row of their own: the rows whose source 
 }
 MOVED = []   # sentences unchanged since draft 8 that now name one more row
 NEW_ROWS = []   # c262 is in the ledger since 31 Dec 2026
+NOT_SAYS = {('c168', "And in general, Credo's customers aren't tied down by much.")}   # handoff 25 puts these words on c166 only
 def part(i, s):
     for (row, start), piece in SAYS_PART.items():
         if row == i and s.startswith(start):
@@ -311,7 +312,7 @@ def log(led, prev):
     return out
 
 def sources(says_rows, led):
-    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft11.yaml.', '']
+    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft12.yaml.', '']
     for t, ps in S:
         out.append(f'- **{t}**')
         for _, ss in ps:
@@ -330,19 +331,19 @@ if __name__ == '__main__':
     led = {c['id']: c for c in yaml.safe_load(open(V/'claims.yaml'))['claims'] + NEW_ROWS}
     old = {i: c.get('says') or [] for i, c in led.items()}
     script = ' '.join(s for _, ps in S for _, ss in ps for s, _ in ss)
-    prev = (V/'drafts/script_draft10.md').read_text().split('## Sources')[0]
+    prev = (V/'drafts/script_draft11.md').read_text().split('## Sources')[0]
     says = {}       # only rows a changed sentence touches: the ledger's says that are still spoken, plus the new sentences
     for i, c in led.items():
         keep = [x for x in c.get('says') or [] if x in script]
-        new = [part(i, s) for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and (s not in prev or any(i == m and s.startswith(b) for m, b in MOVED))]
+        new = [part(i, s) for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and (i, s) not in NOT_SAYS and (s not in prev or any(i == m and s.startswith(b) for m, b in MOVED))]
         keep = [x for x in keep if not any(x in n for n in new)]
         if new or len(keep) != len(c.get('says') or []): says[i] = keep + new
-    head = '''# Proposed "says" for claims.yaml, script draft 11 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
-# Only the rows that a sentence changed since draft 10 touches. Each list REPLACES that row's says. No new rows.
+    head = '''# Proposed "says" for claims.yaml, script draft 12 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a sentence changed since draft 11 touches. Each list REPLACES that row's says. No new rows.
 # Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
 '''
-    (V/'drafts/says_proposed_draft11.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
-    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 11 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
+    (V/'drafts/says_proposed_draft12.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
+    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 12 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
     n = 0
     for t, ps in S:
         body.append('## ' + t); w = 0
@@ -350,5 +351,5 @@ if __name__ == '__main__':
             sp = ' '.join(s for s, _ in ss); w += len(sp.split()); body.append(f'[{note}] {sp}')
         body.append(''); n += w; print(f'{w:5} {n:5}  {t}')
     txt = '\n'.join(body) + '\n' + sources(says, led) + '\n'
-    (V/'drafts/script_draft11.md').write_text(txt)
+    (V/'drafts/script_draft12.md').write_text(txt)
     if '--land' in sys.argv: (V/'script.md').write_text(txt)

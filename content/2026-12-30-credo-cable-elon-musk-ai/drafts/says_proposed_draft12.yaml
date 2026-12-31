@@ -1,0 +1,8 @@
+# Proposed "says" for claims.yaml, script draft 12 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a sentence changed since draft 11 touches. Each list REPLACES that row's says. No new rows.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c166:
+  - '"We generally do not obtain long-term commitments with our customers", says Credo''s annual report from June 2026'
+  - Credo says its customers generally make no long-term commitments
+  - And in general, Credo's customers aren't tied down by much

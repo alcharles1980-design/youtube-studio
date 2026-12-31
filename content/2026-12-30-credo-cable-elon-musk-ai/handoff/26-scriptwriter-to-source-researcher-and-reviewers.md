@@ -1,0 +1,7 @@
+# Handoff: scriptwriter to source-researcher, then cold-reviewer and fact-checker (31 Dec 2026, draft 12)
+1. **Done:** draft 12 landed in `script.md` (2,814 words). One sentence changed, line 48 (c166, c168): "And in general, Credo's customers aren't tied down by much." It is handoff 25's wording, unaltered. No other spoken word and no picture note changed; the title line, the pointer to the says file and that sentence's Sources entry follow the draft. Logged in `drafts/changes_log.md`.
+2. **Checks run:** `precheck.py --stage script` PASS, 0 FAIL of 6; `contract_check.py --stage script` 0 FAIL, both without the says and with them (`audits/2026-12-31_contract_check_draft12_with_says.txt`); `ai_tells` known-wrong list empty; `fact_diff` against draft 11: only this sentence (`audits/2026-12-31_fact_diff_draft12.txt`); `note_screen` 0 FAIL. `number_meaning` is advice, not a gate: it still lists 29 numbers as unexplained, none in the changed sentence. `say.py --check` not run: it reads `voice/lines.json`, which is not made yet.
+3. **Open doubts:** "in general" is followed at once by the filing's "We generally", a small echo by ear; kept because the wording is the researcher's. No check fails while the says are missing, so nothing automatic will remind anyone to apply them.
+4. **For the next stage:** source-researcher applies `drafts/says_proposed_draft12.yaml` (one row, c166, as handoff 25 said; c168 gets none). Then the fresh reviews.
+5. **Definition of done met:** yes, once the says are applied.
+6. **Suggestion:** none.
