@@ -418,6 +418,8 @@ def launch(kind, folder, args):
                tools=tools, attach=[str(pathlib.Path(a).resolve()) for a in args['attach']], cut=(str(pathlib.Path(args['cut']).resolve()) if args.get('cut') else None),
                head=head_sha(), precheck=pre, tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
                frames=frames)
+    if kind == 'opening':
+        import voice_check; rec['film_inputs'] = voice_check.opening_inputs(folder)      # status_sync: a hook voiced again after this review is seen
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))
     print(brief(rec, folder))
@@ -613,7 +615,6 @@ def save(kind, folder, args=None):
     if standing == 'NEEDS ALBERT':
         print(f'STANDING: NEEDS ALBERT. {rnd} scored rounds counted and no clear pass: the next step is his word, not another round. Ask him; record it with scripts/approve.py record; then review.py launch.')
     else: print(f'STANDING: {standing}' + (f' (round {rnd} of {lim} before Albert decides)' if standing == 'FIX FIRST' and k['scored'] else ''))
-    import status_sync; status_sync.after(folder)      # the boxes this review proves are ticked now, not by hand later (30 Dec 2026)
     return 0
 
 

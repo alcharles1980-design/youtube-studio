@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One pre-review command: every automatic check, one PASS / FAIL table (20 Dec 2026, Albert's speed-up plan item 2; PILOT_LESSONS 118).
 
-usage: python3 scripts/precheck.py content/<folder> [--stage script|opening|pictures|render] [--cut WORK/opening-test.mp4] [--serial] [--json] [--no-sync]
+usage: python3 scripts/precheck.py content/<folder> [--stage script|opening|pictures|render] [--cut WORK/opening-test.mp4] [--serial] [--json]
   A NOTE row does not fail: still areas, bare background and shot rotation only advise on scene films (Albert, 29 Dec 2026).
   --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check
            pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
@@ -13,8 +13,7 @@ usage: python3 scripts/precheck.py content/<folder> [--stage script|opening|pict
   The script stage also FAILs on template placeholders or empty required fields in brief.md, outline.md and metadata.json (line numbers named).
   Checks run two at a time and take about 2 minutes or less. Exit 0 = every row PASS (or SKIP: not applicable, said why); 1 = any FAIL.
 Every run over committed files also keeps its result, PASS or FAIL, in <video>.<stage>.last.json there (P118).
-On PASS it then runs scripts/status_sync.py, which ticks the status.md boxes a check proves (--no-sync: not; the one tracked file this can change).
-On PASS it writes a small UNTRACKED stamp (WORK/precheck/<video>.<stage>.json, git-ignored): the stage, the commit and a hash of the video's tracked
+On PASS it writes a small UNTRACKED stamp (WORK/precheck/<video>.<stage>.json, git-ignored; contract C9: no tracked file is written): the stage, the commit and a hash of the video's tracked
 files (audits/, handoff/, status.md and media.json left out, since reviews and notes change them). `scripts/review.py launch` refuses without a stamp that matches the video as committed now
 (script stage for cold / fact / viewer; pictures stage for pictures; opening stage, of that same cut, for opening; none for compliance); `--skip-precheck "<reason, 15+ characters>"` goes ahead and is logged in the launch record."""
 import concurrent.futures as cf, hashlib, json, os, pathlib, re, subprocess, sys, time
@@ -177,7 +176,29 @@ def has(v, rel): return (pathlib.Path(v) / rel).exists()
 
 # ---------- template placeholders (30 Dec 2026: a viewer test stopped on a brief.md that still held "<...>") ----------
 TOKEN = re.compile(r'<[^<>\n`]{1,200}>')
-STRUCTURE_FIELDS = ('type', 'blueprint', 'blueprint_version', 'hook_type', 'order', 'chapters', 'twist_pct', 'ending_type', 'title_formula', 'minutes', 'planned_change')
+STRUCTURE_FIELDS = ('type', 'blueprint', 'blueprint_version', 'hook_type', 'order', 'chapters', 'ending_type', 'title_formula', 'minutes', 'planned_change')      # twist_pct: the codebook says blank if none
+COMPLETE_FROM = '2026-12-29'      # videos from here are held to the template's sections and fields; older ones were written before them
+MARKS = re.compile(r'<TODO[^<>\n]*>?|\bTODO\b|\bTBC\b')
+# (file, the start of a heading or bold label that must be there, with text under it); matched without numbering and case
+NEEDED = {'brief.md': ('type and blueprint', 'format', 'the one question', 'the person the story is told through', 'viewer', 'after watching', 'why now', 'original angle', 'our own data',
+                       'our own analysis', 'two ', 'realistic ai footage', 'budget'),
+          'outline.md': ('type and structure', 'promise', 'opening', 'chapter', 'the person the story', 'money, plans', 'ending')}
+
+
+def missing(name, lines):
+    """-> the needed headings (outline) or bold labels (brief) that are absent or have nothing after them."""
+    head = re.compile(r'##\s+(?:\d+[a-z]?\.\s*)?(.*)') if name == 'outline.md' else re.compile(r'(?:- )?\*\*(.+?)\*\*(.*)')
+    stop = re.compile(r'##\s') if name == 'outline.md' else re.compile(r'##\s|(?:- )?\*\*')
+    held = {}
+    for i, line in enumerate(lines):
+        m = head.match(line)
+        if not m: continue
+        body = [m.group(2)] if name == 'brief.md' else []
+        for nxt in lines[i + 1:]:
+            if stop.match(nxt): break
+            body.append(nxt)
+        held.setdefault(m.group(1).strip().lower(), []).append(bool(re.sub(r'[\s|:.\-#*]', '', ''.join(body))))
+    return [w for w in NEEDED[name] if not any(k.startswith(w) and any(v) for k, v in held.items())]
 DOCS = ('brief.md', 'outline.md', 'metadata.json')
 
 
@@ -197,19 +218,26 @@ def unfilled(folder, name):
         except (ValueError, AttributeError): return [f'{name}: it is not valid JSON']
         empty = [k for k in ('title',) if not m.get(k)] + [f'structure.{k}' for k in STRUCTURE_FIELDS if s.get(k) in (None, '')]
         def where(k): return next((i for i, l in enumerate(lines, 1) if f'"{k.split(".")[-1]}"' in l), 1)
-        return [f'{name} line {where(k)}: "{k}" is empty' for k in empty] + [f'{name} line {i}: template placeholder {t}' for i, l in enumerate(lines, 1) for t in TOKEN.findall(l)]
+        out = [f'{name} line {where(k)}: "{k}" is empty' for k in empty]
+        for i, l in enumerate(lines, 1):      # only the template's "<...>" or a whole value "<words>": a description may say "from <10 to >5" or link <https://...>
+            whole = [t for t in re.findall(r'"(<[^<>"]*>)"', l) if '://' not in t]
+            out += [f'{name} line {i}: template placeholder {t}' for t in whole or (['<...>'] if '<...>' in l else []) + MARKS.findall(l)]
+        return out
     try: tpl = (ROOT / 'content/_template' / name).read_text().split('\n')
     except OSError: return [f'{name}: content/_template/{name} is missing, so nothing can tell what is unfilled']
     tokens = {t for l in tpl for t in TOKEN.findall(l)} | {'<...>'}
     same = {l.rstrip() for l in tpl if _fill_line(l.rstrip())}
     out = []
     for i, line in enumerate(lines, 1):
-        held = [t for t in TOKEN.findall(line) if t in tokens]
+        held = [t for t in TOKEN.findall(line) if t in tokens] + MARKS.findall(line)
         nxt = lines[i] if i < len(lines) else ''
         if held: out.append(f'{name} line {i}: template placeholder {held[0][:40]}')
         elif line.rstrip() in same and not nxt.startswith((' ', '\t')) and not (line.rstrip().endswith((':', ':**')) and nxt.strip() and nxt.rstrip() not in same and not nxt.startswith(('#', '- **'))):
             out.append(f'{name} line {i}: still the template\'s line, not filled in ("{line.strip()[:50]}")')
         elif name == 'brief.md' and re.match(r'- \*\*[^*]+:\*\*\s*$', line) and not nxt.strip(): out.append(f'{name} line {i}: empty field {line.strip()[:50]}')
+    if not text.strip(): return [f'{name} line 1: the file is empty']
+    day = re.match(r'\d{4}-\d{2}-\d{2}', pathlib.Path(folder).resolve().name)
+    if not day or day.group(0) >= COMPLETE_FROM: out += [f'{name} line -: missing or empty "{w.strip()}"' for w in missing(name, lines)]
     return out
 
 
@@ -217,7 +245,7 @@ def placeholders(v, ctx):
     bad = [x for n in DOCS for x in unfilled(v, n)]
     if not bad: return 'PASS', 'brief.md, outline.md, metadata.json: nothing left from the templates'
     nums = {}
-    for x in bad: nums.setdefault(x.split()[0].rstrip(':'), []).append(re.search(r'line (\d+)', x).group(1) if ' line ' in x else '-')
+    for x in bad: m = re.search(r'line (\d+)', x.split(': ')[0]); nums.setdefault(x.split()[0].rstrip(':'), []).append(m.group(1) if m else '-')
     return 'FAIL', f'{len(bad)} unfilled; ' + '; '.join(f'{n} line(s) {", ".join(l)}' for n, l in nums.items()) + f' (first: {bad[0]})'
 
 
@@ -263,7 +291,8 @@ def opening_checks(v, ctx):
     why = 'no opening film: --cut WORK/opening-test.mp4 (render_video.py --opening makes it)'
     def need(fn): return fn if ok else (lambda v_, c: ('FAIL', why))
     return [(n, fn, True, '') for n, fn in (('opening_check', need(opening_cut)), ('made_from', need(made_from)), ('hook text_fit', need(hook_text_fit)),
-                                           ('contract voice', contract('voice')), ('screens reviewed', screens_reviewed))]
+                                           ('contract voice', contract('voice')), ('screens reviewed', screens_reviewed),
+                                           *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet'])) for n in ('archive_sources', 'ai_disclosure')])]
 
 
 def checks(v, stage):
@@ -346,8 +375,6 @@ def main(a):
             f = stamp_path(v, stage)
             f.write_text(json.dumps(rec, indent=1))
             print(f'stamp: {f.relative_to(ROOT) if f.is_relative_to(ROOT) else f} (untracked)')
-            if '--no-sync' not in a:
-                sys.path.insert(0, str(ROOT / 'scripts')); import status_sync; status_sync.after(v)
     return 1 if fails else 0
 
 

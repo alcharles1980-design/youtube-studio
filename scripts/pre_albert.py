@@ -115,7 +115,14 @@ class Tee:
     def flush(self): self.real.flush()
 
 
-def save_record(folder, video, mode, text, passed):
+def judged(folder, mode):
+    """The record lines of what this run judged, by content (status_sync.py compares them with the files now): the film's inputs and the review stamps."""
+    if mode != 'opening': return []
+    stamps = [(l, x) for l, x in versions.stamp_lines(folder) if l not in ('Revision', 'Claims blob')] + [('Brief sha', versions.brief_sha(folder))]
+    return [f'- input {k}: {v}' for k, v in sorted(voice_check.opening_inputs(folder).items())] + [f'- stamp {l}: {x}' for l, x in stamps]
+
+
+def save_record(folder, video, mode, text, passed, read=()):
     """audits/<date>_pre_albert_<opening|render>.md: the full output, the file's sha256, where it is stored, the contact sheet. A 'PASS' in status.md points here."""
     from clock import today, stamp
     try:
@@ -125,7 +132,7 @@ def save_record(folder, video, mode, text, passed):
     except (OSError, ValueError): digest = voice_check.sha256(video) if video.is_file() else '(no file)'; where = 'no readable media.json'
     sheet = next((str(c) for c in (video.with_name(video.stem + '-contact.jpg'), video.parent / 'opening-test-contact.jpg') if c.exists()), 'none found next to the video')
     out = folder / 'audits' / f'{today().isoformat()}_pre_albert_{mode}.md'; out.parent.mkdir(exist_ok=True)
-    out.write_text(f"# pre_albert {mode}: {'PASS' if passed else 'FAIL'} ({stamp()})\n\n- video: {video}\n- sha256: {digest}\n- stored: {where}\n- contact sheet: {sheet}\n\n```\n{text}\n```\n")
+    out.write_text(f"# pre_albert {mode}: {'PASS' if passed else 'FAIL'} ({stamp()})\n\n- video: {video}\n- sha256: {digest}\n- stored: {where}\n- contact sheet: {sheet}\n{''.join(x + chr(10) for x in read)}\n```\n{text}\n```\n")
     return out
 
 
@@ -141,6 +148,8 @@ def main():
     f = pathlib.Path(a[0]); folder = (pathlib.Path.cwd() / f if not f.is_absolute() and (pathlib.Path.cwd() / f).is_dir() else ROOT / f if not f.is_absolute() else f).resolve()
     bad, notes = [], []
     if not folder.is_dir() or not (folder / 'script.md').exists(): sys.exit(f'PRE-ALBERT: FAIL - no script.md in {folder}')
+    try: read = judged(folder, mode.lstrip('-'))      # before the checks run: what they are about to read
+    except (OSError, ValueError): read = []
     if not video.is_file(): bad.append(f'FRESH: the video {video} is not there')
     script = folder / 'script.md'
     offline = '--offline' in a
@@ -254,7 +263,7 @@ def main():
     print('nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).')
     print('PRE-ALBERT: PASS' if not bad else 'PRE-ALBERT: FAIL - do not send')
     sys.stdout = tee.real
-    try: print('record saved:', save_record(folder, video, mode.lstrip('-'), ''.join(tee.buf), not bad))
+    try: print('record saved:', save_record(folder, video, mode.lstrip('-'), ''.join(tee.buf), not bad, read))
     except OSError as e: print(f'WARN: could not save the record under audits/ ({e})')
     sys.exit(0 if not bad else 1)
 

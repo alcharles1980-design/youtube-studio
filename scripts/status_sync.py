@@ -1,28 +1,27 @@
 #!/usr/bin/env python3
-"""Tick the boxes of a video's status.md that a recorded or re-run check proves (30 Dec 2026, Albert: "Get the upgrades done first"): on that day the engine's
-STOP "status behind the work" held a video for 45 minutes while the outline, both outline reads, the script and the fact review already existed.
+"""Which open boxes of a video's status.md can be proved now? REPORT ONLY: it writes nothing (30 Dec 2026; the STOP "status behind the work" held a video
+45 minutes while the files existed; a first version wrote the ticks itself and its review reproduced wrong ones, so a person applies them).
 
-  python3 scripts/status_sync.py <video> [<video> ...] [--dry-run]     <video> = content/<folder> or the folder name
-  python3 scripts/status_sync.py --branch [--dry-run]                  every video this branch changed (step_done.sh)
-Also run by `review.py save`, by `precheck.py` on a PASS and by step_done.sh.
+  python3 scripts/status_sync.py <video> [<video> ...]        <video> = content/<folder> or the folder name
 
-For every open box: TICK it with the evidence on its line (date, check, result, commit), or LEAVE it open and print exactly why. It never ticks: a box of
-Albert's (only approve.py writes those), a box marked "(no check)" or with no machine-readable check, a box whose check failed, is missing or read an older
-script / ledger / screens. Nothing is ticked while the video's own files have uncommitted changes. A second run changes nothing. The only file written is the
-video's status.md, by rename. Exit 0 unless a named folder is not a video."""
-import json, os, pathlib, re, subprocess, sys
+For every open box, by its line number: "PROVABLE" with the exact line to put there (date, check, result, commit), which the showrunner or the owning agent
+reads and applies as any tick; or "NEEDS a person/agent" with why. Never provable: a box of Albert's (only approve.py writes those), a box marked "(no check)"
+or without a machine-readable check, a check that failed, is missing or read an older script / ledger / screens / voice. Nothing is provable while the video's
+own files have uncommitted changes. Exit 0 unless a named folder is not a video."""
+import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QA = ROOT / 'pipeline/qa'
 for _p in (ROOT / 'scripts', QA):
     if str(_p) not in sys.path: sys.path.insert(0, str(_p))
-import clock, engine, precheck, versions  # noqa: E402
+import clock, engine, precheck, versions, voice_check  # noqa: E402
 
-OPEN = re.compile(r'^(\s*- \[) (\] )(.*)$')
+BOX = re.compile(r'^(\s*- \[)( |x|X|~)(\] )(.*)$')
+WORDING_LISTS = ('R10 FRAGMENTS', 'FILLER / LABELS', 'CHANNEL-CONTEXT PHRASES', 'TIME RUNS BACKWARDS', 'KNOWN-WRONG WORDING')      # the five the box names
 
 
 class Left(Exception):
-    """The box stays open; the message says why."""
+    """The box stays for a person or agent; the message says why."""
 
 
 class Ctx:
@@ -42,6 +41,10 @@ class Ctx:
             self.cache['dirty'] = [p[len(rel):] for p in paths if p.startswith(rel) and not p[len(rel):].startswith(precheck.EXCLUDE + ('visuals/parts/',))]
         return self.cache['dirty']
 
+    def committed(self, f):
+        """The evidence file must be in the commit the line names."""
+        if not self.git('log', '-1', '--format=%H', '--', str(f)).strip() or self.git('status', '--porcelain', '--', str(f)).strip(): raise Left(f'{f.name} is not committed yet')
+
     def head(self): return self.git('rev-parse', '--short=8', 'HEAD').strip()
 
     def contract(self, stage):
@@ -53,7 +56,7 @@ class Ctx:
         return self.cache[stage]
 
     def review(self, kind, states=('current',), real=True):
-        """-> (file name, verdict words) of a saved review of this kind that PASSED, read the files as they are now and went through review.py save."""
+        """-> (file, verdict words) of a saved review of this kind that PASSED, read the files as they are now, went through review.py save and is committed."""
         key = {v: k for k, v in versions.KEY_KIND.items()}[kind]
         s = versions.review_status(self.v, key)
         if s['file'] is None: raise Left(f'no saved {kind} review in audits/')
@@ -62,16 +65,15 @@ class Ctx:
         if s['verdict'] is not True: raise Left(f'the newest {kind} review ({name}) is not a pass ({s["verdict_note"]})')
         saved, why = versions.tool_saved(self.v, kind, s['file'])
         if not saved: raise Left(why)
-        if real:
-            sha = versions.file_sha256(s['file'])
-            rows = [r for r in engine.gate_rows() if r.get('report_sha256') == sha]
-            n = (rows[-1].get('real') or '') if rows else ''
-            if n != '0': raise Left(f'{name} passed with {n or "an unrecorded number of"} REAL finding(s) on the current version: no check shows they were fixed')
-        return name, s['verdict_note']
+        if real:      # the report's own "REAL: N" line; a guessed count is not evidence
+            said = re.findall(r'^[^\w\n]*REAL:\s*(\d+)[^\w\n]*$', s['file'].read_text(errors='replace'), re.M)
+            if not said or said[-1] != '0': raise Left(f'{name} has ' + (f'{said[-1]} REAL finding(s) on the current version' if said else 'no "REAL: N" line') + ': no check shows nothing is open')
+        self.committed(s['file'])
+        return s['file'], s['verdict_note']
 
     def script_fact(self):
         """The fact review of the script and ledger as they are now (screens that moved since do not change a Sources line or the ledger)."""
-        return self.review('fact', ('current', 'stalescreen'))[0]
+        return self.review('fact', ('current', 'stalescreen'))[0].name
 
     def precheck_rows(self, names):
         """Every named row is PASS in a precheck result of this exact version (stage pictures or render) kept on this machine."""
@@ -107,7 +109,7 @@ def filled(c, name):
     if not (c.v / name).is_file(): raise Left(f'no {name}')
     bad = precheck.unfilled(c.v, name)
     if bad: raise Left(f'{name} is not filled in: ' + '; '.join(bad[:4]) + (f' (+{len(bad) - 4} more)' if len(bad) > 4 else ''))
-    return f'{name}: no template placeholder or empty required field'
+    return f'{name}: every section and field filled, no template placeholder'
 
 
 def box_value(c): return filled(c, 'brief.md') + '; ' + passes(c, 'VALUE')
@@ -132,29 +134,32 @@ def box_structure(c):
     return f'{a}; outline.md filled; structure words are the codebook\'s ({s.get("type")}, {s.get("hook_type")}, {s.get("order")}, version {s.get("blueprint_version")})'
 
 
-def box_outline_read(c):
-    reads = sorted((c.v / 'audits').glob('*outline*read*.md'))
-    if not reads: raise Left('no outline read saved in audits/')
-    def first(paths):
-        t = c.git('log', '--diff-filter=A', '--format=%ct', '--', *paths).split()
-        return int(t[-1]) if t else None
-    read, script = first([str(p) for p in reads]), first(['script.md'])
-    if read is None: raise Left('the outline read in audits/ is not committed')
-    if script is not None and read > script: raise Left('the first outline read was committed after script.md, not before any sentence was written')
-    return f'saved {", ".join("audits/" + p.name for p in reads[:3])}, committed no later than script.md'
+def wording_lists(out):
+    """-> the names of the five must-be-empty lists of an ai_tells output that are missing or hold a line."""
+    lines = out.split('\n'); bad = []
+    for name in WORDING_LISTS:
+        at = next((i for i, l in enumerate(lines) if l.startswith(name)), None)
+        if at is None: bad.append(name + ' (not printed)'); continue
+        for l in lines[at + 1:]:
+            if l and not l[0].isspace(): break
+            if l.strip(): bad.append(name); break
+    return bad
 
 
 def box_ai_tells(c):
     r = subprocess.run([sys.executable, str(QA / 'ai_tells.py'), str(c.v / 'script.md')], capture_output=True, text=True, timeout=300)
     if r.returncode and 'Traceback' in r.stderr: raise Left('ai_tells crashed: ' + precheck.last(r.stderr))
-    if not precheck.ai_tells_ok(r.stdout): raise Left('ai_tells: the KNOWN-WRONG or R10 FRAGMENTS list is not empty')
-    try: who = c.review('cold', ('current', 'current-spoken'), real=False)[0]      # "rhythm varied" is a reader's judgement
-    except Left:
-        who = c.script_fact()
-    return f'ai_tells: must-be-empty lists empty; rhythm read by {who}'
+    bad = wording_lists(r.stdout)
+    if bad: raise Left('ai_tells: not empty: ' + ', '.join(bad))
+    try: who = c.review('cold', ('current', 'current-spoken'), real=False)[0].name      # "rhythm varied" is a reader's judgement
+    except Left: who = c.script_fact()
+    return f'ai_tells: the five must-be-empty lists empty; rhythm read by {who}'
 
 
-def box_sources(c): return f'fact review of this script and ledger PASS, 0 REAL ({c.script_fact()}, it judges the Sources lines)'
+def box_sources(c):
+    for n in ('script.md', 'claims.yaml'):
+        if (c.v / n).is_file() and re.search(r'\bVERIFY\b', (c.v / n).read_text(errors='replace')): raise Left(f'{n} still holds a VERIFY mark')
+    return f'fact review of this script and ledger PASS, 0 REAL ({c.script_fact()}, it judges the Sources lines); no VERIFY mark left'
 
 
 def box_contract_script(c):
@@ -168,29 +173,50 @@ def box_contract_script(c):
 
 
 def box_cold(c):
-    name, note = c.review('cold', ('current', 'current-spoken'))
+    f, note = c.review('cold', ('current', 'current-spoken'))
     gd = engine.gate_decision(c.v, '4'); n, lim = gd['rounds'].get('cold', 0), gd['limit']
     if gd['blocked'] or n > lim: raise Left(f'{n} scored rounds against a limit of {lim}: this box is Albert\'s now (approve.py)')
-    return f'cold review {note} ({name}), 0 REAL, round {n} of {lim}'
+    return f'cold review {note} ({f.name}), 0 REAL, round {n} of {lim}'
 
 
-def box_review(kind):
-    def f(c):
-        name, note = c.review(kind)
-        return f'{note} ({name}), 0 REAL' if kind != 'viewer' else f'{note} ({name})'
-    return f
+def box_fact(c):
+    f, note = c.review('fact'); return f'{note} ({f.name}), 0 REAL'
+
+
+def box_viewer(c):      # its brief asks for no REAL line: the verdict decides
+    f, note = c.review('viewer', real=False); return f'{note} ({f.name})'
+
+
+def box_pictures(c):
+    f, note = c.review('pictures'); return f'{note} ({f.name}), 0 REAL'
+
+
+def box_opening(c):
+    """The review hears the hook: its launch record keeps what the opening was made of, and that must be what is there now."""
+    f, note = c.review('opening')
+    try: was = json.loads((c.v / 'audits/_launch' / (f.stem + '.json')).read_text()).get('film_inputs')
+    except (OSError, ValueError): was = None
+    if not was: raise Left(f'the launch record of {f.name} does not say what the opening was made of: review it again')
+    now = voice_check.opening_inputs(c.v)
+    moved = sorted(k for k in set(was) | set(now) if was.get(k) != now.get(k))
+    if moved: raise Left(f'changed since {f.name} was launched: {", ".join(moved[:4])}')
+    return f'{note} ({f.name}), 0 REAL, hook voice and screens as it heard them'
 
 
 def box_pre_albert(c):
+    """The newest record is a PASS and everything it says it judged is the same now (its commit date proves nothing: step_done commits a step together)."""
+    import pre_albert
     recs = sorted((c.v / 'audits').glob('*pre_albert_opening.md'))
     if not recs: raise Left('no pre_albert opening record in audits/')
-    f = recs[-1]
-    if not f.read_text().startswith('# pre_albert opening: PASS'): raise Left(f'the newest record ({f.name}) is not a PASS')
-    made = c.git('log', '-1', '--format=%H', '--', str(f)).strip()
-    if not made: raise Left(f'{f.name} is not committed')
-    since = [p for p in c.git('diff', '--name-only', '--relative', made, 'HEAD', '--', '.').splitlines() if p.startswith(('script.md', 'claims.yaml', 'visuals/', 'voice/'))]
-    if since: raise Left(f'{f.name} is older than a change to {", ".join(since[:3])}: run pre_albert.py --opening again')
-    return f'pre_albert opening PASS (audits/{f.name}), nothing it read changed since'
+    f = recs[-1]; text = f.read_text()
+    if not text.startswith('# pre_albert opening: PASS'): raise Left(f'the newest record ({f.name}) is not a PASS')
+    was = [l for l in text.split('```')[0].splitlines() if l.startswith(('- input ', '- stamp '))]
+    if not was: raise Left(f'{f.name} does not say what it judged: run pre_albert.py --opening again')
+    now = pre_albert.judged(c.v, 'opening')
+    moved = sorted({l.split(': ')[0].split(' ', 2)[2] for l in set(was) ^ set(now)})
+    if moved: raise Left(f'{f.name} judged another version of {", ".join(moved[:4])}: run pre_albert.py --opening again')
+    c.committed(f)
+    return f'pre_albert opening PASS (audits/{f.name}), every input it judged unchanged'
 
 
 def box_contract_voice(c):
@@ -225,35 +251,35 @@ def box_lesson(text):
 
 
 CC = r'`python3 pipeline/qa/contract_check\.py [^`]*'
+# No rule for "a fresh agent read the outline": a saved read has no verdict line or outline sha a tool can check, so a person ticks it.
 RULES = [(r'Brief written \(brief\.md\)', lambda c: filled(c, 'brief.md')),
          (r'brief\.md \(channel/VALUE\.md\)', box_value),
          (r'outline\.md filled in', lambda c: filled(c, 'outline.md')),
          (r'\*\*story-editor\*\* R14 ->', lambda c: passes(c, 'R14')),
          (r'\*\*story-editor\*\* R27 ->', box_r27),
          (r'Structure choices recorded', box_structure),
-         (r'A fresh agent read the outline', box_outline_read),
          (r'`python3? pipeline/qa/ai_tells\.py', box_ai_tells),
          (r'Every number, date, name and quote has its Sources line', box_sources),
          (CC + r'--stage script`', box_contract_script),
          (r'Fresh agent with `pipeline/qa/cold_review_prompt\.md`', box_cold),
-         (r'Viewer test \(`pipeline/qa/value_review_prompt', box_review('viewer')),
-         (r'Fresh fact-integrity review of the FINAL draft', box_review('fact')),
-         (r'Fresh opening review', box_review('opening')),
+         (r'Viewer test \(`pipeline/qa/value_review_prompt', box_viewer),
+         (r'Fresh fact-integrity review of the FINAL draft', box_fact),
+         (r'Fresh opening review', box_opening),
          (r'`python3 scripts/pre_albert\.py [^`]*--opening', box_pre_albert),
          (CC + r'--stage voice`', box_contract_voice),
-         (r'Pictures cold review by a fresh agent', box_review('pictures')),
+         (r'Pictures cold review by a fresh agent', box_pictures),
          (CC + r'`( \(on trial\))?: 0 FAIL before the pictures review', box_contract_before_review),
          (r'\(on trial\) ' + CC + r'` again, now with the voice timings', box_contract_timings)]
 
 
 def judge(ctx, box):
-    """-> (True, evidence) or (False, why the box stays open)."""
+    """-> (True, evidence) or (False, why it needs a person or agent)."""
     text = box['text']
     if box['albert'] or engine.ALBERT.search(text): return False, "Albert's box: only approve.py writes it"
     if '(asked' in text: return False, 'it has been put to Albert'
-    if '(no check' in text: return False, 'marked "(no check)": for a person or agent'
+    if '(no check' in text: return False, 'marked "(no check)"'
     fn = next((f for rx, f in RULES if re.match(rx, text)), None) or box_lesson(text)
-    if fn is None: return False, 'no machine-readable check: for a person or agent'
+    if fn is None: return False, 'no machine-readable check'
     try:
         if ctx.dirty(): raise Left(f'uncommitted change in the video folder ({", ".join(ctx.dirty()[:3])}): commit, then run again')
         return True, fn(ctx)
@@ -261,63 +287,43 @@ def judge(ctx, box):
     except (Exception, SystemExit) as e: return False, f'the check could not run ({type(e).__name__}: {str(e)[:140]})'
 
 
-def sync(folder, dry=False):
-    """-> [(ticked?, section label, box text, evidence or why)] for every open box; writes status.md unless dry."""
+def numbered_boxes(st):
+    """[(line number, the line's match)] of the boxes under numbered sections, in the order engine.parse_status gives them."""
+    out, inside = [], False
+    for n, line in enumerate(st.read_text().splitlines(), 1):
+        if line.startswith('## '): inside = bool(re.match(r'## \d+[a-z]?\. .', line)); continue
+        m = BOX.match(line)
+        if m and inside: out.append((n, m))
+    return out
+
+
+def report(folder):
+    """-> [(provable?, line number, section label, box text, the line to put there, or why not)] for every open box. Writes nothing."""
     v = pathlib.Path(folder).resolve(); st = v / 'status.md'
-    if not st.is_file(): return []
-    ctx = Ctx(v); boxes = [b for b in engine.parse_status(st)[1] if b['state'] == 'open']
-    out = [(*judge(ctx, b), b) for b in boxes]
-    ticks = {}
-    for ok, words, b in out:
-        if ok: ticks.setdefault(b['text'], words)
-    if ticks and not dry:
-        d = clock.today(); day = engine.day_text(d); head = ctx.head()
-        lines = st.read_text().split('\n')
-        for i, line in enumerate(lines):
-            m = OPEN.match(line)
-            if m and m.group(3).strip() in ticks:
-                words = re.sub(r'\*\*|\(asked|Albert', '', ticks[m.group(3).strip()])      # evidence never reads as his word or as a question to him
-                lines[i] = f'{m.group(1)}x{m.group(2)}{m.group(3).rstrip()} ({day}, status_sync: {words}; commit {head})'
-        tmp = st.with_name('status.md.tmp'); tmp.write_text('\n'.join(lines)); os.replace(tmp, st)
-    return [(ok, b['label'], b['text'], words) for ok, words, b in out]
-
-
-def report(folder, rows, dry=False, quiet=False):
-    n = sum(r[0] for r in rows)
-    print(f'STATUS SYNC {pathlib.Path(folder).name}: {n} box(es) {"would be " if dry else ""}ticked, {len(rows) - n} left open' + (' (dry run: nothing written)' if dry else ''))
-    for ok, label, text, words in rows:
-        if ok or not quiet: print(f'  {"TICK" if ok else "LEFT"} [{label}] {text[:70]}: {words}')
-
-
-def after(folder, quiet=True):
-    """The call from review.py save and precheck.py: never fails its caller."""
-    try:
-        rows = sync(folder)
-        if any(r[0] for r in rows):
-            report(folder, rows, quiet=quiet); print('  (status.md changed: commit it, then python3 scripts/state.py write)')
-    except (Exception, SystemExit) as e: print(f'NOTE: status_sync could not run ({type(e).__name__}: {str(e)[:120]}): python3 scripts/status_sync.py content/{pathlib.Path(folder).name}')
-
-
-def branch_videos():
-    """content/<folder> paths this branch changed since it left origin/main, plus uncommitted ones."""
-    git = lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, env=versions.git_env(), timeout=60).stdout
-    base = git('merge-base', 'HEAD', 'origin/main').strip() or git('merge-base', 'HEAD', 'main').strip()
-    paths = (git('diff', '--name-only', base, 'HEAD', '--', 'content').splitlines() if base else []) + [l[3:] for l in git('status', '--porcelain', '-uall', '--', 'content').splitlines()]
-    names = sorted({p.split('/')[1] for p in paths if p.startswith('content/') and p.count('/') >= 2})
-    return [ROOT / 'content' / n for n in names if engine.VIDEO_NAME.fullmatch(n) and (ROOT / 'content' / n / 'status.md').is_file()]
+    ctx = Ctx(v); rows = []; day = engine.day_text(clock.today())
+    for box, (n, m) in zip(engine.parse_status(st)[1], numbered_boxes(st)):
+        if box['state'] != 'open': continue
+        ok, words = judge(ctx, box)
+        if ok:
+            words = re.sub(r'\*\*|\(asked|Albert', '', words)      # evidence never reads as his word or as a question to him
+            words = f'{m.group(1)}x{m.group(3)}{m.group(4).rstrip()} ({day}, status_sync: {words}; commit {ctx.head()})'
+        rows.append((ok, n, box['label'], box['text'], words))
+    return rows
 
 
 def main(a):
     if not a or '-h' in a or '--help' in a: print(__doc__); return 0 if a else 2
-    dry, quiet = '--dry-run' in a, '--quiet' in a
-    bad = [x for x in a if x.startswith('--') and x not in ('--dry-run', '--quiet', '--branch')]
-    if bad: print(f'status_sync: unknown option {bad[0]}', file=sys.stderr); return 2
-    folders = branch_videos() if '--branch' in a else []
-    for x in (x for x in a if not x.startswith('--')):
+    if any(x.startswith('-') for x in a): print(f'status_sync: it takes video folders only (it writes nothing), not {[x for x in a if x.startswith("-")][0]}', file=sys.stderr); return 2
+    folders = []
+    for x in a:
         p = pathlib.Path(x).resolve() if pathlib.Path(x).is_dir() else (ROOT / x if (ROOT / x).is_dir() else ROOT / 'content' / x)
         if not (p / 'status.md').is_file(): print(f'status_sync: {x} is not a video folder (no status.md)', file=sys.stderr); return 2
         folders.append(p)
-    for f in folders: report(f, sync(f, dry), dry, quiet)
+    for f in folders:
+        rows = report(f); n = sum(r[0] for r in rows)
+        print(f'STATUS REPORT {f.name}: {n} box(es) provable now, {len(rows) - n} need a person or agent (nothing written)')
+        for ok, line, label, text, words in rows:
+            print(f'  PROVABLE line {line} [{label}], put:\n    {words}' if ok else f'  NEEDS a person/agent, line {line} [{label}] {text[:70]}: {words}')
     return 0
 
 

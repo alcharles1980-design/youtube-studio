@@ -118,6 +118,12 @@ def input_record(video_dir, mode, narration=None):
     return out
 
 
+def opening_inputs(video_dir):
+    """What the opening is made of, by content: input_record(opening) and every voice/hook* file (gaps and sentences too). pre_albert.py and review.py keep it; status_sync.py compares."""
+    v = pathlib.Path(video_dir)
+    return {**input_record(v, 'opening'), **{str(p.relative_to(v)): sha256(p) for p in sorted((v / 'voice').glob('hook*')) if p.is_file()}}
+
+
 def write_record(video_file, video_dir, mode, narration=None, work=None, film_sha256=None):
     """Write <video_file>.inputs.json: named for the film, carrying THAT film's sha256 (pre_albert checks both), the sha256 of every input file, and the
     narration actually used with where it came from (review C 4 and 13). `narration` = {'hook': Path, 'body': Path or None}.
