@@ -55,6 +55,7 @@ try:
     put('content/v/metadata.json', '{"title": "mine", "structure": {"a": 1}}'); ok(cf('story-editor', 'content/v/metadata.json', '-m', 'w').returncode != 0, 'story-editor changes structure only')
     put('content/v/metadata.json', '{"title": "t", "structure": {"a": 1}}'); r = cf('story-editor', 'content/v/metadata.json', '-m', 'w'); ok(r.returncode == 0, 'structure alone goes in: ' + r.stderr)
     ok(cf('story-editor', o, '-m', 'w', '--by', 'showrunner').returncode != 0, 'who commits is not an argument')
+    run('git', 'checkout', '-q', '--', o); h = head(); (S / o).unlink(); ok(cf('story-editor', o, '-m', 'w').returncode != 0 and head() == h, 'a deletion is not committed for an agent with no shell'); run('git', 'checkout', '-q', '--', o)
     # the hook: the helper's own name, and what a refusal says
     h = head(); r = run('git', 'commit', '-qm', 'tool work', '-m', 'Agent: helper', '--', 'other.txt'); ok(r.returncode == 0 and head() != h, 'Agent: helper on a file no specialist owns: ' + r.stderr)
     run('git', 'add', c)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Commit what an agent WITHOUT A SHELL wrote, under that agent's name (30 Dec 2026, P127: the main chat committed the story-editor's text as itself).
 
-  python3 scripts/commit_for.py <agent> <path> [<path> ...] -m "<message>" [--by "<who commits>"]
+  python3 scripts/commit_for.py <agent> <path> [<path> ...] -m "<message>"
 
 Adds the trailers  "Agent: <agent>"  and  "Committed-by: <AGENT_ID, or the main chat>". Only the paths given are committed, only files that
 ops/file_owners.tsv gives that agent, and only for an agent whose card lists no Bash. Every hook still runs."""
@@ -65,6 +65,7 @@ def main(argv):
         f = (pathlib.Path.cwd() / p).resolve()
         rel = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else p
         if not any(re.fullmatch(rx, rel) for rx in mine): die(f'{rel} is not a file {a.agent} owns here. Its patterns ({TABLE}): {"  ".join(mine)}')
+        if not (ROOT / rel).is_file(): die(f'{rel} is not a file on disk: an agent without a shell cannot delete one')
         st = git('status', '--porcelain', '--untracked-files=all', '--', rel).stdout
         if not st.strip(): die(f'{rel} has no change to commit')
         if '/audits/' in rel and git('cat-file', '-e', f'HEAD:{rel}').returncode == 0: die(f'{rel} is a report already committed: a reviewer writes a new one, never over an old one')

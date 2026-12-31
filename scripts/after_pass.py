@@ -89,7 +89,7 @@ FINDING_ROW = re.compile(r'^[ \t]*\|[^|\n]*\|(?=(?:.*\|)?[ \t]*\**(?:REAL|cosmet
 
 def defined_ids():
     """-> every id our rule pages DEFINE: the R ids written in bold or as a heading (channel/RULES.md, CURRENT_RULES.md) and the first cell of
-    every row of channel/SCRIPT_FLAWS.md (letter suffixes included). evals.flaw_list adds the PILOT_LESSONS rows. None when no rule page can be read."""
+    every row of channel/SCRIPT_FLAWS.md (letter suffixes included). evals.flaw_list adds the PILOT_LESSONS rows. Both sets are empty when no page can be read."""
     rules, flaws = set(), set()
     for name in ('channel/RULES.md', 'channel/CURRENT_RULES.md'):
         try: rules |= set(re.findall(r'(?m)(?:\*\*|^#{1,6} +)(R\d{1,3}[a-z]{0,2})\b', (ROOT / name).read_text()))

@@ -45,31 +45,40 @@ try:
         .read_text().count('| "go ahead" |'); before = n()
     ok(rec('chat, 28 Dec 2026 09:05 ET').returncode != 0 and n() == before, 'the same word again without --again is refused')
     r = rec('chat, 28 Dec 2026 09:05 ET', '--again'); ok(r.returncode == 0 and n() == before + 1, 'record --again keeps his second "go ahead" as its own row: ' + (r.stdout + r.stderr)[-200:])
-    # P125 (30 Dec 2026): an ask that names no video box (a topic or angle question) is answered with `answer`
-    (S / 'ops/asks.yaml').write_text(ASK + ASK.replace('"a1"', '"t1"').replace('  video: "x"\n  covers: "approved the opening"\n', ''))
-    y = lambda: (S / 'ops/asks.yaml').read_text()
-    an = lambda i, w, d, *x: ap('answer', '--ask', i, '--words', w, '--date', d, *x)
-    src = ('--source', 'chat, 30 Dec 2026 10:00 ET')
-    was = y()
-    for why, r in (('a box ask needs record', an('a1', 'angle 1', '16 Dec 2026', *src)), ('unknown id', an('nope', 'angle 1', '16 Dec 2026', *src)),
-                   ('no source', an('t1', 'angle 1', '16 Dec 2026')), ('no letters', an('t1', '1', '16 Dec 2026', *src)), ('a date ahead', an('t1', 'angle 1', '16 Dec 2099', *src))):
-        ok(r.returncode != 0 and y() == was, f'answer must refuse ({why}) and change nothing: ' + r.stderr[-150:])
-    # review 1, finding-4
-    for why, r in (('not yet', an('t1', 'not yet, ask me later', '16 Dec 2026', *src)), ('a long deferral', an('t1', 'not yet, I want to read all of it again over the weekend before I say', '16 Dec 2026', *src)),
-                   ('later', an('t1', 'I will decide later', '16 Dec 2026', *src)), ('a question', an('t1', 'which one is that?', '16 Dec 2026', *src)), ('a source of "."', an('t1', 'angle 1', '16 Dec 2026', '--source', '.'))):
-        ok(r.returncode != 0 and y() == was, f'answer must refuse ({why}): ' + r.stderr[-150:])
-    (S / 'ops/asks.yaml').write_text(was + ASK.replace('"a1"', '"v1"').replace('  covers: "approved the opening"\n', ''))
-    two = y(); ok(an('v1', 'angle 1', '16 Dec 2026', *src).returncode != 0 and y() == two, 'an ask that names a video needs --no-box')
-    ok(an('v1', 'angle 1', '16 Dec 2026', *src, '--no-box').returncode == 0, 'with --no-box it is answered')
-    r = an('t1', 'the \\x one', '16 Dec 2026', *src)
+    # P125: `answer`. No word list judges his sentence: --means says what it means (reviews 1 and 2)
     import yaml
-    ok(r.returncode == 0 and [a for a in yaml.safe_load(y()) if a['id'] == 't1'] != [], 'a backslash in his words leaves the file readable: ' + r.stderr[-200:])
+    def topic(i, **extra):
+        a = dict(id=i, ask='Which angle?', raised='2026-12-14', why='w', unblocks='u', status='open', blocks='now', default='(ours) 1', source='channel/LAUNCH.md')
+        a.update(extra); return '- ' + '  '.join(f'{k}: "{v}"\n' for k, v in a.items())
+    y = lambda: (S / 'ops/asks.yaml').read_text()
+    one = lambda i: next(a for a in yaml.safe_load(y()) if a['id'] == i)
+    src = ('--date', '16 Dec 2026', '--source', 'chat, 16 Dec 2026 10:00 ET')
+    an = lambda i, w, means, *x: ap('answer', i, '--words', w, *(x or src), *(('--means', means) if means else ()))
+    (S / 'ops/asks.yaml').write_text(ASK + topic('t1')); was = y(); ledger = (S / 'memory/APPROVALS.md').read_text(); page = st.read_text()
+    for i, w in enumerate(("I'm not sure", "I don't know", 'ok, but not yet')):      # the three review cases
+        (S / 'ops/asks.yaml').write_text(was)
+        r = an('t1', w, 'other'); ok(r.returncode == 0 and one('t1')['status'] == 'open' and one('t1')['heard'] == w, f'"{w}" as other: kept, still open: ' + r.stderr[-200:])
+        (S / 'ops/asks.yaml').write_text(was)
+        r = an('t1', w, None); ok(r.returncode != 0 and y() == was, f'"{w}" with no --means changes nothing')
+    r = an('t1', 'tell me more?', 'other'); r = an('t1', 'later', 'other'); ok(one('t1')['heard'] == 'tell me more? | later' and one('t1')['status'] == 'open', 'a second remark is added to the first: ' + y()[-300:])
+    for w in ('No', 'No, keep it private'):
+        (S / 'ops/asks.yaml').write_text(was)
+        r = an('t1', w, 'no'); ok(r.returncode == 0 and one('t1')['status'] == 'answered' and one('t1')['answer'] == w and one('t1')['means'] == 'no', f'a plain "{w}" can be recorded: ' + (r.stdout + r.stderr)[-200:])
+    ok(an('t1', 'yes', 'yes').returncode != 0, 'an answered ask is not answered twice')
     (S / 'ops/asks.yaml').write_text(was)
-    ledger = (S / 'memory/APPROVALS.md').read_text(); page = st.read_text()
-    r = an('t1', 'Credo, angle 1', '16 Dec 2026', *src)
-    ok(r.returncode == 0 and 'answer: "Credo, angle 1"' in y() and 'chat, 30 Dec 2026 10:00 ET (16 Dec 2026)' in y(), 'answer closes a topic ask: ' + (r.stdout + r.stderr)[-200:])
-    ok((S / 'memory/APPROVALS.md').read_text() == ledger and st.read_text() == page, 'answer writes no ledger row and no status page')
-    ok(an('t1', 'angle 2', '16 Dec 2026', *src).returncode != 0, 'an answered ask is not answered twice')
+    r = an('t1', 'Credo, the "first" \\ angle', 'yes'); ok(r.returncode == 0 and one('t1')['answer'] == "Credo, the 'first' / angle" and 'chat, 16 Dec 2026 10:00 ET (16 Dec 2026)' in y(), 'yes closes, and the file stays readable: ' + r.stderr[-200:])
+    (S / 'ops/asks.yaml').write_text(was)
+    for why, r in (('unknown id', an('nope', 'yes', 'yes')), ('a made-up meaning', an('t1', 'yes', 'maybe')), ('no source', an('t1', 'yes', 'yes', '--date', '16 Dec 2026')),
+                   ('a source of "."', an('t1', 'yes', 'yes', '--date', '16 Dec 2026', '--source', '.')), ('no letters', an('t1', '1', 'yes')), ('a date ahead', an('t1', 'yes', 'yes', '--date', '16 Dec 2099', '--source', 'chat, 09:00'))):
+        ok(r.returncode != 0 and y() == was, f'answer must refuse ({why}) and change nothing: ' + r.stderr[-150:])
+    # tied to a box in ANY field: refused, with the record command
+    for why, extra in (('source', dict(source='content/x/status.md (section 10, the thumbnail box)')), ('unblocks', dict(unblocks='the three template boxes')), ('covers', dict(video='x', covers='approved the opening')),
+                       ('box', dict(box='thumbnail')), ('a status-page reference', dict(why='see the status page, section 4'))):
+        (S / 'ops/asks.yaml').write_text(topic('b1', **extra)); two = y()
+        r = an('b1', 'yes', 'yes'); ok(r.returncode != 0 and y() == two and 'approve.py record content/' in r.stderr, f'tied by {why}: refused with the record command: ' + r.stderr[-200:])
+    (S / 'ops/asks.yaml').write_text(topic('b2')); st.write_text(page + '\n- [ ] the choice (ask b2)\n'); r = an('b2', 'yes', 'yes'); ok(r.returncode != 0 and 'status.md names it' in r.stderr, 'a status page that names the ask ties it: ' + r.stderr[-200:])
+    st.write_text(page + '\n  (a note that mentions ask `b2`)\n'); r = an('b2', 'yes', 'yes'); ok(r.returncode == 0, 'a note that only mentions the ask is not a box: ' + r.stderr[-200:])
+    st.write_text(page); ok((S / 'memory/APPROVALS.md').read_text() == ledger, 'answer writes no ledger row and no status page')
 finally: shutil.rmtree(tmp, ignore_errors=True)
 if bad: print('approve close test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('approve close test: all good')
