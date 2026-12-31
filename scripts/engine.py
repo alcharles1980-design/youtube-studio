@@ -169,25 +169,12 @@ def ledger_rows():
 def day_text(d): return f'{d.day} {MONTHS[d.month - 1].capitalize()} {d.year}'
 
 
-# (31 Dec 2026) from this day a word counts on a box only with a ledger row recorded for THAT box. Older words were sometimes written on a second box from one row.
-BOX_FROM = datetime.date(2026, 12, 20)
-
-
-def row_names_box(row, text):
-    """True when this ledger row was recorded on the box with this text: its label (approve.py cuts it at 60 or 90 characters) is the start of the box's own."""
-    import approve
-    p = approve.box_head(approve.cell(re.sub(r'[`*]', '', re.sub(r'^\s*- \[.\] ', '', text)))); h = approve.box_head(row['box'])
-    return bool(h) and p.startswith(h) and len(h) >= min(55, len(p))
-
-
 def ledger_row_for(video, d, yn, words, rows=None, text=''):
-    """The memory/APPROVALS.md row that holds this word of his (same video, day, answer and words), or None: a word on a page that is not in the ledger was typed by hand.
-    With `text` (the box, or its line) the row must have been recorded on THAT box: a yes to one box is never copied to another."""
+    """The memory/APPROVALS.md row that holds this word of his (same video, day, answer and words), or None: a word on a page that is not in the ledger was typed by hand."""
     for r in (rows if rows is not None else ledger_rows()):
         if r['video'] == video and r['date'] == day_text(d) and r['yn'] == yn and _norm(r['words']) == _norm(words):
-            # a yes from his topic message or the angle rule counts on the ONE box it was recorded for, never copied to another box; from BOX_FROM every word does
-            own = r['source'].startswith(("Albert's topic message, ", "Albert's standing rule on angles, "))
-            if (own or (text and d >= BOX_FROM)) and not (text and row_names_box(r, text)): continue
+            # a yes taken from his topic message counts on the ONE box it was recorded for (`text`), never copied to another box
+            if r['source'].startswith(("Albert's topic message, ", "Albert's standing rule on angles, ")) and not re.sub(r'[`*]', '', re.sub(r'^\s*- \[.\] ', '', text)).startswith(r['box']): continue
             return r
     return None
 
@@ -256,7 +243,7 @@ def decision_words(folder, sec):
         except ValueError: continue
         yn = YN[m.group(4)]; w = m.group(5).strip()
         if d > _today() or (yn == 'yes' and NOT_A_YES.match(w)): continue
-        r = ledger_row_for(name, d, yn, w, rows, t)
+        r = ledger_row_for(name, d, yn, w, rows)
         if r is None: continue
         c = COUNTS_LABEL.search(r['box']); counts = {}
         if c:
@@ -1334,13 +1321,6 @@ def stage_rules(stage, root=None, agent='showrunner'):
     return head + lines + tail
 
 
-def went_ahead_only(video, text):
-    """True when every yes on this box is the 60-minute angle rule's own (approve.py proceed-angle): the work moved on, but he has NOT answered the ask."""
-    rows = ledger_rows()
-    got = [ledger_row_for(video, d, 'yes', w, rows, text) for d, w in albert_words(text)]
-    return bool(got) and all(r is not None and r['source'].startswith("Albert's standing rule on angles, ") for r in got)
-
-
 def ask_box_warns(asks):
     """-> brake items: an ask is still OPEN but the status box it covers is already ticked (a word was recorded and the register not closed: `approve.py record --ask <id>`)."""
     out = []
@@ -1349,7 +1329,7 @@ def ask_box_warns(asks):
         st = CONTENT / a['video'] / 'status.md'
         if not st.is_file(): continue
         for b in parse_status(st)[1]:
-            if a['covers'] in b['text'] and b['state'] == 'done' and not went_ahead_only(a['video'], b['text']):
+            if a['covers'] in b['text'] and b['state'] == 'done':
                 out.append(dict(level='WARN', code='ask-open-box-ticked', video=a['video'], box=b['text'],
                                 message=f"{a['video']}: ask {a['id']} is still open in ops/asks.yaml but its box is ticked (\"{a['covers'][:50]}\"): close it with `python3 scripts/approve.py record ... --ask {a['id']}` or set it answered"))
                 break

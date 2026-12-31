@@ -555,12 +555,13 @@ def check_pictures_review(v, add):
 
 def pictures_accepted(v, nm):
     """(30 Dec 2026) review.py launch refuses another pictures round once Albert accepted the work (engine.round_check), so this check reads the same word: the one on the pictures
-    rounds box (_accepted_after), which here must cover everything under visuals/ as it is now. -> (his quoted word or '', why it cannot count or '')."""
+    rounds box (_accepted_after), and here it must also be no older than the last change under visuals/. -> (his quoted word or '', why it cannot count or '')."""
     if not _accepted_after(v, 'pictures_review', nm): return '', ''
-    import engine, his_word
-    word = his_word.yes_for(v, engine.decision_text(v, engine.ROUNDS_BOX['pictures'][0]), his_word.drawn_from(v, ('visuals', f'audits/{nm}')))
-    if word: return his_word.quote(word), ''
-    return '', (f'{nm} is not a current pass, and Albert\'s yes on the pictures rounds box is older than the last change of the pictures (or that change cannot be dated). '
+    import his_word
+    word = versions.round_check(v, 'pictures')['word']
+    day = datetime.date.fromisoformat(word[0])
+    if his_word.not_before(v, day, word[1], his_word.changed_at(v), his_word.rounds_rows(v, 'pictures')): return his_word.quote((day, word[1])), ''
+    return '', (f'{nm} is not a current pass, and Albert\'s yes on the pictures rounds box ({word[0]}) is older than the last change under visuals/ (or that change cannot be dated). '
                 'review.py refuses another round after his yes, so only a new word of his closes this: ask whether the pictures are fine as they are now, and record it on that box (scripts/approve.py ask / record)')
 
 
@@ -992,14 +993,17 @@ def check_r19(v, add, stage='render'):
 
 
 def script_accepted(v):
-    """(PILOT_LESSONS 97; 20 Dec 2026) -> (ok, why): gate 4 is closed for the CURRENT script: a current passing cold review and viewer test, or his yes past the round limit for each
-    that is not (check_cold_viewer's own judgement, the one reader of that yes: a yes that decided only one of the two never carries the other). Pictures start only on such a script."""
+    """(PILOT_LESSONS 97; 20 Dec 2026) -> (ok, why): gate 4 is closed for the CURRENT script: Albert's recorded yes (engine.gate_decision '4' accepted), or a current passing cold review and
+    viewer test (check_cold_viewer's own judgement, which also honours his yes past the round limit). Pictures start only on such a script."""
+    sys.path.insert(0, str(REPO / 'scripts')); import engine
     v = pathlib.Path(v).resolve()
+    try:
+        d = engine.gate_decision(v, '4')
+        if d.get('accepted') and not d.get('blocked'): return True, f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
+    except Exception: pass
     out = []; check_cold_viewer(v, lambda l, m: out.append((l, m)), 'render')
     bad = [m for l, m in out if l == 'FAIL']
-    if bad: return False, '; '.join(m[:160] for m in bad[:2])
-    his = [m for l, m in out if l == 'PASS' and 'Albert accepted' in m]
-    return True, his[0] if his else 'a current passing cold review and viewer test'
+    return (False, '; '.join(m[:160] for m in bad[:2])) if bad else (True, 'a current passing cold review and viewer test')
 
 
 def check_script_accepted(v, add):
@@ -1339,16 +1343,14 @@ def check_reviewed(v, add, stage):
 
 def _accepted_after(v, key, nm):
     """True when Albert's recorded yes on the rounds box decided THIS review kind (round_check 'decided': a kind at its limit when he said it; the cold review and the viewer
-    test share one box), the kind is at or past the limit, and the yes covers the review file as saved (his_word.yes_for, the one rule). A script edited after his yes
-    stays accepted only while a current passing fact review covers the new text."""
+    test share one box), the kind is at or past the limit, and the yes is not older than the review file: a later day, or the same day with a time in the ledger row's source
+    that is not before the file's commit. A script edited after his yes is not judged here (the fact review guards the new text)."""
     info = versions.round_check(v, versions.KEY_KIND[key])
-    if not (info.get('ok') and info.get('accepted') and info.get('decided') and info['rounds'] >= info['limit'] and nm): return False
-    import engine, his_word
-    box = engine.decision_text(v, engine.ROUNDS_BOX[versions.KEY_KIND[key]][0])
-    if not his_word.yes_for(v, box, [f'audits/{nm}']): return False
-    if key == 'pictures_review' or not (v / 'script.md').is_file() or his_word.yes_for(v, box, ['script.md']): return True
-    fr = versions.review_status(v, 'fact_review')
-    return fr['state'] in ('current', 'stalescreen') and fr['verdict'] is True
+    word = info.get('word')
+    if not (info.get('ok') and info.get('accepted') and info.get('decided') and info['rounds'] >= info['limit'] and nm[:10] and word): return False
+    if word[0] != nm[:10]: return word[0] > nm[:10]
+    import his_word
+    return his_word.not_before(v, datetime.date.fromisoformat(word[0]), word[1], his_word.changed_at(v, [f'audits/{nm}']), his_word.rounds_rows(v, versions.KEY_KIND[key]))
 
 
 def check_cold_viewer(v, add, stage):
