@@ -181,6 +181,7 @@ scenes:
       arrives_on: 900 billion
       place: top right
       at_about_s: 16.83
+      small: Committed spend, the prospectus calls it
       number_style: C
     layout: photo
     rows:
