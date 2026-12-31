@@ -1,16 +1,16 @@
 {
   "output": "research/2026-12-30_topic-shortlist/research.md",
-  "sha256": "f4862366f5862d9f9de84e2e333d56b805042a86bd4b1014f29f464cca82f871",
-  "created_utc": "2026-12-31T03:19:16+00:00",
-  "commit": "4fe4a161",
+  "sha256": "4640b42c653e4969618c94c4f17f59f8c1222342afc431ea29ca3f1a0c4f2308",
+  "created_utc": "2026-12-31T03:47:37+00:00",
+  "commit": "2bf2cd1f",
   "branch": "research/next-video",
   "dirty": true,
-  "command": "scripts/manifest.py research/2026-12-30_topic-shortlist/research.md --model claude-sonnet-5-6 --notes topic shortlist: yt-dlp, Google Trends, SEC filings, public pages, 15 vidIQ credits",
+  "command": "scripts/manifest.py research/2026-12-30_topic-shortlist/research.md --model claude-sonnet-5-6 --notes Berkshire replacement added: yt-dlp, Google Trends, SEC XBRL, public pages, no paid calls",
   "feeds": [],
   "rows_fetched": {},
   "params": {},
   "experiment": "",
   "cost_per_share_round_trip": 0.005,
   "produced_by": "claude-sonnet-5-6",
-  "notes": "topic shortlist: yt-dlp, Google Trends, SEC filings, public pages, 15 vidIQ credits"
+  "notes": "Berkshire replacement added: yt-dlp, Google Trends, SEC XBRL, public pages, no paid calls"
 }

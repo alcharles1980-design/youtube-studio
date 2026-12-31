@@ -135,3 +135,54 @@ clip are Steve Eisman, not Burry. They show pull for the film's name and the AI-
   topic he picks. Here: one rival's captions read for topics 1, 2 and 3 only; others judged by titles and numbers.
 - No paid money spent: 15 free vidIQ credits (70 to 55). NexLev transcripts were at their free daily limit.
 - Views are as YouTube rounds them on 30 Dec 2026. `topics.csv` run 3 is on a different scale; do not compare it.
+
+## Replacement for Berkshire (30 Dec 2026, 22:27 ET)
+
+Scout. Albert, 30 Dec 2026 22:27 ET: "let's leave Berkshire after Buffett, and let's find another popular company
+that's most searched for etc". **He picks.** Nothing ticked, approved or paid for. Every figure is **to verify**.
+
+### Pick: Apple
+- **Search:** 22.3 against Netflix 12.0, Amazon 11.4, Tesla 8.1, Meta 5.5, Microsoft 3.2, Nvidia 2.2 (same pull; about
+  10x Nvidia). Change over 4 weeks -2%. Only Google is higher (40.0), and Google has weak video demand (1 over 500K).
+  Much of an "apple" search is about its products, so read this as name pull, not proof of demand for a company story.
+- **Video demand:** past-year sample of 91 videos: **5 over 500K, 12 over 100K**. All-time top 15: 9 over 500K (crowded).
+  Best: WSJ chips 2.8M (6.5x), Think School on Tim Cook 1.9M (2.0x). On our angle: Andru Edwards "Apple Just Won AI"
+  705K (12x its usual). This is below Oracle's sample (8 / 16): Apple wins on search, not on recent video count.
+- **Angle:** Apple sits out the building race. Told through Steve Jobs: "focus is about saying no" (WWDC, 13 May 1997)
+  and "We were 90 days from going bankrupt" (All Things D, June 2010). **Neither quote is about AI**; never present it
+  as his view on AI. Then John Ternus (chief since 1 Sep 2026) inherits the choice.
+- **Our sum:** bought property and equipment, latest twelve months: Apple $9.0bn (year to 26 Sep 2026); Amazon $215.2bn,
+  Google $159.8bn, Microsoft $135.9bn, Meta $104.4bn (to 30 Sep 2026) = **$615bn, about 68 times Apple's**. Our
+  calculation from SEC XBRL filings. It is all capital spending, not only AI (Amazon includes warehouses), and Apple
+  also rents computing. Apple's research spend $45.8bn and share buybacks $86.4bn in the same year.
+- **Why now:** first holiday quarter under Ternus; results late January 2027 (date not announced). On 2 Nov 2026 Apple
+  warned that memory prices and Siri AI costs would squeeze margins; gross margin fell to 47.9% (9to5Mac). Links to Micron.
+- **Sources:** 10-K filed 3 Nov 2026 https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm ;
+  WWDC 1997 transcript (fan archive, check against the video) https://allaboutstevejobs.com/videos/misc/wwdc_1997_closing_chat ;
+  https://thenextweb.com/news/steve-jobs-90-days ;
+  https://9to5mac.com/2026/11/02/apple-says-memory-costs-and-siri-ai-will-weigh-on-holiday-quarter-profit-margins/
+- **Title A:** Apple Spent $9 Billion. Four Rivals Spent $615 Billion (lint 98). Other: "Everyone Is Spending Billions
+  on AI. Why Isn't Apple?" (88).
+- **Risks:** "Apple won AI" is already made several times (Andru Edwards, Kiraa, The Invisible Game, Infographics Show);
+  our difference must be the filed five-company sum and what staying out costs. Do not call anyone the winner.
+  The Jobs rescue story alone has many tiny, unwatched videos: use it as the opening, not the topic.
+
+### Runners-up
+1. **Tesla.** Stronger video demand (18 over 500K, 35 over 100K of 70), search 8.1. But much of it is Roadster hype
+   (unveiled 15 Oct 2026), and it would be a second Elon Musk video beside SpaceX. Angle: what Tesla really earns from.
+   Why now: delivery count early January, results late January (dates not checked). Sum and founder quotes not yet done.
+2. **Meta.** 8 over 500K, 19 over 100K of 89 (some are podcasts and ad tutorials), search 5.5 (+9%). Zuckerberg.
+   Sum: $83bn of capital spending on $182bn of sales in nine months to 30 Sep 2026 (46 cents per dollar), and no
+   buybacks in 2026 against $26bn in 2025. Title: "Zuckerberg's $83 Billion AI Bet, Explained Simply" (not linted).
+   Close to the Oracle video.
+
+### The others
+- **Nvidia** has by far the most recent demand (27 over 500K, 49 over 100K of 71), but it **would be a remake**:
+  `content/2026-12-14-nvidia-jensen-huang` has a rendered v2 that is not uploaded. Finishing it gets that demand.
+- Past-year sample, over 500K / over 100K: Netflix 6 / 14 (much of it about shows), Disney 4 / 16 (parks and films;
+  search not measured), Microsoft 3 / 14, Google 1 / 11, Amazon 0 / 2 (the title filter may have cut too much), Robinhood 2 / 11.
+- Not sampled (all-time search only): AMD, Broadcom, TSMC, Coinbase, Spotify, Uber, Intel, Walmart.
+
+**Method:** same tools as above. Runs 6 rows in `topics.csv` are on their own scale. Sample: two or three searches per
+company, past year, 4 minutes or longer, title must name the company (rows added to `winners.csv`). Google Trends
+refused some pulls (429). No paid money and no vidIQ credits used. Full gate 1 follows only for the topic he picks.
