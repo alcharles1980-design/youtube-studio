@@ -1,6 +1,6 @@
 # Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Customer, 50% of Credo: Elon Musk's AI". Told through Bill Brennan (chief executive, not a founder).
-# Says applied from script draft 2 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06 and 08.
+# Says applied from script draft 3 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08 and 10.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 #
 # WHAT THE xAI ANGLE RESTS ON (read this first)
@@ -288,7 +288,6 @@ claims:
 - id: c16
   fact: What was wrong at the old site.
   says:
-  - xAI's machines, he says, kept losing touch
   - Back then, he says, its row of machines stood in another data centre, before xAI moved into its own
   used_in:
   - script
@@ -305,7 +304,6 @@ claims:
 - id: c17
   fact: What a link flap is, in his words.
   says:
-  - xAI's machines, he says, kept losing touch
   - Again and again a link would let go for a moment and come straight back, which engineers call a flap
   used_in:
   - script
@@ -463,11 +461,11 @@ claims:
 - id: c26
   fact: 'Quarter to 31 October 2026: Customer A was 51% of Credo''s sales. A year earlier, 16%.'
   says:
-  - That's half of everything Credo sold, and more than the whole company sold in the same months a year before
   - Its filing says only Customer A
   - Sales had doubled, and half of the new total was Customer A, the one we read as xAI
   - One is that single buyer, which we read as xAI, though no filing names it, slowing down
   - Then they grew, again with one very large buyer
+  - That's half of everything Credo sold, and more than its total in the same months a year before
   used_in:
   - script
   value: 51
@@ -769,7 +767,7 @@ claims:
 - id: c46
   fact: 'OUR SUM: that is more than ALL of Credo''s sales in the same quarter a year before (1.03 times).'
   says:
-  - That's half of everything Credo sold, and more than the whole company sold in the same months a year before
+  - That's half of everything Credo sold, and more than its total in the same months a year before
   used_in:
   - script
   value: 1.028
@@ -880,9 +878,8 @@ claims:
 - id: c55
   fact: 'OUR SUM: Customer A, quarter to 1 Nov 2025: about 43 million.'
   says:
-  - That jump looks as big as it could, though
-  - at about 43 million dollars
   - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  - The quarter it starts from was the smallest of Customer A's latest six, at about 43 million dollars
   used_in:
   - script
   value: 42884320
@@ -891,6 +888,7 @@ claims:
   kind: own
   calc: c27 / 100 * c38
   source: Our own sum, from the rows in calc
+  note: 'A LOW start, not the lowest possible: a year earlier the same buyer took about 10 million (c252), so the script may not say the jump "looks as big as it could".'
 - id: c56
   fact: 'OUR SUM: Customer A, quarter to 31 Jan 2026: about 159 million.'
   says:
@@ -975,8 +973,8 @@ claims:
   fact: 'What they replace: light between racks up to 7 metres.'
   says:
   - Between racks, the tall frames that hold the machines, Credo says it's going the other way
-  - because it only wins while the distance stays short
   - That's the very job Credo's cable does, up to seven metres
+  - One thing that could slow a buyer like Customer A is the cable's reach, by our reading, because it only wins while the distance stays short
   used_in:
   - script
   as_of: '2026-04-28'
@@ -1157,8 +1155,8 @@ claims:
 - id: c74
   fact: Is 7 metres the limit? In September 2025 he said yes.
   says:
-  - because it only wins while the distance stays short
   - At a bank's conference in September 2025, Brennan thought seven metres would be the maximum
+  - One thing that could slow a buyer like Customer A is the cable's reach, by our reading, because it only wins while the distance stays short
   used_in:
   - script
   as_of: '2025-09-10'
@@ -1794,6 +1792,7 @@ claims:
   fact: 'Broadcom on links between racks: light is fine.'
   says:
   - On a call in March 2026, Hock Tan, who runs Broadcom, a rival on Credo's own list, said they're fine with light for linking one rack to another
+  - And between racks, not everyone insists on copper
   used_in:
   - script
   as_of: '2026-03-04'
@@ -3012,7 +3011,7 @@ claims:
   says:
   - We took each customer's share from the filing, turned it into dollars and compared the two years
   - In all, sales rose by about 272 million dollars, and Customer A alone bought about 233 million more than before
-  - When it did, there was a Customer A to more than make up for it
+  - This time, Customer A more than made up for it
   used_in:
   - script
   value: 232612070
@@ -3027,7 +3026,7 @@ claims:
   says:
   - We took each customer's share from the filing, turned it into dollars and compared the two years
   - But Customer D, the biggest one of that earlier quarter, shrank, and cancelled out part of the rise
-  - When it did, there was a Customer A to more than make up for it
+  - This time, Customer A more than made up for it
   used_in:
   - script
   value: -47748660
@@ -3509,8 +3508,8 @@ claims:
   counterparty_checked: 'not a deal: a customer share printed in the annual report, reviewed by source-researcher, 2026-12-31'
   says:
   - In the year to May 2025, one customer made up 63 percent of its sales, nearly two dollars in every three
-  - By our matching, it was Customer D
   - Then they grew, again with one very large buyer
+  - By our matching, it was Customer D, the same one that shrank in our comparison
   used_in:
   - script
 - id: c233
@@ -3632,7 +3631,7 @@ claims:
 - id: c241
   fact: 'A LATER WORD ON THE NEXT SPEED: in December 2026 he spoke of 7 or 6 metres, not 5.'
   says:
-  - By December 2026 he was putting it at six or seven
+  - By December 2026 he was putting it at about six
   used_in:
   - script
   as_of: '2026-12-09'
@@ -3664,7 +3663,7 @@ claims:
 - id: c243
   fact: 'Quarter to 2 November 2024: that same Customer E had 33% of the quarter and 42% of the half year.'
   says:
-  - By our matching, it was Customer D
+  - By our matching, it was Customer D, the same one that shrank in our comparison
   used_in:
   - script
   value: 33
@@ -3680,7 +3679,7 @@ claims:
 - id: c244
   fact: 'OUR MATCHING: that buyer is today''s Customer D.'
   says:
-  - By our matching, it was Customer D
+  - By our matching, it was Customer D, the same one that shrank in our comparison
   used_in:
   - script
   value: 42
