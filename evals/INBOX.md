@@ -555,3 +555,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i714 | 2026-12-31 | retro 346e6bfb7f99 (gotcha) | showrunner | a how-to prompt can smuggle in a new rule: check each line against an existing page | NEW |  | open | 2027-01-07 |
 | i716 | 2026-12-31 | retro e9f306dca60e (gotcha) | showrunner | a quotation on main with no saved record breaks every branch's GitHub run | NEW |  | open | 2027-01-07 |
 | i724 | 2026-12-31 | retro 434eb31aebff (gotcha) | showrunner | a passed docs change waited nine hours behind the merge slot: ship small passed changes first | NEW |  | open | 2027-01-07 |
+| i732 | 2026-12-31 | retro a0315d4c0711 (gotcha) | showrunner | carry a small owner decision as its own change, never inside a risky one | NEW |  | open | 2027-01-07 |
