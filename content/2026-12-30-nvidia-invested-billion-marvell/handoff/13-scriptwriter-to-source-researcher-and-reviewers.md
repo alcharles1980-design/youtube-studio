@@ -1,7 +1,7 @@
 # Handoff: scriptwriter to source-researcher, then cold-reviewer and fact-checker (31 Dec 2026, draft 6)
 1. **Done:** draft 6 of `script.md` (= `drafts/script_draft6.md`), 2,850 spoken words. Line edits only, no structural change. `drafts/says_proposed_draft6.yaml`: 34 rows changed, 6 new rows (c299 to c304). Changes log and Sources rebuilt.
    **All findings of the three round 2 reports are answered:**
-   - Cold, REAL: 8.2 billion is spoken in the hook, sales growth and the forecast have a size (three and a half times; more than two and a half times); "Marvell Murphy" gone; the board's line sits after the partnership is introduced; Murphy's "waiting" answers "why now"; full day dates cut to seven; "Back on 1 April 2016"; the toy is "by his account" in the Payoff too.
+   - Cold, REAL: 8.2 billion is spoken in the hook, sales growth and the forecast have a size (three and a half times; more than two and a half times); "Marvell Murphy" gone; the board's line sits after the partnership is introduced; Murphy's "waiting" answers "why now"; full day dates cut to eight; "Back on 1 April 2016"; the toy is "by his account" in the Payoff too.
    - Cold, noted: all taken; the doubts line is cut and the whole-market point kept.
    - Fact, REAL: the card says "first profit after five years of losses", and the chart shows the 1.58 billion profit before them; Amazon's agreement is "announced", in the voice and on the card. Noted: "already working together", "future versions", "was already in talks".
    - Viewer: the 22 million shares are about 2.4 percent of Marvell's; Google's price was above the market price; Hurlston's reply is held on screen; NVLink Fusion is explained by what it lets a customer do.
