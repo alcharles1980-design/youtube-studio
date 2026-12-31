@@ -335,7 +335,7 @@ def check(a):
             n += 1; d = f'{m.group(1)} {m.group(2)} {m.group(3)}'; w = m.group(5).strip(); yn = eng().YN[m.group(4)]
             day = day_of(d)
             if not (day and eng().ledger_row_for(f.name, day, yn, w, rows, line)):
-                if eng().held_elsewhere(f.name, line): held.append(f'{f.name}: "{w[:60]}" ({d}) is recorded for another box: it does not count there (engine.py check shows the STOP and the command)'); continue
+                if eng().held_elsewhere(f.name, line, m, rows): held.append(f'{f.name}: "{w[:60]}" ({d}) is recorded for another box: it does not count there (a ticked box with no word of its own: engine.py check shows the STOP and the command)'); continue
                 bad.append(f'{f.name}/status.md: **Albert ({d}{SUFFIX[yn]}):** "{w[:60]}" is not in memory/APPROVALS.md (if it is his real word: python3 scripts/approve.py record ...; if not, take it off the page)')
     for r in rows:                                     # the reverse check: a row whose words are no longer where its source says
         if r['video'] not in [f.name for f in folders] and a: continue

@@ -1,6 +1,6 @@
 """Albert's recorded yes is read by the check its box runs (30 Dec 2026, SpaceX v7: SHOTS and PICTURES-REVIEW failed over points he had accepted, and SCENE-UNMEASURED could never
 be measured or dropped). It counts only in the one written form, backed by the ledger row of THAT box, and no older than what it accepts; an agent's note never counts."""
-import atexit, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / 'scripts')]
 import approve, contract_check as cc, engine, imagery_plan as ip, shot_kind, versions
@@ -375,7 +375,9 @@ def test_an_old_yes_never_counts_on_a_box_it_was_not_recorded_for():
     (v / 'status.md').write_text(f'## 8. Publish\n- [x] {publish}\n')
     assert engine.hand_words(v) == [], 'a ticked box of his: its own approval-without-words STOP reports it'
     (v / 'status.md').write_text(f'## 8. Publish\n- [ ] {publish}\n')
-    assert engine.hand_words(v), 'anywhere else it is typed by hand'
+    assert engine.hand_words(v) == [], 'the box open again: still his recorded word, and it needs no STOP'
+    for page in (f'## 8. Publish\nnote: {publish}\n', f'## 8. Publish\n- [x] {publish.replace("Approved", "Never said")}\n'):
+        (v / 'status.md').write_text(page); assert engine.hand_words(v), ('outside a box, or in no row of this video: typed by hand', page)
     (v / 'status.md').write_text(f'## 8. Publish\n- [x] {publish}\n')
     said = engine.put_right(v.name, f'- [x] {publish}')
     assert 'approve.py record content/' in said and '--again' in said and 'not this one' in said, said
@@ -388,15 +390,29 @@ def test_an_old_yes_never_counts_on_a_box_it_was_not_recorded_for():
     assert engine.albert_word((v / 'status.md').read_text().split('- [x] ')[1], v.name), 'the command the STOP names puts it right'
 
 
-def test_the_repos_own_pages_hold_only_the_words_written_on_a_second_box():
-    keep = approve.LEDGER; approve.LEDGER = ROOT / 'memory/APPROVALS.md'
+def rule_on_pages(root, asks):
+    """The rule, whatever he has answered: no word on a page is typed by hand; an open ask of 31 Dec has a box held (ticked, no counted word, an old word of his recorded
+    elsewhere on it); an answered one is read by its box (a counted yes, or the box open again); and every held box with no counted word is one an open ask names."""
+    keep = approve.LEDGER; approve.LEDGER = root / 'memory/APPROVALS.md'
     try:
-        held = {}
-        for p in ROOT.glob('content/2026-*/status.md'):
-            assert engine.hand_words(p.parent) == [], p
-            held.update({(p.parent.name, n): 1 for n, l in enumerate(p.read_text().splitlines(), 1) if engine.held_elsewhere(p.parent.name, l)})
-        assert sorted(k[0] for k in held) == ['2026-12-12-buffett-real-engine', '2026-12-14-nvidia-jensen-huang', '2026-12-14-nvidia-jensen-huang'], held
+        mine = [a for a in asks if a['id'] in ASKS]; named = [(a['video'], a['covers']) for a in asks if a['status'] == 'open' and a.get('stop') == 'approval-without-words']
+        for p in root.glob('content/2026-*/status.md'):
+            video = p.parent.name; assert engine.hand_words(p.parent) == [], p
+            for line in p.read_text().splitlines():
+                b = re.match(r'\s*- \[[xX]\] (.*)', line)
+                if not (b and any(engine.held_elsewhere(video, line, m) for m in engine.WORD_FORM.finditer(line)) and not engine.albert_word(b.group(1), video)): continue
+                if engine.ALBERT.search(b.group(1)): assert any(v == video and c in b.group(1) for v, c in named), ('held, and no open question to him names it', video, line[:120])
+        for a in mine:
+            lines = [l for l in (root / 'content' / a['video'] / 'status.md').read_text().splitlines() if re.match(r'\s*- \[.\] ', l) and a['covers'] in l]
+            assert len(lines) == 1, (a['id'], lines)
+            b = re.match(r'\s*- \[(.)\] (.*)', lines[0]); counted = engine.albert_word(b.group(2), a['video'])
+            if a['status'] == 'open': assert b.group(1) in 'xX' and not counted and any(engine.held_elsewhere(a['video'], lines[0], m) for m in engine.WORD_FORM.finditer(lines[0])), (a['id'], lines[0][:120])
+            else: assert counted or b.group(1) == ' ', ('answered, but its box neither counts his yes nor is open', a['id'], lines[0][:120])
     finally: approve.LEDGER = keep
+
+
+def test_the_repos_own_pages_follow_the_rule():
+    rule_on_pages(ROOT, engine.load_asks())
 
 
 OPENING_FILES = ('script.md', 'visuals/hook_page.py', 'visuals/SCENES.yaml', 'visuals/scene.yaml', 'visuals/v5/graphics.yaml', 'visuals/v5/page.html', 'visuals/spec.py', 'visuals/shots.json',
@@ -432,6 +448,35 @@ def test_a_new_input_of_the_render_reaches_the_opening_yes_by_itself():
         v = opening_film(); edit(v, 'voice/new_input.json', when='2026-12-26T01:00:00-05:00')
         assert not approve.opening_yes(engine, v, v / 'audits' / NM)
     finally: voice_check.RECORD_FILES['opening'] = keep
+
+
+ASKS = ('buffett-media-box-word', 'nvidia-topic-box-word', 'nvidia-opening-box-word')
+
+
+def answered(how):
+    """A copy of the pages, the ledger and ops/asks.yaml in which each of the three asks of 31 Dec still open is answered the proper way (approve.py record --ask):
+    how = 'yes' (in new words) or 'no'. -> (root, the asks as they stand after it). approve.check must pass each page."""
+    d = pathlib.Path(tempfile.mkdtemp()); atexit.register(shutil.rmtree, d, ignore_errors=True)
+    shutil.copytree(ROOT / 'memory', d / 'memory'); (d / 'ops').mkdir(); shutil.copy(ROOT / 'ops/asks.yaml', d / 'ops/asks.yaml')
+    for a in [x for x in engine.load_asks() if x['id'] in ASKS]:
+        (d / 'content' / a['video']).mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / 'content' / a['video'] / 'status.md', d / 'content' / a['video'] / 'status.md')
+    keep = approve.ROOT, approve.LEDGER, approve.folder_of, engine.ASKS
+    approve.ROOT, approve.LEDGER, engine.ASKS = d, d / 'memory/APPROVALS.md', d / 'ops/asks.yaml'
+    approve.folder_of = lambda x: d / 'content' / pathlib.Path(x).name
+    try:
+        for a in [x for x in engine.load_asks() if x['id'] in ASKS and x['status'] == 'open']:
+            argv = ['record', a['video'], '--box', a['covers'], '--words', 'Yes it did' if how == 'yes' else 'No it did not', '--source', 'chat, the answer to the ask', '--overtakes']
+            assert approve.main(argv + (['--ask', a['id']] if how == 'yes' else ['--no', '--ask', a['id']])) == 0, a['id']
+        for p in sorted(d.glob('content/*/status.md')):
+            assert approve.main(['check', p.parent.name]) == 0, (how, p.parent.name)
+            assert engine.hand_words(p.parent) == [], (how, p.parent.name, engine.hand_words(p.parent))
+        return d, engine.load_asks()
+    finally: approve.ROOT, approve.LEDGER, approve.folder_of, engine.ASKS = keep
+
+
+def test_any_real_answer_of_his_to_the_three_asks_passes_the_check():
+    """fourth review, finding-2: a yes in new words, or a no, left the old word on the box "typed by hand" and the commit was refused."""
+    for how in ('yes', 'no'): rule_on_pages(*answered(how))
 
 
 if __name__ == '__main__':
