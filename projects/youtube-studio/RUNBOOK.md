@@ -29,7 +29,7 @@ Renders, voice and pictures are not in git. They are in the PRIVATE dataset `Gre
 The one-page map: `channel/PRODUCTION_PROCESS.md` (phases 0-7, who does what, the tool, done when).
 Start with the `yt-video-research` skill (gate 1; topics and launch order in `channel/CONTENT_GUIDE.md`), then follow
 `channel/QUALITY_STANDARD.md` section 2 (gates in order) and `channel/FIRST_CUT.md`; the video's `status.md` is the checklist.
-The bar is `channel/BENCHMARK.md` (pilot v6 for numbers, SpaceX v7 for style in every aspect).
+The bar is `channel/BENCHMARK.md` (pilot v6 for numbers, SpaceX v6 for story and quotes).
 
 ## Scheduled jobs (cron, Actions, Workers)
 | Job | Schedule (ET) | Where | What it writes | If it fails |

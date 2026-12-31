@@ -21,7 +21,7 @@ The three searches this video should win (phrases people type): 1. 2. 3.
 | | Words (2-4, with the person's name; nothing else from its paired title) | Shown with (title A or B) / lint | Hero / scene | Face | File |
 |---|---|---|---|---|---|
 | A (the film's own look, PACKAGING section 2) | | | | | thumbnail/thumbnail.png |
-| B (the film's own look) | | | <name>, painted or ink: PACKAGING section 2; never a photo | | thumbnail/thumbnail-b.png |
+| B (the film's own look) | | | <name>, shown as R6 says, never a photo | | thumbnail/thumbnail-b.png |
 - B scene prompt used: <paste>; picked from <n> drafts because <reason>
 - Checked at phone size (320 px): [ ] words readable [ ] hero recognisable [ ] nothing under the timestamp [ ] no fake lettering
 

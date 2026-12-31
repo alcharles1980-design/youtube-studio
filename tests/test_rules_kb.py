@@ -46,7 +46,7 @@ else:
         ok(not missing, f'`for showrunner {stage}` lacks ids the current rules list for the stage: {missing[:8]}')
     ok({x['id'] for x in reg.for_('art-director', '6')[0]} == {x['id'] for x in reg.for_('art-director', 'pictures')[0]}, 'stage number and key differ')
     ok(any('Compute' in x['text'] for x in reg.for_('builder', 'ship')[0]), '`for builder ship` lacks the spend rule')
-    ok(all(x['status'] in ('checked', 'manual') for x in sum(reg.for_('scriptwriter', 'script'), [])), '`for` lists a rule that is not in force')
+    ok(all(x['status'] in ('enforced', 'manual') for x in sum(reg.for_('scriptwriter', 'script'), [])), '`for` lists a rule that is not in force')
     for bad in (('nobody', 'script'), ('builder', 'nonsense')):
         try: reg.for_(*bad); fails.append(f'for{bad} did not refuse')
         except KeyError: pass
@@ -95,7 +95,7 @@ if (ROOT / 'scripts/rules_kb.py').is_file():
         d = fixture(pathlib.Path(td)); R = lambda: kb.Registry(d)
         rk(d, 'build'); ok(rk(d, 'check').returncode == 0, 'T: the clean fixture does not pass check: ' + rk(d, 'check').stdout)
         # T4 status says whether a check holds it; approval needs his recorded words
-        g = R().get('PL1'); ok(g['status'] in ('checked', 'manual') and g['approved_by'] == 'albert' and g['approval_ref'].startswith('memory/CORRECTIONS.md:'), f'T4: PL1 {g["status"]} {g.get("approved_by")}')
+        g = R().get('PL1'); ok(g['status'] in ('enforced', 'manual') and g['approved_by'] == 'albert' and g['approval_ref'].startswith('memory/CORRECTIONS.md:'), f'T4: PL1 {g["status"]} {g.get("approved_by")}')
         ok(R().get('PL2').get('approved_by') == 'ours', 'T4: a line with no recorded words of his must be ours')
         x = R().get('PL3'); ok(x.get('approved_by') == 'awaiting Albert' and 'AWAITING' in kb.line_of(x), 'T4: a page line that waits for his notes does not say so')
         # T5 superseded by the page marker; the replacing line is the live one
@@ -115,7 +115,7 @@ if (ROOT / 'scripts/rules_kb.py').is_file():
         ok(rk(d, 'confirm', 'PL1', 'status=active').returncode == 0 and rk(d, 'meta-check').returncode == 0, 'T1: a fresh record must pass')
         edit_page(d, 'channel/PILOT_LESSONS.md', 'a check fails it', 'NOT IN FORCE, withdrawn')
         rk(d, 'build'); r = rk(d, 'check')
-        ok(R().get('PL1')['status'] not in ('checked', 'manual', 'active'), 'T1: an old record keeps a withdrawn rule in force')
+        ok(R().get('PL1')['status'] not in ('enforced', 'manual', 'active'), 'T1: an old record keeps a withdrawn rule in force')
         ok(r.returncode == 1 and 'STALE PL1' in r.stdout, 'T1: check does not name the stale record: ' + r.stdout[-300:])
         ok(rk(d, 'confirm', 'PL1', 'status=active').returncode == 0 and 'CONFLICT PL1' in rk(d, 'check').stdout, 'T1: a record that contradicts the page marker is not reported')
         # T2 orphans
@@ -238,7 +238,7 @@ if (ROOT / 'scripts/rules_kb.py').is_file():
         x = reg.get(i)
         ok(x['status'] not in kb.LIVE or not re.search(r'local by default|default local|path is off|off unless YS_CLOUD|R20q stands', x['text']), f'M1: {i} still says the cloud is off')
     ok('R20z' in got, 'M1: the rule that replaced them is missing')
-    ok('test_ids' not in reg.get('R20q')['checks'], 'M1: R20q is "checked" by fixture text in test_ids')
+    ok('test_ids' not in reg.get('R20q')['checks'], 'M1: R20q is "enforced" by fixture text in test_ids')
     for i, t in (('R21a', 'test_fix_rounds'), ('R21e', 'test_ids'), ('R21c', 'test_evidence_lint'), ('R20x', 'test_spend_one_source'), ('R20a', 'test_chunks_key')):
         ok(t in reg.get(i)['checks'], f'M3: {i} names tests/{t}.py and shows {reg.get(i)["checks"]}')
     ok(reg.get('R21f')['stages'] == ['render'], f'M4: R21f is at {reg.get("R21f")["stages"]}')

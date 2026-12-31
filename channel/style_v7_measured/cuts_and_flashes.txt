@@ -1,3 +1,0 @@
-FILM: 1045.7 s; 2 hard cut(s), 0.1 a minute; 0 flash(es), 0.0 a minute
-  hard cuts by minute: 1 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0
-  flashes by minute: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

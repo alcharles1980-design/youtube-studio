@@ -56,7 +56,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 
 ## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
 - [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 with the person's name on both, nothing else repeated from the paired title
-- [ ] Thumbnails A and B in the film's own realistic look, a real person as the film shows them (painted only where Albert approved that person, else ink; `channel/PACKAGING.md` section 2), never a photo; phone-size check
+- [ ] Thumbnails A and B in the film's own realistic look, a real person as `channel/PACKAGING.md` section 2 says, never a photo; phone-size check
 - [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
 - [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md
 
@@ -91,7 +91,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] qa_report.py: one report in audits/ with no open CRITICAL or HIGH; it goes to Albert with the video
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS, then stills looked at and the cut listened to, BEFORE it is sent to Albert
   (Added 17 Dec 2026, agent audit: it is sent only by the showrunner through `python3 scripts/deliver.py content/<folder> --file F --name full-vN-...`, which uploads it, lists it in media.json, runs pre_albert and refuses on a FAIL. The main chat ticks each status box from the stage's handoff note as the work happens.)
-- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6 (numbers) or SpaceX v7 (style; style_v7_check, a report only), or the reason written in status.md
+- [ ] Compared row by row with channel/BENCHMARK.md: nothing worse than the pilot's v6 (numbers) or SpaceX v6 (story, quotes), or the reason written in status.md
 
 ## Body
 - [ ] Delivers points in the order promised, each with one picture or chart

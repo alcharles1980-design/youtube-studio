@@ -12,7 +12,7 @@ the next box across all videos (`channel/ENGINE.md`).
 |---|---|---|
 | 1 | `channel/QUALITY_STANDARD.md` | the minimum standard and the gates, in order |
 | 2 | `channel/PRODUCTION_PROCESS.md` | every step from idea to published video: who, which tool, done when |
-| 3 | `channel/BENCHMARK.md` | the bar: the pilot v6 for numbers, SpaceX v7 for style in every aspect; a first cut meets or beats it row by row |
+| 3 | `channel/BENCHMARK.md` | the bar: the pilot v6 for numbers, SpaceX v6 for story and quotes; a first cut meets or beats it row by row |
 | 4 | `channel/FIRST_CUT.md` | how to pass every gate first time |
 | 5 | `channel/RULES.md` (R1-R13) | the channel rules (pictures a minute, hook, sources, fairness, drawn real people, voice) |
 | 6 | `channel/SCRIPT_FLAWS.md` | every script flaw found so far, with its fix |

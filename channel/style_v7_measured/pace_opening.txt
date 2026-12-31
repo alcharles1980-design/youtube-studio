@@ -1,4 +1,0 @@
-# pace_check.py --opening --dur 45 on the same file
-24 visible changes in 45.0 s = 32.0 a minute (target 25+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 4.0 s (target <= 4 s)
-PACE: PASS

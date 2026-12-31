@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""The examples of the v7 style (channel/style_v7_examples.yaml; Albert, 31 Dec 2026: "Have we made a rag of this too for every agents work and style etc ?").
+"""Look up the v7 style: examples and measured facts (channel/style_v7_examples.yaml, STYLE_V7.md, STYLE_V7_CHECKLISTS.md; Albert, 31 Dec 2026: "Have we made a rag of this too for every agents work and style etc ?").
 
-  python3 scripts/style.py find "<words>" [--k 5]     the nearest examples: what it is, why it is a model, its plan entry, its file and its place on the store
+  python3 scripts/style.py find "<words>" [--k 5]     the nearest examples (what it is, why it is a model, its plan entry, its file and its place on the store), then the nearest measured lines of channel/STYLE_V7.md
+  python3 scripts/style.py facts <agent> <stage>      what v7 did at that stage (channel/STYLE_V7_CHECKLISTS.md)
   python3 scripts/style.py kinds                      every kind of example, with its count
   python3 scripts/style.py check [<v7 video folder>]  every example has its fields and names a line of channel/STYLE_V7.md; with the folder, its file and scene exist there too
 
-`python3 scripts/rules.py find "<words>"` prints the three nearest examples under the rules. Same word search as the rules (rules_kb.search): no model, no network."""
+Facts about one film, not rules. `python3 scripts/rules.py find "<words>"` prints the three nearest examples under the rules, `rules.py for` the stage's facts. Same word search as the rules (rules_kb.search): no model, no network."""
 import collections, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rules_kb
 
 ROOT = rules_kb.ROOT
 FILE = 'channel/style_v7_examples.yaml'
+SPEC, LISTS = 'channel/STYLE_V7.md', 'channel/STYLE_V7_CHECKLISTS.md'
 NEEDS = ('id', 'kind', 'title', 'why', 'line', 'where')
 
 
@@ -32,6 +34,20 @@ def find(query, root=ROOT, k=5, engine=None):
     return [ex[i] for i in rules_kb.search([doc(e) for e in ex], query, engine)[:k]]
 
 
+def facts(agent, stage, root=ROOT):
+    """-> the lines under "### <agent> at <stage>" of the stage lists; [] where there is none."""
+    f = pathlib.Path(root) / LISTS
+    m = re.search(rf'^### {re.escape(agent)} at {re.escape(stage or "")}\n(.*?)(?=^### |\Z)', f.read_text(), re.M | re.S) if f.is_file() else None
+    return [l for l in m[1].splitlines() if l.startswith('- ')] if m else []
+
+
+def measured(query, root=ROOT, k=5, engine=None):
+    """-> [(line id, v7 measured, where, rests on)] of the style page, nearest first."""
+    f = pathlib.Path(root) / SPEC
+    rows = [tuple(c.strip() for c in l.strip('| ').split(' | ')) for l in f.read_text().splitlines() if l.startswith('| v7.')] if f.is_file() else []
+    return [rows[i] for i in rules_kb.search([(r[1], ' '.join(r[2:])) for r in rows], query, engine)[:k]]
+
+
 def line_of(e):
     out = f"{e['id']} ({e['kind']}): {e['title']}\n    why: {e['why']} ({e['line']})\n    where: {e['where']}"
     if e.get('store'): out += f"\n    still: {e['store']}"
@@ -40,7 +56,7 @@ def line_of(e):
 
 
 def problems(root=ROOT, video=None):
-    root = pathlib.Path(root); d, ex = load(root); out = []; spec = root / 'channel/STYLE_V7.md'
+    root = pathlib.Path(root); d, ex = load(root); out = []; spec = root / SPEC
     lines = set(re.findall(r'^\| (v7\.\d+) \|', spec.read_text(), re.M)) if spec.is_file() else set()
     if not ex: return [f'{FILE}: no examples']
     for i, n in collections.Counter(e.get('id') for e in ex).items():
@@ -69,7 +85,10 @@ def main(argv=None):
     if a[:1] == ['find'] and len(a) > 1:
         hits = find(' '.join(a[1:]), k=k); print(f'{len(hits)} v7 examples (the film\'s folder: {load()[0].get("folder")})')
         for e in hits: print(line_of(e))
+        for r in measured(' '.join(a[1:]), k=3): print(f'v7 measured, {r[0]}: {r[1]}')
         return 0
+    if a[:1] == ['facts'] and len(a) == 3:
+        got = facts(a[1], a[2]); print('\n'.join(got) if got else f'no list for {a[1]} at {a[2]} in {LISTS}'); return 0 if got else 2
     if a == ['kinds']:
         for n, c in collections.Counter(e['kind'] for e in load()[1]).items(): print(f'{c:3d} {n}')
         return 0

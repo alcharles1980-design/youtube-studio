@@ -123,8 +123,8 @@ scripts across, then rebuild the account package with `bash scripts/package_skil
 - **Title formulas that win:** "[Name] Explained Like You're 5"; "The ENTIRE History of [X] in [N] Minutes";
   "How [Person] Lost/Stole $[X] Billion, Explained Like You're 5"; "How [Company] Secretly ...". Famous name in the
   first three words, a sourced dollar figure, never a rival's exact title, under 60 characters.
-- **Thumbnails:** the film's own realistic look (`channel/PACKAGING.md` section 2, since 30 Dec 2026, also for when a real
-  person is painted and when drawn in ink; never a photo). Two for the A/B test on early videos.
+- **Thumbnails:** the film's own realistic look (`channel/PACKAGING.md` section 2, since 30 Dec 2026; a real
+  person as RULES R6 says, never a photo). Two for the A/B test on early videos.
   Words never repeat the title. Colours: press red #C8322A, ink #121212, newsprint #F7F5F0.
 - **Facts:** every number from a primary source and dated; rival videos show what viewers expect, never our sources.
 - **No advice:** explain; never tell anyone to buy, sell or short.

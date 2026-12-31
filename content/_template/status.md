@@ -172,7 +172,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] QA report (`pipeline/qa/qa_report.py content/<folder>/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
 - [ ] (on trial) Review pack made (`python3 pipeline/qa/review_pack.py content/<folder> <phone copy>`) and sent with the cut: the riskiest moments in about three minutes, an addition to the full watch below, never in its place
 - [ ] `python3 scripts/pre_albert.py content/<folder> --render WORK/final.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace 15+, loudness), then stills looked at and the cut listened to, BEFORE it is sent to Albert
-- [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6 (numbers) and SpaceX v7 (style; `python3 pipeline/qa/style_v7_check.py content/<folder>`, a report only), or the reason here
+- [ ] Compared with channel/BENCHMARK.md row by row: meets or beats the pilot's v6 (numbers) and SpaceX v6 (story, quotes), or the reason here
 - [ ] **Albert watched it in full** (date); his notes written into RULES / SCRIPT_FLAWS / PILOT_LESSONS the same day (gate 13)
   (PILOT_LESSONS 81 -> his note times are VIDEO times: map them with at_time.py (at_time))
 - [ ] **showrunner** PILOT_LESSONS 81 -> his note times mapped with at_time.py, map saved in audits/ with his notes (at_time); no check reads it, so it is a box
@@ -214,7 +214,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **art-director** R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
-- [ ] Thumbnails A and B in the film's own realistic look (`channel/PACKAGING.md` section 2); never a photo of a person; 1280x720 under 2 MB; checked at phone size; no fake lettering
+- [ ] Thumbnails A and B in the film's own realistic look (`channel/PACKAGING.md` section 2); never a photo of a person (R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
 - [ ] Title A and B in metadata.json and UPLOAD.md (title.py 85+); every number in them in script.md Sources
 - [ ] Description: first two lines carry the three searches; chapters, Sources, education-only and synthetic-voice lines
 - [ ] Tags 8-15 under 500 characters; exactly 3 hashtags on the description's last line (person, company or event, subject)

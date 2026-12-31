@@ -59,7 +59,6 @@ NOW_IN_FORCE = re.compile(r'now in force|is now in force|adopted|accepted by alb
 REPLACES = re.compile(r'(?:replaces|supersedes|corrects)\b[^"\u201c\n]{0,60}["\u201c]([^"\u201d\n]{14,})["\u201d]', re.I)
 FLAW_RE = re.compile(r'\b(?:PL|RF-|[A-Z])\d{1,3}\b')
 PL_WORDS = re.compile(r'\bPILOT_LESSONS(?:\.md)?(?:\s+rows?)?\s+(\d{1,3})\b')
-FILM = re.compile(r'\bV\d+(?= is (?:great|excellent)\b)')      # his words about a film version ("V7 is great"), not the voice flaw of that number
 NOT_IDS = {'A1', 'A2', 'A3', 'R1', 'R2'} - {'R1', 'R2'}      # A1-A3 are grades/amendments, not flaws (as evals.py)
 
 
@@ -67,7 +66,7 @@ def _norm(t): return ' '.join(re.sub(r'[`*_]', '', t).lower().split())
 
 
 def ids_in(text):
-    t = PL_WORDS.sub(lambda m: 'PL' + m.group(1), FILM.sub('', text or ''))
+    t = PL_WORDS.sub(lambda m: 'PL' + m.group(1), text or '')
     out = []
     for m in FLAW_RE.findall(t):
         if m in ('A1', 'A2', 'A3') or m.startswith('RF-'): continue
@@ -130,7 +129,7 @@ class Enforcers:
 def unit_id(u):
     """The id a line has in rules/meta.jsonl: its own id (R13, F1, V14, PL76, R18h), else a prefix for its kind and a hash of its words."""
     if u.own_id: return u.own_id
-    pre = {'box': 'CL', 'dated': 'DL', 'standard': 'ST', 'correction': 'CR', 'hard': 'HR', 'ref': 'KB', 'style': 'SV'}.get(u.kind, 'LN')
+    pre = {'box': 'CL', 'dated': 'DL', 'standard': 'ST', 'correction': 'CR', 'hard': 'HR', 'ref': 'KB'}.get(u.kind, 'LN')
     return f'{pre}-{hashlib.sha1(_norm(u.full()).encode()).hexdigest()[:8]}'
 
 

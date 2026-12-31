@@ -11,7 +11,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 (key `research`; 10 rules)
 - **R9** Research is not copying -> RU:R9 +1
 - **PL94** Plain-word glosses were written from general knowledge ... [no check] -> PL:PL94 +1
-- Facts (source-researcher): contract_check --stage script; facts.py check; dates get their own value-less row ... -> AS:[Every stage: what]
+- Facts (source-researcher): contract_check --stage script; facts.py check; dates get their own value-less row -> AS:[Every stage: what]
 - Topic (scout): prevideo.py no "NO DATA"; 10 title candidates linted 85+ (title.py); top ... -> AS:[Every stage: what]
 - Answers one money question a normal person has ... -> CL:[Topic]
 - Fits one of the nine winning formats (explain ... -> CL:[Topic]
@@ -332,7 +332,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **PL131** SpaceX v3 draft 4: the big-number card ... [card_overlap] -> PL:PL131 +1
 - **PL203** Three different sums of costs.csv; a union-merged ... [spend] -> PL:PL203 +1
 - **PL216** SpaceX spend read $3.69 for $4.14: minute-stamped ... [no check] -> PL:PL216 +1
-- Package (packager), safety (compliance-officer): package_check; safety_check; v7 list -> AS:[Every stage: what]
+- Package (packager), safety (compliance-officer): package_check; safety_check -> AS:[Every stage: what]
 - About 10 words, with a clear payoff, a ... -> CL:[Title]
 - At most one word in capitals, for stress -> CL:[Title]
 - Title and thumbnail say different things that fit ... -> CL:[Title]

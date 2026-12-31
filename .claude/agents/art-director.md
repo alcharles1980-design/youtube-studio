@@ -17,7 +17,7 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 - P25 -> no placeholder or colour-changing number cards (no check)
 - P26 -> the opening a fast montage, pace_check.py --opening before Albert (pre_albert)
 - P27 -> a number or comparison picture holds ~2.5 s or more (opening_check)
-**Reads:** `channel/STYLE_V7_CHECKLISTS.md` (your list: tick its RULE boxes, note differences from its FACT lines), `script.md`, `voice/lines.json`, `claims.yaml`, `channel/STYLE.md` (the Capital Unwrapped look, Type, Layout rules), `channel/SCRIPT_FLAWS.md` section E and "How to review the pictures", `channel/FIRST_CUT.md` section "Lines and pictures", `pipeline/render/engine/README.md`, the brand skill.
+**Reads:** `channel/STYLE_V7_CHECKLISTS.md` (what v7 did at your stage: measured facts, not rules), `script.md`, `voice/lines.json`, `claims.yaml`, `channel/STYLE.md` (the Capital Unwrapped look, Type, Layout rules), `channel/SCRIPT_FLAWS.md` section E and "How to review the pictures", `channel/FIRST_CUT.md` section "Lines and pictures", `pipeline/render/engine/README.md`, the brand skill.
 **Rules to read:** `channel/RULES.md` R1, R6, R7 and R12.
 **Writes:** `visuals/` only.
 **Never:** Use a photo of a real person or a company's logo (gate 11b; POLICY third read, E: the name in our lettering or the product instead). Draw a chart from licensed price data (data/SOURCES.md). Show a real person saying or doing something they did not. Draw a number that is not in the script or the ledger. Change the script's words.

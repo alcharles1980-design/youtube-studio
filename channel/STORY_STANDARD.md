@@ -5,7 +5,7 @@ All his words: `memory/CORRECTIONS.md`.
 
 **The model film:** SpaceX v6 (`content/2026-12-17-spacex-filings-story/script.md`, draft 6c, commit 48a26c05). Paragraph numbers below are that draft's. Everything below is ours, read off that film; only the words quoted above are Albert's.
 
-**Since 31 Dec 2026 the model is v7** (Albert: "V7 is great"): the same story and the same founder quotes as v6, with four paragraphs corrected (p39, p51, p56, p60). The paragraph numbers below hold; the times shifted by up to 8 seconds.
+**v7 (Albert, 31 Dec 2026: "V7 is great") tells it the same way:** the same story and the same founder quotes as v6, with four paragraphs corrected (p39, p51, p56, p60). The paragraph numbers below hold; the times shifted by up to 8 seconds.
 
 ## Who
 - A company or person story: its founder or lead person (`metadata.json` "lead").
