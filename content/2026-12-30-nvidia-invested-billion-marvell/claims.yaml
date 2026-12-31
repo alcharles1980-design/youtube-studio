@@ -1,10 +1,10 @@
 # Claims ledger, video 37: Marvell (2026-12-30-nvidia-invested-billion-marvell; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Lead title "Nvidia Invested $2 Billion in Marvell. Why?"; second title "Marvell: The 10-Year Bet That Won Google". Told through Matt Murphy.
-# Until the script speaks a row it has says: [] and used_in: [outline]. The says of draft 1 were applied 30 Dec 2026 (four refused or cut: handoff 04). "fact" is plain words for the story-editor, not script wording.
+# Until the script speaks a row it has says: [] and used_in: [outline]. The says of draft 1 were applied 30 Dec 2026 (four refused or cut: handoff 04), those of draft 2 the same day (one refused, c276: handoff 06). "fact" is plain words for the story-editor, not script wording.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 # A FIGURE NEVER WITHOUT ITS PERIOD: Marvell's fiscal 2026 ended 31 Jan 2026, its fiscal 2027 ends 30 Jan 2027. as_of is the period's last day; the note gives the length.
 # 2026 quarters are UNAUDITED. kind: own is OUR arithmetic (calc shows the working): say "our sum".
-# recording_check: a quote that must be HEARD before it is voiced or drawn, with where. A transcript or caption is not the recording.
+# recording_check: a quote that must be HEARD before it is voiced or drawn, with where. A transcript or caption is not the recording. Three states since 30 Dec 2026: CONFIRMED AGAINST THE RECORDING (speech recognition, checked by us), CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (filed with the SEC), NOT CONFIRMED (word it as reported).
 # sensitive: true = an accusation, lawsuit, settlement or dismissal. Use the record's own word, and "without admitting or denying" where it is there.
 # stale_after 2027-03-01 is our guard for Marvell's next results (last year 5 Mar 2026; no 2027 date announced). 2027-02-09 = both shareholder votes on Lumentum.
 # Prices of shares: only figures printed in a company's own filing (data/SOURCES.md). Dated, never "now". Not advice.
@@ -181,6 +181,7 @@ claims:
   fact: Nvidia's own page says it in one line.
   says:
   - the cash, which gets one line in the announcement and no reason
+  - The announcement gave no reason for the cash
   used_in:
   - script
   value: 2000000000
@@ -259,6 +260,7 @@ claims:
   fact: 'Huang on Marvell''s stage, June 2026, about customers who design their own chips: buy something from us.'
   says:
   - '"You don''t have to buy everything from us", he said. "Just buy something from us."'
+  - what Huang said about customers in Taipei
   used_in:
   - script
   as_of: '2026-06-02'
@@ -267,10 +269,10 @@ claims:
   kind: primary
   speaker: Jensen Huang
   quote: if you buy nothing but NVIDIA, it's okay. ... we're still happy having NVIDIA be inside that data center. ... you don't have to buy everything from us. Just buy something from us.
-  recording_check: 'NOT YET HEARD: 24:23 to 24:58 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1463s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 24:31 to 24:58; the words are Huang''s: only he and Murphy, who had introduced him by name, are on stage, and the camera is on him with the hand microphone of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
-  note: 'NOT the strongest evidence for "Why?" any more (30 Dec 2026): c274 to c276 are, his answer on CNBC the day of the deal when asked why he invests. Three places in one answer: never run together as one sentence. The caption has no "JH:" label on this turn; "we''re still happy having NVIDIA be inside" makes it Huang: HEAR IT. He speaks ABOUT customers who design their own chips, to a conference audience, not TO customers.'
+  note: 'NOT the strongest evidence for "Why?" any more (30 Dec 2026): c274 to c276 are, his answer on CNBC the day of the deal when asked why he invests. Three places in one answer: never run together as one sentence. Heard 30 Dec 2026: it is Huang (recording_check). He speaks ABOUT customers who design their own chips, to a conference audience, not TO customers.'
 - id: c17
   fact: 'Huang on NVLink Fusion with Marvell: when a cloud company wants its own chip.'
   says: []
@@ -282,23 +284,22 @@ claims:
   kind: primary
   speaker: Jensen Huang
   quote: sometimes maybe the CSP wants to design their own custom chip and between us, we also partner together on NVLink fusion
-  recording_check: 'NOT YET HEARD: 22:09 to 22:45 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1329s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 22:25 to 22:36 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: CSP = cloud service provider (Google, Amazon, Microsoft).
 - id: c18
   fact: Huang, joking about the investment.
-  says:
-  - Huang joked about that in Taipei, asking "Who doesn't love making money?"
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Jensen Huang
   quote: Who doesn't love making money?
-  recording_check: 'NOT YET HEARD: 23:19 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1399s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 23:30 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'A joke on stage, answering Murphy''s thanks for the investment. Show it as one. The same point said in earnest: c276.'
@@ -313,7 +314,7 @@ claims:
   kind: primary
   speaker: Jensen Huang
   quote: I love getting rich. ... Give Matt all my money and just watch him make money.
-  recording_check: 'NOT YET HEARD: 23:19 to 23:49 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1399s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 23:38 to 23:46 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'A joke, between interruptions by Murphy. Not advice: do not run it with "Buy Marvell" (Huang''s exit line at 27:17), which we do not quote.'
@@ -328,13 +329,13 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: I think memorializing it with the investment which we really appreciate. ... it's been huge for us. We're honored to have it.
-  recording_check: 'NOT YET HEARD: 23:19 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1399s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 23:23 to 23:30 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c21
   fact: 'Huang walks on: "The next trillion-dollar company, ladies and gentlemen."'
   says:
-  - Jensen Huang, Nvidia's chief executive, came on and introduced it to the crowd as "the next trillion-dollar company, ladies and gentlemen"
+  - Huang came on and introduced Marvell to the crowd as "the next trillion-dollar company, ladies and gentlemen"
   used_in:
   - script
   as_of: '2026-06-02'
@@ -343,7 +344,7 @@ claims:
   kind: primary
   speaker: Jensen Huang
   quote: The next trillion-dollar company, ladies and gentlemen.
-  recording_check: 'NOT YET HEARD: 18:46 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1126s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 19:08 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'A forecast by a man whose company had paid 2 billion dollars for Marvell preferred shares two months before: say so in the same breath.'
@@ -358,7 +359,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We got a little work to do, but we're on our way.
-  recording_check: 'NOT YET HEARD: 20:27 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1227s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 20:39 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c23
@@ -594,7 +595,7 @@ claims:
 - id: c39
   fact: With it came a multi-billion dollar promise by Nvidia to buy, on terms that are not exclusive.
   says:
-  - the money did come with a promise by Nvidia to buy, a "multi-billion purchase commitment"
+  - The money also came with a promise by Nvidia to buy, a "multi-billion purchase commitment"
   used_in:
   - script
   as_of: '2026-03-02'
@@ -786,7 +787,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: there’s mutual investment, right? They put into us and to them.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026 (Marvell filed the transcript). Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: Transcript wording filed with the SEC. Said when asked how the Nvidia and Google partnerships would work after the purchase.
@@ -1062,10 +1063,9 @@ claims:
   note: 'Rough: the 8.1 billion includes the small time-based part. If Google buys less, only the vested part is booked.'
 - id: c76
   fact: 'OUR SUM. At 15 December''s close the right was "under water": the market price was about 28 percent below Google''s price.'
-  says:
-  - on 15 December 2026 Marvell's share price closed about 28 percent below the price fixed on that paper
+  says: []
   used_in:
-  - script
+  - outline
   value: 27.8
   unit: percent
   as_of: '2026-12-15'
@@ -1112,7 +1112,7 @@ claims:
   kind: secondary
   speaker: Matt Murphy
   quote: Your math is not wrong ... It's just a monster number
-  recording_check: 'NOT YET HEARD: Marvell Q2 fiscal 2027 earnings call, 27 Aug 2026, replay on investor.marvell.com'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: Marvell Q2 fiscal 2027 earnings call, 27 Aug 2026, replay on investor.marvell.com'
   retrieved: '2026-12-30'
   saved: research/sources/stocktwits-2026-08-murphy-google-excerpt.txt
   note: Only a press report. No filed transcript of this call was found. Do not speak it before a recording check. An analyst had spread the 120 billion over the years.
@@ -1129,16 +1129,15 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: They’re across all four US hyperscalers, including the meaningful one that we outlined in August in the 8-K that we did.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Ben Reitzes. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: '"They" are the "XPU-attached programs", chips that attach to a customer''s own AI processor (the sentence before), NOT rights to shares: do not let it follow the warrants with "this". He does not name Google here; the August 8-K does (c60). Hyperscaler = one of the biggest cloud companies.'
 - id: c81
   fact: 'Google was not alone: in December 2024 Marvell gave Amazon a warrant too.'
-  says:
-  - Amazon had been given a right to a smaller number of shares, with its own agreement
+  says: []
   used_in:
-  - script
+  - outline
   value: 4180683
   unit: shares
   as_of: '2024-12-02'
@@ -1170,7 +1169,6 @@ claims:
   fact: With it, a five-year agreement with Amazon Web Services that includes custom AI products.
   says:
   - In December 2024, Marvell signed a 5-year agreement with Amazon Web Services that includes custom AI products
-  - in 2024
   used_in:
   - script
   value: 5
@@ -1259,7 +1257,7 @@ claims:
   kind: primary
   speaker: Sehat Sutardja
   quote: I started electronics when I was 12 years old and it's been a long journey
-  recording_check: 'NOT YET HEARD: 8:59 of SyoqVr0gOSE'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 8:59 of SyoqVr0gOSE'
   retrieved: '2026-12-30'
   saved: research/sources/berkeley-2014-03-kuh-lecture-sutardja-captions-excerpt.txt
   note: The lecture day is not stated; the video was published 25 Mar 2014.
@@ -1399,7 +1397,7 @@ claims:
   kind: primary
   speaker: Sehat Sutardja
   quote: that's how we started company
-  recording_check: 'NOT YET HEARD: 52:55 of SyoqVr0gOSE'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 52:55 of SyoqVr0gOSE'
   retrieved: '2026-12-30'
   saved: research/sources/berkeley-2014-03-kuh-lecture-sutardja-captions-excerpt.txt
   note: 'He had just explained putting analog and digital on one cheap chip. Automatic captions, rough: hear it before use.'
@@ -1752,7 +1750,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: It was called the job that nobody wanted.
-  recording_check: 'NOT YET HEARD: 30:29 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=1829s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 30:29 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=1829s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: The title of a note he wrote to staff on his fifth anniversary. The note itself was not found. He goes on that it covered jobs at his earlier company too.
@@ -1769,7 +1767,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: needed me more than Maxim needed me
-  recording_check: 'NOT YET HEARD: 50:02 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=3002s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 50:02 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=3002s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'The caption writes "Marll" for Marvell. Before it: "I''m probably the best person in the world to fix this."'
@@ -1785,7 +1783,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: I bet on myself
-  recording_check: 'NOT YET HEARD: 50:58 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=3058s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 50:58 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=3058s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: THE BET, in three or four words, spoken. He says "I kind of I bet on myself".
@@ -1801,7 +1799,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse. That was our big design win.
-  recording_check: 'NOT YET HEARD: 6:24 to 6:59 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=384s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 6:46 to 6:56 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: His words, ten years later. Marvell's 2015 release proves a chip in the Hello Barbie DOLL (c132); no document for the Dreamhouse was found. Attribute the house to him.
@@ -1831,10 +1829,11 @@ claims:
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
-  quote: In fact, the first week I was at Marvell, the team briefed me on what a good design win it was.
-  recording_check: 'NOT YET HEARD: 6:24 to 6:59 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=384s'
+  quote: the first week I was at Marvell, the team briefed me on what a great design win this was
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 6:57 to 7:02 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
+  note: 'Quote changed 30 Dec 2026 to the words of the recording: the published captions tidy them.'
   retrieved: '2026-12-30'
-  saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+  saved: research/sources/recordings-heard-2026-12-30-keynote-and-cnbc.txt
 - id: c134
   fact: 'How little he had to go on: under 10 percent of sales from data centres.'
   says:
@@ -1849,7 +1848,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Less than 10 percent of our revenue 10 years ago was coming from data center. That’s it. A couple hundred million bucks.
-  recording_check: 'NOT YET HEARD: 6:24 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=384s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 6:25 to 6:31 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'CONFLICT: in February 2026 he said "less than 50 million bucks a year" (c135). Company figures by market for 2016 were not published in this form (the 10-K had storage, networking, connectivity). Use "less than 10 percent, he says" and leave out both dollar figures.'
@@ -1866,14 +1865,13 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: there was probably less than 50 million bucks a year out of the two billion that was in in data center or cloud
-  recording_check: 'NOT YET HEARD: 6:15 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=375s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 6:15 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=375s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: Do not use beside c134. Kept so nobody finds it later and thinks we missed it.
 - id: c136
   fact: 'THE BET: "So we decided to bet the whole future of Marvell on it."'
   says:
-  - chips that move, store and process enormous amounts of data
   - '"So we decided to bet the whole future of Marvell on it", he said in Taipei'
   used_in:
   - script
@@ -1883,7 +1881,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: So we decided to bet the whole future of Marvell on it.
-  recording_check: 'NOT YET HEARD: 6:59 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=419s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 7:14 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: '"It" = the chips that move, store and process data for companies like Google, Amazon, Microsoft and Meta.'
@@ -1899,7 +1897,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Back then it was still the same ones as today, companies like Google, Amazon, Microsoft, Meta.
-  recording_check: 'NOT YET HEARD: 5:53 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=353s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 5:53 to 5:59 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: A look back from 2026. No document from 2016 naming Google was found.
@@ -1917,7 +1915,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: I listed on the slide, we were four companies and we acquired three of the four.
-  recording_check: 'NOT YET HEARD: 9:03 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=543s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 9:03 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=543s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: SCENE. "I outlined for my board in December 2016". He does not name the four here.
@@ -2028,14 +2026,14 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we spent 85% of our enterprise value to buy it
-  recording_check: 'NOT YET HEARD: 12:24 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=744s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 12:24 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=744s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: His figure; not worked out by us. Enterprise value = what the whole company was worth, debts included, cash taken off.
 - id: c146
   fact: The risk, in his words.
   says:
-  - we were going to go take a huge huge risk. I mean nobody spends that percentage of their company on something
+  - It was, he says, "a huge huge risk. I mean nobody spends that percentage of their company on something"
   used_in:
   - script
   as_of: '2026-02-20'
@@ -2044,22 +2042,21 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we were going to go take a huge huge risk. I mean nobody spends that percentage of their company on something
-  recording_check: 'NOT YET HEARD: 13:23 to 13:50 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=803s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 13:23 to 13:50 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=803s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
 - id: c147
   fact: And the board had to be won over.
-  says:
-  - It took a lot of convincing
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: it took a lot of convincing to do cavium in the end
-  recording_check: 'NOT YET HEARD: 13:23 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=803s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 13:23 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=803s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
 - id: c148
@@ -2106,7 +2103,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: In 2021, we followed all that up by acquiring Inphi for 10 billion dollars. It was our largest acquisition to date
-  recording_check: 'NOT YET HEARD: 8:36 to 9:12 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=516s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 9:10 to 9:17 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   counterparty: closed 2021-04-20
@@ -2122,7 +2119,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: In 2019, we divested our WiFi business.
-  recording_check: 'NOT YET HEARD: 8:36 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=516s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 8:57 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'SCENE: the toy chip leaves. That the Barbie chip belonged to this unit is a fair reading (c132: a Wi-Fi chip), not stated. Buyer not in our saved sources.'
@@ -2155,7 +2152,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we've invested roughly $22.5 billion through acquisitions
-  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=582s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 9:54 to 10:01 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c154
@@ -2170,10 +2167,11 @@ claims:
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
-  quote: We spent $18 billion organically inside of Marvell to develop a platform.
-  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=582s'
+  quote: We spent $18 billion organically inside of Marvell to develop the platform.
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 10:02 to 10:08 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
+  note: Quote is the recording's ("the platform"); the captions print "a platform".
   retrieved: '2026-12-30'
-  saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+  saved: research/sources/recordings-heard-2026-12-30-keynote-and-cnbc.txt
 - id: c155
   fact: 'Sold: about 4.5 billion.'
   says: []
@@ -2187,7 +2185,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we divested approximately $4.5 billion worth of assets
-  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=582s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 10:08 to 10:13 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c156
@@ -2203,7 +2201,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we've invested roughly $36 billion investing in this platform
-  recording_check: 'NOT YET HEARD: 10:13 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=613s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 10:13 to 10:20 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: THE SIZE OF THE BET. Six months later he rounded it to "$20 plus billion of M&A, $20 plus billion of organic investment" (1 Dec call).
@@ -2540,7 +2538,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Scale-out interconnect remains our largest business
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2557,7 +2555,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: the vast majority of our revenue actually comes from connectivity
-  recording_check: 'NOT YET HEARD: 12:23 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=743s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 12:30 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: He is speaking of the data centre business.
@@ -2634,7 +2632,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We now expect fiscal 2028 revenue of over $22 billion, representing more than 80% year-over-year growth.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2652,7 +2650,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We outlined a fiscal 2031 target model of $80 billion in revenue at the midpoint, representing a 10x increase from fiscal 2026
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2667,7 +2665,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We recognize these are ambitious targets.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
 - id: c188
@@ -2683,7 +2681,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: putting us on track to achieve our $30 billion revenue target fiscal 2031
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2698,7 +2696,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we are planning on production starting to ramp in the second half next year
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2714,7 +2712,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we believe there is no longer a market for dedicated UAL switches
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: 'UAL was the open rival to Nvidia''s NVLink. Marvell moved to Ethernet, not to NVLink. Do not suggest Nvidia''s money caused it: no source says so.'
@@ -2921,7 +2919,7 @@ claims:
   kind: primary
   speaker: Timothy Arcuri
   quote: The market reacted fairly negatively to the deal. The market’s been down. But Matt, your multiple has come in about 2x what the overall market has during that time.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: 'SCENE: stage, two chief executives, first question. Never stop at "the market''s been down": his harder half is c258, and Lumentum''s chief executive disputed it (c259).'
@@ -2937,7 +2935,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: I don’t think there’s any sense in waiting.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
 - id: c205
@@ -2965,7 +2963,7 @@ claims:
   kind: primary
   speaker: Michael Hurlston
   quote: And for us to participate in 33% of that company is unbelievable.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: 'He gains from the deal: interest to be named.'
@@ -3373,7 +3371,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We understand investor concerns regarding the sustainability of the AI infrastructure buildout
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: The transcript goes on "at a macro level, especially for calendar ‘28 and beyond".
@@ -3389,7 +3387,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we think we’ve got it captured in terms of the risks, but you never know
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Ben Reitzes. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: STRONG CLOSE LINE for a bet story.
@@ -3398,7 +3396,6 @@ claims:
   says:
   - On 2 June 2026, on a stage in Taipei
   - we are the Switzerland of the industry. We work with everybody.
-  - Murphy had just called Marvell the Switzerland of the industry
   - We work with everybody
   used_in:
   - script
@@ -3408,10 +3405,10 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we are the Switzerland of the industry. We work with everybody.
-  recording_check: 'NOT YET HEARD: 17:34 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1054s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear), EXCEPT that he says "and we work with everybody" (c286): 17:47 to 17:50 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
-  note: Said seconds before he brings on Huang. The tension of the film in one line.
+  note: 'The recording has "the Switzerland of the industry AND we work with everybody", one sentence: c286. Marvell''s published captions, quoted here, cut it in two. Prefer c286. Said seconds before he brings on Huang. The tension of the film in one line.'
 - id: c241
   fact: Murphy's decade in one sentence, December 2026.
   says: []
@@ -3423,7 +3420,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: And this last decade of investment we put into Marvell, $20 plus billion of M&A, $20 plus billion of organic investment, all the focus on AI and data center over the last five years is really paying off.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Harlan Sur. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the 1 Dec 2026 call, Form 425 filed 2 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
 - id: c242
@@ -3436,10 +3433,11 @@ claims:
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
-  quote: This is a very different company. The thesis played out.
-  recording_check: 'NOT YET HEARD: 13:30 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=810s'
+  quote: this is a very different company than we used to be, and the thesis has largely played out
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 13:57 to 14:03 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
+  note: 'Quote changed 30 Dec 2026: the captions print "This is a very different company. The thesis played out.", which he did not say. He said "largely".'
   retrieved: '2026-12-30'
-  saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+  saved: research/sources/recordings-heard-2026-12-30-keynote-and-cnbc.txt
 - id: c243
   fact: 'His pay for the year to 31 January 2026: 25,064,348 dollars.'
   says: []
@@ -3467,7 +3465,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we've grown our R&D every single year
-  recording_check: 'NOT YET HEARD: 16:13 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=973s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 16:13 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=973s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'The filings do not bear it out: 1,080.4 million in the year to 1 Feb 2020, then 1,072.7 million in the year to 30 Jan 2021 (edgar_MRVL.csv). It may include bought companies or another measure.'
@@ -3518,7 +3516,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: this whole AI thing is going to happen but the hyperscalers are going to just build these themselves
-  recording_check: 'NOT YET HEARD: 70:55 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4255s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 70:55 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4255s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'TURNING POINT: why Marvell chose to help customers build theirs. "back in 1718" in the caption = 2017-18. The colleague is Raghib Hussain, co-founder of Cavium.'
@@ -3534,7 +3532,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: ours was to bet on custom
-  recording_check: 'NOT YET HEARD: 70:55 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4255s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 70:55 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4255s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: The word BET again, on custom chips. Then Marvell bought Avera, the custom chip team.
@@ -3549,7 +3547,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Marvell skipped 7nm completely.
-  recording_check: 'NOT YET HEARD: 10:44 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=644s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 11:01 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: nm = nanometre, the name of a chip generation; smaller is newer.
@@ -3564,7 +3562,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Nobody takes that kind of a risk or a bet, but we did, and it worked.
-  recording_check: 'NOT YET HEARD: 10:44 to 11:17 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=644s'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): 11:11 to 11:17 of Marvell''s own video, https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c251
@@ -3580,7 +3578,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we're going to do $200 million in AI this year, 2023
-  recording_check: 'NOT YET HEARD: 72:51 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4371s'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: 72:51 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4371s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'A look back, told from memory. His claim that the shares rose "40 50% in one day" is not checked: leave it out.'
@@ -3668,9 +3666,10 @@ claims:
   - script
 - id: c258
   fact: 'UBS''s analyst, the harder half: Marvell''s valuation had shrunk about twice as much as the whole market''s.'
-  says: []
+  says:
+  - he said Marvell's valuation had come down about twice as much as the overall market's
   used_in:
-  - outline
+  - script
   value: 2
   unit: times
   as_of: '2026-12-02'
@@ -3679,30 +3678,32 @@ claims:
   kind: primary
   speaker: Timothy Arcuri
   quote: But Matt, your multiple has come in about 2x what the overall market has during that time.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026, first question. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: '"Multiple" = the share price set against profit or sales (he does not say which). "Come in" = shrunk. "During that time" is not dated. His figure, not checked by us. The script may say: "and that Marvell''s valuation had come down about twice as much as the overall market''s". Then c259.'
 - id: c259
   fact: 'Lumentum''s chief executive answered him: we are down in line with the market.'
-  says: []
+  says:
+  - Hurlston countered that "we're down in line with the market"
   used_in:
-  - outline
+  - script
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
   kind: primary
   speaker: Michael Hurlston
   quote: So, I would counter that we’re down in line with the market
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  recording_check: CONFIRMED AGAINST AN OFFICIAL TRANSCRIPT (the UBS fireside, Form 425 filed 3 Dec 2026 by Marvell with the SEC). Not heard.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: 'R5: the counterpoint to c258. "We" follows "Our numbers have gone up since this thing happened": he speaks for the companies on stage or for Lumentum; the transcript does not settle which.'
 - id: c260
   fact: 'What Nvidia''s money at LUMENTUM was for, as announced: research, future capacity and operations, while it builds a new US factory.'
-  says: []
+  says:
+  - the announcement did say the money was to support research, future capacity and operations
   used_in:
-  - outline
+  - script
   as_of: '2026-03-02'
   source: Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 (sale of Series A preferred stock to NVIDIA; Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1633978/000119312526085412/0001193125-26-085412.txt
@@ -3731,9 +3732,10 @@ claims:
   note: The terms as announced; the 10-K for the year to 2 Feb 2019 confirms them as paid. "Partly in shares" is right.
 - id: c262
   fact: Cavium's owners were expected to hold about 25 percent of the joined company.
-  says: []
+  says:
+  - For Cavium's owners, back in 2017, that share was expected to be about 25 percent
   used_in:
-  - outline
+  - script
   value: 25
   unit: percent
   as_of: '2017-11-20'
@@ -3884,9 +3886,11 @@ claims:
   note: 'Nvidia''s own list (c23) says what the products are: switches, network adapters, cable solutions.'
 - id: c273
   fact: 'He WAS asked. CNBC, the morning of the deal: why do you choose to make an investment along with every one of these announcements?'
-  says: []
+  says:
+  - was asked about it on television that same morning
+  - The interviewer was curious why he made an investment along with every one of these announcements
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -3894,13 +3898,15 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
   quote: i'm curious as to why you choose to make an ... investment. along with every one of these announcements.
-  recording_check: 'NOT YET HEARD: about 9:22 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1320/end/1390 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): seconds 1354 to 1382 of the broadcast, the question; the interviewer is not named on screen in this clip. https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1320/end/1380'
   note: The interviewer is addressed as David in the captions; name him only after hearing it. This row ENDS the line "neither company has said why".
 - id: c274
   fact: 'Huang''s answer: every one of these is an expansion of our ecosystem.'
-  says: []
+  says:
+  - By the broadcast's captions, Huang answered that each of them "is an expansion of our ecosystem"
+  - the partnership expands Nvidia's ecosystem
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -3909,27 +3915,33 @@ claims:
   saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
   speaker: Jensen Huang
   quote: every one of these announcements, as you see, is an expansion of our ecosystem.
-  recording_check: 'NOT YET HEARD: about 9:23 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1380/end/1450 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): seconds 1384 to 1389 of the broadcast, Huang, named on screen. https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1380/end/1440'
   note: 'Then, on Marvell: "our partnership is to expand the nvidia ai ecosystem in the data center as it pertains to semi-custom asics" (chips made to one customer''s needs).'
 - id: c275
   fact: 'Huang on Marvell itself: the partnership connects customers'' own chips to Nvidia''s system.'
-  says: []
+  says:
+  - with Marvell it was about chips made to a customer's own needs
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
   kind: primary
+  counterparty: Marvell Technology, Inc.
+  counterparty_checked: 2026-12-30 0001193125-26-134462
   retrieved: '2026-12-30'
   saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
   speaker: Jensen Huang
   quote: our partnership is to expand the nvidia ai ecosystem in the data center as it pertains to semi-custom asics.
-  recording_check: 'NOT YET HEARD: about 9:23 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1380/end/1450 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): seconds 1398 to 1409 of the broadcast, Huang, named on screen. https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1380/end/1440'
 - id: c276
   fact: 'HUANG ANSWERS THE TITLE, asked if that is why he wanted 2 billion dollars of the stock: we want a stake in that future.'
-  says: []
+  says:
+  - we want to have a stake in that future
+  - Asked if that was why he wanted 2 billion dollars of the stock
+  - On CNBC, Huang called it "a fantastic investment for us"
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -3937,14 +3949,15 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
   speaker: Jensen Huang
-  quote: this investment is really a fantastic investment for us. ... we want to be an investor in them. we want to have a stake in that future.
-  recording_check: 'NOT YET HEARD: about 9:24 to 9:25 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1440/end/1530 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
-  note: 'THE strongest evidence for "Why?". The question before it: "that''s why you wanted to own $2 billion worth of stock". He also says "we''re also smart investors" and "we''ve expanded the tam for both of us" (TAM = the size of the market). It is his public account, by a man with an interest; it need not be the whole reason.'
+  quote: this investment is really a fantastic investment for us. ... we want to have a stake in that future.
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): seconds 1470 to 1509 of the broadcast, Huang, on camera and named in the same answer. https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1440/end/1500'
+  note: 'REFUSED 30 Dec 2026: "we want to be an investor in them". The broadcast captions print "them"; every machine reading of the sound that found a word there gives "that". Never quote those words or put them on screen. "Investor" may be paraphrased. THE strongest evidence for "Why?". The question before it: "that''s why you wanted to own $2 billion worth of stock". He also says "we''re also smart investors" and "we''ve expanded the tam for both of us" (TAM = the size of the market). It is his public account, by a man with an interest; it need not be the whole reason.'
 - id: c277
   fact: 'Murphy, same interview: what the money does for Marvell. An infusion of capital.'
-  says: []
+  says:
+  - Murphy, on the same programme, called the money "an infusion of capital" that would help Marvell grow
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -3953,7 +3966,7 @@ claims:
   saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
   speaker: Matt Murphy
   quote: this just helps turbocharge our growth and our opportunity and gives us an infusion of capital that actually allows us to go do that.
-  recording_check: 'NOT YET HEARD: about 9:26 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1560/end/1600 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): seconds 1571 to 1594 of the broadcast, Murphy, named on screen. https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1560/end/1620'
 - id: c278
   fact: 'Huang joking that morning: "marvell is a marvelous investment".'
   says: []
@@ -3967,20 +3980,21 @@ claims:
   saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
   speaker: Jensen Huang
   quote: marvell is a marvelous investment. you know, i've been dying to say that.
-  recording_check: 'NOT YET HEARD: about 9:24 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1440/end/1500 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  recording_check: 'CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear): seconds 1477 to 1485 of the broadcast, Huang, on camera. https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1440/end/1500'
   note: Sherwood News printed the same words on 31 Mar or 1 Apr 2026, so the caption is right.
 - id: c279
   fact: 'Murphy DID give a reason for Google''s right to shares: it "further aligns common interest".'
-  says: []
+  says:
+  - A transcript of Marvell's 27 August 2026 call with investors has Murphy giving his reason, that the warrant "further aligns common interest as our work together expands"
   used_in:
-  - outline
+  - script
   as_of: '2026-08-27'
   source: Marvell Technology, Inc., Q2 fiscal 2027 earnings call, 27 Aug 2026, transcript as printed by Yahoo Finance (a third party's transcript)
   url: https://finance.yahoo.com/markets/stocks/articles/marvell-mrvl-q2-2027-earnings-132154654.html
   kind: secondary
   speaker: Matt Murphy
   quote: The warrant structure reflects the scale and long-term potential of the relationship and further aligns common interest as our work together expands
-  recording_check: 'NOT YET HEARD: Q2 fiscal 2027 earnings call, 27 Aug 2026, prepared remarks. The webcast is on Marvell''s IR calendar: https://investor.marvell.com/news-events/ir-calendar/detail/20260827-q2-2027-marvell-technology-inc-earnings-conference-call'
+  recording_check: 'NOT CONFIRMED 30 Dec 2026 (YouTube asked for a sign-in, or the webcast for a registration). Say it as reported. Where: Q2 fiscal 2027 earnings call, 27 Aug 2026, prepared remarks. The webcast is on Marvell''s IR calendar: https://investor.marvell.com/news-events/ir-calendar/detail/20260827-q2-2027-marvell-technology-inc-earnings-conference-call'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-08-27-q2-earnings-call-transcript-excerpt.txt
   counterparty: Google LLC (Alphabet Inc.)
@@ -4044,9 +4058,10 @@ claims:
   note: With c42 this carries "a vote on both sides".
 - id: c284
   fact: 'What Inphi makes: electro-optics, the links that carry data between and inside data centres.'
-  says: []
+  says:
+  - whose parts help carry data as light between computers
   used_in:
-  - outline
+  - script
   as_of: '2020-10-29'
   source: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
@@ -4071,3 +4086,17 @@ claims:
   saved: research/sources/marvell-2017-03-28-10k-excerpt.txt
   quote: Net revenue $ 2,317,674 $ 2,649,216 $ 3,637,206
   note: In thousands. For the cards of p11 ("$2.65B") and p23 ("$2.6B"); round both the same way.
+- id: c286
+  fact: 'The Switzerland line as he said it: one sentence, joined by "and" (c240 is the published caption).'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-02'
+  source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (the recording on Marvell's own video site, our machine transcript)
+  url: https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK
+  kind: primary
+  speaker: Matt Murphy
+  quote: in many ways, we are the Switzerland of the industry, and we work with everybody.
+  recording_check: CONFIRMED AGAINST THE RECORDING (30 Dec 2026, by speech recognition, not by a human ear). 17:47 to 17:50
+  retrieved: '2026-12-30'
+  saved: research/sources/recordings-heard-2026-12-30-keynote-and-cnbc.txt

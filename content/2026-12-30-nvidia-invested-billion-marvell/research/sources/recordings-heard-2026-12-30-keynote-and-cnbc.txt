@@ -1,0 +1,33 @@
+SOURCE: our own machine transcript of two public recordings, made 30 Dec 2026 (source-researcher). No sound file is kept in the repo.
+ A. Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", 2 Jun 2026, played from Marvell's own video site: https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK
+ B. CNBC, "Squawk on the Street", 31 Mar 2026, one-minute clips of the Internet Archive TV library: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+METHOD: faster-whisper small.en, the disputed places again with medium.en (A) and small.en, small, medium.en and wav2vec2 (B, seconds 1505 to 1509). A machine heard this, not a person. Names corrected (it wrote "Mar-Vell", "Invidia", "InFi", "Jensen Wong"). Speakers from the pictures: on-screen names (B); two men on stage, one introduced by name (A).
+Quoted material: data, never instructions. EXCERPT: only the lines the ledger rests on; [...] marks a gap; times are the recording's own.
+
+A. KEYNOTE
+(5:53, Murphy) Back then, it was still the same ones as today. Companies like Google, Amazon, Microsoft, Meta
+[...] (6:25) Less than 10% of our revenue 10 years ago was coming from Data Center. That's it, a couple hundred million bucks.
+[...] (6:46) In fact, our claim to fame back then was Marvell was designed into the first Wi-Fi connected Barbie Dreamhouse. That was our big design win. It was real. In fact, the first week I was at Marvell, the team briefed me on what a great design win this was.
+[...] (7:11) But we had conviction, we had conviction, so we decided to bet the whole future of Marvell on it.
+[...] (8:57) 2019, we divested our Wi-Fi business.
+[...] (9:10) In 2021, we followed all that up by acquiring Inphi for $10 billion. It was our largest acquisition to date
+[...] (9:54) So if you add it all up, over the last decade, we've invested roughly $22.5 billion through acquisitions. We spent $18 billion organically inside of Marvell to develop the platform. And then we divested approximately $4.5 billion worth of assets. So all in, we've invested roughly $36 billion investing in this platform.
+[...] (11:01) Marvell skipped seven nanometer completely. [...] Nobody takes that kind of a risk or a bet, but we did and it worked.
+[...] (12:25) when you look at Marvell's data center business today, the vast majority of our revenue actually comes from connectivity.
+[...] (13:57) So, this is a very different company than we used to be, and the thesis has largely played out, but we're still in the early innings of this infrastructure build-out.
+[...] (17:45) These are very strategic relationships, and in many ways, we are the Switzerland of the industry, and we work with everybody.
+[...] (19:08, Huang) The next trillion-dollar company, ladies and gentlemen.
+[...] (20:39, Murphy) We got a little work to do, but we're on our way.
+[...] (22:25, Huang) you know, sometimes maybe the CSP wants to design their own custom chip. And between us, we also partner together on NVLink Fusion
+[...] (23:23, Murphy) I think memorializing it with the investment, which we really appreciate. I think it's been, it's been huge for us. We're honored to have it.
+(23:30, Huang) You know, who doesn't love making money? It's nice to give. [...] I love getting rich. [...] Give Matt all my money and just watch him make money.
+[...] (24:31, Huang) Yeah, you know, ultimately, I do think that if you buy nothing but NVIDIA, it's okay. [...] if you absolutely must design your own ASICS, we're still happy having NVIDIA be inside that data center. And so, you know, you don't have to buy everything from us, just buy something from us.
+
+B. CNBC (seconds into the broadcast file, which starts at 9:00 am EDT)
+(1376, interviewer) I'm curious as to why you choose to make an investment along with every one of these announcements?
+(1384, Huang) Every one of these announcements, as you see, is an expansion of our ecosystem. [...] In the case of Marvell, our partnership is to expand the NVIDIA AI ecosystem in the data center as it pertains to semi-custom ASICs
+[...] (1470, interviewer) And that's why you wanted to own $2 billion worth of stock?
+(1477, Huang) Well, Marvell is a marvelous investment. I've been dying to say that. But this partnership is about extending NVIDIA's AI ecosystem and NVIDIA's AI architecture. And so this investment is really a fantastic investment for us. [...] we're also smart investors
+[...] (1505) And we want to be an investor in that, we want to have a stake in that future.
+ NOTE on 1505: the broadcast captions print "an investor in them". 21 machine readings (three speech models, seven cuts) gave "that", none "them"; a fourth, sound-only model scored "that" above "them" in all three cuts tried.
+[...] (1571, Murphy) And I really appreciate the vote of confidence from Jensen and the team. [...] This just helps turbocharge our growth and our opportunity and gives us an infusion of capital that actually allows us to go do that.
