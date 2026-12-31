@@ -1,0 +1,53 @@
+# Proposed "says" for claims.yaml, script draft 2 (30 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Each list REPLACES that row's says; an empty list = on screen or in the notes only (used_in: outline). Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c11:
+  - the cash, which gets one line in the announcement and no reason
+  - The announcement gave no reason for the cash
+  c16:
+  - '"You don''t have to buy everything from us", he said. "Just buy something from us."'
+  - what Huang said about customers in Taipei
+  c18: []
+  c21:
+  - Huang came on and introduced Marvell to the crowd as "the next trillion-dollar company, ladies and gentlemen"
+  c39:
+  - The money also came with a promise by Nvidia to buy, a "multi-billion purchase commitment"
+  c76: []
+  c81: []
+  c83:
+  - In December 2024, Marvell signed a 5-year agreement with Amazon Web Services that includes custom AI products
+  c136:
+  - '"So we decided to bet the whole future of Marvell on it", he said in Taipei'
+  c146:
+  - It was, he says, "a huge huge risk. I mean nobody spends that percentage of their company on something"
+  c147: []
+  c240:
+  - On 2 June 2026, on a stage in Taipei
+  - we are the Switzerland of the industry. We work with everybody.
+  - We work with everybody
+  c258:
+  - he said Marvell's valuation had come down about twice as much as the overall market's
+  c259:
+  - Hurlston countered that "we're down in line with the market"
+  c260:
+  - the announcement did say the money was to support research, future capacity and operations
+  c262:
+  - For Cavium's owners, back in 2017, that share was expected to be about 25 percent
+  c273:
+  - was asked about it on television that same morning
+  - The interviewer was curious why he made an investment along with every one of these announcements
+  c274:
+  - By the broadcast's captions, Huang answered that each of them "is an expansion of our ecosystem"
+  - the partnership expands Nvidia's ecosystem
+  c275:
+  - with Marvell it was about chips made to a customer's own needs
+  c276:
+  - he said, "we want to be an investor in them. We want to have a stake in that future."
+  - Asked if that was why he wanted 2 billion dollars of the stock
+  - On CNBC, Huang called it "a fantastic investment for us"
+  c277:
+  - Murphy, on the same programme, called the money "an infusion of capital" that would help Marvell grow
+  c279:
+  - A transcript of Marvell's 27 August 2026 call with investors has Murphy giving his reason, that the warrant "further aligns common interest as our work together expands"
+  c284:
+  - whose parts help carry data as light between computers
