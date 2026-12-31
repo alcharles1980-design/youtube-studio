@@ -206,7 +206,7 @@ def hand_words(folder):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
         yn = YN[m.group(4)]
-        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows, line) and not held_elsewhere(pathlib.Path(folder).name, line): out.append((yn, day_text(d), m.group(5).strip()))
+        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows, line) and not held_elsewhere(pathlib.Path(folder).name, line, m, rows): out.append((yn, day_text(d), m.group(5).strip()))
     return out
 
 
@@ -224,13 +224,15 @@ def put_right(video, line):
     return out
 
 
-def held_elsewhere(video, line):
-    """True when this line is a ticked box of his that is left with no word of his only because words older than NO_BOX_FROM on it are recorded for another box:
-    the box's own STOP (approval-without-words, which names the command) reports it and can be listed as a question to him; the word still does not count.
-    A copy made of any newer word, or anywhere else, is "typed by hand", which nothing lists."""
-    b = re.match(r'\s*- \[[xX]\] (.*)', line)
-    old = [m for m in WORD_FORM.finditer(line) if datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))) < NO_BOX_FROM]
-    return bool(b and old and len(old) == len(list(WORD_FORM.finditer(line))) and ALBERT.search(b.group(1)) and not albert_word(b.group(1), video) and put_right(video, line))
+def held_elsewhere(video, line, m, rows=None):
+    """True when the word `m` (a WORD_FORM match on the status page line `line`) is an old yes, older than NO_BOX_FROM, on a box, that the ledger holds for this video but for
+    another box: it was not typed by hand, whatever the box's mark and whatever else is on it, so a later answer of his passes the check. It still counts for nothing
+    (ledger_row_for refuses it); a ticked box with no word of its own has its own STOP (approval-without-words). A word in no row of this video, a newer word copied to
+    another box, and a copy outside a box are "typed by hand"."""
+    d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
+    if d >= NO_BOX_FROM or YN[m.group(4)] != 'yes' or not re.match(r'\s*- \[( |x|X|~)\] ', line): return False
+    rows, words = rows if rows is not None else ledger_rows(), m.group(5).strip()
+    return not ledger_row_for(video, d, 'yes', words, rows, line) and any(r['video'] == video and r['date'] == day_text(d) and r['yn'] == 'yes' and _norm(r['words']) == _norm(words) for r in rows)
 
 
 def section_boxes(folder, sec):
