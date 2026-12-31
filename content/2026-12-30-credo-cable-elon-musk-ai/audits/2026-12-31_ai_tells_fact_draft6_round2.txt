@@ -1,0 +1,97 @@
+sentences 159, words 2739, mean 17.2, sd 6.5, short(<=5) 2, long(>=25) 21
+questions: 3
+
+PHRASE HITS
+  [\bpicture (this|a)\b] ...each plug holds a chip that cleans up the signal. Picture a runner at each end of the wire, who reads a smudg...
+  [in plain words] ...on a page of Credo's website dated December 2025. In plain words, every one of its links ran on light. The page le...
+  [landscape] ...ntres. "Most recently", he wrote, "the hyperscale landscape has shifted swiftly and dramatically". And in his...
+  [and that'?s (the|why)] ... large buyers. The other is the distance growing, and that's the day a copper man would need a light company. Two ...
+
+TRIPLETS
+   runner at each end of the wire, who reads a smudged note and writes it out fresh.
+   One is a plain copper cable, short and thick.
+    sends the signal as light, which costs more and uses more power.
+   Barclays technology conference, he told the story again, and there the customer was xAI.
+   faulty parts, damage during fitting and even software.
+    says of the next step up, so this one had to be fast and long at once.
+   Massine Merzouk, who worked at X and was assisting xAI,
+   to April 2024, came in hardly higher, and Credo lost money.
+    buyer of a year earlier, shrank, and cancelled out part of the rise.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   The quarter it starts from was the smallest of that buyer's latest six, at about 43 million dollars. | Credo's filings don't always use the same letter for the same customer, so the matching is ours. | Over those six qua
+   One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find. | If Brennan is right, the distance that won Credo this business is also the thing that could take it away. | As fo
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] When Credo listed its shares, Brennan said in December 2024, they weren't really talking about AI.
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ["musk's"]: But in December 2026 its chief, Bill Brennan, said the custo...
+  ['sells']: So why did Musk's AI company trade links made of light for a...
+  ['together']: The row was 18 racks long, tied together by light....
+  ['losing']: The first link out of each chip has no spare, Brennan says, ...
+  ["wasn't"]: And xAI wasn't alone....
+  ['engineer']: What we did find from xAI's side is one engineer, in Credo's...
+  ['might']: Without that, he says, the product might never have existed,...
+  ['forecast']: Its largest customer had cut its forecast, "for reasons Cred...
+  ["buyer's"]: The quarter it starts from was the smallest of that buyer's ...
+  ['shrank']: It was Customer D, the same one that shrank in our compariso...
+  ["aren't"]: On that same call he said they aren't new, because customers...
+  ['linking']: Broadcom is on Credo's own list of rivals, and in March 2026...
+  ['chips']: On 13 April 2026, months before that day on stage, Credo ann...
+  ['bought']: Less than six weeks later, the other side of this story boug...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.38  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 3  [flag >= 5]
+  spoken sentences over 25 words: 16  [ear rule: one breath; keep few]
+  distinct first words: 0.35  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 0  [flag: split it, or give the listener a rest]
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+  a year -> a quarter: Credo sold 193 million dollars' worth in the year to April 2024, and 1 | But on the December 2026 call, Brennan told investors that a single customer had come to a
+  a quarter -> a year: So part of that 85 percent is a buyer bouncing back from a weak quarte | In the year to May 2025, a single customer made up 63 percent of its sales, nearly two dol
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+  233 million: Credo's sales had doubled, up by about 272 million dollars, and Custom | That extra 233 million is about 85 percent of the whole rise.
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So why did Musk's AI company trade light for copper? | By Brennan's account, because its links kept dropping, and because its
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 44 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  1 (0.4 per 1k words): , going
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  in the three months; the three months to; three months to october; so why did musk's; why did musk's ai; did musk's ai company; musk's ai company trade; links made of light; up to seven metres; credo sold million dollars'; sold million dollars' worth; million dollars' worth in; dollars' worth in the; stage at the barclays; its row of machines
+
+AI-WORD DENSITY (F23): 0.4 per 1k words  [flag > 3; human prose usually < 3]: landscape
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … The year that was meant to bring in at least 200 million dollars ended at 184 million.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

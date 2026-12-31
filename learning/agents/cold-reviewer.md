@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i175 NEW -> have contract_check.py fail any claims.yaml row in the R14 section whose `says` is empty... -> no check yet
 - i591 NEW -> have build_scenes.py fail when a chart is fully drawn for under 2.5 s, when... -> no check yet
 - i722 NEW -> have ai_tells.py count caveat phrases and "conference" set-ups per 1,000 words, and warn above... -> no check yet
-- i002 NEW -> check: test:tests/test_review_flow.py
-- i014 NEW -> check: test:tests/test_ai_tells_lists.py
-- ... and 11 more caught by a check: `evals/INBOX.md`
+- i725 NEW -> have a check compare the outline's "left out, and why" rows with the script's... -> no check yet
+- i726 NEW -> have fact_diff.py or contract_check.py print the rest of the source sentence whenever a ledger... -> no check yet
+- ... and 13 more caught by a check: `evals/INBOX.md`
