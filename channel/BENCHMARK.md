@@ -96,4 +96,4 @@ He named nothing to leave out. It is not a yes to upload v7.
 - v7 takes v6's place in the 29 Dec table above, for story, quotes, pictures, screen text, words, voice, opening and package. v6 stays as history; v7 is v6 with corrected facts and a few new pictures.
 - **The floor stays:** the Buffett pilot v6 for the numbers where stricter, in the table "The numbers to meet or beat". So do the rules: where v7 itself misses one, the rule stands (`channel/STYLE_V7.md`, "Where v7 does not meet our own rules").
 - The style line by line: `channel/STYLE_V7.md`. Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py find "<words>"`.
-- Compare a video: `python3 pipeline/qa/style_v7_check.py content/<folder>` (a report, not a gate; its own bands are PROPOSALS, NOT IN FORCE, awaiting Albert).
+- Compare a video: `python3 pipeline/qa/style_v7_check.py content/<folder>` (a report, not a gate). It judges by our existing rules: which rule covers which number, and what v7 misses, is in `channel/STYLE_V7_RULES.md`.

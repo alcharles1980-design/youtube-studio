@@ -27,7 +27,7 @@ for i, row in lines:
     ok('Albert' in c[-1] or 'ours' in c[-1].lower(), f'{i}: does not say whether it rests on his words or is ours')
 for part in ('## Where v7 does not meet our own rules', '## Albert decides'): ok(part in spec, f'STYLE_V7.md has lost its section {part}')
 body = lists[lists.index('\n### '):]; rows = [l for l in body.splitlines() if l.startswith('- ')]
-KINDS = {'- [ ] RULE ': r'- \[ \] RULE (v7\.\d+) -> .*; [^;]*\b(?:RULES|STORY_STANDARD|SCRIPT_FLAWS|PACKAGING|STYLE|BENCHMARK|imagery_targets\.json)\b.*\(([^()]*)\)', '- FACT ': r'- FACT (v7\.\d+) -> (?:v7 measured: |compare the film: ).*\(([^()]*)\)',
+KINDS = {'- [ ] RULE ': r'- \[ \] RULE (v7\.\d+) -> .*; [^;]*\b(?:RULES|STORY_STANDARD|SCRIPT_FLAWS|PACKAGING|STYLE|BENCHMARK|STRUCTURE|AGENT_STANDARDS|CHECKLIST|imagery_targets\.json)\b.*\(([^()]*)\)', '- FACT ': r'- FACT (v7\.\d+) -> (?:v7 measured: |compare the film: ).*\(([^()]*)\)',
          '- PROPOSAL, NOT IN FORCE, awaiting Albert: ': r'- PROPOSAL, NOT IN FORCE, awaiting Albert: (v7\.\d+) -> .*\(([^()]*)\)'}
 boxes = []
 for l in rows:      # a box is only ever an existing rule, with its page; a number of ours is a fact or a proposal, never a box
@@ -42,15 +42,29 @@ stems = {f.stem for d in ('pipeline/qa', 'pipeline/voice', 'scripts') for f in (
 for i, chk in boxes:
     ok(i in ids, f'checklist: {i} is no line of STYLE_V7.md')
     ok(chk == 'no check' or all(x.strip() in stems for x in chk.split(',')), f'checklist {i}: no such check: {chk}')
-T = json.loads((ROOT / 'channel/style_v7.json').read_text())['measures']
-for k, r in T.items():
+J = json.loads((ROOT / 'channel/style_v7.json').read_text()); T = J['measures']
+for k, r in T.items():      # one judge a number: the rule where one exists, a band of ours only where none was found (31 Dec 2026: three review rounds on this one fault)
     ok(r['line'] in ids, f'style_v7.json {k}: {r["line"]} is no line of STYLE_V7.md')
-    if 'band' in r and r['basis'].startswith('PROPOSAL, NOT IN FORCE'): ok(check.judge(r['v7'], r) == 'PASS', f'style_v7.json {k}: v7 is outside a band drawn around it')
-    ok('band' not in r or re.match(r'RULE, .{8,}|PROPOSAL, NOT IN FORCE, awaiting Albert$', r['basis']), f'style_v7.json {k}: its band is neither a cited rule nor a proposal')
-missed = {k for k, r in T.items() if 'band' in r and check.judge(r['v7'], r) != 'PASS'}
-ok(missed == {'film_minutes', 'number_cards_under_2_5_s', 'office_passages', 'founder_quotes_without_date_and_place'}, f'what v7 misses changed: {missed}')
+    ok(r['kind'] in ('rule', 'covered', 'proposal', 'count') and ('band' in r) == (r['kind'] in ('rule', 'proposal')) and bool(r['rule']) == (r['kind'] in ('rule', 'covered')), f'style_v7.json {k}: its kind, its band and its rule do not fit together')
+    ok('the words are gone' not in check.cites(r), f'style_v7.json {k}: the rule it cites no longer says that: {check.cites(r)}. Read the page, then correct the row')
+    ok(r['kind'] != 'covered' or not r['judged_by'] or T[r['judged_by']]['kind'] == 'rule', f'style_v7.json {k}: judged by a row that is no rule')
+    ok(r['kind'] not in ('proposal', 'count') or r['near'], f'style_v7.json {k}: does not say what was looked for and not found')
+for d in ('film', 'plan'):
+    got = json.loads((ROOT / f'channel/style_v7_measured/numbers_{d}.json').read_text())
+    ok(set(got) <= set(T), f'measured but in no row of the table: {set(got) - set(T)}')
+    ok(all(got[k] == T[k]['v7'] for k in got if not (d == 'plan' and k in json.loads((ROOT / 'channel/style_v7_measured/numbers_film.json').read_text()))), f'style_v7.json differs from the saved {d} measurement')
+for k, c in J['constants'].items():
+    ok('the words are gone' not in check.cites(c) and (not hasattr(check, k) or list(check.__dict__[k]) == c['value'] if isinstance(c['value'], list) else getattr(check, k, c['value']) == c['value']), f'constant {k} differs from the table')
+ok((ROOT / 'channel/STYLE_V7_RULES.md').read_text() == check.table(J), 'channel/STYLE_V7_RULES.md is not what the tool makes now: python3 pipeline/qa/style_v7_check.py --table > channel/STYLE_V7_RULES.md')
+missed = {k for k, r in T.items() if r['kind'] == 'rule' and check.judge(r['v7'], r) != 'PASS'}
+ok(missed == {'film_minutes', 'words_a_minute', 'hook_seconds', 'chapters', 'chapter_minutes_median', 'amounts_a_chapter_median', 'scenes_over_9_s', 'scenes_under_5_s', 'scenes_not_2_or_3_pictures', 'number_cards_under_2_5_s', 'number_styles',
+              'office_passages', 'founder_quotes_without_date_and_place'}, f'the rules v7 misses changed: {missed}')
+misses = spec[spec.index('## Where v7 does not meet our own rules'):spec.index('## Albert decides')]
+for word in ('41 of the 123 scenes', '10 more scenes', '19 of the 123', '22 of the 31', '37.6 s', '162 words a minute', '7, of 2.0 minutes', '4 spoken amounts', '17.4 minutes', '3 office passages', 'no date or setting', '3 styles used'):
+    ok(word in misses, f'STYLE_V7.md does not list a rule v7 misses: {word}')
+ok(all(r['v7'] is not None and check.judge(r['v7'], r) == 'PASS' for r in T.values() if r['kind'] == 'proposal'), 'v7 is outside a band drawn around it')
 for k in ('words', 'words_a_minute', 'hook_words', 'pictures', 'pictures_a_minute', 'pictures_a_paragraph', 'scenes', 'scenes_a_minute', 'scene_seconds_median', 'pictures_a_scene', 'portraits', 'film_hold_median_s',
-          'film_photo_hold_longest_s', 'film_graphic_hold_median_s', 'film_graphic_hold_longest_s', 'office_passages', 'number_cards_under_2_5_s'):      # a figure changed on one page only
+          'film_photo_hold_longest_s', 'film_graphic_hold_median_s', 'film_graphic_hold_longest_s', 'office_passages', 'number_cards_under_2_5_s', 'number_cards', 'hook_seconds'):      # a figure changed on one page only
     v = T[k]['v7']; row = next(w for i, w in lines if i == T[k]['line']).replace(',', '')
     ok(any(re.search(rf'(?<![\d.]){re.escape(s)}(?![\d]|\.\d)', row) for s in {str(v), f'{v:g}', f'{v:.0f}'}) or k == 'office_passages' and 'Three' in row, f'STYLE_V7.md {T[k]["line"]} does not give the measured {k}: {v}')
 for i, chk in boxes:
@@ -87,7 +101,8 @@ with tempfile.TemporaryDirectory() as d: ok(style.find('quote', pathlib.Path(d))
 for a in re.split(r'\n(?=- id: )', (ROOT / 'ops/asks.yaml').read_text()):
     if not re.match(r'- id: "style-v7-', a) or 'status: "open"' not in a: continue
     cited = re.findall(r'(channel/[A-Z_a-z0-9]+\.md):(\d+)', a)
-    ok(re.search(r'ask: "[^"]*\btoday\b', a, re.I) and (cited or 'Not a rule today' in a), f'{a[7:40]}: does not say today\'s rule with its page and line')
+    ok(re.search(r'ask: "[^"]*\btoday\b', a, re.I) and cited or 'STYLE_V7_RULES.md' in a, f'{a[7:40]}: does not say today\'s rule with its page and line, or point to the table that shows there is none')
+    ok(not re.search(r'no rule (?:sets|of ours)?', a, re.I) or 'STYLE_V7_RULES.md' in a, f'{a[7:40]}: says there is no rule and does not point to the table')
     for f, n in cited: ok(int(n) <= len((ROOT / f).read_text().splitlines()), f'{f}:{n} is not a line')
 
 # ---- the check, on a small film
@@ -103,7 +118,7 @@ with tempfile.TemporaryDirectory() as d:
     ok((m['words'], m['hook_words'], m['paragraphs_with_a_quote'], m['words_before_the_first_quote'], m['figures_in_a_sentence_max']) == (15, 7, 1, 9, 2), f'wrong script counts: {m}')
     ok(m['pictures_used_twice'] == 0 and m['card_words_median'] == 3, f'wrong picture counts: {m}')
     code, out = run(d)
-    ok(code == 0 and 'NOT MEASURED' in out and re.search(r'^FAIL +Full-screen graphics', out, re.M), f'a difference must be printed, and never exit 1: {code}\n{out[-400:]}')
+    ok(code == 0 and 'NOT MEASURED' in out and re.search(r'^FAIL +Kinds of graphic', out, re.M), f'a difference must be printed, and never exit 1: {code}\n{out[-400:]}')
     ok('Hard cuts' not in out, 'film-only rows are printed without the built pages')
     ok(check.measure(film(d, seconds=9.0))['plan_photo_hold_longest_s'] == 9.0 and re.search(r'^FAIL +Longest hold of a photograph', run(d)[1], re.M), 'a 9 s photograph is not a FAIL')
     ok(check.measure(film(d, file='same.jpg'))['pictures_used_twice'] == 19 and re.search(r'^FAIL +Pictures used twice', run(d)[1], re.M), 'a repeated picture is not a FAIL')

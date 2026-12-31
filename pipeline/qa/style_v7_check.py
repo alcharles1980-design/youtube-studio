@@ -2,23 +2,26 @@
 """STYLE v7: how close is a video to the finished SpaceX v7 (channel/STYLE_V7.md)? A report, NOT a gate: it never exits 1 on a difference
 (exit 2 = the video cannot be read). Albert, 31 Dec 2026 02:42 ET: "we need to follow our latest video spcx v7 style in every sense and aspect".
 
-  python3 pipeline/qa/style_v7_check.py content/<folder>                 one line per measure: PASS | WARN | FAIL, this video, v7
-  python3 pipeline/qa/style_v7_check.py content/<folder> --work WORK     holds and transitions from the built pages (hook.html, page.html) in WORK
-  python3 pipeline/qa/style_v7_check.py content/<folder> --pace FILE     the still stretches and the changes a minute, from the saved output of  pace_probe.py finished VIDEO --video-dir content/<folder>
-  python3 pipeline/qa/style_v7_check.py content/<folder> --numbers       only the measurements, as JSON (how channel/style_v7.json was made)
+  python3 pipeline/qa/style_v7_check.py content/<folder>                 one line per measure: PASS | WARN | FAIL, the rule, v7
+      --work WORK      every time (length, rates, scenes, holds, cards) is the film's own, read from the pages that were filmed; without it, the plan's estimates
+      --pace FILE      still stretches and changes after the hook: the saved output of  pace_probe.py finished VIDEO --video-dir content/<folder>
+      --opening FILE   the same for the first 45 s: the saved output of  pace_check.py VIDEO --opening --dur 45
+      --numbers        only the measurements, as JSON
+  python3 pipeline/qa/style_v7_check.py --table                          channel/STYLE_V7_RULES.md: every number, the rule that covers it, whether v7 meets it
 
-Reads visuals/SCENES.yaml, visuals/shots.json (or the plan's own `shot:`), voice/lines.json and metadata.json; it writes nothing. The v7 values and
-the bands are in channel/style_v7.json, the one place they live. Each row says what its band is: RULE = an existing rule (cited), which stays in force
-whatever v7 did, so v7 itself can FAIL it; PROPOSAL = ours, not in force, awaiting Albert, drawn around v7 (so v7 passes those by construction).
-PASS = inside the band, WARN = outside it, FAIL = past the outer limit. A measure the video has no data for prints NOT MEASURED, never PASS. With --work every time (length, rates, holds, card times) is the
-film's own, read from the pages that were filmed; without it the times are the plan's estimates, and holds are compared with v7's plan seconds, like with like."""
+Reads visuals/SCENES.yaml, visuals/shots.json (or the plan's own `shot:`), voice/lines.json, voice/hook_durs.json and metadata.json; it writes nothing.
+channel/style_v7.json is the one place the numbers live. Where a rule exists the row is judged by that rule and nothing else, so v7 itself can miss it; a band
+of ours stands only where no rule was found (PROPOSAL, NOT IN FORCE). PASS = as the rule says, WARN = outside an "about" or advice rule or near a proposal's band,
+FAIL = outside. No data prints NOT MEASURED, never PASS."""
 import collections, json, pathlib, re, statistics, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TARGETS = ROOT / 'channel/style_v7.json'
 OPENING_S = 45.0
+SCENE_S = (5.0, 9.0)      # a scene of one thought (RULES, the pace rule's line of 28 Dec 2026)
 CARD_S = 2.45      # "about 2.5 s" (SCRIPT_FLAWS P27), less the two frames a card leaves before its picture
+AMOUNT = re.compile(r'(?<![\w.])\$?\d[\d,.]*\s*(?:%|percent\b|per cent\b|(?:thousand|million|billion|trillion|dollars?|cents?|gigawatts?|bn|m|GW)\b)|\$\d', re.I)      # a figure with a unit: money, a share, a size. Dates, years and counts of things are not
 QUOTED = re.compile(r'["\u201c]([^"\u201c\u201d]+)["\u201d]')
 
 
@@ -66,21 +69,27 @@ def script_numbers(video, minutes):
         if q and first is None: first = seen + n_words(t[:t.find(q[0])])
         if q: quotes.append(p)
         seen += n_words(t)
-    figs = [len(re.findall(r'\d[\d,.]*', x['text'])) for x in L]
+    figs = [len(re.findall(r'\d[\d,.]*', x['text'])) for x in L]; said = collections.Counter(); size = [n_words(x['text']) for x in L]
+    for x in L: said[x['sec']] += len(AMOUNT.findall(x['text']))
+    f = video / 'voice/hook_durs.json'; hook = sum(json.loads(f.read_text())['durs']) if f.is_file() else by.get('Hook', 0) / (total / minutes) * 60 if minutes and total else None
     return {'words': total, 'words_a_minute': r(total / minutes) if minutes else None, 'hook_words': by.get('Hook'), 'chapters': len(chapters),
             'chapter_words_median': r(statistics.median(by[c] for c in chapters)) if chapters else None, 'chapter_words_max': max((by[c] for c in chapters), default=None),
+            'chapter_minutes_median': r(statistics.median(by[c] for c in chapters) / (total / minutes)) if chapters and minutes else None, 'hook_seconds': r(hook),
+            'amounts_a_chapter_median': r(statistics.median(said[c] for c in chapters)) if chapters else None, 'sentences_8_to_25_words_pct': share(sum(8 <= w <= 25 for w in size), len(size)),
             'sentence_words_median': r(statistics.median(n_words(x['text']) for x in L)), 'paragraphs_with_a_quote': len(quotes),
             'words_before_the_first_quote': first, 'sentences_with_a_figure_pct': share(sum(1 for n in figs if n), len(figs)), 'figures_in_a_sentence_max': max(figs)}
 
 
-def pace_of(path):
+def pace_of(path, part='body'):
     """-> (changes a minute, longest still seconds) from a saved pace_check.py output."""
     s = pathlib.Path(path).read_text(); a = re.search(r'= ([\d.]+) a minute', s); b = re.search(r'longest stretch without a change: ([\d.]+) s', s)
+    if a and b and part == 'opening' and re.search(r'^PACE: ', s, re.M) and 'target <= 4 s' in s: return float(a[1]), float(b[1])
+    if part == 'opening': raise ValueError(f'{path} is not an output of pace_check.py --opening')
     if not a or not b or 'PACE FINISHED RENDER:' not in s: raise ValueError(f'{path} is not an output of pace_probe.py finished (a bare pace_check.py run knows nothing of the 6 s and 12 s a scene film may stand)')
     return float(a[1]), float(b[1])
 
 
-def measure(video, work=None, pace=None):
+def measure(video, work=None, pace=None, opening=None):
     """-> {measure: number or None}. Nothing is judged here."""
     video = pathlib.Path(video); d = load(video); S = d['scenes']; P = [(s, p) for s in S for p in s['pictures']]; n = len(P)
     film = film_times(work) if work else None
@@ -95,6 +104,7 @@ def measure(video, work=None, pace=None):
     paragraphs = len({s['paragraph'] for s in S}); files = [p['file'] for _, p in P]
     m.update(pictures=n, pictures_a_minute=r(n / minutes), pictures_a_paragraph=r(n / paragraphs), scenes=len(S), scenes_a_minute=r(len(S) / minutes),
              scene_seconds_median=r(statistics.median(of_scene.values())),
+             scenes_over_9_s=sum(x > SCENE_S[1] + .05 for x in of_scene.values()), scenes_under_5_s=sum(x < SCENE_S[0] - .05 for x in of_scene.values()), scenes_not_2_or_3_pictures=sum(len(s['pictures']) not in (2, 3) for s in S),
              pictures_a_scene=r(n / len(S)), pictures_used_twice=len(files) - len(set(files)))
     at = open_n = 0.0
     for x in D:
@@ -114,12 +124,17 @@ def measure(video, work=None, pace=None):
     m['quote_cards'] = sum(text(p).get('type') == 'quote' for _, p in P); m['quote_words_max'] = max((n_words(text(p)['words']) for _, p in P if text(p).get('type') == 'quote'), default=None)
     m['quotes_with_name_date_place_pct'] = share(sum(all(text(p).get(k) for k in ('who', 'when', 'where')) for _, p in P if text(p).get('type') == 'quote'), m['quote_cards'])
     m['scenes_with_a_source_pct'] = share(sum(bool(s.get('source_line')) for s in S), len(S))
+    figure = lambda p: text(p).get('type') in ('figure', 'sum', 'small chart') or graphic_kind(p) in ('bars', 'terms', 'rings', 'number', 'compare')
+    m['figure_scenes_without_a_source'] = sum(any(figure(p) for p in s['pictures']) and not s.get('source_line') for s in S)
     # shot labels
     import shot_kind; L = shot_kind.labels_of(video)
     shot = [p.get('shot') or L.get(pathlib.Path(p['file']).stem) for _, p in P]; shot = [x for x in shot if x]
     m['shots_labelled_pct'] = share(len(shot), n)
     office = re.compile('|'.join(re.escape(w) for w in shot_kind.ip.targets()['r19']['v5']['office_words']), re.I)
     if shot: m['office_passages'] = len({s['paragraph'] for s, p in P if office.search(str((p.get('shot') or L.get(pathlib.Path(p['file']).stem) or {}).get('setting') or ''))})
+    try: styles = {s.get('number_style') for s in shot_kind.ip.plan(video)['steps']} & set(shot_kind.ip.targets()['r19']['v5']['number_styles'])
+    except Exception: styles = None      # a plan the picture checks cannot read: not measured
+    m['number_styles'] = len(styles) if styles is not None else None
     if len(shot) >= 0.9 * n:
         for field, value in (('framing', 'wide'), ('framing', 'medium'), ('framing', 'close'), ('place', 'outside'), ('angle', 'aerial'), ('tone', 'warm')):
             m[f'{value}_pct'] = share(sum(x.get(field) == value for x in shot), len(shot))
@@ -127,14 +142,16 @@ def measure(video, work=None, pace=None):
     m['end_tail_s'] = tail; key = 'film' if film else 'plan'
     holds = [(x, full(p)) for x, (_, p) in zip(D, P)]
     a = sorted(h for h, _ in holds); photo = [h for h, g in holds if not g]; graph = [h for h, g in holds if g]
+    m[f'{key}_hold_average_s'] = r(sum(a) / len(a), 2)
     m.update({f'{key}_hold_median_s': r(statistics.median(a)), f'{key}_hold_shortest_s': r(a[0]), f'{key}_photo_hold_longest_s': r(max(photo)), f'{key}_graphic_hold_median_s': r(statistics.median(graph)) if graph else None,
               f'{key}_graphic_hold_longest_s': r(max(graph)) if graph else None})
     if film:
-        c = collections.Counter(x[2] for x in film); m['hard_cuts'] = c['cut'] - (film[0][2] == 'cut'); m['cross_dissolve_pct'] = share(c['dis'], n)
-        cards = [(up, x) for up, x, (_, p) in zip((x[4] for x in film), D, P) if up is not None and text(p).get('type') in ('figure', 'sum', 'small chart') and re.search(r'\d', str(text(p)['words']))]
+        c = collections.Counter(x[2] for x in film); m['hard_cuts'] = c['cut'] - (film[0][2] == 'cut'); m['hard_cuts_a_minute'] = r(m['hard_cuts'] / minutes); m['cross_dissolve_pct'] = share(c['dis'], n)
+        cards = [(up, x) for up, x, (_, p) in zip((x[4] for x in film), D, P) if up is not None and text(p).get('words') and (text(p).get('type') in ('figure', 'sum', 'small chart') and re.search(r'\d', str(text(p)['words'])) or AMOUNT.search(str(text(p)['words'])))]
         m['number_cards'] = len(cards); m['number_cards_under_2_5_s'] = sum(up < CARD_S for up, _ in cards); m['number_pictures_under_2_5_s'] = sum(x < CARD_S for _, x in cards)
         up = [x[4] for x in film if x[4] is not None]; m['card_seconds_median'] = r(statistics.median(up), 2) if up else None
     if pace: m['changes_a_minute'], m['longest_still_s'] = pace_of(pace)
+    if opening: m['opening_changes_a_minute'], m['opening_longest_still_s'] = pace_of(opening, 'opening')
     m['film_minutes'] = r(minutes + tail / 60, 2)
     # the package
     f = video / 'metadata.json'
@@ -162,12 +179,24 @@ def judge(value, row):
     return 'FAIL' if row.get('limit') and out(row['limit']) else 'WARN' if out(row['band']) else 'PASS'
 
 
+def cites(row):
+    """-> "channel/RULES.md:9, ...": where the row's rule stands now. The json keeps the page and the rule's own words, so a moved line is still found; words that are gone say so."""
+    out = []
+    for q in row.get('rule') or []:
+        f = ROOT / q['page']; hit = next((n for n, l in enumerate(f.read_text().splitlines(), 1) if q['words'] in l), None) if f.is_file() else None
+        out.append(f"{q['page']}:{hit}" if hit else f"{q['page']} (the words are gone: read the page again)")
+    return ', '.join(dict.fromkeys(out))
+
+
+FILM_ONLY = ('hard_cuts_a_minute', 'cross_dissolve_pct', 'number_cards_under_2_5_s', 'number_pictures_under_2_5_s')      # need --work
+ASKED = ('changes_a_minute', 'longest_still_s', 'opening_changes_a_minute', 'opening_longest_still_s')      # need --pace or --opening
+
+
 def compare(m, targets):
-    """-> [(verdict, measure, this video, v7, the row)] in the order of channel/style_v7.json. The other clock's hold rows (plan or film) are left out."""
+    """-> [(verdict, measure, this video, v7, the row)]: the judged rows only (rule and proposal). Rows that need the film are left out when it was not given."""
     skip = 'film_' if any(k.startswith('plan_') for k in m) else 'plan_'; rows = []
     for k, row in targets['measures'].items():
-        if 'band' not in row or k.startswith(skip) or (skip == 'film_' and k in ('hard_cuts', 'cross_dissolve_pct', 'number_cards_under_2_5_s', 'number_pictures_under_2_5_s')): continue
-        if k in ('changes_a_minute', 'longest_still_s') and k not in m: continue
+        if 'band' not in row or k.startswith(skip + 'hold') or k.startswith((skip + 'photo', skip + 'graphic')) or (skip == 'film_' and k in FILM_ONLY) or (k in ASKED and k not in m): continue
         rows.append((judge(m.get(k), row), k, m.get(k), row['v7'], row))
     return rows
 
@@ -176,23 +205,56 @@ def bounds(row):
     a, b = row['band']; return f'{a} or more' if b is None else f'{b} or fewer' if a is None else f'{a} to {b}' if a != b else str(a)
 
 
+def table(targets):
+    """The page channel/STYLE_V7_RULES.md: every number of the json and of this file, the rule that covers it, and whether v7 meets it."""
+    M = targets['measures']; out = []; say = {'PASS': 'yes', 'WARN': 'no, near', 'FAIL': 'NO'}
+    for n, (k, row) in enumerate(M.items(), 1):
+        c = cites(row); kind = row['kind']; clock = ' (film)' if k.startswith('film_') else ' (plan)' if k.startswith('plan_') else ''
+        by = row.get('judged_by'); note = f"; judged by \"{M[by]['what']}\"" if by else ''
+        rule = {'rule': row.get('says', ''), 'covered': row.get('says', '') + note}.get(kind, 'none found' + (f": {row['near']}" if row.get('near') else ''))
+        if kind == 'proposal': rule += f'. Our band, PROPOSAL, NOT IN FORCE: {bounds(row)}'
+        if kind == 'count': rule = 'a count, not judged: ' + row['near']
+        meets = say[judge(row['v7'], row)] if kind == 'rule' else '-'
+        out.append(f"| {n} | {row['what']}{clock} | {c or '-'} | {rule} | {row['v7']} | {meets} |")
+    for k, c in targets['constants'].items(): n += 1; out.append(f"| {n} | In the check itself, {k}: {c['what']} | {cites(c) or '-'} | {c['says'] or 'none: a setting of the tool'} | uses {c['value']} | - |")
+    kinds = collections.Counter(r['kind'] for r in M.values()); kc = sum(bool(c['rule']) for c in targets['constants'].values())
+    head = f"""# Every number of the v7 style and the rule that covers it (31 Dec 2026)
+
+Made by `python3 pipeline/qa/style_v7_check.py --table` from `channel/style_v7.json`; do not edit by hand. The page that explains the style: `channel/STYLE_V7.md`.
+**Where a rule exists, it is the only judge; v7 may miss it and the rule stays.** A band of ours appears only where no rule was found, and it is not in force.
+Read end to end for this table, besides the look-up: RULES, SCRIPT_FLAWS, QUALITY_STANDARD, STORY_STANDARD, BENCHMARK, STYLE, PACKAGING, CHECKLIST, STRUCTURE, FIRST_CUT, voice and the company blueprint. Line numbers are looked up when the page is made.
+
+{n} rows: {kinds['rule'] + kinds['covered'] + kc} covered by an existing rule ({kinds['rule']} judged by it, {kinds['covered']} judged in another row, {kc} settings of the check), {kinds['proposal']} with no rule (our proposals), {kinds['count'] + len(targets['constants']) - kc} counts and tool settings.
+
+| # | What is measured | Rule, page and line | What the rule says | v7 | Meets it |
+|---|---|---|---|---|---|
+"""
+    return head + '\n'.join(out) + '\n'
+
+
 def main(argv=None):
     a = list(sys.argv[1:] if argv is None else argv); opt = {}
-    for name in ('--work', '--pace'):
+    if a == ['--table']: print(table(json.loads(TARGETS.read_text())), end=''); return 0
+    for name in ('--work', '--pace', '--opening'):
         if name not in a: continue
         i = a.index(name)
         if i + 1 >= len(a): print(__doc__); return 2
         opt[name] = a[i + 1]; del a[i:i + 2]
-    work, pace = opt.get('--work'), opt.get('--pace')
+    work, pace, opening = (opt.get(k) for k in ('--work', '--pace', '--opening'))
     numbers = '--numbers' in a; a = [x for x in a if x != '--numbers']
     if len(a) != 1 or a[0].startswith('-'): print(__doc__); return 2
-    try: m = measure(a[0], work, pace); T = None if numbers else json.loads(TARGETS.read_text())
+    try: m = measure(a[0], work, pace, opening); T = None if numbers else json.loads(TARGETS.read_text())
     except (ValueError, OSError, KeyError, TypeError) as e: print(f'STYLE v7: cannot measure {a[0]}: {e!r}'); return 2
     if numbers: print(json.dumps(m, indent=1)); return 0
     rows = compare(m, T); c = collections.Counter(x[0] for x in rows)
-    print(f'STYLE v7 (a report, not a gate; PROPOSAL bands are ours, not in force, awaiting Albert): {pathlib.Path(a[0]).resolve().name}, holds from the {"built pages" if work else "plan"}')
-    for v, k, x, v7, row in rows: print(f'{v:<13}{row["what"]}: {"-" if x is None else x} | v7 {v7} | {bounds(row)}: {row["basis"]} | STYLE_V7.md {row["line"]}')
-    print(f'STYLE v7: {c["PASS"]} PASS, {c["WARN"]} WARN, {c["FAIL"]} FAIL, {c["NOT MEASURED"]} NOT MEASURED'); return 0
+    print(f'STYLE v7 (a report, not a gate; it stops nothing): {pathlib.Path(a[0]).resolve().name}, times from the {"built pages" if work else "plan"}')
+    for kind, title in (('rule', 'Existing rules, in force:'), ('proposal', 'No rule found; our bands, PROPOSALS, NOT IN FORCE, awaiting Albert:')):
+        print(title)
+        for v, k, x, v7, row in rows:
+            if row['kind'] != kind: continue
+            print(f'{v:<13}{row["what"]}: {"-" if x is None else x} | ' + (f'rule: {row["says"]} ({cites(row)})' if kind == 'rule' else f'band: {bounds(row)}') + f' | v7 {v7} | STYLE_V7.md {row["line"]}')
+    by = lambda kind: ', '.join(f'{sum(1 for x in rows if x[0] == v and x[4]["kind"] == kind)} {v}' for v in ('PASS', 'WARN', 'FAIL', 'NOT MEASURED'))
+    print(f'STYLE v7: rules {by("rule")}; proposals {by("proposal")}'); return 0
 
 
 if __name__ == '__main__': sys.exit(main())

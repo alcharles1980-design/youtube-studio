@@ -1,529 +1,1259 @@
 {
- "note": "SpaceX v7 in numbers (channel/STYLE_V7.md), read by pipeline/qa/style_v7_check.py. A report, not a gate. 'v7' = measured 31 Dec 2026 with the check's own --numbers. band = PASS, beyond limit = FAIL. basis RULE = an existing rule, cited; it stays in force and v7 may miss it. basis PROPOSAL = ours, NOT IN FORCE, awaiting Albert, drawn around v7.",
+ "note": "SpaceX v7 in numbers, read by pipeline/qa/style_v7_check.py (a report, not a gate). v7 = measured 31 Dec 2026 on the finished film's own times. kind: rule = an existing rule covers it and is the only judge (page + words; the line is looked up when printed); covered = the same rule, judged in the row named in judged_by; proposal = no rule found after reading the rule pages end to end, a band of ours, NOT IN FORCE, awaiting Albert; count = a total, not judged. band = PASS, beyond limit = FAIL, between them WARN. The table for people: channel/STYLE_V7_RULES.md (made from this file: style_v7_check.py --table).",
  "film": "content/2026-12-17-spacex-filings-story (v7, commit 42e1c909; branch video/spacex-v7-prep)",
+ "constants": {
+  "OPENING_S": {
+   "value": 45.0,
+   "what": "The opening, seconds",
+   "says": "the first 45 seconds",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "25 changes a minute in the first 45 seconds"
+    }
+   ]
+  },
+  "SCENE_S": {
+   "value": [5.0, 9.0],
+   "what": "A scene of one thought, seconds",
+   "says": "5 to 9",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "scenes of one thought, 5 to 9 s"
+    }
+   ]
+  },
+  "CARD_S": {
+   "value": 2.45,
+   "what": "Shortest time for a figure, seconds",
+   "says": "about 2.5, less the two frames a card leaves before its picture",
+   "rule": [
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "any card with a number on screen under ~2.5 s"
+    }
+   ]
+  },
+  "LABELLED": {
+   "value": 0.9,
+   "what": "Share of pictures that must carry a shot label before framing shares are printed",
+   "says": "",
+   "rule": []
+  }
+ },
  "measures": {
   "film_minutes": {
-   "what": "Length of the film, minutes",
+   "kind": "rule",
    "line": "v7.1",
-   "v7": 17.43,
-   "basis": "RULE, channel/CONTENT_GUIDE.md section 5 (11 to 17; whose number is an open question to Albert, video-length-range)",
-   "band": [11, 17]
+   "what": "Length of the film, minutes",
+   "says": "12 to 16 (his saved decision of 12 Dec 2026); other pages say 11 to 17; open question to him",
+   "rule": [
+    {
+     "page": "channel/CHECKLIST.md",
+     "words": "Long videos 12-16 minutes"
+    },
+    {
+     "page": "channel/CONTENT_GUIDE.md",
+     "words": "11-17 minutes (almost every winner)"
+    }
+   ],
+   "band": [12, 16],
+   "limit": [11, 17],
+   "v7": 17.43
   },
-  "changes_a_minute": {
-   "what": "Changes a minute on the film (after the hook)",
-   "line": "v7.35",
-   "v7": 31.2,
-   "basis": "RULE, RULES R1, Albert 20 Dec 2026",
-   "band": [30, null],
-   "limit": [30, null]
-  },
-  "longest_still_s": {
-   "what": "Longest still stretch outside what one picture (6 s) or a building chart (12 s) may stand, seconds",
-   "line": "v7.35",
-   "v7": 5.0,
-   "basis": "RULE, channel/RULES.md:29, :205 and :206 (5 s; Albert 20 and 28 Dec 2026)",
-   "band": [null, 5],
-   "limit": [null, 5]
-  },
-  "number_pictures_under_2_5_s": {
-   "what": "Pictures with a number card up under about 2.5 s",
-   "line": "v7.59",
-   "v7": 0,
-   "basis": "RULE, channel/RULES.md:26-27",
-   "band": [null, 0],
-   "limit": [null, 0]
-  },
-  "number_cards_under_2_5_s": {
-   "what": "Number cards themselves up under about 2.5 s",
-   "line": "v7.59",
-   "v7": 21,
-   "basis": "RULE, channel/SCRIPT_FLAWS.md:152, qc-inspector card",
-   "band": [null, 0],
-   "limit": [null, 0]
-  },
-  "office_passages": {
-   "what": "Passages with an office or boardroom",
-   "line": "v7.27",
-   "v7": 3,
-   "basis": "RULE, imagery_targets.json r19 v5; he accepted 3 for SpaceX v7 only",
-   "band": [null, 2],
-   "limit": [null, 2]
-  },
-  "founder_quotes_without_date_and_place": {
-   "what": "Founder quote pictures without date and setting",
-   "line": "v7.43",
-   "v7": 1,
-   "basis": "RULE, STORY_STANDARD 6",
-   "band": [null, 0],
-   "limit": [null, 0]
+  "minutes": {
+   "kind": "count",
+   "line": "v7.1",
+   "what": "Minutes of voice and pictures",
+   "near": "the length without the silent end; judged by the length of the film",
+   "v7": 17.3,
+   "rule": []
   },
   "words": {
-   "what": "Spoken words",
+   "kind": "covered",
    "line": "v7.2",
-   "v7": 2804,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [2300, 3100],
-   "limit": [1800, 3500]
+   "what": "Spoken words",
+   "says": "follows from length and pace: 12 to 16 minutes at about 150 a minute is 1,800 to 2,400",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "about 150 spoken words a minute"
+    }
+   ],
+   "judged_by": "words_a_minute",
+   "v7": 2804
   },
   "words_a_minute": {
-   "what": "Words a minute, pauses included",
+   "kind": "rule",
    "line": "v7.2",
-   "v7": 162.1,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [150, 172],
-   "limit": [140, 185]
+   "what": "Words a minute, pauses included",
+   "says": "about 150 (we read \"about\" as within 10)",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "about 150 spoken words a minute"
+    },
+    {
+     "page": "channel/BENCHMARK.md",
+     "words": "~150 words a minute"
+    }
+   ],
+   "band": [140, 160],
+   "limit": null,
+   "v7": 162.1
+  },
+  "hook_seconds": {
+   "kind": "rule",
+   "line": "v7.3",
+   "what": "Length of the hook, seconds",
+   "says": "30",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "| 0:00-0:30 | Hook"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "then a twist, all in 30 seconds"
+    }
+   ],
+   "band": [null, 30],
+   "limit": [null, 30],
+   "v7": 37.6
   },
   "hook_words": {
-   "what": "Words in the hook",
+   "kind": "covered",
    "line": "v7.3",
-   "v7": 99,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [80, 130],
-   "limit": [null, 170]
+   "what": "Words in the hook",
+   "says": "30 seconds, about 75 words at 150 a minute",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "| 0:00-0:30 | Hook"
+    }
+   ],
+   "judged_by": "hook_seconds",
+   "v7": 99
   },
   "chapters": {
-   "what": "Chapters",
+   "kind": "rule",
    "line": "v7.4",
-   "v7": 7,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [6, 8],
-   "limit": [5, 9]
+   "what": "Chapters",
+   "says": "three (a starting point, not a proven formula, says the same page)",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "Three chapters, about 3 min each"
+    },
+    {
+     "page": "channel/blueprints/1-company-stories.md",
+     "words": "Chapter 3, now:"
+    }
+   ],
+   "band": [3, 3],
+   "limit": null,
+   "v7": 7
+  },
+  "chapter_minutes_median": {
+   "kind": "rule",
+   "line": "v7.4",
+   "what": "Length of a chapter (middle), minutes",
+   "says": "about 3 (we read \"about\" as within half a minute)",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "Three chapters, about 3 min each"
+    }
+   ],
+   "band": [2.5, 3.5],
+   "limit": null,
+   "v7": 2.0
   },
   "chapter_words_median": {
-   "what": "Words in a chapter (middle)",
+   "kind": "covered",
    "line": "v7.4",
-   "v7": 320,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [240, 400],
-   "limit": [180, 520]
+   "what": "Words in a chapter (middle)",
+   "says": "about 3 minutes, about 450 words",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "Three chapters, about 3 min each"
+    }
+   ],
+   "judged_by": "chapter_minutes_median",
+   "v7": 320
   },
   "chapter_words_max": {
-   "what": "Words in the longest chapter",
+   "kind": "covered",
    "line": "v7.4",
-   "v7": 443,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [null, 480],
-   "limit": [null, 650]
+   "what": "Words in the longest chapter",
+   "says": "about 3 minutes, about 450 words",
+   "rule": [
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "Three chapters, about 3 min each"
+    }
+   ],
+   "judged_by": "chapter_minutes_median",
+   "v7": 443
+  },
+  "sentences_8_to_25_words_pct": {
+   "kind": "rule",
+   "line": "v7.5",
+   "what": "Sentences of 8 to 25 words, %",
+   "says": "most",
+   "rule": [
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "keep most spoken sentences to one breath (about 8-25 words)"
+    }
+   ],
+   "band": [50, null],
+   "limit": null,
+   "v7": 79.9
   },
   "sentence_words_median": {
-   "what": "Words in a sentence (middle)",
+   "kind": "covered",
    "line": "v7.5",
-   "v7": 14.0,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [10, 17],
-   "limit": [8, 20]
+   "what": "Words in a sentence (middle)",
+   "says": "most sentences 8 to 25 words",
+   "rule": [
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "keep most spoken sentences to one breath (about 8-25 words)"
+    }
+   ],
+   "judged_by": "sentences_8_to_25_words_pct",
+   "v7": 14.0
   },
-  "paragraphs_with_a_quote": {
-   "what": "Paragraphs with a spoken quote",
-   "line": "v7.6",
-   "v7": 12,
-   "basis": "RULE, story_check.py (it counts the lead person only)",
-   "band": [6, null],
-   "limit": [6, null]
-  },
-  "words_before_the_first_quote": {
-   "what": "Words before the first quote",
-   "line": "v7.6",
-   "v7": 238,
-   "basis": "RULE, story_check.py",
-   "band": [null, 320],
-   "limit": [null, 320]
+  "amounts_a_chapter_median": {
+   "kind": "rule",
+   "line": "v7.9",
+   "what": "Spoken amounts in a chapter (middle)",
+   "says": "three (our count takes sums, shares and sizes, not dates)",
+   "rule": [
+    {
+     "page": "channel/AGENT_STANDARDS.md",
+     "words": "three spoken figures a chapter"
+    },
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "to keep three a chapter"
+    }
+   ],
+   "band": [null, 3],
+   "limit": null,
+   "v7": 4
   },
   "sentences_with_a_figure_pct": {
-   "what": "Sentences with a figure, %",
+   "kind": "covered",
    "line": "v7.9",
-   "v7": 34.0,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [20, 42],
-   "limit": [null, 55]
+   "what": "Sentences with a figure, %",
+   "says": "three spoken figures a chapter",
+   "rule": [
+    {
+     "page": "channel/AGENT_STANDARDS.md",
+     "words": "three spoken figures a chapter"
+    }
+   ],
+   "judged_by": "amounts_a_chapter_median",
+   "v7": 34.0
   },
   "figures_in_a_sentence_max": {
-   "what": "Most figures in one sentence",
+   "kind": "proposal",
    "line": "v7.9",
-   "v7": 4,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
+   "what": "Most figures in one sentence",
    "band": [null, 4],
-   "limit": [null, 6]
+   "limit": [null, 6],
+   "near": "no number; a run of figures needs a sentence that ties it together (RULES, every number lands with context)",
+   "v7": 4,
+   "rule": []
+  },
+  "paragraphs_with_a_quote": {
+   "kind": "rule",
+   "line": "v7.6",
+   "what": "Paragraphs with a spoken quote",
+   "says": "6 of the lead person (this count takes every speaker; the story check counts the lead alone)",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "at least 6 paragraphs with a spoken quote of the lead"
+    },
+    {
+     "page": "channel/STORY_STANDARD.md",
+     "words": "fewer than 6 paragraphs with a spoken quote of the lead"
+    }
+   ],
+   "band": [6, null],
+   "limit": [6, null],
+   "v7": 12
+  },
+  "words_before_the_first_quote": {
+   "kind": "rule",
+   "line": "v7.6",
+   "what": "Words before the first quote",
+   "says": "320",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "one in the first 320 words"
+    },
+    {
+     "page": "channel/STORY_STANDARD.md",
+     "words": "none in the first 320 words"
+    }
+   ],
+   "band": [null, 320],
+   "limit": [null, 320],
+   "v7": 238
   },
   "pictures": {
-   "what": "Pictures",
+   "kind": "count",
    "line": "v7.20",
+   "what": "Pictures",
+   "near": "a total; the rate is judged",
    "v7": 267,
-   "basis": "a count, not judged"
+   "rule": []
   },
   "pictures_a_minute": {
-   "what": "Pictures a minute",
+   "kind": "rule",
    "line": "v7.20",
-   "v7": 15.4,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [13, 18],
-   "limit": [10, 24]
+   "what": "Pictures a minute",
+   "says": "15 beats in the plan (every picture is a beat)",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "the visual beat list has at least 15 beats a minute"
+    }
+   ],
+   "band": [15, null],
+   "limit": [15, null],
+   "v7": 15.4
   },
   "pictures_a_paragraph": {
-   "what": "Pictures a paragraph",
+   "kind": "rule",
    "line": "v7.20",
-   "v7": 4.3,
-   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
+   "what": "Pictures a paragraph",
+   "says": "3 on average",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "at least 3 different pictures a paragraph on average"
+    }
+   ],
    "band": [3, null],
-   "limit": [3, null]
+   "limit": [3, null],
+   "v7": 4.3
   },
   "scenes": {
-   "what": "Scenes (headlines)",
+   "kind": "count",
    "line": "v7.21",
+   "what": "Scenes (headlines)",
+   "near": "a total; the length of a scene is judged",
    "v7": 123,
-   "basis": "a count, not judged"
+   "rule": []
   },
   "scenes_a_minute": {
-   "what": "Scenes (new headlines) a minute",
+   "kind": "covered",
    "line": "v7.21",
-   "v7": 7.1,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [5.5, 9],
-   "limit": [4, null]
+   "what": "Scenes (new headlines) a minute",
+   "says": "a scene of 5 to 9 s is 6.7 to 12 a minute",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "scenes of one thought, 5 to 9 s"
+    }
+   ],
+   "judged_by": "scene_seconds_median",
+   "v7": 7.1
   },
   "scene_seconds_median": {
-   "what": "Seconds one headline stays (middle)",
+   "kind": "rule",
    "line": "v7.21",
-   "v7": 8.1,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [6, 11],
-   "limit": [null, 16]
+   "what": "Length of a scene (middle), seconds",
+   "says": "5 to 9",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "scenes of one thought, 5 to 9 s"
+    }
+   ],
+   "band": [5, 9],
+   "limit": [5, 9],
+   "v7": 8.1
+  },
+  "scenes_over_9_s": {
+   "kind": "rule",
+   "line": "v7.21",
+   "what": "Scenes longer than 9 s",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "scenes of one thought, 5 to 9 s"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 41
+  },
+  "scenes_under_5_s": {
+   "kind": "rule",
+   "line": "v7.21",
+   "what": "Scenes shorter than 5 s",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "scenes of one thought, 5 to 9 s"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 10
   },
   "pictures_a_scene": {
-   "what": "Pictures under one headline",
+   "kind": "rule",
    "line": "v7.21",
-   "v7": 2.2,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [1.5, 3],
-   "limit": [null, 4.5]
+   "what": "Pictures a scene (average)",
+   "says": "2 or 3",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "2 or 3 pictures a scene"
+    },
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "2 or 3 pictures a scene"
+    }
+   ],
+   "band": [2, 3],
+   "limit": [2, 3],
+   "v7": 2.2
+  },
+  "scenes_not_2_or_3_pictures": {
+   "kind": "rule",
+   "line": "v7.21",
+   "what": "Scenes with fewer than 2 or more than 3 pictures",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "2 or 3 pictures a scene"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 19
   },
   "pictures_used_twice": {
-   "what": "Pictures used twice",
+   "kind": "rule",
    "line": "v7.22",
-   "v7": 0,
-   "basis": "RULE, RULES R18a",
-   "band": [0, 0],
-   "limit": [0, 0]
+   "what": "Pictures used twice",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "no scene image used twice in a video"
+    },
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "Every image once"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 0
+  },
+  "opening_changes_a_minute": {
+   "kind": "rule",
+   "line": "v7.70",
+   "what": "Visible changes a minute in the first 45 s, on the film",
+   "says": "25",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "25+ visible changes a minute, no stretch over 4 s"
+    }
+   ],
+   "band": [25, null],
+   "limit": [25, null],
+   "v7": 32.0
+  },
+  "opening_longest_still_s": {
+   "kind": "rule",
+   "line": "v7.35",
+   "what": "Longest still stretch in the first 45 s, seconds",
+   "says": "4",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "25+ visible changes a minute, no stretch over 4 s"
+    }
+   ],
+   "band": [null, 4],
+   "limit": [null, 4],
+   "v7": 4.0
   },
   "opening_pictures_a_minute": {
-   "what": "Pictures a minute in the first 45 s",
+   "kind": "covered",
    "line": "v7.70",
-   "v7": 20.0,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [18, 28],
-   "limit": [14, null]
+   "what": "Pictures a minute in the first 45 s",
+   "says": "25 visible changes a minute, text counted: measured on the film",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "The opening still 25+ visible changes in 45 s, text events counted"
+    }
+   ],
+   "judged_by": "opening_changes_a_minute",
+   "v7": 20.0
   },
-  "graphic_pct": {
-   "what": "Full-screen graphics, % of pictures",
-   "line": "v7.28",
-   "v7": 22.5,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [15, 30],
-   "limit": [10, 40]
+  "changes_a_minute": {
+   "kind": "rule",
+   "line": "v7.35",
+   "what": "Visible changes a minute after the hook, on the film",
+   "says": "30",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "at least 30 picture changes a minute"
+    }
+   ],
+   "band": [30, null],
+   "limit": [30, null],
+   "v7": 31.2
   },
-  "graphic_kinds": {
-   "what": "Kinds of graphic",
-   "line": "v7.28",
-   "v7": 8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [6, null],
-   "limit": [4, null]
-  },
-  "made_pct": {
-   "what": "Made pictures, %",
-   "line": "v7.24",
-   "v7": 71.9,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [60, 85],
-   "limit": [null, 97]
-  },
-  "photograph_pct": {
-   "what": "Real photographs, %",
-   "line": "v7.24",
-   "v7": 25.1,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [10, 40],
-   "limit": [1, null]
-  },
-  "portraits": {
-   "what": "Painted portraits",
-   "line": "v7.41",
-   "v7": 8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [5, 10],
-   "limit": [3, 14]
-  },
-  "pictures_without_text": {
-   "what": "Pictures with no text",
-   "line": "v7.50",
-   "v7": 0,
-   "basis": "RULE, SCRIPT_FLAWS P30",
-   "band": [0, 0],
-   "limit": [0, 0]
-  },
-  "scenes_without_a_headline": {
-   "what": "Scenes with no headline",
-   "line": "v7.51",
-   "v7": 0,
-   "basis": "RULE, scene_check.py",
-   "band": [0, 0],
-   "limit": [0, 0]
-  },
-  "card_words_median": {
-   "what": "Words on a card (middle)",
-   "line": "v7.52",
-   "v7": 5.0,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [3, 6],
-   "limit": [2, 8]
-  },
-  "card_words_max": {
-   "what": "Most words on a card",
-   "line": "v7.52",
-   "v7": 10,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [null, 10],
-   "limit": [null, 14]
-  },
-  "cards_a_minute": {
-   "what": "Cards a minute",
-   "line": "v7.52",
-   "v7": 15.4,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [13, 18],
-   "limit": [10, null]
-  },
-  "headline_words_median": {
-   "what": "Words in a headline (middle)",
-   "line": "v7.51",
-   "v7": 4,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [3, 5],
-   "limit": [2, 7]
-  },
-  "quote_cards": {
-   "what": "Quote pictures",
-   "line": "v7.43",
-   "v7": 17,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [10, 30],
-   "limit": [6, null]
-  },
-  "quote_words_max": {
-   "what": "Most words in one quote picture",
-   "line": "v7.43",
-   "v7": 12,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [null, 14],
-   "limit": [null, 20]
-  },
-  "quotes_with_name_date_place_pct": {
-   "what": "Quote pictures with name, date and setting, %",
-   "line": "v7.43",
-   "v7": 58.8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [55, null],
-   "limit": [40, null]
-  },
-  "scenes_with_a_source_pct": {
-   "what": "Scenes with a source line, %",
-   "line": "v7.55",
-   "v7": 97.6,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [95, null],
-   "limit": [85, null]
-  },
-  "shots_labelled_pct": {
-   "what": "Pictures with a shot label, %",
-   "line": "v7.26",
-   "v7": 100.0,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [100, null],
-   "limit": [90, null]
-  },
-  "wide_pct": {
-   "what": "Wide shots, %",
-   "line": "v7.26",
-   "v7": 41.6,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [30, 50],
-   "limit": [20, 60]
-  },
-  "medium_pct": {
-   "what": "Medium shots, %",
-   "line": "v7.26",
-   "v7": 37.8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [28, 48],
-   "limit": [18, 58]
-  },
-  "close_pct": {
-   "what": "Close shots, %",
-   "line": "v7.26",
-   "v7": 20.6,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [13, 35],
-   "limit": [8, 45]
-  },
-  "outside_pct": {
-   "what": "Outside, %",
-   "line": "v7.26",
-   "v7": 59.2,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [45, 70],
-   "limit": [30, 85]
-  },
-  "aerial_pct": {
-   "what": "From the air, %",
-   "line": "v7.26",
-   "v7": 16.9,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [8, 25],
-   "limit": [3, 35]
-  },
-  "warm_pct": {
-   "what": "Warm light, %",
-   "line": "v7.26",
-   "v7": 51.7,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [38, 65],
-   "limit": [25, 75]
-  },
-  "end_tail_s": {
-   "what": "Silent last picture, seconds",
-   "line": "v7.1",
-   "v7": 8.0,
-   "basis": "RULE, scene_check.py (5 s or more)",
-   "band": [5, 20],
-   "limit": [5, 20]
-  },
-  "plan_hold_median_s": {
-   "what": "Hold of a picture (middle), seconds",
-   "line": "v7.31",
-   "v7": 3.5,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [3, 4.2],
-   "limit": [2.5, 5]
-  },
-  "plan_hold_shortest_s": {
-   "what": "Shortest hold, seconds",
-   "line": "v7.31",
-   "v7": 2.5,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [2.5, null],
-   "limit": [1.5, null]
-  },
-  "plan_photo_hold_longest_s": {
-   "what": "Longest hold of a photograph, seconds",
-   "line": "v7.31",
-   "v7": 5.9,
-   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
-   "band": [null, 6],
-   "limit": [null, 6]
-  },
-  "plan_graphic_hold_median_s": {
-   "what": "Hold of a graphic (middle), seconds",
-   "line": "v7.31",
-   "v7": 4.8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [4, 7],
-   "limit": [3, 9]
-  },
-  "plan_graphic_hold_longest_s": {
-   "what": "Longest hold of a graphic, seconds",
-   "line": "v7.31",
-   "v7": 10.7,
-   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
-   "band": [null, 12],
-   "limit": [null, 12]
+  "longest_still_s": {
+   "kind": "rule",
+   "line": "v7.35",
+   "what": "Longest still stretch after the hook, seconds",
+   "says": "5; a stretch inside one picture up to 6, inside a chart still building up to 12",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "nothing still for more than 5 seconds"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "a still stretch inside ONE normal picture may last as long as the picture may"
+    }
+   ],
+   "band": [null, 5],
+   "limit": [null, 5],
+   "v7": 5.0
   },
   "film_hold_median_s": {
-   "what": "Hold of a picture (middle), seconds",
+   "kind": "rule",
    "line": "v7.31",
-   "v7": 3.5,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [3, 4.2],
-   "limit": [2.5, 5]
+   "what": "Hold of a picture (middle), seconds",
+   "says": "about 3 to 4",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "about 3 to 4 s each, our number"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "other pictures change about every 3 to 4 s"
+    }
+   ],
+   "band": [3, 4],
+   "limit": null,
+   "v7": 3.5
+  },
+  "plan_hold_median_s": {
+   "kind": "rule",
+   "line": "v7.31",
+   "what": "Hold of a picture (middle), seconds",
+   "says": "about 3 to 4",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "about 3 to 4 s each, our number"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "other pictures change about every 3 to 4 s"
+    }
+   ],
+   "band": [3, 4],
+   "limit": null,
+   "v7": 3.5
+  },
+  "film_hold_average_s": {
+   "kind": "rule",
+   "line": "v7.31",
+   "what": "Hold of a picture (average), seconds",
+   "says": "4 or less",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "Average shot or graphic: 4 seconds or less"
+    }
+   ],
+   "band": [null, 4],
+   "limit": [null, 4],
+   "v7": 3.89
+  },
+  "plan_hold_average_s": {
+   "kind": "rule",
+   "line": "v7.31",
+   "what": "Hold of a picture (average), seconds",
+   "says": "4 or less",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "Average shot or graphic: 4 seconds or less"
+    }
+   ],
+   "band": [null, 4],
+   "limit": [null, 4],
+   "v7": 3.89
   },
   "film_hold_shortest_s": {
-   "what": "Shortest hold, seconds",
+   "kind": "rule",
    "line": "v7.31",
-   "v7": 2.5,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
+   "what": "Shortest hold, seconds",
+   "says": "2.5 (a later line narrows it to pictures with a number)",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "may not change sooner than 2.5 s"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "the 2.5 s floor holds for a picture with a number or a comparison only"
+    }
+   ],
    "band": [2.5, null],
-   "limit": [2, null]
+   "limit": null,
+   "v7": 2.5
+  },
+  "plan_hold_shortest_s": {
+   "kind": "rule",
+   "line": "v7.31",
+   "what": "Shortest hold, seconds",
+   "says": "2.5 (a later line narrows it to pictures with a number)",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "may not change sooner than 2.5 s"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "the 2.5 s floor holds for a picture with a number or a comparison only"
+    }
+   ],
+   "band": [2.5, null],
+   "limit": null,
+   "v7": 2.5
   },
   "film_photo_hold_longest_s": {
-   "what": "Longest hold of a photograph, seconds",
+   "kind": "rule",
    "line": "v7.31",
-   "v7": 5.9,
-   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
+   "what": "Longest hold of a photograph, seconds",
+   "says": "6",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    }
+   ],
    "band": [null, 6],
-   "limit": [null, 6]
+   "limit": [null, 6],
+   "v7": 5.9
+  },
+  "plan_photo_hold_longest_s": {
+   "kind": "rule",
+   "line": "v7.31",
+   "what": "Longest hold of a photograph, seconds",
+   "says": "6",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    }
+   ],
+   "band": [null, 6],
+   "limit": [null, 6],
+   "v7": 5.9
   },
   "film_graphic_hold_median_s": {
-   "what": "Hold of a graphic (middle), seconds",
+   "kind": "covered",
    "line": "v7.31",
-   "v7": 4.8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [4, 7],
-   "limit": [3, 9]
+   "what": "Hold of a graphic (middle), seconds",
+   "says": "2.5 at least, 12 at most",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "holds about 2.5 s or more, long enough to read aloud"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    }
+   ],
+   "judged_by": "film_graphic_hold_longest_s",
+   "v7": 4.8
+  },
+  "plan_graphic_hold_median_s": {
+   "kind": "covered",
+   "line": "v7.31",
+   "what": "Hold of a graphic (middle), seconds",
+   "says": "2.5 at least, 12 at most",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "holds about 2.5 s or more, long enough to read aloud"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    }
+   ],
+   "judged_by": "plan_graphic_hold_longest_s",
+   "v7": 4.8
   },
   "film_graphic_hold_longest_s": {
-   "what": "Longest hold of a graphic, seconds",
+   "kind": "rule",
    "line": "v7.31",
-   "v7": 10.7,
-   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
+   "what": "Longest hold of a graphic, seconds",
+   "says": "12, with a new part every 6",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    }
+   ],
    "band": [null, 12],
-   "limit": [null, 12]
+   "limit": [null, 12],
+   "v7": 10.7
+  },
+  "plan_graphic_hold_longest_s": {
+   "kind": "rule",
+   "line": "v7.31",
+   "what": "Longest hold of a graphic, seconds",
+   "says": "12, with a new part every 6",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "a normal picture up to 6 s, a chart that is still building up to 12 s"
+    }
+   ],
+   "band": [null, 12],
+   "limit": [null, 12],
+   "v7": 10.7
+  },
+  "number_pictures_under_2_5_s": {
+   "kind": "rule",
+   "line": "v7.59",
+   "what": "Pictures with a figure up under about 2.5 s",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "holds about 2.5 s or more, long enough to read aloud"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 0
+  },
+  "number_cards_under_2_5_s": {
+   "kind": "rule",
+   "line": "v7.59",
+   "what": "Cards with a figure up under about 2.5 s",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "any card with a number on screen under ~2.5 s"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 22
+  },
+  "number_cards": {
+   "kind": "count",
+   "line": "v7.59",
+   "what": "Cards with a figure",
+   "near": "cards typed as a figure or a sum, or holding money, a share or a size; dates and numbered labels are not counted",
+   "v7": 31,
+   "rule": []
+  },
+  "card_seconds_median": {
+   "kind": "count",
+   "line": "v7.59",
+   "what": "Seconds a text card is up (middle)",
+   "near": "no rule for a card without a number (the reading times in pipeline/qa/picture_targets.json are proposals)",
+   "v7": 1.58,
+   "rule": []
+  },
+  "graphic_pct": {
+   "kind": "covered",
+   "line": "v7.28",
+   "what": "Full-screen graphics, % of pictures",
+   "says": "no limit on their number",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "no limit on the number of full-screen pictures"
+    }
+   ],
+   "judged_by": "",
+   "v7": 22.5
+  },
+  "graphic_kinds": {
+   "kind": "proposal",
+   "line": "v7.28",
+   "what": "Kinds of graphic",
+   "band": [6, null],
+   "limit": [4, null],
+   "near": "the six layout types of R18d do not apply to scene films; ways to show numbers are judged in their own row",
+   "v7": 8,
+   "rule": []
+  },
+  "number_styles": {
+   "kind": "rule",
+   "line": "v7.28",
+   "what": "Ways of showing numbers, as labelled in the plan",
+   "says": "6",
+   "rule": [
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "at least six ways to show numbers"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "6+ number styles"
+    }
+   ],
+   "band": [6, null],
+   "limit": [6, null],
+   "v7": 3
+  },
+  "made_pct": {
+   "kind": "proposal",
+   "line": "v7.24",
+   "what": "Made pictures, %",
+   "band": [60, 85],
+   "limit": [null, 97],
+   "near": "no share is set",
+   "v7": 71.9,
+   "rule": []
+  },
+  "photograph_pct": {
+   "kind": "proposal",
+   "line": "v7.24",
+   "what": "Real photographs, %",
+   "band": [10, 40],
+   "limit": [1, null],
+   "near": "no share is set; a chapter about a real thing needs 1 archive picture (RULES, real archive), judged by archive_sources.py",
+   "v7": 25.1,
+   "rule": []
+  },
+  "portraits": {
+   "kind": "proposal",
+   "line": "v7.41",
+   "what": "Painted portraits",
+   "band": [5, 10],
+   "limit": [3, 14],
+   "near": "no number is set; how people may be shown is the open question style-v7-portraits",
+   "v7": 8,
+   "rule": []
+  },
+  "office_passages": {
+   "kind": "rule",
+   "line": "v7.27",
+   "what": "Passages with an office or boardroom",
+   "says": "2",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "at most 2 office passages"
+    }
+   ],
+   "band": [null, 2],
+   "limit": [null, 2],
+   "v7": 3
+  },
+  "shots_labelled_pct": {
+   "kind": "rule",
+   "line": "v7.26",
+   "what": "Pictures with a shot label, %",
+   "says": "all (advice only for scene films)",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "the art-director labels every picture in the picture plan"
+    }
+   ],
+   "band": [100, null],
+   "limit": null,
+   "v7": 100.0
+  },
+  "wide_pct": {
+   "kind": "proposal",
+   "line": "v7.26",
+   "what": "Wide shots, %",
+   "band": [30, 50],
+   "limit": [20, 60],
+   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
+   "v7": 41.6,
+   "rule": []
+  },
+  "medium_pct": {
+   "kind": "proposal",
+   "line": "v7.26",
+   "what": "Medium shots, %",
+   "band": [28, 48],
+   "limit": [18, 58],
+   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
+   "v7": 37.8,
+   "rule": []
+  },
+  "close_pct": {
+   "kind": "proposal",
+   "line": "v7.26",
+   "what": "Close shots, %",
+   "band": [13, 35],
+   "limit": [8, 45],
+   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
+   "v7": 20.6,
+   "rule": []
+  },
+  "outside_pct": {
+   "kind": "proposal",
+   "line": "v7.26",
+   "what": "Outside, %",
+   "band": [45, 70],
+   "limit": [30, 85],
+   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
+   "v7": 59.2,
+   "rule": []
+  },
+  "aerial_pct": {
+   "kind": "proposal",
+   "line": "v7.26",
+   "what": "From the air, %",
+   "band": [8, 25],
+   "limit": [3, 35],
+   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
+   "v7": 16.9,
+   "rule": []
+  },
+  "warm_pct": {
+   "kind": "proposal",
+   "line": "v7.26",
+   "what": "Warm light, %",
+   "band": [38, 65],
+   "limit": [25, 75],
+   "near": "no share is set; rotation and 3 framings a chapter are judged by shot_kind.py",
+   "v7": 51.7,
+   "rule": []
+  },
+  "hard_cuts_a_minute": {
+   "kind": "rule",
+   "line": "v7.32",
+   "what": "Hard cuts a minute",
+   "says": "a rare accent; the film check warns above 6",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "hard cuts only as a rare accent"
+    },
+    {
+     "page": "pipeline/qa/scene_check.py",
+     "words": "CUTS_A_MINUTE = 6.0"
+    }
+   ],
+   "band": [null, 6],
+   "limit": null,
+   "v7": 0.1
   },
   "hard_cuts": {
-   "what": "Hard cuts after the first picture",
+   "kind": "covered",
    "line": "v7.32",
-   "v7": 2,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
-   "band": [null, 3],
-   "limit": [null, 17]
+   "what": "Hard cuts after the first picture",
+   "says": "a rare accent",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "hard cuts only as a rare accent"
+    }
+   ],
+   "judged_by": "hard_cuts_a_minute",
+   "v7": 2
   },
   "cross_dissolve_pct": {
-   "what": "Cross-dissolves, % of joins",
+   "kind": "proposal",
    "line": "v7.32",
-   "v7": 55.8,
-   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
+   "what": "Cross-dissolves, % of joins",
    "band": [45, 75],
-   "limit": [30, null]
+   "limit": [30, null],
+   "near": "soft dissolves and matched moves are asked for, no share is set",
+   "v7": 55.8,
+   "rule": []
+  },
+  "pictures_without_text": {
+   "kind": "rule",
+   "line": "v7.50",
+   "what": "Pictures with no text",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "on every picture a text element tied to the spoken word"
+    },
+    {
+     "page": "channel/SCRIPT_FLAWS.md",
+     "words": "a text element tied to the spoken word on every picture"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 0
+  },
+  "scenes_without_a_headline": {
+   "kind": "rule",
+   "line": "v7.51",
+   "what": "Scenes with no headline",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "with a headline that stays"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 0
+  },
+  "cards_a_minute": {
+   "kind": "rule",
+   "line": "v7.52",
+   "what": "Text cards a minute",
+   "says": "something new at least every 4 s, so 15",
+   "rule": [
+    {
+     "page": "channel/FIRST_CUT.md",
+     "words": "a new overlay or picture at least every ~4 s"
+    },
+    {
+     "page": "channel/STRUCTURE.md",
+     "words": "something new on screen every 2-4 seconds"
+    }
+   ],
+   "band": [15, null],
+   "limit": null,
+   "v7": 15.4
+  },
+  "card_words_median": {
+   "kind": "proposal",
+   "line": "v7.52",
+   "what": "Words on a card (middle)",
+   "band": [3, 6],
+   "limit": [2, 8],
+   "near": "no number for a card on a picture; it must fit its box and be readable aloud",
+   "v7": 5.0,
+   "rule": []
+  },
+  "card_words_max": {
+   "kind": "proposal",
+   "line": "v7.52",
+   "what": "Most words on a card",
+   "band": [null, 10],
+   "limit": [null, 14],
+   "near": "no number for a card on a picture",
+   "v7": 10,
+   "rule": []
+  },
+  "headline_words_median": {
+   "kind": "proposal",
+   "line": "v7.51",
+   "what": "Words in a headline (middle)",
+   "band": [3, 5],
+   "limit": [2, 7],
+   "near": "no number is set",
+   "v7": 4,
+   "rule": []
+  },
+  "quote_cards": {
+   "kind": "rule",
+   "line": "v7.43",
+   "what": "Quote pictures",
+   "says": "6: each spoken quote is also on screen",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "Short quotes, spoken and on screen"
+    },
+    {
+     "page": "channel/STORY_STANDARD.md",
+     "words": "The lead's own words, spoken and on screen"
+    }
+   ],
+   "band": [6, null],
+   "limit": [6, null],
+   "v7": 17
+  },
+  "quote_words_max": {
+   "kind": "proposal",
+   "line": "v7.43",
+   "what": "Most words in one quote picture",
+   "band": [null, 14],
+   "limit": [null, 20],
+   "near": "\"short\" and \"split long quotes\" (SCRIPT_FLAWS, the overlay held too long) give no number; open question quote-limit",
+   "v7": 12,
+   "rule": []
+  },
+  "founder_quotes_without_date_and_place": {
+   "kind": "rule",
+   "line": "v7.43",
+   "what": "Founder quote pictures without date and setting",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/STORY_STANDARD.md",
+     "words": "Name, setting and date under them"
+    },
+    {
+     "page": "channel/RULES.md",
+     "words": "each with its date and setting"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 1
+  },
+  "quotes_with_name_date_place_pct": {
+   "kind": "covered",
+   "line": "v7.43",
+   "what": "Quote pictures of any speaker with name, date and setting, %",
+   "says": "asked for the lead person",
+   "rule": [
+    {
+     "page": "channel/STORY_STANDARD.md",
+     "words": "Name, setting and date under them"
+    }
+   ],
+   "judged_by": "founder_quotes_without_date_and_place",
+   "v7": 58.8
+  },
+  "figure_scenes_without_a_source": {
+   "kind": "rule",
+   "line": "v7.55",
+   "what": "Scenes that show a figure and no source line",
+   "says": "none allowed",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "A small source line on screen for every chart and figure"
+    }
+   ],
+   "band": [null, 0],
+   "limit": [null, 0],
+   "v7": 0
+  },
+  "scenes_with_a_source_pct": {
+   "kind": "covered",
+   "line": "v7.55",
+   "what": "Scenes with a source line, %",
+   "says": "asked for every chart and figure",
+   "rule": [
+    {
+     "page": "channel/RULES.md",
+     "words": "A small source line on screen for every chart and figure"
+    }
+   ],
+   "judged_by": "figure_scenes_without_a_source",
+   "v7": 97.6
+  },
+  "end_tail_s": {
+   "kind": "rule",
+   "line": "v7.1",
+   "what": "Silent last picture, seconds",
+   "says": "8 (YouTube allows 5 to 20; 15 to 20 is proposed, not in force)",
+   "rule": [
+    {
+     "page": "channel/PILOT_LESSONS.md",
+     "words": "last picture holds about 8 s more"
+    },
+    {
+     "page": "channel/GROWTH.md",
+     "words": "15-20 seconds"
+    }
+   ],
+   "band": [8, 20],
+   "limit": [5, 20],
+   "v7": 8.0
   },
   "thumbnail_words": {
-   "what": "Words on thumbnail A",
+   "kind": "rule",
    "line": "v7.82",
-   "v7": 3,
-   "basis": "RULE, PACKAGING section 2",
+   "what": "Words on thumbnail A",
+   "says": "2 to 4",
+   "rule": [
+    {
+     "page": "channel/PACKAGING.md",
+     "words": "2-4 words, and"
+    }
+   ],
    "band": [2, 4],
-   "limit": [2, 4]
+   "limit": [2, 4],
+   "v7": 3
   },
   "thumbnail_b_words": {
-   "what": "Words on thumbnail B",
+   "kind": "rule",
    "line": "v7.82",
-   "v7": 3,
-   "basis": "RULE, PACKAGING section 2",
+   "what": "Words on thumbnail B",
+   "says": "2 to 4",
+   "rule": [
+    {
+     "page": "channel/PACKAGING.md",
+     "words": "2-4 words, and"
+    }
+   ],
    "band": [2, 4],
-   "limit": [2, 4]
+   "limit": [2, 4],
+   "v7": 3
   },
   "title_characters": {
-   "what": "Characters in title A",
+   "kind": "rule",
    "line": "v7.84",
-   "v7": 30,
-   "basis": "RULE, PACKAGING (about 60 show in search; 100 at most)",
+   "what": "Characters in title A",
+   "says": "about 60 show in search; 100 at most",
+   "rule": [
+    {
+     "page": "channel/PACKAGING.md",
+     "words": "up to 100 characters"
+    }
+   ],
    "band": [null, 60],
-   "limit": [null, 100]
+   "limit": [null, 100],
+   "v7": 30
   },
   "title_b_characters": {
-   "what": "Characters in title B",
+   "kind": "rule",
    "line": "v7.84",
-   "v7": 39,
-   "basis": "RULE, PACKAGING (about 60 show in search; 100 at most)",
+   "what": "Characters in title B",
+   "says": "about 60 show in search; 100 at most",
+   "rule": [
+    {
+     "page": "channel/PACKAGING.md",
+     "words": "up to 100 characters"
+    }
+   ],
    "band": [null, 60],
-   "limit": [null, 100]
+   "limit": [null, 100],
+   "v7": 39
   }
  }
 }

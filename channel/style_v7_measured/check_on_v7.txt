@@ -1,61 +1,63 @@
-STYLE v7 (a report, not a gate; PROPOSAL bands are ours, not in force, awaiting Albert): 2026-12-17-spacex-filings-story, holds from the built pages
-WARN         Length of the film, minutes: 17.43 | v7 17.43 | 11 to 17: RULE, channel/CONTENT_GUIDE.md section 5 (11 to 17; whose number is an open question to Albert, video-length-range) | STYLE_V7.md v7.1
-PASS         Changes a minute on the film (after the hook): 31.2 | v7 31.2 | 30 or more: RULE, RULES R1, Albert 20 Dec 2026 | STYLE_V7.md v7.35
-PASS         Longest still stretch outside what one picture (6 s) or a building chart (12 s) may stand, seconds: 5.0 | v7 5.0 | 5 or fewer: RULE, channel/RULES.md:29, :205 and :206 (5 s; Albert 20 and 28 Dec 2026) | STYLE_V7.md v7.35
-PASS         Pictures with a number card up under about 2.5 s: 0 | v7 0 | 0 or fewer: RULE, channel/RULES.md:26-27 | STYLE_V7.md v7.59
-FAIL         Number cards themselves up under about 2.5 s: 21 | v7 21 | 0 or fewer: RULE, channel/SCRIPT_FLAWS.md:152, qc-inspector card | STYLE_V7.md v7.59
-FAIL         Passages with an office or boardroom: 3 | v7 3 | 2 or fewer: RULE, imagery_targets.json r19 v5; he accepted 3 for SpaceX v7 only | STYLE_V7.md v7.27
-FAIL         Founder quote pictures without date and setting: 1 | v7 1 | 0 or fewer: RULE, STORY_STANDARD 6 | STYLE_V7.md v7.43
-PASS         Spoken words: 2804 | v7 2804 | 2300 to 3100: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.2
-PASS         Words a minute, pauses included: 162.1 | v7 162.1 | 150 to 172: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.2
-PASS         Words in the hook: 99 | v7 99 | 80 to 130: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.3
-PASS         Chapters: 7 | v7 7 | 6 to 8: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.4
-PASS         Words in a chapter (middle): 320 | v7 320 | 240 to 400: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.4
-PASS         Words in the longest chapter: 443 | v7 443 | 480 or fewer: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.4
-PASS         Words in a sentence (middle): 14.0 | v7 14.0 | 10 to 17: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.5
-PASS         Paragraphs with a spoken quote: 12 | v7 12 | 6 or more: RULE, story_check.py (it counts the lead person only) | STYLE_V7.md v7.6
-PASS         Words before the first quote: 238 | v7 238 | 320 or fewer: RULE, story_check.py | STYLE_V7.md v7.6
-PASS         Sentences with a figure, %: 34.0 | v7 34.0 | 20 to 42: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.9
-PASS         Most figures in one sentence: 4 | v7 4 | 4 or fewer: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.9
-PASS         Pictures a minute: 15.4 | v7 15.4 | 13 to 18: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.20
-PASS         Pictures a paragraph: 4.3 | v7 4.3 | 3 or more: RULE, imagery_targets.json scene_video, Albert 28 Dec 2026 | STYLE_V7.md v7.20
-PASS         Scenes (new headlines) a minute: 7.1 | v7 7.1 | 5.5 to 9: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.21
-PASS         Seconds one headline stays (middle): 8.1 | v7 8.1 | 6 to 11: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.21
-PASS         Pictures under one headline: 2.2 | v7 2.2 | 1.5 to 3: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.21
-PASS         Pictures used twice: 0 | v7 0 | 0: RULE, RULES R18a | STYLE_V7.md v7.22
-PASS         Pictures a minute in the first 45 s: 20.0 | v7 20.0 | 18 to 28: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.70
-PASS         Full-screen graphics, % of pictures: 22.5 | v7 22.5 | 15 to 30: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.28
-PASS         Kinds of graphic: 8 | v7 8 | 6 or more: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.28
-PASS         Made pictures, %: 71.9 | v7 71.9 | 60 to 85: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.24
-PASS         Real photographs, %: 25.1 | v7 25.1 | 10 to 40: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.24
-PASS         Painted portraits: 8 | v7 8 | 5 to 10: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.41
-PASS         Pictures with no text: 0 | v7 0 | 0: RULE, SCRIPT_FLAWS P30 | STYLE_V7.md v7.50
-PASS         Scenes with no headline: 0 | v7 0 | 0: RULE, scene_check.py | STYLE_V7.md v7.51
-PASS         Words on a card (middle): 5.0 | v7 5.0 | 3 to 6: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.52
-PASS         Most words on a card: 10 | v7 10 | 10 or fewer: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.52
-PASS         Cards a minute: 15.4 | v7 15.4 | 13 to 18: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.52
-PASS         Words in a headline (middle): 4 | v7 4 | 3 to 5: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.51
-PASS         Quote pictures: 17 | v7 17 | 10 to 30: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.43
-PASS         Most words in one quote picture: 12 | v7 12 | 14 or fewer: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.43
-PASS         Quote pictures with name, date and setting, %: 58.8 | v7 58.8 | 55 or more: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.43
-PASS         Scenes with a source line, %: 97.6 | v7 97.6 | 95 or more: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.55
-PASS         Pictures with a shot label, %: 100.0 | v7 100.0 | 100 or more: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         Wide shots, %: 41.6 | v7 41.6 | 30 to 50: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         Medium shots, %: 37.8 | v7 37.8 | 28 to 48: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         Close shots, %: 20.6 | v7 20.6 | 13 to 35: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         Outside, %: 59.2 | v7 59.2 | 45 to 70: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         From the air, %: 16.9 | v7 16.9 | 8 to 25: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         Warm light, %: 51.7 | v7 51.7 | 38 to 65: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.26
-PASS         Silent last picture, seconds: 8.0 | v7 8.0 | 5 to 20: RULE, scene_check.py (5 s or more) | STYLE_V7.md v7.1
-PASS         Hold of a picture (middle), seconds: 3.5 | v7 3.5 | 3 to 4.2: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.31
-PASS         Shortest hold, seconds: 2.5 | v7 2.5 | 2.5 or more: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.31
-PASS         Longest hold of a photograph, seconds: 5.9 | v7 5.9 | 6 or fewer: RULE, imagery_targets.json scene_video, Albert 28 Dec 2026 | STYLE_V7.md v7.31
-PASS         Hold of a graphic (middle), seconds: 4.8 | v7 4.8 | 4 to 7: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.31
-PASS         Longest hold of a graphic, seconds: 10.7 | v7 10.7 | 12 or fewer: RULE, imagery_targets.json scene_video, Albert 28 Dec 2026 | STYLE_V7.md v7.31
-PASS         Hard cuts after the first picture: 2 | v7 2 | 3 or fewer: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.32
-PASS         Cross-dissolves, % of joins: 55.8 | v7 55.8 | 45 to 75: PROPOSAL, NOT IN FORCE, awaiting Albert | STYLE_V7.md v7.32
-PASS         Words on thumbnail A: 3 | v7 3 | 2 to 4: RULE, PACKAGING section 2 | STYLE_V7.md v7.82
-PASS         Words on thumbnail B: 3 | v7 3 | 2 to 4: RULE, PACKAGING section 2 | STYLE_V7.md v7.82
-PASS         Characters in title A: 30 | v7 30 | 60 or fewer: RULE, PACKAGING (about 60 show in search; 100 at most) | STYLE_V7.md v7.84
-PASS         Characters in title B: 39 | v7 39 | 60 or fewer: RULE, PACKAGING (about 60 show in search; 100 at most) | STYLE_V7.md v7.84
-STYLE v7: 55 PASS, 1 WARN, 3 FAIL, 0 NOT MEASURED
+STYLE v7 (a report, not a gate; it stops nothing): 2026-12-17-spacex-filings-story, times from the built pages
+Existing rules, in force:
+FAIL         Length of the film, minutes: 17.43 | rule: 12 to 16 (his saved decision of 12 Dec 2026); other pages say 11 to 17; open question to him (channel/CHECKLIST.md:103, channel/CONTENT_GUIDE.md:128) | v7 17.43 | STYLE_V7.md v7.1
+WARN         Words a minute, pauses included: 162.1 | rule: about 150 (we read "about" as within 10) (channel/STRUCTURE.md:11, channel/BENCHMARK.md:34) | v7 162.1 | STYLE_V7.md v7.2
+FAIL         Length of the hook, seconds: 37.6 | rule: 30 (channel/STRUCTURE.md:15, channel/RULES.md:31) | v7 37.6 | STYLE_V7.md v7.3
+WARN         Chapters: 7 | rule: three (a starting point, not a proven formula, says the same page) (channel/STRUCTURE.md:18, channel/blueprints/1-company-stories.md:60) | v7 7 | STYLE_V7.md v7.4
+WARN         Length of a chapter (middle), minutes: 2.0 | rule: about 3 (we read "about" as within half a minute) (channel/STRUCTURE.md:18) | v7 2.0 | STYLE_V7.md v7.4
+PASS         Sentences of 8 to 25 words, %: 79.9 | rule: most (channel/SCRIPT_FLAWS.md:24) | v7 79.9 | STYLE_V7.md v7.5
+WARN         Spoken amounts in a chapter (middle): 4 | rule: three (our count takes sums, shares and sizes, not dates) (channel/AGENT_STANDARDS.md:27, channel/SCRIPT_FLAWS.md:39) | v7 4 | STYLE_V7.md v7.9
+PASS         Paragraphs with a spoken quote: 12 | rule: 6 of the lead person (this count takes every speaker; the story check counts the lead alone) (channel/RULES.md:276, channel/STORY_STANDARD.md:36) | v7 12 | STYLE_V7.md v7.6
+PASS         Words before the first quote: 238 | rule: 320 (channel/RULES.md:276, channel/STORY_STANDARD.md:37) | v7 238 | STYLE_V7.md v7.6
+PASS         Pictures a minute: 15.4 | rule: 15 beats in the plan (every picture is a beat) (channel/RULES.md:14) | v7 15.4 | STYLE_V7.md v7.20
+PASS         Pictures a paragraph: 4.3 | rule: 3 on average (channel/RULES.md:205) | v7 4.3 | STYLE_V7.md v7.20
+PASS         Length of a scene (middle), seconds: 8.1 | rule: 5 to 9 (channel/RULES.md:9) | v7 8.1 | STYLE_V7.md v7.21
+FAIL         Scenes longer than 9 s: 41 | rule: none allowed (channel/RULES.md:9) | v7 41 | STYLE_V7.md v7.21
+FAIL         Scenes shorter than 5 s: 10 | rule: none allowed (channel/RULES.md:9) | v7 10 | STYLE_V7.md v7.21
+PASS         Pictures a scene (average): 2.2 | rule: 2 or 3 (channel/RULES.md:9, channel/SCRIPT_FLAWS.md:155) | v7 2.2 | STYLE_V7.md v7.21
+FAIL         Scenes with fewer than 2 or more than 3 pictures: 19 | rule: none allowed (channel/RULES.md:9) | v7 19 | STYLE_V7.md v7.21
+PASS         Pictures used twice: 0 | rule: none allowed (channel/RULES.md:196, channel/SCRIPT_FLAWS.md:153) | v7 0 | STYLE_V7.md v7.22
+PASS         Visible changes a minute in the first 45 s, on the film: 32.0 | rule: 25 (channel/RULES.md:21) | v7 32.0 | STYLE_V7.md v7.70
+PASS         Longest still stretch in the first 45 s, seconds: 4.0 | rule: 4 (channel/RULES.md:21) | v7 4.0 | STYLE_V7.md v7.35
+PASS         Visible changes a minute after the hook, on the film: 31.2 | rule: 30 (channel/RULES.md:29) | v7 31.2 | STYLE_V7.md v7.35
+PASS         Longest still stretch after the hook, seconds: 5.0 | rule: 5; a stretch inside one picture up to 6, inside a chart still building up to 12 (channel/RULES.md:29, channel/RULES.md:205, channel/RULES.md:206) | v7 5.0 | STYLE_V7.md v7.35
+PASS         Hold of a picture (middle), seconds: 3.5 | rule: about 3 to 4 (channel/RULES.md:9, channel/RULES.md:224) | v7 3.5 | STYLE_V7.md v7.31
+PASS         Hold of a picture (average), seconds: 3.89 | rule: 4 or less (channel/RULES.md:10) | v7 3.89 | STYLE_V7.md v7.31
+PASS         Shortest hold, seconds: 2.5 | rule: 2.5 (a later line narrows it to pictures with a number) (channel/RULES.md:223, channel/RULES.md:224) | v7 2.5 | STYLE_V7.md v7.31
+PASS         Longest hold of a photograph, seconds: 5.9 | rule: 6 (channel/RULES.md:205) | v7 5.9 | STYLE_V7.md v7.31
+PASS         Longest hold of a graphic, seconds: 10.7 | rule: 12, with a new part every 6 (channel/RULES.md:205) | v7 10.7 | STYLE_V7.md v7.31
+PASS         Pictures with a figure up under about 2.5 s: 0 | rule: none allowed (channel/RULES.md:27) | v7 0 | STYLE_V7.md v7.59
+FAIL         Cards with a figure up under about 2.5 s: 22 | rule: none allowed (channel/SCRIPT_FLAWS.md:152) | v7 22 | STYLE_V7.md v7.59
+FAIL         Ways of showing numbers, as labelled in the plan: 3 | rule: 6 (channel/SCRIPT_FLAWS.md:153, channel/RULES.md:231) | v7 3 | STYLE_V7.md v7.28
+FAIL         Passages with an office or boardroom: 3 | rule: 2 (channel/RULES.md:231) | v7 3 | STYLE_V7.md v7.27
+PASS         Pictures with a shot label, %: 100.0 | rule: all (advice only for scene films) (channel/RULES.md:229) | v7 100.0 | STYLE_V7.md v7.26
+PASS         Hard cuts a minute: 0.1 | rule: a rare accent; the film check warns above 6 (channel/RULES.md:9, pipeline/qa/scene_check.py:24) | v7 0.1 | STYLE_V7.md v7.32
+PASS         Pictures with no text: 0 | rule: none allowed (channel/RULES.md:9, channel/SCRIPT_FLAWS.md:155) | v7 0 | STYLE_V7.md v7.50
+PASS         Scenes with no headline: 0 | rule: none allowed (channel/RULES.md:9) | v7 0 | STYLE_V7.md v7.51
+PASS         Text cards a minute: 15.4 | rule: something new at least every 4 s, so 15 (channel/FIRST_CUT.md:40, channel/STRUCTURE.md:27) | v7 15.4 | STYLE_V7.md v7.52
+PASS         Quote pictures: 17 | rule: 6: each spoken quote is also on screen (channel/RULES.md:272, channel/STORY_STANDARD.md:15) | v7 17 | STYLE_V7.md v7.43
+FAIL         Founder quote pictures without date and setting: 1 | rule: none allowed (channel/STORY_STANDARD.md:24, channel/RULES.md:272) | v7 1 | STYLE_V7.md v7.43
+PASS         Scenes that show a figure and no source line: 0 | rule: none allowed (channel/RULES.md:41) | v7 0 | STYLE_V7.md v7.55
+PASS         Silent last picture, seconds: 8.0 | rule: 8 (YouTube allows 5 to 20; 15 to 20 is proposed, not in force) (channel/PILOT_LESSONS.md:310, channel/GROWTH.md:62) | v7 8.0 | STYLE_V7.md v7.1
+PASS         Words on thumbnail A: 3 | rule: 2 to 4 (channel/PACKAGING.md:47) | v7 3 | STYLE_V7.md v7.82
+PASS         Words on thumbnail B: 3 | rule: 2 to 4 (channel/PACKAGING.md:47) | v7 3 | STYLE_V7.md v7.82
+PASS         Characters in title A: 30 | rule: about 60 show in search; 100 at most (channel/PACKAGING.md:15) | v7 30 | STYLE_V7.md v7.84
+PASS         Characters in title B: 39 | rule: about 60 show in search; 100 at most (channel/PACKAGING.md:15) | v7 39 | STYLE_V7.md v7.84
+No rule found; our bands, PROPOSALS, NOT IN FORCE, awaiting Albert:
+PASS         Most figures in one sentence: 4 | band: 4 or fewer | v7 4 | STYLE_V7.md v7.9
+PASS         Kinds of graphic: 8 | band: 6 or more | v7 8 | STYLE_V7.md v7.28
+PASS         Made pictures, %: 71.9 | band: 60 to 85 | v7 71.9 | STYLE_V7.md v7.24
+PASS         Real photographs, %: 25.1 | band: 10 to 40 | v7 25.1 | STYLE_V7.md v7.24
+PASS         Painted portraits: 8 | band: 5 to 10 | v7 8 | STYLE_V7.md v7.41
+PASS         Wide shots, %: 41.6 | band: 30 to 50 | v7 41.6 | STYLE_V7.md v7.26
+PASS         Medium shots, %: 37.8 | band: 28 to 48 | v7 37.8 | STYLE_V7.md v7.26
+PASS         Close shots, %: 20.6 | band: 13 to 35 | v7 20.6 | STYLE_V7.md v7.26
+PASS         Outside, %: 59.2 | band: 45 to 70 | v7 59.2 | STYLE_V7.md v7.26
+PASS         From the air, %: 16.9 | band: 8 to 25 | v7 16.9 | STYLE_V7.md v7.26
+PASS         Warm light, %: 51.7 | band: 38 to 65 | v7 51.7 | STYLE_V7.md v7.26
+PASS         Cross-dissolves, % of joins: 55.8 | band: 45 to 75 | v7 55.8 | STYLE_V7.md v7.32
+PASS         Words on a card (middle): 5.0 | band: 3 to 6 | v7 5.0 | STYLE_V7.md v7.52
+PASS         Most words on a card: 10 | band: 10 or fewer | v7 10 | STYLE_V7.md v7.52
+PASS         Words in a headline (middle): 4 | band: 3 to 5 | v7 4 | STYLE_V7.md v7.51
+PASS         Most words in one quote picture: 12 | band: 14 or fewer | v7 12 | STYLE_V7.md v7.43
+STYLE v7: rules 30 PASS, 4 WARN, 9 FAIL, 0 NOT MEASURED; proposals 16 PASS, 0 WARN, 0 FAIL, 0 NOT MEASURED

@@ -9,6 +9,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 
 **How to read it.** Each line has a number, what v7 does, the file it was measured from, and what it rests on.
 - What v7 does rests on "V7 is great" as a whole. "Albert" with a quote = he also spoke of that very thing. "Ours" = he did not name it: the number, the wording or the choice is our reading of the film.
+- **Is there a rule for a number? `channel/STYLE_V7_RULES.md`** has one row for every number here that the check measures: the rule that covers it with page and line, its value, and whether v7 meets it. A rule always judges; our bands stand only where there is none.
 - Anything beyond what v7 does is marked PROPOSAL, NOT IN FORCE, awaiting Albert. All of them stand together at the end, under "Albert decides".
 - He watched v7 all the way through: asked that and for any notes, he said "yes, no notes" (31 Dec 2026 02:56 ET; `memory/DECISIONS.md` on branch `video/spacex-v7-prep`). A later note of his wins over this page.
 
@@ -17,7 +18,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 |---|---|---|---|
 | v7.1 | 17:25 long: 17:17 of voice and 8 s of silent last picture | audits/2026-12-30_final_check_v7.md, SCENES.yaml `end` | ours |
 | v7.2 | 2,804 words; 162 a minute over the whole film, pauses included | voice/lines.json | ours |
-| v7.3 | Hook: 99 words, 37.5 s, 4 paragraphs: the big number, what it exceeds, the first failure, the question | voice/lines.json, hook_mix.wav | ours |
+| v7.3 | Hook: 99 words, 37.6 s, 4 paragraphs: the big number, what it exceeds, the first failure, the question | voice/lines.json, hook_mix.wav | ours |
 | v7.4 | Promise (2 paragraphs), 7 chapters, Payoff, Close. A chapter is 320 words and 119 s in the middle; shortest 246 words and 91 s, longest 443 words and 163 s | voice/lines.json, metadata.json chapters | ours |
 | v7.5 | 62 paragraphs, 42 words in the middle, longest 146. Sentences: 14 words in the middle | voice/lines.json | ours |
 | v7.6 | Real quotes in 12 paragraphs, 10 of them with the founder's own words; the first at word 238 (1:28). 14 quotes by chapter: 5, 3, 1, 1, 0, 3, 1 | voice/lines.json | Albert, 29 Dec: "the story telling approach made all the difference and so did the quotes"; the counts are ours |
@@ -31,7 +32,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 | Line | What v7 does | Measured from | Rests on |
 |---|---|---|---|
 | v7.20 | 267 pictures: 15.4 a minute, 4.3 a paragraph | SCENES.yaml | Albert, 28 Dec 19:52: yes to at least 3 a paragraph; the count is ours |
-| v7.21 | 123 scenes: 7.1 a minute, 8.1 s each in the middle, 2.2 pictures a scene. One scene = one thought = one headline | SCENES.yaml | ours |
+| v7.21 | 123 scenes: 7.1 a minute, 8.1 s each in the middle, 2.2 pictures a scene. One scene = one thought = one headline. The rule is 5 to 9 s and 2 or 3 pictures (`RULES.md` line 9); 41 scenes run longer | SCENES.yaml | ours |
 | v7.22 | No picture is used twice | SCENES.yaml | Albert, 27 Dec: "completely use of different images as unique" |
 | v7.23 | Each picture shows the thing the words name at that moment, and is cut on those words | SCENES.yaml `from_words` | Albert, 28 Dec: "they need to have links to whats being said" |
 | v7.24 | 72% made pictures, 25% real NASA photographs, 8 painted portraits (3%) | SCENES.yaml `credit` | ours |
@@ -69,7 +70,7 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 | v7.56 | No label on made pictures. One line at the end: "Most pictures in this video are illustrations made with AI." | SCENES.yaml `end` | Albert, 28 Dec 23:23: "I think we can just have one at the end" |
 | v7.57 | A chapter opens with its name in small yellow letters above the first headline, as the picture fades up | page2.html `kick` | ours |
 | v7.58 | Headlines, figures and quotes in Anton; everything else in Inter, both from our own font files | page2.html | ours |
-| v7.59 | A card arrives on its word and leaves with its picture. Half the cards are up for only 1.6 s. Of the 30 cards with a figure, 21 are up for under 2.5 s, the shortest 1.6 s; every picture that carries one holds 2.5 s or more | built pages, numbers_film.json | ours |
+| v7.59 | A card arrives on its word and leaves with its picture. Half the cards are up for only 1.6 s. Of the 31 cards with a figure (typed as one, or holding money, a share or a size), 22 are up for under 2.5 s, the shortest 1.6 s; every picture that carries one holds 2.5 s or more | built pages, numbers_film.json | ours |
 
 ## Voice
 | Line | What v7 does | Measured from | Rests on |
@@ -114,9 +115,16 @@ Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py
 These are facts about the film: the misses in look, voice and length that our saved checks and measurements show, not a fresh audit of every rule. Two saved FAILs are left out because they measured nothing: whether archive pictures stand at the right words, and the notes against the screen (it reads the old plan format). None of them becomes the standard: each rule stays in force for the next video.
 | Where in v7 | Measured | The rule it misses |
 |---|---|---|
-| 21 of the 30 cards with a figure, first at 0:04 (p00.1), 5:47 (p24.1) and 6:22 (p26.1) | the card is up for 1.6 to under 2.5 s; its picture holds 2.5 s or more | `SCRIPT_FLAWS.md` line 152 lists any card with a number under about 2.5 s as a finding; `RULES.md` lines 26 and 27 ask it of the picture, which v7 meets |
+| 41 of the 123 scenes, the longest 14.6 s (3:53, p17.1); 10 more scenes | over 9 s; under 5 s | `RULES.md` line 9: a scene of 5 to 9 s. The middle scene, 8.1 s, meets it |
+| 19 of the 123 scenes | 17 have one picture, 2 have four | `RULES.md` line 9: 2 or 3 pictures a scene |
+| 22 of the 31 cards with a figure, first at 0:04 (p00.1), 5:47 (p24.1) and 6:22 (p26.1) | the card is up for 1.6 to under 2.5 s; its picture holds 2.5 s or more | `SCRIPT_FLAWS.md` line 152: a card with a number under about 2.5 s is a finding. `RULES.md` lines 26 and 27 ask it of the picture, which v7 meets |
+| 0:00 to 0:38 | the hook lasts 37.6 s | `STRUCTURE.md` line 15 and `RULES.md` line 31: 30 s |
+| The whole voice | 162 words a minute | `STRUCTURE.md` line 11 and `BENCHMARK.md` line 34: about 150 |
+| The chapters | 7, of 2.0 minutes in the middle | `STRUCTURE.md` line 18: three, about 3 minutes each (a starting point, says that page) |
+| The chapters | 4 spoken amounts in the middle one, by our count | `AGENT_STANDARDS.md` line 27: three spoken figures a chapter |
+| Each chapter start | fades through dark; the chapter name stands over the first headline | `SCRIPT_FLAWS.md` line 146: a clean cut, the title alone. `RULES.md` line 9, later, asks for soft joins |
 | 0:30, scene p03.1 | the question is spoken from 0:30.2 to 0:36.6 | `RULES.md` R2: said out loud by 0:30 |
-| 17:25 | 17.4 minutes | `CONTENT_GUIDE.md` section 5: 11 to 17 (whether 12 to 16 or 11 to 17 is already asked) |
+| 17:25 | 17.4 minutes | `CHECKLIST.md` line 103: 12 to 16; `CONTENT_GUIDE.md` line 128: 11 to 17 (which one is already asked). v7 misses both |
 | p12, p17, p54 | 3 office passages | `imagery_targets.json`: at most 2. He accepted it for this film only (30 Dec 2026 03:23 ET) |
 | 13:51, scene p49.4, picture 2 | a founder quote with no date or setting, on a portrait | `STORY_STANDARD.md`, point 6, which says not to copy its earlier version (p49) |
 | 0:16, scene p01.1 | the map stands whole for 2.43 s | `chart_complete.py`: 2.5 s for a picture with a number |
@@ -132,8 +140,9 @@ Sources: the check outputs saved for v7 on 30 Dec 2026 and `style_v7_measured/`.
 Everything here is a PROPOSAL, NOT IN FORCE. Until he answers, the last column holds.
 | Question | Options | What v7 did | Until he answers |
 |---|---|---|---|
-| 1. The bands in `channel/style_v7.json` marked PROPOSAL. No rule sets them today | a) keep them as a report only; b) a WARN to answer at the pictures stage; c) no bands, only v7's numbers beside ours | inside all of them, because they were drawn around it | a report only |
-| 2. How long a text card stays. Today: about 2.5 s for a number (`RULES.md` lines 26 and 27, `SCRIPT_FLAWS.md` line 152); no rule for other cards | a) keep 2.5 s for numbers, other cards as in v7; b) 2.5 s for numbers and 2 s or more for every other card; c) all as in v7 | 21 of 30 number cards under 2.5 s; half of all cards up for 1.6 s | a |
+| 1. Our own bands in `channel/style_v7.json`. They stand only where the full read found no rule: 16 of the 87 rows of `channel/STYLE_V7_RULES.md` (picture mix, framing, words on a card or headline) | a) keep them as a report only; b) a WARN to answer at the pictures stage; c) no bands, only v7's numbers beside ours | inside all of them, because they were drawn around it | a report only |
+| 2. How long a text card stays. Today: about 2.5 s for a number (`RULES.md` lines 26 and 27, `SCRIPT_FLAWS.md` line 152); no rule for other cards | a) keep 2.5 s for numbers, other cards as in v7; b) 2.5 s for numbers and 2 s or more for every other card; c) all as in v7 | 22 of 31 number cards under 2.5 s; half of all cards up for 1.6 s | a |
 | 3. Founder quotes in a company story. Today: at least 6 paragraphs, one in the first 320 words, no 900 words without (`RULES.md` line 276, `STORY_STANDARD.md`) | a) keep 6; b) 10; c) 6, with 10 as an aim | 10 paragraphs, 11 quote pictures | a |
-| 4. How long the screen may stand still. Today, for scene films: 5 s, 6 s on one picture, 12 s on a chart still building (`RULES.md` lines 29, 205, 206) | a) keep that; b) 5 s for everything | meets a; would miss b 27 times | a |
-| 5. How a new real person is shown. Today: drawn in our ink style (`RULES.md` line 62, `POLICY.md` line 192), but `POLICY.md` line 225 says painted portraits only. His recorded yes covers Musk and Shotwell in SpaceX, and Amodei on the Anthropic thumbnail | a) a painted portrait for everyone, the first of each new person shown to him; b) painted only for people he has approved, ink drawing for the rest | 8 paintings of two people he approved | b |
+| 4. How long the screen may stand still. Today: 4 s in the opening (`RULES.md` lines 20 and 21). After it 5 s; in films made from a scene file, 6 s on one picture and 12 s on a chart while it is drawn, with a new part every 6 s (`RULES.md` lines 29, 205, 206) | a) keep that; b) 5 s for everything after the opening, which stays at 4 | meets a; would miss b 26 times | a |
+| 5. How a new real person is shown. Today: drawn in our ink style, or not shown (a name card, a quote card or a document instead) (`RULES.md` lines 62 and 63, `POLICY.md` line 192), but `POLICY.md` line 225 says painted portraits only. His recorded yes covers Musk and Shotwell in SpaceX, and Amodei on the Anthropic thumbnail | a) a painted portrait for everyone, the first of each new person shown to him; b) painted only for people he has approved, ink drawing or a card for the rest | 8 paintings of two people he approved | b |
+| 6. The rules v7 misses, in the table above | for each: a) keep the rule; b) set it to what v7 did | misses 13 of the 43 rules the check can judge | a, for every one |

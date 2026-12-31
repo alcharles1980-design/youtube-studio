@@ -26,6 +26,9 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 - [ ] RULE v7.7 -> the money story hangs on the founder; STORY_STANDARD point 4 (no check)
 - [ ] RULE v7.6 -> 6 founder-quote paragraphs, the first within 320 words; STORY_STANDARD (story_check)
 - [ ] RULE v7.10 -> each chapter opens with a bridge; SCRIPT_FLAWS M19 (no check)
+- [ ] RULE v7.3 -> the hook fits in 30 seconds; STRUCTURE spine. v7 took 37.6 (style_v7_check)
+- [ ] RULE v7.4 -> three chapters of about 3 minutes, a starting point; STRUCTURE spine. v7 has 7 of 2 minutes (style_v7_check)
+- [ ] RULE v7.9 -> three spoken figures a chapter; AGENT_STANDARDS story row. v7 has about 4 (style_v7_check)
 - FACT v7.3 -> v7 measured: hook of 99 words: the figure, what it exceeds, the first failure, the question (style_v7_check)
 - FACT v7.4 -> v7 measured: promise, 7 chapters of 320 words in the middle, payoff, close (style_v7_check)
 - FACT v7.6 -> v7 measured: quotes by chapter 5, 3, 1, 1, 0, 3, 1 (no check)
@@ -34,6 +37,9 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 ### scriptwriter at script
 - [ ] RULE v7.8 -> say who, when and where around each quote; STORY_STANDARD point 2 (no check)
 - [ ] RULE v7.9 -> each figure is followed by what it means; RULES R16 (no check)
+- [ ] RULE v7.2 -> about 150 words a minute; STRUCTURE spine, BENCHMARK numbers table. v7 has 162 (style_v7_check)
+- [ ] RULE v7.1 -> 12 to 16 minutes, or the blueprint's range; CHECKLIST Body. v7 runs 17.4 (style_v7_check)
+- [ ] RULE v7.5 -> most sentences 8 to 25 words; SCRIPT_FLAWS F14 (style_v7_check)
 - FACT v7.2 -> v7 measured: 2,804 words, 162 a minute (style_v7_check)
 - FACT v7.3 -> v7 measured: 99 words in the hook (style_v7_check)
 - FACT v7.9 -> v7 measured: a figure in 34% of sentences, 4 in one sentence at most (style_v7_check)
@@ -41,6 +47,8 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 - FACT v7.11 -> v7 measured: the payoff answers the hook payer by payer; the close asks one question (no check)
 
 ### art-director at pictures
+- [ ] RULE v7.21 -> scenes of 5 to 9 s, 2 or 3 pictures each; RULES R1. v7: 41 of 123 run longer (style_v7_check)
+- [ ] RULE v7.28 -> 6 or more ways to show numbers; SCRIPT_FLAWS P28. v7 labels 3 (shot_kind)
 - [ ] RULE v7.22 -> no picture used twice; RULES R18a (unique_images)
 - [ ] RULE v7.27 -> no setting comes back; SCRIPT_FLAWS P28; at most 2 office passages; imagery_targets.json r19 (shot_kind)
 - [ ] RULE v7.20 -> 3 or more pictures a paragraph on average; imagery_targets.json scene_video (scene_limits)
@@ -114,7 +122,7 @@ Three kinds of line. Each points to its line in `channel/STYLE_V7.md`; the check
 - [ ] RULE v7.35 -> nothing still over 5 s, but 6 on one picture and 12 on a building chart; RULES R1, R18d (pace_check)
 - [ ] RULE v7.34 -> no broken hands or objects, no fake lettering; SCRIPT_FLAWS P1, P31 (no check)
 - FACT v7.54 -> v7 measured: cards in four places; 28 pointers to the thing named (no check)
-- [ ] RULE v7.59 -> a card with a number under about 2.5 s is a finding; SCRIPT_FLAWS P27. v7 has 21 of 30 (style_v7_check)
+- [ ] RULE v7.59 -> a card with a number under about 2.5 s is a finding; SCRIPT_FLAWS P27. v7 has 22 of 31 (style_v7_check)
 - FACT v7.59 -> v7 measured: half of all cards are up for 1.6 s (no check)
 - PROPOSAL, NOT IN FORCE, awaiting Albert: v7.59 -> every other card stays 2 s or more (no check)
 

@@ -30,7 +30,7 @@ R27 -> told through the investor or founder: `channel/STORY_STANDARD.md` (contra
 - How [Name] Would Think About $10,000 Today (principles, never picks)
 
 ## Thumbnail
-(Since 30 Dec 2026: the film's own look; how the person is shown: `channel/PACKAGING.md` section 2.) A drawn caricature of the investor with a strong emotion, plus one number or their name ("$0 to $100B",
+(Since 30 Dec 2026: the film's own look; how the person is shown: `channel/PACKAGING.md` section 2; the rest of this line is history.) A drawn caricature of the investor with a strong emotion, plus one number or their name ("$0 to $100B",
 "ROCKEFELLER"). For scams: the character with money in a bathtub, or a single word ("SCAM").
 
 ## Hook options (first 20 s; example wording, every fact checked before use)
