@@ -27,7 +27,7 @@ Settings (limits, budgets, re-check dates, start_without_asking): ops/engine.jso
 
 ONE function answers "may this video move, and what is its next step": moves(). state.py, `show`, the board, `next`, `start` and `brief` all call it;
 a video held by a STOP is never offered as work anywhere."""
-import csv, datetime, importlib.util, io, json, pathlib, re, shutil, subprocess, sys
+import csv, datetime, importlib.util, io, json, pathlib, re, shutil, subprocess, sys, shlex
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -169,14 +169,16 @@ def ledger_rows():
 def day_text(d): return f'{d.day} {MONTHS[d.month - 1].capitalize()} {d.year}'
 
 
-# (31 Dec 2026) from this day a word counts on a box only with a ledger row recorded for THAT box. Older words were sometimes written on a second box from one row.
-BOX_FROM = datetime.date(2026, 12, 20)
+# (31 Dec 2026) a yes counts on a box only with a ledger row recorded for THAT box, whatever its date: no older yes is let through. Only a "no" or "not yet"
+# older than this day, which approves nothing, is still read where it was written.
+NO_BOX_FROM = datetime.date(2026, 12, 20)
 
 
 def row_names_box(row, text):
     """True when this ledger row was recorded on the box with this text: its label (approve.py cuts it at 60 or 90 characters) is the start of the box's own."""
     import approve
-    p = approve.box_head(approve.cell(re.sub(r'[`*]', '', re.sub(r'^\s*- \[.\] ', '', text)))); h = approve.box_head(row['box'])
+    body = approve.FORM.sub('', re.sub(r'^\s*- \[.\] ', '', text)).rstrip()      # his words on the box are not part of its label (approve.record cuts it the same way)
+    p = approve.box_head(approve.cell(re.sub(r'[`*]', '', body))); h = approve.box_head(row['box'])
     return bool(h) and p.startswith(h) and len(h) >= min(55, len(p))
 
 
@@ -187,7 +189,7 @@ def ledger_row_for(video, d, yn, words, rows=None, text=''):
         if r['video'] == video and r['date'] == day_text(d) and r['yn'] == yn and _norm(r['words']) == _norm(words):
             # a yes from his topic message or the angle rule counts on the ONE box it was recorded for, never copied to another box; from BOX_FROM every word does
             own = r['source'].startswith(("Albert's topic message, ", "Albert's standing rule on angles, "))
-            if (own or (text and d >= BOX_FROM)) and not (text and row_names_box(r, text)): continue
+            if (own or (text and (yn == 'yes' or d >= NO_BOX_FROM))) and not (text and row_names_box(r, text)): continue
             return r
     return None
 
@@ -204,8 +206,31 @@ def hand_words(folder):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
         yn = YN[m.group(4)]
-        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows, line): out.append((yn, day_text(d), m.group(5).strip()))
+        if not ledger_row_for(pathlib.Path(folder).name, d, yn, m.group(5).strip(), rows, line) and not held_elsewhere(pathlib.Path(folder).name, line): out.append((yn, day_text(d), m.group(5).strip()))
     return out
+
+
+def put_right(video, line):
+    """For words on this box line that ARE in the record, but for another box: -> the sentence naming the approve.py record command that would put each right, else ''."""
+    out = ''; body = re.sub(r'^\s*- \[.\] ', '', line)
+    for m in WORD_FORM.finditer(body):
+        date = f'{m.group(1)} {m.group(2)} {m.group(3)}'; yn = YN[m.group(4)]; words = m.group(5).strip()
+        rows = [r for r in ledger_rows() if r['video'] == video and r['date'] == date and r['yn'] == yn and _norm(r['words']) == _norm(words)]
+        if not rows or any(row_names_box(r, body) for r in rows): continue
+        box = re.split(r'\s*\(?\*\*Albert \(', body)[0].strip()[:70]
+        flag = {'yes': '', 'no': ' --no', 'not-yet': ' --not-yet'}[yn]
+        out += (f'. "{words[:40]}" is recorded for another box ("{rows[0]["box"][:50]}"), not this one. Only if he said it for THIS box too: python3 scripts/approve.py record content/{video} '
+                f'--box {shlex.quote(box)} --words {shlex.quote(words)} --date "{date}" --source "<where and when he said it for this box>" --again{flag}; if not, ask him')
+    return out
+
+
+def held_elsewhere(video, line):
+    """True when this line is a ticked box of his that is left with no word of his only because words older than NO_BOX_FROM on it are recorded for another box:
+    the box's own STOP (approval-without-words, which names the command) reports it and can be listed as a question to him; the word still does not count.
+    A copy made of any newer word, or anywhere else, is "typed by hand", which nothing lists."""
+    b = re.match(r'\s*- \[[xX]\] (.*)', line)
+    old = [m for m in WORD_FORM.finditer(line) if datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1))) < NO_BOX_FROM]
+    return bool(b and old and len(old) == len(list(WORD_FORM.finditer(line))) and ALBERT.search(b.group(1)) and not albert_word(b.group(1), video) and put_right(video, line))
 
 
 def section_boxes(folder, sec):
@@ -713,7 +738,7 @@ def video_state(v):
     problems, pboxes = [], []
     for b in boxes:
         if b['albert'] and b['state'] == 'done' and not albert_word(b['text'], v.name):
-            problems.append(f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"'); pboxes.append(b['text'])
+            problems.append(f'approval ticked without Albert\'s word in the form {ALBERT_FORM}: "{b["text"][:70]}"' + put_right(v.name, b['text'])); pboxes.append(b['text'])
     out['hand_words'] = hand_words(v)
     out['behind'] = behind_work(v, opened[0]) if opened else None
     # (17 Dec 2026) the open boxes of that first open section, so an ask about any of them (e.g. the rounds decision that keeps the section's check failing) can list the STOP

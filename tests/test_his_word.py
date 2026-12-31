@@ -366,10 +366,36 @@ def test_a_stale_scorecard_is_current_accepted_only_for_a_yes_after_it_was_saved
         finally: versions.review_status, versions.verdict, engine.gate_rows = keep
 
 
-def test_every_word_on_the_repos_own_pages_still_reads():
-    """the box rule must not turn a recorded word of an older video into "typed by hand" (words before BOX_FROM were sometimes written on a second box)."""
+def test_an_old_yes_never_counts_on_a_box_it_was_not_recorded_for():
+    """third review, finding-1: a word dated before 20 Dec counted on any box of the same video."""
+    publish = '**Albert** final yes to publish this video **Albert (19 Dec 2026):** "Approved"'
+    v = film(); ledger(('19 Dec 2026', 'Albert approved the opening', 'Approved', 'yes'))
+    assert engine.albert_word(publish, v.name) is None
+    assert engine.albert_word('**Albert approved the opening** **Albert (19 Dec 2026):** "Approved"', v.name), 'its own box still reads'
+    (v / 'status.md').write_text(f'## 8. Publish\n- [x] {publish}\n')
+    assert engine.hand_words(v) == [], 'a ticked box of his: its own approval-without-words STOP reports it'
+    (v / 'status.md').write_text(f'## 8. Publish\n- [ ] {publish}\n')
+    assert engine.hand_words(v), 'anywhere else it is typed by hand'
+    (v / 'status.md').write_text(f'## 8. Publish\n- [x] {publish}\n')
+    said = engine.put_right(v.name, f'- [x] {publish}')
+    assert 'approve.py record content/' in said and '--again' in said and 'not this one' in said, said
+    import shlex
+    argv = shlex.split(said.split('python3 scripts/approve.py ')[1].split('; if not')[0].replace('<where and when he said it for this box>', 'chat, 19 Dec 2026'))
+    argv[1] = str(v)
+    keep = approve.folder_of; approve.folder_of = lambda a: v
+    try: assert approve.main(argv) in (0, None)
+    finally: approve.folder_of = keep
+    assert engine.albert_word((v / 'status.md').read_text().split('- [x] ')[1], v.name), 'the command the STOP names puts it right'
+
+
+def test_the_repos_own_pages_hold_only_the_words_written_on_a_second_box():
     keep = approve.LEDGER; approve.LEDGER = ROOT / 'memory/APPROVALS.md'
-    try: assert {p.parent.name: engine.hand_words(p.parent) for p in ROOT.glob('content/2026-*/status.md') if engine.hand_words(p.parent)} == {}
+    try:
+        held = {}
+        for p in ROOT.glob('content/2026-*/status.md'):
+            assert engine.hand_words(p.parent) == [], p
+            held.update({(p.parent.name, n): 1 for n, l in enumerate(p.read_text().splitlines(), 1) if engine.held_elsewhere(p.parent.name, l)})
+        assert sorted(k[0] for k in held) == ['2026-12-12-buffett-real-engine', '2026-12-14-nvidia-jensen-huang', '2026-12-14-nvidia-jensen-huang'], held
     finally: approve.LEDGER = keep
 
 
