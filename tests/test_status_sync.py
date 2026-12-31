@@ -138,9 +138,17 @@ def test_opening_review_is_proved_only_for_the_film_it_heard(tmp_path, monkeypat
 
 
 def test_review_launch_keeps_the_films_own_record():
-    """The wiring in review.py: what is stored is the film's record, not the folder as it stands at launch."""
-    src = (R / 'scripts/review.py').read_text()
-    assert "rec.update(voice_check.film_facts(folder, args.get('cut')))" in src
+    """The wiring in review.py, run for real: what is stored is the film's record, not the folder as it stands at launch."""
+    from review_fixture import Scratch
+    S = Scratch()
+    try:
+        (S.c / 'voice').mkdir(); (S.S / '.git/info/exclude').write_text('*.wav\n*.mp4*\n'); (S.c / 'voice/hook_mix.wav').write_bytes(b'mix 1'); S.commit()
+        cut = S.tmp / 'cut.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:d=2', '-y', str(cut)], check=True, timeout=60)
+        voice_check.write_record(cut, S.c, 'opening'); (S.c / 'voice/hook_mix.wav').write_bytes(b'mix 2')      # mixed again after filming
+        r = S.rv('launch', 'opening', 'content/x', '--draft', '1', '--cut', str(cut)); assert r.returncode == 0, r.stdout[-500:] + r.stderr[-800:]
+        rec = S.rec('opening')
+        assert rec['film_inputs'] == json.loads(pathlib.Path(str(cut) + '.inputs.json').read_text())['inputs'] and rec['film_inputs'] != voice_check.input_record(S.c, 'opening')
+    finally: S.cleanup()
 
 
 def test_pre_albert_record_is_judged_by_what_it_read(tmp_path):
