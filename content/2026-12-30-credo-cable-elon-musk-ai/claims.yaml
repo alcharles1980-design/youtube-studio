@@ -1,0 +1,2664 @@
+# Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
+# Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Customer, 50% of Credo: Elon Musk's AI". Told through Bill Brennan (chief executive, not a founder).
+# No script yet: every row has says: [] and used_in: [outline]. "fact" is plain words for the story-editor, not script wording.
+# Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
+#
+# WHAT THE xAI ANGLE RESTS ON (read this first)
+#   CONFIRMED, PRIMARY: xAI works with Credo's 7-metre cables. Credo's own release of 10 Oct 2024 carries an engineer "at X, assisting xAI" praising them (section 1).
+#   SAID BY THE CHIEF EXECUTIVE, read in third-party transcripts only (three agree; recording not heard): "xAI, the customer that you saw surge this quarter" (1 Dec 2026).
+#   THE FIGURE: Credo's 10-Q gives 51% to "Customer A" and NAMES NOBODY. No Credo SEC filing contains the word xAI (EDGAR full-text search, 30 Dec 2026: 0 hits).
+#   So "Customer A is xAI" is OUR joining of two statements. Say: "the filing doesn't name it; on the call, Brennan called xAI the customer that surged".
+# DO NOT SAY: that Musk or xAI chose only Credo; that all of Colossus runs on these cables; that xAI or Musk has confirmed any purchase figure; who the 2023 customer was
+#   (the press guessed; Credo did not say); that Nvidia is a Credo customer (Brennan says the cables connect NVIDIA gear at customers); that Amazon still holds the warrant.
+# CUSTOMER LETTERS CHANGE FROM FILING TO FILING. The buyer called A in Dec 2026 is C in Sep 2026 and B in Mar 2026, Jun 2026 and Dec 2025: matched by the year-ago columns (section 3). Never compare letters.
+# A FIGURE NEVER WITHOUT ITS PERIOD: Credo's fiscal 2026 ended 2 May 2026; fiscal 2027 ends about 1 May 2027. Quarters are UNAUDITED. kind: own is OUR arithmetic: say "our sum".
+# stale_after 2027-03-01 guards Credo's next results (last year 2 Mar 2026; no 2027 date announced). 2027-02-01 guards SpaceX's. 2027-03-31 = Marvell's own date for its cables.
+# recording_check: NOT CONFIRMED = a third party's transcript only; word it as reported, or have it heard first. counterparty_checked for SpaceX, Amazon, Microsoft and Oracle: EDGAR full-text
+#   search of their filings for "Credo Technology" on 30 Dec 2026 found only two employee-plan lists (11-K), so no 10-Q or 10-K of theirs names Credo.
+# Prices of shares: only figures printed in a company's own filing. Dated, never "now". Not advice.
+scope: all
+claims:
+
+# ===== 1. THE xAI LINK: WHAT IS CONFIRMED AND BY WHOM (both titles) =====
+- id: c01
+  fact: Credo launched a family of 7-metre cables for AI on 10 October 2024.
+  says: []
+  used_in:
+  - outline
+  value: 7
+  unit: metres
+  as_of: '2024-10-10'
+  source: Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support AI Backend Networks", 10 Oct 2024
+  url: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Introduces-800G-HiWire-ZeroFlap-AECs-to-Support-AI-Backend-Networks-10-10-2024/default.aspx
+  kind: primary
+  quote: new 800G ZeroFlap (ZF) family of HiWire Active Electrical Cables (AECs) reaching lengths of 7 m
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-10-10-release-zeroflap-aec.txt
+- id: c02
+  fact: PRIMARY PROOF OF THE LINK. In that same release an X network engineer working for xAI vouches for the cables.
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-10-10'
+  source: Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support AI Backend Networks", 10 Oct 2024
+  url: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Introduces-800G-HiWire-ZeroFlap-AECs-to-Support-AI-Backend-Networks-10-10-2024/default.aspx
+  kind: primary
+  quote: said Massine Merzouk, Network Engineer at X, assisting xAI. “Credo’s HiWire AECs offer the stable transport platform we need to build such massive systems.”
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-10-10-release-zeroflap-aec.txt
+  speaker: Massine Merzouk
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+  note: The release does not use the word customer and gives no order size. He was an engineer at X, not an xAI executive. X belongs to xAI since March 2025.
+- id: c03
+  fact: The same engineer on why a dropped connection matters.
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-10-10'
+  source: Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support AI Backend Networks", 10 Oct 2024
+  url: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Introduces-800G-HiWire-ZeroFlap-AECs-to-Support-AI-Backend-Networks-10-10-2024/default.aspx
+  kind: primary
+  quote: Cluster reliability is of paramount importance when building the biggest supercomputers in the world with 100,000+ GPUs
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-10-10-release-zeroflap-aec.txt
+  speaker: Massine Merzouk
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+- id: c04
+  fact: '1 December 2026: Brennan names xAI as the customer that surged in the quarter.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: not just with xAI, the customer that you saw surge this quarter, but also with others as they've done the same
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+  note: He was answering Blayne Curtis of Jefferies, who had asked about "this big upside from this one customer". This is the line that ties xAI to the big share. Company statement, but only by transcript.
+- id: c05
+  fact: 'Same call, prepared remarks: one customer was about half of the quarter''s sales. He did not name it in this sentence.'
+  says: []
+  used_in:
+  - outline
+  value: 50
+  unit: percent of the quarter's revenue
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: one of our largest customers accelerated demand, representing approximately 50% of total revenue
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+  note: The filing says 51 (next section). Title B rests on this row plus the row above.
+- id: c06
+  fact: 'Same call: xAI changed wholesale from light to copper.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: There are examples that we can point to, xAI being one of them, where there was a wholesale change from optics to AECs, from optics to copper.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+  note: AECs = active electrical cables. One transcript mishears it as ADCs.
+- id: c07
+  fact: 'Same call: why they changed.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: The reason for that was reliability, was network reliability for the cluster.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  note: 'The other two transcripts have "and really the reason for that was reliability, network reliability for the cluster": quote only "network reliability for the cluster".'
+- id: c08
+  fact: '2 June 2025: xAI is the one customer in this category that Credo had named in public.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-06-02'
+  source: Credo, fourth-quarter fiscal 2025 earnings call, 2 Jun 2025, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/316017-q4-2025/
+  kind: secondary
+  quote: there's one customer we've publicly talked about being xAI, and that's gone very, very well
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-06-02-call-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+- id: c09
+  fact: '1 June 2026: xAI is the only customer Credo calls fully deployed.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-01'
+  source: Credo, fourth-quarter fiscal 2026 earnings call, 1 Jun 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/555786-q4-2026/
+  kind: secondary
+  quote: I don't think we can point to one where we're fully deployed other than xAI.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-01-call-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+  note: 'Cuts both ways: deepest customer, least room left inside it, except as it builds more. Six months later its orders jumped.'
+- id: c10
+  fact: Brennan uses the word customer of xAI.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: xAI was a customer that we paid a lot of attention to before they actually started changing the competitive dynamics in the industry as they are today.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+- id: c11
+  fact: 'January 2026: xAI connects NVIDIA equipment with Credo cables; Meta too.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-14'
+  source: Needham Growth Conference, 14 Jan 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/538117-28th-annual-needham-growth-conference-virtual/
+  kind: secondary
+  quote: So at both xAI and Meta, we're connecting NVIDIA gear with 800 Gbps solutions.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-01-14-needham-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: NVIDIA equipment at customers. Not a sale to NVIDIA.
+
+# ===== 2. HOW IT BEGAN: 18 RACKS OF LIGHT, SIX RACKS OF COPPER (the scene) =====
+- id: c12
+  fact: '10 December 2025: xAI came to Credo frustrated, about 18 to 20 months earlier (so about spring 2024).'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: they came to us very frustrated because they were building an 18-rack, not very dense row that was connected with optics, laser-based optics
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+- id: c13
+  fact: The row was being squeezed from 18 racks to 6.
+  says: []
+  used_in:
+  - outline
+  value: 6
+  unit: racks (from 18)
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: we're going to a liquid-cooled facility where we're going to compress that row from 18 to 6
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'He is retelling what xAI said: his account of their words, not a quote of xAI.'
+- id: c14
+  fact: What xAI asked for, in his telling.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: If you can build seven-meter cables, we can build a ZeroFlap cluster.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+  note: Brennan reporting xAI's words. No xAI statement of this conversation was found.
+- id: c15
+  fact: '10 September 2026, the same story: from 3 metres to 7.'
+  says: []
+  used_in:
+  - outline
+  value: 3
+  unit: metres (the older reach)
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: What we want you to do is extend your AEC family from 3 meters to 7 meters because if you can do 7 meters, we can cover every connection in the row
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'WHY 7 METRES MATTERS: it spans the whole row of six racks, so no link in the row needs light.'
+- id: c16
+  fact: What was wrong at the old site.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: they were struggling mightily with link flaps
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: '"building in another data center" at the time, so not in Colossus itself.'
+- id: c17
+  fact: What a link flap is, in his words.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: you've got a connection that doesn't hard fail, but it disconnects and reconnects
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c18
+  fact: '4 June 2026: it was xAI that asked.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-04'
+  source: BofA Global Technology Conference, 4 Jun 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/677346-bank-of-america-2026-global-technology-conference/
+  kind: secondary
+  quote: That's why we did 7 m cables, was because xAI in particular asked us because they were going to re-architect with liquid cooling
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-04-bofa-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+- id: c19
+  fact: 'He visited Memphis in the summer of 2026: a cluster can come up in five days.'
+  says: []
+  used_in:
+  - outline
+  value: 5
+  unit: days
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: I visited Memphis over the summer, and even the folks that I was meeting with, they were talking about they can bring a cluster up in five days.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'Second-hand: Memphis staff as retold by the seller. He sets it against "six to eight weeks". Not an xAI figure.'
+- id: c20
+  fact: Claimed uptime there.
+  says: []
+  used_in:
+  - outline
+  value: 99.9
+  unit: percent
+  as_of: '2026-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/740963-goldman-sachs-communacopia-technology-conference-2026/
+  kind: secondary
+  quote: They've achieved 99.9% uptime.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: Second-hand, from the seller. Say "Brennan says". No xAI document found.
+- id: c21
+  fact: 'Credo''s own page on the unnamed customer: 20 to 30 percent of productive time lost.'
+  says: []
+  used_in:
+  - outline
+  value: 30
+  unit: percent, upper end of "about 20 to 30%"
+  as_of: '2025-12-10'
+  source: 'Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)'
+  url: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+  kind: primary
+  quote: they were losing about 20 to 30% of their productivity—their uptime—because they were fighting link flaps constantly
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: PRIMARY (company website). The page does NOT name the customer; the 18-to-6-rack story is the same as the one he tells of xAI. Join them only as ours. Spoken at the OCP summit, October 2025.
+- id: c22
+  fact: 'The same page: they used light for everything before.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: 'Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)'
+  url: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+  kind: primary
+  quote: “They were using all optics previously,” said Bill.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: Unnamed customer, as above. The voiced words are "They were using all optics previously".
+- id: c23
+  fact: 'The same page: from 18 racks to 6 with liquid cooling.'
+  says: []
+  used_in:
+  - outline
+  value: 18
+  unit: racks (before)
+  as_of: '2025-12-10'
+  source: 'Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)'
+  url: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+  kind: primary
+  quote: The customer was rearchitecting their server row from 18 racks to 6 racks through liquid cooling and power sourcing
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt
+  note: PRIMARY for the 18 and the 6.
+- id: c24
+  fact: '11 December 2024: one dropped link stops everything.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-12-11'
+  source: Barclays Global Technology Conference, 11 Dec 2024, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/262275-barclays-22nd-annual-global-technology-conference-2024/
+  kind: secondary
+  quote: So you get a single link flap, it will take your cluster down.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-12-11-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: Strong wording from the seller. Oracle's engineer describes the same problem (section 4).
+- id: c25
+  fact: 'January 2026: AI made reliability the company''s guide.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-01-14'
+  source: Needham Growth Conference, 14 Jan 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/538117-28th-annual-needham-growth-conference-virtual/
+  kind: secondary
+  quote: the light kind of went on for our team from two customer conversations that we were having
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-01-14-needham-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'In the same answer he names the two: xAI and Oracle.'
+
+# ===== 3. ONE CUSTOMER, HALF THE SALES: WHAT THE FILINGS SAY (title B; our own data) =====
+- id: c26
+  fact: 'Quarter to 31 October 2026: Customer A was 51% of Credo''s sales. A year earlier, 16%.'
+  says: []
+  used_in:
+  - outline
+  value: 51
+  unit: percent of revenue
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Customer A 51 % 16 % 40 % 25 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'Columns: quarter 2026, quarter 2025, six months 2026, six months 2025. End-customer table AND contract-party table give the same A line. NOT NAMED.'
+- id: c27
+  fact: 'The same line, a year earlier: 16%.'
+  says: []
+  used_in:
+  - outline
+  value: 16
+  unit: percent of revenue
+  as_of: '2025-11-01'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Customer A 51 % 16 % 40 % 25 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  note: Second figure in the row. In the Dec 2025 filing the same buyer is "Customer B 16 %".
+- id: c28
+  fact: How the filing explains its customer table.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: the following table summarizes our revenue by customer as a percentage of total revenue based on end customer profile
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  note: 'The names are never given: only letters.'
+- id: c29
+  fact: 'Quarter to 1 August 2026: the same buyer was 28% (called Customer C there).'
+  says: []
+  used_in:
+  - outline
+  value: 28
+  unit: percent of revenue
+  as_of: '2026-08-01'
+  source: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026060111/crdo-20260801.htm
+  kind: primary
+  quote: Customer C 28 % 35 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-02-10q-q1fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'Matching proof: 28% of 479.0m plus 51% of 540.2m is 40% of the half year, the figure the Dec filing gives for A.'
+- id: c30
+  fact: 'Quarter to 2 August 2025: the same buyer was 35%, the largest.'
+  says: []
+  used_in:
+  - outline
+  value: 35
+  unit: percent of revenue
+  as_of: '2025-08-02'
+  source: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026060111/crdo-20260801.htm
+  kind: primary
+  quote: Customer C 28 % 35 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-02-10q-q1fy27-excerpt.txt
+- id: c31
+  fact: 'Quarter to 31 January 2026: the same buyer was 39%, the largest (called Customer B).'
+  says: []
+  used_in:
+  - outline
+  value: 39
+  unit: percent of revenue
+  as_of: '2026-01-31'
+  source: Credo, Form 10-Q for the quarter to 31 Jan 2026, filed 3 Mar 2026, accession 0001628280-26-014017
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026014017/crdo-20260131.htm
+  kind: primary
+  quote: Customer B 39 % * 31 % *
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-03-03-10q-q3fy26-excerpt.txt
+  note: 'The finance chief on 2 Mar 2026: "they were also the same customer that was our largest customer in first quarter".'
+- id: c32
+  fact: 'Quarter to 1 November 2025, as first filed: 16% (called Customer B).'
+  says: []
+  used_in:
+  - outline
+  value: 16
+  unit: percent of revenue
+  as_of: '2025-11-01'
+  source: Credo, Form 10-Q for the quarter to 1 Nov 2025, filed 2 Dec 2025, accession 0001628280-25-054549
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828025054549/crdo-20251101.htm
+  kind: primary
+  quote: Customer B 16 % 14 % 25 % 10 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-02-10q-q2fy26-excerpt.txt
+- id: c33
+  fact: 'Full fiscal 2026: the same buyer was 32%; the biggest, Customer D, was 33%.'
+  says: []
+  used_in:
+  - outline
+  value: 32
+  unit: percent of revenue
+  as_of: '2026-05-02'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Customer B 32 % * Customer D 33 % 63 % Customer E 19 % *
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c34
+  fact: The finance chief links the letters across quarters.
+  says: []
+  used_in:
+  - outline
+  value: 39
+  unit: percent of revenue
+  as_of: '2026-01-31'
+  source: Credo, third-quarter fiscal 2026 earnings call, 2 Mar 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/455378-q3-2026/
+  kind: secondary
+  quote: They were 39% of revenue, they were also the same customer that was our largest customer in first quarter.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-03-02-call-transcript-excerpt.txt
+  speaker: Dan Fleming
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'Third-party transcript, call of 2 Mar 2026: as_of is the quarter.'
+- id: c35
+  fact: 'Quarter to 1 August 2026: the biggest customer then was another one, Customer D, at 33%.'
+  says: []
+  used_in:
+  - outline
+  value: 33
+  unit: percent of revenue
+  as_of: '2026-08-01'
+  source: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026060111/crdo-20260801.htm
+  kind: primary
+  quote: Customer D 33 % 33 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-02-10q-q1fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c36
+  fact: Three months later that other customer was 12%.
+  says: []
+  used_in:
+  - outline
+  value: 12
+  unit: percent of revenue
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Customer D 12 % 42 % 22 % 38 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c37
+  fact: 'Quarter to 31 October 2026: Credo''s sales were 540.2 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 540189000
+  unit: USD
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Revenue $ 540,189 $ 268,027 101.5 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c38
+  fact: 'The same quarter a year earlier: 268.0 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 268027000
+  unit: USD
+  as_of: '2025-11-01'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Revenue $ 540,189 $ 268,027 101.5 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+- id: c39
+  fact: 'Growth on a year earlier: 101.5%.'
+  says: []
+  used_in:
+  - outline
+  value: 101.5
+  unit: percent
+  as_of: '2026-10-31'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: Revenue of $540.2 million, grew by 12.8% quarter over quarter and 101.5% year over year
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c40
+  fact: 'Quarter to 1 August 2026: 479.0 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 479003000
+  unit: USD
+  as_of: '2026-08-01'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: Revenue $ 540,189 $ 479,003 $ 268,027
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c41
+  fact: 'Quarter to 2 May 2026: 437.0 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 437003000
+  unit: USD
+  as_of: '2026-05-02'
+  source: Credo, fourth-quarter and fiscal 2026 results, 1 Jun 2026 (Form 8-K, accession 0001628280-26-039474, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026039474/credoq42026ex-991.htm
+  kind: primary
+  quote: Revenue $ 437,003 $ 407,012 $ 170,025 $ 1,335,116 $ 436,775
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-01-results-q4fy26-excerpt.txt
+- id: c42
+  fact: 'Quarter to 31 January 2026: 407.0 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 407012000
+  unit: USD
+  as_of: '2026-01-31'
+  source: Credo, fourth-quarter and fiscal 2026 results, 1 Jun 2026 (Form 8-K, accession 0001628280-26-039474, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026039474/credoq42026ex-991.htm
+  kind: primary
+  quote: Revenue $ 437,003 $ 407,012 $ 170,025 $ 1,335,116 $ 436,775
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-01-results-q4fy26-excerpt.txt
+- id: c43
+  fact: 'Quarter to 2 August 2025: 223.1 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 223074000
+  unit: USD
+  as_of: '2025-08-02'
+  source: Credo, first-quarter fiscal 2026 results, 3 Sep 2025 (Form 8-K, accession 0001807794-25-000018, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000180779425000018/credoq12026ex-991.htm
+  kind: primary
+  quote: Total revenue 223,074 170,025 59,714
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-09-03-results-q1fy26-excerpt.txt
+- id: c44
+  fact: 'Fiscal 2026 (to 2 May 2026): 1.335 billion dollars; the year before 436.8 million.'
+  says: []
+  used_in:
+  - outline
+  value: 1335116000
+  unit: USD
+  as_of: '2026-05-02'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Revenue $ 1,335,116 $ 436,775 205.7 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c45
+  fact: 'OUR SUM: Customer A bought about 275 million dollars in one quarter.'
+  says: []
+  used_in:
+  - outline
+  value: 275496390
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c26 / 100 * c37
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'The 51% is rounded in the filing: true figure between about 273 and 278 million. Say "about 275 million".'
+- id: c46
+  fact: 'OUR SUM: that is more than ALL of Credo''s sales in the same quarter a year before (1.03 times).'
+  says: []
+  used_in:
+  - outline
+  value: 1.028
+  unit: times
+  as_of: '2026-10-31'
+  kind: own
+  calc: c45 / c38
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: Holds even at the low end (50.5% = 272.8m against 268.0m).
+- id: c47
+  fact: 'OUR SUM: everyone else bought about 265 million dollars that quarter.'
+  says: []
+  used_in:
+  - outline
+  value: 264692610
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: (1 - c26 / 100) * c37
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c48
+  fact: 'OUR SUM: a year before, everyone else bought about 225 million.'
+  says: []
+  used_in:
+  - outline
+  value: 225142680
+  unit: USD
+  as_of: '2025-11-01'
+  kind: own
+  calc: (1 - c27 / 100) * c38
+  source: Our own sum, from the rows in calc
+- id: c49
+  fact: 'OUR SUM, THE STANDOUT: without that one customer Credo grew about 18% in a year, not 101.5%.'
+  says: []
+  used_in:
+  - outline
+  value: 17.57
+  unit: percent
+  as_of: '2026-10-31'
+  kind: own
+  calc: (c47 / c48 - 1) * 100
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'With the rounding in the percentages: 16 to 19%. Fair side: a year ago another customer was at a peak (42%), and a buyer is never really "without".'
+- id: c50
+  fact: 'OUR SUM: three months earlier everyone else had bought about 345 million.'
+  says: []
+  used_in:
+  - outline
+  value: 344882160
+  unit: USD
+  as_of: '2026-08-01'
+  kind: own
+  calc: (1 - c29 / 100) * c40
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c51
+  fact: 'OUR SUM, THE STANDOUT: from August to October 2026 sales to everyone else FELL about 23% while the total rose 12.8%.'
+  says: []
+  used_in:
+  - outline
+  value: -23.25
+  unit: percent
+  as_of: '2026-10-31'
+  kind: own
+  calc: (c47 / c50 - 1) * 100
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'With rounding: 22 to 24% down. Most of it is Customer D (next rows). One quarter; Brennan says such swings are normal (section 7).'
+- id: c52
+  fact: 'OUR SUM: Customer D went from about 158 million...'
+  says: []
+  used_in:
+  - outline
+  value: 158070990
+  unit: USD
+  as_of: '2026-08-01'
+  kind: own
+  calc: c35 / 100 * c40
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c53
+  fact: 'OUR SUM: ...to about 65 million in three months.'
+  says: []
+  used_in:
+  - outline
+  value: 64822680
+  unit: USD
+  as_of: '2026-10-31'
+  kind: own
+  calc: c36 / 100 * c37
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c54
+  fact: 'OUR SUM: Customer A, quarter to 2 Aug 2025: about 78 million.'
+  says: []
+  used_in:
+  - outline
+  value: 78075900
+  unit: USD
+  as_of: '2025-08-02'
+  kind: own
+  calc: c30 / 100 * c43
+  source: Our own sum, from the rows in calc
+- id: c55
+  fact: 'OUR SUM: Customer A, quarter to 1 Nov 2025: about 43 million.'
+  says: []
+  used_in:
+  - outline
+  value: 42884320
+  unit: USD
+  as_of: '2025-11-01'
+  kind: own
+  calc: c27 / 100 * c38
+  source: Our own sum, from the rows in calc
+- id: c56
+  fact: 'OUR SUM: Customer A, quarter to 31 Jan 2026: about 159 million.'
+  says: []
+  used_in:
+  - outline
+  value: 158734680
+  unit: USD
+  as_of: '2026-01-31'
+  kind: own
+  calc: c31 / 100 * c42
+  source: Our own sum, from the rows in calc
+- id: c57
+  fact: 'OUR SUM: Customer A, quarter to 2 May 2026: about 148 million (what is left of its 32% of the year).'
+  says: []
+  used_in:
+  - outline
+  value: 147542220
+  unit: USD
+  as_of: '2026-05-02'
+  kind: own
+  calc: c33 / 100 * c44 - c54 - c55 - c56
+  source: Our own sum, from the rows in calc
+  note: The filing gives no fourth-quarter share. This is 34% of the quarter, and the finance chief gave 34% for the largest customer (call, 1 Jun 2026). Rounding can move it by about 10 million.
+- id: c58
+  fact: 'OUR SUM: Customer A, quarter to 1 Aug 2026: about 134 million.'
+  says: []
+  used_in:
+  - outline
+  value: 134120840
+  unit: USD
+  as_of: '2026-08-01'
+  kind: own
+  calc: c29 / 100 * c40
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+- id: c59
+  fact: 'OUR SUM: from about 43 million to about 275 million in a year: 6.4 times.'
+  says: []
+  used_in:
+  - outline
+  value: 6.42
+  unit: times
+  as_of: '2026-10-31'
+  kind: own
+  calc: c45 / c55
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'OUR CHART: 78, 43, 159, 148, 134, 275 million. A buyer that halves, triples and doubles.'
+
+# ===== 4. THE CABLE: WHAT IT IS AND WHY 7 METRES (the mechanism, company statements) =====
+- id: c60
+  fact: 'What an active electrical cable is: thin copper with standard plugs.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-04-28'
+  source: Credo, "Credo AECs Named Data Center Solution of the Year", company blog, 28 Apr 2026
+  url: https://credosemi.com/blogs/credo-aecs-named-data-center-solution-of-the-year-in-data-breakthrough-awards-program/
+  kind: primary
+  quote: AECs are narrow-gauge copper cables with industry-standard connectors at each end.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-04-28-blog-aec-award-excerpt.txt
+- id: c61
+  fact: 'What makes it active: chips inside the plugs clean up the signal.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-04-28'
+  source: Credo, "Credo AECs Named Data Center Solution of the Year", company blog, 28 Apr 2026
+  url: https://credosemi.com/blogs/credo-aecs-named-data-center-solution-of-the-year-in-data-breakthrough-awards-program/
+  kind: primary
+  quote: Credo has integrated its low-power, high-performance retimers, gearboxes and FEC circuitry in the connectors to ensure signal integrity
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-04-28-blog-aec-award-excerpt.txt
+  note: 'Plain words (ours): a small chip in each plug re-reads the signal and sends it on fresh. FEC = error correction.'
+- id: c62
+  fact: 'What they replace: light between racks up to 7 metres.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-04-28'
+  source: Credo, "Credo AECs Named Data Center Solution of the Year", company blog, 28 Apr 2026
+  url: https://credosemi.com/blogs/credo-aecs-named-data-center-solution-of-the-year-in-data-breakthrough-awards-program/
+  kind: primary
+  quote: AECs are the de facto standard for inter-rack connectivity and are now displacing optical rack-to-rack connections up to 7 meters.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-04-28-blog-aec-award-excerpt.txt
+  note: The seller's claim about its own product.
+- id: c63
+  fact: The annual report on the purple cable.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Credo’s trademark purple ZeroFlap Active Electrical Cables (AECs) are plug-and-play copper interconnect cables
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c64
+  fact: 'Where the 7 metres is used: from the AI chip to the network switch, in liquid-cooled racks.'
+  says: []
+  used_in:
+  - outline
+  value: 7
+  unit: metres
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Credo offers AEC cables up to 7m to enable reliable links from GPU to network switch for AI racks with liquid cooling.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c65
+  fact: 'The older choices: plain copper is short and thick; light uses more power and costs more.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: AECs offer a high-performance alternative to short, thick DACs and high power, high-cost Active Optical Cables (AOCs)
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  note: DAC = plain copper cable.
+- id: c66
+  fact: 'Power: up to half that of light.'
+  says: []
+  used_in:
+  - outline
+  value: 50
+  unit: percent less power, at most
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: these cables support up to 7-meter reach, consume up to 50% less power than AOCs, cost less than AOCs and offer a 10-year service life
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  note: Seller's figure, "up to".
+- id: c67
+  fact: 'How many can hang in one rack: up to 1,000.'
+  says: []
+  used_in:
+  - outline
+  value: 1000
+  unit: cables per rack, at most
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: enable CLOS cabling densities up to 1,000 cables per rack
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c68
+  fact: The colour is a registered trademark.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: the color purple when associated with AECs are registered trademarks of Credo Technology Group Limited in the United States and other jurisdictions
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+- id: c69
+  fact: 'No spare: why the first link matters most.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: The key link from the GPU to the first switch, unlike other networks within traditional data centers or Tier 1, Tier 2, there is no redundancy.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c70
+  fact: What one bad link can cost.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: you'll have to go back to the last checkpoint
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: Training restarts from the last saved point.
+- id: c71
+  fact: 'An outside analyst in Credo''s release: up to 30 minutes and up to 200,000 dollars a flap.'
+  says: []
+  used_in:
+  - outline
+  value: 200000
+  unit: USD per event, at most
+  as_of: '2024-10-10'
+  source: Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support AI Backend Networks", 10 Oct 2024
+  url: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Introduces-800G-HiWire-ZeroFlap-AECs-to-Support-AI-Backend-Networks-10-10-2024/default.aspx
+  kind: primary
+  quote: with each link flap event resulting in up to 30 minutes of lost training time and costing up to $200,000
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-10-10-release-zeroflap-aec.txt
+  speaker: Alan Weckel
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: 650 Group, quoted in the SELLER's release. "up to". Say whose estimate.
+- id: c72
+  fact: 'Oracle''s network engineer: the bigger, the worse.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: 'Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)'
+  url: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+  kind: primary
+  quote: What wasn’t a problem with 2,000 nodes, when you go to 20,000, suddenly becomes a really big problem.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt
+  speaker: Steve Manley
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: 'An independent buyer on the same fault: Oracle''s senior principal network engineer, OCP Summit 2025, on Credo''s page.'
+- id: c73
+  fact: 'Oracle''s buckets of dead light modules: a picture.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: 'Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)'
+  url: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+  kind: primary
+  quote: And in the back of the data hall, I see these Home Depot buckets. And they’re full of optics.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt
+  speaker: Steve Manley
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: A strong, drawable detail. Do not draw the shop's logo.
+- id: c74
+  fact: Is 7 metres the limit? In September 2025 he said yes.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/377942-goldman-sachs-communicopia-technology-conference-2025/
+  kind: secondary
+  quote: I think 7 m is going to be the max.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c75
+  fact: 'And faster means shorter: about 5 metres at the next speed.'
+  says: []
+  used_in:
+  - outline
+  value: 5
+  unit: metres
+  as_of: '2025-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/377942-goldman-sachs-communicopia-technology-conference-2025/
+  kind: secondary
+  quote: when we talk about going to 200 Gb per lane, it probably goes from seven to five
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: The physical squeeze behind the whole story. In Dec 2026 he spoke of "7 m or 6-m reach for 1.6T" (Barclays).
+- id: c76
+  fact: 'Quarter to 31 October 2026: about a million cables shipped.'
+  says: []
+  used_in:
+  - outline
+  value: 1000000
+  unit: cables
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: another record quarter, shipping approximately 1 million cables
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+- id: c77
+  fact: 'OUR SUM: 7 metres is about 23 feet.'
+  says: []
+  used_in:
+  - outline
+  value: 22.97
+  unit: feet
+  as_of: '2024-10-10'
+  kind: own
+  calc: c01 / 0.3048
+  source: Our own sum, from the rows in calc
+- id: c78
+  fact: 'OUR SUM: at most about 540 dollars of sales for each cable shipped.'
+  says: []
+  used_in:
+  - outline
+  value: 540.19
+  unit: USD per cable, ceiling
+  as_of: '2026-10-31'
+  kind: own
+  calc: c37 / c76
+  source: Our own sum, from the rows in calc
+  stale_after: '2027-03-01'
+  note: 'A CEILING, not a price: it counts chips and light products too. Credo gives no cable price. Do not say "a 540 dollar cable".'
+
+# ===== 5. BRENNAN, THE FOUNDERS, AND A SMALL COMPANY (2008 to 2022) =====
+- id: c79
+  fact: Credo was founded in 2008.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Founded in 2008, Credo has an international footprint with offices in North America and Asia.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c80
+  fact: 'Founder Job Lam, before: Marvell from 1997 to August 2008.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Prior to founding Credo, Mr. Lam served in various roles for Marvell, from Senior Design Engineer when he started in June 1997 to Senior Design Engineering Director by the time he left in August 2008.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  happened_on: 2008-08
+- id: c81
+  fact: 'Founder Lawrence Cheng, before: Marvell until August 2008.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Prior to co-founding Credo, Mr. Cheng served as an Engineering Director of analog design for Marvell from November 1997 to August 2008.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  happened_on: 2008-08
+- id: c82
+  fact: 'Lam ran it first: chief executive from August 2008 to November 2013.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Mr. Lam served as Chief Executive Officer, Chief Operating Officer and a member of the board of directors of our predecessor entity from August 2008 to November 2013
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+- id: c83
+  fact: Bill Brennan took over in December 2013.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: previously served as the Chief Executive Officer and a member of the board of directors of our predecessor entity from December 2013 to September 2014
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  happened_on: 2013-12
+  note: Chief executive of today's company since September 2014.
+- id: c84
+  fact: 'He too came from Marvell: May 2000 to August 2011.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Mr. Brennan also served as Vice President in the storage business unit of Marvell, which develops and produces semiconductors and related technology, from May 2000 to August 2011.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+- id: c85
+  fact: Between the two he worked at a maker of body sensors.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Mr. Brennan served as Executive Vice President of Vital Connect, Inc., a biosensor technology company
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+- id: c86
+  fact: He is 62 (August 2026) and chairs the board.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Our Board is currently chaired by Mr. Brennan, our Chief Executive Officer
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+- id: c87
+  fact: His age.
+  says: []
+  used_in:
+  - outline
+  value: 62
+  unit: years
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: William (Bill) Brennan. Age 62.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+- id: c88
+  fact: Marvell's co-founder Pantas Sutardja sits on Credo's board since August 2015.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Pantas Sutardja has served as a member of our Board since August 2015.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  note: Link to our Marvell film.
+- id: c89
+  fact: What he believed when he joined.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-10'
+  source: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/377942-goldman-sachs-communicopia-technology-conference-2025/
+  kind: secondary
+  quote: when I joined the company, we had this vision that the data center was going to be driving an exponential need for more bandwidth
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-09-10-goldman-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c90
+  fact: 'THE FAILURE: the first way of making the cable did not work.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: we pioneered the market, and the approach that we took initially, it didn't work because we weren't thinking about taking ownership of the complete system
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c91
+  fact: 'THE DECISION, about 2017 or 2018: make the whole cable, or there is no product.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: seven or eight years ago, we realized that if we didn't take complete ownership of the system, maybe the product category doesn't exist
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c92
+  fact: They were laughed at for it.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-09'
+  source: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+  kind: secondary
+  quote: Sure, we were laughed at, we were challenged, and I am a pretty friendly guy
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 9 December 2026, the day after Marvell launched its own cables. Follow with the next row.
+- id: c93
+  fact: And how it ended, in his words.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-09'
+  source: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+  kind: secondary
+  quote: It played out exactly the way we thought, even to the point where I think the advantages we bring with the model that we have are far beyond what we originally expected.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c94
+  fact: Not everything is purple.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: I'll break a little news. We don't build only purple cables.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c95
+  fact: 'Microsoft: they made a two-headed switch cable together.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Created switch cable and open-sourced implementation with Microsoft to realize their vision for a highly reliable network-managed dual-ToR architecture
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  counterparty: Microsoft Corporation
+  counterparty_checked: 2026-12-30 0001193125-26-436133
+  note: Credo names Microsoft in its own annual report, as a partner; the customer percentages stay unnamed.
+- id: c96
+  fact: 'The stock market debut: 27 January 2022.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2022-01-27'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/crdo-20230429.htm
+  kind: primary
+  quote: Our ordinary shares have been traded on the Nasdaq Global Select Market under the symbol “CRDO” since January 27, 2022
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-excerpt.txt
+  happened_on: '2022-01-27'
+- id: c97
+  fact: At 10 dollars a share.
+  says: []
+  used_in:
+  - outline
+  value: 10
+  unit: USD per share
+  as_of: '2022-01-27'
+  source: Credo, IPO prospectus (424B4), filed 27 Jan 2022, accession 0001628280-22-001369
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828022001369/credotechnologygroup424b4.htm
+  kind: primary
+  quote: The initial public offering price per share is $10.00.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2022-01-27-424b4-ipo-excerpt.txt
+- id: c98
+  fact: 'Sales in the year it listed (to 30 April 2022): 106.5 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 106477000
+  unit: USD
+  as_of: '2022-04-30'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/crdo-20230429.htm
+  kind: primary
+  quote: Total revenue $ 184,194 $ 106,477 73.0 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-excerpt.txt
+- id: c99
+  fact: AI was hardly mentioned at the debut.
+  says: []
+  used_in:
+  - outline
+  as_of: '2024-12-11'
+  source: Barclays Global Technology Conference, 11 Dec 2024, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/262275-barclays-22nd-annual-global-technology-conference-2024/
+  kind: secondary
+  quote: we weren't really talking about AI at the IPO
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-12-11-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'Full: "I''ll say at a highest level, we weren''t really talking about AI at the IPO."'
+- id: c100
+  fact: 'OUR SUM: sales grew 12.5 times in the four years after the debut year.'
+  says: []
+  used_in:
+  - outline
+  value: 12.54
+  unit: times
+  as_of: '2026-05-02'
+  kind: own
+  calc: c44 / c98
+  source: Our own sum, from the rows in calc
+
+# ===== 6. FEBRUARY 2023: THE LAST TIME ONE CUSTOMER WAS HALF (the turning point) =====
+- id: c101
+  fact: '14 February 2023: the largest customer cut its forecast.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-02-14'
+  source: Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023003504/crdo-20230214.htm
+  kind: primary
+  quote: largest customer has reduced its demand forecast for certain Credo products for reasons Credo understands are unrelated to Credo’s performance
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-02-14-8k-forecast-cut.txt
+  happened_on: '2023-02-14'
+  note: NOT NAMED. Press reports guessed; Credo did not say. Do not name it.
+- id: c102
+  fact: So the next quarter would be 30 to 32 million dollars.
+  says: []
+  used_in:
+  - outline
+  value: 32000000
+  unit: USD, top of the range
+  as_of: '2023-02-14'
+  source: Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023003504/crdo-20230214.htm
+  kind: primary
+  quote: Credo now expects fiscal fourth quarter revenue, ending April 29, 2023, in the range of $30 million to $32 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-02-14-8k-forecast-cut.txt
+- id: c103
+  fact: And the following year would not grow.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-02-14'
+  source: Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023003504/crdo-20230214.htm
+  kind: primary
+  quote: Credo expects revenue for the full fiscal year ending April 27, 2024 will be flat compared to the full fiscal year ending April 29, 2023
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-02-14-8k-forecast-cut.txt
+- id: c104
+  fact: That customer had been 52% of the quarter to 28 January 2023.
+  says: []
+  used_in:
+  - outline
+  value: 52
+  unit: percent of revenue
+  as_of: '2023-01-28'
+  source: Credo, Form 10-Q for the quarter to 28 Jan 2023, filed 2 Mar 2023, accession 0001628280-23-006114
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023006114/crdo-20230128.htm
+  kind: primary
+  quote: Customer A 52 % * 46 % *
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-03-02-10q-q3fy23-excerpt.txt
+  note: 'Contract-party table. The call says the same: "our largest customer was 52% of our revenue in Q3, which was up from 44% the prior quarter".'
+- id: c105
+  fact: 'Sales in that quarter: 54.3 million.'
+  says: []
+  used_in:
+  - outline
+  value: 54270000
+  unit: USD
+  as_of: '2023-01-28'
+  source: Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023020320/credoq42023ex-991.htm
+  kind: primary
+  quote: Total revenue 32,088 54,270 37,526 184,194 106,477
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt
+- id: c106
+  fact: 'Sales in the next: 32.1 million.'
+  says: []
+  used_in:
+  - outline
+  value: 32088000
+  unit: USD
+  as_of: '2023-04-29'
+  source: Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023020320/credoq42023ex-991.htm
+  kind: primary
+  quote: Total revenue 32,088 54,270 37,526 184,194 106,477
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt
+- id: c107
+  fact: 'OUR SUM: down 41% in three months.'
+  says: []
+  used_in:
+  - outline
+  value: -40.87
+  unit: percent
+  as_of: '2023-04-29'
+  kind: own
+  calc: (c106 / c105 - 1) * 100
+  source: Our own sum, from the rows in calc
+- id: c108
+  fact: 'And a loss: 15.9 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 15900000
+  unit: USD loss
+  as_of: '2023-04-29'
+  source: Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023020320/credoq42023ex-991.htm
+  kind: primary
+  quote: GAAP net loss of $15.9 million and non-GAAP net loss of $5.7 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt
+- id: c109
+  fact: Brennan on the call, 1 March 2023.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-03-01'
+  source: Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/54001-q3-2023/
+  kind: secondary
+  quote: Clearly, we're learning that things can change.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-03-01-call-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c110
+  fact: And what he had believed.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-03-01'
+  source: Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/54001-q3-2023/
+  kind: secondary
+  quote: our confidence was bolstered by the backlog I had in hand and the forecast I had in hand
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-03-01-call-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c111
+  fact: And his disappointment.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-03-01'
+  source: Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/54001-q3-2023/
+  kind: secondary
+  quote: Clearly, we're disappointed about the adjustment in the near-term outlook given the disruption with our largest customer.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-03-01-call-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c112
+  fact: 'The forecast held: fiscal 2024 sales 193.0 million against 184.2 million.'
+  says: []
+  used_in:
+  - outline
+  value: 192970000
+  unit: USD
+  as_of: '2024-04-27'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Revenue $ 1,335,116 $ 436,775 $ 192,970
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  note: Up 4.8%, so "about flat". Fiscal 2024 also lost 28.4 million dollars.
+- id: c113
+  fact: Then the turn, in writing, 31 May 2023.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-05-31'
+  source: Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023020320/credoq42023ex-991.htm
+  kind: primary
+  quote: Compute is now facing a new horizon – generative AI.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-05-31-results-q4fy23-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: 'PRIMARY: his written statement in the results release.'
+
+# ===== 7. COPPER AGAINST LIGHT, AND BOTH SIDES =====
+- id: c114
+  fact: 'Jensen Huang, 16 March 2026: copper still matters.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-16'
+  source: 'NVIDIA, "Transcript: NVIDIA GTC 2026 Keynote with Jensen Huang", 16 Mar 2026 (NVIDIA''s own transcript)'
+  url: https://www.nvidia.com/gtc/keynote/transcript.md
+  kind: primary
+  quote: is copper going to still be important? The answer is yes.
+  retrieved: '2026-12-30'
+  saved: research/sources/nvidia-2026-03-16-gtc-keynote-transcript-excerpt.txt
+  speaker: Jensen Huang
+  recording_check: READ IN THE COMPANY'S OWN TRANSCRIPT, not heard.
+  note: He is speaking of NVIDIA's own links inside its racks, not of Credo. He asks and answers himself.
+- id: c115
+  fact: And light too.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-16'
+  source: 'NVIDIA, "Transcript: NVIDIA GTC 2026 Keynote with Jensen Huang", 16 Mar 2026 (NVIDIA''s own transcript)'
+  url: https://www.nvidia.com/gtc/keynote/transcript.md
+  kind: primary
+  quote: for the first time, we will scale up with both copper and co-packaged optics
+  retrieved: '2026-12-30'
+  saved: research/sources/nvidia-2026-03-16-gtc-keynote-transcript-excerpt.txt
+  speaker: Jensen Huang
+  recording_check: READ IN THE COMPANY'S OWN TRANSCRIPT, not heard.
+- id: c116
+  fact: 'Broadcom''s chief, 4 March 2026: stay on copper as long as you can.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-04'
+  source: Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The Motley Fool (a third party's transcript)
+  url: https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript
+  kind: secondary
+  quote: you really want to use direct attached copper as long as you can
+  retrieved: '2026-12-30'
+  saved: research/sources/broadcom-2026-03-04-q1-call-transcript-excerpt.txt
+  speaker: Hock Tan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: 'Inside the rack ("scale up"), plain copper. He adds "In scaling out, we are fine with optical": Credo''s xAI cables are scale-out, so do not use him as support for them.'
+- id: c117
+  fact: 'Broadcom on links between racks: light is fine.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-04'
+  source: Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The Motley Fool (a third party's transcript)
+  url: https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript
+  kind: secondary
+  quote: In scaling out, we are fine with optical.
+  retrieved: '2026-12-30'
+  saved: research/sources/broadcom-2026-03-04-q1-call-transcript-excerpt.txt
+  speaker: Hock Tan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c118
+  fact: 'Marvell''s chief, 1 December 2026: the move to light is happening.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Marvell Technology, Inc., Q3 fiscal 2027 earnings call, 1 Dec 2026, transcript filed with the SEC (Form 425, 2 Dec 2026)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
+  kind: primary
+  quote: The transition from copper to optics in scale-up networks is happening now.
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-01-call-transcript-425-excerpt.txt
+  speaker: Matt Murphy
+  recording_check: 'READ IN A TRANSCRIPT FILED WITH THE SEC (Form 425), not heard. Speaker label read: Matt Murphy, prepared remarks.'
+  note: One week before Marvell launched copper cables of its own. "While copper and optical will coexist for a period of time".
+- id: c119
+  fact: 'Brennan, 9 December 2026: his rule.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-09'
+  source: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+  kind: secondary
+  quote: if you can use copper, you will use copper
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+- id: c120
+  fact: 'Brennan: light has never replaced copper where copper works.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-09'
+  source: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+  kind: secondary
+  quote: never in history has optical replaced copper where copper can be used
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: His claim, not a fact we can prove. Say "he says".
+- id: c121
+  fact: Brennan on the worry that customers will need longer links.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: I will say that architectures can change, and connections can become longer
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  note: The honest admission. Asked by Quinn Bolton of Needham whether customers might move to light.
+- id: c122
+  fact: 'Brennan: cables grow, light grows faster.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: We see AECs growing, but we see optics growing faster.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+- id: c123
+  fact: 'Brennan: such swings are not new.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: The bottom line on the swings with our 10% customers quarter to quarter, this is not something that's new.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+  note: THE FAIR SIDE of section 3.
+- id: c124
+  fact: 'Finance chief: three to five customers above 10% ahead.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: We expect that three to five customers will be greater than 10% of revenue in the coming quarters
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Dan Fleming
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+- id: c125
+  fact: The company expects concentration to fall.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: We expect that as our products are more widely adopted and as our number of customers increases, customer concentration will decrease.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c126
+  fact: '8 December 2026: Marvell launches its own cables.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-08'
+  source: Marvell Technology, Inc., press release "Marvell Introduces Industry-leading Active Electrical Cable Product Line to Extend Copper Reach for AI Infrastructure", 8 Dec 2026
+  url: https://investor.marvell.com/news-events/press-releases/detail/1046
+  kind: primary
+  quote: today announced the Marvell active electrical cable (AEC) product line
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-08-release-aec-excerpt.txt
+  happened_on: '2026-12-08'
+- id: c127
+  fact: Marvell claims up to 12 metres.
+  says: []
+  used_in:
+  - outline
+  value: 12
+  unit: metres, at most
+  as_of: '2026-12-08'
+  source: Marvell Technology, Inc., press release "Marvell Introduces Industry-leading Active Electrical Cable Product Line to Extend Copper Reach for AI Infrastructure", 8 Dec 2026
+  url: https://investor.marvell.com/news-events/press-releases/detail/1046
+  kind: primary
+  quote: longest AEC reach in the industry at up to 12 meters over 25 AWG cable at 800 Gbps and up to 9 meters at 1.6 Tbps
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-08-release-aec-excerpt.txt
+  note: '"when using the optional Active Link Extension feature". A maker''s claim; samples only. Credo''s is 7.'
+- id: c128
+  fact: 'Not yet on sale: general availability expected in the first quarter of 2027.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-08'
+  source: Marvell Technology, Inc., press release "Marvell Introduces Industry-leading Active Electrical Cable Product Line to Extend Copper Reach for AI Infrastructure", 8 Dec 2026
+  url: https://investor.marvell.com/news-events/press-releases/detail/1046
+  kind: primary
+  quote: Marvell is sampling its new 800G and 1.6T AEC cables now, with general availability expected in Q1 2027.
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-08-release-aec-excerpt.txt
+  stale_after: '2027-03-31'
+  note: WHAT TO WATCH NEXT, 1.
+- id: c129
+  fact: Three weeks before, the two had settled their patent dispute.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-17'
+  source: Credo, press release "Credo Reaches Settlement in Patent Dispute", 17 Nov 2026
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Reaches-Settlement-in-Patent-Dispute/default.aspx
+  kind: primary
+  quote: it has reached an agreement with Marvell Technology Inc. regarding the parties’ respective patent rights related to Active Electrical Cable (AEC) technology
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-11-17-release-marvell-patents.txt
+  happened_on: '2026-11-17'
+  sensitive: true
+  counterparty: Marvell Technology, Inc.
+  counterparty_checked: 2026-12-30 0001835632-26-000034
+  note: Settled; no finding against either. "The terms of the agreement remain confidential." Marvell's 10-Q of 1 Dec 2026 does not mention Credo. Do not link the settlement to the launch as cause.
+- id: c130
+  fact: Its named rivals.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Our principal competitors with respect to our products include Broadcom Ltd., Marvell Technology, Inc. (Marvell) and Astera Labs, Inc. (Astera), as well as various cable and optical transceiver suppliers.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c131
+  fact: 'THE TWIST: the owner of xAI has bought a maker of light links. Mesh Optical, July 2026.'
+  says: []
+  used_in:
+  - outline
+  value: 249000000
+  unit: USD in SpaceX shares
+  as_of: '2026-07-06'
+  source: Space Exploration Technologies Corp., Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026, accession 0001628280-26-066880
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Mesh Optical designs and manufactures advanced optical devices, such as optical transceivers, to transmit data at high speeds across data centers. On July 6, 2026, the Company completed the Mesh Optical Merger for a total purchase consideration of $249 million
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-10-22-10q-q3-excerpt.txt
+  happened_on: '2026-07-06'
+  counterparty: closed 2026-07-06
+  note: 'Found in SpaceX''s own 10-Q. The filing does NOT say it will replace copper cables: state both facts, no "because" (N13).'
+
+# ===== 8. MONEY, PLANS AND DEALS (R14: every line, plan, investment and partnership in the latest filings) =====
+- id: c132
+  fact: 'Net profit, quarter to 31 October 2026: 157.0 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 157000000
+  unit: USD
+  as_of: '2026-10-31'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: GAAP net income of $157.0 million and non-GAAP net income of $271.1 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c133
+  fact: Out of 100 dollars of sales, about 29 was profit.
+  says: []
+  used_in:
+  - outline
+  value: 29.1
+  unit: percent of revenue
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Net income 29.1 % 30.8 % 28.1 % 29.7 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c134
+  fact: 'Fiscal 2026 net profit: 472.3 million; two years before, a loss of 28.4 million.'
+  says: []
+  used_in:
+  - outline
+  value: 472279000
+  unit: USD
+  as_of: '2026-05-02'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Net income (loss) $ 472,279 $ 52,183 $ (28,369)
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c135
+  fact: Gross margin slipped to 63.9% from 67.5%.
+  says: []
+  used_in:
+  - outline
+  value: 63.9
+  unit: percent
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: Gross margin 63.9 % 67.5 %
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c136
+  fact: 'Forecast for the quarter to the end of January 2027: 645 to 655 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 650000000
+  unit: USD, middle of the range
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: Revenue is expected to be between $645.0 million and $655.0 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'WHAT TO WATCH NEXT, 2: these results, about early March 2027 (date not announced; last year 2 March).'
+- id: c137
+  fact: 'One business, one segment: cables brought over 90% of the growth.'
+  says: []
+  used_in:
+  - outline
+  value: 90
+  unit: percent, at least, of the increase
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: a significant increase in the volume of unit shipments of AEC products which contributed over 90% of the increase in revenue
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'R14: Credo no longer splits sales by product; it stopped in fiscal 2026. It reports by place only (next row).'
+- id: c138
+  fact: 'By destination: the United States 376.7 million, Hong Kong 46.0, Malaysia 31.5, mainland China 0.5, elsewhere 85.4 million.'
+  says: []
+  used_in:
+  - outline
+  value: 376714000
+  unit: USD shipped to the United States
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: United States $ 376,714
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'Other figures in the same table: Hong Kong 46,002; Malaysia 31,547; Mainland China 542; Rest of World 85,384 (thousands).'
+- id: c139
+  fact: The rest of the line-up besides cables.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: ZF optical transceivers; optical components including SiPho PICs and DSPs; OmniConnect AI memory and chip-to-chip interconnect; and retimers for Ethernet and PCIe
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+- id: c140
+  fact: 'The light business: more than 600 million dollars expected in fiscal 2027.'
+  says: []
+  used_in:
+  - outline
+  value: 600000000
+  unit: USD, at least, expected
+  as_of: '2026-09-01'
+  source: Credo, first-quarter fiscal 2027 earnings call, 1 Sep 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/683506-q1-2027/
+  kind: secondary
+  quote: keeps us firmly on track to deliver more than $600 million of optical revenue in fiscal 2027
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-09-01-call-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  stale_after: '2027-03-01'
+- id: c141
+  fact: 'This year: light more than 10 times bigger, cables up 50 to 60%.'
+  says: []
+  used_in:
+  - outline
+  value: 10
+  unit: times, at least, expected
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: Our optics business will grow more than 10 times this year, where AEC is just going to be somewhere in the 50%-60% range as we look at it
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+- id: c142
+  fact: '28 May 2026: bought DustPhotonics, chips for light, for 1.3 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 1300000000
+  unit: USD
+  as_of: '2026-05-28'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: the Company acquired 100% of the equity interest of DustPhotonics Ltd. (DustPhotonics), a developer of Silicon Photonics Photonic Integrated Circuit technology for optical transceivers, for a total purchase consideration of $1.3 billion
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  happened_on: '2026-05-28'
+  counterparty: closed 2026-05-28
+  note: 'The copper company hedges with light: about as much as ALL its sales of fiscal 2026.'
+- id: c143
+  fact: 'OUR SUM: the purchase equals about 97% of a year''s sales.'
+  says: []
+  used_in:
+  - outline
+  value: 97.4
+  unit: percent
+  as_of: '2026-05-28'
+  kind: own
+  calc: c142 / c44 * 100
+  source: Our own sum, from the rows in calc
+- id: c144
+  fact: '29 September 2025: bought Hyperlume, tiny lights, for 92.0 million.'
+  says: []
+  used_in:
+  - outline
+  value: 92000000
+  unit: USD
+  as_of: '2025-09-29'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: the Company acquired 100% of the equity interest of Hyperlume, Inc. (Hyperlume) ... for a total purchase consideration of $92.0 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  counterparty: closed 2025-09-29
+- id: c145
+  fact: '25 February 2026: bought CoMira for 35.1 million.'
+  says: []
+  used_in:
+  - outline
+  value: 35100000
+  unit: USD
+  as_of: '2026-02-25'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: the Company acquired 100% of the equity interest of CoMira Solutions, Inc. (Comira), a high-speed connectivity IP innovator, for a total cash consideration of $35.1 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  counterparty: closed 2026-02-25
+- id: c146
+  fact: 'October 2026: a light cable that aims for 50 metres.'
+  says: []
+  used_in:
+  - outline
+  value: 50
+  unit: metres, target
+  as_of: '2026-10-12'
+  source: Credo, press release on the 1.6T ZeroFlap active light cable, 12 Oct 2026
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Unveils-1-6T-ZeroFlap-Active-Light-Cable-Industrys-First-Row-Scale-Wide-Parallel-Optical-Interconnect-for-AI-Data-Centers/default.aspx
+  kind: primary
+  quote: With targeted reach up to 50m alongside 100 million hours mean time between failures (MTBF)
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-10-12-release-alc-excerpt.txt
+  note: 'The answer to longer links. A target: no sales yet; first sales expected in fiscal 2028 (call, 1 Dec 2026).'
+- id: c147
+  fact: 'First sales of the light cable: fiscal 2028.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
+  kind: secondary
+  quote: We continue to target our first ALC revenue in fiscal 2028.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
+  stale_after: '2027-03-01'
+- id: c148
+  fact: 'Oracle: light links built together.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Created ZeroFlap Optics with enhanced reliability, telemetry and in-band messaging with Oracle to support their need for more reliable optical interconnect
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  counterparty: Oracle Corporation
+  counterparty_checked: 2026-12-30 0001193125-26-497485
+- id: c149
+  fact: 'TensorWave, February 2026: will use Credo cables and light.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-25'
+  source: Credo, press release "TensorWave Partners with Credo to Power Next-Generation AMD-Based AI Clusters", 25 Feb 2026
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/TensorWave-Partners-with-Credo-to-Power-Next-Generation-AMD-Based-AI-Clusters/default.aspx
+  kind: primary
+  quote: TensorWave will deploy Credo’s ZeroFlap AECs and Optics for future AI cluster builds.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-02-25-release-tensorwave-excerpt.txt
+  counterparty: TensorWave
+  counterparty_checked: 'none files: TensorWave is a private company'
+- id: c150
+  fact: Rebellions (South Korea), May 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-05-20'
+  source: Credo, press release on Rebellions, 20 May 2026
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-and-Rebellions-Work-Together-to-Maximize-Operational-Efficiency-in-Enterprise-AI-Factories/default.aspx
+  kind: primary
+  quote: are working together to bring turnkey, scalable AI factories to enterprises around the world
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-05-20-release-rebellions-excerpt.txt
+  counterparty: Rebellions
+  counterparty_checked: 'none files: Rebellions is a private South Korean company'
+- id: c151
+  fact: 'Amazon, 28 December 2021: a right to buy 4.08 million shares at 10.74 dollars, earned by buying.'
+  says: []
+  used_in:
+  - outline
+  value: 4080000
+  unit: shares
+  as_of: '2021-12-28'
+  source: Credo, IPO prospectus (424B4), filed 27 Jan 2022, accession 0001628280-22-001369
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828022001369/credotechnologygroup424b4.htm
+  kind: primary
+  quote: we issued a warrant to Amazon.com NV Investment Holdings LLC (Holder) to purchase an aggregate of up to 4,080,000 of our ordinary shares at an exercise price of $10.74 per share
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2022-01-27-424b4-ipo-excerpt.txt
+  happened_on: '2021-12-28'
+  counterparty: closed 2026-05-02
+- id: c152
+  fact: 'The deal: up to 201 million dollars of payments to Credo.'
+  says: []
+  used_in:
+  - outline
+  value: 201000000
+  unit: USD, at most
+  as_of: '2021-12-28'
+  source: Credo, IPO prospectus (424B4), filed 27 Jan 2022, accession 0001628280-22-001369
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828022001369/credotechnologygroup424b4.htm
+  kind: primary
+  quote: based on the amount of global payments by Holder and its affiliates to us, up to $201.0 million in aggregate payments
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2022-01-27-424b4-ipo-excerpt.txt
+  counterparty: closed 2026-05-02
+- id: c153
+  fact: All of it earned and used by 2 May 2026.
+  says: []
+  used_in:
+  - outline
+  value: 4100000
+  unit: shares
+  as_of: '2026-05-02'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: A total of 4.1 million Customer Warrant shares were fully vested and exercised as of May 2, 2026.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  counterparty: closed 2026-05-02
+  note: So Amazon earned the whole warrant. Whether it kept the shares is not stated.
+- id: c154
+  fact: 'The plan: 5 billion dollars a year by the end of fiscal 2031.'
+  says: []
+  used_in:
+  - outline
+  value: 5000000000
+  unit: USD a year, plan
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: That plan envisions growth of the Company’s trailing four quarter revenue nearly four-fold to $5 billion by the end of fiscal 2031.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  note: A plan behind his pay award, not a forecast to investors.
+- id: c155
+  fact: 'OUR SUM: that is 3.7 times fiscal 2026.'
+  says: []
+  used_in:
+  - outline
+  value: 3.745
+  unit: times
+  as_of: '2026-08-25'
+  kind: own
+  calc: c154 / c44
+  source: Our own sum, from the rows in calc
+- id: c156
+  fact: 'His pay is tied to it: only if sales and the share price reach set goals.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: The FY27 CEO PSUs are 100% performance-based and tied to six progressively challenging performance hurdles based on both revenue and stock price growth.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  note: 'His interest in the story: mention when he praises the product.'
+- id: c157
+  fact: 'The share price since the debut, in the company''s own words: up more than 1,700% by the end of fiscal 2026.'
+  says: []
+  used_in:
+  - outline
+  value: 1700
+  unit: percent, at least
+  as_of: '2026-05-02'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: from its 2022 IPO through the end of fiscal 2026, the Company’s stock price has grown by more than 1,700%
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  note: Past, dated 2 May 2026. The shares fell later in 2026; no filed figure for that is on hand, so never leave this alone as if it were today.
+- id: c158
+  fact: 'Cash and short-term investments: 872.6 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 872600000
+  unit: USD
+  as_of: '2026-10-31'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: Ending cash and short-term investment balance of $872.6 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c159
+  fact: 'October 2025 quarter: 384.6 million raised by selling new shares.'
+  says: []
+  used_in:
+  - outline
+  value: 384600000
+  unit: USD
+  as_of: '2025-11-01'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: the Company received $384.6 million in net proceeds through the issuance of 2.7 million ordinary shares under the ATM Offering
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+- id: c160
+  fact: 'Deposits paid to reserve factory space: 113.7 million.'
+  says: []
+  used_in:
+  - outline
+  value: 113700000
+  unit: USD
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: the Company had refundable deposits of $113.7 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+- id: c161
+  fact: 'Who makes the cables: BizLink.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: BizLink Technology, Inc. (BizLink) for manufacturing our AEC products
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  counterparty: BizLink Technology, Inc.
+  counterparty_checked: 'none files: BizLink is listed in Taiwan, not with the SEC'
+- id: c162
+  fact: 'Who makes the chips: TSMC, and only TSMC, in fiscal 2026.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: we exclusively used Taiwan Semiconductor Manufacturing Company Limited (TSMC) for semiconductor wafer production
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  counterparty: 'not a deal: a supplier named in the annual report, reviewed by source-researcher, 2026-12-30'
+- id: c163
+  fact: A former NVIDIA engineering head joined the board in October 2025.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-25'
+  source: Credo, proxy statement (DEF 14A), filed 25 Aug 2026, accession 0001628280-26-058936
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026058936/crdo-20260825.htm
+  kind: primary
+  quote: Mr. Kelleher served as Senior Vice President of Hardware Engineering at NVDIA corporation from 2005 through 2024
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  note: '"NVDIA" is the filing''s own misprint. Not a tie to NVIDIA as a customer.'
+- id: c164
+  fact: '17 December 2026: founder Job Lam left the board and became head of Asia Pacific and China.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-17'
+  source: Credo, Form 8-K for 17 Dec 2026, filed 23 Dec 2026, accession 0001628280-26-081123
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026081123/crdo-20261217.htm
+  kind: primary
+  quote: Mr. Lam will transition from his role as Chief Operating Officer and continue to serve the Company in the role of General Manager, Asia Pacific and China (APAC) effective December 17, 2026.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-23-8k-board.txt
+  happened_on: '2026-12-17'
+  note: 'The filing: "not due to any disagreement with the Company".'
+- id: c165
+  fact: The other founder is still technology chief.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-30'
+  source: Credo, "Leadership Team" page, read 30 Dec 2026
+  url: https://credosemi.com/about-credo/leadership/
+  kind: primary
+  quote: Lawrence Cheng CTO and Founder
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-30-leadership-page-excerpt.txt
+
+# ===== 9. RISKS IN THE COMPANY'S OWN WORDS =====
+- id: c166
+  fact: No promise to keep buying.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: We generally do not obtain long-term commitments with our customers or commitments for minimum purchases from our customers.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  note: THE KEY RISK LINE. Set it beside the 51%.
+- id: c167
+  fact: They may simply stop.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: these customers may decide not to purchase our products or solutions at all, may purchase fewer products or solutions than they did in the past or may alter their purchasing patterns
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c168
+  fact: Cancelling can be free.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-15'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: our customers may cancel purchase orders on relatively short notice to us and without penalty to them
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c169
+  fact: Ten customers were about 90% of fiscal 2026 sales.
+  says: []
+  used_in:
+  - outline
+  value: 90
+  unit: percent of revenue
+  as_of: '2026-05-02'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: sales to our top 10 customers accounted for approximately 90% of our total revenue
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+- id: c170
+  fact: 'Contracted and still to be delivered: about 9.6 million dollars only.'
+  says: []
+  used_in:
+  - outline
+  value: 9600000
+  unit: USD
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: The contracted but unsatisfied performance obligation was approximately $9.6 million as of October 31, 2026
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'Careful: this is the accounting figure for contracts, NOT the order book (product orders of under a year are usually left out). Do not call it the backlog.'
+- id: c171
+  fact: The buyers differ from period to period.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-31'
+  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  kind: primary
+  quote: The particular customers which account for revenue concentration have varied from period-to-period
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+
+# ===== 10. COLOSSUS AND MUSK (the owner's own filings and transcript) =====
+- id: c172
+  fact: Colossus is in Memphis, Tennessee.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: “COLOSSUS” refers to our flagship data center, located on Paul R. Lowry Road in Memphis, Tennessee.
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+- id: c173
+  fact: 'The first part: about 100,000 NVIDIA H100 chips.'
+  says: []
+  used_in:
+  - outline
+  value: 100000
+  unit: processors
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: At COLOSSUS, we brought online the first cluster of approximately 100,000 H100 processors
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+  note: This first cluster is NOT said to use Credo cables. Credo's 7 m family was announced in October 2024.
+- id: c174
+  fact: Built in 122 days in an old factory.
+  says: []
+  used_in:
+  - outline
+  value: 122
+  unit: days
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: in just 122 days, repurposing the shell of an existing factory
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+- id: c175
+  fact: 'OUR SUM: about 820 AI chips a day.'
+  says: []
+  used_in:
+  - outline
+  value: 819.67
+  unit: processors a day
+  as_of: '2026-06-12'
+  kind: own
+  calc: c173 / c174
+  source: Our own sum, from the rows in calc
+- id: c176
+  fact: 'Colossus II: about 110,000 newer chips in 91 days.'
+  says: []
+  used_in:
+  - outline
+  value: 91
+  unit: days
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: At COLOSSUS II, we brought online the first cluster of approximately 110,000 GB200 processors, approximately 210 megawatts of compute power, even faster in 91 days.
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+- id: c177
+  fact: 'The builder''s own reasons for speed: liquid cooling and tightly packed racks.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: innovations in advanced liquid cooling, high-density rack layouts, and efficient networking
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+  note: 'The nearest the owner''s filing comes to this story: it names no cable maker.'
+- id: c178
+  fact: 'Computing power at 30 September 2026: 1.7 gigawatts; a year before 0.6.'
+  says: []
+  used_in:
+  - outline
+  value: 1.7
+  unit: gigawatts
+  as_of: '2026-09-30'
+  source: Space Exploration Technologies Corp., Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026, accession 0001628280-26-066880
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: Nameplate compute | 1.7 | | | 0.6 |
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-10-22-10q-q3-excerpt.txt
+  stale_after: '2027-02-01'
+  note: All of SpaceX's AI sites. Installed, not used.
+- id: c179
+  fact: 'Musk, 20 October 2026: he is often in Memphis four days a week.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-20'
+  source: SpaceX, edited transcript of its Third Quarter 2026 Webcast, 20 Oct 2026 (the company's own transcript)
+  url: https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf
+  kind: primary
+  quote: I’ve been spending personally a lot of my time in Memphis, often four days a week, night and day
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-10-20-q3-webcast-transcript-excerpt.txt
+  speaker: Elon Musk
+  recording_check: READ IN THE COMPANY'S OWN TRANSCRIPT, not heard.
+- id: c180
+  fact: 'Musk, same day: 200,000 chips a month.'
+  says: []
+  used_in:
+  - outline
+  value: 200000
+  unit: processors a month, his forecast
+  as_of: '2026-10-20'
+  source: SpaceX, edited transcript of its Third Quarter 2026 Webcast, 20 Oct 2026 (the company's own transcript)
+  url: https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf
+  kind: primary
+  quote: We’re tracking to be able to bring roughly 200,000 GB300s online per month
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-10-20-q3-webcast-transcript-excerpt.txt
+  speaker: Elon Musk
+  recording_check: READ IN THE COMPANY'S OWN TRANSCRIPT, not heard.
+  stale_after: '2027-02-01'
+  note: The same three months as Credo's surge (to 31 October). State both; nobody links them on record.
+- id: c181
+  fact: 'Musk, same day: what he expects by the end of 2027.'
+  says: []
+  used_in:
+  - outline
+  value: 13
+  unit: gigawatts, his forecast
+  as_of: '2026-10-20'
+  source: SpaceX, edited transcript of its Third Quarter 2026 Webcast, 20 Oct 2026 (the company's own transcript)
+  url: https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf
+  kind: primary
+  quote: I would be surprised if we brought on less than 13 GW of compute by the end of next year
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-10-20-q3-webcast-transcript-excerpt.txt
+  speaker: Elon Musk
+  recording_check: READ IN THE COMPANY'S OWN TRANSCRIPT, not heard.
+  stale_after: '2027-02-01'
+  note: A forecast by Musk. "next year" = 2027.
+- id: c182
+  fact: xAI belongs to SpaceX since 2 February 2026.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-02-02'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: On February 2, 2026, the Company completed its acquisition of X.AI Holdings Corp. (“xAI”), pursuant to which xAI became a wholly-owned subsidiary of the Company
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+  happened_on: '2026-02-02'
+  counterparty: closed 2026-02-02
+  note: So the buyer is now part of a listed company. Say "Musk's AI company, now part of SpaceX".
+- id: c183
+  fact: Musk controlled all three.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: controlling financial interest in the Company, xAI and X through his majority voting interest in each such entity
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-06-12-424b4-colossus-excerpt.txt
+- id: c184
+  fact: A lawsuit over the power plant at Colossus II is open.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-10-22'
+  source: Space Exploration Technologies Corp., Form 10-Q for the quarter to 30 Sep 2026, filed 22 Oct 2026, accession 0001628280-26-066880
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm
+  kind: primary
+  quote: On April 14, 2026, the National Association for the Advancement of Colored People and the NAACP Mississippi State Conference (together, the “NAACP”) filed suit against X.AI Corp. and MZX Tech, LLC
+  retrieved: '2026-12-30'
+  saved: research/sources/spacex-2026-10-22-10q-q3-excerpt.txt
+  stale_after: '2027-02-01'
+  sensitive: true
+  note: 'ALLEGED breach of the Clean Air Act by gas turbines; undecided at 22 Oct 2026; the companies oppose it. Not about cables: background only, and only with both sides.'

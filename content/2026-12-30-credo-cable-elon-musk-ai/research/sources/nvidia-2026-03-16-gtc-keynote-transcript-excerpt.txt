@@ -1,0 +1,6 @@
+SOURCE: NVIDIA, "Transcript: NVIDIA GTC 2026 Keynote with Jensen Huang", 16 Mar 2026 (NVIDIA's own transcript)
+URL: https://www.nvidia.com/gtc/keynote/transcript.md
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+We will also have Kyber CPO scale up. So for the first time, we will scale up with both copper and co-packaged optics. Okay. And so a lot of people have been asking, you know Jensen, is copper going to still be important? The answer is yes. Jensen are you going to scale up optical? Yes. Are you going to scale out optical? Yes. And so for everybody who is in our ecosystem, we need a lot more capacity. And that's really the key. We need a lot more capacity for for copper. We need a lot more capacity for optics. We need a lot more capacity for CPO. And that's the reason why we've been working with all of you to lay the foundation for this level of growth. And so Feynman will have all of that.

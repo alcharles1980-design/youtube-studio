@@ -1,0 +1,11 @@
+{
+  "file": "edgar_CRDO.csv",
+  "source": "SEC EDGAR company facts: Credo Technology Group Holding Ltd (CIK 1807794)",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001807794.json",
+  "retrieved_utc": "2026-12-31T04:14:11Z",
+  "rows": 75,
+  "sha256": "95ad1fa1f90eed8593d945720937690bf456a026c73bf4614bcf320c781388ab",
+  "tool": "pipeline/facts/facts.py v1",
+  "licence": "Public filing content: free to access and reuse (SEC webmaster FAQ, read 14 Dec 2026)",
+  "may_show_on_screen": "yes, with the filing named"
+}

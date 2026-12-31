@@ -1,0 +1,15 @@
+SOURCE: Credo, Form 10-Q for the quarter to 31 Jan 2026, filed 3 Mar 2026, accession 0001628280-26-014017
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828026014017/crdo-20260131.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Accounts Receivable January 31, 2026 May 3, 2025 
+Customer A 57 % 86 % 
+Customer B 22 % * 
+Customer C
+ 11 % * 
+Three Months Ended Nine Months Ended 
+Revenue January 31, 2026 February 1, 2025
+ January 31, 2026 February 1, 2025
+Customer A 48 % 84 % 53 % 66 % 
+Customer B 39 % * 31 % *

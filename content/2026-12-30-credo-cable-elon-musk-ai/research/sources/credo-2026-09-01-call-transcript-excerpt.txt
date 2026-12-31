@@ -1,0 +1,6 @@
+SOURCE: Credo, first-quarter fiscal 2027 earnings call, 1 Sep 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/683506-q1-2027/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Taken together, the momentum across DSPs, PICs, and ZeroFlap Optics keeps us firmly on track to deliver more than $600 million of optical revenue in fiscal 2027.  Now turning to retimers.  Our retimer business also delivered record revenue in Q1.  Growth was primarily driven by scale-up deployments using our Screaming Eagle retimer at 100GB per lane and with our Blue Heron retimer beginning to contribute at 200GB per lane.  We continue to see opportunities for the Toucan retimer as PCIe Gen 6 adoption increases, and for Screaming Eagle and Blue Heron across Ethernet and UALink.  Scale-up architectures are developing quickly, with customers making different choices around protocols, topology, and connectivity.  Our ability to support multiple protocols allows us to successfully participate across these architectures.  Now I will discuss two important emerging growth areas.

@@ -1,0 +1,12 @@
+SOURCE: Credo, fourth-quarter and fiscal 2026 results, 1 Jun 2026 (Form 8-K, accession 0001628280-26-039474, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828026039474/credoq42026ex-991.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Credo and the Credo logo are registered trademarks of Credo Technology Group Limited in the United States and other jurisdictions. All other trademarks referenced herein are the property of their respective owners.
+Credo Technology Group Holding Ltd 
+Condensed Consolidated Statements of Operations (Unaudited) 
+(In thousands, except per share amounts) 
+ Three Months Ended Year Ended 
+ May 2, 2026 January 31, 2026 May 3, 2025 May 2, 2026 May 3, 2025 
+Revenue $ 437,003 $ 407,012 $ 170,025 $ 1,335,116 $ 436,775

@@ -1,0 +1,8 @@
+SOURCE: Credo, IPO prospectus (424B4), filed 27 Jan 2022, accession 0001628280-22-001369
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828022001369/credotechnologygroup424b4.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Prior to this offering, there has been no public market for our ordinary shares. The initial public offering price per share is $10.00. Our ordinary shares have been approved for listing on The Nasdaq Global Select Market under the symbol “CRDO.”
+[...]
+On December 28, 2021, we issued a warrant to Amazon.com NV Investment Holdings LLC (Holder) to purchase an aggregate of up to 4,080,000 of our ordinary shares at an exercise price of $10.74 per share (the Customer Warrant). The exercise period of the Customer Warrant is through the seventh anniversary of the issue date. Upon issuance of the Customer Warrant, 40,000 of the shares issuable upon exercise of the Customer Warrant will vest immediately and the remainder of the shares issuable will vest in tranches over the contract term based on the amount of global payments by Holder and its affiliates to us, up to $201.0 million in aggregate payments.

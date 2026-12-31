@@ -1,0 +1,7 @@
+SOURCE: Credo, "Credo AECs Named Data Center Solution of the Year", company blog, 28 Apr 2026
+URL: https://credosemi.com/blogs/credo-aecs-named-data-center-solution-of-the-year-in-data-breakthrough-awards-program/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Recognized for their distinctive purple cables, Credo’s ZeroFlap AECs are known for delivering highly reliable interconnect for AI backend networks. AECs are the de facto standard for inter-rack connectivity and are now displacing optical rack-to-rack connections up to 7 meters.
+AECs are narrow-gauge copper cables with industry-standard connectors at each end. Credo has integrated its low-power, high-performance retimers, gearboxes and FEC circuitry in the connectors to ensure signal integrity at 56G and 112G per lane. These SerDes devices not only provide signal integrity retiming, and speed shifting, but they enable throughput with cables that are lighter weight, less volume, and more reliable than other solutions.

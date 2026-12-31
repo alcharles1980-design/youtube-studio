@@ -1,0 +1,6 @@
+SOURCE: Credo, third-quarter fiscal 2026 earnings call, 2 Mar 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/455378-q3-2026/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Our largest three customers in third quarter were also our largest in second quarter, as you would expect, but in a different order.  Let me just talk briefly about our largest customer.  They were 39% of revenue, they were also the same customer that was our largest customer in first quarter.  That was quite a large increase quarter to quarter for them.  The second largest customer was 32%.  They were our largest customer last quarter.  Finally, our third 10% customer was 17% of revenue, and that was the first hyperscaler that we had to ramp.

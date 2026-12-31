@@ -1,0 +1,8 @@
+SOURCE: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/crdo-20230429.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Our ordinary shares have been traded on the Nasdaq Global Select Market under the symbol “CRDO” since January 27, 2022, the first trading day following our IPO.
+[...]
+Total revenue $ 184,194 $ 106,477 73.0 %

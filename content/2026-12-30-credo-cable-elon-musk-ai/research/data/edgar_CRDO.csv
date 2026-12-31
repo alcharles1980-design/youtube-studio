@@ -1,0 +1,76 @@
+label,period_end,value,unit,form,filed,accession,tag,url
+Revenue,2020-04-30,53835000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Revenue,2021-04-30,58697000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Revenue,2022-04-30,106477000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Revenue,2023-04-29,184194000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Revenue,2024-04-27,192970000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Revenue,2025-05-03,436775000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Revenue,2026-05-02,1335116000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Net income,2020-04-30,1329000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Net income,2021-04-30,-27511000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Net income,2022-04-30,-22176000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Net income,2023-04-29,-16547000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Net income,2024-04-27,-28369000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Net income,2025-05-03,52183000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Net income,2026-05-02,472279000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:NetIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Operating income,2020-04-30,2071000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Operating income,2021-04-30,-25234000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Operating income,2022-04-30,-21968000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Operating income,2023-04-29,-21235000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Operating income,2024-04-27,-37058000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Operating income,2025-05-03,37124000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Operating income,2026-05-02,445005000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:OperatingIncomeLoss,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Research and development,2020-04-30,27564000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Research and development,2021-04-30,34845000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Research and development,2022-04-30,47949000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Research and development,2023-04-29,76774000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Research and development,2024-04-27,96296000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Research and development,2025-05-03,146867000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Research and development,2026-05-02,279381000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:ResearchAndDevelopmentExpense,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Share buybacks,2020-04-30,0,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:PaymentsForRepurchaseOfCommonStock,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Share buybacks,2021-04-30,22908000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:PaymentsForRepurchaseOfCommonStock,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Share buybacks,2022-04-30,0,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:PaymentsForRepurchaseOfCommonStock,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Share buybacks,2023-04-29,0,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:PaymentsForRepurchaseOfCommonStock,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+"Earnings per share, diluted",2020-04-30,0,USD/shares,10-K,2022-06-08,0001628280-22-016593,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+"Earnings per share, diluted",2021-04-30,-0.4,USD/shares,10-K,2023-06-23,0001628280-23-023187,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+"Earnings per share, diluted",2022-04-30,-0.25,USD/shares,10-K,2024-06-24,0001628280-24-029629,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+"Earnings per share, diluted",2023-04-29,-0.11,USD/shares,10-K,2025-07-02,0001628280-25-033813,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+"Earnings per share, diluted",2024-04-27,-0.18,USD/shares,10-K,2026-06-15,0001628280-26-043303,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+"Earnings per share, diluted",2025-05-03,0.29,USD/shares,10-K,2026-06-15,0001628280-26-043303,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+"Earnings per share, diluted",2026-05-02,2.51,USD/shares,10-K,2026-06-15,0001628280-26-043303,us-gaap:EarningsPerShareDiluted,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Total assets,2021-04-30,155490000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:Assets,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Total assets,2022-04-30,375689000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:Assets,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Total assets,2023-04-29,397289000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:Assets,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Total assets,2024-04-27,601932000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:Assets,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Total assets,2025-05-03,809257000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:Assets,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Total assets,2026-05-02,2295619000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:Assets,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Total liabilities,2021-04-30,12956000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:Liabilities,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Total liabilities,2022-04-30,41526000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:Liabilities,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Total liabilities,2023-04-29,49654000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:Liabilities,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Total liabilities,2024-04-27,61734000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:Liabilities,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Total liabilities,2025-05-03,127675000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:Liabilities,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Total liabilities,2026-05-02,232007000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:Liabilities,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Shareholders' equity,2020-04-30,-9408000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Shareholders' equity,2021-04-30,-55431000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Shareholders' equity,2022-04-30,334163000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Shareholders' equity,2023-04-29,347635000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Shareholders' equity,2024-04-27,540198000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Shareholders' equity,2025-05-03,681582000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Shareholders' equity,2026-05-02,2063612000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:StockholdersEquity,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Cash and equivalents,2021-04-30,103757000,USD,10-K,2022-06-08,0001628280-22-016593,us-gaap:CashAndCashEquivalentsAtCarryingValue,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Cash and equivalents,2022-04-30,259322000,USD,10-K,2023-06-23,0001628280-23-023187,us-gaap:CashAndCashEquivalentsAtCarryingValue,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Cash and equivalents,2023-04-29,108583000,USD,10-K,2024-06-24,0001628280-24-029629,us-gaap:CashAndCashEquivalentsAtCarryingValue,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Cash and equivalents,2024-04-27,66942000,USD,10-K,2025-07-02,0001628280-25-033813,us-gaap:CashAndCashEquivalentsAtCarryingValue,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Cash and equivalents,2025-05-03,236328000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:CashAndCashEquivalentsAtCarryingValue,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Cash and equivalents,2026-05-02,1164952000,USD,10-K,2026-06-15,0001628280-26-043303,us-gaap:CashAndCashEquivalentsAtCarryingValue,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Shares outstanding,2022-06-01,145304182,shares,10-K,2022-06-08,0001628280-22-016593,dei:EntityCommonStockSharesOutstanding,https://www.sec.gov/Archives/edgar/data/1807794/000162828022016593/
+Shares outstanding,2023-03-28,148566935,shares,10-K/A,2023-04-05,0001628280-23-010881,dei:EntityCommonStockSharesOutstanding,https://www.sec.gov/Archives/edgar/data/1807794/000162828023010881/
+Shares outstanding,2023-06-15,149079350,shares,10-K,2023-06-23,0001628280-23-023187,dei:EntityCommonStockSharesOutstanding,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Shares outstanding,2024-06-17,165185407,shares,10-K,2024-06-24,0001628280-24-029629,dei:EntityCommonStockSharesOutstanding,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Shares outstanding,2025-06-13,171641835,shares,10-K,2025-07-02,0001628280-25-033813,dei:EntityCommonStockSharesOutstanding,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Shares outstanding,2026-06-08,186477898,shares,10-K,2026-06-15,0001628280-26-043303,dei:EntityCommonStockSharesOutstanding,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+Market value held by the public,2021-10-31,0,USD,10-K/A,2023-04-05,0001628280-23-010881,dei:EntityPublicFloat,https://www.sec.gov/Archives/edgar/data/1807794/000162828023010881/
+Market value held by the public,2022-10-29,1500000000,USD,10-K,2023-06-23,0001628280-23-023187,dei:EntityPublicFloat,https://www.sec.gov/Archives/edgar/data/1807794/000162828023023187/
+Market value held by the public,2023-10-28,1600000000,USD,10-K,2024-06-24,0001628280-24-029629,dei:EntityPublicFloat,https://www.sec.gov/Archives/edgar/data/1807794/000162828024029629/
+Market value held by the public,2024-11-02,5800000000,USD,10-K,2025-07-02,0001628280-25-033813,dei:EntityPublicFloat,https://www.sec.gov/Archives/edgar/data/1807794/000162828025033813/
+Market value held by the public,2025-10-31,30000000000,USD,10-K,2026-06-15,0001628280-26-043303,dei:EntityPublicFloat,https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/

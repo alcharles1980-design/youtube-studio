@@ -1,0 +1,26 @@
+SOURCE: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+San Jose, Calif. (December 1, 2026) - Credo Technology Group Holding Ltd (Credo) (Nasdaq: CRDO), an innovator in providing connectivity at scale through fast, reliable, and energy-efficient system solutions, today reported financial results for the second quarter of fiscal year 2027, ended October 31, 2026.
+Second Quarter of Fiscal Year 2027 Financial Highlights
+•Revenue of $540.2 million, grew by 12.8% quarter over quarter and 101.5% year over year
+•GAAP gross margin of 63.9% and non-GAAP gross margin of 67.6% 
+•GAAP operating expenses of $200.9 million and non-GAAP operating expenses of $102.8 million
+•GAAP net income of $157.0 million and non-GAAP net income of $271.1 million
+•GAAP diluted net income per share of $0.80 and non-GAAP diluted net income per share of $1.36 
+•Ending cash and short-term investment balance of $872.6 million
+[...]
+Bill Brennan, Credo’s President and Chief Executive Officer, stated, “Credo delivered record financial results in the second quarter of fiscal 2027, with revenue of $540.2 million and non-GAAP net income of $271.1 million, growing 102% and 112% year-over-year, respectively. Our full-spectrum connectivity strategy positions us to capitalize on the rapidly expanding front-end, scale-out, scale-up and scale-in connectivity markets. By delivering highly reliable, high-performance and energy-efficient copper and optical connectivity solutions, we help our customers get to first token faster, maximize accelerator utilization, and reduce power consumption and operating costs. Ultimately, our opportunity is not simply to connect more accelerators, but to fundamentally improve the economics of AI.”
+Third Quarter of Fiscal 2027 Financial Outlook 
+•Revenue is expected to be between $645.0 million and $655.0 million
+[...]
+Credo, the Credo logo and the color purple when associated with AECs are registered trademarks of Credo Technology Group Limited in the United States and other jurisdictions. All other trademarks referenced herein are the property of their respective owners.
+[...]
+Credo Technology Group Holding Ltd 
+Condensed Consolidated Statements of Operations (Unaudited) 
+(In thousands, except per share amounts) 
+ Three Months Ended Six Months Ended 
+ October 31, 2026 August 1, 2026 November 1, 2025 October 31, 2026 November 1, 2025 
+Revenue $ 540,189 $ 479,003 $ 268,027 $ 1,019,192 $ 491,101

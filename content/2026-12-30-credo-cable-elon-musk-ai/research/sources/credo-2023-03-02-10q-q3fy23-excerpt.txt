@@ -1,0 +1,14 @@
+SOURCE: Credo, Form 10-Q for the quarter to 28 Jan 2023, filed 2 Mar 2023, accession 0001628280-23-006114
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828023006114/crdo-20230128.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+The following table summarizes the significant customers’ accounts receivable and revenue as a percentage of total accounts receivable and total revenue, respectively:
+Accounts Receivable January 28, 2023 April 30, 2022 
+Customer A 69 % * 
+Customer B 12 % * 
+Customer C * 52 % 
+Customer D * 14 % 
+ Three months ended Nine months ended 
+Revenue January 28, 2023 January 31, 2022 January 28, 2023 January 31, 2022 
+Customer A 52 % * 46 % *

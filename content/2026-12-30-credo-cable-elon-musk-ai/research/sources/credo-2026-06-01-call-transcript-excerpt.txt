@@ -1,0 +1,6 @@
+SOURCE: Credo, fourth-quarter fiscal 2026 earnings call, 1 Jun 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/555786-q4-2026/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+I think that with all of them, we've still got the ability to penetrate further into their networks.  I don't think we can point to one where we're fully deployed other than xAI.  We see great growth opportunity for both hyperscalers and neo clouds.  I think it's really going to be a long-term growth that we expect.  I don't think it's going to be as fast growth from a percentage standpoint as what we're going to see in optical, but it's going to be a continued growth driver for the company.

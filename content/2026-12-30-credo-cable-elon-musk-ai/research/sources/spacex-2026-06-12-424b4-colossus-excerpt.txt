@@ -1,0 +1,41 @@
+SOURCE: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copy read for our SpaceX film)
+URL: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+•“booster launch” refers to a rocket launch in which a booster stage provides the primary thrust during liftoff and 
+the initial phase of ascent before separating from the vehicle.
+•“bps” refers to bits per second.
+•“COLOSSUS” refers to our flagship data center, located on Paul R. Lowry Road in Memphis, Tennessee. 
+•“COLOSSUS II” refers to our data centers in Memphis, Tennessee and in Southaven, Mississippi. These data 
+centers are part of our coherent gigawatt-scale AI training cluster.
+•“Connectivity segment” refers to our Connectivity segment, which includes Starlink and associated offerings.
+[...]
+gigawatt of compute power, with additional power capacity available for data center operations. We believe speed is 
+a competitive advantage. In order to bring compute clusters online as fast as possible, we employ a vertically 
+integrated, nimble approach to construction. At COLOSSUS, we brought online the first cluster of approximately 
+100,000 H100 processors, approximately 130 megawatts of compute power, in just 122 days, repurposing the shell 
+of an existing factory. At COLOSSUS II, we brought online the first cluster of approximately 110,000 GB200 
+processors, approximately 210 megawatts of compute power, even faster in 91 days. As an illustrative comparison, 
+an industry benchmark to bring online a 100 megawatt greenfield data center is approximately two years. 
+Furthermore, in the case of COLOSSUS II, following the initial cluster, we brought online the second cluster of
+[...]
+We are able to deploy power and compute significantly faster than other AI companies through first-principles 
+thinking, behind-the-meter power generation, coupled with what we believe is the world’s largest network of 
+sustainable battery storage systems, and innovations in advanced liquid cooling, high-density rack layouts, and 
+efficient networking. Our facilities also incorporate innovative design features that limit the effects on regional 
+electricity pricing for neighbors and include advanced water cleaning, reclamation, and recycling processes to 
+support sustainable operations. We partner with utilities and communities to connect to and enhance the grid over
+[...]
+Redeemable Convertible Preferred Stock was proportionately adjusted to factor in the 2026 Stock Split. All share 
+and per share information has been retroactively adjusted to reflect the 2026 Stock Split for all periods presented. 
+On February 2, 2026, the Company completed its acquisition of X.AI Holdings Corp. (“xAI”), pursuant to which 
+xAI became a wholly-owned subsidiary of the Company (“xAI Merger”). Prior to the xAI Merger, on March 28, 
+2025, xAI completed its acquisition of X Holdings Corp. (“X”) and X.AI Corp., in which X and X.AI Corp. became 
+wholly-owned subsidiaries of xAI (“X Merger”, and collectively with xAI Merger, “Mergers”). X.AI Corp began 
+operations in March 2023 and Twitter, Inc. (“Twitter”) was acquired by Mr. Elon Musk in October 2022. The 
+Mergers were each effected through a share exchange. 
+The Mergers have been accounted for as reorganizations of entities under common control as Mr. Elon Musk had a 
+controlling financial interest in the Company, xAI and X through his majority voting interest in each such entity 
+during the years presented in these consolidated financial statements. The Company’s consolidated financial 
+statements have been prepared to reflect the retrospective combination of the net assets of the entities at their

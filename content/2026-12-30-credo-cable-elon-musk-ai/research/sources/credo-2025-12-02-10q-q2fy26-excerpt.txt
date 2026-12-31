@@ -1,0 +1,13 @@
+SOURCE: Credo, Form 10-Q for the quarter to 1 Nov 2025, filed 2 Dec 2025, accession 0001628280-25-054549
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828025054549/crdo-20251101.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+The following tables summarize the accounts receivable and revenue as a percentage of total accounts receivable and total revenue, respectively, for the Company’s most significant customers. In the tables below, customers are defined as the contracting entities who place purchase orders or enter into revenue contracts with the Company:
+Accounts Receivable November 1, 2025 May 3, 2025 
+Customer A 62 % 86 % 
+Customer B 22 % * 
+Three Months Ended Six Months Ended 
+Revenue November 1, 2025 November 2, 2024 November 1, 2025 November 2, 2024 
+Customer A 64 % 40 % 58 % 47 % 
+Customer B 16 % 14 % 25 % 10 %

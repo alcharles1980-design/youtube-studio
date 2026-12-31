@@ -1,0 +1,6 @@
+SOURCE: Credo, fourth-quarter fiscal 2025 earnings call, 2 Jun 2025, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/316017-q4-2025/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+We've talked a lot about liquid cooling and the non-linear power sourcing increase that's happening.  We really see the rack-to-rack opportunity come as those deployments increase.  You can do a lot to get significantly higher density for compute.  That really opens the door to improving the reliability of the network by replacing optical solutions with AECs, effectively eliminating link flaps.  We see that there's one customer we've publicly talked about being xAI, and that's gone very, very well.  We've accomplished their very high-level objectives in building the most reliable cluster possible.  We've got a second customer that's going to ramp this year.  The catalyst there was similar in the sense that their ability to move to these longer-length AECs really opens the door for them to improve the reliability.  I believe we'll see that over time.

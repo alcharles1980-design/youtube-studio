@@ -1,0 +1,15 @@
+SOURCE: Credo, first-quarter fiscal 2026 results, 3 Sep 2025 (Form 8-K, accession 0001807794-25-000018, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000180779425000018/credoq12026ex-991.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Condensed Consolidated Statements of Operations (Unaudited) 
+(In thousands, except per share amounts) 
+ Three Months Ended 
+ August 2, 2025 May 3, 2025 August 3, 2024 
+Revenue: 
+Product sales revenue
+ $ 217,059 $ 165,861 $ 57,325 
+IP license revenue
+ 6,015 4,164 2,389 
+Total revenue 223,074 170,025 59,714

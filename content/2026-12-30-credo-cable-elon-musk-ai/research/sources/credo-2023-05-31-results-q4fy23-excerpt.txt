@@ -1,0 +1,20 @@
+SOURCE: Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 99.1)
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828023020320/credoq42023ex-991.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Fourth Quarter of Fiscal Year 2023 Financial Highlights
+•Revenue of $32.1 million, decreased by 14.5% year over year 
+•GAAP gross margin of 57.9% and non-GAAP gross margin of 58.2% 
+•GAAP operating expenses of $35.0 million and non-GAAP operating expenses of $27.2 million
+•GAAP net loss of $15.9 million and non-GAAP net loss of $5.7 million
+[...]
+Bill Brennan, Credo’s President and Chief Executive Officer, stated, “In fiscal 2023, Credo achieved just over $184M in revenue, a 73% increase compared to fiscal 2022. Most recently, the hyperscale landscape has shifted swiftly and dramatically. Compute is now facing a new horizon – generative AI. We see this shift accelerating the demand for energy-efficient connectivity solutions that perform at the highest speeds, which is exactly where Credo excels. We believe this technology acceleration increases the degree of difficulty and will naturally slim the field of market participants. We remain confident that our technology innovation and market leadership will fuel our growth as these opportunities materialize.”
+[...]
+April 29, 2023 January 28, 2023 April 30, 2022 April 29, 2023 April 30, 2022 
+Revenue: 
+Product sales $ 23,830 $ 38,033 $ 25,298 $ 141,475 $ 73,721 
+Product engineering services 2,571 3,635 1,113 10,780 7,741 
+IP license 5,265 11,715 11,115 29,444 23,309 
+IP license engineering services 422 887 — 2,495 1,706 
+Total revenue 32,088 54,270 37,526 184,194 106,477

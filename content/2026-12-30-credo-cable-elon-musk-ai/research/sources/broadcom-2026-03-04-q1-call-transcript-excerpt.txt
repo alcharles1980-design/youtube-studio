@@ -1,0 +1,6 @@
+SOURCE: Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The Motley Fool (a third party's transcript)
+URL: https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+In scaling out, we are fine with optical. But I am talking about scaling up in a rack—a cluster domain—you really want to use direct attached copper as long as you can. And we are still, based on our technology that Broadcom has, especially on connecting XPU to XPU or even GPU to GPU, able to do it with copper. And we can push the envelope from 100G to 200G to even to 400G. We have SerDes now running 400G that can drive distance on a rack to run copper. All I am trying to say is you do not need to go run into some bright shiny object called CPO.

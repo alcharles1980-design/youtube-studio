@@ -1,0 +1,76 @@
+SOURCE: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Historically, a relatively small number of customers have accounted for a significant portion of the Company’s revenue. The particular customers which account for revenue concentration have varied from period-to-period as a result of the volumes and prices at which the customers have recently bought the Company’s products. These variations are expected to continue in the foreseeable future.
+[...]
+The following tables summarize the accounts receivable and revenue as a percentage of total accounts receivable and total revenue, respectively:
+Accounts Receivable October 31, 2026 May 2, 2026 
+Customer A 55 % 20 % 
+Customer B 26 % 53 % 
+Customer C * 19 % 
+Three Months Ended Six Months Ended 
+Revenue October 31, 2026 November 1, 2025
+ October 31, 2026 November 1, 2025
+Customer A 51 % 16 % 40 % 25 %
+[...]
+The following table summarizes revenue disaggregated by primary geographical market based on destination for revenue, which may differ from the customer’s principal offices (in thousands):
+Three Months Ended
+ Six Months Ended
+October 31, 2026
+ November 1, 2025
+ October 31, 2026
+ November 1, 2025
+United States
+ $
+ 376,714
+[...]
+Revenue allocated to remaining performance obligations represents the transaction price allocated to the performance obligations that are unsatisfied, or partially unsatisfied, which includes unearned revenue and amounts that will be invoiced and recognized as revenue in future periods. The contracted but unsatisfied performance obligation was approximately $9.6 million as of October 31, 2026, which the Company expects to recognize over the next 12 months.
+[...]
+During fiscal year 2022, the Company issued a warrant to Amazon.com NV Investment Holdings LLC (Holder) to purchase an aggregate of up to 4.1 million of the Company’s ordinary shares at an exercise price of $10.74 per share (the Customer Warrant). The Holder exercised 2.0 million Customer Warrant shares as of November 1, 2025 and a portion of shares were withheld, resulting in a net issuance of 1.9 million shares. A total of 4.1 million Customer Warrant shares were fully vested and exercised as of May 2, 2026.
+[...]
+On May 28, 2026, the Company acquired 100% of the equity interest of DustPhotonics Ltd. (DustPhotonics), a developer of Silicon Photonics Photonic Integrated Circuit technology for optical transceivers, for a total purchase consideration of $1.3 billion. This acquisition was primarily intended to position the Company with a vertically integrated connectivity stack spanning SerDes, DSP, Silicon Photonics and system integration for scale-out and scale-up networks — addressing both electrical and optical interconnects across the full AI infrastructure build-out.
+[...]
+On February 25, 2026, the Company acquired 100% of the equity interest of CoMira Solutions, Inc. (Comira), a high-speed connectivity IP innovator, for a total cash consideration of $35.1 million. This acquisition was primarily
+[...]
+Acquisition-related costs are expensed in the periods such costs are incurred and were not material for the periods presented. Pro forma results of operations have not been presented because the effect of the acquisition was not material to the Company’s financial results.
+Hyperlume
+On September 29, 2025, the Company acquired 100% of the equity interest of Hyperlume, Inc. (Hyperlume), a developer of miniature light-emitting diode (microLED)-based optical interconnect technology for chip-to-chip communication, for a total purchase consideration of $92.0 million. Total purchase consideration is attributable to cash consideration of $88.7 million and cash settlement of vested share-based payment awards of $3.3 million by Hyperlume. This acquisition was primarily intended to expand the Company’s comprehensive portfolio of end-to-end system-level connectivity solutions with Hyperlume’s cutting-edge microLED technology to address the future of artificial intelligence-driven data infrastructure deployments.
+[...]
+The Company has multiple manufacturing supply capacity reservation agreements with certain assembly subcontractors as of October 31, 2026. The agreements require the Company to make upfront deposits to the subcontractors in exchange for reserved manufacturing capacity over the agreement term, which ranges from 2 to 6 years. The deposits are refundable through future purchases upon meeting certain volume requirements. As of October 31, 2026, the Company had refundable deposits of $113.7 million of which $63.7 million was recorded in other current assets and $50.0 million in other non-current assets on the condensed consolidated balance sheet.
+[...]
+At Credo, our mission is to transform connectivity at scale through fast, reliable and energy-efficient system solutions. The Company’s high-speed copper and optical interconnect technologies deliver industry-leading power and performance from chip to cluster to meet the ever-expanding data infrastructure demands of AI. The Company’s vertically integrated connectivity product portfolio includes flagship purple ZeroFlap (ZF) Active Electrical Cables (AECs) and ZF optical transceivers; optical components including SiPho PICs and DSPs; OmniConnect AI memory and chip-to-chip interconnect; and retimers for Ethernet and PCIe—supported by the PILOT diagnostic and analytics software platform. The Company’s innovations enable our customers to connect the systems that connect the world.
+[...]
+We derive the substantial majority of our revenue from a limited number of customers. We anticipate we will continue to derive a significant portion of our revenue from a limited number of customers for the foreseeable future. We expect that as our products are more widely adopted and as our number of customers increases, customer concentration will decrease.
+We sell our products to hyperscalers, NeoClouds, original equipment manufacturers (OEMs), original design manufacturers (ODMs) and optical module manufacturers, as well as to companies in the enterprise and HPC markets. We work closely and have engagements with industry-leading companies across these segments. A relatively small number of customers have historically accounted for and continue to account for a significant portion of our revenue. We report revenue by customer in our financial statement disclosure based on the contracting parties who place purchase orders or sign revenue contracts with us. See Note 3 to our unaudited condensed consolidated financial statements included elsewhere in this Quarterly Report on Form 10-Q. However, certain of our end customers have their contract manufacturing partners place orders with us. As a result, the contract manufacturers, rather than the end customers, are reported as our customers for financial reporting purposes. As a supplement to our financial statement footnote disclosure, and to provide further insight into our end customer concentration, the following table summarizes our revenue by customer as a percentage of total revenue based on end customer profile, rather than based on the contracting parties who place purchase orders or sign revenue contracts with us:
+Three Months Ended Six Months Ended 
+Revenue October 31, 2026 November 1, 2025 October 31, 2026 November 1, 2025 
+Customer A 51 % 16 % 40 % 25 % 
+Customer D 12 % 42 % 22 % 38 %
+[...]
+The following table sets forth information derived from our unaudited condensed consolidated statements of operations expressed as a percentage of total revenue:
+Three Months Ended Six Months Ended 
+October 31, 2026 November 1, 2025 October 31, 2026 November 1, 2025 
+Revenue 100.0 % 100.0 % 100.0 % 100.0 % 
+Cost of revenue 36.1 % 32.5 % 35.8 % 32.5 % 
+Gross margin 63.9 % 67.5 % 64.2 % 67.5 %
+[...]
+Total operating expenses 37.2 % 38.1 % 38.2 % 39.1 % 
+Operating income 26.7 % 29.4 % 26.0 % 28.4 % 
+Other income, net
+ 4.0 % 1.8 % 2.9 % 1.8 % 
+Income before income taxes 30.7 % 31.2 % 28.9 % 30.2 % 
+Provision for income taxes 1.7 % 0.4 % 0.8 % 0.5 % 
+Net income 29.1 % 30.8 % 28.1 % 29.7 % 
+Comparison of Three and Six Months Ended October 31, 2026 and November 1, 2025
+Revenue
+Three Months Ended Six Months Ended 
+October 31, 2026 November 1, 2025 % Change
+ October 31, 2026 November 1, 2025 % Change 
+(in thousands, except percentages) (in thousands, except percentages) 
+Revenue $ 540,189 $ 268,027 101.5 % $ 1,019,192 $ 491,101 107.5 % 
+Total revenue for the three months ended October 31, 2026 increased by $272.2 million, compared to the same period in fiscal year 2026, primarily due to a significant increase in the volume of unit shipments of AEC products which contributed over 90% of the increase in revenue. The revenue increase was primarily driven by the ramp-up of our AEC solutions at our hyperscale data center customers during the three months ended October 31, 2026.
+[...]
+Our activities consist primarily of selling our products and conducting research and development of our products and technology. As of October 31, 2026 and May 2, 2026, we had $548.9 million and $1.2 billion in cash and cash equivalents, respectively, and working capital of $1.5 billion and $1.8 billion, respectively. Our principal use of cash is to fund our operations, invest in research and development and acquisitions of complementary businesses or technologies to support our growth. See Note 9 to our unaudited condensed consolidated financial statements included elsewhere in this Quarterly Report on Form 10-Q for a further discussion of our cash requirements under non-cancelable purchase obligations.
+During the three months ended November 1, 2025, the Company received $384.6 million in net proceeds through the issuance of 2.7 million ordinary shares under the ATM Offering. See Note 1 to our unaudited consolidated condensed financial statements included elsewhere in this Quarterly Report on Form 10-Q for a further discussion. We believe our existing cash and cash equivalents and other components of working capital will be sufficient to meet our needs for at least the next 12 months and in the longer term. Our future capital requirements will depend on many factors, including our growth rate, the timing and extent of our sales and marketing and research and development expenditures, customer demand and the continuing market acceptance of our solutions. In the event that we need to borrow funds or issue additional equity, we cannot be assured that any such additional financing will be available on terms acceptable to us, if at all. If we are unable to raise additional capital when we need it, our business, results of operations and financial condition would be adversely affected.

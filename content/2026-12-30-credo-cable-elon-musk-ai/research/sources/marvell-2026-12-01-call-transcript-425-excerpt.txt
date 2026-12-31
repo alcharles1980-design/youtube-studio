@@ -1,0 +1,6 @@
+SOURCE: Marvell Technology, Inc., Q3 fiscal 2027 earnings call, 1 Dec 2026, transcript filed with the SEC (Form 425, 2 Dec 2026)
+URL: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+The transition from copper to optics in scale-up networks is happening now. While copper and optical will coexist for a period of time, customers are already planning aggressive optical deployments beginning as early as next year and expect optical to be the vast majority over time. Importantly, the breadth of Marvell’s optical portfolio spanning multiple modulation technologies, and supported by our broadband analog TIAs and drivers puts us in a unique position to help customers adopt the optical scale-up architectures that best meet their needs.

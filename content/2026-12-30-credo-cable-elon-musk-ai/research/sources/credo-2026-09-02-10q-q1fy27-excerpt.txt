@@ -1,0 +1,10 @@
+SOURCE: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828026060111/crdo-20260801.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+We sell our products to hyperscalers, Neoclouds, original equipment manufacturers (OEMs), original design manufacturers (ODMs) and optical module manufacturers, as well as to companies in the enterprise and HPC markets. We work closely and have engagements with industry-leading companies across these segments. A relatively small number of customers have historically accounted for and continue to account for a significant portion of our revenue. We report revenue by customer in our financial statement disclosure based on the contracting parties who place purchase orders or sign revenue contracts with us. See Note 3 to our unaudited condensed consolidated financial statements included elsewhere in this Quarterly Report on Form 10-Q. However, certain of our end customers have their contract manufacturing partners place orders with us. As a result, the contract manufacturers, rather than the end customers, are reported as our customers for financial reporting purposes. As a supplement to our financial statement footnote disclosure and to provide further insight into our end customer concentration, the following table summarizes our revenue by customer as a percentage of revenue based on end customer profile, rather than based on the contracting parties who place purchase orders or sign revenue contracts with us:
+Three Months Ended 
+Revenue August 1, 2026 August 2, 2025 
+Customer C 28 % 35 % 
+Customer D 33 % 33 %

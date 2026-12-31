@@ -1,0 +1,10 @@
+SOURCE: Goldman Sachs Communacopia + Technology Conference, 10 Sep 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/377942-goldman-sachs-communicopia-technology-conference-2025/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Sure.  I'm with the company 12 years now, and when I joined the company, we had this vision that the data center was going to be driving an exponential need for more bandwidth.  It's taken many years, but it's on a super accelerated pace.  The mission's been pretty consistent and is breaking bandwidth barriers by delivering highly reliable and energy-efficient connectivity solutions.  That's what we've been at for the past decade for sure, and it's really in hyperdrive right now.  Connectivity, like within the AI space, we all think about GPUs, but it's connecting the GPUs 10,000 or 100,000 or 1 million people are talking about at very high speed with great reliability and with great energy efficiency.  That's what makes the magic happen with AI.  Just to put reliability in perspective, the connection between the GPU and the first switching layer, there is no redundancy.
+[...]
+I think 7 m is going to be the max.
+[...]
+I'm not going to, maybe that's a challenge to the copper ecosystem to do better. 7 m at 100 Gb per lane, when we talk about going to 200 Gb per lane, it probably goes from seven to five.  Tell me the first part of your question again.

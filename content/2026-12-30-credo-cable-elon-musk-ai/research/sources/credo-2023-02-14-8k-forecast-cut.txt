@@ -1,0 +1,7 @@
+SOURCE: Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828023003504/crdo-20230214.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Credo Technology Group Holding Ltd’s (“Credo’s”) largest customer has reduced its demand forecast for certain Credo products for reasons Credo understands are unrelated to Credo’s performance. Credo does not expect its market share with the customer will be affected.. 
+As a result of this reduction and macroeconomic headwinds, Credo now expects fiscal fourth quarter revenue, ending April 29, 2023, in the range of $30 million to $32 million. Also, Credo expects revenue for the full fiscal year ending April 27, 2024 will be flat compared to the full fiscal year ending April 29, 2023. From a projected low point in Q4 FY23 or Q1 FY24, Credo expects to see sequential growth during FY24. Credo’s long-term financial model remains unchanged. In addition, Credo is managing its operating expenses to support future revenue growth and profitability.

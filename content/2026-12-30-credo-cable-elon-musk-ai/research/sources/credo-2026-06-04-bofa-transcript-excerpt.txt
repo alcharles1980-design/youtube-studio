@@ -1,0 +1,6 @@
+SOURCE: BofA Global Technology Conference, 4 Jun 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/677346-bank-of-america-2026-global-technology-conference/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Reliability is becoming much, much more important in clusters because the connections between NICs and the first switch, the TOR, there's no redundancy.  In a cluster, say, of 10,000 GPUs or 100 or a million, all of these first links from GPU to switch, no redundancy.  If you do have link instabilities, it can literally bring the entire cluster down.  We learned this from our customers.  We learned it first with AECs because we had customers that were converting their rack architecture or a row architecture from connections that were longer than 7 m.  That's why we did 7 m cables, was because xAI in particular asked us because they were going to re-architect with liquid cooling so they could connect all of their GPUs, those switches with AECs, which are fundamentally bulletproof from a reliability perspective, 1,000x more reliable than laser-based optics.

@@ -1,0 +1,18 @@
+SOURCE: SpaceX, edited transcript of its Third Quarter 2026 Webcast, 20 Oct 2026 (the company's own transcript)
+URL: https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+This is a bit like the New York Yankees playing in Little League. It’s not fair. But the net result is being able
+to deploy power, cooling, and infrastructure at a rate that is vastly faster than anyone else, and may at
+some point be faster than everyone else combined. So , just let that sink in for a minute.
+I’ve been spending personally a lot of my time in Memphis, often four days a week, night and day, just
+getting the Memphis supercompute cluster, Colossus II, online. We’re tracking to be able to bring roughly
+200,000 GB300s online per month for every monthfor the remainder of this year, and continuing that pace
+next year, with next year being primarily Rubin, Vera Rubin compute.
+At this point, I would say I’m fairly confident of being able to bring an incremental 10 GW of compute online
+in 2027. That would be in addition to the roughly 3GW maybe 2.5 to 3 GW, that we’ll have online by the end
+of this year. So, let me put it this way: I would be surprised if we brought on less than 13 GW of compute by
+the end of next year.
+And as I mentioned earlier, power, cooling, and electrical equipment infrastructure is somewhat of a
+limiting factor . So, to make sure that is not a constraint for our build -out, we’re actually going to aim for

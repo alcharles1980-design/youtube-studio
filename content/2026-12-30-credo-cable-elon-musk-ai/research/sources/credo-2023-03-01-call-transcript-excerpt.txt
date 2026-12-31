@@ -1,0 +1,8 @@
+SOURCE: Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/54001-q3-2023/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Our N-1 process advantage gives us a distinct advantage across multiple competitive axes, but perhaps most importantly in power. Power efficiency is increasingly important, and Credo can help our customers lower electricity consumption through the use of all of our products. Clearly, we're disappointed about the adjustment in the near-term outlook given the disruption with our largest customer. The feedback from that customer, as well as from other customers and the additional developments I just discussed, fuels our optimism about our growth prospects in the future. We remain committed to close customer collaboration, continued innovation, and the expansion of our solution portfolio to address the ever-increasing needs for higher bandwidth and more power-efficient connectivity solutions.
+[...]
+Well, I think the way I look at that is in two ways. I look short-term, and then I look long-term. I would say short-term, look, I mean, our confidence was bolstered by the backlog I had in hand and the forecast I had in hand. Clearly, we're learning that things can change. I don't think this is something fundamental with a change in strategy on deployments. The way I felt about it maybe three to six months ago was that our opportunity would be pretty aligned with the server deployments for the near-term compute portion of their spend.

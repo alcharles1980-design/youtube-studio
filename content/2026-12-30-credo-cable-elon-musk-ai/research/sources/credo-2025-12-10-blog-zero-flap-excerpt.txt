@@ -1,0 +1,11 @@
+SOURCE: Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)
+URL: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+“This problem gets worse the bigger it gets,” said Steve. “And we’re building geometrically. What wasn’t a problem with 2,000 nodes, when you go to 20,000, suddenly becomes a really big problem. So this is real.”
+[...]
+Steve continued, “So every fabric that has a problem or for a lot of them, I go have a look. And in the back of the data hall, I see these Home Depot buckets. And they’re full of optics. And the universal standard with the bucket of optics is that no one can tell me what’s wrong with any of the optics. And you can fit a couple hundred thousand dollars’ worth of optics in one of those buckets, but that’s not the real problem. The issue is that 800G optics are in pretty high demand right now and I’d rather them be in switches than in that bucket. And in order to keep them out of the bucket, I have to know they’re good. So we have to do better. Transceivers have enough compute on them that they can do better for us.”
+[...]
+At the OCP Global Summit 2024, Credo introduced its ZeroFlap (ZF) active electrical cables (AECs) in direct response to a customer that had come to Credo with the goal of building a “zero flap” cluster. The customer was rearchitecting their server row from 18 racks to 6 racks through liquid cooling and power sourcing, enabling them to quadruple the density of their appliance racks. The customer had asked Credo to build 7-meter AEC cables with the goal of spanning the entire row in the rack and driving much better network reliability.
+“They were using all optics previously,” said Bill. “And the message they gave us was that they were losing about 20 to 30% of their productivity—their uptime—because they were fighting link flaps constantly.”

@@ -1,0 +1,62 @@
+SOURCE: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+•Created switch cable and open-sourced implementation with Microsoft to realize their vision for a highly reliable network-managed dual-ToR architecture
+•Created ZeroFlap Optics with enhanced reliability, telemetry and in-band messaging with Oracle to support their need for more reliable optical interconnect
+[...]
+ZeroFlap AECs®: Credo’s trademark purple ZeroFlap Active Electrical Cables (AECs) are plug-and-play copper interconnect cables designed for affordable, lossless operation at 100G, 200G, 400G, 800G and emerging 1.6T data speeds. AECs offer a high-performance alternative to short, thick DACs and high power, high-cost Active Optical Cables (AOCs) for data center compute and AI applications. The applications for AECs in the data center can be categorized into Servers-TOR Racks and Leaf-Spine-Router Racks. Credo offers AEC cables up to 7m to enable reliable links from GPU to network switch for AI racks with liquid cooling. The ZeroFlap AEC solutions include CLOS, SPAN, SHIFT and SWITCH family of cables. 
+•Credo ZeroFlap CLOS AECs are specifically designed for high density in-rack or High Performance Computing (HPC) rack-to-rack interconnect to support CLOS architectures, a type of non-blocking, multistage switching architecture that reduces the number of ports required in an interconnected fabric. With up to 50% less power than optical solutions and up to 75% less volume than DACs, these AECs enable CLOS cabling densities up to 1,000 cables per rack.
+•Credo ZeroFlap SPAN AECs are a plug and play replacement of AOC for high-speed interconnects. Intended for rack-to-rack connectivity, these cables support up to 7-meter reach, consume up to 50% less power than AOCs, cost less than AOCs and offer a 10-year service life.
+[...]
+We sell our products to hyperscalers, Neoclouds, OEMs, ODMs, CMs and optical module manufacturers, as well as into the enterprise and HPC markets. We work closely and have engagements with industry-leading companies across these segments. 
+We currently rely and expect to continue to rely on a limited number of customers for a significant part of our revenue. In fiscal 2026, sales to our top 10 customers accounted for approximately 90% of our total revenue. Furthermore, we had two customers that accounted for 10% or more of our total fiscal 2026.
+[...]
+•Wafer Fabrication: We currently utilize a wide range of semiconductor process generations to develop and manufacture our products. In fiscal year 2026, we exclusively used Taiwan Semiconductor Manufacturing Company Limited (TSMC) for semiconductor wafer production.
+•Package, Assembly and Testing: Upon the completion of processing at the foundry, we use third-party contractors for packaging, assembly and testing, including Amkor Technology Inc. (Amkor) and Advanced Semiconductor Engineering, Inc. (ASE) for packaging our IC products, King Yuan Electronics Company (KYEC) and Sigurd Microelectronics Corp. (Sigurd) for testing our IC products and BizLink Technology, Inc. (BizLink) for manufacturing our AEC products.
+[...]
+For additional information concerning regulatory compliance and a discussion of the risks associated with governmental regulations that may materially impact us, refer to Item 1A “Risk Factors” of this Annual Report on Form 10-K.
+Available Information
+Founded in 2008, Credo has an international footprint with offices in North America and Asia. Our registered mailing address is c/o Maples Corporate Services Limited, PO Box 309, Ugland House, Grand Cayman, KY1-1104, Cayman Islands. Our principal website is www.credosemi.com. The information contained on, or that can be accessed through, our website is not incorporated by reference into this Annual Report on Form 10-K.
+[...]
+In fiscal 2026, we had two customers that accounted for 10% or more of our total revenue. In addition, in fiscal 2026, sales to our top 10 customers accounted for approximately 90% of our total revenue. We believe our operating results for the foreseeable future will continue to depend on sales to a relatively small number of customers. In the future, these customers may decide not to purchase our products or solutions at all, may purchase fewer products or solutions than they did in the past or may alter their purchasing patterns.
+[...]
+Substantially all of our product sales to date have been made on a purchase order basis. We generally do not obtain long-term commitments with our customers or commitments for minimum purchases from our customers. Our arrangements with our customers permit our customers to cancel, change or delay their product purchase orders upon specified notice and subject to negotiated limitations. In some cases, our customers may cancel purchase orders on relatively short notice to us and without penalty to them. In addition, customers may delay delivery of orders to a subsequent fiscal quarter. Our revenue and operating results have, and could in the future, fluctuate materially and have, and could in the future, be materially and disproportionately impacted by the purchasing decisions of our customers, especially our larger customers. Our customers may decide to purchase fewer units than they have in the past, alter their purchasing patterns at any time with limited notice, change the terms on which they are prepared to do business with us or decide not to continue to purchase our products at all, any of which could cause our revenue to decline materially and materially harm our business, financial condition and
+[...]
+Currently, our competitors range from large, international companies offering a wide range of semiconductor products to smaller companies specializing in narrow markets. Our principal competitors with respect to our products include Broadcom Ltd., Marvell Technology, Inc. (Marvell) and Astera Labs, Inc. (Astera), as well as various cable and optical transceiver suppliers. We expect competition will increase as our market grows, connectivity technology advances and existing competitors improve or expand their product offerings. In addition, new companies could enter our market, creating additional competition in the future. Some of our competitors may be better situated to meet changing customer needs and secure design wins. Increasing competition in the markets in which we operate may negatively impact our revenue and gross margins. For example, competitors with greater financial resources may be able to offer lower prices than us, or they may offer additional products, services or other incentives that we may not be able to match.
+[...]
+We sell our products to hyperscalers, Neoclouds, original equipment manufacturers (OEMs), original design manufacturers (ODMs), contract manufacturers (CM) and optical module manufacturers, as well as to companies in the enterprise and HPC markets. We work closely and have engagements with industry-leading companies across these segments. A relatively small number customers have historically accounted for and continue to account for a significant portion of our revenue. We report revenue by customer in our financial statement disclosure based on the contracting parties who place purchase orders or sign revenue contracts with us. See Note 3 to our audited consolidated financial statements included elsewhere in this Annual Report on Form 10-K. However, certain of our end customers have their contract manufacturing partners place orders with us. As a result, the contract manufacturers, rather than the end customers, are reported as our customers for financial reporting purposes. As a supplement to our financial statement footnote disclosure, and to provide further insight into our end customer concentration, the following table summarizes our revenue by customer as a percentage of total revenue based on end customer profile, rather than based on the contracting parties who place purchase orders or sign revenue contracts with us:
+Year Ended 
+May 2, 2026 May 3, 2025 
+Revenue: 
+Customer B 32 % * 
+Customer D 33 % 63 % 
+Customer E 19 % *
+[...]
+Income before income taxes 35.6 % 12.6 % 
+Provision for income taxes 0.2 % 0.7 % 
+Net income 35.4 % 11.9 % 
+Comparison of Years Ended May 2, 2026 and May 3, 2025
+Revenue
+Year Ended % Change 
+May 2, 2026 May 3, 2025 
+(in thousands, except percentages) 
+Revenue $ 1,335,116 $ 436,775 205.7 %
+[...]
+The accompanying notes are an integral part of these consolidated financial statements.
+75
+Credo Technology Group Holding Ltd
+Consolidated Statements of Operations
+(in thousands, except per share amounts)
+Year Ended 
+May 2, 2026 May 3, 2025 April 27, 2024 
+Revenue $ 1,335,116 $ 436,775 $ 192,970
+[...]
+Selling, general and administrative 183,963 98,918 60,193 
+Total operating expenses 463,344 245,785 156,489 
+Operating income (loss) 445,005 37,124 (37,058) 
+Other income, net 30,430 17,746 14,313 
+Income (loss) before income taxes 475,435 54,870 (22,745) 
+Provision for income taxes 3,156 2,687 5,624 
+Net income (loss) $ 472,279 $ 52,183 $ (28,369)
