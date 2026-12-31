@@ -7,7 +7,7 @@
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/state.py show",
+  "next_step": "bash scripts/ship.sh \"Albert recorded yes is read by its checks\" (first: a fresh code review of ops/his-word-2, recorded with python3 scripts/agents.py reviewed)",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"Old media cleared (process step 18c): plan of 13 Dec 2026 listed 5 fil\". \"Ye...",
