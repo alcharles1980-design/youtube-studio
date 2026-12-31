@@ -247,4 +247,4 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 - 22 Dec 2026: any actor that writes to the repo takes the orchestrator lease first (`python3 scripts/agents.py lead`; a chat and its own wake-ups use the chat's own id from `agents.py whoami`, a scheduled job uses `lead <its own name>`) and gives it back with `agents.py done <name>`. Exit 3 means someone else holds it: report only, write nothing. The rules for sub-agents and shipping are in `docs/AGENTS_PARALLEL.md`. Limit: a job that runs in a fresh clone (the overnight engine) cannot see this lease, so it stays paused until that is solved.
 
 ## Added 30 Dec 2026: one fixed step (Albert, 23:58 ET: "Get the upgrades done first"; ours, additive)
-- **Outline:** story-editor, then ONE fresh outline read (`pipeline/qa/outline_read_prompt.md`), its REAL findings fixed. No script sentence before that.
+- **Outline:** story-editor, then ONE fresh outline read (`pipeline/qa/outline_read_prompt.md`), its REAL findings fixed (a second only if the first could not name the question, a turn or the ending). No script sentence before that.
