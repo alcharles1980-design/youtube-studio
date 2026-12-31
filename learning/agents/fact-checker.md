@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i728 NEW -> have contract_check require, for every "both years" or "like for like" card, the source... -> no check yet
 - i738 NEW -> have contract_check fail when a row named in Sources has an empty says, and... -> no check yet
 - i744 NEW -> have contract_check flag present-tense words on a row whose period has closed, and print... -> no check yet
-- ... and 23 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 24 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
