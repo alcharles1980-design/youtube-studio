@@ -1036,6 +1036,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-1994-10k-excerpt.txt
   counterparty: closed 1991-12-09
+  note: 'The same 10-K also says it outright (research/sources/oracle-1994-10k-full.txt, line 1519): "in December 1991, the Company entered into an $80 million subordinated debt agreement with Nippon Steel Corporation".'
 - id: c67
   fact: 'The Nippon Steel sum: 80 million dollars.'
   says: []
@@ -1333,7 +1334,7 @@ claims:
 - id: c85
   fact: 'September 2008: cloud computing is "complete gibberish".'
   says:
-  - In September 2008, as InformationWeek transcribed it, Ellison said what he made of all the talk. "It's really complete gibberish."
+  - In September 2008, Ellison said what he made of all the talk. "It's really complete gibberish."
   - In 2008, he had called the talk of the cloud gibberish
   used_in:
   - script
@@ -1347,7 +1348,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/informationweek-2010-05-27-ellison-cloud-2008-excerpt.txt
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
-  note: InformationWeek's own transcription of an audio file, capitals theirs. The day in September is not given.
+  note: 'InformationWeek''s own transcription of an audio file, capitals theirs. The day in September is not given. Draft 9: the spoken credit to InformationWeek was cut; it must stay on the card (AS TRANSCRIBED BY INFORMATIONWEEK).'
 - id: c86
   fact: '"When is this idiocy going to stop?"'
   says: []
@@ -1875,7 +1876,7 @@ claims:
   fact: 'July 2025: the agreement for 4.5 gigawatts.'
   says:
   - That July, OpenAI and Oracle made the agreement
-  - to build much more together
+  - to build much more for Stargate
   used_in:
   - script
   value: 4.5
@@ -1952,7 +1953,7 @@ claims:
 - id: c124
   fact: Asked about OpenAI on 14 December 2026, Oracle's finance chief said they are confident, and that it is in the audited orders.
   says:
-  - said that month that OpenAI is counted in the orders
+  - said OpenAI is counted in the orders, but gave no figure
   used_in:
   - script
   as_of: '2026-12-14'
@@ -2074,7 +2075,7 @@ claims:
 - id: c132
   fact: OUR SUM. Spread evenly, the stated partnership is about three times a year what OpenAI itself was selling, by its own pace at the end of 2025.
   says:
-  - about a third of our figure
+  - an average year of the partnership is about three times its customer's sales pace
   used_in:
   - script
   value: 3.0
@@ -2083,7 +2084,7 @@ claims:
   kind: own
   calc: (c121 / 5) / c127
   stale_after: '2027-01-30'
-  note: 'Old figure: say the date. A rival (Think School) made a like comparison. Corrected 31 Dec 2026 (it said "at most"): both figures are floors ("exceeds", "20B+"), so it is neither at most nor at least three: say "about three times". It measures sales against a yearly average only: it does not support "a customer much smaller than the deal" or "the deal is bigger than the customer" (no row holds the size or worth of OpenAI).'
+  note: 'Old figure: say the date. A rival (Think School) made a like comparison. Corrected 31 Dec 2026 (it said "at most"): both figures are floors ("exceeds", "20B+"), so it is neither at most nor at least three: say "about three times". It measures sales against a yearly average only: it does not support "a customer much smaller than the deal" or "the deal is bigger than the customer" (no row holds the size or worth of OpenAI). The "bet" is our word for this comparison, not either company''s.'
 
 # ===== 10. WHAT ORACLE HAS PROMISED: LEASES, ORDERS, BORROWING, SPENDING =====
 - id: c133
@@ -2337,7 +2338,7 @@ claims:
 - id: c150
   fact: 'Why: a new US rule of November 2026, among other things.'
   says:
-  - Oracle took some contracts out because of it
+  - Oracle also took some contracts out, because a US rule of November 2026
   used_in:
   - script
   as_of: '2026-11-30'
@@ -2353,7 +2354,7 @@ claims:
   fact: 'Oracle must give back prepayments: 6.5 billion dollars within a year.'
   says: []
   used_in:
-  - outline
+  - script
   value: 6500000000
   unit: USD
   as_of: '2026-11-30'
@@ -2368,7 +2369,7 @@ claims:
   fact: And 6.8 billion later.
   says: []
   used_in:
-  - outline
+  - script
   value: 6800000000
   unit: USD
   as_of: '2026-11-30'
@@ -2425,7 +2426,7 @@ claims:
 - id: c156
   fact: OUR SUM. 134.9 billion dollars borrowed in all.
   says:
-  - That sum covers all 134.9 billion dollars Oracle had borrowed
+  - It came to 134.9 billion dollars across the whole company
   used_in:
   - script
   value: 134851000000
@@ -2478,7 +2479,7 @@ claims:
   fact: 'Six months to 30 November 2026: sales of 41.4 billion dollars.'
   says: []
   used_in:
-  - outline
+  - script
   value: 41434000000
   unit: USD
   as_of: '2026-11-30'
@@ -2530,8 +2531,7 @@ claims:
   note: 'Borrowings only in 2026: finance leases (10.5 billion dollars at 30 November 2026, same 10-Q) are left out. The 1991 lines are debt as the 1994 10-K lists it, and that filing counts capital lease obligations as debt (its debt note: 9.0 million in 1994, 15.4 million in 1993; the 1991 amount is not stated). So the 1991 side is a little high and "about nine times" a little low. MUST carry the other side: in 1991 Oracle was losing money and could not pay easily; now it earned 9.7 billion in six months and has signed orders. A contrast, not a forecast.'
 - id: c164
   fact: 'Spent on equipment and buildings in those six months: 59.3 billion dollars.'
-  says:
-  - That's more than everything it sold
+  says: []
   used_in:
   - script
   value: 59324000000
@@ -2667,7 +2667,7 @@ claims:
   fact: OUR SUM. Together 39.7 billion dollars raised from investors in six months.
   says:
   - investors put in 39.7 billion dollars
-  - investors are still putting more in
+  - from June to November 2026 investors put more in
   used_in:
   - script
   value: 39737000000
@@ -2675,10 +2675,11 @@ claims:
   as_of: '2026-11-30'
   kind: own
   calc: c171 + c172
+  note: '"From June to November 2026" is the six months of the filing; both figures are net of issuing costs. A finished period: never "still".'
 - id: c174
   fact: The dearest of those bonds pays 8.65 percent.
   says:
-  - The dearest of those new bonds cost it 8.65 percent a year
+  - On the costliest new ones, it pays 8 dollars and 65 cents a year for every 100 borrowed
   used_in:
   - script
   value: 8.65
@@ -2691,6 +2692,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   counterparty: closed 2026-11-04
+  note: 8.65 percent is the rate on the notes' face value, the highest of the five November 2026 issues (7.00, 7.45, 7.85, 8.00, 8.65). It is also what "at a price" rests on (line 74).
 - id: c175
   fact: 'Interest bill, six months: 2.96 billion dollars.'
   says: []
@@ -3661,7 +3663,7 @@ claims:
 - id: c238
   fact: And his own test of the whole boom.
   says:
-  - In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence
+  - In September 2025, he told investors that in the end, all the money being spent on training artificial intelligence
   - is going to have to be translated into products that are sold
   used_in:
   - script
@@ -3674,7 +3676,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/crn-asia-2025-09-ellison-inferencing-excerpt.txt
   recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
-  note: 'THE turn: Ellison himself says the money must come back as products sold. The brackets are CRN''s: leave them out only after hearing it.'
+  note: 'THE turn: Ellison himself says the money must come back as products sold. The brackets are CRN''s: leave them out only after hearing it. Draft 9: the spoken credit to CRN was cut; it must stay on the card (AS REPORTED BY CRN).'
 - id: c239
   fact: It cannot be about the money.
   says: []
@@ -3753,7 +3755,7 @@ claims:
 - id: c244
   fact: 'OUR SUM. Sales grew only 7 percent in the four years to May 2021: the cost of coming late to the cloud.'
   says:
-  - four years later, sales were only 7 percent higher
+  - the next four years added only 7 percent
   used_in:
   - script
   value: 7.1
@@ -3999,7 +4001,7 @@ claims:
 - id: c261
   fact: No single customer was a tenth of Oracle's sales in the years to May 2024, 2025 or 2026 (c181 without its value).
   says:
-  - In the year to May 2026, no single customer, OpenAI included, made up a tenth of its sales
+  - Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026
   used_in:
   - script
   as_of: '2026-05-31'
@@ -4088,7 +4090,7 @@ claims:
 - id: c267
   fact: 'Oracle''s answer on the orders it took out: most of their value was replaced within the quarter, the rest in early December.'
   says:
-  - Its finance chief said most of their value was replaced within those three months, and the rest in early December
+  - Its finance chief said new ones replaced most of their value by the end of November, and the rest in early December, too late for the 638 billion
   used_in:
   - script
   as_of: '2026-12-14'
@@ -4102,7 +4104,7 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
   stale_after: '2027-03-11'
   counterparty: 'not a deal: the finance chief on many contracts, no customer named, reviewed by source-researcher, 2026-12-31'
-  note: 'The fair other side of c150 and c266. The December contracts are not in the 638 billion. Same page in the call: she lists new contracts, sales and the removals as "basically" all that moved the orders.'
+  note: 'The fair other side of c150 and c266. The December contracts are not in the 638 billion. Same page in the call: she lists new contracts, sales and the removals as "basically" all that moved the orders. "Too late for the 638 billion" is hers too, same call: "after the quarter has closed, so that wouldn''t be reflected in those RPO numbers yet".'
 - id: c268
   fact: OUR SUM. For each dollar of yearly sales, Oracle owed about nine times as much at 30 November 2026 as at 31 May 1991.
   says:
@@ -4166,7 +4168,7 @@ claims:
 - id: c272
   fact: OUR SUM. Eleven days before OpenAI turned to its computers, Oracle already owed 86.9 billion dollars.
   says:
-  - Oracle already owed well over half that much before OpenAI used its computers
+  - was already well over half that much before OpenAI used its computers
   used_in:
   - script
   value: 86869000000
@@ -4387,7 +4389,7 @@ claims:
 - id: c287
   fact: 'The US rule of November 2026: it restricts some advanced computing services for customers based in designated locations.'
   says:
-  - A US rule of November 2026 restricts some advanced computing services for customers based in certain places
+  - a US rule of November 2026 restricts some advanced computing services for customers based in certain places
   used_in:
   - script
   as_of: '2026-11-30'
@@ -4477,7 +4479,7 @@ claims:
 - id: c293
   fact: On 9 September 2025, on its results call, Oracle's chief executive named OpenAI first among customers it had signed significant cloud contracts with.
   says:
-  - On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump
+  - On that day's call, its chief executive named OpenAI among the customers it had signed
   used_in:
   - script
   as_of: '2025-09-09'
@@ -4491,7 +4493,7 @@ claims:
   recording_check: 'NOT CONFIRMED against a recording: third-party transcript only. Tell it, do not voice it as a quotation'
   counterparty: OpenAI
   counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
-  note: 'Said just before she gave the 455 billion of signed orders. It contradicts "It didn''t name the customers behind the jump" (draft 5, line 50). It gives no sum for OpenAI. Supports: "On a call that day, its chief executive named OpenAI among the customers it had signed, but not how much of the jump was OpenAI''s." The whole page was read again on 31 December 2026: OpenAI is named three times, and only this once about a contract; no figure for it is given.'
+  note: 'Said just before she gave the 455 billion of signed orders. It contradicts "It didn''t name the customers behind the jump" (draft 5, line 50). It gives no sum for OpenAI. Supports: "On a call that day, its chief executive named OpenAI among the customers it had signed, but not how much of the jump was OpenAI''s." The whole page was read again on 31 December 2026: OpenAI is named three times, and only this once about a contract; no figure for it is given. Draft 9: the third-party transcript is credited on the card only; keep it there.'
 - id: c294
   fact: Oracle's finance chief tied the contracts taken out of the orders to the Commerce Department's new rule, by its name.
   says: []
@@ -4511,9 +4513,10 @@ claims:
   note: 'For the card at line 68: it may name the Commerce Department''s rule and her. She names no customer, no country and no sum. RPO = signed orders.'
 - id: c295
   fact: 'Orders leave the pile when they become sales: about 22 billion dollars did in the quarter to 30 November 2026, by the finance chief''s account.'
-  says: []
+  says:
+  - Part of it turned into sales, as Oracle says happens every quarter
   used_in:
-  - outline
+  - script
   as_of: '2026-11-30'
   source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
   url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
@@ -4525,4 +4528,4 @@ claims:
   recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
   stale_after: '2027-03-11'
   counterparty: 'not a deal: the finance chief on all orders, no customer named'
-  note: 'SUPPORTS LINE 68, "Some orders left it as they turned into sales": give it that says when the script''s Sources section names c295 (handoff 14). About this very quarter. Her prepared remarks say the same: "we recognize quite a bit of revenue out of our RPO as we delivered capacity". No value on the row: the 22 billion is her loose use of the quarter''s sales, not a filed count of orders used up.'
+  note: 'Line 68. About this very quarter. Her prepared remarks say the same: "we recognize quite a bit of revenue out of our RPO as we delivered capacity". No value on the row: the 22 billion is her loose use of the quarter''s sales, not a filed count of orders used up.'
