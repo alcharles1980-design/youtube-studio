@@ -421,6 +421,9 @@ claims:
   - There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.
   used_in:
   - script
+  - screen h04 tag
+  - screen h04b chart
+  - screen h04c quote card
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
   url: https://www.dwarkesh.com/p/dario-amodei-2
@@ -452,6 +455,7 @@ claims:
   - We're buying a lot. We're buying a hell of a lot.
   used_in:
   - script
+  - screen h05b quote card
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
   url: https://www.dwarkesh.com/p/dario-amodei-2
@@ -646,6 +650,7 @@ claims:
   - in the whole of 2023, Anthropic sold only 41 million dollars of AI
   used_in:
   - script
+  - screen h00b chart
   value: 41000000
   unit: USD
   as_of: '2023-12-31'
@@ -660,7 +665,7 @@ claims:
   fact: 'Sales in 2024: 386 million dollars.'
   says: []
   used_in:
-  - outline
+  - screen h00b chart
   value: 386000000
   unit: USD
   as_of: '2024-12-31'
@@ -676,6 +681,7 @@ claims:
   - more than everything it sold
   used_in:
   - script
+  - screen h00b chart
   value: 4585000000
   unit: USD
   as_of: '2025-12-31'
@@ -724,6 +730,8 @@ claims:
   - Suppose Anthropic sells the 17 billion we started with every quarter for a year
   used_in:
   - script
+  - screen h00 timeline
+  - screen h00b chart
   value: 16956000000
   unit: USD
   as_of: '2026-09-30'
@@ -1086,7 +1094,7 @@ claims:
   fact: 'Computers, nine months of 2026: 18.808 billion dollars.'
   says: []
   used_in:
-  - outline
+  - screen h03b timeline
   value: 18808000000
   unit: USD
   as_of: '2026-09-30'
@@ -1768,6 +1776,7 @@ claims:
   - Three times, founders have sold shares of their own
   used_in:
   - script
+  - screen h03c timeline
   value: 3378378
   unit: shares
   as_of: '2026-11-18'
@@ -3419,6 +3428,7 @@ claims:
   - How much each sold those two times isn't given
   used_in:
   - script
+  - screen h03c timeline
   as_of: '2025-06-30'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 293
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -3838,6 +3848,7 @@ claims:
   - no more than about a quarter of the computer bill went on serving the ones who pay
   used_in:
   - script
+  - screen h03b ring
   value: 25.6
   unit: percent (at most)
   as_of: '2026-09-30'
@@ -3970,6 +3981,7 @@ claims:
   - They sold again in April 2026, this time to a group of shareholders
   used_in:
   - script
+  - screen h03c timeline
   as_of: '2026-04-30'
   source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 293
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
@@ -5006,6 +5018,7 @@ claims:
   - That was why he wouldn't buy that much
   used_in:
   - script
+  - screen h05 headline and tag
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
   url: https://www.dwarkesh.com/p/dario-amodei-2
@@ -5217,3 +5230,16 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   note: Names all seven for c182, c183 and c184, whose sums rest on c112.
+- id: c350
+  fact: 'Plain-word gloss, screen only: a hedge is protection if a bet goes wrong.'
+  says: []
+  used_in:
+  - screen h04c card note
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 279
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: participation in investment strategies that hedge the economic risk of owning our equity securities
+  retrieved: '2026-12-31'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: 'OUR PLAIN WORDS (PILOT_LESSONS 94). The filing uses "hedge" for guarding against a loss on something owned; it prints no definition. Amodei did not explain the word in the interview (c28): never show the gloss as his.'

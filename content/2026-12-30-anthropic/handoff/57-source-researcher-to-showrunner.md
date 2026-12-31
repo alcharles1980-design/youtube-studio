@@ -1,0 +1,8 @@
+# 57: source-researcher -> showrunner (31 Dec 2026, changed opening screens against the ledger)
+
+1. **Done:** `claims.yaml`: the 9 changed scenes (h00, h00b, h03b, h03c, h04, h04b, h04c, h05, h05b) read against the saved prospectus and podcast transcript; 9 confirmed, 0 refused. Screen use written in `used_in` on c28, c30, c43, c44, c45, c48, c71, c112, c227, c255, c265, c335. New row c350: the "Hedge: protection if a bet goes wrong" gloss had no row (PILOT_LESSONS 94). No `says` was changed: `says` holds only words spoken in script.md, and the script did not change.
+2. **Checks run:** `precheck.py --stage script`: PASS, 0 FAIL of 6. `contract_check.py` (render stage): 14 FAIL, none about a `says`. One is the stale fact review (REVIEWED-VERSION; it was SCREEN-CHANGED before c350), 13 are film-wide picture and sound measurements not yet run, opening and body together. Both quotations are word for word, in order, each one unbroken passage of the transcript.
+3. **Open doubts:** none on the facts. `visuals/media_manifest.json` gives the two drawn backdrops (dr_p03_months, dr_p03_till) the source "GPU job: Z-Image-Turbo"; they are drawn by `visuals/drawn_hook.py`.
+4. **For the next stage:** the fresh fact review must also open c350. For the art-director, not a refusal: h05 lists row c28; c335 (the refusal itself) is the closer row, add it.
+5. **Definition of done met:** yes. Rows on primary sources: 267 of 350 (76%); 49 are our own sums.
+6. **Suggestion:** NEW: contract_check could FAIL a "Word: meaning" note on a card that has no ledger row; the hedge gloss passed earlier fact reviews (r3, r6, r7) on c28, which does not define it.
