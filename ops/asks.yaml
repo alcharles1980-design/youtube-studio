@@ -1116,3 +1116,13 @@
   blocks: "first-upload"
   default: "(ours) Yes to all."
   source: "channel/LAUNCH.md (section 8)"
+
+- id: "credo-angle"
+  ask: "Make the Credo video on the Elon Musk angle, titled The 7-Meter Cable Behind Elon Musk’s AI?"
+  raised: "2026-12-30"
+  why: "Credo itself is hardly searched; the Musk tie has the most viewers behind it (Colossus tour 1.45 million views) and the company’s chief named xAI on 1 Dec."
+  unblocks: "Starts the Credo source pack and script."
+  status: "open"
+  blocks: "now"
+  default: "(ours) Yes, the Musk angle with title A."
+  source: "research/2026-12-30_credo-topic/research.md"

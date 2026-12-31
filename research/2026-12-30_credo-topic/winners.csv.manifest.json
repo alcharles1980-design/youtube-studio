@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-30_credo-topic/winners.csv",
+  "sha256": "ca629bc0fdbef18957202f6b307eb80e5d0b4447527bc41f411fa3da52655a51",
+  "created_utc": "2026-12-31T03:25:34+00:00",
+  "commit": "eb295d50",
+  "branch": "video/credo",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-30_credo-topic/winners.csv --model claude-sonnet-5-6 --notes prevideo.py study, null entries skipped, filtered to on-topic titles",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "claude-sonnet-5-6",
+  "notes": "prevideo.py study, null entries skipped, filtered to on-topic titles"
+}
