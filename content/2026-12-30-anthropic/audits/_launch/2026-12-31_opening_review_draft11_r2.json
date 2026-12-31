@@ -1,0 +1,2529 @@
+{
+  "kind": "opening",
+  "key": "opening_review",
+  "video": "2026-12-30-anthropic",
+  "draft": "11",
+  "round": 2,
+  "scored_rounds_before": 1,
+  "report": "content/2026-12-30-anthropic/audits/2026-12-31_opening_review_draft11_r2.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "render-engineer",
+  "section": "4b. Opening",
+  "stamp": [
+    "Script sha: 544645ae1875",
+    "Claims sha: 6ac139fb99b2",
+    "Revision: 1fe1d93b",
+    "Claims blob: ec45ae5eecad0c5b903fd2a4e43a7cd72d591fd1",
+    "Spoken sha: e220eef4f669",
+    "Screen sha: add03758b4c5",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/content/2026-12-30-anthropic",
+  "script_sha": "544645ae1875",
+  "script_blob": "765b9322b90a7739e93626de7ad0da6a2c7c1b9e",
+  "tools": {
+    "contract_voice": "content/2026-12-30-anthropic/audits/2026-12-31_contract_check_voice_opening_draft11_round2.txt",
+    "pace_opening": "content/2026-12-30-anthropic/audits/2026-12-31_pace_check_opening_opening_draft11_round2.txt"
+  },
+  "attach": [],
+  "cut": "/home/claude/youtube-studio-anth-pics/WORK/anthropic/opening-test-v3.mp4",
+  "head": "1fe1d93bdce9467a11d6c7ea22fab0507d2d37d0",
+  "precheck": "SKIPPED by --skip-precheck (LAST PRECHECK IS NOT A PASS: none on record for this version). Reason given: pictures-stage precheck cannot pass before the body voice and cloud pack exist; the opening's own checks (opening_check, pace, loudness, holds, text fit) pass on v3 and a fact review of the changed screens passed today (round 15)",
+  "tree": {
+    "content/2026-12-30-anthropic/audits/2026-12-31_contract_check_voice_opening_draft11_round2.txt": [
+      "??",
+      "7567d9a2e77535f6"
+    ],
+    "content/2026-12-30-anthropic/audits/2026-12-31_pace_check_opening_opening_draft11_round2.txt": [
+      "??",
+      "ce41087d7ce00193"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-anthropic/visuals/archive/doc_p03_ceo.jpg": [
+      183356,
+      1798727861505676970
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/doc_p13_cover.jpg": [
+      189225,
+      1798727861989676999
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/doc_p13_seats.jpg": [
+      151418,
+      1798727862545677032
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/doc_p20_cloud.jpg": [
+      211593,
+      1798727863437677085
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/doc_p25_centre.jpg": [
+      242789,
+      1798727864162911319
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/doc_p46_300m.jpg": [
+      193895,
+      1798727864713677161
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/doc_p51_contents.jpg": [
+      288452,
+      1798727865289677195
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/nasa_gsfc_e002027.jpg": [
+      364546,
+      1798728975873743212
+    ],
+    "content/2026-12-30-anthropic/visuals/archive/nasa_gsfc_e002034.jpg": [
+      317890,
+      1798728976585743254
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_01.jpg": [
+      485156,
+      1798632035035021020
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_02.jpg": [
+      509861,
+      1798632035035850749
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_03.jpg": [
+      598388,
+      1798632035036541795
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_04.jpg": [
+      420870,
+      1798632035037557051
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p00_05.jpg": [
+      326614,
+      1798632035038168081
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p01_01.jpg": [
+      349648,
+      1798633516977005695
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p01_02.jpg": [
+      354713,
+      1798632035039231866
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p01_04.jpg": [
+      633618,
+      1798690057248214658
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p02_01.jpg": [
+      494215,
+      1798634384263399773
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p02_02.jpg": [
+      379851,
+      1798632035041363230
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_01.jpg": [
+      414660,
+      1798632035041865961
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_02.jpg": [
+      499452,
+      1798632035763315784
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_03.jpg": [
+      376818,
+      1798632035043002806
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_04.jpg": [
+      441516,
+      1798691263454779177
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p03_05.jpg": [
+      383300,
+      1798634385767399827
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_01.jpg": [
+      348636,
+      1798690064527430206
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_02.jpg": [
+      282127,
+      1798690405367450466
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_03.jpg": [
+      585204,
+      1798690057217352817
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_04.jpg": [
+      574270,
+      1798690057197375206
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_05.jpg": [
+      323116,
+      1798632035047902997
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_06.jpg": [
+      490412,
+      1798690057205366008
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p04_07.jpg": [
+      479118,
+      1798632035049215888
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p05_01.jpg": [
+      512630,
+      1798632035049944110
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p05_03.jpg": [
+      453926,
+      1798690064751430219
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_01.jpg": [
+      541408,
+      1798632035051560706
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_02.jpg": [
+      451101,
+      1798632035052525405
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_03.jpg": [
+      552432,
+      1798632035483315774
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_04.jpg": [
+      937057,
+      1798632035053953011
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_05.jpg": [
+      568822,
+      1798632035054946426
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_06.jpg": [
+      446952,
+      1798634386367399848
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p06_07.jpg": [
+      335730,
+      1798633516983368756
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p07_01.jpg": [
+      359553,
+      1798632035056723166
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p07_03.jpg": [
+      587892,
+      1798632035057419614
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p07_04.jpg": [
+      507040,
+      1798632035058129947
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p07_05.jpg": [
+      580075,
+      1798632035058629038
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p07_06.jpg": [
+      453141,
+      1798632035059240887
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p07_07.jpg": [
+      491387,
+      1798632035059884641
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p08_01.jpg": [
+      1198264,
+      1798632035060695678
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p08_02.jpg": [
+      351713,
+      1798632035061969493
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p08_03.jpg": [
+      748150,
+      1798632035062535907
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p08_05.jpg": [
+      621654,
+      1798690057241351071
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p08_06.jpg": [
+      386565,
+      1798632035064431435
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p08_07.jpg": [
+      417799,
+      1798632035064886516
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p09_01.jpg": [
+      468085,
+      1798632035065432686
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p09_03.jpg": [
+      389541,
+      1798636354175470222
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p09_04.jpg": [
+      513911,
+      1798632035743315783
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p09_05.jpg": [
+      585312,
+      1798632035547315776
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p09_06.jpg": [
+      528448,
+      1798632035067997766
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p09_07.jpg": [
+      519279,
+      1798633516983765630
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_01.jpg": [
+      310572,
+      1798632035069196666
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_02.jpg": [
+      959728,
+      1798632035070030390
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_03.jpg": [
+      436331,
+      1798632035071144708
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_04.jpg": [
+      497037,
+      1798632035071804822
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_05.jpg": [
+      580251,
+      1798632035072665107
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p10_06.jpg": [
+      398877,
+      1798632035073324507
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p11_01.jpg": [
+      284620,
+      1798633516978403019
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p11_02.jpg": [
+      900392,
+      1798690057201353425
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p11_03.jpg": [
+      407627,
+      1798638517671547595
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p11_04.jpg": [
+      313822,
+      1798632035076174602
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p12_01.jpg": [
+      422211,
+      1798632035076813820
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p12_03.jpg": [
+      424765,
+      1798632035077421056
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p12_04.jpg": [
+      720586,
+      1798632035079498527
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p13_01.jpg": [
+      534715,
+      1798632035080661466
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p13_02.jpg": [
+      351870,
+      1798632035081362752
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p13_04.jpg": [
+      420941,
+      1798632035081791606
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p13_05.jpg": [
+      393923,
+      1798632035082452094
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_01.jpg": [
+      508705,
+      1798632035083315760
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_02.jpg": [
+      566981,
+      1798634386475399852
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_03.jpg": [
+      552780,
+      1798632035084824006
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_04.jpg": [
+      384168,
+      1798632035085437162
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_06.jpg": [
+      632711,
+      1798632035086183040
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_07.jpg": [
+      668261,
+      1798633516984519467
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_08.jpg": [
+      515371,
+      1798632035087996714
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p14_09.jpg": [
+      704537,
+      1798632035088712831
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_01.jpg": [
+      472647,
+      1798691263455702633
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_03.jpg": [
+      307984,
+      1798632035090487302
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_04.jpg": [
+      589444,
+      1798632035091164576
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_05.jpg": [
+      444934,
+      1798632035091951216
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_06.jpg": [
+      592168,
+      1798632035092461950
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p15_07.jpg": [
+      828737,
+      1798632035093250541
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p16_01.jpg": [
+      344415,
+      1798632036587315813
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p16_02.jpg": [
+      859267,
+      1798632035094675220
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p16_04.jpg": [
+      600617,
+      1798632035095672734
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p16_06.jpg": [
+      481725,
+      1798632035096451084
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p16_07.jpg": [
+      453394,
+      1798632035097059421
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_01.jpg": [
+      785425,
+      1798632035097575318
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_02.jpg": [
+      267559,
+      1798638686964016114
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_03.jpg": [
+      646412,
+      1798632037551315848
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_04.jpg": [
+      1073070,
+      1798632035100025838
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_06.jpg": [
+      660114,
+      1798632035100992025
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p17_07.jpg": [
+      329906,
+      1798632036847315823
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_02.jpg": [
+      429261,
+      1798691263456491935
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_04.jpg": [
+      489438,
+      1798632035102806227
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_05.jpg": [
+      311462,
+      1798636391983471574
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_06.jpg": [
+      278570,
+      1798632035103658706
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_07.jpg": [
+      456284,
+      1798636354475470233
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_08.jpg": [
+      299962,
+      1798632035104859831
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_09.jpg": [
+      1018171,
+      1798632035106080421
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p18_10.jpg": [
+      979105,
+      1798632035107315760
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p19_01.jpg": [
+      638912,
+      1798632035108310412
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p19_02.jpg": [
+      505835,
+      1798632035108970574
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p19_04.jpg": [
+      367422,
+      1798632035109448748
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p19_09.jpg": [
+      498173,
+      1798632035110015720
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_01.jpg": [
+      402246,
+      1798632035110548974
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_02.jpg": [
+      779646,
+      1798632035111315761
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_03.jpg": [
+      330963,
+      1798632035111984968
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_04.jpg": [
+      369493,
+      1798633516977362853
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_05.jpg": [
+      644558,
+      1798632035113000495
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_06.jpg": [
+      582674,
+      1798632035113827138
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p20_07.jpg": [
+      840362,
+      1798632035114786699
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p21_01.jpg": [
+      458193,
+      1798632035115579113
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p21_02.jpg": [
+      270174,
+      1798632035116081752
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p21_03.jpg": [
+      652886,
+      1798632035116665416
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p21_04.jpg": [
+      406034,
+      1798632035117384785
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p22_01.jpg": [
+      515488,
+      1798632035118037531
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p22_02.jpg": [
+      489833,
+      1798632035118619717
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p22_03.jpg": [
+      612700,
+      1798632035119315761
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p22_04.jpg": [
+      341863,
+      1798633516978530747
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p22_05.jpg": [
+      1032859,
+      1798632035120464910
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p22_09.jpg": [
+      631269,
+      1798632035121464425
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p23_01.jpg": [
+      551395,
+      1798632035122180298
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p23_03.jpg": [
+      460493,
+      1798632035122871460
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p23_04.jpg": [
+      350160,
+      1798632035123480935
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p23_05.jpg": [
+      379854,
+      1798632035124013074
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p23_06.jpg": [
+      526407,
+      1798636353823470210
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p23_07.jpg": [
+      343409,
+      1798632035125248258
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p24_01.jpg": [
+      396405,
+      1798691263461539572
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p24_02.jpg": [
+      424240,
+      1798632035126300457
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p24_03.jpg": [
+      317939,
+      1798633516984894863
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p24_04.jpg": [
+      407657,
+      1798636354491470234
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p24_05.jpg": [
+      324982,
+      1798632035128244988
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p24_09.jpg": [
+      375411,
+      1798636461272271166
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p25_03.jpg": [
+      586567,
+      1798634462459402569
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p25_04.jpg": [
+      451282,
+      1798632035131826094
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p25_05.jpg": [
+      388982,
+      1798632035132526383
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p25_06.jpg": [
+      629810,
+      1798690057225385831
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_02.jpg": [
+      913978,
+      1798632035133140765
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_03.jpg": [
+      461277,
+      1798632035134192674
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_04.jpg": [
+      378790,
+      1798632035134716601
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_05.jpg": [
+      631149,
+      1798632035135554952
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_06.jpg": [
+      411389,
+      1798632035136335047
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_08.jpg": [
+      418845,
+      1798636391999853978
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p26_09.jpg": [
+      710782,
+      1798632035138475297
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p27_01.jpg": [
+      577603,
+      1798632035855315787
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p27_02.jpg": [
+      350471,
+      1798632035140092496
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p27_03.jpg": [
+      850481,
+      1798632035140856602
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_01.jpg": [
+      312024,
+      1798632035141651475
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_02.jpg": [
+      848776,
+      1798632035142150938
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_03.jpg": [
+      841434,
+      1798632035143315762
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_04.jpg": [
+      390842,
+      1798636391703471564
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_06.jpg": [
+      415653,
+      1798636425503472773
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_07.jpg": [
+      469387,
+      1798632035146022741
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p28_08.jpg": [
+      406851,
+      1798632035146785298
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p29_01.jpg": [
+      654266,
+      1798632037095315832
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p29_03.jpg": [
+      530906,
+      1798632035148507566
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p30_01.jpg": [
+      308740,
+      1798632035149048364
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p30_02.jpg": [
+      345802,
+      1798632035149527598
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p30_03.jpg": [
+      478985,
+      1798632035150031810
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p30_04.jpg": [
+      423014,
+      1798632035150547206
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p30_05.jpg": [
+      337149,
+      1798632035151077661
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p31_01.jpg": [
+      1009742,
+      1798632035151533413
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p31_02.jpg": [
+      972687,
+      1798632035152723547
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p31_03.jpg": [
+      855668,
+      1798632035153965980
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p31_04.jpg": [
+      247247,
+      1798632036319315804
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p31_07.jpg": [
+      304127,
+      1798632035155405502
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_01.jpg": [
+      653195,
+      1798632035155904452
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_02.jpg": [
+      367945,
+      1798632035156598467
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_03.jpg": [
+      319834,
+      1798632035157055168
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_04.jpg": [
+      415189,
+      1798632035157717125
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_05.jpg": [
+      937773,
+      1798633516978101952
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_06.jpg": [
+      320743,
+      1798632035159453762
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_07.jpg": [
+      375559,
+      1798633516984172776
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_08.jpg": [
+      540452,
+      1798633516977505469
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_09.jpg": [
+      462429,
+      1798632036067315795
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_11.jpg": [
+      696308,
+      1798632035162154686
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p32_12.jpg": [
+      727464,
+      1798632035163072216
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p33_01.jpg": [
+      500019,
+      1798636353759470207
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p33_02.jpg": [
+      422742,
+      1798632035164430617
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p33_03.jpg": [
+      396775,
+      1798632035164864455
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_01.jpg": [
+      564466,
+      1798632035165849356
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_02.jpg": [
+      529731,
+      1798632035166444850
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_03.jpg": [
+      503533,
+      1798632035167038490
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_04.jpg": [
+      499947,
+      1798632035167572586
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_05.jpg": [
+      358964,
+      1798632035168146697
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_06.jpg": [
+      1190360,
+      1798632035168622016
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_07.jpg": [
+      453137,
+      1798632035169906448
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_08.jpg": [
+      635301,
+      1798636354383470230
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p34_09.jpg": [
+      528275,
+      1798632036279315802
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p35_01.jpg": [
+      395004,
+      1798632035172220153
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p35_02.jpg": [
+      510773,
+      1798632035172865013
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p35_03.jpg": [
+      374418,
+      1798632035173457305
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p35_09.jpg": [
+      369620,
+      1798632035174042972
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p36_01.jpg": [
+      705411,
+      1798632035174620949
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p36_02.jpg": [
+      681889,
+      1798632035175428181
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p36_03.jpg": [
+      927523,
+      1798632035176340766
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p36_04.jpg": [
+      489557,
+      1798632035177405700
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_01.jpg": [
+      580788,
+      1798632035178178141
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_02.jpg": [
+      417171,
+      1798632035178757176
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_03.jpg": [
+      401463,
+      1798632035179229918
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_04.jpg": [
+      403332,
+      1798632035179711407
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_05.jpg": [
+      526603,
+      1798632035180154302
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_06.jpg": [
+      349761,
+      1798632035180687818
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p37_09.jpg": [
+      375082,
+      1798632035181282519
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_01.jpg": [
+      527481,
+      1798633516976609272
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_02.jpg": [
+      531410,
+      1798632035182997576
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_03.jpg": [
+      542283,
+      1798632035183680330
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_04.jpg": [
+      312643,
+      1798636354303470227
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_05.jpg": [
+      618222,
+      1798632035184864406
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_07.jpg": [
+      317377,
+      1798632035185562165
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_08.jpg": [
+      198387,
+      1798632035186012370
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p38_09.jpg": [
+      517530,
+      1798632035186429288
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_01.jpg": [
+      638478,
+      1798632035187315763
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_02.jpg": [
+      532387,
+      1798632035188063848
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_03.jpg": [
+      363251,
+      1798632035188629190
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_04.jpg": [
+      552604,
+      1798632035189090304
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_05.jpg": [
+      452621,
+      1798632035189882296
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_06.jpg": [
+      347144,
+      1798632035190412497
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_07.jpg": [
+      640460,
+      1798632035190974726
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_08.jpg": [
+      575362,
+      1798632035191756657
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_09.jpg": [
+      446445,
+      1798632035192332650
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_10.jpg": [
+      360080,
+      1798632035192820991
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p39_11.jpg": [
+      258744,
+      1798636354340486291
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p40_01.jpg": [
+      436338,
+      1798632035193609529
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p40_02.jpg": [
+      372226,
+      1798632037343315840
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p40_03.jpg": [
+      250948,
+      1798632035195345680
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p40_04.jpg": [
+      341190,
+      1798632035195692979
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p40_05.jpg": [
+      384171,
+      1798632035196105458
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p41_02.jpg": [
+      540277,
+      1798632035807315785
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p41_03.jpg": [
+      625743,
+      1798632035197395444
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p41_04.jpg": [
+      477743,
+      1798632035197985072
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p41_05.jpg": [
+      437249,
+      1798632035727315783
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p41_06.jpg": [
+      548739,
+      1798632035199323851
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p42_01.jpg": [
+      329095,
+      1798632035199962471
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p42_04.jpg": [
+      524491,
+      1798632035595315778
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p42_05.jpg": [
+      370917,
+      1798632035201243497
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p42_06.jpg": [
+      415953,
+      1798632037463315845
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p42_07.jpg": [
+      335970,
+      1798632035202282499
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p42_08.jpg": [
+      282747,
+      1798632035202709786
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p43_02.jpg": [
+      801245,
+      1798632035203315764
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p43_03.jpg": [
+      430190,
+      1798632035204168340
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p43_04.jpg": [
+      450485,
+      1798636354111470220
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p43_09.jpg": [
+      653249,
+      1798632035205351225
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p43_10.jpg": [
+      478081,
+      1798632035206067020
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_01.jpg": [
+      576788,
+      1798632035206598323
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_02.jpg": [
+      562253,
+      1798632035207315764
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_03.jpg": [
+      449930,
+      1798632035208174862
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_04.jpg": [
+      613714,
+      1798632035208680501
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_05.jpg": [
+      553419,
+      1798632035209382061
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_09.jpg": [
+      309060,
+      1798632035210020042
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_10.jpg": [
+      854590,
+      1798632035210648620
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_11.jpg": [
+      393654,
+      1798632035211507795
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p44_12.jpg": [
+      419103,
+      1798632035212127891
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_01.jpg": [
+      498788,
+      1798632035212762457
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_02.jpg": [
+      632674,
+      1798632035213387362
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_03.jpg": [
+      867817,
+      1798636354579470237
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_04.jpg": [
+      433517,
+      1798633516978850949
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_05.jpg": [
+      607981,
+      1798633516983539445
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_06.jpg": [
+      480548,
+      1798632035223848544
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p45_09.jpg": [
+      296804,
+      1798632035224887361
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p46_01.jpg": [
+      585674,
+      1798632035225311246
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p46_02.jpg": [
+      424969,
+      1798691263462296328
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p46_03.jpg": [
+      370517,
+      1798694246747678809
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p46_04.jpg": [
+      661919,
+      1798632035227836080
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p46_05.jpg": [
+      534329,
+      1798632035229325390
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p47_01.jpg": [
+      1034037,
+      1798632035230209522
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p47_02.jpg": [
+      826762,
+      1798690064595430210
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p47_03.jpg": [
+      529341,
+      1798632035234051314
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p48_01.jpg": [
+      517079,
+      1798632035235180453
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p48_02.jpg": [
+      623675,
+      1798632035235879070
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p48_04.jpg": [
+      321258,
+      1798634386187399842
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p48_05.jpg": [
+      445246,
+      1798632035238117216
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p48_06.jpg": [
+      341040,
+      1798636392195471582
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p49_01.jpg": [
+      422694,
+      1798632035239429450
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p49_02.jpg": [
+      631727,
+      1798632035239970943
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p49_03.jpg": [
+      262349,
+      1798636354287971796
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p49_04.jpg": [
+      331778,
+      1798632035241010445
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p50_01.jpg": [
+      639877,
+      1798632035241561808
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p50_02.jpg": [
+      523719,
+      1798632035242266017
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p50_03.jpg": [
+      454930,
+      1798632035243014757
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p50_04.jpg": [
+      652776,
+      1798632035243807093
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p50_05.jpg": [
+      332101,
+      1798636472765242632
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p51_01.jpg": [
+      495600,
+      1798632035245143097
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p51_02.jpg": [
+      873604,
+      1798632035245862271
+    ],
+    "content/2026-12-30-anthropic/visuals/backgrounds/an_p51_03.jpg": [
+      441869,
+      1798691263463233509
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_01.png": [
+      119048,
+      1798623351604690095
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_02.png": [
+      97397,
+      1798630924246522521
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_03.png": [
+      258534,
+      1798630926402914922
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_04.png": [
+      218587,
+      1798630928259282914
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p00_05.png": [
+      43658,
+      1798630929956320910
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p01_01.png": [
+      151273,
+      1798633516986131195
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p01_02.png": [
+      170837,
+      1798623351604747132
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p01_04.png": [
+      163775,
+      1798690057298158367
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p02_01.png": [
+      109065,
+      1798633516985999619
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p02_02.png": [
+      80387,
+      1798623351604807171
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_01.png": [
+      140038,
+      1798630929959346716
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_02.png": [
+      64658,
+      1798623351604877771
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_03.png": [
+      75048,
+      1798630924249793055
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_04.png": [
+      137633,
+      1798691263455179118
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p03_05.png": [
+      171355,
+      1798633516987254904
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_01.png": [
+      142409,
+      1798690058641385157
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_02.png": [
+      130770,
+      1798690303286884102
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_03.png": [
+      159334,
+      1798690057305352656
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_04.png": [
+      224987,
+      1798690057317348809
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_05.png": [
+      158080,
+      1798630924246374003
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_06.png": [
+      137938,
+      1798690057257375056
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p04_07.png": [
+      124695,
+      1798630928262603414
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p05_01.png": [
+      150112,
+      1798630929958358351
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p05_03.png": [
+      108332,
+      1798630924247913272
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_01.png": [
+      140946,
+      1798630926403764627
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_02.png": [
+      148174,
+      1798623351605024680
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_03.png": [
+      218483,
+      1798630928256531636
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_04.png": [
+      98247,
+      1798623351605072003
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_05.png": [
+      130683,
+      1798630929956384229
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_06.png": [
+      186379,
+      1798633516986363417
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p06_07.png": [
+      105116,
+      1798633516986756749
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p07_01.png": [
+      125627,
+      1798630928259569494
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p07_03.png": [
+      176022,
+      1798630929960068468
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p07_04.png": [
+      182167,
+      1798630924251754457
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p07_05.png": [
+      97042,
+      1798630926401269760
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p07_06.png": [
+      101328,
+      1798630928259054073
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p07_07.png": [
+      76014,
+      1798630929958294849
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p08_01.png": [
+      182541,
+      1798630924252549075
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p08_02.png": [
+      122441,
+      1798630926406249781
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p08_03.png": [
+      123482,
+      1798630928260057943
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p08_05.png": [
+      98899,
+      1798690057297841900
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p08_06.png": [
+      156027,
+      1798630924247727128
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p08_07.png": [
+      139334,
+      1798630926405769026
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p09_01.png": [
+      142409,
+      1798630928261535773
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p09_03.png": [
+      76116,
+      1798630929956711436
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p09_04.png": [
+      168854,
+      1798630924251549238
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p09_05.png": [
+      179917,
+      1798630926402721371
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p09_06.png": [
+      148863,
+      1798630928258965601
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p09_07.png": [
+      130597,
+      1798633516985289057
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_01.png": [
+      152229,
+      1798630924248563757
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_02.png": [
+      162916,
+      1798630926404959395
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_03.png": [
+      366876,
+      1798630928257937269
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_04.png": [
+      205484,
+      1798630929959654051
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_05.png": [
+      137882,
+      1798623351605109776
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p10_06.png": [
+      154256,
+      1798630924245815933
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p11_01.png": [
+      146527,
+      1798633516986833884
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p11_02.png": [
+      266724,
+      1798690057294554446
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p11_03.png": [
+      98552,
+      1798630929958018054
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p11_04.png": [
+      62436,
+      1798623351605156352
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p12_01.png": [
+      120462,
+      1798630924251301149
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p12_03.png": [
+      102459,
+      1798630926405395248
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p12_04.png": [
+      35863,
+      1798630928258838221
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p13_01.png": [
+      103724,
+      1798630929955004625
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p13_02.png": [
+      89141,
+      1798630924245129637
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p13_04.png": [
+      104813,
+      1798630926405945075
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p13_05.png": [
+      83428,
+      1798630928262271898
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_01.png": [
+      67557,
+      1798630929959279086
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_02.png": [
+      221102,
+      1798633516986644750
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_03.png": [
+      133022,
+      1798630928261939850
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_04.png": [
+      98266,
+      1798630926404883457
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_06.png": [
+      53988,
+      1798630929956029157
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_07.png": [
+      72572,
+      1798633516985487969
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_08.png": [
+      123434,
+      1798630926404118419
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p14_09.png": [
+      157388,
+      1798630928262863893
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_01.png": [
+      175397,
+      1798691263456016675
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_03.png": [
+      184701,
+      1798630929954533193
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_04.png": [
+      97233,
+      1798630924247992041
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_05.png": [
+      227512,
+      1798630926404693083
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_06.png": [
+      72347,
+      1798630928258896328
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p15_07.png": [
+      151677,
+      1798630929956621584
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p16_01.png": [
+      73486,
+      1798630924246856072
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p16_02.png": [
+      174774,
+      1798630926400776110
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p16_04.png": [
+      136776,
+      1798630928259199078
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p16_06.png": [
+      128577,
+      1798630929955584979
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p16_07.png": [
+      172416,
+      1798630924249519324
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_01.png": [
+      208901,
+      1798630926404301863
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_02.png": [
+      143609,
+      1798638680895331281
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_03.png": [
+      176379,
+      1798630929959898643
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_04.png": [
+      110474,
+      1798630924252222450
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_06.png": [
+      136983,
+      1798623351605246688
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p17_07.png": [
+      84166,
+      1798630926401041478
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_02.png": [
+      186271,
+      1798691263456982210
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_04.png": [
+      112877,
+      1798630926406108426
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_05.png": [
+      92881,
+      1798630928257671848
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_06.png": [
+      83865,
+      1798630929957418388
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_07.png": [
+      152033,
+      1798630924252036707
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_08.png": [
+      72625,
+      1798630926401859994
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_09.png": [
+      191910,
+      1798630928262104584
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p18_10.png": [
+      77237,
+      1798630929956172656
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p19_01.png": [
+      72148,
+      1798630928262691311
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p19_02.png": [
+      117671,
+      1798630929958610115
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p19_04.png": [
+      92764,
+      1798630926400495341
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p19_09.png": [
+      128335,
+      1798630924251952339
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_01.png": [
+      189097,
+      1798630928258731154
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_02.png": [
+      83503,
+      1798630929957538414
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_03.png": [
+      146845,
+      1798630924247459576
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_04.png": [
+      155414,
+      1798633516985564405
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_05.png": [
+      216942,
+      1798630928261284223
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_06.png": [
+      126040,
+      1798630929956866702
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p20_07.png": [
+      73189,
+      1798630924245745827
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p21_01.png": [
+      46627,
+      1798630928261876922
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p21_02.png": [
+      160900,
+      1798630924247021753
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p21_03.png": [
+      139132,
+      1798630929958690595
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p21_04.png": [
+      66985,
+      1798630926406185441
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p22_01.png": [
+      50021,
+      1798630926404539641
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p22_02.png": [
+      196761,
+      1798630928261695982
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p22_03.png": [
+      151413,
+      1798630924245909617
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p22_04.png": [
+      97132,
+      1798633516985736574
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p22_05.png": [
+      230641,
+      1798630926403850630
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p22_09.png": [
+      76188,
+      1798630928256755907
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p23_01.png": [
+      128294,
+      1798630929954782834
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p23_03.png": [
+      142530,
+      1798630926401185614
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p23_04.png": [
+      158138,
+      1798630928260587328
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p23_05.png": [
+      148892,
+      1798630929957923526
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p23_06.png": [
+      52145,
+      1798630924247662243
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p23_07.png": [
+      126890,
+      1798630924249013975
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p24_01.png": [
+      158989,
+      1798691263461894413
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p24_02.png": [
+      110781,
+      1798630929957015913
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p24_03.png": [
+      153497,
+      1798633516991550137
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p24_04.png": [
+      112543,
+      1798630926404607950
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p24_05.png": [
+      56757,
+      1798630928256896382
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p24_09.png": [
+      142026,
+      1798633516987162883
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p25_03.png": [
+      106435,
+      1798633516987023528
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p25_04.png": [
+      166271,
+      1798630926405131429
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p25_05.png": [
+      164634,
+      1798630928258597616
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p25_06.png": [
+      85361,
+      1798690057253393035
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_02.png": [
+      75560,
+      1798630926401116049
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_03.png": [
+      107140,
+      1798630928261205824
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_04.png": [
+      194178,
+      1798630929958492403
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_05.png": [
+      140685,
+      1798630924245660435
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_06.png": [
+      129406,
+      1798630924247200130
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_08.png": [
+      103334,
+      1798633516991643982
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p26_09.png": [
+      126726,
+      1798630924247290609
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p27_01.png": [
+      227731,
+      1798630928260948357
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p27_02.png": [
+      49351,
+      1798630929956953226
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p27_03.png": [
+      126322,
+      1798630924248342624
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_01.png": [
+      88785,
+      1798630926404402094
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_02.png": [
+      120543,
+      1798630928257850229
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_03.png": [
+      223698,
+      1798630929955829261
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_04.png": [
+      110964,
+      1798630926404038817
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_06.png": [
+      107795,
+      1798633516987368757
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_07.png": [
+      126877,
+      1798630929958777052
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p28_08.png": [
+      147243,
+      1798630924249095790
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p29_01.png": [
+      65869,
+      1798630924248657295
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p29_03.png": [
+      158181,
+      1798630926406020995
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p30_01.png": [
+      196285,
+      1798630928262759510
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p30_02.png": [
+      112789,
+      1798630929957136104
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p30_03.png": [
+      179157,
+      1798630924251856483
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p30_04.png": [
+      120129,
+      1798630926403601312
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p30_05.png": [
+      128222,
+      1798630928259469952
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p31_01.png": [
+      142383,
+      1798630929959115771
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p31_02.png": [
+      329850,
+      1798630924249335384
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p31_03.png": [
+      201515,
+      1798630926404203342
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p31_04.png": [
+      153920,
+      1798630929959027046
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p31_07.png": [
+      81629,
+      1798630928262346247
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_01.png": [
+      153386,
+      1798623351605294177
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_02.png": [
+      138093,
+      1798630929955080703
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_03.png": [
+      100529,
+      1798630924246692523
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_04.png": [
+      194651,
+      1798630926401928467
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_05.png": [
+      293063,
+      1798633516986228847
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_06.png": [
+      94128,
+      1798630929954321781
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_07.png": [
+      209239,
+      1798633516985815610
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_08.png": [
+      201109,
+      1798633516986542749
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_09.png": [
+      95254,
+      1798630928260306644
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_11.png": [
+      84445,
+      1798630924251463104
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p32_12.png": [
+      76346,
+      1798630929959998052
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p33_01.png": [
+      72997,
+      1798630924245365589
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p33_02.png": [
+      149581,
+      1798630926403231261
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p33_03.png": [
+      76274,
+      1798630928262202344
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_01.png": [
+      137096,
+      1798630926404800881
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_02.png": [
+      147273,
+      1798630928260680836
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_03.png": [
+      96156,
+      1798630929957836204
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_04.png": [
+      207991,
+      1798630924248907729
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_05.png": [
+      154015,
+      1798630926402291900
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_06.png": [
+      508893,
+      1798630928257235404
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_07.png": [
+      94156,
+      1798630929957345709
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_08.png": [
+      207818,
+      1798630924248066455
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p34_09.png": [
+      215607,
+      1798630926402100321
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p35_01.png": [
+      118151,
+      1798630928262952853
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p35_02.png": [
+      83984,
+      1798630929955675162
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p35_03.png": [
+      137476,
+      1798630924248422783
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p35_09.png": [
+      149215,
+      1798630926401697279
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p36_01.png": [
+      146320,
+      1798630929955482130
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p36_02.png": [
+      116614,
+      1798630928256980109
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p36_03.png": [
+      115629,
+      1798630924247121238
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p36_04.png": [
+      173550,
+      1798630926403320538
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_01.png": [
+      187632,
+      1798630928259655068
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_02.png": [
+      131445,
+      1798630929960162733
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_03.png": [
+      116014,
+      1798630926402526181
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_04.png": [
+      181857,
+      1798630924248168314
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_05.png": [
+      108754,
+      1798630929957612079
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_06.png": [
+      130337,
+      1798630924246770953
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p37_09.png": [
+      106590,
+      1798630928260141139
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_01.png": [
+      105952,
+      1798633516985658702
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_02.png": [
+      94017,
+      1798630928259127568
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_03.png": [
+      130854,
+      1798623351605348206
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_04.png": [
+      100910,
+      1798630929958224166
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_05.png": [
+      45973,
+      1798630926402036495
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_07.png": [
+      116987,
+      1798630929956242319
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_08.png": [
+      88236,
+      1798630924249619070
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p38_09.png": [
+      125925,
+      1798630928260863866
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_01.png": [
+      98990,
+      1798630924246117642
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_02.png": [
+      203058,
+      1798630926400872299
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_03.png": [
+      113029,
+      1798630928258248385
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_04.png": [
+      113232,
+      1798630929955316221
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_05.png": [
+      138626,
+      1798630924249249792
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_06.png": [
+      121194,
+      1798630928257580088
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_07.png": [
+      95753,
+      1798630929954707580
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_08.png": [
+      104972,
+      1798630926401614512
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_09.png": [
+      83471,
+      1798630928257071265
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_10.png": [
+      118531,
+      1798630924246606433
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p39_11.png": [
+      117308,
+      1798630926403516073
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p40_01.png": [
+      146803,
+      1798630929960327350
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p40_02.png": [
+      184687,
+      1798630924252300684
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p40_03.png": [
+      5836,
+      1798630926401560916
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p40_04.png": [
+      74670,
+      1798630928256828262
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p40_05.png": [
+      48416,
+      1798630929957773522
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p41_02.png": [
+      163688,
+      1798630924246282916
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p41_03.png": [
+      94266,
+      1798630926400700626
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p41_04.png": [
+      128028,
+      1798630928258156919
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p41_05.png": [
+      282133,
+      1798630929957223463
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p41_06.png": [
+      82642,
+      1798630924245209059
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p42_01.png": [
+      117866,
+      1798630924245474106
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p42_04.png": [
+      151199,
+      1798630926402383983
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p42_05.png": [
+      101086,
+      1798630928258410656
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p42_06.png": [
+      186412,
+      1798630926402816790
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p42_07.png": [
+      116880,
+      1798630929957694854
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p42_08.png": [
+      105871,
+      1798630928258333292
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p43_02.png": [
+      222491,
+      1798630926403121087
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p43_03.png": [
+      128457,
+      1798630924244902977
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p43_04.png": [
+      147264,
+      1798630928260219368
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p43_09.png": [
+      181032,
+      1798630929955933198
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p43_10.png": [
+      116289,
+      1798630929955746211
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_01.png": [
+      146775,
+      1798630928256659353
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_02.png": [
+      110341,
+      1798630929956094393
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_03.png": [
+      198531,
+      1798630929959792833
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_04.png": [
+      148383,
+      1798630924252646217
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_05.png": [
+      124313,
+      1798630926400608309
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_09.png": [
+      109686,
+      1798630924245285528
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_10.png": [
+      48541,
+      1798630924249863761
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_11.png": [
+      160651,
+      1798630926406329438
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p44_12.png": [
+      109738,
+      1798630928257486267
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_01.png": [
+      119387,
+      1798630926401348233
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_02.png": [
+      64321,
+      1798630929954938111
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_03.png": [
+      155037,
+      1798630924247566132
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_04.png": [
+      84081,
+      1798633516985925168
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_05.png": [
+      86459,
+      1798633516986462684
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_06.png": [
+      74804,
+      1798630929958861029
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p45_09.png": [
+      163469,
+      1798630928259781504
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p46_01.png": [
+      84941,
+      1798630924249181553
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p46_02.png": [
+      200885,
+      1798691263462754559
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p46_03.png": [
+      181140,
+      1798633516986923983
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p46_04.png": [
+      154179,
+      1798630929956522636
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p46_05.png": [
+      146403,
+      1798630924252398761
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p47_01.png": [
+      136789,
+      1798630926405601001
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p47_02.png": [
+      191113,
+      1798690057297395622
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p47_03.png": [
+      49945,
+      1798630928258529758
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p48_01.png": [
+      188788,
+      1798630924251648698
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p48_02.png": [
+      159898,
+      1798630926403028982
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p48_04.png": [
+      195774,
+      1798633516985384530
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p48_05.png": [
+      91932,
+      1798630929954865613
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p48_06.png": [
+      246620,
+      1798630924246001669
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p49_01.png": [
+      63929,
+      1798630926401792867
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p49_02.png": [
+      122109,
+      1798630928261794508
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p49_03.png": [
+      91437,
+      1798630929958151242
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p49_04.png": [
+      139016,
+      1798630924246198929
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p50_01.png": [
+      300343,
+      1798630928262418778
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p50_02.png": [
+      44813,
+      1798630929958092190
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p50_03.png": [
+      139603,
+      1798630924248727274
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p50_04.png": [
+      120608,
+      1798630926401427401
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p50_05.png": [
+      148251,
+      1798630926406418321
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p51_01.png": [
+      140007,
+      1798630928259887021
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p51_02.png": [
+      109182,
+      1798630929954399420
+    ],
+    "content/2026-12-30-anthropic/visuals/depth/an_p51_03.png": [
+      114805,
+      1798691263463480566
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p03_04__v1.jpg": [
+      453445,
+      1798691250472163862
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p03_04__v2.jpg": [
+      458394,
+      1798691250469517257
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p03_04__v3.jpg": [
+      441516,
+      1798691250472940962
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p15_01__v1.jpg": [
+      479204,
+      1798691250478656259
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p15_01__v2.jpg": [
+      455368,
+      1798691250477811073
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p15_01__v3.jpg": [
+      472647,
+      1798691250478429017
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p18_02__v1.jpg": [
+      487332,
+      1798691250478239361
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p18_02__v2.jpg": [
+      429261,
+      1798691250470425294
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p18_02__v3.jpg": [
+      417596,
+      1798691250475500702
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p24_01__v1.jpg": [
+      399823,
+      1798691250472653991
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p24_01__v2.jpg": [
+      380596,
+      1798691250471915420
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p24_01__v3.jpg": [
+      396405,
+      1798691250465075849
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p46_02__v1.jpg": [
+      424969,
+      1798691250471150989
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p46_02__v2.jpg": [
+      398845,
+      1798691250472403846
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p46_02__v3.jpg": [
+      412603,
+      1798691250479144243
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p51_03__v1.jpg": [
+      441746,
+      1798691250478001044
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p51_03__v2.jpg": [
+      468055,
+      1798691250477566642
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/an_p51_03__v3.jpg": [
+      441869,
+      1798691250478959278
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p03_04__v1.png": [
+      142597,
+      1798691250486276900
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p03_04__v2.png": [
+      146991,
+      1798691250481081509
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p03_04__v3.png": [
+      137633,
+      1798691250485592839
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p15_01__v1.png": [
+      189535,
+      1798691250480684548
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p15_01__v2.png": [
+      184910,
+      1798691250481258992
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p15_01__v3.png": [
+      175397,
+      1798691250486149380
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p18_02__v1.png": [
+      204391,
+      1798691250485999866
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p18_02__v2.png": [
+      186271,
+      1798691250479755834
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p18_02__v3.png": [
+      199097,
+      1798691250479964048
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p24_01__v1.png": [
+      158892,
+      1798691250480979331
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p24_01__v2.png": [
+      162975,
+      1798691250480290654
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p24_01__v3.png": [
+      158989,
+      1798691250479606208
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p46_02__v1.png": [
+      200885,
+      1798691250480570116
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p46_02__v2.png": [
+      197737,
+      1798691250485884873
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p46_02__v3.png": [
+      216219,
+      1798691250480164077
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p51_03__v1.png": [
+      116709,
+      1798691250480474665
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p51_03__v2.png": [
+      124015,
+      1798691250485765287
+    ],
+    "content/2026-12-30-anthropic/visuals/versions/depth/an_p51_03__v3.png": [
+      114805,
+      1798691250480878137
+    ],
+    "content/2026-12-30-anthropic/voice/hook.wav": [
+      6698482,
+      1798684660959109002
+    ],
+    "content/2026-12-30-anthropic/voice/hook_mix.wav": [
+      6698482,
+      1798684661511109034
+    ]
+  },
+  "launched": "2026-12-31 14:50 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_00.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_01.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_02.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_03.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_04.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_05.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_06.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_07.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_08.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_09.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_10.jpg",
+    "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_11.jpg"
+  ],
+  "saved": "2026-12-31 14:55 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 3,
+  "report_sha256": "3ad62ca0b50088598c7aa2fdc7f3973b867691881cc439f90b3b0b27e157e1f6"
+}
