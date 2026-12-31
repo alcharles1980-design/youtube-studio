@@ -3,7 +3,6 @@
 """TEXTFIT: R18e, text fits (Albert, 20 Dec 2026: "text overlapping"). Numbers: channel/imagery_targets.json "textfit".
 
   python3 pipeline/qa/text_fit.py content/<folder> [--quiet]                 read the newest pictures pack's textfit.json for this video (strict: no measurement = FAIL)
-  python3 pipeline/qa/text_fit.py hook content/<folder> HOOK.html OUT.json        measure the built hook page every 0.75 s and judge it (precheck --stage opening)
   python3 pipeline/qa/text_fit.py measure content/<folder> PAGE.html OUT.json [--paras 45-53]   measure the built page in a browser (Playwright, as shoot.py does), write OUT.json
 
 The measurement is a real browser pass over the page the engine built (it defines render(t)): for every step of the plan, at each point of step_sample_points of the
@@ -72,23 +71,6 @@ def measure(video, page, out):
     return steps
 
 
-def measure_hook(video, page, out, every=0.75):
-    """The hook page (the body measure above starts after the hook): render(t) every `every` seconds of page time, up to its TOTAL or the hook's voiced length."""
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import heavylock, pagefonts; heavylock.acquire('text_fit')      # Q12
-    from playwright.sync_api import sync_playwright
-    tags = ip.targets()['textfit']['text_tags']; steps = []
-    with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080}); pg.goto(pathlib.Path(page).resolve().as_uri())
-        pagefonts.load(pg, page); pg.wait_for_timeout(800); pg.evaluate('Promise.all(window._pre||[])')
-        total = pg.evaluate('typeof TOTAL === "number" ? TOTAL : 0') or sum(json.loads((pathlib.Path(video) / 'voice/hook_durs.json').read_text())['durs'])
-        j = 0
-        while 0.2 + j * every < total:
-            tm = round(0.2 + j * every, 2); pg.evaluate(f'render({tm})'); steps.append({'p': 'hook', 'j': j, 't': tm, 'boxes': pg.evaluate(JS, tags)}); j += 1
-        b.close()
-    pathlib.Path(out).write_text(json.dumps({'video': pathlib.Path(video).name, 'page_sha': hashlib.sha256(pathlib.Path(page).read_bytes()).hexdigest()[:16], 'steps': steps}))
-    return steps
-
-
 def newest_measure(video, work_dir=None):
     wd = pathlib.Path(work_dir) if work_dir else ip.ROOT / 'WORK'; name = pathlib.Path(video).resolve().name
     import packs
@@ -112,11 +94,6 @@ if __name__ == '__main__':
         if '--paras' in a: r = a[a.index('--paras') + 1].split('-'); ip.PARA_RANGE = (int(r[0]), int(r[-1])); a = [x for x in a if x not in ('--paras', '%s-%s' % (r[0], r[-1]))]
         if len(a) != 4: sys.exit(__doc__)
         s = measure(a[1], a[2], a[3]); f, w, i = analyse(s); print('\n'.join(f'FAIL {x}' for x in f) or i); sys.exit(1 if f else 0)
-    if a and a[0] == 'hook':
-        if len(a) != 4: sys.exit(__doc__)
-        s = measure_hook(a[1], a[2], a[3]); f, w, i = analyse(s)
-        if not any(x['boxes'] for x in s): f = ['TEXTFIT: the hook page gave no text box at all: nothing was measured']
-        print('\n'.join(f'FAIL {x}' for x in f) or i); sys.exit(1 if f else 0)
     sys.exit(ip.run_cli('text_fit', run))
 
 # Holds PILOT_LESSONS PL153 (channel/PILOT_LESSONS.md row 153; rule R18, 20 Dec 2026): this file is that lesson's check.

@@ -247,9 +247,4 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 - 22 Dec 2026: any actor that writes to the repo takes the orchestrator lease first (`python3 scripts/agents.py lead`; a chat and its own wake-ups use the chat's own id from `agents.py whoami`, a scheduled job uses `lead <its own name>`) and gives it back with `agents.py done <name>`. Exit 3 means someone else holds it: report only, write nothing. The rules for sub-agents and shipping are in `docs/AGENTS_PARALLEL.md`. Limit: a job that runs in a fresh clone (the overnight engine) cannot see this lease, so it stays paused until that is solved.
 
 ## Added 30 Dec 2026 (Albert, 23:58 ET: "Get the upgrades done first"; ours, additive)
-- **Ask what is provable before ticking.** `python3 scripts/status_sync.py content/<folder>` writes nothing. For each open box it prints the exact line to put there (date, check, result, commit)
-  where a recorded or re-run check proves it, or why a person or agent is needed; the showrunner or the owning agent reads it and applies it as any tick. It never calls provable a box of Albert's, a
-  "(no check)" box, a box with no machine-readable check, or one resting on a failed or out-of-date result. A STOP "status behind the work" is cleared by hand from this report.
-- **The opening review has its own precheck.** `python3 scripts/precheck.py content/<folder> --stage opening --cut WORK/opening-test.mp4`: every script-stage row, then pace, loudness and number holds (opening_check), the cut made from the
-  current files, text_fit on hook.html, contract_check --stage voice, a current fact review of the screens. `review.py launch opening ... --cut` asks for this stage, not the whole-film pictures stage.
 - **The script stage reads the templates.** It FAILs, with line numbers, on template placeholders or empty required fields in brief.md, outline.md and metadata.json.

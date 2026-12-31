@@ -118,41 +118,6 @@ def input_record(video_dir, mode, narration=None):
     return out
 
 
-def opening_inputs(video_dir):
-    """What the opening is made of, by content: input_record(opening) and every voice/hook* file (gaps and sentences too). pre_albert.py keeps it and status_sync.py compares."""
-    v = pathlib.Path(video_dir)
-    return {**input_record(v, 'opening'), **hook_files(v)}
-
-
-PICTURES = ('.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg', '.mp4', '.mov', '.webm')
-
-
-def pictures_sha(video_dir):
-    """One sha over every picture and clip under visuals/ and clips/ (candidates in versions/ left out): git ignores many, so nothing else records them."""
-    v = pathlib.Path(video_dir)
-    files = sorted(p for d in ('visuals', 'clips') for p in (v / d).rglob('*') if p.suffix.lower() in PICTURES and p.is_file() and not {'versions', '__pycache__'} & set(p.relative_to(v).parts))
-    return hashlib.sha256('\n'.join(f'{p.relative_to(v)} {sha256(p)}' for p in files).encode()).hexdigest()[:24]
-
-
-def has_narration(inputs): return any(n in (inputs or {}) for n in ('voice/hook_mix.wav', 'voice/hook.wav'))
-
-
-def hook_files(video_dir):
-    v = pathlib.Path(video_dir)
-    return {str(p.relative_to(v)): sha256(p) for p in sorted((v / 'voice').glob('hook*')) if p.is_file()}
-
-
-def film_facts(video_dir, cut):
-    """What review.py keeps about the opening film it hands the reviewer: the film's OWN record (only when that record is of these bytes), and the hook
-    files as they were at launch. film_inputs None = nothing shows what the film was made of."""
-    rec = {}
-    try:
-        got = json.loads(pathlib.Path(str(cut) + '.inputs.json').read_text()) if cut else {}
-        if got.get('mode') == 'opening' and got.get('film_sha256') == sha256(pathlib.Path(cut)): rec = got
-    except (OSError, ValueError, AttributeError): pass
-    return dict(film_inputs=rec.get('inputs'), film_sha256=rec.get('film_sha256'), film_pictures=rec.get('pictures'), hook_files=hook_files(video_dir))
-
-
 def write_record(video_file, video_dir, mode, narration=None, work=None, film_sha256=None):
     """Write <video_file>.inputs.json: named for the film, carrying THAT film's sha256 (pre_albert checks both), the sha256 of every input file, and the
     narration actually used with where it came from (review C 4 and 13). `narration` = {'hook': Path, 'body': Path or None}.
@@ -161,7 +126,7 @@ def write_record(video_file, video_dir, mode, narration=None, work=None, film_sh
     if not film_sha256 and not vf.is_file(): raise SystemExit(f'RECORD: {vf} is not there: write the inputs record after the video exists')
     nar = {part: {'file': pathlib.Path(p).name, 'sha256': sha256(p), 'from': narration_source(p, video_dir, work)} for part, p in (narration or {}).items() if p and pathlib.Path(p).is_file()}
     rec = pathlib.Path(str(vf) + '.inputs.json')
-    rec.write_text(json.dumps({'mode': mode, 'film': vf.name, 'film_sha256': film_sha256 or sha256(vf), 'inputs': input_record(video_dir, mode, {k: v for k, v in (narration or {}).items() if v}), 'pictures': pictures_sha(video_dir), 'narration': nar}, indent=1)); return rec
+    rec.write_text(json.dumps({'mode': mode, 'film': vf.name, 'film_sha256': film_sha256 or sha256(vf), 'inputs': input_record(video_dir, mode, {k: v for k, v in (narration or {}).items() if v}), 'narration': nar}, indent=1)); return rec
 
 
 def _key(r, with_say):

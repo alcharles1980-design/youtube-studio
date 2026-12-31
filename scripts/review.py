@@ -333,7 +333,7 @@ def precheck_gate(kind, folder, args):
     -> the text recorded in the launch record."""
     if os.environ.get('YS_TEST_NO_PRECHECK'): return 'skipped (test environment)'
     import precheck
-    ok, why = precheck.stamp_ok(folder, kind, args.get('cut'))
+    ok, why = precheck.stamp_ok(folder, kind)
     skip = args.get('skip-precheck')
     if ok: return why
     if skip is None: die(why + '\nOr, to go ahead without it: --skip-precheck "<reason, 15+ characters>" (logged in the launch record and gate_log.csv).')
@@ -418,8 +418,6 @@ def launch(kind, folder, args):
                tools=tools, attach=[str(pathlib.Path(a).resolve()) for a in args['attach']], cut=(str(pathlib.Path(args['cut']).resolve()) if args.get('cut') else None),
                head=head_sha(), precheck=pre, tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
                frames=frames)
-    if kind == 'opening':
-        import voice_check; rec.update(voice_check.film_facts(folder, args.get('cut')))      # status_sync: the review is of this film; a hook voiced again after it is seen
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))
     print(brief(rec, folder))
