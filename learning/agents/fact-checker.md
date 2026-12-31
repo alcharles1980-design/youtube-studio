@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
 - i728 NEW -> have contract_check require, for every "both years" or "like for like" card, the source... -> no check yet
 - i738 NEW -> have contract_check fail when a row named in Sources has an empty says, and... -> no check yet
-- i001 N20 -> check: golden:contract_check/n20a
-- ... and 21 more caught by a check: `evals/INBOX.md`
+- i744 NEW -> have contract_check flag present-tense words on a row whose period has closed, and print... -> no check yet
+- ... and 22 more caught by a check: `evals/INBOX.md`

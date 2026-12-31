@@ -1,0 +1,97 @@
+(compared with the script as the previous review (content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_value_review_draft6.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-oracle/content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/old_script_94e08a1e45.md -> /home/claude/youtube-studio-video-oracle/content/2026-12-30-larry-ellison-oracle-sam-altman/script.md
+
+8 fact mentions gone, 7 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `2021`: Then the growth all but stopped, and in the year to May 2021, sales were only 7 percent higher than four years before.
+- **number** `638`: Even so, its pile of orders shrank, from 664 billion to that 638.
+- **date** `May 1991`: In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million.
+- **date** `May 2021`: Then the growth all but stopped, and in the year to May 2021, sales were only 7 percent higher than four years before.
+- **quote** `She told me I lacked ambition,`: "She told me I lacked ambition," he told the graduates.
+- **quote** `a near death experience`: Ken Jacobs, an early employee, later said the company had "a near death experience", and that it needed cash just to meet payroll.
+- **name** `May` x2: Spread evenly, by our sum, that's nearly as much in a year as everything Oracle sold in the year to May 2026.
+
+## New (in the new version, not the old)
+- **number** `638 billion`: By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders, from all of its customers and not just OpenAI.
+- **number** `8.6 billion`: That summer, renting out computing power brought in 138 million dollars of sales in three months, out of Oracle's 8.6 billion.
+- **quote** `a near death experience because of its aggressive accounting`: Ken Jacobs, an early employee, later said the company had "a near death experience because of its aggressive accounting", and that it needed cash just to meet p
+- **quote** `she told me I lacked ambition.`: Before his wife divorced him, he told the graduates, "she told me I lacked ambition."
+- **name** `Oracle` x2: Spread evenly, by our sum, that's nearly as much in a year as everything Oracle sold in the year to May 2026.
+- **absolute** `every`: Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - ""She told me I lacked ambition,"" <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irresponsible, and she told me I lac
+- removed:   - "A US rule of November 2026 restricts some advanced computing services for customers based in certain places, and Oracle took some contracts out because of it." <- c150 (Oracle Corporation, Form 1
+- added:   - "Almost a third of that profit was later taken back out, along with sales that Ellison's company had already counted." <- c49 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, ac
+- removed:   - "Almost a third of that profit was later taken back out." <- c53 (ours: (c48 - c50) / c48 * 100, = 31.1)
+- added:   - "And Ellison's Oracle had a growing bill to pay." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "And a US rule of November 2026 restricts some advanced computing services for customers based in certain places, and Oracle took some contracts out because of it." <- c150 (Oracle Corporation, Fo
+- removed:   - "And the building for it was up to Ellison's Oracle." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "And there's one big difference from 1991." <- c274 (International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (e: "posted its first annual loss in history, of $12.4 
+- removed:   - "And while his company was losing money in the year to May 1991, it made a profit of 9.7 billion dollars in the six months to November 2026." <- c180 (Oracle Corporation, Form 10-Q for the quarter
+- added:   - "Before his wife divorced him, he told the graduates, "she told me I lacked ambition."" <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She acc
+- added:   - "Being first didn't pay the bills, though." <- c31 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Two years later, in June 1979, the Company introduc
+- removed:   - "Being first didn't pay the bills, though." <- c31 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Two years later, in June 1979, the Company introduc
+- added:   - "By his own account, Ellison had already come close to losing that company once." <- c254 (Network World, "Show kicks off with SNL skits, mellow Ellison", November 2007 (report from: "Ellison was 
+- removed:   - "By his own account, Ellison had already come close to losing that company once." <- c254 (Network World, "Show kicks off with SNL skits, mellow Ellison", November 2007 (report from: "Ellison was 
+- added:   - "By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994." <- c79 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 00008
+- removed:   - "By then, Oracle was making money again." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Ellison's company is making money now, with a profit of 9.7 billion dollars in the six months to November 2026." <- c180 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 De
+- added:   - "Even so, its pile of orders shrank, from 664 billion to 638 billion." <- c142 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Remaining performance o
+- removed:   - "Even so, its pile of orders shrank, from 664 billion to that 638." <- c142 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Remaining performance obli
+- added:   - "Every quarter, Oracle says, part of that pile turns into sales." <- c295 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published : "Every quarter also, a lot of
+- added:   - "His marriage didn't last either." <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irresponsible, and she told me I lac
+- removed:   - "His wife divorced him." <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irresponsible, and she told me I lacked ambiti
+- added:   - "In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak." <- c68 (Oracle Systems Corporati
+- removed:   - "In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak." <- c68 (Oracle Systems Corporati
+- added:   - "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them." <- c123 (Oracle Corporation, "O
+- removed:   - "In that partnership, Ellison's side is to build." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "In the same months, investors put in 39.7 billion dollars." <- c173 (ours: c171 + c172, = 39737000000)
+- removed:   - "In the year to May 1994, it made a profit of 283.7 million dollars." <- c79 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Net income (loss) 283,720
+- added:   - "In those six months, even with some customers paying in advance, the building took 29.8 billion dollars more cash than the business brought in." <- c167 (Oracle Corporation, Form 10-Q for the qua
+- removed:   - "In those six months, the building took 29.8 billion dollars more cash than the business brought in." <- c286 (ours: -1 * c169, = 29814000000)
+- added:   - "Ken Jacobs, an early employee, later said the company had "a near death experience because of its aggressive accounting", and that it needed cash just to meet payroll." <- c60 (Computer History M
+- removed:   - "Ken Jacobs, an early employee, later said the company had "a near death experience", and that it needed cash just to meet payroll." <- c60 (Computer History Museum, RDBMS Workshop: Oracle, oral h
+- added:   - "On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump." <- c293 (Oracle Corporation, Q
+- removed:   - "On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump." <- c293 (Oracle Corporation, Q
+- removed:   - "Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them." <- c123 (Oracle Corporation, "Oracle announces Equity and Debt
+- added:   - "Oracle doesn't say which lease is for whom, but it does say its leases and customers' contracts typically don't line up." <- c184 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fisca
+- removed:   - "Oracle doesn't say which lease is for whom, but it does say its leases and its customers' contracts typically don't line up." <- c184 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (f
+- removed:   - "Oracle expects only about 15 percent of that pile to become sales within twelve months, so most of the money is more than a year away." <- c143 (Oracle Corporation, Form 10-Q for the quarter to 3
+- added:   - "Oracle expects only about 15 percent of that pile to become sales within twelve months, so most of those sales are more than a year away." <- c143 (Oracle Corporation, Form 10-Q for the quarter t
+- removed:   - "Oracle's finance chief, Hilary Maxson, said that month that OpenAI is counted in the orders, but she didn't say how large a part it is." <- c124 (Oracle Corporation, Q2 FY2027 Earnings Call, Corr
+- added:   - "Oracle's finance chief, Hilary Maxson, said that month that OpenAI is counted in the orders." <- c124 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published : 
+- removed:   - "Put plainly, it could be stuck paying for buildings it doesn't need." <- c183 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026: "if we overestimate cust
+- added:   - "So it could be stuck paying for buildings it doesn't need." <- c183 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026: "if we overestimate customer deman
+- removed:   - "So the building alone cost more than everything it sold." <- c164 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Capital expenditures ( 59,324 ) ( 2
+- removed:   - "Some customers paid in advance, and investors put in 39.7 billion dollars." <- c167 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Increase in defer
+- added:   - "That summer, renting out computing power brought in 138 million dollars of sales in three months, out of Oracle's 8.6 billion." <- c89 (Oracle Corporation, results release for the quarter to 31 A
+- removed:   - "That summer, renting out computing power was still small, at 138 million dollars in three months." <- c89 (Oracle Corporation, results release for the quarter to 31 Aug 2014, 18 Sep 2014 (Form 8-
+- removed:   - "That was the customer Ellison's Oracle was building for." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "That's more than everything it sold." <- c164 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Capital expenditures ( 59,324 ) ( 20,535 )")
+- removed:   - "That's nearly three times what it expects to sell in its year to May 2027, to be paid over 15 to 19 years, while the partnership OpenAI announced covers five." <- c121 (OpenAI, "OpenAI, Oracle, a
+- added:   - "That's nearly three times what it expects to sell in its year to May 2027." <- c141 (ours: c133 / c140, = 2.92); c289 (Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2
+- added:   - "The leases run for 15 to 19 years, while the partnership OpenAI announced covers five." <- c121 (OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",: "This 
+- added:   - "Then growth all but stopped, and four years later, sales were only 7 percent higher." <- c244 (ours: (c242 / c241 - 1) * 100, = 7.1)
+- removed:   - "Then the growth all but stopped, and in the year to May 2021, sales were only 7 percent higher than four years before." <- c244 (ours: (c242 / c241 - 1) * 100, = 7.1)
+- added:   - "We call building for that customer a bet, and the word is ours." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "We call it a bet, and the word is ours." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year." <- c44 (Computer History Museum, RDBMS Workshop: Oracle, oral history recorded
+- removed:   - "Yet Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set, which was to double sales every year." <- c44 (Computer History Museum, RDBMS Workshop: Oracle, oral histor
+- removed:   - "he told the graduates." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - Sales chart: c49, c55, c276, c277, c278 (Oracle 10-K for the year to 31 May 1994); c241 to c243, c279 to c285 (Oracle's 10-Ks and our SEC pull). Shareholders' suit, 23.25 million: c71. The supplie
+- added:   - Sales chart: c49, c55, c276, c277, c278 (Oracle 10-K for the year to 31 May 1994); c241 to c243, c279 to c285 (Oracle's 10-Ks and our SEC pull). Shareholders' suit, 23.25 million: c71. The supplie
+- added:   - The US rule card says in plain words what Oracle's report of 15 December 2026 says, with only "designated locations" quoted: c287 (the rule), c150 (the contracts taken out). OpenAI's yearly pace s
+- removed:   - The name of the US rule and its day, 19 November 2026: c290 (Federal Register, 91 FR 74970). Oracle's report names no rule: the match is ours. OpenAI's yearly pace set against one year of the part
+- removed: Built from the spoken words, claims.yaml and drafts/says_proposed_draft6.yaml with the SpaceX folder's drafts/build_sources.py (PILOT_LESSONS 95): every spoken sentence, the rows whose `says` hold its
+- added: Built from the spoken words, claims.yaml and drafts/says_proposed_draft8.yaml with the SpaceX folder's drafts/build_sources.py (PILOT_LESSONS 95): every spoken sentence, the rows whose `says` hold its
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
