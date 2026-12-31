@@ -18,29 +18,29 @@
   },
   {
    "path": "visuals/archive/doc_p13_seats.jpg",
-   "sha256": "cc314847a12b85a95a550ec2670c224ffebe896fb0c390e65c53d5f75f621abb",
-   "size": 149263,
+   "sha256": "6bfa498025417ba98e28b77c33fc70030166340aa309a52873b83902e4f5d9b9",
+   "size": 151418,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p13_seats.jpg",
    "source": "visuals/sources.yaml"
   },
   {
    "path": "visuals/archive/doc_p20_cloud.jpg",
-   "sha256": "3fcfd46f920e6b3d1b5ce745cbbc48862372f0b7f9f63d7568211c50f7a386f2",
-   "size": 216368,
+   "sha256": "06e850f0184f49490ff8fc5f1c357cbfb2bd76b65ed108cfe649843eb3483930",
+   "size": 211593,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p20_cloud.jpg",
    "source": "visuals/sources.yaml"
   },
   {
    "path": "visuals/archive/doc_p25_centre.jpg",
-   "sha256": "5ad110ce0206ca6faa3bad8b418291d13cd098127733eb1d07943519e65bd6bb",
-   "size": 166639,
+   "sha256": "360001b7513e239c73c963ef9ad1acd02a232edfb5d7b2aef857723f9ae2cb1b",
+   "size": 242789,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p25_centre.jpg",
    "source": "visuals/sources.yaml"
   },
   {
    "path": "visuals/archive/doc_p46_300m.jpg",
-   "sha256": "70aa7df645d98538bda9677f5157e8b1dd5bb3bb1764578acddd47962728b5fe",
-   "size": 196182,
+   "sha256": "19aa563515b82490b036e05f1282a34313a9febe636abd3aa9380469e303c473",
+   "size": 193895,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p46_300m.jpg",
    "source": "visuals/sources.yaml"
   },
