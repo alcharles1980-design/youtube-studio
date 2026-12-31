@@ -1,0 +1,6 @@
+# Proposed "says" for claims.yaml, script draft 8 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies this.
+# One row only; the list is its WHOLE new says. used_in of c295 becomes "script" (it is "outline" now).
+# c188, c221, c222 and c287 change on cards or not at all: their says stay as they are.
+says:
+  c295:
+  - Every quarter, Oracle says, part of that pile turns into sales
