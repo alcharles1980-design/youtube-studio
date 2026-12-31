@@ -70,13 +70,13 @@ def test_a_no_or_a_not_yet_on_a_ticked_box_unticks_it():
 
 def test_a_spend_yes_taken_back_approves_nothing():
     r = repo(); box = 'approves spend up to $9'
-    q = 'import spend_guard as g; print(json.dumps(g.approval_problem("x", "approves spend", 5, approve.ledger_rows(), clock.today())))'
+    q = 'import spend_guard as g; print(json.dumps(g.approval_problem("x", "approves spend", 5, approve.ledger_rows(), clock.today(), need=dict(video=5))))'
     assert rec(r, box, 'Yes spend it').returncode == 0 and ask(r, q) is None, ask(r, q)
     assert rec(r, box, 'wait with that', '--not-yet').returncode == 0 and 'not yet' in ask(r, q), ask(r, q)
 
 
 SPEND = 'approves spend up to $9'
-MONEY = 'import spend_guard as g; print(json.dumps(g.approval_problem("x", "approves spend", 5, approve.ledger_rows(), clock.today())))'
+MONEY = 'import spend_guard as g; print(json.dumps(g.approval_problem("x", "approves spend", 5, approve.ledger_rows(), clock.today(), need=dict(video=5))))'
 
 
 def test_a_later_no_takes_the_yes_back_and_a_yes_after_it_counts_again():
@@ -107,15 +107,12 @@ def test_the_last_answer_on_the_ledger_is_told_apart_and_labels_need_not_be_lett
     assert 'marked no' in ask(r, f'import spend_guard as g; print(json.dumps(g.approval_problem("x", "up to $9", 5, {later!r}, clock.today(), lambda r: None)))'), 'the message names the LAST answer'
 
 
-def test_the_page_readers_drop_a_yes_a_no_took_back():
-    r = repo(); (r / 'pipeline/qa').mkdir()
-    for f in ('spend_check.py', 'imagery_plan.py', 'clips_check.py', 'spend.py'): shutil.copy(ROOT / 'pipeline/qa' / f, r / 'pipeline/qa' / f)
-    cap = lambda l: ask(r, f'sys.path.insert(0, "pipeline/qa"); import spend_check; print(json.dumps(spend_check.albert_spend_cap({l!r})))')
-    head = '- [ ] **Albert** approves spend up to $9 on this video '
-    yes, no, nyet = '**Albert (29 Dec 2026):** "yes spend up to $9"', '**Albert (29 Dec 2026, no):** "no"', '**Albert (29 Dec 2026, not yet):** "later"'
-    assert cap(head + yes) == 9
-    assert cap(head + yes + ' ' + no) is None and cap(head + yes + ' ' + nyet) is None
-    assert cap(head + yes + ' ' + no + ' ' + yes) == 9
+def test_the_spend_check_reader_drops_a_yes_a_no_took_back():
+    for f in ('--no', '--not-yet'):
+        r = repo(); cap = lambda: ask(r, 'import spend_guard as g; print(json.dumps(g.recorded_cap("x", "video")))')
+        assert rec(r, SPEND, 'Yes spend it').returncode == 0 and cap() == 9
+        assert rec(r, SPEND, 'No not that', f).returncode == 0 and cap() is None, (f, cap())
+        assert rec(r, SPEND, 'Yes spend it', '--again').returncode == 0 and cap() == 9, (f, cap())
 
 
 def test_topic_ticks_taken_back_are_not_listed_and_the_rounds_box_is_not_accepted():

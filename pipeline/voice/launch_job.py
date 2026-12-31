@@ -96,12 +96,13 @@ approval_problem = spend_guard.approval_problem      # one function for every la
 
 
 def approval_howto(video, worst, timeout, jobs):
-    box = f'Albert approves the voice-round spend of up to ${worst:.2f} ({jobs} jobs x timeout {timeout // 60} min)'
+    box = f'Albert approves the voice-round spend of up to ${worst:.2f} ({jobs} jobs x timeout {timeout // 60} min)'      # names no cap: this run only
     return (f'  1. put this box in content/{video}/status.md (section 4 or 4b): "- [ ] **{box}**"\n'
             f'  2. python3 scripts/approve.py ask content/{video} --box "{box}" --question "May I spend up to ${worst:.2f} on the voice round (four voice jobs, counted as one run; this is the worst case if every job ran to its time limit)?"\n'
             f'  3. send Albert exactly what it prints, and wait for his answer\n'
             f'  4. python3 scripts/approve.py record content/{video} --box "{box}" --words "<his exact words>" --source "<where and when he said it>"\n'
-            f'  5. run this launch again with --approval "voice-round spend of up to ${worst:.2f}"')
+            f'  5. run this launch again with --approval "voice-round spend of up to ${worst:.2f}"\n'
+            '  Past a video or month budget the box must also say "this video" / "this month", and its "up to $X" must cover everything logged plus this worst case.')
 
 
 def check_money(c, approval, timeout, video='', rows=None, today=None, verify=None, spent=None):
@@ -142,6 +143,9 @@ def stage_problem(status_path, hook_only):
     if hook_only: return None
     op = [b for b in boxes if b['label'] == '4b' and 'approved the opening' in b['text']]
     if not op or op[0]['state'] != 'done': return 'STAGE GUARD: Albert has not approved the opening (status.md 4b): a body voice job waits for it; use --hook-only for the hook'
+    if not engine.albert_word(op[0]['text'], sp.parent.name):      # P134: a tick is not his word
+        return ('STAGE GUARD: the opening box (status.md 4b) is ticked but holds no recorded word of Albert (engine.py check reports it too): ask him, then '
+                f'python3 scripts/approve.py record content/{sp.parent.name} --box "approved the opening" --words "<his words>" --source "<where and when>"; use --hook-only for the hook')
     return None
 
 

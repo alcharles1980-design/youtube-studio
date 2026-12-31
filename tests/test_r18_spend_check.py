@@ -4,6 +4,20 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline/qa"))
 
 import spend_check as s
+import contextlib
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "pipeline")]
+import approve
+
+VID = '2099-01-01-t'
+
+
+@contextlib.contextmanager
+def _recorded(box):
+    """one standing yes of the approvals record for VID, handed in: no file is written."""
+    real = approve.ledger_rows, approve.row_problem
+    approve.ledger_rows = lambda: [dict(date='20 Dec 2026', video=VID, box=box, words='TEST ONLY', yn='yes', source='test')]; approve.row_problem = lambda r: None
+    try: yield
+    finally: approve.ledger_rows, approve.row_problem = real
 
 ROWS = [{'branch': 'video/t', 'what': 'job J1 Z-Image-Turbo batch', 'est_usd': '0.5', 'actual_usd': '0.6', 'approved_by': 'Claude'}]
 JOB = {'id': 'J1', 'kind': 'image', 'model': 'Z-Image-Turbo'}
@@ -21,7 +35,7 @@ def test_model_not_allowed_and_job_not_logged():
 def test_run_over_three_dollars():
     big = [dict(ROWS[0], actual_usd='3.5', what='job J1 big')]
     assert any('over the $3 a run' in x for x in s.analyse([JOB], big)[0])
-    assert not s.analyse([JOB], [dict(big[0], approved_by='Albert')])[0]          # his word on the row
+    assert s.analyse([JOB], [dict(big[0], approved_by='Albert')])[0]              # P133: a name in the approver column lifts nothing
 
 
 def test_video_total_over_five():
@@ -31,11 +45,10 @@ def test_video_total_over_five():
     assert not s.analyse([JOB], rows)[0]
     rows.append(dict(ROWS[0], actual_usd='2.5', what='job J1 part 4'))
     assert any(f'over ${lim:g}' in x for x in s.analyse([JOB], rows)[0])
-    word = '**Albert (20 Dec 2026):** "Yes, go to $10 on this video"'
-    assert not s.analyse([JOB], rows, word)[0]
-    box = '- [x] **Albert** approves spend above $5 on this video, up to $10 (R18g) **Albert (20 Dec 2026):** "yes you can spend more"'
-    assert not s.analyse([JOB], rows, box)[0]                           # his word on the spend box that names the amount
-    assert s.analyse([JOB], rows, '- [x] **Albert** approves the look **Albert (20 Dec 2026):** "yes you can spend more"')[0]   # no amount anywhere: still a FAIL
+    with _recorded(box='Albert approves spend on this video, up to $10'):
+        assert not s.analyse([JOB], rows, video=VID)[0]
+    with _recorded(box='Albert approves the look'):
+        assert s.analyse([JOB], rows, video=VID)[0]                      # no spend and no amount: still a FAIL
 
 
 def test_cloud_render_equals_local_checks():
@@ -57,10 +70,9 @@ def test_estimate_superseded_by_actual_and_cap_from_word():
     assert abs(sum(s.money(r) for r in s.counted(rows)) - 1.9) < 1e-9
     inflight = [dict(ROWS[0], est_usd='2.0', actual_usd='', what='JY ESTIMATE (batch)')]
     assert len(s.counted(inflight)) == 1                                  # no ACTUAL yet: the estimate still counts
-    box = '- [x] **Albert** approves spend above $5 on this video, up to $8.50 (R18g) **Albert (20 Dec 2026):** "yes you can spend more"'
-    assert s.albert_spend_cap(box) == 8.5
-    big = [dict(ROWS[0], actual_usd='2.9', what=f'J{i} ACTUAL') for i in range(3)]          # $8.70 > $8.50
-    assert any('his recorded word allows' in x for x in s.analyse([JOB], big, box)[0])
+    with _recorded(box='Albert approves spend above $5 on this video, up to $8.50 (R18g)'):
+        big = [dict(ROWS[0], actual_usd='2.9', what=f'J{i} ACTUAL') for i in range(3)]          # $8.70 > $8.50
+        assert any('his recorded word allows' in x for x in s.analyse([JOB], big, video=VID)[0])
 
 
 if __name__ == "__main__":

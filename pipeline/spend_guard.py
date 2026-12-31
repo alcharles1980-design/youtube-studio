@@ -19,8 +19,9 @@ state the cost and wait for approval." Raised on 19 Dec 2026, 05:02 ET: "Update 
   The US Eastern day (scripts/clock.py) is used only for the date of an approval. Before, the month was the Eastern day's, and for the last hours of a month finished runs were in no total.
   FAILS CLOSED: a limit in ops/engine.json that is not a finite number above 0 and at most LIMIT_CEILING (limit_of), a settings file that cannot be read, a ledger that is missing or cannot
   be read as the ledger, and a ledger row whose amount is not a finite number at or above 0 (ledger(), which names the row) each refuse the launch with a named line. Nothing is read at import.
-  A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text names a spend ($) at or above
-  the worst case, AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
+  A recorded approval is a row of memory/APPROVALS.md for THIS video, answered yes, dated today or yesterday (scripts/clock.py), whose box text says "spend" and "up to $X",
+  with X at or above what the launch would reach under every cap it passes, and names each of those caps: "this run", "this video", "this month" (a box that names none is
+  for this run only; box_cap, P132), AND which scripts/approve.py's own check holds for (approve.row_problem: the same words are on that video's status.md in Albert's written form).
   A row typed into the ledger alone is refused with a line that says to use `approve.py record`. This file never writes the ledger. There is no environment override:
   tests give `rows=` to the functions, or run in a scratch copy of the repo.
 usage (a check, never starts anything): python3 pipeline/spend_guard.py FLAVOR TIMEOUT_SECONDS [--jobs N] [--video FOLDER] [--approval "box words"]"""
@@ -156,7 +157,30 @@ def _row_date(text):
     return datetime.date(int(m.group(3)), 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split().index(m.group(2)) + 1, int(m.group(1)))
 
 
-def approval_problem(video, phrase, worst, rows, today, verify=None):
+CAP_NAMES = dict(run=r'\bthis (?:run|round)\b', video=r'\bthis video\b', month=r'\bthis month\b')
+
+
+def box_cap(box):
+    """-> (X, the caps it names) for a box that says "spend" and "up to $X" (the lowest X when it says several), else (None, none). A box that names no cap is for this run only."""
+    up = [float(x.replace(',', '')) for x in re.findall(r'(?i)\bup\s?to\s+\$\s*(\d[\d,]*(?:\.\d+)?)', box)]
+    if not up or not re.search(r'(?i)\bspend', box): return None, set()
+    return min(up), {k for k, rx in CAP_NAMES.items() if re.search(rx, box, re.I)} or {'run'}
+
+
+def recorded_cap(video, scope, day=None):
+    """-> the highest X of a standing recorded yes (approve.row_problem holds) of `video` whose box lifts the `scope` cap, else None. With `day` (a date): only a yes dated that
+    day or the day before, as a launch of that day needed. For what was ALREADY spent (pipeline/qa/spend_check.py); a launch asks approval_problem."""
+    import approve
+    got = []
+    for r in approve.in_force(approve.ledger_rows()):
+        if r.get('video') != video or r.get('yn') != 'yes': continue
+        cap, named = box_cap(r.get('box', '')); d = _row_date(r.get('date', ''))
+        if scope not in named or (day is not None and (d is None or not day - datetime.timedelta(days=1) <= d <= day)): continue
+        if approve.row_problem(r) is None: got.append(cap)
+    return max(got, default=None)
+
+
+def approval_problem(video, phrase, worst, rows, today, verify=None, need=None):
     """None when ONE ledger row is for this video, matches `phrase` in its box text, names a spend of at least `worst` dollars, is dated today or yesterday, and holds up under
     approve.row_problem (verify(row) -> reason or None; the real one by default); else the reason. rows = approve.ledger_rows(); today = clock.today()."""
     if not (phrase or '').strip(): return 'no approval named'
@@ -175,6 +199,10 @@ def approval_problem(video, phrase, worst, rows, today, verify=None):
     sums = [float(x.replace(',', '')) for x in re.findall(r'\$\s*(\d[\d,]*(?:\.\d+)?)', r['box'])]
     if not sums: return f"the row's box text ({r['box']!r}) names no spend (a $ amount): the box must say what he approved spending"
     if max(sums) + 1e-9 < worst: return f"the row approves ${max(sums):.2f} but the worst case for this round is ${worst:.2f}: ask for the larger amount"
+    cap, named = box_cap(r['box'])
+    for scope, reach in (need or {'run': worst}).items():      # P132: a yes lifts only the cap it names, and to its figure
+        if scope not in named: return f"the row's box text does not lift the {scope} cap: it must say \"spend\", \"up to $X\" and \"this {scope}\" (${reach:.2f} or more)"
+        if reach > cap + 1e-9: return f"the row approves up to ${cap:.2f} for this {scope} but this launch would take it to ${reach:.2f}: ask for the larger amount"
     if verify is None:
         import approve; verify = approve.row_problem
     bad = verify(r)
@@ -224,14 +252,14 @@ def check(worst, video, approval='', rows=None, today=None, verify=None, spent=N
     LIMIT = _run_limit()
     what, line, name = ('repo test runs this month', f'${vb:.2f} a month for repo test runs', 'test budget for the month') if test else ('this video', f'${vb:.2f} a video', 'video budget')
     nums = f"logged for {what} ${vs:.2f}, logged this month ${ms:.2f}, this launch's worst case ${worst:.2f} (limits: ${LIMIT:.2f} a run, {line}, ${mb:.2f} a month)"
-    why = []
-    if worst > LIMIT + 1e-9: why.append(f'its worst case ${worst:.2f} is above the ${LIMIT:.2f} limit')
-    if video and vs + worst > vb + 1e-9: why.append(f'${vs:.2f} already logged for {what} plus ${worst:.2f} would pass the ${vb:.2f} {name}')
-    if ms + worst > mb + 1e-9: why.append(f'${ms:.2f} already logged this month plus ${worst:.2f} would pass the ${mb:.2f} month budget')
+    why, need = [], {}
+    if worst > LIMIT + 1e-9: why.append(f'its worst case ${worst:.2f} is above the ${LIMIT:.2f} limit'); need['run'] = worst
+    if video and vs + worst > vb + 1e-9: why.append(f'${vs:.2f} already logged for {what} plus ${worst:.2f} would pass the ${vb:.2f} {name}'); need['month' if test else 'video'] = vs + worst      # the test line is a month's figure
+    if ms + worst > mb + 1e-9: why.append(f'${ms:.2f} already logged this month plus ${worst:.2f} would pass the ${mb:.2f} month budget'); need['month'] = max(ms + worst, need.get('month', 0))
     if not why: return None, nums
     if rows is None:
         import approve; rows = approve.ledger_rows()
-    bad = approval_problem(video, approval, worst, rows, today, verify)
+    bad = approval_problem(video, approval, worst, rows, today, verify, need)
     if bad is None: return None, nums
     return ("REFUSED: " + '; '.join(why) + f", and there is no recorded approval ({bad}).\n"
             f"Albert's rule: a paid run up to ${LIMIT:g} may go ahead; above ${LIMIT:g}, state the cost and wait for his approval (\"Update the limit to $3 going forward\", 19 Dec 2026; it was $1)."

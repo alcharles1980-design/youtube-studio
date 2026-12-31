@@ -70,7 +70,7 @@ def hf_hub_download(repo, path, repo_type=None, local_dir=None, **k):
     return str(out)
 '''
 
-STATUS = '## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Opening (hook only)\n- [x] **Albert approved the opening** (date)\n'
+STATUS = '## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Opening (hook only)\n- [x] **Albert approved the opening** **Albert (1 Dec 2026):** "TEST ONLY not Albert"\n'
 NAME = '2026-01-01-paidcase'
 
 
@@ -86,6 +86,7 @@ class Repo:
         for n in ('sessions', 'memory', 'ops'): (r / n).mkdir()
         (r / 'sessions/costs.csv').write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # the ledger is a tracked file: a work copy always has it, and the money guard refuses without it
         self.engine(); self.hub = self.d / 'hub'; self.hub.mkdir(); fake = self.d / 'fake/huggingface_hub'; fake.mkdir(parents=True); (fake / '__init__.py').write_text(FAKE)
+        (r / 'memory/APPROVALS.md').write_text(f'| date | video | box | words | yn | source |\n|---|---|---|---|---|---|\n| 1 Dec 2026 | {NAME} | Albert approved the opening | "TEST ONLY not Albert" | yes | test fixture |\n')
         v = self.v = r / 'content' / NAME; (v / 'voice').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(parents=True); (v / 'visuals/archive').mkdir()
         (v / 'status.md').write_text(STATUS); (v / 'voice/lines.json').write_text(json.dumps([dict(p=i, s=0, sec='Hook', say=f'Line {i}.') for i in range(3)]))
         (v / 'visuals/image_notes.yaml').write_text('images:\n  p1a: {p: 1, note: "a lighthouse"}\n  p1b: {p: 1, note: "a barge"}\n'); (v / 'visuals/archive/old.jpg').write_bytes(b'x')

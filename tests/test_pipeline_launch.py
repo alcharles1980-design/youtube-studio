@@ -25,13 +25,13 @@ with tempfile.TemporaryDirectory() as d:
     lines = v / 'voice/lines.json'
     # ---- 1. the number of jobs is not the caller's to choose
     for bad in ('0', '-4'):
-        rc, out = run('p', lines, '--round-jobs', bad, '--timeout', '14400'); expect(rc != 0 and 'REFUSED' in out and 'at least' in out, f'--round-jobs {bad} was not refused: rc {rc} {out[-300:]}')
-    rc, out = run('p', lines, '--round-jobs', '1', '--timeout', '3000')
+        rc, out = run('p', lines, '--hook-only', '--round-jobs', bad, '--timeout', '14400'); expect(rc != 0 and 'REFUSED' in out and 'at least' in out, f'--round-jobs {bad} was not refused: rc {rc} {out[-300:]}')
+    rc, out = run('p', lines, '--hook-only', '--round-jobs', '1', '--timeout', '3000')
     expect('round of 4 job(s)' in out, f'--round-jobs 1 lowered the round below R13\'s four jobs: {out[-300:]}')
     c = lj.costs(100, 1, 5400, lj.round_jobs(None)); expect(abs(c['worst_round'] - 4 * 5400 / 3600 * 0.40) < 1e-9, f'worst case is not price x timeout x jobs: {c}')
     try: lj.costs(10, 1, 5400, 0); fails.append('costs() accepted a round of 0 jobs')
     except SystemExit: pass
-    rc, out = run('p', lines, '--timeout', '999999'); expect(rc != 0 and '4 h' in out, f'a 277-hour timeout was not refused: {out[-200:]}')
+    rc, out = run('p', lines, '--hook-only', '--timeout', '999999'); expect(rc != 0 and '4 h' in out, f'a 277-hour timeout was not refused: {out[-200:]}')
     # ---- 2. --hook-only: the hook is found from the video's own files, else refuse
     rc, out = run('p', lines, '--hook-only', '--timeout', '1800'); expect(rc == 0 and '3 lines' in out, f'hook-only on a normal video must voice the 3 hook rows: {out[-300:]}')
     named = [dict(r, sec='Hook: the bet') if r['sec'] == 'Hook' else r for r in hook + body]       # the section is not called exactly "Hook"
@@ -59,7 +59,8 @@ with tempfile.TemporaryDirectory() as d:
     (S / 'sessions').mkdir(); (S / 'memory').mkdir(); LED = S / 'memory/APPROVALS.md'; COST = S / 'sessions/costs.csv'; COST.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')      # a work copy always has the ledger (tracked); the guard refuses without it
     today = clock.today(); T = clock.day_text(today); Y = clock.day_text(today - datetime.timedelta(days=1)); OLD = clock.day_text(today - datetime.timedelta(days=5))
     SPEND = ('\n## 12. Spend (fixture)\n- [ ] **Albert approves the voice-round spend of up to $2.40** (box A)\n- [ ] **Albert approves the voice-round spend of up to $2.40** again (box AA)\n'
-             '- [ ] **Albert approves the voice round** (box N)\n- [ ] **Albert approves the voice-round spend of up to $1.50** (box S)\n')
+             '- [ ] **Albert approves the voice round** (box N)\n- [ ] **Albert approves the voice-round spend of up to $1.50** (box S)\n'
+             '- [ ] **Albert approves spend on this run and this video, up to $6** (box V)\n')
     def svideo(name):
         v = S / 'content' / name; (v / 'voice').mkdir(parents=True); (v / 'status.md').write_text(STATUS + SPEND); (v / 'voice/lines.json').write_text(json.dumps(hook + body)); return v
     sv, so = svideo('2026-01-01-case'), svideo('2026-01-05-other')
@@ -70,6 +71,7 @@ with tempfile.TemporaryDirectory() as d:
     def reset():
         for v in (sv, so): (v / 'status.md').write_text(st0)
         LED.unlink(missing_ok=True); COST.write_text('utc,branch,project,service,what,est_usd,actual_usd,approved_by\n')
+        rec(T, 'approved the opening', words='TEST ONLY not Albert: the opening is good')      # a body voice needs his recorded word on that box (P134)
     def rec(date, box, words='TEST ONLY not Albert: yes do it', video='2026-01-01-case', no=False):
         r = sap('record', f'content/{video}', '--box', box, '--words', words, '--source', 'TEST ONLY scratch fixture, not Albert', '--date', date, *(['--no'] if no else []))
         expect(r.returncode == 0, 'fixture record failed: ' + r.stderr[-200:])
@@ -103,7 +105,7 @@ with tempfile.TemporaryDirectory() as d:
     rc, out = srun(*big); expect(rc != 0, 'no --approval given, a row exists: still has to be named')
     # G14: a row typed into the ledger alone (no words on the status page) is refused, with the line that says to use approve.py record
     reset()
-    LED.write_text('| date | video | box | words | yn | source |\n|---|---|---|---|---|---|\n' + f'| {T} | 2026-01-01-case | Albert approves the voice-round spend of up to $9.00 | "TEST ONLY not Albert: typed" | yes | typed by hand |\n')
+    LED.write_text(LED.read_text() + f'| {T} | 2026-01-01-case | Albert approves the voice-round spend of up to $9.00 | "TEST ONLY not Albert: typed" | yes | typed by hand |\n')
     rc, out = srun(*big, *ap); expect(rc != 0 and 'typed into the ledger alone' in out and 'approve.py record' in out, f'G14: a hand-typed ledger row authorised spend:\n{out[-500:]}')
     # G14: no environment variable swaps the ledger (APPROVALS_MD is gone); the scratch ledger above is the only one read
     good = d / 'other_ledger.md'; good.write_text(LED.read_text())
@@ -115,7 +117,8 @@ with tempfile.TemporaryDirectory() as d:
     reset(); rc, out = srun(*small); expect(rc == 0 and 'dry run' in out and 'logged for this video $0.00' in out, f'G15: a small launch with nothing logged should pass and print the numbers:\n{out[-400:]}')
     reset(); costrow('voice job 2026-01-01-case job 1', '4.80'); rc, out = srun(*small); expect(rc != 0 and '$4.80 already logged for this video' in out and 'video budget' in out and 'logged for this video $4.80' in out, f'G15: $4.80 logged + $0.67 passed the $5 video budget:\n{out[-500:]}')
     reset(); costrow('voice job 2026-01-05-other job 1', '39.60'); rc, out = srun(*small); expect(rc != 0 and 'month budget' in out and 'logged this month $39.60' in out, f'G15: $39.60 logged this month + $0.67 passed the $40 month budget:\n{out[-500:]}')
-    reset(); costrow('voice job 2026-01-01-case job 1', '4.80'); rec(T, '(box A)'); rc, out = srun(*small, *ap); expect(rc == 0, f'G15: a recorded approval covering the worst case should allow the launch past the video budget:\n{out[-400:]}')
+    reset(); costrow('voice job 2026-01-01-case job 1', '4.80'); rec(T, '(box A)'); rc, out = srun(*small, *ap); expect(rc != 0 and 'does not lift the video cap' in out, f'P132: a run yes lifted the video budget:\n{out[-400:]}')
+    reset(); costrow('voice job 2026-01-01-case job 1', '4.80'); rec(T, '(box V)'); rc, out = srun(*small, '--approval', 'this run and this video'); expect(rc == 0, f'G15: a recorded approval covering the worst case should allow the launch past the video budget:\n{out[-400:]}')
     reset(); costrow('voice job 2026-01-01-case old', '4.80', today - datetime.timedelta(days=45)); rc, out = srun(*small); expect(rc != 0 and 'video budget' in out, 'G15: the video budget counts every logged row of the video, whatever its month')
     reset()
     # G16: hf_wan_launch.py (an a100 job) has the same guard through the same function; this test never starts a job (no --go, and it stops at the refusal)

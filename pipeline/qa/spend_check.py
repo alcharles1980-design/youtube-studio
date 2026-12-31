@@ -5,11 +5,11 @@
 
 The video's visuals/jobs.yaml lists every GPU or cloud job (`jobs:` each: id, kind image|depth|clip|cloud-render, model, hardware, est_usd, actual_usd; a cloud-render also final_check: PASS).
   FAIL  a job with a model not in channel/models_allowed.yaml; a job with no row in sessions/costs.csv (its id in the row's 'what')
-  FAIL  a costs.csv row for this video (its folder name or slug in branch or what) over max_run_usd ($3), or the video's total over max_video_usd ($5), unless Albert's word is
-        recorded: approved_by names Albert on that row, or status.md holds his word in the one written form with a $ amount (**Albert (D Mon YYYY):** "..."). 
+  FAIL  a costs.csv row for this video (its folder name or slug in branch or what) over max_run_usd ($3), or the video's total over max_video_usd (or the video's own figure, engine.video_budget), unless a
+        spend approval is recorded (memory/APPROVALS.md, pipeline/spend_guard.py recorded_cap): the box names "this run" / "this video" and "up to $X". Page text and approved_by lift nothing.
   FAIL  R18h: a cloud-render job on hardware outside cloud.allowed_hardware, or without final_check: PASS (the cloud result must equal a local render's checks: the same final_check)
 Not checked (stub): that the cloud result byte-equals a local render; only the recorded final_check result is read."""
-import csv, pathlib, re, sys
+import csv, datetime, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import imagery_plan as ip
 import spend as _spend
@@ -30,25 +30,20 @@ def video_rows(rows, name):
     return [r for r in rows if pat.search(r.get('branch', '') + ' ' + r.get('what', ''))]
 
 
-def albert_spend_word(status_text):
-    """His recorded word allows spend past the limits when the dollar amount is in his words, or (20 Dec 2026: he answered "yes you can
-    spend more" to a question naming the amount) on the spend box that carries his word, written by scripts/approve.py record."""
-    return albert_spend_cap(status_text) is not None
+def _guard():
+    sys.path.insert(0, str(ip.ROOT / 'pipeline')); import spend_guard
+    return spend_guard
 
 
-def albert_spend_cap(status_text):
-    """-> the highest dollar amount his recorded spend word allows (from his words, or from the spend box his word sits on), or None.
-    20 Dec 2026: a word with an amount is a cap, not a blank cheque (SpaceX: "up to $8.50")."""
-    caps = []
-    sys.path.insert(0, str(ip.ROOT / 'scripts')); import engine
-    for line in (status_text or '').splitlines():
-        m = re.search(r'\*\*Albert \(\d{1,2} \w+ \d{4}\):\*\*\s*["\u201c][^"\u201d]+["\u201d]', engine.standing_yes(line))      # a later no / not yet takes the word back
-        if not m: continue
-        label = line.split('**Albert (')[0]
-        own = re.findall(r'\$\s*(\d+(?:\.\d+)?)', m.group(0))
-        box = re.findall(r'\$\s*(\d+(?:\.\d+)?)', label) if re.search(r'(?i)\bspend\b', label) else []
-        if own or box: caps.append(max(float(x) for x in (own or box)))
-    return max(caps) if caps else None
+def started(r, rows):
+    """the US Eastern day (the clock that dates an approval) of the first row of this row's job: the day its launch needed the yes."""
+    j = _spend.job_of(r)[0]
+    stamps = sorted(x.get('utc', '') for x in rows if x is r or (j and _spend.job_of(x)[0] == j))
+    sys.path.insert(0, str(ip.ROOT / 'scripts')); import clock
+    for u in stamps:
+        try: return datetime.datetime.fromisoformat(u.replace('Z', '+00:00')).astimezone(clock.TZ).date()
+        except ValueError: continue
+    return datetime.date.min      # no readable stamp: no approval can be matched to it
 
 
 def job_id(r):
@@ -61,8 +56,9 @@ def counted(rows):
     return _spend.counted(rows)
 
 
-def analyse(jobs, rows, status_text='', t=None, allowed=None, own=None):
-    """own: this video's own figure from scripts/engine.py video_budget() (or None): the total may reach it. It never excuses a run over max_run_usd."""
+def analyse(jobs, rows, t=None, allowed=None, own=None, video=''):
+    """own: this video's own figure from scripts/engine.py video_budget() (or None): the total may reach it. It never excuses a run over max_run_usd. video: the folder name, to
+    find a recorded spend approval (spend_guard.recorded_cap). Nothing typed on a page or in the approver column lifts a limit (P133)."""
     T = t or ip.targets(); s = T['spend']; c = T['cloud']; allowed = allowed if allowed is not None else clips_check.models(); fails = []
     for j in jobs:
         nm = j.get('id') or '(no id)'
@@ -74,13 +70,16 @@ def analyse(jobs, rows, status_text='', t=None, allowed=None, own=None):
         if j.get('kind') == 'cloud-render':
             if j.get('hardware') not in c['allowed_hardware']: fails.append(f'SPEND: cloud render {nm} ran on "{j.get("hardware")}"; allowed: Hugging Face CPU Jobs {c["allowed_hardware"]}')
             if str(j.get('final_check', '')).upper() != 'PASS': fails.append(f'SPEND: cloud render {nm} has no final_check: PASS (its result must equal {c["must_equal"]})')
-    rows = counted(rows); cap = albert_spend_cap(status_text); word = cap is not None; total = _spend.spend(rows=rows)
+    raw = rows; rows = counted(rows); total = _spend.spend(rows=rows)
     for r in rows:
-        if money(r) > s['max_run_usd'] and 'albert' not in r.get('approved_by', '').lower() and not word:
-            fails.append(f'SPEND: a run cost ${money(r):.2f} ("{r.get("what", "")[:50]}"), over the ${s["max_run_usd"]:g} a run, with no word of Albert recorded')
-    lim = max(cap or 0, s['max_video_usd'], own or 0)
-    if total > lim and not word and not own: fails.append(f'SPEND: this video has cost ${total:.2f}, over ${lim:g}, with no word of Albert recorded in status.md')
-    elif total > lim: fails.append(f'SPEND: this video has cost ${total:.2f}, over the ${lim:g} his recorded word allows')
+        if money(r) > s['max_run_usd']:
+            cap = _guard().recorded_cap(video, 'run', started(r, raw)) if video else None
+            if cap is None or money(r) > cap + 1e-9: fails.append(f'SPEND: a run cost ${money(r):.2f} ("{r.get("what", "")[:50]}"), over the ${s["max_run_usd"]:g} a run, with no recorded spend approval of Albert for that run and day')
+    lim = max(s['max_video_usd'], own or 0); word = bool(own)
+    if total > lim and video:
+        cap = _guard().recorded_cap(video, 'video')
+        if cap is not None and cap > lim: lim, word = cap, True
+    if total > lim: fails.append(f'SPEND: this video has cost ${total:.2f}, over the ${lim:g} his recorded word allows' if word else f'SPEND: this video has cost ${total:.2f}, over ${lim:g}, with no recorded spend approval of Albert for this video')
     return fails, [], f'SPEND: {len(rows)} costs row(s), ${total:.2f} of ${lim:g}; {len(jobs)} job(s)'
 
 
@@ -88,10 +87,10 @@ def run(video, costs=None):
     v = pathlib.Path(video); s = ip.targets()['spend']
     cf = pathlib.Path(costs) if costs else ip.ROOT / s['costs_csv']
     rows = list(csv.DictReader(cf.open())) if cf.exists() else []
-    d = ip.load_yaml(v / 'visuals/jobs.yaml') or {}; st = (v / 'status.md').read_text() if (v / 'status.md').exists() else ''
+    d = ip.load_yaml(v / 'visuals/jobs.yaml') or {}
     sys.path.insert(0, str(ip.ROOT / 'scripts')); import engine
     cap, _, own = engine.video_budget(v, s['max_video_usd'])
-    return analyse(d.get('jobs') or [], video_rows(rows, v.name), st, own=cap if own else None)
+    return analyse(d.get('jobs') or [], video_rows(rows, v.name), own=cap if own else None, video=v.name)
 
 
 if __name__ == '__main__':

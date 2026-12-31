@@ -253,7 +253,7 @@ def test_the_name_is_one_name():
     src = (ROOT / 'pipeline/cloud_checks.py').read_text(); assert 'REPO_VIDEO = spend_guard.TEST_LINE ' in src and 'KIND = spend_guard.TEST_KIND ' in src, 'the check launcher must take the name and the kind from the guard, not hold copies'
 
 
-APPROVAL = dict(date='24 Dec 2026', video=LINE, box='Albert approves repo test runs past the test budget, up to $25 this month', words='yes', yn='yes', source='chat')
+APPROVAL = dict(date='24 Dec 2026', video=LINE, box='Albert approves spend on repo test runs, up to $25 this run and this month', words='yes', yn='yes', source='chat')
 
 
 @contextlib.contextmanager

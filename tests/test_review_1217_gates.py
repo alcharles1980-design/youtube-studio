@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d); v = d / '2026-01-01-case'; (v / 'voice').mkdir(parents=True)
     other = v / 'voice/retake_lines.json'; main = v / 'voice/lines.json'
     main.write_text(json.dumps([dict(p=0, s=0, sec='Hook', text='A.', say='It was the twenty-second of January.')]))
-    other.write_text(json.dumps([dict(p=0, s=0, sec='Hook', text='A.', say='It was twenty-two January.')]))
+    other.write_text(json.dumps([dict(p=0, s=0, sec='Hook', text='A.', say='It was twenty-two January.'), dict(p=1, s=0, sec='Chapter 1', text='B.', say='A body line.')]))
     rows = json.load(open(other))
     expect(bdh(rows, v) == [(0, 'twenty-two January')], f'launch_job did not see the bare date in the file being voiced: {bdh(rows, v)}')
     expect(bdh(json.load(open(main)), v) == [], 'a good date was flagged')
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as d:
     try: expect(contract_check.load_lines(v)[0]['say'].startswith('It was twenty-two'), 'contract_check.load_lines ignores LINES_FILE (the voice gate reads voice/lines.json, not the file voiced)')
     finally: contract_check.LINES_FILE = None
     (v / 'status.md').write_text('## 4. Script cold review (gate 4)\n- [x] fresh review\n\n## 4b. Opening (hook only)\n- [x] **Albert approved the opening** (date)\n')
-    rc, out = sh('pipeline/voice/launch_job.py', 'p', other, '--timeout', '1200')
+    rc, out = sh('pipeline/voice/launch_job.py', 'p', other, '--hook-only', '--timeout', '1200')
     expect('FAIL DATES' in out and 'twenty-two January' in out and 'would be REFUSED' in out, f'the dry run did not print the bare-date refusal for the voiced file: {out[-400:]}')
     rc, out = sh('pipeline/qa/contract_check.py', v, '--stage', 'voice', '--lines', d / 'missing.json'); expect(rc != 0 and 'not a file' in out, 'contract_check --lines accepted a missing file')
 
