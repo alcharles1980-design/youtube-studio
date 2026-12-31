@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 378. Left out on purpose: 11. Could not place: 8.
+Rules: 379. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -151,11 +151,12 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - "Change the rule you can do 7 rounds ... -> RU:[R11 Every script]
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
-(key `opening`; 9 rules)
+(key `opening`; 10 rules)
 - **R2** Hook: a huge number made concrete, then ... -> RU:R2 +1
 - **P25** A number card that ... -> No number card ... [no check] -> SF:P25
 - **P27** Too fast to take ... -> Fast cuts for ... (later: his v3 note is in full in channel/SCRIPT_FLAWS.md ...) [chart_complete] -> RU:[R1 Pace: the] +5
 - **PL81** Albert's times are video times; voice/sentences.json restarts ... [at_time] -> PL:PL81 +1
+- **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
 - **PL220** Review and patch loops: the cloud path ... [fix_rounds] -> PL:PL220 +1
 - Added 22 Dec 2026, docs/QUALITY_SYSTEM.md Q12; applies when ... -> EN:[Faster production: parallel]
 - 30 ET ("yes, you can work on that ... -> PP:[]
@@ -201,7 +202,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **P24** A real person redrawn ... -> Draw one approved ... [no check] -> SF:P24 +1
 - **P28** The same image, setting ... -> Every image once ... [contract_check] -> SF:P28 +3
 - **P29** Camera motion in place ... -> Each picture shows ... [no check] -> SF:P29 +2
-- **P30** Pictures flashing by with ... -> Scenes of one ... [no check] -> SF:P30 +3
+- **P30** Pictures flashing by with ... -> Scenes of one ... [test_status_sync] -> SF:P30 +3
 - **P31** A bent, cut or ... -> Every made picture ... [no check] -> SF:P31 +3
 - **P32** A label repeated on ... -> No ILLUSTRATION label ... [scene_facts] -> SF:P32 +3
 - **PL82** Row 29 came back. 23 of 26 ... [border_check] -> PL:PL82 +1
@@ -294,7 +295,6 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **PL110** PILOT_LESSONS 110 -> pace from full screens, not ... [contract_check] -> PL:PL110 +1
 - **PL116** Full renders (40+ minutes) were filmed before ... [contract_check] -> PL:PL116 +1
 - **PL117** A look at the whole film needed ... [test_speedup_draft_clean] -> PL:PL117 +1
-- **PL118** Fresh reviews were launched, and rounds spent ... [precheck] -> PL:PL118 +1
 - **PL119** The disk (about 3 GB free) filled ... [deliver] -> PL:PL119 +1
 - **PL162** A parallax far plate with the near ... [test_r18_imagery_tools] -> PL:PL162 +1
 - **PL171** The disk filled during a long ship ... [test_ship_fast] -> PL:PL171 +1
@@ -325,6 +325,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - never copy it; the render picks voice/hook_mix.wav itself ... -> PP:[Phase 5. Render]
 - who does each step, where the "Who" column ... -> PP:[Phase 5. Render]
 - the analyst's steps are 18e, 19b and 20-22c ... -> PP:[Phase 5. Render]
+- before the fresh opening review of Phase 2b ... -> PP:[Phase 5. Render]
 - from 17 Dec pipeline/qa/plan_holds.py FAILs at 4.5 s ... -> SF:[Added 17 Dec]
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
