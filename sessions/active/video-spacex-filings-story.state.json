@@ -133,7 +133,7 @@
       "stage": "3. Script (gates 2-3)",
       "who": "agent",
       "held": false,
-      "next": "Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2) (31 Dec 2026, showrunner helper: OPEN. Script is written from outline revision 2, and 300 billi...",
+      "next": "Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29) (31 Dec 2026, showrunner hel...",
       "command": "python3 scripts/engine.py next"
     }
   ],

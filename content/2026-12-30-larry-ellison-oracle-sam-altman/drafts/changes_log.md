@@ -266,3 +266,10 @@ Card 59 (SOME OF THOSE ADVANCES ARE REFUNDABLE) is NOT changed: the new wording 
 
 Draft 12 (31 Dec 2026): one card moved and reworded since draft 11; no spoken word changed.
 - Card 59 loses SOME OF THOSE ADVANCES ARE REFUNDABLE. Card 68 gains "ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE" (c151, c152) <- (research/sources/oracle-2026-12-15-10q.txt): "Certain prepayments received from customers will be refunded in connection with actions that we have taken as a result of U.S. regulatory requirements published in November 2026."
+
+Draft 13 (31 Dec 2026): the hook only (Albert, 31 Dec 2026 18:45 ET: "1. Tighten"), 105 words to 79; no card changed, nothing after the hook changed. Year to May 2026 is on the first card, not spoken; "as reported by Network World" stays on the second card.
+- "In September 2025, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years." (c121, c265) <- (research/sources/openai-2025-09-23-five-new-stargate-sites-excerpt.txt): "This represents a partnership that exceeds $300 billion between the two companies over the next five years."
+- "By our sum, an average year of it nearly matches Oracle's last full year of sales." (c130, c131: 60 / 67.4 = 0.89) <- (research/sources/oracle-2026-06-22-10k.txt): "Total revenues $ 67,357 17% 16% $ 57,399"
+- "Ellison told a 2007 conference how he'd nearly lost Oracle, when he "drove the company into a brick wall at 150 miles per hour"." (c253, c254) <- (research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt): "Ellison was told by his CFO that company teetered on bankruptcy."
+- "Now OpenAI is the customer, and Oracle builds first." (c123) <- (research/sources/oracle-2026-02-01-financing-plan-excerpt.txt): "the contracted demand from our largest Oracle Cloud Infrastructure customers, including AMD, Meta, NVIDIA, OpenAI, TikTok, xAI and others"
+- "Is Ellison heading for the same wall?" (c253) <- (research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt): "I drove the company into a brick wall at 150 miles per hour"

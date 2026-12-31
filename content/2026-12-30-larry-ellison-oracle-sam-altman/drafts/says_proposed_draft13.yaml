@@ -1,0 +1,27 @@
+# Proposed "says" for claims.yaml, script draft 13 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed.
+# Hook only. Each entry replaces the draft 12 hook wording on that row; the row's other says stay. No card changed. No value changes.
+replace:
+  c121:
+    old: "In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years"
+    new: "In September 2025, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years"
+  c265:
+    old: "the company behind ChatGPT"
+    new: "ChatGPT's maker, OpenAI"
+  c130:
+    old: "everything Oracle sold"
+    new: "Oracle's last full year of sales"
+  c131:
+    old: "that's nearly as much in a year"
+    new: "an average year of it nearly matches Oracle's last full year of sales"
+  c253:
+    old: "In 2007, reporters heard him tell a conference that he \"drove the company into a brick wall at 150 miles per hour\""
+    new: "Ellison told a 2007 conference how he'd nearly lost Oracle, when he \"drove the company into a brick wall at 150 miles per hour\""
+  c254:
+    old: "By his own account, Ellison had already come close to losing that company once"
+    new: "how he'd nearly lost Oracle"
+  c123:
+    old: "This time, OpenAI is the customer"
+    new: "Now OpenAI is the customer"
+  c288:
+    old: "everything Oracle sold in the year to May 2026"
+    new: "Oracle's last full year of sales"
