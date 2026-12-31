@@ -1,5 +1,9 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 9, note of 31 Dec 2026 (no new draft: no spoken word, card text or heading changed; `drafts/script_draft9.md` stays the text round 6 read). Two non-spoken places in `script.md` follow the corrected ledger row c111:
+- Line 21, picture note: "we hold no court record" is replaced; the court's own judgment on the verdict is saved with c111. The card still shows no sum.
+- Line 104, Sources: c111 now names the court's judgment on the jury verdict (14 Jan 2013) and its quote, not the 2016 joint release. The final judgment (c315) is not cited: the script does not speak of it.
+
 Draft 8 (31 Dec 2026): draft 7 with the findings of its round 4 reviews. Every spoken sentence that is new or changed since draft 7, with the source line it rests on.
 - "Murphy also chose where the company would go next, the data centre." (c136) <- (research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt): "So we decided to bet the whole future of Marvell on it."
 - "Murphy puts that at 85 percent of Marvell's enterprise value." (c145) <- (research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt): "we spent 85% of our enterprise value to buy it"
