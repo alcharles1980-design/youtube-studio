@@ -174,7 +174,7 @@ def ledger_row_for(video, d, yn, words, rows=None, text=''):
     for r in (rows if rows is not None else ledger_rows()):
         if r['video'] == video and r['date'] == day_text(d) and r['yn'] == yn and _norm(r['words']) == _norm(words):
             # a yes taken from his topic message counts on the ONE box it was recorded for (`text`), never copied to another box
-            if r['source'].startswith("Albert's topic message, ") and not re.sub(r'[`*]', '', re.sub(r'^\s*- \[.\] ', '', text)).startswith(r['box']): continue
+            if r['source'].startswith(("Albert's topic message, ", "Albert's standing rule on angles, ")) and not re.sub(r'[`*]', '', re.sub(r'^\s*- \[.\] ', '', text)).startswith(r['box']): continue
             return r
     return None
 

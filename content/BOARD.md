@@ -100,6 +100,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
+- Which topic starts next? The launch order says #16: How Bernie Madoff Stole $65 Billion, Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
@@ -125,7 +126,7 @@ To prepare and send to him next (not asked yet):
 | 8 | 34 | A | The ENTIRE History of Apple in 15 Minutes |
 
 ## Brakes and settings (`ops/engine.json`)
-- Videos in production (an open box before the package stage): **2** of 2 allowed.
+- Videos in production (an open box before the package stage): **2** of 5 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
 - Spend logged for 2026-12: **$33.45** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
