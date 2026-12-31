@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-14 PL69 -> NEW process: 'a lot of mistakes that should not have happened... already gone over... -> caught by: test_lessons_inbox.py
 - i035 PL74 -> Open until he decides; no pictures-rounds ask exists in ops/asks.yaml yet. -> no check yet
 - i059 PL58 -> but nothing checks the box is done before the next video -> no check yet
-- ... and 81 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 84 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
