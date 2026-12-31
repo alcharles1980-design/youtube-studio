@@ -1,6 +1,6 @@
 # Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Buyer, Half of Credo's Quarter: Is It Elon Musk's AI?". Told through Bill Brennan (chief executive since December 2013; the IPO prospectus counts him among its founders, c260).
-# Says applied from script draft 10 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13, 18 and 23.
+# Says applied from script draft 11 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13, 18, 23 and 25.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 #
 # WHAT THE xAI ANGLE RESTS ON (read this first)
@@ -367,8 +367,8 @@ claims:
 - id: c20
   fact: Claimed uptime there.
   says:
-  - 'And in September 2026 he gave the result: xAI was telling him it had reached 99.9 percent uptime'
   - On that figure, the customer that had come to him very frustrated was now losing almost no time
+  - 'And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime'
   used_in:
   - script
   value: 99.9
@@ -1731,7 +1731,7 @@ claims:
   fact: 'The forecast held: fiscal 2024 sales 193.0 million against 184.2 million.'
   says:
   - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
-  - The whole year to April 2024 came in hardly higher than the one before, and Credo lost money
+  - Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money
   used_in:
   - script
   value: 192970000
@@ -2085,8 +2085,8 @@ claims:
   fact: 'Fiscal 2026 net profit: 472.3 million; two years before, a loss of 28.4 million.'
   says:
   - That's nearly seven times as much in two years, and along the way its loss turned into a profit
-  - and Credo lost money
   - it makes a profit
+  - and Credo lost money
   used_in:
   - script
   value: 472279000
@@ -2566,7 +2566,7 @@ claims:
   fact: No promise to keep buying.
   says:
   - '"We generally do not obtain long-term commitments with our customers", says Credo''s annual report from June 2026'
-  - And customers like these aren't tied down by much
+  - Credo says its customers generally make no long-term commitments
   used_in:
   - script
   as_of: '2026-06-15'
@@ -2576,7 +2576,7 @@ claims:
   quote: We generally do not obtain long-term commitments with our customers or commitments for minimum purchases from our customers.
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
-  note: THE KEY RISK LINE. Set it beside the 51%.
+  note: THE KEY RISK LINE. Set it beside the 51%. It speaks of customers in general, not of the largest ones, so "customers like these" (script line 48, draft 11) is not a says of this row (handoff 25).
 - id: c167
   fact: They may simply stop.
   says: []
@@ -2592,7 +2592,7 @@ claims:
 - id: c168
   fact: In some cases, cancelling an order can be free.
   says:
-  - And customers like these aren't tied down by much
+  - in some cases can cancel orders at relatively short notice, without penalty
   used_in:
   - script
   as_of: '2026-06-15'
@@ -3191,8 +3191,8 @@ claims:
 - id: c209
   fact: '24 August 2023, in writing: growth led by several customers, a broader base.'
   says:
-  - he described a different kind of growth
   - 'Later that summer he wrote: "We believe our growth will be led by multiple customers"'
+  - And after a year in which one buyer had mattered so much, he described a different kind of growth
   used_in:
   - script
   as_of: '2023-08-24'
@@ -3204,12 +3204,13 @@ claims:
   saved: research/sources/credo-2023-08-24-release-q1fy24-brennan.txt
   speaker: Bill Brennan
   recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
-  note: 'A belief about fiscal 2024. What followed: one customer was 63% of fiscal 2025 (c33 quote). State both; no verdict. A card must keep "We believe".'
+  note: 'A belief about fiscal 2024. What followed: one customer was 63% of fiscal 2025 (c33 quote). State both; no verdict. A card must keep "We believe". "One buyer had mattered so much" rests on c104 (52 percent of the quarter to 28 January 2023; the same table gives 46 percent of the nine months) and c101, not on this quote.'
 - id: c210
   fact: '2 December 2024, in writing: the AI wave arrives.'
   says:
   - The turning point had arrived, Brennan wrote in December 2024, and "we are experiencing even greater demand than initially projected"
   - He put that down to AI, and to deeper ties with customers
+  - AI would later help to change those numbers
   used_in:
   - script
   as_of: '2024-12-02'
