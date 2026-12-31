@@ -1522,21 +1522,22 @@ claims:
   sensitive: true
   note: 'Vice president of investor relations, in IEEE Spectrum. R5: goes with c107.'
 - id: c111
-  fact: 'December 2012: a jury finds against Marvell in Carnegie Mellon''s patent case, about 1.54 billion dollars.'
+  fact: 'December 2012: a jury finds against Marvell in Carnegie Mellon''s patent case. Its award: 1,169,140,271 dollars.'
   says:
   - A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University
   used_in:
   - script
-  value: 1540000000
+  value: 1169140271
   unit: USD
-  as_of: '2012-12-31'
-  source: Marvell Technology Group Ltd. and Carnegie Mellon University, joint settlement release, 17 Feb 2016 (Form 8-K, accession 0001193125-16-467093, Exhibit 99.1)
-  url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516467093/0001193125-16-467093.txt
+  as_of: '2012-12-26'
+  source: US District Court, Western District of Pennsylvania, Carnegie Mellon University v. Marvell Technology Group, Ltd., No. 2:09-cv-00290-NBF, Judgment on Jury Verdict (Document 769), 14 Jan 2013
+  url: https://www.cmu.edu/patent-lawsuit/images/timeline/jury-awards-damages.pdf
   kind: primary
-  quote: in December of 2012, CMU obtained a jury verdict against the Company in the U.S. District Court of W.D. Pennsylvania in the amount of approximately $1.54 billion (plus an ongoing royalty) based on patent infringement claims
-  retrieved: '2026-12-30'
-  saved: research/sources/marvell-2016-02-17-8k-cmu-settlement.txt
+  quote: This action was tried before a jury, and the jury rendered a verdict on December 26, 2012. ... Plaintiff shall have and recover from Defendants the total sum of $1,169,140,271, as reflected in the jury's verdict.
+  retrieved: '2026-12-31'
+  saved: research/sources/court-2013-01-14-cmu-v-marvell-judgment-on-jury-verdict.txt
   sensitive: true
+  note: 'CAUTION: never give the jury 1.54 billion dollars. That is the court''s final judgment of 7 May 2014 (c315). The joint release of 17 Feb 2016, the source of c112, puts 1.54 billion on the jury: it is wrong on this. Marvell''s own Form 8-K of 27 Dec 2012 says 1.17 billion (research/sources/marvell-2012-12-27-8k-cmu-verdict.txt). Corrected 31 Dec 2026: until then this row said about 1.54 billion.'
 - id: c112
   fact: '17 February 2016: they settle; Marvell pays 750 million dollars.'
   says:
@@ -4524,3 +4525,19 @@ claims:
   as_of: '2026-03-31'
   quote: offering customers building on NVIDIA architectures greater choice and flexibility
   note: 'Our plain words, not Huang''s: outside the quotation marks.'
+- id: c315
+  fact: '7 May 2014: the court''s final judgment against Marvell in the Carnegie Mellon case, 1,535,889,387.60 dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 1535889387.60
+  unit: USD
+  as_of: '2014-05-07'
+  source: US District Court, Western District of Pennsylvania, Carnegie Mellon University v. Marvell Technology Group, Ltd., No. 2:09-cv-00290-NBF, Final Judgment (Document 948), 7 May 2014
+  url: https://www.cmu.edu/patent-lawsuit/images/timeline/cmu-final-judgment.pdf
+  kind: primary
+  quote: 'the total sum of $1,535,889,387.60, which includes: the jury’s verdict of $1,169,140,271; supplemental damages of $79,550,288.00 for the period from July 29, 2012 through and including January 14, 2013; enhanced damages of $287,198,828.60'
+  retrieved: '2026-12-31'
+  saved: research/sources/court-2014-05-07-cmu-v-marvell-final-judgment.txt
+  sensitive: true
+  note: 'CAUTION: the judge''s total, not the jury''s award (c111). The difference is supplemental damages for later sales plus the enhancement (a factor of 1.23, for wilful infringement); interest and a continuing royalty came on top and are not in the sum. NEVER give it as what Marvell owed in the end: on 4 Aug 2015 the appeal court reversed the enhancement, upheld 278,406,045.50 dollars of past royalties plus an amount to be recalculated, and sent the rest back (research/sources/court-2015-08-04-cmu-v-marvell-appeal-opinion.txt). The case settled for 750 million (c112). Not in the script.'
