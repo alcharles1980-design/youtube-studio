@@ -48,3 +48,9 @@ sessions/ledger/*.txt
 /content/2026-12-17-spacex-filings-story/visuals/backgrounds/*.jpg
 # candidate versions of the hard pictures (pipeline/imagery/picks.py): only the confirmed one reaches visuals/backgrounds
 /content/*/visuals/versions/
+# download page: files that hold its secrets or Cloudflare account details
+.dev.vars*
+.wrangler/
+share.env
+share_handout_*
+share_shown_*
