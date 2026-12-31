@@ -263,3 +263,6 @@ Cards changed in draft 10 (line: now): 13 options inside his share (c99). 26 the
 Draft 11 (31 Dec 2026): one spoken line changed since draft 10 (handoff 19), with the source line it rests on (PILOT_LESSONS 100).
 - "Much of what Oracle sells is still support for software its customers already have." (c215) <- (research/sources/oracle-2026-06-22-10k.txt): "Software support 19,804 1% -1% 19,523"
 Card 59 (SOME OF THOSE ADVANCES ARE REFUNDABLE) is NOT changed: the new wording names the US rule, which the script first explains at line 68. Open: handoff 20, line 3.
+
+Draft 12 (31 Dec 2026): one card moved and reworded since draft 11; no spoken word changed.
+- Card 59 loses SOME OF THOSE ADVANCES ARE REFUNDABLE. Card 68 gains "ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE" (c151, c152) <- (research/sources/oracle-2026-12-15-10q.txt): "Certain prepayments received from customers will be refunded in connection with actions that we have taken as a result of U.S. regulatory requirements published in November 2026."

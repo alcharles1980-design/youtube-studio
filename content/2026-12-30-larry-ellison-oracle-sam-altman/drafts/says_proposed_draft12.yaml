@@ -1,0 +1,7 @@
+# Proposed "says" for claims.yaml, script draft 12 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed.
+# Card only (line 68); no spoken word changed. The c152 row's quote holds the amounts; the sentence before it in the
+# same filing holds the refund and its cause: "Certain prepayments received from customers will be refunded in
+# connection with actions that we have taken as a result of U.S. regulatory requirements published in November 2026."
+says:
+  c152:
+  - ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE
