@@ -1,0 +1,42 @@
+# Proposed "says" for claims.yaml, script draft 9 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies this.
+# Only changed rows; each list is the row's WHOLE new says. used_in becomes "script" for c132, c295 and (cards only, says stay []) c151, c152, c160, c164.
+# c69 and c70 keep their says: the Sources section now names c70 beside c69 (fact review of draft 8, finding 5); c70 cannot hold the phrase, its value is the 100,000 penalty. c164's sentence left the voice; its figure is on the card at line 59.
+# FOR THE RESEARCHER, c66: the saved 1994 10-K says it outright, "in December 1991, the Company entered into an $80 million subordinated debt agreement" (oracle-1994-10k-full.txt, line 1519): a better quote than the exhibit list.
+says:
+  c85:
+  - In September 2008, Ellison said what he made of all the talk. "It's really complete gibberish."
+  - In 2008, he had called the talk of the cloud gibberish
+  c120:
+  - That July, OpenAI and Oracle made the agreement
+  - to build much more for Stargate
+  c124:
+  - said OpenAI is counted in the orders, but gave no figure
+  c132:
+  - an average year of the partnership is about three times its customer's sales pace
+  c156:
+  - It came to 134.9 billion dollars across the whole company
+  c150:
+  - Oracle also took some contracts out, because a US rule of November 2026
+  c164: []
+  c173:
+  - investors put in 39.7 billion dollars
+  - from June to November 2026 investors put more in
+  c174:
+  - On the costliest new ones, it pays 8 dollars and 65 cents a year for every 100 borrowed
+  c238:
+  - In September 2025, he told investors that in the end, all the money being spent on training artificial intelligence
+  - is going to have to be translated into products that are sold
+  c244:
+  - the next four years added only 7 percent
+  c261:
+  - Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026
+  c267:
+  - Its finance chief said new ones replaced most of their value by the end of November, and the rest in early December, too late for the 638 billion
+  c272:
+  - was already well over half that much before OpenAI used its computers
+  c287:
+  - a US rule of November 2026 restricts some advanced computing services for customers based in certain places
+  c293:
+  - On that day's call, its chief executive named OpenAI among the customers it had signed
+  c295:
+  - Part of it turned into sales, as Oracle says happens every quarter
