@@ -1,5 +1,5 @@
 # Handoff: source-researcher to story-editor (30 Dec 2026)
-1. **Done:** `claims.yaml` (236 rows: 198 primary, 14 secondary, 24 our own sums; 198 of the 212 sourced rows, 93 percent, are primary), 43 saved sources in `research/`, `research/research.md` (corrections to the scout). 78 web calls of 80, 0 money.
+1. **Done:** `claims.yaml` (236 rows: 198 primary, 14 secondary, 24 our own sums; 198 of the 212 sourced rows, 93 percent, are primary), 42 saved sources and one SEC data pull in `research/`, `research/research.md` (corrections to the scout). 78 web calls of 80, 0 money.
 2. **Checks run:** `quote_ground.py` 0 FAIL, 3 WARN (91.8355, 87.7706 and 3,155.2 million are the exact figures behind a rounded or longer quote); `xbrl_match.py` 0 FAIL; `evidence_check.py` 0 FAIL; `facts.py check` PASS; `contract_check.py --stage script`: every CLAIMS sum agrees; 2 FAIL are not the ledger's (STORY: `metadata.json` type and lead; R14: the outline table). `safety_check.py`: 1 FAIL, the empty script template.
 3. **Open doubts:** the lists "Could not be verified" and "Title" below.
 4. **For the next stage:** everything below. Set `metadata.json` "lead" to "Matt Murphy" (the ledger's spelling).
@@ -14,7 +14,7 @@
 5. **Leaving a sure thing.** "needed me more than Maxim needed me", "I bet on myself" (c129, c130).
 6. **The board room, December 2016 to November 2017.** One slide, four targets; then Cavium for 85 percent of what Marvell was worth: "a huge huge risk" (c138, c144 to c147).
 7. **The kitchen table, 1995.** Savings and her parents' money; chips by Christmas; no customer; Dai rings directory information; Seagate says yes (c93, c94, c97 to c100).
-8. **1 April 2016.** The board ends the founders' employment; twelve weeks later they wish the new man well (c115, c116, c120). With c113 and c114.
+8. **1 April 2016.** The board ends the founders' employment; eleven weeks later (20 June) they wish the new man well (c115, c116, c120). With c113 and c114.
 9. **Google's paper, 18 August 2026.** A right to buy 59 million shares, earned 500 million dollars of purchases at a time: 120 billion to fill it (c63 to c67, c73, c74).
 10. **The second bet meets the market, 2 December 2026.** "The market reacted fairly negatively to the deal"; "I don't think there's any sense in waiting"; the share halved in about three weeks (c203, c204, c198). Close: "but you never know" (c239).
 
