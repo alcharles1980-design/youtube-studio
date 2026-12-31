@@ -1,6 +1,6 @@
 # Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Buyer, Half of Credo's Quarter: Is It Elon Musk's AI?". Told through Bill Brennan (chief executive since December 2013; the IPO prospectus counts him among its founders, c260).
-# Says applied from script draft 8 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13 and 18.
+# Says applied from script draft 10 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13, 18 and 23.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 #
 # WHAT THE xAI ANGLE RESTS ON (read this first)
@@ -39,9 +39,9 @@ claims:
 - id: c02
   fact: PRIMARY PROOF OF THE LINK. In that same release an X network engineer working for xAI vouches for the cables.
   says:
-  - Massine Merzouk, who worked at X and was assisting xAI, said the cables "offer the stable transport platform we need to build such massive systems"
   - One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find
   - What we did find from xAI's side comes from one engineer, in Credo's own launch release
+  - said the cables "offer the stable transport platform we need to build such massive systems"
   used_in:
   - script
   as_of: '2024-10-10'
@@ -115,8 +115,8 @@ claims:
   says:
   - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
   - So why did Musk's company swap light for Brennan's copper cable, and how safe is Credo?
-  - By December 2026 he was saying it had changed over wholesale, from light to copper
   - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
+  - xAI changed over wholesale, Brennan says, from light to copper
   used_in:
   - script
   as_of: '2026-12-01'
@@ -167,7 +167,6 @@ claims:
 - id: c09
   fact: '1 June 2026: xAI is the only customer Credo calls fully deployed.'
   says:
-  - In June 2026 he said xAI was the only customer he could call fully deployed
   - We found no figure for how much of xAI runs on these cables, and no words from Musk about them
   used_in:
   - script
@@ -223,6 +222,7 @@ claims:
   - When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long
   - This row ran on light
   - The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI
+  - the customer that had come to him very frustrated
   used_in:
   - script
   as_of: '2025-12-10'
@@ -276,11 +276,11 @@ claims:
 - id: c15
   fact: '10 September 2026, the same story: from 3 metres to 7.'
   says:
-  - In a row of just six racks, seven metres would reach every link
-  - But the cable Credo was offering reached only three
   - So xAI asked him to stretch it from three metres to seven
   - By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it
   - What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough
+  - But in xAI's new row of just six racks, seven metres would reach every link
+  - The trouble was that the cable Credo was offering reached only three
   used_in:
   - script
   as_of: '2026-09-10'
@@ -367,7 +367,8 @@ claims:
 - id: c20
   fact: Claimed uptime there.
   says:
-  - by Brennan's account they worked
+  - 'And in September 2026 he gave the result: xAI was telling him it had reached 99.9 percent uptime'
+  - On that figure, the customer that had come to him very frustrated was now losing almost no time
   used_in:
   - script
   value: 99.9
@@ -381,12 +382,12 @@ claims:
   saved: research/sources/credo-2026-09-10-goldman-transcript-excerpt.txt
   speaker: Bill Brennan
   recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
-  note: Second-hand, from the seller. Say "Brennan says". No xAI document found.
+  note: Second-hand, from the seller. Say "Brennan says". WHAT IT MEASURES (31 Dec 2026), read from the context - the share of the time a group of machines at xAI is up, as xAI people in Memphis told him over the summer. He gives no period, no size and no definition, so never "all of xAI". He tells it as what followed the change to copper. No xAI document found.
 - id: c21
   fact: 'Credo''s own page on the unnamed customer: 20 to 30 percent of productive time lost.'
   says:
   - At worst, that's 30 hours of every 100 gone
-  - The customer on Credo's page was losing "about 20 to 30% of their productivity", Brennan says, because it was "fighting link flaps constantly"
+  - On Credo's page, Brennan puts a figure on it. His customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly"
   used_in:
   - script
   value: 30
@@ -423,8 +424,8 @@ claims:
   fact: 'The same page: from 18 racks to 6 with liquid cooling.'
   says:
   - Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6
-  - In a row of just six racks, seven metres would reach every link
   - What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough
+  - But in xAI's new row of just six racks, seven metres would reach every link
   used_in:
   - script
   value: 18
@@ -472,11 +473,11 @@ claims:
 - id: c26
   fact: 'Quarter to 31 October 2026: Customer A was 51% of Credo''s sales. A year earlier, 16%.'
   says:
-  - That's about half of everything Credo sold
-  - Its filing gives no name
   - One buyer was far bigger than the rest that quarter
   - He didn't name it there, and the filing says only Customer A
-  - One is Credo's biggest buyer slowing down
+  - That's about half its total
+  - Its official report gives no name
+  - One customer made up about half of Credo's sales in the latest quarter
   used_in:
   - script
   value: 51
@@ -508,8 +509,8 @@ claims:
 - id: c28
   fact: How the filing explains its customer table.
   says:
-  - Its filing gives no name
   - He didn't name it there, and the filing says only Customer A
+  - Its official report gives no name
   used_in:
   - script
   as_of: '2026-10-31'
@@ -676,6 +677,7 @@ claims:
   fact: 'Growth on a year earlier: 101.5%.'
   says:
   - Credo's sales doubled
+  - it's growing fast
   used_in:
   - script
   value: 101.5
@@ -763,9 +765,9 @@ claims:
 - id: c45
   fact: 'OUR SUM: Customer A bought about 275 million dollars in one quarter.'
   says:
-  - In the three months to October 2026, one customer bought about 275 million dollars' worth from Credo
   - We followed the buyer back through six quarters of filings
   - Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter
+  - In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer
   used_in:
   - script
   value: 275496390
@@ -1134,7 +1136,7 @@ claims:
   fact: 'Oracle''s network engineer: the bigger, the worse.'
   says:
   - xAI wasn't the only one fighting them
-  - What wasn't a problem in a smaller system, he says on Credo's site, becomes a very big one at ten times the size
+  - On the same page, Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size
   used_in:
   - script
   as_of: '2025-12-10'
@@ -1170,7 +1172,7 @@ claims:
   says:
   - One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short
   - In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five
-  - Customers had been using layouts with links longer than seven metres, Brennan says, and that was too far for his copper
+  - Some of Credo's customers had links longer than seven metres, Brennan says, and that was too far for his copper
   used_in:
   - script
   as_of: '2025-09-10'
@@ -1400,7 +1402,7 @@ claims:
   fact: 'THE FAILURE: the first way of making the cable did not work.'
   says:
   - The company that engineer was praising had failed the first time it tried to make a cable like this
-  - Credo's first approach to the cable didn't work, he says, because it wasn't thinking about taking charge of the whole product
+  - Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product
   used_in:
   - script
   as_of: '2025-12-10'
@@ -1417,7 +1419,7 @@ claims:
   says:
   - So Brennan and his team made a bet
   - Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it
-  - Without that, he says, the product might never have existed
+  - They'd realised that otherwise the product might never exist
   used_in:
   - script
   as_of: '2025-12-10'
@@ -1432,7 +1434,7 @@ claims:
 - id: c92
   fact: They were laughed at for it.
   says:
-  - People laughed at them, he said in December 2026, and even friendly rivals suggested it might not be the smartest move
+  - People laughed at them, and even friendly rivals suggested it might not be the smartest move
   used_in:
   - script
   as_of: '2026-12-09'
@@ -1448,7 +1450,7 @@ claims:
 - id: c93
   fact: And how it ended, in his words.
   says:
-  - But it played out, he said, just the way they'd thought
+  - Looking back in December 2026, Brennan said it had played out just the way they'd thought
   used_in:
   - script
   as_of: '2026-12-09'
@@ -1492,7 +1494,7 @@ claims:
 - id: c96
   fact: 'The stock market debut: 27 January 2022.'
   says:
-  - In between, on 27 January 2022, its shares started trading on the Nasdaq stock market
+  - In between, in January 2022, its shares started trading on the Nasdaq stock market
   used_in:
   - script
   as_of: '2022-01-27'
@@ -1535,7 +1537,7 @@ claims:
 - id: c99
   fact: AI was hardly mentioned at the debut.
   says:
-  - When Credo listed its shares, Brennan said in December 2024, they were hardly talking about AI
+  - Yet when Credo listed its shares, Brennan said in December 2024, they were hardly talking about it
   used_in:
   - script
   as_of: '2024-12-11'
@@ -1565,11 +1567,12 @@ claims:
   fact: '14 February 2023: the largest customer cut its forecast.'
   says:
   - Credo didn't say who it was, so we won't guess
-  - Then, on 14 February 2023, Credo put out a short filing
-  - Its largest customer had cut its forecast, "for reasons Credo understands are unrelated to Credo's performance"
-  - In 2023 his largest customer cut its forecast, and sales fell by about two fifths in a quarter
   - But Brennan was talking about customers who speed up, and in February 2023 one had slowed down
-  - That happened in 2023, when sales fell by about two fifths in a quarter
+  - In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter
+  - Then that buyer pulled back
+  - On 14 February 2023, Credo put out a short filing, an official notice to investors
+  - Its largest customer had cut its forecast for some Credo products, "for reasons Credo understands are unrelated to Credo's performance"
+  - When Credo's largest customer cut its forecast in 2023
   used_in:
   - script
   as_of: '2023-02-14'
@@ -1610,8 +1613,7 @@ claims:
 - id: c104
   fact: That customer had been 52% of the quarter to 28 January 2023.
   says:
-  - In the three months to 28 January 2023, a single customer made up 52 percent of Credo's sales
-  - Credo's chief, Bill Brennan, has leaned on one buyer before
+  - But a lot was resting on one buyer, because in the three months to January 2023 a single customer made up 52 percent of Credo's sales
   used_in:
   - script
   value: 52
@@ -1627,7 +1629,7 @@ claims:
 - id: c105
   fact: 'Sales in that quarter: 54.3 million.'
   says:
-  - Sales went from 54 million dollars in one quarter to 32 million in the next
+  - Sales had gone from 54 million dollars in one quarter to 32 million in the next
   used_in:
   - script
   value: 54270000
@@ -1642,7 +1644,7 @@ claims:
 - id: c106
   fact: 'Sales in the next: 32.1 million.'
   says:
-  - Sales went from 54 million dollars in one quarter to 32 million in the next
+  - Sales had gone from 54 million dollars in one quarter to 32 million in the next
   used_in:
   - script
   value: 32088000
@@ -1713,8 +1715,7 @@ claims:
 - id: c111
   fact: And his disappointment.
   says:
-  - On 1 March 2023, Brennan had to face analysts about it on a call
-  - He told them he was disappointed
+  - About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed
   used_in:
   - script
   as_of: '2023-03-01'
@@ -1730,8 +1731,7 @@ claims:
   fact: 'The forecast held: fiscal 2024 sales 193.0 million against 184.2 million.'
   says:
   - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
-  - Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money
-  - the next full financial year brought in only a little more than the one before
+  - The whole year to April 2024 came in hardly higher than the one before, and Credo lost money
   used_in:
   - script
   value: 192970000
@@ -1747,8 +1747,8 @@ claims:
 - id: c113
   fact: Then the turn, in writing, 31 May 2023.
   says:
-  - On the day those results came out, 31 May 2023, Brennan was already writing about where computing was heading
   - '"Compute is now facing a new horizon – generative AI", he told investors'
+  - On the day he had to report that, in May 2023, Brennan was already writing about where computing was heading
   used_in:
   - script
   as_of: '2023-05-31'
@@ -1811,7 +1811,7 @@ claims:
   fact: 'Broadcom on links between racks: light is fine.'
   says:
   - Not everyone insists on copper between racks, either
-  - In March 2026 its chief, Hock Tan, said they're fine with light for linking one rack to another
+  - In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another
   used_in:
   - script
   as_of: '2026-03-04'
@@ -1876,10 +1876,9 @@ claims:
   fact: Brennan on the worry that customers will need longer links.
   says:
   - Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on
-  - On the call of 1 December 2026, an analyst asked him whether customers might move to light
   - But he also said that designs can change and connections can become longer
   - That, he said, was why he was so upbeat about the range of products Credo had put together
-  - The other is the distance growing past what copper can reach
+  - On the December 2026 call, an analyst asked him whether customers might move to light
   used_in:
   - script
   as_of: '2026-12-01'
@@ -1988,8 +1987,8 @@ claims:
 - id: c128
   fact: 'Not yet on sale: general availability expected in the first quarter of 2027.'
   says:
-  - Marvell expects its cables to be on general sale in the first three months of 2027
   - So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't
+  - Marvell expects its cables to be on general sale in the first three months of 2027
   used_in:
   - script
   as_of: '2026-12-08'
@@ -2035,7 +2034,6 @@ claims:
   fact: 'THE TWIST: the owner of xAI has bought a maker of light links. Mesh Optical, July 2026.'
   says:
   - SpaceX's filing doesn't say that Mesh will replace a single cable
-  - So the seller of the cable and the owner of xAI had both bought into light
   - On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares
   used_in:
   - script
@@ -2088,6 +2086,7 @@ claims:
   says:
   - That's nearly seven times as much in two years, and along the way its loss turned into a profit
   - and Credo lost money
+  - it makes a profit
   used_in:
   - script
   value: 472279000
@@ -2218,7 +2217,6 @@ claims:
   - The deal closed on 28 May 2026, and it was worth 1.3 billion dollars
   - Yet the man who gave that rule had already made a second bet, and this one was on light
   - On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light
-  - So the seller of the cable and the owner of xAI had both bought into light
   - But if that day comes, the man with the copper cable already has a light company
   - Credo already sold some parts for light, and now it would own the maker of the chips too
   used_in:
@@ -2567,8 +2565,8 @@ claims:
 - id: c166
   fact: No promise to keep buying.
   says:
-  - Still, those customers aren't tied down by much
   - '"We generally do not obtain long-term commitments with our customers", says Credo''s annual report from June 2026'
+  - And customers like these aren't tied down by much
   used_in:
   - script
   as_of: '2026-06-15'
@@ -2592,23 +2590,24 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
 - id: c168
-  fact: Cancelling can be free.
+  fact: In some cases, cancelling an order can be free.
   says:
-  - Still, those customers aren't tied down by much
+  - And customers like these aren't tied down by much
   used_in:
   - script
   as_of: '2026-06-15'
   source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
   url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
   kind: primary
-  quote: our customers may cancel purchase orders on relatively short notice to us and without penalty to them
+  quote: In some cases, our customers may cancel purchase orders on relatively short notice to us and without penalty to them
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
 - id: c169
   fact: Ten customers were about 90% of fiscal 2026 sales.
-  says: []
+  says:
+  - ten made up about 90 percent in its last full year
   used_in:
-  - outline
+  - script
   value: 90
   unit: percent of revenue
   as_of: '2026-05-02'
@@ -3078,7 +3077,7 @@ claims:
   fact: 'OUR SUM, THE FAIREST ONE LINE: of every 100 dollars of growth, about 85 came from Customer A.'
   says:
   - That extra 233 million is about 85 percent of the whole rise
-  - That puts one buyer's extra purchases close to the growth of the whole company
+  - So most of that growth hung on what one customer decided to buy
   used_in:
   - script
   value: 85.47
@@ -3173,8 +3172,8 @@ claims:
   fact: '30 November 2022, in writing, eleven weeks before the cut: he still expected at least 200 million dollars for the year.'
   says:
   - What Brennan did have to talk about, that first year on the stock market, was a big number
-  - In November 2022, he wrote that for the financial year "we continue to expect we will achieve at least $200 million in revenue"
-  - The year that was meant to bring in at least 200 million dollars ended at 184 million
+  - In November 2022 he wrote that "we continue to expect we will achieve at least $200 million in revenue" for the full financial year
+  - The year Brennan had expected to bring in at least 200 million dollars ended at 184 million
   used_in:
   - script
   value: 200000000
@@ -3192,7 +3191,8 @@ claims:
 - id: c209
   fact: '24 August 2023, in writing: growth led by several customers, a broader base.'
   says:
-  - 'On 24 August 2023 he wrote: "We believe our growth will be led by multiple customers"'
+  - he described a different kind of growth
+  - 'Later that summer he wrote: "We believe our growth will be led by multiple customers"'
   used_in:
   - script
   as_of: '2023-08-24'
@@ -3208,7 +3208,8 @@ claims:
 - id: c210
   fact: '2 December 2024, in writing: the AI wave arrives.'
   says:
-  - By December 2024 Brennan could write that "we are experiencing even greater demand than initially projected"
+  - The turning point had arrived, Brennan wrote in December 2024, and "we are experiencing even greater demand than initially projected"
+  - He put that down to AI, and to deeper ties with customers
   used_in:
   - script
   as_of: '2024-12-02'
@@ -3252,7 +3253,7 @@ claims:
 - id: c213
   fact: 'Sales in fiscal 2023: 184.2 million dollars.'
   says:
-  - The year that was meant to bring in at least 200 million dollars ended at 184 million
+  - The year Brennan had expected to bring in at least 200 million dollars ended at 184 million
   used_in:
   - script
   value: 184194000
@@ -3468,6 +3469,7 @@ claims:
   note: Proposed by the scriptwriter, 30 Dec 2026; checked against the source 31 Dec 2026.
   says:
   - That cut, and a weaker economy, made Credo lower its own forecast too
+  - in a weaker economy too
   used_in:
   - script
 - id: c228
@@ -3557,7 +3559,7 @@ claims:
   recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
   note: Proposed by the scriptwriter, 30 Dec 2026; checked against the source 31 Dec 2026.
   says:
-  - People laughed at them, he said in December 2026, and even friendly rivals suggested it might not be the smartest move
+  - People laughed at them, and even friendly rivals suggested it might not be the smartest move
   used_in:
   - script
 - id: c235
@@ -3570,7 +3572,7 @@ claims:
   note: Proposed by the scriptwriter, 30 Dec 2026; checked against the source 31 Dec 2026. Both figures are in c72.
   source: Our own sum, from the rows in calc and note
   says:
-  - What wasn't a problem in a smaller system, he says on Credo's site, becomes a very big one at ten times the size
+  - On the same page, Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size
   used_in:
   - script
 - id: c236
@@ -3621,7 +3623,7 @@ claims:
   fact: 'NO SPLIT OF SALES BY PRODUCT: the filing divides sales by place only. It gives no dollar figure for cables, nor for the 7-metre one.'
   says:
   - in the latest quarter, to October 2026
-  - The filing doesn't say how much came from the seven-metre one
+  - Credo's filing for the quarter doesn't say how much came from the seven-metre one
   used_in:
   - script
   as_of: '2026-10-31'
@@ -3636,7 +3638,8 @@ claims:
 - id: c240
   fact: 'WHY LINKS OF LIGHT DROP, as told on Credo''s own page by Oracle''s engineer: many causes.'
   says:
-  - Links of light can drop for many reasons, from heat and faulty parts to damage during fitting
+  - Links of light can drop for many reasons
+  - Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting
   used_in:
   - script
   as_of: '2025-12-10'
@@ -3879,7 +3882,7 @@ claims:
 - id: c256
   fact: Who Steve Manley is, in the words of Credo's page.
   says:
-  - Steve Manley is a network engineer at Oracle
+  - Steve Manley, a network engineer at Oracle
   used_in:
   - script
   as_of: '2025-12-10'
@@ -3893,7 +3896,7 @@ claims:
 - id: c257
   fact: The analyst's question on the 1 December 2026 call (Quinn Bolton, Needham).
   says:
-  - On the call of 1 December 2026, an analyst asked him whether customers might move to light
+  - On the December 2026 call, an analyst asked him whether customers might move to light
   used_in:
   - script
   as_of: '2026-12-01'
@@ -3927,7 +3930,7 @@ claims:
 - id: c259
   fact: 4 June 2026, before the change, some customers had links longer than seven metres; he names xAI in the next sentence.
   says:
-  - Customers had been using layouts with links longer than seven metres, Brennan says, and that was too far for his copper
+  - Some of Credo's customers had links longer than seven metres, Brennan says, and that was too far for his copper
   used_in:
   - script
   as_of: '2026-06-04'
@@ -3967,3 +3970,17 @@ claims:
   kind: own
   calc: c112 / 4 / c106
   note: 'So the script may not say that sales fell in 2023 "and then barely grew for a whole year": they recovered from the low within that year. Only the full-year totals were nearly level (c112). An average, not a filed quarterly figure.'
+- id: c262
+  fact: 'PLAIN WORDS for X: the platform once called Twitter, controlled by Elon Musk when the engineer spoke (October 2024).'
+  says:
+  - X, Musk's social network
+  used_in:
+  - script
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: “X” refers to our real-time information, entertainment, and free speech platform
+  retrieved: '2026-12-31'
+  saved: research/sources/spacex-2026-06-12-424b4-x-platform-excerpt.txt
+  note: '"Social network" is our plain word: the same prospectus counts X under "our social media ... activities". Musk''s: he bought Twitter in October 2022 and had a controlling financial interest in X in the years presented. SpaceX has owned X, through xAI, since 2 February 2026.'

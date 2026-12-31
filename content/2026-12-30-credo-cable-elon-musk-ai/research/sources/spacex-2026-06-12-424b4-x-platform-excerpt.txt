@@ -1,0 +1,21 @@
+SOURCE: Space Exploration Technologies Corp., IPO prospectus (424B4), 12 Jun 2026 (copied from the full copy saved for our SpaceX film)
+URL: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+•“X” refers to our real-time information, entertainment, and free speech platform that serves as a foundational 
+distribution and data engine for the AI ecosystem.
+[...]
+Our social media and AI-related activities expose us to a variety of risks related to harmful, misleading or illegal 
+content, accuracy, misinformation and deepfakes, bias, discrimination, toxicity, sycophancy, AI deception, 
+[...]
+On February 2, 2026, the Company completed its acquisition of X.AI Holdings Corp. (“xAI”), pursuant to which 
+xAI became a wholly-owned subsidiary of the Company (“xAI Merger”). Prior to the xAI Merger, on March 28, 
+2025, xAI completed its acquisition of X Holdings Corp. (“X”) and X.AI Corp., in which X and X.AI Corp. became 
+wholly-owned subsidiaries of xAI (“X Merger”, and collectively with xAI Merger, “Mergers”). X.AI Corp began 
+operations in March 2023 and Twitter, Inc. (“Twitter”) was acquired by Mr. Elon Musk in October 2022. The 
+Mergers were each effected through a share exchange. 
+The Mergers have been accounted for as reorganizations of entities under common control as Mr. Elon Musk had a 
+controlling financial interest in the Company, xAI and X through his majority voting interest in each such entity 
+during the years presented in these consolidated financial statements. The Company’s consolidated financial 
+statements have been prepared to reflect the retrospective combination of the net assets of the entities at their 
