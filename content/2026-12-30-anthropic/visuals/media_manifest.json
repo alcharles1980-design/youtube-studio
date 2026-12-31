@@ -59,24 +59,10 @@
    "source": "visuals/sources.yaml"
   },
   {
-   "path": "visuals/archive/nasa_gsfc_e002030.jpg",
-   "sha256": "a711e586434e0690612134140114240f8ea6a0026327e3e08e9072ddbe963a08",
-   "size": 335913,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/archive/nasa_gsfc_e002030.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
    "path": "visuals/archive/nasa_gsfc_e002034.jpg",
    "sha256": "86c92db7b081640faf4297b3be66f6cf083c9b8c2939242086a3c4a006ca95e8",
    "size": 317890,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/nasa_gsfc_e002034.jpg",
-   "source": "visuals/sources.yaml"
-  },
-  {
-   "path": "visuals/archive/nasa_iss067e102153.jpg",
-   "sha256": "d9dfec06f9d9b1d6ba33a657e67ceaaefcc076510fe5e999cb04bbc0c54c6a2c",
-   "size": 722966,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/archive/nasa_iss067e102153.jpg",
    "source": "visuals/sources.yaml"
   },
   {

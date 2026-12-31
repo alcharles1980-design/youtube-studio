@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The real photographs (R18b): NASA stills (US government public domain) cropped to 16:9; rows in visuals/sources.yaml.
+"""The real photographs (R18b): NASA stills (US government public domain) of NASA Goddard's Discover supercomputer, taken May 2010 (metadata.json DateTaken; the archive id is not the date), cropped to 16:9; rows in visuals/sources.yaml.
   python3 content/2026-12-30-anthropic/visuals/nasa.py
-No people and no logos: the small maker's lettering on two cabinet doors is filled from the door round it. Writes visuals/archive/nasa_*.jpg."""
+No people and no logos: the small maker's lettering on the cabinet doors is filled from the door round it. Writes visuals/archive/nasa_*.jpg."""
 import io, json, pathlib, urllib.request
 import numpy as np
 from PIL import Image
@@ -9,9 +9,7 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
 # picture: (NASA id, file size wanted, top of the crop as a share of the height, lettering boxes in the finished 1920x1080)
 PICS = {
-    'nasa_iss067e102153': ('iss067e102153', '~large', 100 / 1280, []),
     'nasa_gsfc_e002027': ('GSFC_20171208_Archive_e002027', '~orig', 0.36, []),
-    'nasa_gsfc_e002030': ('GSFC_20171208_Archive_e002030', '~orig', 28 / 1136, [(924, 249, 946, 272), (802, 306, 818, 326)]),
     'nasa_gsfc_e002034': ('GSFC_20171208_Archive_e002034', '~orig', 150 / 1291, [(647, 372, 661, 389), (776, 363, 791, 381), (1608, 389, 1630, 406)]),
 }
 

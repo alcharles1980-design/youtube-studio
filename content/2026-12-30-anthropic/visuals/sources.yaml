@@ -64,39 +64,21 @@ items:
   date_fetched: '2026-12-30'
   chapter: Close
   kind: document
-- id: nasa_iss067e102153
-  url: https://images.nasa.gov/details/iss067e102153
-  title: The San Francisco Bay Area pictured from the International Space Station
-  author: NASA/Kjell Lindgren
-  licence: NASA public domain
-  credit_line: 'Photo: NASA, June 2022'
-  date_fetched: '2026-12-31'
-  chapter: Hook
-  kind: photo
 - id: nasa_gsfc_e002034
   url: https://images.nasa.gov/details/GSFC_20171208_Archive_e002034
-  title: Discover Supercomputer 1 (cabinet lettering removed; cropped)
+  title: Discover Supercomputer 1 (taken May 2010; cabinet lettering removed; cropped)
   author: NASA Goddard
   licence: NASA public domain
-  credit_line: 'Photo: NASA, December 2017'
+  credit_line: 'Photo: NASA, May 2010'
   date_fetched: '2026-12-31'
-  chapter: Hook
-  kind: photo
-- id: nasa_gsfc_e002030
-  url: https://images.nasa.gov/details/GSFC_20171208_Archive_e002030
-  title: Discover Supercomputer 3 (cabinet lettering removed; cropped)
-  author: NASA Goddard
-  licence: NASA public domain
-  credit_line: 'Photo: NASA, December 2017'
-  date_fetched: '2026-12-31'
-  chapter: Hook
+  chapter: 2
   kind: photo
 - id: nasa_gsfc_e002027
   url: https://images.nasa.gov/details/GSFC_20171208_Archive_e002027
-  title: Discover Supercomputer 5 (cropped)
+  title: Discover Supercomputer 5 (taken May 2010; cropped, brightened)
   author: NASA Goddard
   licence: NASA public domain
-  credit_line: 'Photo: NASA, December 2017'
+  credit_line: 'Photo: NASA, May 2010'
   date_fetched: '2026-12-31'
   chapter: Hook
   kind: photo
