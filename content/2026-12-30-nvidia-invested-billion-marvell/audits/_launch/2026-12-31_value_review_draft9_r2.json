@@ -1,0 +1,69 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "9",
+  "round": 7,
+  "scored_rounds_before": 6,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_value_review_draft9_r2.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: f894065269b9",
+    "Claims sha: 3a62296da134",
+    "Revision: 74a23328",
+    "Claims blob: 60eca3e7d982bbed33e094cf16d09bc078370259",
+    "Spoken sha: 8eccbdf35dae",
+    "Screen sha: 10752746bd91",
+    "Scope: full",
+    "Brief sha: 9fefe2351888"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2026-12-31_viewer_9/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "f894065269b9",
+  "script_blob": "d9348b003a76cc906c8b013d746c5feadad2c540",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "74a233284b1afddf76363f4a3e9017423c394fd5",
+  "precheck": "precheck script PASS at eac5d31d (2026-12-31 09:01 ET)",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_fact_draft9_round7.txt": [
+      "??",
+      "b3abb59812b57057"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_contract_check_fact_draft9_round7.txt": [
+      "??",
+      "2559cf9f8c4c29de"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_fact_draft9_round7.txt": [
+      "??",
+      "1f64125a985d918c"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_facts_check_fact_draft9_round7.txt": [
+      "??",
+      "844ef17e8e0f0327"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/2026-12-31_fact_review_draft9_r2.json": [
+      "??",
+      "64cb2b0cb123b19e"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/old_script_10a01a5d08.md": [
+      "??",
+      "aedd354b33e35a09"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 09:06 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-31 09:10 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "be5c7b7916ec0676f6b7e2d2d329a41cafd090ebb10dad748079d2b85497e0dd"
+}

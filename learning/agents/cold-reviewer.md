@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i693 NEW -> have contract_check warn when a spoken percentage fall or rise comes from two dated... -> no check yet
 - i695 NEW -> have a check flag any spoken share count that has no percentage of the... -> no check yet
 - i696 NEW -> have ai_tells flag two things: a comparison whose base figure is never spoken, and... -> no check yet
-- ... and 19 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 20 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
