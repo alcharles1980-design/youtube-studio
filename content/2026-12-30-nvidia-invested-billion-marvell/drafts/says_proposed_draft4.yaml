@@ -1,0 +1,144 @@
+# Proposed "says" for claims.yaml, script draft 4 (30 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Each list REPLACES that row's says; an empty list = on screen or in the notes only (used_in: outline). No new row is needed for draft 4 as it stands.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+# Rows wanted for lines NOT in the script yet: drafts/rows_wanted_draft4.md
+# c144: please also correct its `fact` ("20 November 2017" is the announcement; the agreement is dated 19 November 2017).
+says:
+  c02:
+  - Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026
+  - Nvidia had just put 2 billion dollars into a company
+  - For its 2 billion dollars
+  - why did Nvidia put 2 billion dollars into a competitor
+  c08:
+  - Nvidia can't ask for the money back
+  c10:
+  - Nvidia's connection technology, NVLink Fusion, ties it all together
+  - It fits what the two companies agreed to build
+  c11:
+  - The cash, though, gets one line in the announcement and no reason
+  - The announcement gave no reason for the cash
+  c111:
+  - A jury had found against it in a patent case brought by Carnegie Mellon University
+  c112:
+  - by early 2016, trouble was arriving from two directions
+  - In February 2016, Marvell agreed to pay the university 750 million dollars to settle
+  c113:
+  - a committee of its board had finished looking into how some sales had been recorded. The committee "identified no fraudulent activity"
+  c114:
+  - it did find some sales booked too early, and "significant pressure on sales and finance personnel to meet revenue targets"
+  c115:
+  - On 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai
+  c116: []
+  c118:
+  - neither admitted nor denied it
+  c119:
+  - The SEC, the US markets regulator, later charged that Marvell had misled investors about how it was meeting its sales forecasts
+  - Marvell settled in 2019
+  c125:
+  - When Marvell announced Matt Murphy as its next chief executive on 20 June 2016
+  c129:
+  - On the podcast A Bit Personal, in an episode from February 2026
+  - he said he'd felt that Marvell needed him more than Maxim did
+  c132:
+  - a Marvell release from 2015 does put its Wi-Fi chip inside a talking Barbie doll
+  c133:
+  - In his first week, he says, the team briefed him on their big success
+  c136:
+  - '"So we decided to bet the whole future of Marvell on it", he said in that same talk'
+  c138:
+  - In December 2016, he says, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them
+  c139:
+  - a business whose sales were shrinking
+  - In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that
+  c140:
+  - In its last full year, all of Marvell's sales together came to about 8.2 billion
+  - far more than it sold in the year to January 2026
+  c141:
+  - sales had grown far beyond where he began
+  c144:
+  - On 20 November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars
+  c145:
+  - Murphy puts that at 85 percent of Marvell's enterprise value, roughly what the whole company was worth, with its debts added and its cash taken off
+  c146:
+  - He's called it a huge risk, and says nobody spends that much of their company on one thing
+  c148:
+  - That deal closed in July 2018
+  - they now included the companies he'd bought
+  c152:
+  - selling off its chips for car networks
+  c16:
+  - '"You don''t have to buy everything from us", he said. "Just buy something from us."'
+  - what Huang said about customers on Murphy's stage
+  c165:
+  - much of that came from selling off its chips for car networks
+  c194:
+  - On 1 November 2026, less than three months later, Marvell agreed to buy the whole of Lumentum
+  c198:
+  - From 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent
+  c203:
+  - A month after signing, Murphy sat on a stage facing an analyst from the bank UBS
+  - '"The market reacted fairly negatively to the deal", the analyst told him. "The market''s been down."'
+  c204:
+  - '"I don''t think there''s any sense in waiting", he said'
+  c21:
+  - Huang ran on to join Murphy during that talk in Taipei, and called Marvell "the next trillion-dollar company, ladies and gentlemen"
+  c210:
+  - A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies
+  c238:
+  - on 1 December 2026
+  - Murphy took on investors' worry that the spending on AI won't last
+  c245:
+  - Marvell's next set of results, which had no date yet as of 30 December 2026
+  c247:
+  - It goes back, he says, to 2017 or 2018
+  - the biggest cloud companies would build their own AI chips
+  c25:
+  - Marvell's board later said Murphy had worked on the partnership personally, with "his counterpart at Nvidia"
+  c258:
+  - But Marvell's valuation, he said, had come down about twice as much
+  c259: []
+  c261:
+  - Cavium's and Inphi's owners were paid partly in its shares
+  c262: []
+  c27:
+  - just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs. It's "to reduce their dependence on Nvidia GPUs"
+  c28: []
+  c286:
+  - On 2 June 2026, on a stage in Taipei
+  - in many ways, "we are the Switzerland of the industry, and we work with everybody."
+  - Murphy's own words, on that stage in Taipei, were "we work with everybody"
+  c37:
+  - in the same month it paid Marvell, Nvidia bought its stake in a laser maker
+  c38:
+  - Four weeks before it paid Marvell, it had put the same amount, 2 billion dollars in cash, into Lumentum
+  c39:
+  - it came with a promise by Nvidia to buy
+  c43:
+  - the 878 million or so ordinary shares Marvell already had
+  c45: []
+  c47: []
+  c48:
+  - pay for it in Marvell shares
+  - swap each one for 4.5 Marvell shares
+  c52:
+  - One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal
+  c60:
+  - By 2026, Amazon and Google had both signed up with him for custom chips
+  - In July 2026, Marvell and Google signed a commercial agreement for custom chips
+  c61:
+  - Marvell's are chips that attach to the TPU system, such as storage and memory controllers
+  - an "expanded partnership"
+  c62:
+  - Broadcom says it has a long-term agreement to develop and supply that
+  c80:
+  - Murphy says work like this now reaches all four of the biggest US cloud companies
+  c81:
+  - Amazon got a right like this
+  - Amazon and Google got rights they mostly earn by buying
+  c83:
+  - In December 2024, Marvell signed a 5-year agreement with Amazon Web Services that includes custom AI products
+  - Amazon got a right like this in 2024
+  c84:
+  - later so did a customer Marvell doesn't name
+  c91:
+  - by 13 he was already a certified radio repair technician
