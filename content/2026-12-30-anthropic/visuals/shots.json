@@ -1,11 +1,11 @@
 {
- "an_p00_01": {
+ "nasa_iss067e102153": {
   "framing": "wide",
   "place": "outside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "shop street front"
+  "tone": "cool",
+  "setting": "San Francisco Bay from orbit"
  },
  "an_p00_02": {
   "framing": "close",
@@ -55,13 +55,13 @@
   "tone": "warm",
   "setting": "receipt across the shop floor"
  },
- "an_p01_04": {
+ "nasa_gsfc_e002034": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "open accelerator racks, close"
+  "tone": "cool",
+  "setting": "NASA supercomputer hall, blue"
  },
  "an_p02_01": {
   "framing": "close",
@@ -75,7 +75,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "three doors inside the shop"
  },
@@ -87,13 +87,13 @@
   "tone": "cool",
   "setting": "two sealed envelopes"
  },
- "an_p03_02": {
-  "framing": "wide",
+ "nasa_gsfc_e002030": {
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "server hall aisle"
+  "tone": "warm",
+  "setting": "NASA supercomputer rows, orange"
  },
  "an_p03_03": {
   "framing": "medium",
@@ -103,14 +103,6 @@
   "tone": "cool",
   "setting": "cabinets soft focus"
  },
- "doc_p03_ceo": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "document",
-  "tone": "warm",
-  "setting": "Senate hearing record, his statement"
- },
  "an_p03_04": {
   "framing": "medium",
   "place": "inside",
@@ -118,6 +110,14 @@
   "kind": "illustration",
   "tone": "warm",
   "setting": "portrait in the data centre aisle"
+ },
+ "an_p03_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "server hall aisle"
  },
  "an_p04_01": {
   "framing": "wide",
@@ -143,13 +143,13 @@
   "tone": "cool",
   "setting": "immense data hall from a gantry"
  },
- "an_p04_04": {
-  "framing": "close",
+ "nasa_gsfc_e002027": {
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "open server tray"
+  "setting": "NASA supercomputer aisle, dark"
  },
  "an_p04_05": {
   "framing": "medium",
