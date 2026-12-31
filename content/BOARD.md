@@ -100,6 +100,11 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
+- [not asked yet; raised 31 Dec 2026] (style-v7-bands) Our own v7 number bands: a) report only, b) a warning to answer at the pictures stage, or c) no bands? [blocks: later]
+- [not asked yet; raised 31 Dec 2026] (style-v7-card-time) How long should a text card stay: a) as in v7 (half stay 1.6 seconds), b) 2 seconds or more, or c) 2 seconds only for figures and dates? [blocks: later]
+- [not asked yet; raised 31 Dec 2026] (style-v7-portraits) Real people: a) painted portraits for everyone, each first one shown to you, or b) painted only for people you approved, ink drawing for the rest? [blocks: later]
+- [not asked yet; raised 31 Dec 2026] (style-v7-quotes) How many founder-quote paragraphs should a company story need: a) 6 as today, b) 10 as in v7, or c) 6 with 10 as an aim? [blocks: later]
+- [not asked yet; raised 31 Dec 2026] (style-v7-still-time) How long may a picture stand still: a) 5 seconds, your rule, b) 5, but 12 while a chart is explained, or c) up to 13.6 as in v7? [blocks: later]
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
