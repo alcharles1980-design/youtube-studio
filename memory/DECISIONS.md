@@ -218,3 +218,4 @@
 - Albert: "1. V6 is excellent the story telling approach made all the difference and so did the quotes / We need to set this as our new standard and approach / Lock this into our rules".
 - Held by RULES R27 (dated line), `channel/STORY_STANDARD.md` and `contract_check.py` STORY. The limits (6 quote paragraphs, one within 320 words, no 900 words without, dated rows), the reading for other video types and the benchmark split are ours.
 - 2026-12-29 (Albert, 21:33 ET: "Yes"): a private copy of the voice engine's files is kept on our Hugging Face storage (`pipeline/voice/README.md`); made and compared the same hour.
+- 30 Dec 2026, 21:55 ET (Albert, chat, answering whether the second Marvell title "Marvell: The 10-Year Bet Behind Its Google Deal" is OK): "2. Ok". It replaces "The 10-Year Bet That Won Google", which the record does not support. The lead title stays "Nvidia Invested $2 Billion in Marvell. Why?".
