@@ -770,6 +770,24 @@ def test_the_conditions_the_generated_guard_table_found_held_by_no_test():
         ok, out = ask(); assert ok and 'repo test runs this month $19.45' in out, f'an open record whose ACTUAL row is already here: the row is the cost, once: {out}'
 
 
+def test_the_repo_settings_allow_a_fifth_video_in_production_and_refuse_a_sixth():
+    """Albert, 30 Dec 2026 03:24 ET: "Raise the limit to 5". The real ops/engine.json, read by the engine's own start() and brakes"""
+    import contextlib, io, unittest.mock as mock
+    real = engine.load_settings(ROOT / 'ops/engine.json')
+    class Allowed(Exception): pass
+    def held(n): return dict(snap_of(**real), wip=n, started=[])
+    def start(n):
+        with mock.patch.object(engine, 'snapshot', lambda: held(n)), mock.patch.object(engine, 'topics', lambda: {999: dict(Title='A topic for the limit test')}), \
+                mock.patch.object(engine, 'pillars', lambda: {}), mock.patch.object(engine.shutil, 'copytree', mock.Mock(side_effect=Allowed)), contextlib.redirect_stdout(io.StringIO()):
+            try: engine.start(999, date='2026-12-31')
+            except Allowed: return 'started'
+            except SystemExit as e: return str(e.code)
+    with scratch([(VIDEO, 1.00)], settings=real):
+        assert start(4) == 'started', ('a fifth video', start(4))
+        assert '5 videos already in production (limit 5)' in start(5), ('a sixth video', start(5))
+        assert not stops(held(5), 'wip-limit') and stops(held(6), 'wip-limit'), (stops(held(5), 'wip-limit'), stops(held(6), 'wip-limit'))
+
+
 if __name__ == '__main__':
     only = sys.argv[1:]; fails = []
     for n, f in sorted(globals().items()):
