@@ -1,0 +1,6 @@
+SOURCE: phoenixNAP, "What Is a Computer Rack or Server Rack?" (glossary)
+URL: https://phoenixnap.com/glossary/computer-rack
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+A computer or server rack is a standardized frame or enclosure designed to mount multiple electronic equipment modules. Each module has a front panel 19 inches (48.26 cm) wide, including edges or ears that protrude on each side, allowing it to be fastened to the rack frame with screws.

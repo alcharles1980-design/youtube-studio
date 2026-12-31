@@ -1,0 +1,16 @@
+SOURCE: Credo, Form 10-Q for the quarter to 2 Nov 2024, filed Dec 2024 (the company's own copy, investor site)
+URL: https://s205.q4cdn.com/511065572/files/doc_financials/2025/q2/q2-25-10q.pdf
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+purposes. As a supplement to our financial statement footnote disclosure, and to provide further insight into our end customer concentration,
+the following table summarizes our revenue by customer as a percentage of total revenue based on end customer profile, rather than based
+on the contracting parties who place purchase orders or sign revenue contracts with us:
+Three Months Ended Six Months Ended
+Revenue November 2, 2024 October 28, 2023 November 2, 2024 October 28, 2023
+Customer E 33 % * 42 % *
+Customer B 14 % * 10 % *
+Customer F 11 % 29 % 11 % 34 %
+Customer D * 15 % * 15 %
+Customer G * 11 % * *
+* Less than 10% of total revenue.

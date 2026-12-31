@@ -1,0 +1,10 @@
+SOURCE: Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)
+URL: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+A link flap, as defined by Steve in the session, is an unexpected state transition on an optical link. There are a number of causes of optical flaps. These range from issues with the transceivers and its parts; thermal dependencies (the profiles of optics and lasers are some of the most sensitive electronics made to thermal variation); ESD damage from installation; assembly defects; firmware issues; optic interoperability issues between switches and NICs; and deployment velocity and hygiene when it comes to building out data centers quickly.
+[...]
+It was almost two years ago when Credo CEO Bill Brennan and his team began to realize that the back-end network reliability of AI clusters was the highest priority for customers. As AI clusters have scaled so have the challenges with optical link flaps. A single unstable optical link can trigger disruptive link flaps that derail AI training runs resulting in loss of time, resources, and money.
+[...]
+In a fiber plant, there can be issues related to dust particles or fiber misalignment. Credo’s approach with ZF Optics is to provide telemetry data for events such as multipath interference or ESD damage that may indicate a latent failure in the future. In-band messaging is a unique feature with ZF Optics that can be of particular help when a firmware update needs to happen across end points.

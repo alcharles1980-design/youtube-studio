@@ -1,0 +1,6 @@
+SOURCE: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+URL: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+If you buy into that, it kind of makes sense that why we see the AEC market growing. As it relates to ZF Optics, we're delivering the same economics, the AI unit economics that we're delivering in AECs, the reason people are picking AECs, copper over optical is reliability and power. We're expanding our TAM significantly by saying that we're going to go beyond the 7 m or 6-m reach for 1.6T and offer solutions that can deliver those same great benefits of time to first token and max utilization long term. So, the TAM is growing significantly, and I'll extend that by saying we're bringing a third product into our scale-out portfolio, and that's the ALC or the microVCSEL technology.

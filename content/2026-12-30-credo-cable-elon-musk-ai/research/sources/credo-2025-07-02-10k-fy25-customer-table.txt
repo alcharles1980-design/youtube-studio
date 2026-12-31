@@ -1,0 +1,15 @@
+SOURCE: Credo, Form 10-K for the year to 3 May 2025 (fiscal 2025), filed 2 Jul 2025, accession 0001628280-25-033813 (the company's own copy, investor site)
+URL: https://s205.q4cdn.com/511065572/files/doc_financials/2025/q4/0397dcc7-47e8-49c9-8ebf-67adac042dc2.pdf
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+statement footnote disclosure, and to provide further insight into our end customer concentration, the following table summarizes our revenue by
+customer as a percentage of total revenue based on end customer profile, rather than based on the contracting parties who place purchase orders
+or sign revenue contracts with us:
+Year Ended
+May 3, 2025 April 27, 2024
+Revenue:
+Customer E 63 % 20 %
+Customer F * 26 %
+Customer B * 15 %
+* Less than 10% of total revenue.

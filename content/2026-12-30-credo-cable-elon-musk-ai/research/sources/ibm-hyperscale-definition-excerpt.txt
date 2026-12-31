@@ -1,0 +1,6 @@
+SOURCE: IBM, "What is a hyperscale data center?"
+URL: https://www.ibm.com/think/topics/hyperscale-data-center/
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+A hyperscale data center is a massive data center that provides extreme scalability capabilities and is engineered for large-scale workloads with an optimized network infrastructure, streamlined network connectivity and minimized latency .
