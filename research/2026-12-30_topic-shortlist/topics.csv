@@ -1,0 +1,42 @@
+run,name,videos_500k_plus_in_top15,top_views,yt_interest,change_4wk_pct,scale,top_title,top_channel
+1,openai,5,6078824,5.6,73,nvidia anchor about 19.9,"AI Agents, Clearly Explained",Jeff Su
+1,tsmc,4,5087486,1.0,7,nvidia anchor about 19.9,Inside Micron Taiwan’s Semiconductor Factory | Taiwan’s Mega Factories EP1,TaiwanPlus Docs
+1,palantir,5,6113103,1.1,-24,nvidia anchor about 19.9,What does Palantir actually do?,Good Work
+1,nvidia,5,2796320,19.9,-50,nvidia anchor about 19.9,Every GPU Feature Explained in 9 Minutes,Byte Sized Explainer
+1,amd lisa su,4,2972619,0.0,,nvidia anchor about 19.9,AMD's CEO Wants to Chip Away at Nvidia's Lead | The Circuit with Emily Chang,Bloomberg Originals
+1,oracle larry ellison,2,1717282,0.0,,nvidia anchor about 19.9,I Worked For Larry Ellison: What I Saw At Oracle Will Shock You,More Perfect Union
+1,broadcom,0,303014,0.0,,nvidia anchor about 19.9,Broadcom: The $600 Billion AI Chip Giant,Asianometry
+2,micron,1,2399949,1.1,11,nvidia anchor about 19.9,"How Micron’s Building Biggest U.S. Chip Fab, Despite China Ban",CNBC
+2,intel,5,2352879,10.6,-5,nvidia anchor about 19.9,Every Intel CPU Explained in 9 Minutes,Byte Sized Explainer
+2,nvidia,6,8117197,19.9,-50,nvidia anchor about 19.9,How do Graphics Cards Work?  Exploring GPU Architecture,Branch Education
+2,bernie madoff,7,15842913,0.0,,nvidia anchor about 19.9,The Madoff Affair (full documentary) | FRONTLINE,FRONTLINE PBS | Official
+2,berkshire hathaway,3,14277238,0.1,,nvidia anchor about 19.9,Watch CNBC's full interview with Berkshire Hathaway CEO Warren Buffett,CNBC Television
+2,blackrock,8,8277790,1.0,0,nvidia anchor about 19.9,BlackRock: The Conspiracies You Don’t Know,More Perfect Union
+2,masayoshi son softbank,4,2952465,0.0,,nvidia anchor about 19.9,The Unicorn Hunter: The Craziest Billionaire EVER,MagnatesMedia
+2,michael burry,1,1121780,0.0,,nvidia anchor about 19.9,Why Michael Burry Might Be RIGHT About AI | Steve Eisman,The Iced Coffee Hour Clips
+2,coreweave,0,50762,0.1,,nvidia anchor about 19.9,Why CoreWeave is at the center of the AI selloff,CNBC Television
+4,sam altman,8,5540401,2.1,15,nvidia anchor about 19.9,"You really should, unfortunately, be worried about Sam Altman","AI In Context and 80,000 Hours"
+4,oracle,7,2195496,7.0,3,nvidia anchor about 19.9,Strange Fall of Oracle | How a $300 Billion AI Deal Changed Everything?,Think School
+4,costco,7,5951200,9.4,-20,nvidia anchor about 19.9,Why Costco Went All in on Kirkland — and How It Paid Off | WSJ Case Study,The Wall Street Journal
+4,nvidia,8,8117210,19.9,-50,nvidia anchor about 19.9,How do Graphics Cards Work?  Exploring GPU Architecture,Branch Education
+4,blackrock,7,8277793,1.0,0,nvidia anchor about 19.9,BlackRock: The Conspiracies You Don’t Know,More Perfect Union
+4,michael burry,3,3388211,0.0,,nvidia anchor about 19.9,Extra: The $8.4 Billion Bet,CBS
+4,softbank,1,1246746,0.0,,nvidia anchor about 19.9,What is Softbank? | CNBC Explains,CNBC International
+4,warren buffett,10,2417327,3.4,-24,nvidia anchor about 19.9,"Warren Buffett, Chairman, Berkshire Hathaway Investment Group | Terry Leadership Speaker Series",Terry College of Business at the University of Georgia
+4,micron stock,0,37028,0.0,,nvidia anchor about 19.9,"Micron Stock to $1,200… or $300? The Math Just Changed",Joey @ChartEquity
+5,openai,5,6078858,5.6,73,nvidia anchor about 19.9,"AI Agents, Clearly Explained",Jeff Su
+5,micron,1,2399949,1.1,11,nvidia anchor about 19.9,"How Micron’s Building Biggest U.S. Chip Fab, Despite China Ban",CNBC
+5,gamestop,6,3680914,1.0,-3,nvidia anchor about 19.9,"Reddit vs Wallstreet - GameStop, The Movie",ColdFusion
+5,palantir,5,6113111,1.1,-24,nvidia anchor about 19.9,What does Palantir actually do?,Good Work
+5,nvidia,5,2796372,19.9,-50,nvidia anchor about 19.9,Every GPU Feature Explained in 9 Minutes,Byte Sized Explainer
+5,ram prices,1,919495,0.0,,nvidia anchor about 19.9,The RAM Crisis Just Took a Turn,Devyn Johnston
+5,ftx,9,11402742,0.3,,nvidia anchor about 19.9,The Fake Genius: a $30 BILLION Fraud.,James Jani
+3,tesla,7,12990418,8.1,-3,run 3 is NOT on the same scale as the others,How does an Electric Car work ? | Tesla Model S,Sabin Civil Engineering
+3,nvidia,6,2796320,2.2,-50,run 3 is NOT on the same scale as the others,Every GPU Feature Explained in 9 Minutes,Byte Sized Explainer
+3,apple company,8,15402317,0.0,,run 3 is NOT on the same scale as the others,Inside The $5 Billion Apple Headquarters,VISION
+3,enron,5,8845322,0.0,,run 3 is NOT on the same scale as the others,Enron - The Biggest Fraud in History,ColdFusion
+3,costco,7,5951094,1.0,0,run 3 is NOT on the same scale as the others,Why Costco Went All in on Kirkland — and How It Paid Off | WSJ Case Study,The Wall Street Journal
+3,super micro,1,3284782,0.0,,run 3 is NOT on the same scale as the others,"Charles Liang, CEO of Supermicro and Alex Finn, Tech AI Influencer Explore DCBBS",Supermicro
+3,larry ellison,5,2344340,0.0,,run 3 is NOT on the same scale as the others,Billionaire Larry Ellison Pulled Over for Speeding on Island He Owns — Full Bodycam,Law&Crime Network
+3,jane street,2,1109691,0.0,,run 3 is NOT on the same scale as the others,How a Secretive Trading Empire Is Taking Over Wall Street,Bloomberg Originals
+3,ken griffin citadel,0,432906,0.0,,run 3 is NOT on the same scale as the others,House of Ken Griffin – The Story of Citadel | A Documentary,FINAiUS
