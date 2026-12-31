@@ -1,6 +1,6 @@
 """Albert's recorded yes is read by the check its box runs (30 Dec 2026, SpaceX v7: SHOTS and PICTURES-REVIEW failed over points he had accepted, and SCENE-UNMEASURED could never
 be measured or dropped). It counts only in the one written form, backed by the ledger row of THAT box, and no older than what it accepts; an agent's note never counts."""
-import atexit, os, pathlib, shutil, subprocess, sys, tempfile
+import atexit, os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / 'scripts')]
 import approve, contract_check as cc, engine, imagery_plan as ip, shot_kind, versions
@@ -390,15 +390,29 @@ def test_an_old_yes_never_counts_on_a_box_it_was_not_recorded_for():
     assert engine.albert_word((v / 'status.md').read_text().split('- [x] ')[1], v.name), 'the command the STOP names puts it right'
 
 
-def test_the_repos_own_pages_hold_only_the_words_written_on_a_second_box():
-    keep = approve.LEDGER; approve.LEDGER = ROOT / 'memory/APPROVALS.md'
+def rule_on_pages(root, asks):
+    """The rule, whatever he has answered: no word on a page is typed by hand; an open ask of 31 Dec has a box held (ticked, no counted word, an old word of his recorded
+    elsewhere on it); an answered one is read by its box (a counted yes, or the box open again); and every held box with no counted word is one an open ask names."""
+    keep = approve.LEDGER; approve.LEDGER = root / 'memory/APPROVALS.md'
     try:
-        held = {}
-        for p in ROOT.glob('content/2026-*/status.md'):
-            assert engine.hand_words(p.parent) == [], p
-            held.update({(p.parent.name, n): 1 for n, l in enumerate(p.read_text().splitlines(), 1) if any(engine.held_elsewhere(p.parent.name, l, m) for m in engine.WORD_FORM.finditer(l))})
-        assert sorted(k[0] for k in held) == ['2026-12-12-buffett-real-engine', '2026-12-14-nvidia-jensen-huang', '2026-12-14-nvidia-jensen-huang'], held
+        mine = [a for a in asks if a['id'] in ASKS]; named = [(a['video'], a['covers']) for a in asks if a['status'] == 'open' and a.get('stop') == 'approval-without-words']
+        for p in root.glob('content/2026-*/status.md'):
+            video = p.parent.name; assert engine.hand_words(p.parent) == [], p
+            for line in p.read_text().splitlines():
+                b = re.match(r'\s*- \[[xX]\] (.*)', line)
+                if not (b and any(engine.held_elsewhere(video, line, m) for m in engine.WORD_FORM.finditer(line)) and not engine.albert_word(b.group(1), video)): continue
+                if engine.ALBERT.search(b.group(1)): assert any(v == video and c in b.group(1) for v, c in named), ('held, and no open question to him names it', video, line[:120])
+        for a in mine:
+            lines = [l for l in (root / 'content' / a['video'] / 'status.md').read_text().splitlines() if re.match(r'\s*- \[.\] ', l) and a['covers'] in l]
+            assert len(lines) == 1, (a['id'], lines)
+            b = re.match(r'\s*- \[(.)\] (.*)', lines[0]); counted = engine.albert_word(b.group(2), a['video'])
+            if a['status'] == 'open': assert b.group(1) in 'xX' and not counted and any(engine.held_elsewhere(a['video'], lines[0], m) for m in engine.WORD_FORM.finditer(lines[0])), (a['id'], lines[0][:120])
+            else: assert counted or b.group(1) == ' ', ('answered, but its box neither counts his yes nor is open', a['id'], lines[0][:120])
     finally: approve.LEDGER = keep
+
+
+def test_the_repos_own_pages_follow_the_rule():
+    rule_on_pages(ROOT, engine.load_asks())
 
 
 OPENING_FILES = ('script.md', 'visuals/hook_page.py', 'visuals/SCENES.yaml', 'visuals/scene.yaml', 'visuals/v5/graphics.yaml', 'visuals/v5/page.html', 'visuals/spec.py', 'visuals/shots.json',
@@ -462,7 +476,7 @@ def answered(how):
 
 def test_any_real_answer_of_his_to_the_three_asks_passes_the_check():
     """fourth review, finding-2: a yes in new words, or a no, left the old word on the box "typed by hand" and the commit was refused."""
-    for how in ('yes', 'no'): answered(how)
+    for how in ('yes', 'no'): rule_on_pages(*answered(how))
 
 
 if __name__ == '__main__':
