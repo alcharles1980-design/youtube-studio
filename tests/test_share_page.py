@@ -1,6 +1,6 @@
 """The private download page (scripts/share_page.py, pipeline/share/). No Cloudflare and no internet: the Worker runs under node on 127.0.0.1
 with an in-memory store. Without node the Worker half says NOT RUN."""
-import concurrent.futures, contextlib, hashlib, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, contextlib, hashlib, zipfile, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/share'))
@@ -14,7 +14,7 @@ def make_video(tmp):
     v = tmp / '2026-01-01-test-video'; (v / 'thumbnail').mkdir(parents=True)
     desc = 'Line <b>one</b>\n\nEducational only.\n#A #B #C'
     (v / 'metadata.json').write_text(json.dumps({'title': 'T & A', 'title_b': 'TB', 'description': desc, 'tags': ['a', 'b c'], 'category_id': '27', 'made_for_kids': False,
-                                                 'ai_disclosure': True, 'language': 'en', 'privacy': 'private', 'ab_test': {'pair_1': {'title': 'title', 'thumbnail': 'thumbnail'}}}))
+                                                 'ai_disclosure': True, 'language': 'en', 'chapters': [{'time': '0:00', 'title': 'Start'}, {'time': '1:00', 'title': 'End'}], 'privacy': 'private', 'ab_test': {'pair_1': {'title': 'title', 'thumbnail': 'thumbnail'}}}))
     (v / 'UPLOAD.md').write_text(f'# U\n\nFile: renders/full-v1-upload-1080p.mp4 on Hugging Face\nPaid promotion: none.\n\n## Description (copy)\n---\n{desc}\n---\n\n'
                                  '## Tags (2)\na, b c\n\n## Before upload\ninternal note\n\n## Upload-day extras\n- **Playlist:** Company Stories.\n\n## Pinned comment\nWhich one?\n')
     (v / 'media.json').write_text(json.dumps({'repo_id': 'o/r', 'folder': 'videos/x/', 'files': {'renders/full-v1-upload-1080p.mp4': {'sha256': hashlib.sha256(FILM).hexdigest()}}}))
@@ -43,6 +43,38 @@ def test_package(tmp):
     rc, text = run(v)       # no settings at all: it must refuse on the package before it asks for any
     assert rc == 2, text
     for word in ('thumbnail-b.png', 'captions.srt', 'title B', 'pinned comment', 'tags: UPLOAD.md and metadata.json differ'): assert word in text, (word, text)
+
+
+def test_pack(tmp):
+    """One plain text file with everything to type in, and one zip of everything but the film."""
+    v = make_video(tmp)
+    (v / 'thumbnail/endscreen.png').write_bytes(PNG)
+    pack, missing = share_page.gather(v)
+    assert not missing, missing
+    text = share_page.pack_text(pack)
+    for word in ('== Title A ==\nT & A', '== Title B', 'Line <b>one</b>', '== Tags ==\na, b c', '== Hashtags ==\n#A #B #C', '== Chapters ==\n0:00 Start\n1:00 End', 'Which one?',
+                 'Category: Education', 'Language: English', 'Audience: ', 'Altered or synthetic content: Yes', 'Visibility when uploading: private', 'Playlist: Company Stories.',
+                 'Captions file: captions.srt'): assert word in text, (word, text)
+    assert 'internal note' not in text
+    z = zipfile.ZipFile(io.BytesIO(share_page.pack_zip(pack)))
+    assert sorted(z.namelist()) == ['captions.srt', 'endscreen.png', 'thumbnail-a.png', 'thumbnail-b.png', 'upload-pack.txt'] and z.read('upload-pack.txt').decode() == text
+    assert share_page.pack_zip(pack) == share_page.pack_zip(share_page.gather(v)[0]), 'the same package must give the same zip, or it is sent again every time'
+    # an older UPLOAD.md writes "- File:", and its media.json entry is a line of text with no sha256 (the store knows it)
+    u = (v / 'UPLOAD.md').read_text(); (v / 'UPLOAD.md').write_text(u.replace('File: renders', '- File: renders'))
+    m = json.loads((v / 'media.json').read_text()); m['files'] = {'renders/full-v1-upload-1080p.mp4': 'the upload file'}; (v / 'media.json').write_text(json.dumps(m))
+    pack, missing = share_page.gather(v)
+    assert not missing and pack['film']['sha256'] is None, missing
+    # never edited from the template: nothing of the template may pass as package text
+    m = json.loads((v / 'metadata.json').read_text()); m.update(description='', tags=[], title_b='', chapters=[]); del m['ai_disclosure']; (v / 'metadata.json').write_text(json.dumps(m))
+    (v / 'UPLOAD.md').write_text((ROOT / 'content/_template/UPLOAD.md').read_text()); (v / 'thumbnail/thumbnail.png').unlink()
+    pack, missing = share_page.gather(v)
+    text = share_page.pack_text(pack, missing)
+    assert text.startswith('== MISSING FROM THIS PACK ==') and all(f'- {x}' in text for x in missing), text
+    assert '<' not in text.split('== Title A ==')[1], text
+    for word in ('description', 'tags', 'title B', 'chapters', 'hashtags', 'pinned comment', 'thumbnail.png', 'altered or synthetic', 'film'): assert any(word in x for x in missing), (word, missing)
+    assert 'Altered or synthetic content: NOT DECIDED' in text
+    chosen, _ = share_page.gather(v, film_key='renders/full-v1-upload-1080p.mp4')
+    assert chosen['film']['key'] == 'renders/full-v1-upload-1080p.mp4'
 
 
 def test_client_retries(tmp):
@@ -137,10 +169,10 @@ def test_worker_end_to_end(tmp):
         restart(); base = os.environ['SHARE_PAGE_URL']
         share.urlopen = lambda req, timeout: urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect).open(req, timeout=timeout)
         real_publish = share_page.publish
-        share_page.publish = lambda *a: real_publish(*a, part=300_000)      # four parts
+        share_page.publish = lambda *a, **k: real_publish(*a, part=300_000, **k)      # four parts
         try:
-            rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 0 and '4 of 4 files uploaded' in text, text
-            rc2, again = run(v, '--film', tmp / 'film.mp4'); assert rc2 == 0 and '0 of 4 files uploaded' in again, again
+            rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 0 and '6 of 6 files uploaded' in text, text
+            rc2, again = run(v, '--film', tmp / 'film.mp4'); assert rc2 == 0 and '0 of 6 files uploaded' in again, again
         finally: share_page.publish = real_publish
         page = share_page.page_id(s['SHARE_UPLOAD_TOKEN'], v.name)
         for secret in (page, s['SHARE_UPLOAD_TOKEN'], s['SHARE_PAGE_PASSWORD'], base): assert secret not in text + again, 'a secret was printed'
@@ -191,6 +223,10 @@ def test_worker_end_to_end(tmp):
         c = {'Cookie': h['set-cookie'].split(';')[0]}
         st, h, body = http(url, headers=c)
         assert st == 200 and b'T &amp; A' in body and b'Line &lt;b&gt;one' in body and b'Which one?' in body and b'data-copy' in body
+        st, h, body = http(url + '/f/upload-pack.txt', headers=c)
+        assert st == 200 and '== Title A ==' in body.decode() and v.name in h['content-disposition']
+        st, h, body = http(url + '/f/pack.zip', headers=c)
+        assert st == 200 and 'upload-pack.txt' in zipfile.ZipFile(io.BytesIO(body)).namelist()
         st, h, body = http(url + '/f/film.mp4', headers=c)
         assert st == 200 and body == FILM and h['accept-ranges'] == 'bytes' and 'attachment' in h['content-disposition'] and v.name in h['content-disposition']
         etag = h['etag']
@@ -237,9 +273,20 @@ def test_worker_end_to_end(tmp):
         assert conn.getresponse().status == 413; conn.close()
         clear()
         assert http(url + '/login', 'POST', b'{"password": 1}', {'Content-Type': 'application/json'})[0] == 401
+        # an incomplete pack: refused unless asked for, and then says at the top what is missing
+        (v / 'captions.srt').unlink(); (tmp / 'film.mp4').write_bytes(FILM)
+        assert run(v, '--film', tmp / 'film.mp4')[0] == 2
+        rc, text = run(v, '--film', tmp / 'film.mp4', '--allow-incomplete'); assert rc == 0 and 'captions.srt' in text, text
+        restart(); base = os.environ['SHARE_PAGE_URL']; url = f'{base}/p/{page}'
+        clear()
+        c = {'Cookie': http(url + '/login', 'POST', urllib.parse.urlencode({'password': s['SHARE_PAGE_PASSWORD']}).encode(), form)[1]['set-cookie'].split(';')[0]}
+        body = http(url, headers=c)[2].decode()
+        assert 'Missing from this pack' in body and body.index('Missing from this pack') < body.index('<h2>Film')
+        assert http(url + '/f/captions.srt', headers=c)[0] == 404 and http(url + '/f/upload-pack.txt', headers=c)[2].startswith(b'== MISSING')
+        rc, text = run(v, '--verify', '--allow-incomplete'); assert rc == 0, text
         rc, text = run(v, '--take-down'); assert rc == 0, text
         assert http(url, headers=c)[0] == 404 and http(url + '/f/film.mp4', headers=c)[0] == 404
-        (tmp / 'film.mp4').write_bytes(b'other')
+        (tmp / 'film.mp4').write_bytes(b'other'); (v / 'captions.srt').write_text('1\n')
         rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 1 and 'sha256 differs' in text, text
     finally:
         share.urlopen = old_open; share_page.hf_private = old_private
@@ -248,7 +295,7 @@ def test_worker_end_to_end(tmp):
 
 if __name__ == '__main__':
     saved = dict(os.environ)
-    for t in (test_package, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end):
+    for t in (test_package, test_pack, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end):
         with tempfile.TemporaryDirectory() as d:
             os.environ.clear(); os.environ.update(saved)
             for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'): os.environ.pop(k, None)

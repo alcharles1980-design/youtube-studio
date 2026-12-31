@@ -3,17 +3,20 @@
 
   python3 scripts/share_page.py content/<folder> [--film /path/to/film.mp4]   make or refresh the page
   python3 scripts/share_page.py content/<folder> --check                      say what is missing; no network
+      --allow-incomplete   publish what exists; the missing list goes on top of the page and of upload-pack.txt
+      --film-key <path>    carry this media.json file as the film, when UPLOAD.md names none that is stored (the page says so)
   python3 scripts/share_page.py content/<folder> --take-down                  delete the page and its files
   python3 scripts/share_page.py content/<folder> --verify                     check the live page; prints PASS/FAIL only
   python3 scripts/share_page.py content/<folder> --handout                    print the link and password, ONCE, to relay to the owner
   python3 scripts/share_page.py init [--new-password]                         make the secrets and hand their hashes to the Worker
 
-The page holds the film, thumbnails A and B, the captions, both titles, the description, tags, pinned comment and upload settings.
+The page holds the film, thumbnails A and B (and any end screen or banner image), the captions, both titles, the description, tags,
+hashtags, chapters, pinned comment and upload settings; all text in one upload-pack.txt; and pack.zip with everything but the film.
 The film is the one UPLOAD.md's "File:" line names; it must be listed in media.json with that sha256. It is fetched from the
 Hugging Face store unless --film gives a local copy. An incomplete package is refused and nothing is uploaded.
 Only --handout prints the link and password, and only once per password. The values live in ~/.config/cu/share.env (mode 600): never open or print that file.
 Setup and deploy: pipeline/share/DEPLOY.md. Exit 0 ready, 1 failed, 2 package incomplete or not set up."""
-import datetime, hashlib, hmac, json, os, pathlib, re, secrets, sys, time, urllib.error, urllib.parse, urllib.request
+import datetime, hashlib, hmac, io, json, os, pathlib, re, secrets, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/share')); sys.path.insert(0, str(ROOT / 'scripts'))
@@ -43,8 +46,9 @@ def sha256(path):
     return h.hexdigest()
 
 
-def gather(v):
-    """-> (package, missing). package: film {key, sha256, repo, remote}, files [(name, label, path, type)], texts [(label, text)]."""
+def gather(v, film_key=None):
+    """-> (package, missing). package: film {key, sha256 or None, repo, remote} or None, files [(name, label, path, type)], texts [(label, text)].
+    Nothing is made up: what the video folder does not say is listed as missing, and template placeholders count as not said."""
     v = pathlib.Path(v)
     missing = []
 
@@ -60,9 +64,13 @@ def gather(v):
     up, meta, media = read('UPLOAD.md'), load('metadata.json'), load('media.json')
     title, title_b, desc = (str(meta.get(k) or '').strip() for k in ('title', 'title_b', 'description'))
     tags = meta.get('tags') if isinstance(meta.get('tags'), list) else []
+    chapters = '\n'.join(f'{c.get("time")} {c.get("title")}' for c in meta.get('chapters') or [] if isinstance(c, dict))
+    hashtags = ' '.join(re.findall(r'(?<!\w)#\w+', desc))
     pin = section(up, 'Pinned comment')
-    for label, ok in (('title (metadata.json "title")', title), ('title B (metadata.json "title_b")', title_b), ('description (metadata.json "description")', desc),
-                      ('tags (metadata.json "tags")', tags), ('pinned comment (UPLOAD.md "## Pinned comment")', filled(pin))):
+    pin = pin if filled(pin) else ''
+    for label, ok in (('title A (metadata.json "title")', title), ('title B (metadata.json "title_b")', title_b), ('description (metadata.json "description")', desc),
+                      ('tags (metadata.json "tags")', tags), ('hashtags (last line of the description)', hashtags), ('chapters (metadata.json "chapters")', chapters),
+                      ('pinned comment (UPLOAD.md "## Pinned comment")', pin)):
         if not ok: missing.append(label)
     block = re.search(r'^## Description[^\n]*\n---\n(.*?)\n---[ \t]*$', up, re.S | re.M)
     if desc and block and block.group(1).strip() != desc: missing.append('description: UPLOAD.md and metadata.json differ (make them the same)')
@@ -70,49 +78,86 @@ def gather(v):
     if tags and filled(listed) and [t.strip() for t in listed.split(',')] != tags: missing.append('tags: UPLOAD.md and metadata.json differ (make them the same)')
 
     files = []
-    for name, rel, label, kind in (('thumbnail-a.png', 'thumbnail/thumbnail.png', 'Thumbnail A', 'image/png'),
-                                   ('thumbnail-b.png', 'thumbnail/thumbnail-b.png', 'Thumbnail B', 'image/png'),
-                                   ('captions.srt', 'captions.srt', 'Captions (English)', 'application/x-subrip')):
+    wanted = [('thumbnail-a.png', 'thumbnail/thumbnail.png', 'Thumbnail A'), ('thumbnail-b.png', 'thumbnail/thumbnail-b.png', 'Thumbnail B'),
+              ('captions.srt', 'captions.srt', 'Captions (English)')]
+    for extra in sorted([*v.glob('*'), *v.glob('thumbnail/*')]):      # other package images, when the packager made any
+        kind = re.match(r'(end[-_ ]?screen|banner)[^/]*[.](png|jpe?g)$', extra.name, re.I)
+        if kind: wanted.append((extra.name, str(extra.relative_to(v)), 'Banner' if kind.group(1).lower() == 'banner' else 'End screen'))
+    for name, rel, label in wanted:
         p = v / rel
         if not p.is_file() or not p.stat().st_size: missing.append(f'{rel} (file not there)'); continue
-        if kind == 'image/png':
+        kind = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.srt': 'application/x-subrip'}[p.suffix.lower()]
+        if name.startswith('thumbnail-'):
             if p.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n': missing.append(f'{rel} (not a PNG)'); continue
             if p.stat().st_size >= 2_000_000: missing.append(f'{rel} (2 MB or more: YouTube refuses it)'); continue
         files.append((name, label, p, kind))
 
     film = None
-    m = re.search(r'^File:\s*([^\s,;]+\.mp4)\b', up, re.M)
-    if not m: missing.append('film (UPLOAD.md needs a line "File: <path in media.json>.mp4 ...")')
+    m = re.search(r'^(?:- )?File:\s*([^\s,;]+[.]mp4)\b', up, re.M)
+    named = m.group(1) if m else ''
+    key = film_key or named
+    if not key: missing.append('film (UPLOAD.md has no "File:" line naming an mp4 in media.json)')
     else:
-        key = m.group(1); entry = (media.get('files') or {}).get(key)
+        entry = (media.get('files') or {}).get(key)
         folder = str(media.get('folder') or '')
-        if not isinstance(entry, dict) or not entry.get('sha256'): missing.append(f'film: {key} is not in media.json with its sha256')
-        elif entry.get('superseded'): missing.append(f'film: {key} is marked superseded in media.json')
-        elif not folder or '<' in folder or not media.get('repo_id'): missing.append('media.json "folder" and "repo_id"')
-        else: film = {'key': key, 'sha256': entry['sha256'], 'repo': media['repo_id'], 'remote': folder.rstrip('/') + '/' + key}
+        if not entry: missing.append(f'film: {key} is not in media.json')
+        elif isinstance(entry, dict) and entry.get('superseded'): missing.append(f'film: {key} is marked superseded in media.json')
+        elif not folder or '<' in folder or not media.get('repo_id'): missing.append('film: media.json has no "folder" and "repo_id"')
+        else:   # no sha256 in media.json (an older, one-line entry): the store's own sha256 is asked at publish time
+            film = {'key': key, 'sha256': entry.get('sha256') if isinstance(entry, dict) else None, 'repo': media['repo_id'], 'remote': folder.rstrip('/') + '/' + key}
+        if film and key != named: missing.append(f'film: UPLOAD.md names {named or "no file"}; this page carries {key}, chosen by hand')
 
     pairs = []
     for k, pair in sorted((meta.get('ab_test') or {}).items()):
         t = title if pair.get('title') == 'title' else title_b
         th = 'A' if pair.get('thumbnail') == 'thumbnail' else 'B'
-        pairs.append(f'{k.replace("_", " ").capitalize()}: "{t}" with thumbnail {th}')
-    ai = meta.get('ai_disclosure', meta.get('contains_synthetic_media'))
-    settings = [f'Category: {CATEGORIES.get(str(meta.get("category_id")), meta.get("category_id"))}',
+        if t and any(f[0] == f'thumbnail-{th.lower()}.png' for f in files): pairs.append(f'{k.replace("_", " ").capitalize()}: "{t}" with thumbnail {th}')
+    ai = meta.get('ai_disclosure')
+    if ai is None:      # contains_synthetic_media false is the template's default: only a written decision counts as "No"
+        said = re.search(r'^(?:- )?Altered or synthetic content[^\n]*?\(YouTube Studio\):\s*[*]*(Yes|No)\b', up, re.M)
+        ai = said.group(1) == 'Yes' if said else (True if meta.get('contains_synthetic_media') else None)
+    if ai is None: missing.append('altered or synthetic content decision (UPLOAD.md)')
+    settings = [f'Category: {CATEGORIES.get(str(meta.get("category_id")), meta.get("category_id") or "not set")}',
                 'Audience: ' + ('MADE FOR KIDS' if meta.get('made_for_kids') else "No, it's not made for kids"),
-                'Altered or synthetic content: ' + ('Yes, tick the box' if ai else 'No'),
-                f'Language: {LANGUAGES.get(meta.get("language"), meta.get("language"))}',
+                'Altered or synthetic content: ' + ('NOT DECIDED' if ai is None else 'Yes, tick the box' if ai else 'No'),
+                f'Language: {LANGUAGES.get(meta.get("language"), meta.get("language") or "not set")}',
                 'Visibility when uploading: ' + str(meta.get('privacy') or 'private')]
     if meta.get('publish_at'): settings.append(f'Schedule: {meta["publish_at"]}')
     paid = re.search(r'Paid promotion: ([^.\n]+)', up)
-    if paid: settings.append('Paid promotion: ' + paid.group(1))
+    if paid and 'unless' not in paid.group(1): settings.append('Paid promotion: ' + paid.group(1))
+    settings.append('Captions file: ' + ('captions.srt (in this pack)' if any(f[0] == 'captions.srt' for f in files) else 'none in this pack'))
     extras = section(up, 'Upload-day extras')     # only these lines: the rest of UPLOAD.md is our own working notes
     for name in ('Playlist', 'End screen', 'Ad breaks'):
         line = re.search(rf'^- \*\*{name}:?\*\*:?\s*(.+)$', extras, re.M)
         if line: settings.append(f'{name}: {re.sub(r" [(]channel/[^)]*[)]", "", line.group(1)).replace("**", "")}')
 
-    texts = [('Title A', title), ('Title B (for the title test)', title_b), ('Description', desc), ('Tags', ', '.join(map(str, tags))),
-             ('Pinned comment', pin), ('Upload settings', '\n'.join(settings)), ('A/B test (YouTube Studio, on a computer)', '\n'.join(pairs))]
-    return {'title': title, 'film': film, 'files': files, 'texts': [(a, b) for a, b in texts if b]}, missing
+    texts = [('Title A', title), ('Title B (for the title test)', title_b), ('Description', desc), ('Tags', ', '.join(map(str, tags))), ('Hashtags', hashtags),
+             ('Chapters', chapters), ('Pinned comment', pin), ('Upload settings', '\n'.join(settings)), ('A/B test (YouTube Studio, on a computer)', '\n'.join(pairs))]
+    return {'title': title or v.name, 'film': film, 'files': files, 'texts': [(a, b) for a, b in texts if b]}, missing
+
+
+def pack_text(pack, missing=()):
+    """The one plain text file (upload-pack.txt)."""
+    parts = [('MISSING FROM THIS PACK', '\n'.join(f'- {m}' for m in missing))] if missing else []
+    return '\n\n'.join(f'== {a} ==\n{b}' for a, b in parts + pack['texts']) + '\n'
+
+
+def pack_zip(pack, missing=()):
+    """Everything but the film, in one zip. Same package, same bytes (fixed dates), so an unchanged zip is not sent again."""
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, 'w') as z:
+        for name, data in [(f[0], f[2].read_bytes()) for f in pack['files']] + [('upload-pack.txt', pack_text(pack, missing).encode())]:
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, compress_type=zipfile.ZIP_DEFLATED)
+    return out.getvalue()
+
+
+def store_sha(film):
+    """The sha256 the Hugging Face store holds for this file."""
+    try:
+        from huggingface_hub import HfApi
+        return HfApi().get_paths_info(film['repo'], [film['remote']], repo_type='dataset')[0].lfs.sha256
+    except Exception as e:
+        raise share.ShareError(f'the store did not give the film\'s sha256 ({type(e).__name__})')
 
 
 def fetch_film(film, local):
@@ -220,6 +265,14 @@ def verify(url, password, film, store_repo, cl):
     status, cookie = login(url, password)
     say(bool(cookie), f'the password opens the page (status {status})')
     if cookie:
+        status, _, r = share.web(url + '/f/upload-pack.txt', headers={'Cookie': cookie})
+        text = r.read() if status == 200 else b''
+        status, _, r = share.web(url + '/f/pack.zip', headers={'Cookie': cookie})
+        try: inside = zipfile.ZipFile(io.BytesIO(r.read())).read('upload-pack.txt') if status == 200 else None
+        except (zipfile.BadZipFile, KeyError): inside = None
+        say(text.startswith(b'== ') and inside == text, 'the text file and the zip download, and the zip holds the same text')
+    if cookie and not film: print('NOTE no film on this page')
+    if cookie and film:
         status, headers, r = share.web(url + '/f/film.mp4', headers={'Cookie': cookie})
         size = int(headers.get('content-length') or 0)
         start, want, seen, digest, middle = size // 2, 65536, 0, hashlib.sha256(), b''
@@ -256,53 +309,62 @@ def handout(folder, url, cl, page, password):
     return 0
 
 
-def publish(folder, pack, film_path, cl, page, part=share.PART):
-    """Upload what changed; the manifest (which makes the page) goes last."""
-    sheet = '\n\n'.join(f'== {a} ==\n{b}' for a, b in pack['texts']).encode() + b'\n'
-    items = [('film.mp4', 'Film (1080p)', film_path, 'video/mp4', pack['film']['sha256'])]
+def publish(folder, pack, film_path, cl, page, part=share.PART, missing=()):
+    """Upload what changed; the manifest (which makes the page) goes last. -> (files sent, files on the page)."""
+    text = pack_text(pack, missing).encode()
+    bundle = pack_zip(pack, missing)
+    items = [('film.mp4', 'Film (1080p)', film_path, 'video/mp4', pack['film']['sha256'])] if film_path else []
+    items.append(('pack.zip', 'Everything except the film, in one zip', bundle, 'application/zip', hashlib.sha256(bundle).hexdigest()))
     items += [(n, lab, p, t, sha256(p)) for n, lab, p, t in pack['files']]
+    items.append(('upload-pack.txt', 'All the text in one file', text, 'text/plain; charset=utf-8', hashlib.sha256(text).hexdigest()))
+    size_of = lambda x: len(x) if isinstance(x, bytes) else x.stat().st_size
     todo, freed = [], 0
     for it in items:
         old = cl.head(page, it[0])
-        if old and old['sha256'] == it[4] and old['size'] == it[2].stat().st_size: continue
+        if old and old['sha256'] == it[4] and old['size'] == size_of(it[2]): continue
         todo.append(it); freed += old['size'] if old else 0
-    need = sum(i[2].stat().st_size for i in todo) + len(sheet)
-    if cl.usage() - freed + need > LIMIT:
+    if cl.usage() - freed + sum(size_of(i[2]) for i in todo) > LIMIT:
         raise share.ShareError(f'refused: the store would pass {LIMIT / 1e9:.0f} GB (free allowance 10 GB). Take down pages already uploaded to YouTube (--take-down).')
     cl.remove(page, 'manifest.json')      # no half-new page while files change
-    for name, _, path, _, sha in todo: cl.put_file(page, name, path, sha, part)
-    cl.put_bytes(page, 'upload-sheet.txt', sheet)
+    for name, _, data, _, sha in todo:
+        if isinstance(data, bytes): cl.put_bytes(page, name, data)
+        else: cl.put_file(page, name, data, sha, part)
+    on_page = {i[0] for i in items}
+    for name in ('film.mp4', 'thumbnail-a.png', 'thumbnail-b.png', 'captions.srt', 'upload-sheet.txt'):      # left over from an earlier page
+        if name not in on_page and cl.head(page, name): cl.remove(page, name)
     files = []
-    for name, label, path, kind, sha in items:
-        size = path.stat().st_size
+    for name, label, data, kind, sha in items:
         got = cl.head(page, name)
-        if not got or got['size'] != size or got['sha256'] != sha: raise share.ShareError(f'{name}: not stored as sent')
-        files.append({'name': name, 'label': label, 'size': size, 'sha256': sha, 'type': kind, 'filename': f'{folder}-{name}', 'image': kind == 'image/png'})
-    files.append({'name': 'upload-sheet.txt', 'label': 'All the text in one file', 'size': len(sheet), 'type': 'text/plain; charset=utf-8', 'filename': f'{folder}-upload-sheet.txt'})
-    manifest = {'title': pack['title'], 'created': datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y'),
+        if not got or got['size'] != size_of(data) or got['sha256'] != sha: raise share.ShareError(f'{name}: not stored as sent')
+        files.append({'name': name, 'label': label, 'size': got['size'], 'sha256': sha, 'type': kind, 'filename': f'{folder}-{name}', 'image': kind.startswith('image/')})
+    manifest = {'title': pack['title'], 'created': datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y'), 'missing': list(missing),
                 'files': files, 'texts': [{'label': a, 'text': b} for a, b in pack['texts']]}
     cl.put_bytes(page, 'manifest.json', json.dumps(manifest).encode())
-    return len(todo)
+    return len(todo), len(items)
 
 
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
     if a[:1] == ['init'] and a[1:] in ([], ['--new-password']): return init(bool(a[1:]))
-    film_arg, mode, rest = None, 'publish', list(a[1:])
+    film_arg, film_key, incomplete, mode, rest = None, None, False, 'publish', list(a[1:])
     while rest:
         o = rest.pop(0)
         if o == '--film' and rest: film_arg = rest.pop(0)
+        elif o == '--film-key' and rest: film_key = rest.pop(0)
+        elif o == '--allow-incomplete': incomplete = True
         elif o in ('--check', '--take-down', '--verify', '--handout'): mode = o[2:]
         else: print(f'share_page: unknown option {o}', file=sys.stderr); return 2
     v = pathlib.Path(a[0])
     if not v.is_dir(): v = ROOT / 'content' / a[0]
     if not v.is_dir(): print(f'share_page: {a[0]} is not a video folder', file=sys.stderr); return 2
     v = v.resolve()
-    pack = None
+    pack, missing = None, []
     if mode in ('publish', 'check', 'verify'):
-        pack, missing = gather(v)
-        if missing and (mode != 'verify' or not pack['film']):
-            print(f'NOT READY: the package of {v.name} is incomplete. Missing:\n' + '\n'.join(f'  - {m}' for m in missing), file=sys.stderr); return 2
+        pack, missing = gather(v, film_key)
+        listed = '\n'.join(f'  - {m}' for m in missing)
+        if missing and (mode == 'check' or not incomplete):
+            print(f'NOT READY: the package of {v.name} is incomplete. Missing:\n{listed}', file=sys.stderr); return 2
+        if missing and mode == 'publish': print(f'INCOMPLETE, published because asked (--allow-incomplete). Missing:\n{listed}')
         if mode == 'check': print(f'complete: {v.name} has everything the page needs ({pack["film"]["key"]})'); return 0
     cfg = share.settings()
     lack = [k for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD') if not cfg.get(k)]
@@ -311,15 +373,17 @@ def main(a):
         cl = share.Client(cfg['SHARE_PAGE_URL'], cfg['SHARE_UPLOAD_TOKEN'])
         page = page_id(cfg['SHARE_UPLOAD_TOKEN'], v.name)
         url = f'{cl.base}/p/{page}'
-        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], pack['film'], pack['film']['repo'], cl)
+        film = pack and pack['film']
+        if film and not film['sha256']: film['sha256'] = store_sha(film)
+        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], film, film['repo'] if film else json.loads((v / 'media.json').read_text()).get('repo_id'), cl)
         if mode == 'handout': return handout(v.name, url, cl, page, cfg['SHARE_PAGE_PASSWORD'])
         if mode == 'take-down':
             n = cl.take_down(page); shown_file(v.name).unlink(missing_ok=True)
             print(f'taken down: {v.name} ({n} files deleted)'); return 0
-        sent = publish(v.name, pack, fetch_film(pack['film'], film_arg), cl, page)
+        sent, total = publish(v.name, pack, fetch_film(film, film_arg) if film else None, cl, page, missing=missing)
     except (share.ShareError, OSError) as e:
         print(f'share_page: {e if isinstance(e, share.ShareError) else type(e).__name__}', file=sys.stderr); return 1
-    print(f'page ready: {v.name} ({sent} of {len(pack["files"]) + 1} files uploaded, the rest unchanged). Next: --verify, then --handout.')
+    print(f'page ready: {v.name} ({sent} of {total} files uploaded, the rest unchanged). Next: --verify, then --handout.')
     return 0
 
 

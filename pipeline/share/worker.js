@@ -79,7 +79,8 @@ function videoPage(id, m) {
   const files = (m.files || []).map((f) => `<section><h2>${esc(f.label)}</h2>${f.image ? `<img src="/p/${id}/f/${esc(f.name)}" alt="${esc(f.label)}">` : ''}
 <a class="b" href="/p/${id}/f/${esc(f.name)}" download>Download</a> <small>${mb(f.size)}</small></section>`).join('');
   const texts = (m.texts || []).map((t, i) => `<section><h2>${esc(t.label)}</h2><pre id="t${i}">${esc(t.text)}</pre><button class="b" data-copy="t${i}">Copy</button></section>`).join('');
-  return html(`<h1>${esc(m.title)}</h1><p><small>Prepared ${esc(m.created)}</small></p>${files}${texts}`, 200, COPY_JS);
+  const missing = (m.missing || []).length ? `<section><h2>Missing from this pack</h2><ul>${m.missing.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>` : '';
+  return html(`<h1>${esc(m.title)}</h1><p><small>Prepared ${esc(m.created)}</small></p>${missing}${files}${texts}`, 200, COPY_JS);
 }
 
 const getManifest = async (env, id) => {

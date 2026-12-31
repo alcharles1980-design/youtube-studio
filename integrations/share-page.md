@@ -9,7 +9,7 @@
 
 ## What we use it for
 - Albert, 30 Dec 2026 22:00 ET: "Yes, go ahead and build this": one private page per video from which someone else can download everything for upload.
-- `python3 scripts/share_page.py content/<folder>` (`--check`, `--verify`, `--handout`, `--take-down`). The command refuses an incomplete package and names what is missing.
+- `python3 scripts/share_page.py content/<folder>` (`--check`, `--verify`, `--handout`, `--take-down`; `--allow-incomplete`, `--film-key`). The command refuses an incomplete package and names what is missing.
 - It uploads nothing to YouTube and approves nothing: a page can exist for a video Albert has not approved, so send it only after his yes.
 
 ## Secrets: how they move
@@ -18,6 +18,11 @@
 - **Change the password after sharing** (once the person has their files): `python3 scripts/share_page.py init --new-password`
   (then set the printed hash on the Worker; `pipeline/share/DEPLOY.md`). It passed through a chat, so treat it as used.
 - The secret scanner (`.githooks/secret-patterns.txt`) refuses a commit holding a page link, the password or its settings line.
+
+## What a page holds (the pack)
+Film; thumbnails A and B (and any `endscreen*`/`banner*` image in the video folder); captions; `upload-pack.txt` (titles, description,
+tags, hashtags, chapters, pinned comment, every upload setting); `pack.zip` (all of that but the film). An incomplete package is refused;
+`--allow-incomplete` publishes what exists with the missing list on top. Nothing is made up: template placeholders count as missing.
 
 ## Endpoints we use
 | Endpoint | Purpose | Pagination | Rate limit | Notes |
