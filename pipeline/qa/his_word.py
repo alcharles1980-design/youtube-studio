@@ -10,6 +10,9 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'scripts'))
 import clock, engine, approve
 
+# the picture plan: what is shown, in what order, with what drawn on it. Builder code under visuals/ is not the plan (merging main changes it without moving a picture);
+# the pictures gate, which judges the screens themselves, asks about all of visuals/ (changed_at's default).
+PLAN = tuple(f'visuals/{n}' for n in ('SCENES.yaml', 'v5/graphics.yaml', 'shots.json', 'imagery_plan.json', 'media_manifest.json'))
 LABEL_END = re.compile(r' Albert \(| +\(asked| +\(his topic message| +\[rounds when recorded')
 
 
@@ -36,7 +39,7 @@ def not_before(video, day, words, since, rows=None):
     return True
 
 
-def box_yes(video, name, paths=('visuals',)):
+def box_yes(video, name, paths=PLAN):
     """-> (date, words) of his newest standing yes on a box of status.md whose text holds `name`, dated on or after the last change of `paths`; else None."""
     v = pathlib.Path(video).resolve(); f = v / 'status.md'
     if not f.is_file(): return None
