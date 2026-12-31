@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/nvidia-invested-billion-marvell)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "1. Topic and research (gate 1): Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; th...",
+  "current_task": "1. Topic and research (gate 1): RECORD: python3 scripts/approve.py record-topic content/2026-12-30-nvidia-invested-billion-marvell --box topic",
   "project": "youtube-studio",
   "branch": "video/nvidia-invested-billion-marvell",
   "status": "building",
@@ -131,7 +131,7 @@
       "stage": "1. Topic and research (gate 1)",
       "who": "agent",
       "held": false,
-      "next": "Packaging started (`packaging.md`, channel/PACKAGING.md): rival titles and thumbnails logged; 10 title candidates linted (title.py); title A and B picked; thumbnail A and B words (2-4, the person's...",
+      "next": "RECORD: python3 scripts/approve.py record-topic content/2026-12-30-nvidia-invested-billion-marvell --box topic",
       "command": "python3 scripts/engine.py next"
     }
   ],
