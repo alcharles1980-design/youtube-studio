@@ -1148,7 +1148,7 @@
   source: "channel/STYLE_V7.md"
 
 - id: "style-v7-still-time"
-  ask: "How long may the screen stand still? Today: 5 seconds, 6 on one picture, 12 on a chart that is still building. a) keep that, or b) 5 for everything?"
+  ask: "How long may the screen stand still? Today: 5 seconds, 6 on one picture, 12 on a chart while it is drawn. a) keep that, or b) 5 for everything?"
   raised: "2026-12-31"
   why: "Rule: channel/RULES.md:29, 205 and 206, from your yes of 28 Dec 2026. v7 meets it: its longest chart stands 10.4 seconds, its longest single picture 5.4. Under b it would miss 27 times."
   unblocks: "The still limit for the next film"
