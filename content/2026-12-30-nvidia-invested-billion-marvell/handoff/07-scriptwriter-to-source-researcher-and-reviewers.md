@@ -1,0 +1,14 @@
+# Handoff: scriptwriter to source-researcher, then cold-reviewer and fact-checker (30 Dec 2026, draft 3)
+1. **Done:** draft 3 of `script.md` (= `drafts/script_draft3.md`), 2,846 spoken words (draft 2: 3,012), about 16:45 at 170 words a minute, 19 at 150. Sources rebuilt from the ledger, with longer extracts. `drafts/says_proposed_draft3.yaml`: 21 rows whose `says` change. `claims.yaml` untouched.
+   **Changed since draft 2:**
+   - **Huang on CNBC (was line 45):** the refused words are gone from voice, card and Sources. Now: he said Nvidia wanted to be an investor. "We want to have a stake in that future."
+   - **Unconfirmed quotes:** c129, c130, c138, c145, c146, c247, c248 are reported speech, with the podcast A Bit Personal named and "going by its captions" said once; their quote cards are plain labels now. c279 is cut. c79, c92, c102, c128, c135, c147, c244, c251 are in no spoken line and on no card.
+   - **Switzerland line** as he said it (c286), Hook and Close.
+   - **Cut:** chapter 1's five customers (c103, c104) with its chapter 7 callback; chapter 5's last paragraph (c80, now a small card with the 28 percent price gap).
+   - **Softened or marked as ours:** the job cuts no longer said to pay for the data centre turn (the filing does not say so); "The filing gave no cause" added on the founders; TPU line without "because"; "To us" on the bet so far; "a worry of theirs", not "bigger"; the board's filing dated May 2026; the vote shares in the past tense; the Close no longer says his June words were about these holders.
+2. **Checks run:** with the proposed says, `contract_check.py --stage script` 0 FAIL, 21 WARN. `ai_tells` must-be-empty lists empty; `story_check` PASS (9 moments, longest stretch 719 words); `quote_ground` 0 FAIL; `safety_check` 0 FAIL, 12 WARN; `fact_diff` read, only the changes above. `number_meaning` (advice) read: the figures it lists are explained nearby or on the MEANS lines. **`precheck.py --stage script` on the commit: FAIL, contract check only, until the says are applied.**
+   **claims_sweep, on a copy with the says applied, 5 lines:** "The cuts came first": c143 (Nov 2016) is before c138 (Dec 2016), holds. c25 CUT: the rest is said in the same sentence, holds. "unnamed": c230 and c231 give only "Customer A" and "Distributor A", holds. "doesn't name": c84 gives no name, holds. Card "100 DOLLARS" is a unit, from c75, holds.
+3. **Open doubts:** the podcast rows stay unheard. "Heard" for the rest means speech recognition.
+4. **For the next stage:** source-researcher: apply `drafts/says_proposed_draft3.yaml`, then precheck, then both reviews. `outline.md` still plans the cut passages (story-editor). `brief.md` is still the template (its three "After watching" lines FAIL before voice).
+5. **Definition of done met:** all but one: precheck waits for the says.
+6. **Suggestion:** NEW: `precheck.py` could take `--says <file>`, so a draft can be shown to pass before the ledger changes hands.

@@ -1,0 +1,50 @@
+# Proposed "says" for claims.yaml, script draft 3 (30 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Each list REPLACES that row's says; an empty list = on screen or in the notes only (used_in: outline). Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c103: []
+  c104: []
+  c116:
+  - Marvell's lead outside director thanked them and said "the time has come to move in a new leadership direction"
+  c129:
+  - He looked back on it on the podcast A Bit Personal, in an episode published in February 2026
+  - he felt that Marvell needed him more than Maxim did
+  c13:
+  - They'll also work on sending data by light
+  - Nvidia and Marvell agreed to work on it together
+  c130:
+  - he was betting on himself
+  c138:
+  - In December 2016, by his account on that podcast, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them
+  c145:
+  - On the podcast, Murphy put that at 85 percent of Marvell's enterprise value, roughly what the whole company was worth, debts included
+  c146:
+  - He called it a huge risk, and said nobody spends that much of their company on one thing
+  c238:
+  - on 1 December 2026
+  - Murphy took on a worry of theirs, that the spending on AI won't last
+  c240: []
+  c247:
+  - The part of the bet that brings Nvidia in goes back to 2017 or 2018, by Murphy's account on the podcast
+  - the hyperscalers, the biggest cloud companies, would build their own AI chips
+  c248:
+  - Marvell bet on custom
+  c25:
+  - In a May 2026 filing, Marvell's board says Murphy worked on the partnership personally, with "his counterpart at Nvidia"
+  c274:
+  - Huang answered that each of them "is an expansion of our ecosystem"
+  - the partnership expands Nvidia's ecosystem
+  c276:
+  - he said Nvidia wanted to be an investor. "We want to have a stake in that future."
+  - Asked if that was why he wanted 2 billion dollars of the stock
+  - On CNBC, Huang called it "a fantastic investment for us"
+  - he wanted a stake in where it leads
+  c279: []
+  c286:
+  - On 2 June 2026, on a stage in Taipei
+  - in many ways, "we are the Switzerland of the industry, and we work with everybody."
+  - On that stage in Taipei, Murphy had said, "we work with everybody"
+  c45:
+  - as of 15 December 2026, Nvidia had about 2.4 percent of the votes at Marvell
+  c80: []
+  c99:
+  - Seagate became Marvell's first customer
