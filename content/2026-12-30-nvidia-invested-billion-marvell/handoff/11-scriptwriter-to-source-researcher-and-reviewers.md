@@ -1,0 +1,7 @@
+# Handoff: scriptwriter to source-researcher, then cold-reviewer and fact-checker (30 Dec 2026, draft 5)
+1. **Done:** draft 5 of `script.md` (= `drafts/script_draft5.md`), 2,850 spoken words. Only four lines differ from draft 4, with their picture notes and Sources: the 2 billion is about a quarter of Marvell's last full year of sales (c290); Murphy's verdict on Cavium and Inphi, then "The accounts tell a slower story" (c288); sales growth "helped by companies he bought" (c291, c293); about 2.6 percent of the joined company's ordinary shares (c296).
+2. **Checks run:** with `drafts/says_proposed_draft5.yaml`: `contract_check.py --stage script` 0 FAIL; `fix_quotes` PASS; `ai_tells` must-be-empty lists empty; `story_check` PASS (10 moments, longest stretch 578); `safety_check` 0 FAIL; `fact_diff` saved in audits/, only the four swaps.
+3. **Open doubts:** c288 is his claim, made while selling the Lumentum deal; its date (2 December 2026) is on the card, the voice says "later". c291 measures one year only, so the voice gives no size.
+4. **For the next stage:** source-researcher: apply the 9 rows, then precheck, then both reviews. c289 ("similar playbook") is not used: his words are about customers and sales, not the size of the risk. c298 is not used either; it can be added behind "Cavium's and Inphi's owners were paid partly in its shares".
+5. **Definition of done met:** all but one: precheck waits for the says.
+6. **Suggestion:** none.
