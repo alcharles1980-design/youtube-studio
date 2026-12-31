@@ -1,0 +1,6 @@
+# Proposed "says" for claims.yaml, script draft 11 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed.
+# One line changed (12). Its row already holds these words (handoff 19), so nothing is left to apply.
+# Card 59 is unchanged (see handoff 20, line 3), so c152 has no new wording yet.
+says:
+  c215:
+  - Much of what Oracle sells is still support for software its customers already have
