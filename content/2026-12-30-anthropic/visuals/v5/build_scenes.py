@@ -20,12 +20,15 @@ if scene_check.main(['plan', str(video / 'visuals/SCENES.yaml'), '--video', str(
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 lines = json.load(open(video / 'voice/lines.json'))
-W = json.load(open(video / 'voice/narration_words.json')); W = W['words'] if isinstance(W, dict) else W
+# 30 Dec 2026: the hook is voiced before the body (the opening test, gate 9). With no body.wav yet, --hook reads voice/hook_words.json and plans the hook's pictures alone
+HOOK_ONLY = mode == 'hook' and not (video / 'voice/body.wav').exists()
+W = json.load(open(video / ('voice/hook_words.json' if HOOK_ONLY else 'voice/narration_words.json'))); W = W['words'] if isinstance(W, dict) else W
 DOC = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))
 SCENES, why_ = scene_check.load_scenes(video / 'visuals/SCENES.yaml')      # ledger designs arrive as finished figures
 if SCENES is None: sys.exit(f'V5 BUILD FAIL: {why_}')
 from hookcount import hook_count
 HOOK_N = hook_count(video, rows=lines)
+if HOOK_ONLY: lines = [r for r in lines if r['p'] < HOOK_N]; SCENES = [x for x in SCENES if x['paragraph'] < HOOK_N]
 gone_ = [r['p'] for r in lines if r['p'] not in {s['paragraph'] for s in SCENES}]
 if gone_: sys.exit(f'V5 BUILD FAIL: paragraphs with no scene in visuals/SCENES.yaml: {sorted(set(gone_))} (write them in visuals/parts/, then join_scenes.py)')
 owed_ = [f"{s['scene']}.{i}" for s in SCENES for i, p_ in enumerate(s['pictures']) if 'to be filled' in str(p_.get('credit'))]
@@ -37,7 +40,9 @@ ILLUSTRATION_LABEL = False      # Albert, 28 Dec 2026: no ILLUSTRATION chip on t
 GRAPH = yaml.safe_load(open(HERE / 'graphics.yaml'))
 HOOK_WAV = next((video / 'voice' / n for n in ('hook_mix.wav', 'hook.wav') if (video / 'voice' / n).exists()), video / 'voice/hook_mix.wav')      # as voice_check.pick_narration
 with wave.open(str(HOOK_WAV)) as w: HOOK_END = w.getnframes() / w.getframerate()
-with wave.open(str(video / 'voice/body.wav')) as w: END = HOOK_END + w.getnframes() / w.getframerate()
+END = HOOK_END
+if not HOOK_ONLY:
+    with wave.open(str(video / 'voice/body.wav')) as w: END = HOOK_END + w.getnframes() / w.getframerate()
 
 # every script word -> its spoken time
 import difflib
