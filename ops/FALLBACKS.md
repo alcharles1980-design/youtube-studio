@@ -19,3 +19,6 @@ in the last column. Every "smallest fix" is ours, proposed 14 Dec 2026, awaiting
 | GitHub | nothing is lost: the remote holds the branches | | yes (the remote was read on 14 Dec) | none |
 | One orchestrating session | a dead session leaves stale state pages | `scripts/state.py write` regenerates the session file, state.json, the "Now" block and the board; the engine reads each video's `status.md` | not yet run in anger | run `state.py write` at the end of every pass |
 | The Claude Code hooks | the retro and correction capture, the publish guard | **none: the hooks did not fire once in the cloud session of 14 Dec 2026** | the scripts work when fed input; the harness did not call them | enforcement lives in commands (`scripts/ship.sh`, `scripts/review.py`, `scripts/approve.py`, `scripts/state.py`), not in hooks |
+
+## Download pages (added 30 Dec 2026)
+Take a video's page down: `python3 scripts/share_page.py content/<folder> --take-down`. Remove everything, or recover from a lost key file: `pipeline/share/DEPLOY.md`.

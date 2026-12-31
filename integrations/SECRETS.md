@@ -8,6 +8,7 @@
 | ElevenLabs | `app_config.elevenlabs_api_key` — planned | voice step |
 | Hugging Face | env `HF_TOKEN` / `~/.cache/huggingface/token` | hf CLI, job launchers (voice: `pipeline/voice/launch_job.py`) |
 | Cloudflare Workers AI (images) | `~/.config/cu/imagegen.env` (`CU_IMG_KEY`, mode 600) → move to `app_config.cu_imagegen_key` | `pipeline/cf_image.py` |
+| Download page (`SHARE_PAGE_URL`, `SHARE_UPLOAD_TOKEN`, `SHARE_PAGE_PASSWORD`) | `~/.config/cu/share.env` (mode 600), made by `python3 scripts/share_page.py init`; the Worker holds only hashes and `SESSION_KEY`. A lost file is re-made, not restored (`pipeline/share/DEPLOY.md`) | `scripts/share_page.py` |
 | GitHub sync | Actions secret `SYNC_TOKEN` | sync workflow |
 | Anthropic (PR review, learning loop) | Actions secret `ANTHROPIC_API_KEY` (optional: both workflows skip without it; claude-review then shows green with a warning and reviews nothing) | claude-review, learning-loop |
 | vidIQ, NexLev | the connector's own sign-in on claude.ai (no key in this repo) | MCP tools |
