@@ -38,7 +38,9 @@ Sources: YouTube Help "A/B test titles & thumbnails" (answer 16391400), "Test & 
    evidence in `packaging.md`. **Albert approves title A** at the research gate.
 
 ## 2. Thumbnails A and B (A/B test on every early long video)
-**Since 30 Dec 2026 both thumbnails follow the v7 look, `channel/STYLE_V7.md` v7.80 to v7.83** (Albert, 20:58 ET: "Make it more real and modern"; 21:55 ET: concept 3). The two recipes "A, our layout 6" and "B, drawn scene" below, with the Analyst and the ink caricature, are kept as history; the words, the name, the test and the phone-size check still hold.
+**Since 30 Dec 2026 both thumbnails take the film's own look.** Albert, 20:43 ET: "No need thumbnail to match video images and style (same as spcx video style)"; 20:58 ET: "redesign them to match the video level of illustration quality and so on. Make it more real and modern, etc."; 21:55 ET, for SpaceX: "1.for spcx v3" (concept 3).
+What concept 3 looks like: `channel/STYLE_V7.md` v7.80 to v7.83 and `python3 scripts/style.py find "thumbnail"`. Its maker is the SpaceX film's own `make_concepts.py` (branch `video/spacex-v7-prep`, not on main yet); `make_thumbnail.py`, `make_thumbnail_b.py`, `brand.py thumb` and `thumb_b.py` still draw the old look.
+The recipes "A, our layout 6" and "B, drawn scene" below are history. The words, the name, never a photo of a real person, the test and the phone-size check still hold.
 The words are planned at gate 1; the images are made at gate 11 from the finished video. Both follow CONTENT_GUIDE.md
 section 4 and STYLE.md.
 - **Words (both):** 2-4 words, and **the person's name is on both thumbnails** (Albert, 13 Dec 2026), e.g. "BUFFETT'S

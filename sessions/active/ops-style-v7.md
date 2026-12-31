@@ -29,7 +29,9 @@ Next step: a fresh reviewer reads `git diff origin/main...ops/style-v7`; then th
 
 - The numbers come from the finished v7 on branch `video/spacex-v7-prep` (main's copy of the folder is older): re-measure with `python3 pipeline/qa/style_v7_check.py <v7 folder> --numbers`.
 - `python3 scripts/style.py check <v7 folder>` proves every example against the film's own plan.
-- Awaiting Albert: the bands of `channel/style_v7.json`, and v7.59 (cards on screen 2 s or more).
-- First run on Anthropic (plan only, 31 Dec): 35 PASS, 11 WARN, 5 FAIL; most of it one cause: 52 headlines where v7 has 123.
+- Awaiting Albert: the five questions in `channel/STYLE_V7.md`, "Albert decides" (none is in force). They become asks with `python3 scripts/approve.py raise` (ids style-v7-bands, -card-time, -quotes, -still-time, -portraits); the main chat runs it.
+- Review 1 (33fe64c0): FIX FIRST, 5 REAL, all fixed: lists hold existing rules as boxes and v7 numbers as facts; `pipeline/qa/check_modes.json` says what a check does; v7's own misses are listed; the pilot floor is back; old thumbnail orders corrected on every page.
+- v7 on its own check: 53 PASS, 1 WARN, 3 FAIL (`channel/style_v7_measured/check_on_v7.txt`).
+- Anthropic (plan only, 31 Dec): 36 PASS, 10 WARN, 6 FAIL; most of it one cause: 52 headlines where v7 has 123.
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)

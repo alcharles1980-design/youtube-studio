@@ -253,7 +253,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
 - **V5** Even pauses -> assemble.py pause rules [scene_limits] -> SF:V5
 - **V6** Lines sound like different ... -> pipeline/voice/pick_takes.py picks the ... [no check] -> SF:V6 +1
-- **V7** A statement ends going ... -> pick_takes.py penalises rising ... [style_v7_check] -> SF:V7
+- **V7** A statement ends going ... -> pick_takes.py penalises rising ... [no check] -> SF:V7
 - **V8** One fixed tiny gap ... -> Gaps by meaning ... [no check] -> SF:V8
 - **V9** Sped up too much -> At most ~1.04 ... [no check] -> SF:V9
 - **V10** A number dropped or ... -> listen_check.py now compares ... [no check] -> SF:V10 +1
@@ -343,9 +343,9 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - Or one simple chart, ideally past vs now ... -> CL:[Thumbnail]
 - One device at most: a split "vs", an ... -> CL:[Thumbnail]
 - Red for danger, yellow for the key word ... -> CL:[Thumbnail]
-- Same layout, font and character as our other ... -> CL:[Thumbnail]
+- Two thumbnails, both in the film's own realistic ... -> CL:[Thumbnail]
 - Title A (Albert approved) and B from the ... -> CL:[Packaging (gate 1]
-- Thumbnail A (layout 6) and B (drawn caricature ... -> CL:[Packaging (gate 1]
+- Thumbnails A and B in the film's own ... -> CL:[Packaging (gate 1]
 - Description's first two lines carry the three searches ... -> CL:[Packaging (gate 1]
 - package_check.py 0 FAIL; A/B test planned, then logged ... -> CL:[Packaging (gate 1]
 - pipeline/publish/publish_prep.py: captions.srt from the voice timings; the "Upload-day ... -> CL:[Safety and upload]

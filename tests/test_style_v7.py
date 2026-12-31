@@ -25,8 +25,19 @@ for i, row in lines:
     c = [x.strip() for x in row.strip().strip('|').split('|')]
     ok(len(c) == 3 and all(c), f'{i}: needs what v7 does, where it was measured, and what it rests on')
     ok('Albert' in c[-1] or 'ours' in c[-1].lower(), f'{i}: does not say whether it rests on his words or is ours')
-boxes = re.findall(r'^- \[ \] (v7\.\d+) -> .*\(([^()]*)\)$', lists, re.M)
-ok(len(boxes) == lists.count('- [ ]'), 'STYLE_V7_CHECKLISTS.md: a box is not "v7.N -> action (check)"')
+for part in ('## Where v7 does not meet our own rules', '## Albert decides'): ok(part in spec, f'STYLE_V7.md has lost its section {part}')
+body = lists[lists.index('\n### '):]; rows = [l for l in body.splitlines() if l.startswith('- ')]
+KINDS = {'- [ ] RULE ': r'- \[ \] RULE (v7\.\d+) -> .*; [^;]*\b(?:RULES|STORY_STANDARD|SCRIPT_FLAWS|PACKAGING|STYLE|BENCHMARK|imagery_targets\.json)\b.*\(([^()]*)\)', '- FACT ': r'- FACT (v7\.\d+) -> (?:v7 measured: |compare the film: ).*\(([^()]*)\)',
+         '- PROPOSAL, NOT IN FORCE, awaiting Albert: ': r'- PROPOSAL, NOT IN FORCE, awaiting Albert: (v7\.\d+) -> .*\(([^()]*)\)'}
+boxes = []
+for l in rows:      # a box is only ever an existing rule, with its page; a number of ours is a fact or a proposal, never a box
+    rx = next((rx for k, rx in KINDS.items() if l.startswith(k)), None); m = re.fullmatch(rx, l) if rx else None
+    ok(m, f'STYLE_V7_CHECKLISTS.md: neither a RULE with its page, a FACT "v7 measured", nor a PROPOSAL: {l[:90]}')
+    if m: boxes.append(m.groups())
+rules_text = {p: (ROOT / 'channel' / p).read_text() for p in ('RULES.md', 'SCRIPT_FLAWS.md')}
+for rid in re.findall(r'\bRULES (R\d+[a-z]?)', lists): ok(re.search(rf'^(?:## |- \*\*){rid}\b', rules_text['RULES.md'], re.M), f'checklist cites RULES {rid}, which is not there')
+for ids_ in re.findall(r'SCRIPT_FLAWS ((?:[A-Z]\d+(?:, )?)+)', lists):
+    for fid in ids_.split(', '): ok(re.search(rf'^\| {fid} \|', rules_text['SCRIPT_FLAWS.md'], re.M), f'checklist cites SCRIPT_FLAWS {fid}, which is not there')
 stems = {f.stem for d in ('pipeline/qa', 'pipeline/voice', 'scripts') for f in (ROOT / d).glob('*.py')}
 for i, chk in boxes:
     ok(i in ids, f'checklist: {i} is no line of STYLE_V7.md')
@@ -34,15 +45,30 @@ for i, chk in boxes:
 T = json.loads((ROOT / 'channel/style_v7.json').read_text())['measures']
 for k, r in T.items():
     ok(r['line'] in ids, f'style_v7.json {k}: {r["line"]} is no line of STYLE_V7.md')
-    if 'band' in r: ok(check.judge(r['v7'], r) == 'PASS', f'style_v7.json {k}: v7 itself is outside its band')
+    if 'band' in r and r['basis'].startswith('PROPOSAL, NOT IN FORCE'): ok(check.judge(r['v7'], r) == 'PASS', f'style_v7.json {k}: v7 is outside a band drawn around it')
+    ok('band' not in r or re.match(r'RULE, .{8,}|PROPOSAL, NOT IN FORCE, awaiting Albert$', r['basis']), f'style_v7.json {k}: its band is neither a cited rule nor a proposal')
+missed = {k for k, r in T.items() if 'band' in r and check.judge(r['v7'], r) != 'PASS'}
+ok(missed == {'film_minutes', 'longest_still_s', 'office_passages', 'founder_quotes_without_date_and_place'}, f'what v7 misses changed: {missed}')
+for k in ('words', 'words_a_minute', 'hook_words', 'pictures', 'pictures_a_minute', 'pictures_a_paragraph', 'scenes', 'scenes_a_minute', 'scene_seconds_median', 'pictures_a_scene', 'portraits', 'film_hold_median_s',
+          'film_photo_hold_longest_s', 'film_graphic_hold_median_s', 'film_graphic_hold_longest_s', 'longest_still_s', 'office_passages'):      # a figure changed on one page only
+    v = T[k]['v7']; row = next(w for i, w in lines if i == T[k]['line']).replace(',', '')
+    ok(any(re.search(rf'(?<![\d.]){re.escape(s)}(?![\d]|\.\d)', row) for s in {str(v), f'{v:g}', f'{v:.0f}'}) or k == 'office_passages' and 'Three' in row, f'STYLE_V7.md {T[k]["line"]} does not give the measured {k}: {v}')
 for i, chk in boxes:
     if 'style_v7_check' in chk: ok(any(r['line'] == i and 'band' in r for r in T.values()), f'checklist {i} names style_v7_check, which measures nothing for it')
 
 # ---- the look-up: a list goes to its own agent and stage only, and comes first
 reg = rules_kb.Registry(ROOT); heads = re.findall(r'^### ([a-z-]+) at ([a-z-]+)$', lists, re.M)
 for agent, stage in heads:
-    here = reg.for_(agent, stage)[0]; want = len(re.findall(r'^- \[ \]', re.search(rf'^### {agent} at {stage}\n(.*?)(?=^### |\Z)', lists, re.M | re.S)[1], re.M))
-    ok([x['style'] for x in here[:want + 1]] == [True] * want + [False], f'{agent} at {stage}: its {want} style boxes are not first in the list, or not all there')
+    here = reg.for_(agent, stage)[0]; want = len(re.findall(r'^- (?!PROPOSAL)', re.search(rf'^### {agent} at {stage}\n(.*?)(?=^### |\Z)', lists, re.M | re.S)[1], re.M))
+    ok([x['style'] for x in here[:want + 1]] == [True] * want + [False], f'{agent} at {stage}: its {want} style lines are not first in the list, or not all there')
+mine = [x for x in reg.items if x['style']]
+ok(not any('NOT IN FORCE' in x['text'] and x['status'] in rules_kb.LIVE for x in mine), 'a proposal is served as a rule in force')
+ok(all(x['status'] == 'manual' for x in mine if x['checks'] == ['style_v7_check']) and all('not a rule' in rules_kb.held_by(x) for x in mine if x['text'].startswith('FACT ')), 'a report or a fact is shown as holding a rule')
+modes = json.loads((ROOT / 'pipeline/qa/check_modes.json').read_text())['checks']
+ok(all(m['mode'] in ('blocks', 'sometimes', 'reports') and len(m['how']) > 15 for m in modes.values()) and set(modes) <= stems, 'check_modes.json: an unknown mode, no reason, or a check that does not exist')
+ok(modes['style_v7_check']['mode'] == 'reports', 'style_v7_check only reports')
+ok(not any(c in ('style_v7_check', 'test_style_v7', 'test_story_standard', 'style') for c in reg.get('V' + '7')['checks']), 'the film name is read as the voice flaw of that number')
+ok(not any('enforced' in rules_kb.held_by(x) or 'enforced' in rules_kb.line_of(x).replace(x['action'], '') for x in reg.items), 'the look-up calls a check enforced')
 ok(not any(x['style'] for x in reg.for_('coach', 'pictures')[0] + reg.for_('art-director', 'voice')[0]), "another agent's or stage's style list is shown")
 for agent in {a for a, _ in heads}: ok('STYLE_V7_CHECKLISTS.md' in (ROOT / f'.claude/agents/{agent}.md').read_text(), f'card {agent} does not name its style list')
 
@@ -83,6 +109,9 @@ with tempfile.TemporaryDirectory() as d:
     pages(4); m = check.measure(d, w)
     ok((m['hard_cuts'], m['cross_dissolve_pct'], m['film_graphic_hold_median_s']) == (1, 90.0, 4.0) and 'plan_hold_median_s' not in m, f'wrong film numbers: {m}')
     ok(run(d, '--work', str(w))[0] == 0, '--work does not run')
+    f = w / 'pace.txt'; f.write_text('5 visible changes in 10.0 s = 30.0 a minute (target)\nlongest stretch without a change: 6.2 s (target)')
+    ok(re.search(r'^FAIL +Longest still stretch', run(d, '--pace', str(f))[1], re.M) and 'Longest still' not in run(d)[1], '--pace: a 6.2 s still stretch is not a FAIL, or is judged unmeasured')
+    f.write_text('nothing here'); ok(run(d, '--pace', str(f))[0] == 2, 'a file that is no pace output was read')
     beats = beats[:-1]; pages(4)
     ok(run(d, '--work', str(w))[0] == 2, 'pages of another film were compared')
     (pathlib.Path(d) / 'visuals/SCENES.yaml').unlink()

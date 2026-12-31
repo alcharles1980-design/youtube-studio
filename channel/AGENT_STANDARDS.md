@@ -12,14 +12,14 @@ template and the agent files it touches.
 ## 1. The standard and the benchmark
 - Minimum standard: `channel/QUALITY_STANDARD.md` (gates in order). Rules: `channel/RULES.md` R1-R13. Known flaws:
   `channel/SCRIPT_FLAWS.md` (A spoken style, B meaning, C facts, D voice, E pictures). Checklist: `channel/CHECKLIST.md`.
-- Benchmark: `channel/BENCHMARK.md` (SpaceX v7 for style in every aspect, Albert, 31 Dec 2026: `channel/STYLE_V7.md`; pilot v6 for the number floor). Meet or beat: 85+ script score with facts PASS on the final draft; 15+
+- Benchmark: `channel/BENCHMARK.md` (SpaceX v7 for style in every aspect, Albert, 31 Dec 2026: `channel/STYLE_V7.md`; pilot v6 for the numbers where stricter). Meet or beat: 85+ script score with facts PASS on the final draft; 15+
   visible picture changes a minute, 25+ in the opening; 0 holds into a chapter; -16 LUFS; 0 number misreads; 0 known-wrong
   wordings; Albert's notes on the first cut: aim for none.
 - How to match it first time: `channel/FIRST_CUT.md`; every past mistake: `channel/PILOT_LESSONS.md`.
 - R27 -> tell it through the person; SpaceX v7 is the model (contract_check)
 
 ## 2. Every stage: what you must check before you hand off
-"v7 list" in a row = every box of your list in `channel/STYLE_V7_CHECKLISTS.md` ticked (31 Dec 2026).
+"v7 list" in a row = your list in `channel/STYLE_V7_CHECKLISTS.md` was read: its RULE boxes are rules you already have; a difference from a v7 FACT is noted in the hand-off and stops nothing.
 
 | Stage (agent) | Read first | Checks that must pass |
 |---|---|---|

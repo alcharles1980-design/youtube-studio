@@ -46,7 +46,7 @@ Optional paid checks: vidIQ (5 credits a call) and NexLev connectors. Ask Albert
 4. Pick one. Write the slug (`YYYY-MM-DD-topic`) and the content folder from `content/_template/`. For a topic in `content/topics/`, `python3 scripts/engine.py start <#>` makes the folder, fills the title and marks the topic's row (channel/ENGINE.md); if the engine already made the folder, use it.
 
 ## Step 2. Titles: what do the highest-viewed videos call it?
-The full packaging process (title A and B, thumbnails A and B with the drawn caricature, description, tags, hashtags, chapters, the A/B test) is `channel/PACKAGING.md`; record the evidence and picks in `content/<slug>/packaging.md`.
+The full packaging process (title A and B, thumbnails A and B, description, tags, hashtags, chapters, the A/B test) is `channel/PACKAGING.md`; record the evidence and picks in `content/<slug>/packaging.md`.
 ```bash
 python3 pipeline/research/prevideo.py study <slug> "<topic> explained" "<founder> story" "history of <topic>" \
   "<topic> scandal" --n 30 --top 8
@@ -64,9 +64,8 @@ In `research.md` section 2, write:
 Open `content/<slug>/research/thumbnails.jpg` (Read it as an image). In `research.md` section 3 write:
 - Common features of the faceless / drawn-style winners: style, the hero, words, colours, symbols, background.
   Note photo-based media thumbnails separately: we never use photos of real people (RULES.md R6).
-- Our two briefs for the A/B test (`CONTENT_GUIDE.md` section 4): **A** = layout 6 (lead-in, key words on the yellow
-  bar, which Analyst face); **B** = drawn scene (who is drawn, the scene, 2-4 Anton words, red crash line if a
-  disaster, the Analyst small in a corner). Words must not repeat the title.
+- Our two briefs for the A/B test (`channel/PACKAGING.md` section 2, since 30 Dec 2026): both in the film's own realistic look;
+  for each, which scene of the film, what the painted person looks at, and 2-4 words. Words must not repeat the title.
 
 ## Step 4. Structure: how are the winning videos built?
 Study the top 2-3 videos in `watchlist.json` (pick by views and outlier, and include at least one faceless explainer).
@@ -124,9 +123,8 @@ scripts across, then rebuild the account package with `bash scripts/package_skil
 - **Title formulas that win:** "[Name] Explained Like You're 5"; "The ENTIRE History of [X] in [N] Minutes";
   "How [Person] Lost/Stole $[X] Billion, Explained Like You're 5"; "How [Company] Secretly ...". Famous name in the
   first three words, a sourced dollar figure, never a rival's exact title, under 60 characters.
-- **Thumbnails:** drawn, never photos of real people. A/B test on early videos: A = layout 6 (lead-in line, key words
-  on a yellow #FFD23F bar, the Analyst on white, Anton capitals); B = a drawn scene with a caricature of the real
-  founder or victim, 2-4 Anton words, a red crash line for disasters, money symbols, the Analyst small in a corner.
+- **Thumbnails:** the film's own realistic look, real people painted, never photos (`channel/PACKAGING.md` section 2, since
+  30 Dec 2026). Two for the A/B test on early videos.
   Words never repeat the title. Colours: press red #C8322A, ink #121212, newsprint #F7F5F0.
 - **Facts:** every number from a primary source and dated; rival videos show what viewers expect, never our sources.
 - **No advice:** explain; never tell anyone to buy, sell or short.

@@ -101,9 +101,10 @@ Images: `research/data/2026-12-13_format-scan/thumbnails_top_a.jpg` and `thumbna
 - **Money symbols**: money bags, price tags, "$0", a fee meter.
 - **Dark background for drama** (crises, NVIDIA, Anthropic); **light for history and explainers**.
 - **A recurring mascot** the viewer recognises (Crayon Capital's bow-tie man). Ours is **The Analyst** (STYLE.md):
-  put him in every thumbnail with one of his 15 faces reacting. Never copy another channel's mascot.
+  until 30 Dec 2026 he was in every thumbnail; not since (`channel/PACKAGING.md` section 2). Never copy another channel's mascot.
 
 ### How this fits our locked look (STYLE.md): A/B test both (Albert, 13 Dec 2026)
+**Since 30 Dec 2026 both thumbnails take the film's own realistic look: `channel/PACKAGING.md` section 2. What this section says about layout 6, the ink caricature and the Analyst is history.**
 The step-by-step process (research, words, drawing B, composing, checks, running and logging the test): `channel/PACKAGING.md`.
 Keep in both: The Analyst, Anton capitals, press red, highlighter yellow, no real photos (RULES.md R6: real people
 drawn simply in our ink style). For each of the first long videos make **two thumbnails**:
@@ -217,7 +218,7 @@ Skill: `.claude/skills/yt-video-research/SKILL.md` (runs all of this, plus title
 
 ## 9. Decisions (13 Dec 2026, Albert)
 1. **Mix:** three pillars first; markets-explained and economy news kept as small extras (section 1).
-2. **Thumbnails:** A/B test layout 6 against the drawn-scene style on the first videos (section 4).
+2. **Thumbnails:** A/B test two in the film's own look on the first videos (section 4).
 3. **Titles:** launch topics 1-10 retitled with the winning formulas, except the pilot (row 5).
 4. **New topics:** SpaceX IPO, OpenAI, Berkshire after Buffett, Apple history, GameStop added as rows 31-35.
 5. **Launch order** re-ranked by evidence, pillars first (section 6).

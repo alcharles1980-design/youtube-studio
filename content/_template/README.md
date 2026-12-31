@@ -29,7 +29,7 @@ finished video to other storage: `content/README.md`.
 - `visuals/spec.py`: the picture plan after the hook; every overlay kind is shown with its fields
 - `visuals/hook_page.py`: the hook; edit its SCENES list (seven scene types, listed in its header)
 - `visuals/background_prompts.py`: the background prompts and the maker (draws every missing one)
-- `thumbnail/make_thumbnail.py` (A, layout 6) and `thumbnail/make_thumbnail_b.py` (B, the drawn caricature)
+- `thumbnail/make_thumbnail.py` and `thumbnail/make_thumbnail_b.py`: they still draw the old look (layout 6, caricature); since 30 Dec 2026 thumbnails take the film's own look, `channel/PACKAGING.md` section 2
 - `research/data/` : every pull of our own data, each with its manifest (`pipeline/facts/facts.py`; never edit a pull)
 - a `study.md` in `research/` : only if the video carries research of our own (copy `templates/video_study.md`; question and method before the result; the result is kept with `facts.py keep`)
 - `claims.yaml` (on trial): the claims ledger, filled BEFORE the outline and kept current to the final draft; its header is the field guide

@@ -1,4 +1,4 @@
-# The benchmark videos: SpaceX v7 (style, in every aspect) and the Buffett pilot v6 (the number floor)
+# The benchmark videos: SpaceX v7 (style, in every aspect) and the Buffett pilot v6 (the numbers where stricter)
 
 Albert, 13 Dec 2026, on the pilot: "really good... make this the benchmark". 29 Dec 2026, on SpaceX v6: see the dated section at the end.
 
@@ -93,7 +93,7 @@ Which film each row is measured against (the split is ours):
 Albert, 02:42 ET: "Remember we need to follow our latest video spcx v7 style in every sense and aspect". 02:56 ET, asked whether anything in v7 should not be copied: "V7 is great".
 He named nothing to leave out. It is not a yes to upload v7.
 
-- v7 replaces v6 in the 29 Dec table above, for story, quotes, pictures, screen text, words, voice, opening and package. v6 stays as history; v7 is v6 with corrected facts and a few new pictures.
-- The style line by line: `channel/STYLE_V7.md`. Your checklist: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py find "<words>"`.
-- Compare a video: `python3 pipeline/qa/style_v7_check.py content/<folder>` (a report, not a gate; its bands are ours, awaiting Albert).
-- The pilot's table "The numbers to meet or beat" stays the floor for loudness, faults, holds and script score. Where it measures style (length, words, pace, pictures), v7 is the model.
+- v7 takes v6's place in the 29 Dec table above, for story, quotes, pictures, screen text, words, voice, opening and package. v6 stays as history; v7 is v6 with corrected facts and a few new pictures.
+- **The floor stays:** the Buffett pilot v6 for the numbers where stricter, in the table "The numbers to meet or beat". So do the rules: where v7 itself misses one, the rule stands (`channel/STYLE_V7.md`, "Where v7 does not meet our own rules").
+- The style line by line: `channel/STYLE_V7.md`. Your list: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/style.py find "<words>"`.
+- Compare a video: `python3 pipeline/qa/style_v7_check.py content/<folder>` (a report, not a gate; its own bands are PROPOSALS, NOT IN FORCE, awaiting Albert).

@@ -31,7 +31,9 @@ META = 'rules/meta.jsonl'
 EVAL = 'rules/retrieval_eval.json'
 HELDOUT = 'rules/retrieval_heldout.json'      # written by review 1, read by the builder since: no longer held out
 UNSEEN = 'rules/retrieval_unseen.json'        # written by someone who is not the builder, and not read by the builder: the only measure of new questions
-LIVE = ('enforced', 'manual')      # in force on the page: `enforced` = a check names it, `manual` = you are the only guard
+LIVE = ('checked', 'manual')      # in force on the page: `checked` = a check names it and can stop a step, or its blocking is not recorded; `manual` = no check, or one that only reports: you are the only guard
+MODES = 'pipeline/qa/check_modes.json'      # what each check does with a finding: the one source
+MODE_WORDS = {'blocks': 'blocks', 'sometimes': 'blocks in some cases', 'reports': 'reports only', 'test': 'a test of the tool or page', None: 'blocking not recorded'}
 PASS_RECALL = 0.9
 
 DOMAINS = ['infra', 'ship', 'money', 'agents', 'content', 'script', 'facts', 'audio', 'imagery', 'presentation',
@@ -283,10 +285,13 @@ class Registry:
                 new.meta = dict(new.meta, **{k: list(dict.fromkeys((new.meta.get(k) or []) + (old.meta.get(k) or [])))})
         self.enf = rules.Enforcers(root)
         self.check_files = {f.stem for pat in ('pipeline/qa/*.py', 'tests/*.py', 'scripts/*.py', 'pipeline/voice/*.py') for f in root.glob(pat)}
+        f = root / MODES; self.modes = {k: v['mode'] for k, v in json.loads(f.read_text())['checks'].items()} if f.is_file() else {}
         self.words = albert_record(root)
         self.items = [self._item(k) for k in self.order]
         blob = json.dumps([[i['id'], i['text'], i['status'], i['approved_by'], i['stages'], i['domains'], i['agents']] for i in self.items], sort_keys=True)
         self.version = hashlib.sha1(blob.encode()).hexdigest()[:10]
+
+    def mode(self, check): return 'test' if check.startswith('test_') else self.modes.get(check)
 
     def problems(self):
         """-> [str]: records that no longer match their page. Each one fails `rules.py check`."""
@@ -300,7 +305,7 @@ class Registry:
             where = f'{rel_of(us[0])}:{us[0].line}'
             if u is None:
                 out.append(f'STALE {i}: {where} changed since the record was made (or it has no line_hash). Read the line, then: python3 scripts/rules.py confirm {i} ...'); continue
-            if r.get('status') in ('active', 'enforced', 'manual') and u.out:
+            if r.get('status') in ('active', 'enforced', 'checked', 'manual') and u.out:
                 out.append(f'CONFLICT {i}: the record says {r["status"]} but the page marks it {u.out[0]} ({rel_of(u)}:{u.line}). The page wins; remove the status from the record')
             if r.get('superseded_by') and (r['superseded_by'] not in by or not r.get('evidence')):
                 out.append(f'BAD {i}: superseded_by needs an id that exists and an `evidence` field')
@@ -326,7 +331,7 @@ class Registry:
         lead = (own if own and own.kind in ('rule', 'subrule') else next((u for u in use if u.kind == 'box' and '->' in u.text), None)) or own or use[0]
         rid = key if ident else use[0].uid
         checks = list(dict.fromkeys(checks)) or ['manual']
-        if live: status = 'manual' if checks == ['manual'] else 'enforced'
+        if live: status = 'manual' if checks == ['manual'] or all(self.mode(c) == 'reports' for c in checks) else 'checked'
         else: status = 'superseded' if us[0].out[0] == 'superseded' else 'proposed'
         waits = [u for u in use if rules.awaiting(u)]
         ref = next((r for r in (approval_of(u, self.words) for u in [lead] + use if not rules.awaiting(u)) if r), None)
@@ -335,9 +340,9 @@ class Registry:
         if not proposal and live:
             m = next((m for m in (re.search(r'\bproposal:\s*([^|]+)', u.full()) for u in use) if m), None)
             proposal = m.group(1).strip() if m else None
-        return dict(id=rid, ids=[u.uid for u in us], status=status, style=use[0].kind == 'style', approved_by=approved, approval_ref=ref if approved == 'albert' else None,
+        return dict(id=rid, ids=[u.uid for u in us], status=status, style=use[0].kind == 'style', fact=use[0].kind == 'style' and use[0].text.startswith('FACT '), approved_by=approved, approval_ref=ref if approved == 'albert' else None,
                     part_awaits=bool(waits) and approved == 'albert', scope=use[0].scope, domains=union('domains'), stages=union('stages'),
-                    agents=union('agents'), agents_confirmed=any(u.record and 'agents' in u.record for u in use), checks=checks, action=action_of(lead),
+                    agents=union('agents'), modes={c: MODE_WORDS[self.mode(c)] for c in checks if c != 'manual'}, agents_confirmed=any(u.record and 'agents' in u.record for u in use), checks=checks, action=action_of(lead),
                     open_proposal=proposal, basis=next((u.record['basis'] for u in us if u.record and u.record.get('basis')), None),
                     why_out=None if live else us[0].out[1],
                     passages=[(u.head, text_of(u)) for u in use],
@@ -495,8 +500,17 @@ def shown_id(x):
     return bool(re.match(r'(?:PL|[A-Z])\d', x['id'])) and not re.match(r'(CL|DL|ST|CR|HR|KB|SV)-', x['id'])
 
 
+def held_by(x, n=3):
+    """What holds a rule, in words from check_modes.json; never a default word."""
+    if x['fact']: return 'a measured fact about SpaceX v7, not a rule'
+    m = x['modes']
+    if not m: return 'no check: you are the only guard'
+    return ', '.join(f'{c} ({m[c]})' for c in x['checks'][:n] if c in m) + ('' if x['status'] != 'manual' else ': you are the only guard')
+
+
 def line_of(x):
-    chk = ', '.join(x['checks'][:2])
+    if x['fact']: return f"- {x['action']} [fact, not a rule] ({x['id']})"
+    chk = ', '.join(c + (': reports only' if x['modes'].get(c) == 'reports only' else '') for c in x['checks'][:2])
     return f'- **{x["id"]}** {x["action"]} [{chk}]{note_of(x)}' if shown_id(x) else f'- {x["action"]} [{chk}] ({x["id"]}){note_of(x)}'
 
 
@@ -533,7 +547,7 @@ def brief_lines(reg, agent, stage, cap_lines, cap_words):
 
 
 def public(x, full=False):
-    d = {k: x[k] for k in ('id', 'status', 'approved_by', 'approval_ref', 'scope', 'domains', 'stages', 'agents', 'checks', 'action', 'source', 'open_proposal', 'basis', 'why_out')}
+    d = {k: x[k] for k in ('id', 'status', 'approved_by', 'approval_ref', 'scope', 'domains', 'stages', 'agents', 'checks', 'modes', 'action', 'source', 'open_proposal', 'basis', 'why_out')}
     if full: d['text'] = x['text']
     return d
 
@@ -650,7 +664,7 @@ def main(argv, root=ROOT):
                 dead = x['status'] not in LIVE
                 flag = f' [{x["status"].upper()}, not in force: {x["why_out"]}]' if dead else ''
                 whole = dead or x['scope'] == 'reference'      # the note that kills or limits a line sits at its end: never clip it
-                print(f"{x['id']}{flag}{note_of(x)}  {x['text'] if whole else x['action']}\n    {x['status']}; approved: {x['approved_by']} | check: {', '.join(x['checks'][:3])} | {x['source'][0]}")
+                print(f"{x['id']}{flag}{note_of(x)}  {x['text'] if whole else x['action']}\n    approved: {x['approved_by']} | check: {held_by(x)} | {x['source'][0]}")
             import style
             for e in style.find(' '.join(argv), root, k=3): print('EXAMPLE ' + style.line_of(e))
             for c in past_problems(root, ' '.join(argv)): print(f'PAST PROBLEM {c[0]} ({c[1]}): {rules.clip(c[2], 34)}\n    fix: {rules.clip(c[4], 34) if len(c) > 4 else "none written"}')
@@ -659,7 +673,7 @@ def main(argv, root=ROOT):
             x = reg.get(argv[0]) if argv else None
             if not x: print('no such id'); return 2
             if as_json: print(json.dumps(public(x, full=True), indent=1)); return 0
-            print(f"RULESET {reg.version} | {x['id']} ({x['status']}; {', '.join(x['domains'])}; stages {', '.join(x['stages']) or 'reference'}; checks {', '.join(x['checks'])})")
+            print(f"RULESET {reg.version} | {x['id']} ({'in force' if x['status'] in LIVE else x['status'] + ', not in force'}; {', '.join(x['domains'])}; stages {', '.join(x['stages']) or 'reference'}; check: {held_by(x, 99)})")
             print(f"approved: {x['approved_by']}" + (f" ({x['approval_ref']})" if x['approval_ref'] else '') + note_of(x) + (f"; out because {x['why_out']}" if x['why_out'] else ''))
             if x['basis']: print('basis: ' + x['basis'])
             if x['open_proposal']: print('open proposal, not approved: ' + x['open_proposal'])
@@ -674,7 +688,7 @@ def main(argv, root=ROOT):
                 print(f'{len(low)} rules with a low-confidence guess (pin a value: python3 scripts/rules.py confirm <id> stages=... domains=...)')
                 for x in low: print(f"{x['id']}  {'/'.join(x['low'])}  stage={','.join(x['stages'])} domain={','.join(x['domains'])}  {rules.clip(x['action'], 10)}")
                 return 0
-            print(f"RULESET {c['version']} | {c['rules']} rules in force, {c['manual']} with no enforcing check (manual). A check that names a rule is a mention, not proof.")
+            print(f"RULESET {c['version']} | {c['rules']} rules in force, {c['manual']} with no check, or only one that reports (manual). A check that names a rule is a mention, not proof that it blocks.")
             print('approval: ' + ', '.join(f'{v} {k}' for k, v in c['approval'].items()) + " (albert = a pointer to his recorded words; ours = none found)")
             for d, b in sorted(c['by_domain'].items(), key=lambda kv: -len(kv[1]['manual'])):
                 print(f"  {d:13s} {len(b['manual']):3d} of {b['rules']:3d} manual: {' '.join(b['manual'][:12])}{' ...' if len(b['manual']) > 12 else ''}")

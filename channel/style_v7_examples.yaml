@@ -52,7 +52,7 @@ examples:
 - id: bars
   kind: 'figure card: bars'
   title: Spending beside sales, two bars to scale
-  why: 'a figure is never alone: the bar beside it makes it big; each bar rises on its own words'
+  why: 'the figure does not stand alone: the bar beside it makes it big; each bar rises on its own words'
   line: v7.29
   scene: p00.3.0
   where: visuals/SCENES.yaml p00.3, picture 0; film 0:08
@@ -133,7 +133,7 @@ examples:
 - id: map-plan
   kind: map
   title: A planned chip plant in Texas
-  why: a plan is a pin on a map, never a finished building
+  why: a plan shown as a pin on a map, not as a finished building
   line: v7.45
   scene: p49.4.1
   where: visuals/SCENES.yaml p49.4, picture 1; film 13:46

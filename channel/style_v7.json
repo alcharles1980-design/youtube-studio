@@ -1,18 +1,51 @@
 {
- "note": "SpaceX v7 in numbers (channel/STYLE_V7.md), read by pipeline/qa/style_v7_check.py. Report only: not a gate. 'v7' = measured 31 Dec 2026 with the check's own --numbers; band = PASS, limit = beyond it FAIL. The bands and limits are OURS, awaiting Albert, except where RULES or his words of 28 Dec 2026 19:52 ET already set the number (a photograph up to 6 s, a building chart up to 12 s, at least 3 pictures a paragraph).",
+ "note": "SpaceX v7 in numbers (channel/STYLE_V7.md), read by pipeline/qa/style_v7_check.py. A report, not a gate. 'v7' = measured 31 Dec 2026 with the check's own --numbers. band = PASS, beyond limit = FAIL. basis RULE = an existing rule, cited; it stays in force and v7 may miss it. basis PROPOSAL = ours, NOT IN FORCE, awaiting Albert, drawn around v7.",
  "film": "content/2026-12-17-spacex-filings-story (v7, commit 42e1c909; branch video/spacex-v7-prep)",
  "measures": {
-  "minutes": {
-   "what": "Minutes of voice and pictures",
+  "film_minutes": {
+   "what": "Length of the film, minutes",
    "line": "v7.1",
-   "v7": 17.3,
-   "band": [14, 19],
-   "limit": [11, 22]
+   "v7": 17.43,
+   "basis": "RULE, channel/CONTENT_GUIDE.md section 5 (11 to 17; whose number is an open question to Albert, video-length-range)",
+   "band": [11, 17]
+  },
+  "changes_a_minute": {
+   "what": "Changes a minute on the film (after 0:45)",
+   "line": "v7.35",
+   "v7": 31.4,
+   "basis": "RULE, RULES R1, Albert 20 Dec 2026",
+   "band": [30, null],
+   "limit": [30, null]
+  },
+  "longest_still_s": {
+   "what": "Longest still stretch on the film (after 0:45), seconds",
+   "line": "v7.35",
+   "v7": 13.6,
+   "basis": "RULE, RULES R1, Albert 20 Dec 2026",
+   "band": [null, 5],
+   "limit": [null, 5]
+  },
+  "office_passages": {
+   "what": "Passages with an office or boardroom",
+   "line": "v7.27",
+   "v7": 3,
+   "basis": "RULE, imagery_targets.json r19 v5; he accepted 3 for SpaceX v7 only",
+   "band": [null, 2],
+   "limit": [null, 2]
+  },
+  "founder_quotes_without_date_and_place": {
+   "what": "Founder quote pictures without date and setting",
+   "line": "v7.43",
+   "v7": 1,
+   "basis": "RULE, STORY_STANDARD 6",
+   "band": [null, 0],
+   "limit": [null, 0]
   },
   "words": {
    "what": "Spoken words",
    "line": "v7.2",
    "v7": 2804,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [2300, 3100],
    "limit": [1800, 3500]
   },
@@ -20,6 +53,7 @@
    "what": "Words a minute, pauses included",
    "line": "v7.2",
    "v7": 162.1,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [150, 172],
    "limit": [140, 185]
   },
@@ -27,6 +61,7 @@
    "what": "Words in the hook",
    "line": "v7.3",
    "v7": 99,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [80, 130],
    "limit": [null, 170]
   },
@@ -34,6 +69,7 @@
    "what": "Chapters",
    "line": "v7.4",
    "v7": 7,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [6, 8],
    "limit": [5, 9]
   },
@@ -41,6 +77,7 @@
    "what": "Words in a chapter (middle)",
    "line": "v7.4",
    "v7": 320,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [240, 400],
    "limit": [180, 520]
   },
@@ -48,6 +85,7 @@
    "what": "Words in the longest chapter",
    "line": "v7.4",
    "v7": 443,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [null, 480],
    "limit": [null, 650]
   },
@@ -55,6 +93,7 @@
    "what": "Words in a sentence (middle)",
    "line": "v7.5",
    "v7": 14.0,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [10, 17],
    "limit": [8, 20]
   },
@@ -62,20 +101,23 @@
    "what": "Paragraphs with a spoken quote",
    "line": "v7.6",
    "v7": 12,
-   "band": [10, null],
+   "basis": "RULE, story_check.py (it counts the lead person only)",
+   "band": [6, null],
    "limit": [6, null]
   },
   "words_before_the_first_quote": {
    "what": "Words before the first quote",
    "line": "v7.6",
    "v7": 238,
+   "basis": "RULE, story_check.py",
    "band": [null, 320],
-   "limit": [null, 900]
+   "limit": [null, 320]
   },
   "sentences_with_a_figure_pct": {
    "what": "Sentences with a figure, %",
    "line": "v7.9",
    "v7": 34.0,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [20, 42],
    "limit": [null, 55]
   },
@@ -83,18 +125,21 @@
    "what": "Most figures in one sentence",
    "line": "v7.9",
    "v7": 4,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [null, 4],
    "limit": [null, 6]
   },
   "pictures": {
    "what": "Pictures",
    "line": "v7.20",
-   "v7": 267
+   "v7": 267,
+   "basis": "a count, not judged"
   },
   "pictures_a_minute": {
    "what": "Pictures a minute",
    "line": "v7.20",
    "v7": 15.4,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [13, 18],
    "limit": [10, 24]
   },
@@ -102,18 +147,21 @@
    "what": "Pictures a paragraph",
    "line": "v7.20",
    "v7": 4.3,
-   "band": [3.5, 7],
+   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
+   "band": [3, null],
    "limit": [3, null]
   },
   "scenes": {
    "what": "Scenes (headlines)",
    "line": "v7.21",
-   "v7": 123
+   "v7": 123,
+   "basis": "a count, not judged"
   },
   "scenes_a_minute": {
    "what": "Scenes (new headlines) a minute",
    "line": "v7.21",
    "v7": 7.1,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [5.5, 9],
    "limit": [4, null]
   },
@@ -121,6 +169,7 @@
    "what": "Seconds one headline stays (middle)",
    "line": "v7.21",
    "v7": 8.1,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [6, 11],
    "limit": [null, 16]
   },
@@ -128,6 +177,7 @@
    "what": "Pictures under one headline",
    "line": "v7.21",
    "v7": 2.2,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [1.5, 3],
    "limit": [null, 4.5]
   },
@@ -135,6 +185,7 @@
    "what": "Pictures used twice",
    "line": "v7.22",
    "v7": 0,
+   "basis": "RULE, RULES R18a",
    "band": [0, 0],
    "limit": [0, 0]
   },
@@ -142,6 +193,7 @@
    "what": "Pictures a minute in the first 45 s",
    "line": "v7.70",
    "v7": 20.0,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [18, 28],
    "limit": [14, null]
   },
@@ -149,6 +201,7 @@
    "what": "Full-screen graphics, % of pictures",
    "line": "v7.28",
    "v7": 22.5,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [15, 30],
    "limit": [10, 40]
   },
@@ -156,6 +209,7 @@
    "what": "Kinds of graphic",
    "line": "v7.28",
    "v7": 8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [6, null],
    "limit": [4, null]
   },
@@ -163,6 +217,7 @@
    "what": "Made pictures, %",
    "line": "v7.24",
    "v7": 71.9,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [60, 85],
    "limit": [null, 97]
   },
@@ -170,6 +225,7 @@
    "what": "Real photographs, %",
    "line": "v7.24",
    "v7": 25.1,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [10, 40],
    "limit": [1, null]
   },
@@ -177,6 +233,7 @@
    "what": "Painted portraits",
    "line": "v7.41",
    "v7": 8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [5, 10],
    "limit": [3, 14]
   },
@@ -184,6 +241,7 @@
    "what": "Pictures with no text",
    "line": "v7.50",
    "v7": 0,
+   "basis": "RULE, SCRIPT_FLAWS P30",
    "band": [0, 0],
    "limit": [0, 0]
   },
@@ -191,6 +249,7 @@
    "what": "Scenes with no headline",
    "line": "v7.51",
    "v7": 0,
+   "basis": "RULE, scene_check.py",
    "band": [0, 0],
    "limit": [0, 0]
   },
@@ -198,6 +257,7 @@
    "what": "Words on a card (middle)",
    "line": "v7.52",
    "v7": 5.0,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [3, 6],
    "limit": [2, 8]
   },
@@ -205,6 +265,7 @@
    "what": "Most words on a card",
    "line": "v7.52",
    "v7": 10,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [null, 10],
    "limit": [null, 14]
   },
@@ -212,6 +273,7 @@
    "what": "Cards a minute",
    "line": "v7.52",
    "v7": 15.4,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [13, 18],
    "limit": [10, null]
   },
@@ -219,6 +281,7 @@
    "what": "Words in a headline (middle)",
    "line": "v7.51",
    "v7": 4,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [3, 5],
    "limit": [2, 7]
   },
@@ -226,6 +289,7 @@
    "what": "Quote pictures",
    "line": "v7.43",
    "v7": 17,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [10, 30],
    "limit": [6, null]
   },
@@ -233,6 +297,7 @@
    "what": "Most words in one quote picture",
    "line": "v7.43",
    "v7": 12,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [null, 14],
    "limit": [null, 20]
   },
@@ -240,6 +305,7 @@
    "what": "Quote pictures with name, date and setting, %",
    "line": "v7.43",
    "v7": 58.8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [55, null],
    "limit": [40, null]
   },
@@ -247,6 +313,7 @@
    "what": "Scenes with a source line, %",
    "line": "v7.55",
    "v7": 97.6,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [95, null],
    "limit": [85, null]
   },
@@ -254,6 +321,7 @@
    "what": "Pictures with a shot label, %",
    "line": "v7.26",
    "v7": 100.0,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [100, null],
    "limit": [90, null]
   },
@@ -261,6 +329,7 @@
    "what": "Wide shots, %",
    "line": "v7.26",
    "v7": 41.6,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [30, 50],
    "limit": [20, 60]
   },
@@ -268,6 +337,7 @@
    "what": "Medium shots, %",
    "line": "v7.26",
    "v7": 37.8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [28, 48],
    "limit": [18, 58]
   },
@@ -275,6 +345,7 @@
    "what": "Close shots, %",
    "line": "v7.26",
    "v7": 20.6,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [13, 35],
    "limit": [8, 45]
   },
@@ -282,6 +353,7 @@
    "what": "Outside, %",
    "line": "v7.26",
    "v7": 59.2,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [45, 70],
    "limit": [30, 85]
   },
@@ -289,6 +361,7 @@
    "what": "From the air, %",
    "line": "v7.26",
    "v7": 16.9,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [8, 25],
    "limit": [3, 35]
   },
@@ -296,6 +369,7 @@
    "what": "Warm light, %",
    "line": "v7.26",
    "v7": 51.7,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [38, 65],
    "limit": [25, 75]
   },
@@ -303,13 +377,15 @@
    "what": "Silent last picture, seconds",
    "line": "v7.1",
    "v7": 8.0,
-   "band": [8, 20],
+   "basis": "RULE, scene_check.py (5 s or more)",
+   "band": [5, 20],
    "limit": [5, 20]
   },
   "plan_hold_median_s": {
    "what": "Hold of a picture (middle), seconds",
    "line": "v7.31",
    "v7": 3.5,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [3, 4.2],
    "limit": [2.5, 5]
   },
@@ -317,6 +393,7 @@
    "what": "Shortest hold, seconds",
    "line": "v7.31",
    "v7": 2.5,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [2.5, null],
    "limit": [1.5, null]
   },
@@ -324,13 +401,15 @@
    "what": "Longest hold of a photograph, seconds",
    "line": "v7.31",
    "v7": 5.9,
+   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
    "band": [null, 6],
-   "limit": [null, 8]
+   "limit": [null, 6]
   },
   "plan_graphic_hold_median_s": {
    "what": "Hold of a graphic (middle), seconds",
    "line": "v7.31",
    "v7": 4.8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [4, 7],
    "limit": [3, 9]
   },
@@ -338,13 +417,15 @@
    "what": "Longest hold of a graphic, seconds",
    "line": "v7.31",
    "v7": 10.7,
+   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
    "band": [null, 12],
-   "limit": [null, 14]
+   "limit": [null, 12]
   },
   "film_hold_median_s": {
    "what": "Hold of a picture (middle), seconds",
    "line": "v7.31",
    "v7": 3.5,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [3, 4.2],
    "limit": [2.5, 5]
   },
@@ -352,6 +433,7 @@
    "what": "Shortest hold, seconds",
    "line": "v7.31",
    "v7": 2.5,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [2.5, null],
    "limit": [2, null]
   },
@@ -359,13 +441,15 @@
    "what": "Longest hold of a photograph, seconds",
    "line": "v7.31",
    "v7": 5.9,
+   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
    "band": [null, 6],
-   "limit": [null, 8]
+   "limit": [null, 6]
   },
   "film_graphic_hold_median_s": {
    "what": "Hold of a graphic (middle), seconds",
    "line": "v7.31",
    "v7": 4.8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [4, 7],
    "limit": [3, 9]
   },
@@ -373,13 +457,15 @@
    "what": "Longest hold of a graphic, seconds",
    "line": "v7.31",
    "v7": 10.7,
+   "basis": "RULE, imagery_targets.json scene_video, Albert 28 Dec 2026",
    "band": [null, 12],
-   "limit": [null, 14]
+   "limit": [null, 12]
   },
   "hard_cuts": {
    "what": "Hard cuts after the first picture",
    "line": "v7.32",
    "v7": 2,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [null, 3],
    "limit": [null, 17]
   },
@@ -387,6 +473,7 @@
    "what": "Cross-dissolves, % of joins",
    "line": "v7.32",
    "v7": 55.8,
+   "basis": "PROPOSAL, NOT IN FORCE, awaiting Albert",
    "band": [45, 75],
    "limit": [30, null]
   },
@@ -394,20 +481,23 @@
    "what": "Words on thumbnail A",
    "line": "v7.82",
    "v7": 3,
+   "basis": "RULE, PACKAGING section 2",
    "band": [2, 4],
-   "limit": [2, 5]
+   "limit": [2, 4]
   },
   "thumbnail_b_words": {
    "what": "Words on thumbnail B",
    "line": "v7.82",
    "v7": 3,
+   "basis": "RULE, PACKAGING section 2",
    "band": [2, 4],
-   "limit": [2, 5]
+   "limit": [2, 4]
   },
   "title_characters": {
    "what": "Characters in title A",
    "line": "v7.84",
    "v7": 30,
+   "basis": "RULE, PACKAGING (about 60 show in search; 100 at most)",
    "band": [null, 60],
    "limit": [null, 100]
   },
@@ -415,6 +505,7 @@
    "what": "Characters in title B",
    "line": "v7.84",
    "v7": 39,
+   "basis": "RULE, PACKAGING (about 60 show in search; 100 at most)",
    "band": [null, 60],
    "limit": [null, 100]
   }

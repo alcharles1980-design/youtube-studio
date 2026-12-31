@@ -40,6 +40,7 @@ Lint every title with `.claude/skills/yt-package/title.py`; never copy a competi
 - B (drawn scene): the person drawn (R6 ink style) with one big emotion (tears, panic, a smug grin before the fall),
   a red crashing line or arrow, money symbols (a money bag, "$0", a burning stack), 2-4 Anton words
   ("50-0 -> $0", "IT WAS FAKE", "WHO KNEW?"), dark background, the Analyst small in a corner looking shocked.
+- (Since 30 Dec 2026 both take the film's own look, `channel/PACKAGING.md` section 2; the next line and the Analyst are history.)
 - A (layout 6): lead-in line plus key word on the yellow bar, the Analyst with face 13 shocked or 14 terrified.
 
 ## Hook options (first 20 s; example wording, every fact checked before use)
