@@ -3,19 +3,17 @@ he accepted it, and the voice guard still asked for a viewer test that review.py
 import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'pipeline/qa'), str(ROOT / 'scripts')]
-import contract_check as cc, engine, his_word, versions
-KEEP = versions.round_check, versions.review_status, versions.tool_saved, his_word.yes_for
+import contract_check as cc, versions
+KEEP = versions.round_check, versions.review_status, versions.tool_saved
 NAME = pathlib.Path('2026-12-29_value_review_draft9.md')
 
 def run(rounds, accepted, day='2026-12-30', state='stale', verdict=True, decided=True):
     versions.round_check = lambda v, kind, **k: {'rounds': rounds, 'limit': 7, 'ok': accepted or rounds < 7, 'accepted': accepted, 'word': (day, '1. Yes') if accepted else None, 'decided': decided}
     versions.review_status = lambda v, key='fact_review': {'file': NAME, 'state': state, 'stamp': 'aa', 'now': 'bb', 'verdict': verdict, 'verdict_note': 'test', 'note': ''}
     versions.tool_saved = lambda *a: (True, '')
-    # which box and when is judged on real files in test_his_word.py; here: a word older than the report covers nothing
-    his_word.yes_for = lambda v, box, paths: (day, '1. Yes') if accepted and day >= NAME.name[:10] else None
     out = []
     try: cc.check_cold_viewer(pathlib.Path('.'), lambda l, m: out.append((l, m)), 'voice')
-    finally: versions.round_check, versions.review_status, versions.tool_saved, his_word.yes_for = KEEP
+    finally: versions.round_check, versions.review_status, versions.tool_saved = KEEP
     return [l for l, m in out if m.startswith('VALUE_REVIEW')]
 
 def test_his_yes_counts_at_exactly_the_limit():

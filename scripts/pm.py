@@ -215,7 +215,7 @@ def gather(today=None, fetch=False, run=git):
     for v in snap['videos']:
         try: _, bx = engine.parse_status(ROOT / 'content' / v['folder'] / 'status.md')
         except (OSError, UnicodeDecodeError): unreadable.append(v['folder']); continue
-        boxes[v['folder']] = [dict(state=b['state'], text=b['text'], recorded=bool(b['state'] == 'done' and engine.albert_word(b['text'], v['folder']) and not engine.went_ahead_only(v['folder'], b['text']))) for b in bx]
+        boxes[v['folder']] = [dict(state=b['state'], text=b['text'], recorded=bool(b['state'] == 'done' and engine.albert_word(b['text'], v['folder']))) for b in bx]
     items = engine.brake_items(snap, today)[0]
     brakes = [dict(level=i['level'], code=i['code'], message=i['message'], ask=engine.listed_ask(i, asks_all), listed=bool(engine.listed_ask(i, asks_all))) for i in items]
     openr, over, _ = evals.inbox_state(today)
