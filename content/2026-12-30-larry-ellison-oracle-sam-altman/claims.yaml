@@ -248,7 +248,7 @@ claims:
   fact: 'His first wife left: he "lacked ambition".'
   says:
   - She told me I lacked ambition
-  - divorced him
+  - His wife divorced him
   used_in:
   - script
   as_of: '2016-05-13'
@@ -712,7 +712,7 @@ claims:
 - id: c45
   fact: Growth he compares to a hurricane.
   says:
-  - running a company with thousands of people
+  - Ellison remembered running a company with thousands of people
   - growing so fast that it was impossible for anyone to control
   - It was like sailing in a hurricane
   used_in:
@@ -1894,7 +1894,7 @@ claims:
   - In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years
   - made the agreement behind the 300 billion
   - OpenAI made public how big July's agreement was, more than 300 billion dollars
-  - while OpenAI's figure covers five
+  - while the partnership OpenAI announced covers five
   - The 300 billion is announced
   used_in:
   - script
@@ -1910,7 +1910,7 @@ claims:
   stale_after: '2027-01-30'
   counterparty: OpenAI
   counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
-  note: 'THE TITLE''S NUMBER. It is OpenAI''s own statement, not a filing. Always "OpenAI said in September 2025". It is the stated size of a partnership: NOT a sum OpenAI promised, owes or pays, and never "handed" to anyone (round 1, fact finding 3; every such says withdrawn 31 Dec 2026). Terms are not public. The agreement itself is of July 2025 (same page). Watch for a public S-1.'
+  note: 'THE TITLE''S NUMBER. It is OpenAI''s own statement, not a filing. Always "OpenAI said in September 2025". It is the stated size of a partnership: NOT a sum OpenAI promised, owes or pays, and never "handed" to anyone (round 1, fact finding 3; every such says withdrawn 31 Dec 2026, checked again on draft 5: none left). Terms are not public. The agreement itself is of July 2025 (same page). Watch for a public S-1.'
 - id: c122
   fact: Oracle's 10-Q of 15 December 2026 never uses the word OpenAI. It says "certain significant cloud contracts".
   says:
@@ -1927,13 +1927,14 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
-  note: 'Searched in full, 30 Dec 2026: 0 hits for OpenAI in this 10-Q, the 10-Q of 11 Sep 2026, the 10-K of 22 Jun 2026, the proxy and the December results release. Never say a filing shows the 300 billion.'
+  note: 'Searched in full, 30 Dec 2026: 0 hits for OpenAI in this 10-Q, the 10-Q of 11 Sep 2026, the 10-K of 22 Jun 2026, the proxy and the December results release. Never say a filing shows the 300 billion. "The terms aren''t public" (line 11) rests on this search, on c121 (a size and a length only) and on c128 (OpenAI''s S-1 is confidential). Press reports of terms exist (TechCrunch, 10 Sep 2025, citing the Wall Street Journal): reported, not published by either company.'
   counterparty: 'not a deal: a search of a filing for a name, reviewed by source-researcher, 2026-12-31'
 - id: c123
   fact: Oracle itself does name OpenAI as a customer, in a release of 1 February 2026.
   says:
   - This time, OpenAI is the customer
-  - OpenAI is the customer that pays to use them
+  - OpenAI, which Sam Altman runs, is the customer that pays to use them
+  - The terms aren't public, so we can't say who pays how much, or when
   used_in:
   - script
   as_of: '2026-02-01'
@@ -1945,7 +1946,7 @@ claims:
   saved: research/sources/oracle-2026-02-01-financing-plan-excerpt.txt
   counterparty: OpenAI
   counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
-  note: The best primary bridge between Oracle's own words and the name OpenAI.
+  note: 'The best primary bridge between Oracle''s own words and the name OpenAI. "Pays" = contracted demand from a customer; no sum and no dates. The same sentence says Oracle is raising money "in order to build additional capacity" for it. It does not tie OpenAI''s contract to the 300 billion. "The terms aren''t public" is held here because the script''s Sources names this row for it; its proof is c122 (the filings searched), c121 (a size and a length only) and c128 (a confidential S-1).'
 - id: c124
   fact: Asked about OpenAI on 14 December 2026, Oracle's finance chief said they are confident, and that it is in the audited orders.
   says:
@@ -2071,7 +2072,7 @@ claims:
 - id: c132
   fact: OUR SUM. Spread evenly, the stated partnership is about three times a year what OpenAI itself was selling, by its own pace at the end of 2025.
   says:
-  - about three times what it was selling itself
+  - about a third of our figure
   used_in:
   - script
   value: 3.0
@@ -3621,7 +3622,7 @@ claims:
   quote: Q1 Remaining Performance Obligations $455 billion, up 359% in both USD and constant currency
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2025-09-09-8k-results-excerpt.txt
-  note: 'Announced 9 September 2025, two weeks before OpenAI stated the size of the partnership. Three customers, not named: no link to OpenAI may be stated.'
+  note: 'Announced 9 September 2025, two weeks before OpenAI stated the size of the partnership. The release names no customer for the jump, but on the call the same day the chief executive named OpenAI among the signed customers (c293). Never say "it did not name the customers". How much of the jump is OpenAI is not stated.'
 - id: c236
   fact: Three customers signed four of those contracts.
   says: []
@@ -3636,7 +3637,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2025-09-09-8k-results-excerpt.txt
   recording_check: 'WRITTEN STATEMENT in a company release: never spoken aloud, so nothing to hear'
-  note: Then chief executive. No names given.
+  note: 'Then chief executive. No names given IN THE RELEASE (read in full 31 Dec 2026). REFUSED for draft 5: "It didn''t name the customers behind the jump": on that day''s call she named OpenAI and others (c293).'
 - id: c237
   fact: 'His words on that call: running out of capacity.'
   says: []
@@ -4008,7 +4009,7 @@ claims:
 - id: c262
   fact: Oracle expects free cash flow to turn positive in the second half of its year to 31 May 2028 (c193 without its value).
   says:
-  - Oracle expects more cash to come in than go out in the second half of its year to May 2028
+  - Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes
   used_in:
   - script
   as_of: '2026-12-14'
@@ -4197,7 +4198,7 @@ claims:
 - id: c275
   fact: In 1990 the managers were still the people who had built Oracle with him when it was small, and it had outgrown them (his words).
   says:
-  - In 1990, the managers were still the people who had built Oracle with him when it was small, and it had outgrown them
+  - The managers were still the people who had built Oracle with him when it was small, and it had outgrown them
   used_in:
   - script
   as_of: '1997-05-22'
@@ -4366,9 +4367,10 @@ claims:
 # ===== 21. ROWS FROM SCRIPT DRAFT 4 (31 Dec 2026): c286 to c289 asked for by the scriptwriter; c290 and c291 found while checking them =====
 - id: c286
   fact: OUR SUM, a size only. In the six months to 30 November 2026, Oracle's buildings and equipment took 29.8 billion dollars more cash than its business brought in.
-  says: []
+  says:
+  - In those six months, the building took 29.8 billion dollars more cash than the business brought in
   used_in:
-  - outline
+  - script
   value: 29814000000
   unit: USD
   as_of: '2026-11-30'
@@ -4449,3 +4451,36 @@ claims:
   saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
   recording_check: 'NOT CHECKED word for word against the recording: published transcript only. Tell it, do not voice it as a quotation'
   note: Supports "In 1990, Ellison realised he'd have to change the people running it". Never "in 1990 he fired them".
+- id: c292
+  fact: In the partnership with OpenAI, Oracle is the one developing the new sites (OpenAI's statement).
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-23'
+  source: OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites", 23 Sep 2025
+  url: https://openai.com/index/five-new-stargate-sites/
+  kind: primary
+  quote: The new Stargate sites being developed by Oracle will join the flagship Stargate campus in Abilene, Texas, which is already up and running on Oracle Cloud Infrastructure (OCI) and continues to progress rapidly.
+  retrieved: '2026-12-31'
+  saved: research/sources/openai-2025-09-23-five-new-stargate-sites-excerpt.txt
+  stale_after: '2027-01-30'
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: 'SUPPORTS LINE 11: "In that partnership, Ellison''s side is to build. Oracle builds the data centres". Give it those says when the script''s Sources section names c292 (handoff 11). "Builds" is our plain word for "developed by". Oracle does not do it alone: the page''s update of 22 October 2025 says the Wisconsin site is developed by Oracle "in partnership with Vantage", and Oracle rents many of its data centres (its 10-Q, 263 billion dollars of leases). Never say Oracle owns them. The page also names Sam Altman "CEO of OpenAI".'
+- id: c293
+  fact: On 9 September 2025, on its results call, Oracle's chief executive named OpenAI first among customers it had signed significant cloud contracts with.
+  says: []
+  used_in:
+  - outline
+  as_of: '2025-09-09'
+  source: Oracle Corporation, Q1 FY2026 earnings call, 9 Sep 2025, transcript carried by Stock Analysis (not Oracle's own copy)
+  url: https://stockanalysis.com/stocks/orcl/transcripts/355250-q1-2026/
+  kind: secondary
+  quote: We have signed significant cloud contracts with the who's who of AI, including OpenAI, xAI, Meta, NVIDIA, AMD, and many others.
+  speaker: Safra Catz
+  retrieved: '2026-12-31'
+  saved: research/sources/stockanalysis-2025-09-09-oracle-q1-fy2026-call-excerpt.txt
+  recording_check: 'NOT CONFIRMED against a recording: third-party transcript only. Tell it, do not voice it as a quotation'
+  counterparty: OpenAI
+  counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
+  note: 'Said just before she gave the 455 billion of signed orders. It contradicts "It didn''t name the customers behind the jump" (draft 5, line 50). It gives no sum for OpenAI. Supports: "On a call that day, its chief executive named OpenAI among the customers it had signed, but not how much of the jump was OpenAI''s."'

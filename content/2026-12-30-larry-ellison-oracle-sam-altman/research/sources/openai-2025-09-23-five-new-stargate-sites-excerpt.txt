@@ -3,3 +3,10 @@ URL: https://openai.com/index/five-new-stargate-sites/
 Retrieved: 2026-12-30. Excerpt: only the passages the ledger uses.
 ----
 In July, OpenAI and Oracle entered an agreement to develop up to 4.5 gigawatts of additional Stargate capacity. This represents a partnership that exceeds $300 billion between the two companies over the next five years. The three new sites—located in Shackelford County, Texas; Doña Ana County, New Mexico; and a site in the Midwest, which we expect to announce soon; combined with an additional potential expansion of 600 megawatts near the flagship Stargate site in Abilene, Texas—can deliver over 5.5 gigawatts of capacity. Together, these sites are expected to create over 25,000 onsite jobs, and tens of thousands of additional jobs across the U.S. We remain in the process of evaluating additional sites.
+[...]
+The new Stargate sites being developed by Oracle will join the flagship Stargate campus in Abilene, Texas, which is already up and running on Oracle Cloud Infrastructure (OCI) and continues to progress rapidly. Oracle began delivering the first NVIDIA GB200 racks in June. We have already started early training and inference workloads, using this new capacity to advance OpenAI’s next-generation research.
+[...]
+Update on October 22, 2025: The Midwest site mentioned in this blog post will be located in Wisconsin and be developed by Oracle in partnership with Vantage ⁠ (opens in a new window) .
+[...]
+“AI can only fulfill its promise if we build the compute to power it. That compute is the key to ensuring everyone can benefit from AI and to unlocking future breakthroughs. We’re already making historic progress toward that goal through Stargate and moving quickly not just to meet its initial commitment, but to lay the foundation for what comes next.”— Sam Altman, CEO of OpenAI .
+(Last three passages added 31 Dec 2026 from the same page.)

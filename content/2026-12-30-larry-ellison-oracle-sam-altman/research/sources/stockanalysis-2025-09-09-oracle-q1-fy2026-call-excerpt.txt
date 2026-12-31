@@ -1,0 +1,6 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Q1 FY2026 earnings call, 9 Sep 2025, transcript carried by Stock Analysis (third party)
+URL: https://stockanalysis.com/stocks/orcl/transcripts/355250-q1-2026/
+Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses.
+----
+Safra Catz, CEO, Oracle Corporation:
+We have signed significant cloud contracts with the who's who of AI, including OpenAI, xAI, Meta, NVIDIA, AMD, and many others. At the end of Q1, remaining performance obligations, or RPOs, now top $455 billion.
