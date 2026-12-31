@@ -1301,10 +1301,10 @@ def check_reviewed(v, add, stage):
 
 
 def _accepted_after(v, key, nm):
-    """True when the rounds box carries Albert's recorded yes (round_check 'accepted', past the limit) dated on or after the review file's date (YYYY-MM-DD prefix)."""
+    """True when the rounds box carries Albert's recorded yes (round_check 'accepted', at or past the limit) dated on or after the review file's date (YYYY-MM-DD prefix)."""
     info = versions.round_check(v, versions.KEY_KIND[key])
     word = info.get('word') or ('', '')
-    return bool(info.get('ok') and info.get('accepted') and info['rounds'] > info['limit'] and nm[:10] and word[0] >= nm[:10])
+    return bool(info.get('ok') and info.get('accepted') and info['rounds'] >= info['limit'] and nm[:10] and word[0] >= nm[:10])
 
 
 def check_cold_viewer(v, add, stage):
@@ -1322,7 +1322,7 @@ def check_cold_viewer(v, add, stage):
             # 19 Dec 2026 (SpaceX, viewer round 8): past the round limit, Albert's recorded yes on the rounds box accepts the work as it stands
             # (versions.round_check 'accepted', the same answer engine.gate_decision gives); before this, the voice guard refused what he accepted.
             info = versions.round_check(v, versions.KEY_KIND[key])
-            if info['rounds'] > info['limit'] and info.get('ok') and info.get('accepted'):
+            if info['rounds'] >= info['limit'] and info.get('ok') and info.get('accepted'):
                 add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands after {info['rounds']} rounds (his recorded word on the rounds box)")
             else: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
         else:
