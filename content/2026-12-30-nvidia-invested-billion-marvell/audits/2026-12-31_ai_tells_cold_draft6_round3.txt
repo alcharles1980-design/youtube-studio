@@ -1,0 +1,104 @@
+sentences 173, words 2850, mean 16.5, sd 7.5, short(<=5) 7, long(>=25) 29
+questions: 6
+
+PHRASE HITS
+
+TRIPLETS
+    started Marvell with his wife, Weili Dai, and his brother Pantas.
+    founders who ran the company, Sehat Sutardja and Weili Dai.
+   Amazon, Microsoft and Meta run.
+    the whole company was worth, with its debts added and its cash taken off.
+    that attach to the TPU system, such as storage and memory controllers.
+   and three customers, Google and Amazon among them,
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   The company he took over began a long way from any data centre, at a kitchen table. | Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair technician. | In February 1995, he started Marv
+   So why would Nvidia want a part of it? | One part of Murphy's bet pointed straight at Nvidia's own customers. | It goes back, he says, to 2017 or 2018.
+   Broadcom says it has a long-term agreement to develop and supply future versions of that. | Marvell's are chips that attach to the TPU system, such as storage and memory controllers. | Marvell calls it an "expanded partn
+   So the more Google orders, the bigger the piece of Marvell that Murphy has to offer. | Amazon got a right like this in 2024, and later so did a customer Marvell doesn't name. | Murphy, meanwhile, was already in talks tha
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] You might guess that means AI chips, but Murphy told that same audience that in the data centre business, "the vast majority of our revenue actually comes from 
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] "The market reacted fairly negatively to the deal", the analyst told him.
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['report']: About five weeks before that deal, Nvidia's own annual repor...
+  ['university']: A jury had found against it about three years earlier, in a ...
+  ['committee']: Two weeks later, Marvell said a committee of its board had f...
+  ['maxim']: When Marvell announced Matt Murphy as its next chief executi...
+  ['barbie']: "Marvell was designed into the first Wi-Fi-connected Barbie ...
+  ['centres']: What he wanted to sell instead was chips for the big data ce...
+  ['started']: But by his count, data centres brought in less than 10 perce...
+  ['inphi']: The next year Marvell sold its Wi-Fi business, and in Octobe...
+  ['bought']: In each of the last two of those years, writing down the val...
+  ['profit']: In the year to January 2026, Marvell made a net profit of ab...
+  ['build']: He and a colleague had concluded that AI was coming, and tha...
+  ["can't"]: It isn't a loan, because Nvidia can't ask for the money back...
+  ['parts']: Marvell brings custom chips and networking, Nvidia brings ot...
+  ['something']: "Just buy something from us." He wasn't explaining the inves...
+  ['agreement']: In July 2026, the two made a commercial agreement for custom...
+  ['bigger', 'piece']: So the more Google orders, the bigger the piece of Marvell t...
+  ['analyst']: A month after agreeing the deal, Murphy sat on a stage facin...
+  ['market']: "The market reacted fairly negatively to the deal", the anal...
+  ['ordinary']: If the deal closes, and if both stakes are turned into ordin...
+  ['forecast']: Marvell had just had a record quarter for sales, and he'd ra...
+  ['report']: Marvell's own report from that day shows how few names do th...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.45  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 27  [ear rule: one breath; keep few]
+  distinct first words: 0.36  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 0  [flag: split it, or give the listener a rest]
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+  a quarter -> a year: Marvell had just had a record quarter for sales, and he'd raised his f | That would be more than two and a half times what it sold in its last full year.
+  a year -> a quarter: That would be more than two and a half times what it sold in its last  | In that same record quarter, one unnamed customer made up 22 percent of its sales, and one
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+  2 billion: So on that reading, Nvidia had just put 2 billion dollars into a compa | For its 2 billion dollars, Nvidia got preferred shares, a special kind
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So why did Nvidia put 2 billion dollars into a competitor? | Huang's own answer is that the partnership expands Nvidia's ecosystem,
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  1 of 44 multi-sentence paragraphs (2%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  1 (0.4 per 1k words): , writing
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+  [\bin many ways\b] On 2 June 2026, on a stage in Taipei, he said that in many ways, "we are the Switzerland of the industry, and we work with everybody." But h
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  billion dollars in cash; sold in its last; in its last full; its last full year; so why would nvidia; no reason for the; reason for the cash; we work with everybody; sold about billion dollars'; about billion dollars' worth; in the data centre; to keep that bet; keep that bet going; the year to january; year to january marvell
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year.
+   … Out of every 100 dollars of that, 84 came from data centres, the huge halls of computers behind the internet and AI.
+   … So on that reading, Nvidia had just put 2 billion dollars into a company that helps Nvidia's customers buy less from Nvidia.
+   … To fill the whole card, Google would have to buy 120 billion dollars' worth, more than 14 times everything Marvell sold in the year to January 2026.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)

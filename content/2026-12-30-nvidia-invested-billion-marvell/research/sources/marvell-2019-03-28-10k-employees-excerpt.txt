@@ -1,0 +1,10 @@
+SOURCE: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (selected financial data table: its column heads, two rows; [...] marks a gap)
+
+February 2, 2019 (1) February 3, 2018 (2) January 28, 2017 (3) January 30, 2016 (4) January 31, 2015 (in thousands, except per share amounts and number of employees)
+[...]
+Net revenue $ 2,865,791 $ 2,409,170 $ 2,300,992 $ 2,602,497 $ 3,585,226
+[...]
+Number of employees 5,275 3,749 4,617 5,437 7,163
