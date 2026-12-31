@@ -1,0 +1,8 @@
+SOURCE: Credo, IPO prospectus (424B4), filed 27 Jan 2022, accession 0001628280-22-001369
+URL: https://www.sec.gov/Archives/edgar/data/1807794/000162828022001369/credotechnologygroup424b4.htm
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+Pursuant to our amended and restated right of first refusal and co-sale agreement, we and certain holders of our securities have a right to purchase ordinary shares proposed to be sold to other parties by our founders, William Brennan, Chi Fung Cheng, Yat Tung Lam and Runsheng He, each of whom is a member of our board of directors, subject to certain exceptions.
+[...]
+if the lock-up party is William Brennan, Chi Fung Cheng, Yat Tung Lam or Runsheng He (each, a founder), the restricted period will end with respect to 10% of our equity securities held by such 157 person as of the date of this prospectus

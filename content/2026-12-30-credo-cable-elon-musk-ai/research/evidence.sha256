@@ -1,5 +1,6 @@
 # sha256 of the saved evidence files (pipeline/qa/evidence_check.py --stamp)
 245a3d4793619b96b4a939d34bcc2cd64684753e7ab32f0aff7146cbe3cc4f7f  research/sources/broadcom-2026-03-04-q1-call-transcript-excerpt.txt
+ba957180b98cb95cb3a36c5b9ed45608fa28bf105f7e293532dca77c3324daa9  research/sources/credo-2022-01-27-424b4-founders-excerpt.txt
 3c682b5a658c6a64e8647a38af01283da7ea1a3724ec880c8f47036190772f6e  research/sources/credo-2022-01-27-424b4-ipo-excerpt.txt
 3b6230e428f128e6599356d28342c3849d923c38350ce672dff88b38605e1a57  research/sources/credo-2022-11-30-release-q2fy23-brennan.txt
 41575019d7e3a1d7d10805e967cfeaa0031b987e8088c78963debd923950395e  research/sources/credo-2023-02-14-8k-forecast-cut.txt

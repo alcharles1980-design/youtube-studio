@@ -1,5 +1,5 @@
 # Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
-# Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Customer, 50% of Credo: Elon Musk's AI". Told through Bill Brennan (chief executive, not a founder).
+# Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Customer, 50% of Credo: Elon Musk's AI". Told through Bill Brennan (chief executive since December 2013; the IPO prospectus counts him among its founders, c260).
 # Says applied from script draft 5 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10 and 13.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 #
@@ -481,7 +481,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
   stale_after: '2027-03-01'
-  note: 'Columns: quarter 2026, quarter 2025, six months 2026, six months 2025. End-customer table AND contract-party table give the same A line. NOT NAMED.'
+  note: 'Columns: quarter 2026, quarter 2025, six months 2026, six months 2025. End-customer table AND contract-party table give the same A line. NOT NAMED. "Half" stands: 51 percent, so "about half" or "just over half".'
 - id: c27
   fact: 'The same line, a year earlier: 16%.'
   says: []
@@ -767,7 +767,7 @@ claims:
   calc: c26 / 100 * c37
   source: Our own sum, from the rows in calc
   stale_after: '2027-03-01'
-  note: 'The 51% is rounded in the filing: true figure between about 273 and 278 million. Say "about 275 million".'
+  note: 'The 51% is rounded in the filing: true figure between about 273 and 278 million. Say "about 275 million dollars'' worth". It is a share of ALL Credo''s sales, which the filing does not limit to goods: avoid "gear" or "equipment". Half: 51 percent, so "about half" or "just over half" (c26). Period: 2 August to 31 October 2026.'
 - id: c46
   fact: 'OUR SUM: that is more than ALL of Credo''s sales in the same quarter a year before (1.03 times).'
   says:
@@ -1241,7 +1241,7 @@ claims:
 - id: c79
   fact: Credo was founded in 2008.
   says:
-  - Two engineers from the chip company Marvell had founded Credo in 2008
+  - had founded Credo in 2008
   used_in:
   - script
   as_of: '2026-06-15'
@@ -1251,11 +1251,10 @@ claims:
   quote: Founded in 2008, Credo has an international footprint with offices in North America and Asia.
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  note: 'The filing gives the year only, not who or how many. Who: c260.'
 - id: c80
   fact: 'Founder Job Lam, before: Marvell from 1997 to August 2008.'
-  says:
-  - Two engineers from the chip company Marvell had founded Credo in 2008
-  - Marvell, where he and both of Credo's founders once worked, launched its own line on 8 December 2026
+  says: []
   used_in:
   - script
   as_of: '2026-08-25'
@@ -1266,11 +1265,10 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
   happened_on: 2008-08
+  note: 'Names him as a founder, gives no count. See c260: do not say "two founders" or "both founders".'
 - id: c81
   fact: 'Founder Lawrence Cheng, before: Marvell until August 2008.'
-  says:
-  - Two engineers from the chip company Marvell had founded Credo in 2008
-  - Marvell, where he and both of Credo's founders once worked, launched its own line on 8 December 2026
+  says: []
   used_in:
   - script
   as_of: '2026-08-25'
@@ -1281,6 +1279,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
   happened_on: 2008-08
+  note: 'Names him as a co-founder, gives no count. See c260.'
 - id: c82
   fact: 'Lam ran it first: chief executive from August 2008 to November 2013.'
   says: []
@@ -1296,7 +1295,7 @@ claims:
 - id: c83
   fact: Bill Brennan took over in December 2013.
   says:
-  - Brennan isn't one of them, but he'd spent 11 years at Marvell too, and he took over in December 2013
+  - he took over in December 2013
   used_in:
   - script
   as_of: '2026-08-25'
@@ -1311,8 +1310,7 @@ claims:
 - id: c84
   fact: 'He too came from Marvell: May 2000 to August 2011.'
   says:
-  - Brennan isn't one of them, but he'd spent 11 years at Marvell too, and he took over in December 2013
-  - Marvell, where he and both of Credo's founders once worked, launched its own line on 8 December 2026
+  - he'd spent 11 years at Marvell too
   used_in:
   - script
   as_of: '2026-08-25'
@@ -1322,6 +1320,7 @@ claims:
   quote: Mr. Brennan also served as Vice President in the storage business unit of Marvell, which develops and produces semiconductors and related technology, from May 2000 to August 2011.
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-08-25-proxy-excerpt.txt
+  note: 'CORRECTED 31 Dec 2026: this row does not show that Brennan "isn''t a founder"; the IPO prospectus counts him as one (c260). Say he came later: chief executive since December 2013 (c83).'
 - id: c85
   fact: Between the two he worked at a maker of body sensors.
   says: []
@@ -1875,12 +1874,12 @@ claims:
   source: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
   url: https://stockanalysis.com/stocks/crdo/transcripts/742355-q2-2027/
   kind: secondary
-  quote: I will say that architectures can change, and connections can become longer
+  quote: I will say that architectures can change, and connections can become longer, and that is why I am so bullish about the portfolio that we have assembled
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-12-01-call-transcripts-excerpt.txt
   speaker: Bill Brennan
   recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). THREE separate third-party transcripts agree on the words (StockAnalysis, Yahoo Finance/Motley Fool, TalkMarkets; all three in the saved file). No transcript is filed with the SEC.
-  note: 'The honest admission. Asked by Quinn Bolton of Needham whether customers might move to light: the question is c257.'
+  note: 'The honest admission, and his own reason for liking the whole range. Asked by Quinn Bolton of Needham whether customers might move to light: the question is c257. The words after "longer" are in all three transcripts (31 Dec 2026: the other two saved in research/sources/credo-2026-12-01-call-why-bullish-two-transcripts.txt; they print "that''s why I''m so bullish about the portfolio that we''ve assembled"). He goes on: "as it relates to scale-out in particular". He does not mention the DustPhotonics purchase here.'
 - id: c122
   fact: 'Brennan: cables grow, light grows faster.'
   says:
@@ -1947,7 +1946,7 @@ claims:
 - id: c126
   fact: '8 December 2026: Marvell launches its own cables.'
   says:
-  - Marvell, where he and both of Credo's founders once worked, launched its own line on 8 December 2026
+  - launched its own line on 8 December 2026
   used_in:
   - script
   as_of: '2026-12-08'
@@ -2539,7 +2538,7 @@ claims:
   happened_on: '2026-12-17'
   note: 'The filing: "not due to any disagreement with the Company".'
 - id: c165
-  fact: The other founder is still technology chief.
+  fact: Lawrence Cheng, one of the founders, is still technology chief.
   says: []
   used_in:
   - outline
@@ -3644,8 +3643,7 @@ claims:
   note: 'THE SCRIPT MAY NOT SAY that no Credo paper explains the drops: this one does. Plain words: heat, damage or static while fitting, faulty parts, software. It is about links of light in general, not xAI''s site. Our first excerpt of this page left the passage out.'
 - id: c241
   fact: 'A LATER WORD ON THE NEXT SPEED: in December 2026 he spoke of 7 or 6 metres, not 5.'
-  says:
-  - By December 2026 his figure for that next speed was about six
+  says: []
   used_in:
   - script
   as_of: '2026-12-09'
@@ -3657,7 +3655,7 @@ claims:
   saved: research/sources/credo-2026-12-09-barclays-reach-excerpt.txt
   speaker: Bill Brennan
   recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
-  note: 'FAIRNESS: 1.6T is the next speed, the one he put at "probably" five metres in September 2025 (c75). The five may not stand alone. Still shorter than, or the same as, today: not longer. The words can also be read as 7 metres today and 6 at 1.6T: safest is "about six".'
+  note: 'CORRECTED 31 Dec 2026: our earlier note ("safest is about six") was wrong; he gave two figures, and one may not be dropped. 1.6T is the next speed, the one he put at "probably" five metres in September 2025 (c75), so the five may not stand alone. CONTEXT: he was saying that the light products let Credo go BEYOND copper''s reach. The words can be read as seven or six at 1.6T, or as seven today and six at 1.6T; in both, neither figure is further than today. Say both figures: "seven metres or six".'
 - id: c242
   fact: The 63% customer in Credo's own fiscal 2025 report, where it is called Customer E; the year before, 20%.
   says:
@@ -3898,3 +3896,49 @@ claims:
   speaker: Quinn Bolton
   recording_check: NOT CONFIRMED against the recording (the company replay, events.q4inc.com/attendee/413791327, asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). One third-party transcript read for this passage. No transcript is filed with the SEC.
   note: He asked about links that "could extend beyond 5 to 7 m". The passage the fact review of draft 4 found missing from our saved copy.
+- id: c258
+  fact: 13 April 2026, in writing, what he says the platform he is building with DustPhotonics is for.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-04-13'
+  source: 'Credo, press release "Credo Agrees to Acquire DustPhotonics, Accelerating Expansion into Silicon Photonics and Next Generation Optical Connectivity", 13 Apr 2026'
+  url: https://investors.credosemi.com/news-events/news/news-details/2026/Credo-Agrees-to-Acquire-DustPhotonics-Accelerating-Expansion-into-Silicon-Photonics-and-Next-Generation-Optical-Connectivity/default.aspx
+  kind: primary
+  quote: 'allowing us to solve for the two constraints that matter most at scale: reliability and power efficiency'
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2026-04-13-release-dustphotonics-brennan.txt
+  speaker: Bill Brennan
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  counterparty: closed 2026-05-28
+  note: 'Runs straight on from the quote of c206: it is the copper-to-optical PLATFORM that solves the two constraints. So say what he wrote the purchase was building towards, not "the reason he bought it". The filing gives the purpose in its own words (saved with c142): "primarily intended to position the Company with a vertically integrated connectivity stack ... addressing both electrical and optical interconnects".'
+- id: c259
+  fact: 4 June 2026, before the change, some customers had links longer than seven metres; he names xAI in the next sentence.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-06-04'
+  source: 'BofA Global Technology Conference, 4 Jun 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party''s transcript, not filed by the company)'
+  url: https://stockanalysis.com/stocks/crdo/transcripts/677346-bank-of-america-2026-global-technology-conference/
+  kind: secondary
+  quote: we had customers that were converting their rack architecture or a row architecture from connections that were longer than 7 m
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2026-06-04-bofa-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: 'NOT CONFIRMED against the recording (the replay asks for a registration in a person''s name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.'
+  counterparty: Space Exploration Technologies Corp. (owner of xAI)
+  counterparty_checked: 2026-12-30 0001628280-26-066880
+  note: 'He says "customers"; the next sentence is c18 ("That is why we did 7 m cables, was because xAI in particular asked us"). So: customers, xAI among them, by his account. No source gives the length of xAI''s own old links. By transcript only.'
+- id: c260
+  fact: 'WHO THE FOUNDERS ARE, in the IPO prospectus: four people, William Brennan among them.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2022-01-27'
+  source: Credo, IPO prospectus (424B4), filed 27 Jan 2022, accession 0001628280-22-001369
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828022001369/credotechnologygroup424b4.htm
+  kind: primary
+  quote: if the lock-up party is William Brennan, Chi Fung Cheng, Yat Tung Lam or Runsheng He (each, a founder)
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2022-01-27-424b4-founders-excerpt.txt
+  note: 'A second passage says "our founders, William Brennan, Chi Fung Cheng, Yat Tung Lam and Runsheng He". It is a label in the share-sale terms: Brennan joined the predecessor company in December 2013 (c83), five years after 2008 (c79). So the script may NOT say "Brennan is not a founder", "two founders" or "both founders". Safe: name Lam and Cheng as helping to found it, and say Brennan came later. Nothing here says where Runsheng He worked before.'

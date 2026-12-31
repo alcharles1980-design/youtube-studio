@@ -1,0 +1,11 @@
+SOURCE: Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026: the end of Brennan's answer to Quinn Bolton in two more third-party transcripts
+URL: https://finance.yahoo.com/markets/stocks/articles/credo-tech-crdo-q2-2027-174346251.html
+URL: https://talkmarkets.com/article/credo-technology-group-q2-fiscal-2027-earnings-call-transcript-and-summary
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap)
+
+-- Yahoo Finance / Motley Fool
+And I will say that architectures can change and connections can become longer. And that's why I'm so bullish about the portfolio that we've assembled and that we will continue to assemble as it relates to scale out in particular.
+[...]
+-- TalkMarkets
+And I will say that architectures can change and connections can become longer. And that's why I'm so bullish about the portfolio that we've assembled and that we will continue to assemble as it relates to scale out in particular.
