@@ -1,0 +1,11 @@
+# Proposed "says" for claims.yaml, script draft 6 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c215:
+  - That's nearly seven times as much in two years
+  - Then sales grew nearly sevenfold in two years
+  c231:
+  - In the year to May 2025, a single customer made up 63 percent of its sales, nearly two dollars in every three
+  - It was Customer D, the same one that shrank in our comparison
+  - Credo was still leaning on a few very large buyers

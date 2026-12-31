@@ -1,5 +1,5 @@
-"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 5; draft 4's version is in git, commit f5995abf).
-usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft5.md and drafts/says_proposed_draft5.yaml; with --land also script.md
+"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 6; draft 5's version is in git, commit 16a12121).
+usage: python3 drafts/build_draft.py   (from the video folder) writes drafts/script_draft6.md and drafts/says_proposed_draft6.yaml; with --land also script.md
 Each spoken sentence carries the ledger rows it rests on; "" = narration, a question or our own opinion."""
 import re, sys, yaml, pathlib
 V = pathlib.Path(__file__).resolve().parents[1]
@@ -14,7 +14,7 @@ p(f'Number scene: a counter climbs to $275 MILLION, tag ONE CUSTOMER, THREE MONT
   ("That's half of everything Credo sold, and more than its total in the same months a year before.", 'c26 c46'))
 p('The filing\'s customer table, the line CUSTOMER A 51% lit, the name space blank; then a telephone on a long table, tag CALL WITH INVESTORS, 1 DECEMBER 2026, small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the two papers slide together with the stamp OUR READING. '+NOPIC+' Source: Credo Form 10-Q, 2 Dec 2026; transcripts of the 1 Dec 2026 call.',
   ("Credo's filing says only Customer A.", 'c26 c28'),
-  ("But in December 2026 its chief, Bill Brennan, said the customer that surged was xAI, Elon Musk's AI company, so we read Customer A as xAI.", 'c04 c26'))
+  ("But in December 2026 its chief, Bill Brennan, said the customer that surged was xAI, Elon Musk's AI company, so we read Customer A as xAI.", 'c04'))
 p('The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?',
   ("So why did Musk's AI company trade links made of light for a copper cable, and how safe is the company that sells it?", ''))
 p('The two cables again; the plain one is picked out, stamp TOLD BY THE SELLER; under it a small list: THE SWITCH, THE REASON.',
@@ -145,7 +145,7 @@ p('Three bars that add up to the whole rise of $272M: CUSTOMER A +$233M, EVERYON
 p('One buyer\'s latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT A, UP ABOUT 18%; WITHOUT A AND D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: "MEANS: THIS BUYER\'S ORDERS SWING". Source: Credo Forms 10-Q, 2025 and 2026; Form 10-K, 15 Jun 2026; our sums.',
   ("Customer A's jump begins at a low point, though.", 'c55'),
   ("The quarter it starts from was the smallest of that buyer's latest six, at about 43 million dollars.", 'c55'),
-  ("Credo's filings don't always use the same letter for the same customer, so the matching is ours.", 'c28 c29 c32 c185'),
+  ("Credo's filings don't always use the same letter for the same customer, so the matching is ours.", 'c29 c32 c185'),
   ('Over those six quarters, that buyer\'s orders nearly halved, and later they doubled in a single quarter.', 'c54 c55 c58 c45'),
   ('So part of that 85 percent is a buyer bouncing back from a weak quarter, and a buyer that swings up this fast can swing down again.', 'c202 c55'))
 p('A year bar, YEAR TO MAY 2025, with 63% filled; a name plate slides under it, CUSTOMER D, OUR MATCHING; beside it an empty plate, THE CUSTOMER OF 2023?, stamp THE FILINGS WE READ DO NOT SAY IF IT WAS D; small card TOP TEN CUSTOMERS: ABOUT 90% OF SALES, YEAR TO MAY 2026 (c169). Source: Credo Forms 10-K for the years to 3 May 2025 and 2 May 2026; Forms 10-Q for the quarters to 2 Nov 2024, 1 Nov 2025 and 31 Oct 2026; our matching.',
@@ -217,11 +217,11 @@ p('The six racks of chapter 1 with one purple cable across them; tag HIS RULE: I
   ("By Brennan's account, because its links kept dropping, and because its row of machines had shrunk until copper could reach across it.", 'c06 c07 c15 c18'),
   ("One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.", 'c02'),
   ("If Brennan is right, the distance that won Credo this business is also the thing that could take it away.", ''))
-p('The 2023 bars return, $54.3M falling to $32.1M, DOWN 41% IN ONE QUARTER, and the flat year after, then the 63% year and today\'s 51%; two dials, ONE BUYER SLOWS and THE DISTANCE GROWS, neither pointing anywhere; stamp OUR READING; small print NO LONG-TERM COMMITMENTS, CREDO FORM 10-K (c166). No verdict on screen. Source: Credo Forms 10-Q, 2 Mar 2023 and 2 Dec 2026; Forms 8-K, 31 May 2023; Form 10-K, 15 Jun 2026.',
+p('The 2023 bars return, $54.3M falling to $32.1M, DOWN 41% IN ONE QUARTER, and the flat year after, then the largest buyers\' shares, 63%, YEAR TO MAY 2025, then 33% AND 32%, YEAR TO MAY 2026, then 51%, THREE MONTHS TO OCTOBER 2026; two dials, ONE BUYER SLOWS and THE DISTANCE GROWS, neither pointing anywhere; stamp OUR READING; small print NO LONG-TERM COMMITMENTS, CREDO FORM 10-K (c166). No verdict on screen. Source: Credo Forms 10-Q, 2 Mar 2023 and 2 Dec 2026; Forms 8-K, 31 May 2023; Form 10-K, 15 Jun 2026.',
   ("As for how safe Credo is, that depends on two things that are mostly out of Brennan's hands.", ''),
   ("One is Credo's biggest buyer slowing down, and he's been there before.", 'c26'),
   ('When his largest customer cut its forecast in 2023, sales fell by about two fifths in a single quarter, and sales for the whole next year came in hardly higher than the year before.', 'c101 c107 c112'),
-  ('Then sales grew nearly sevenfold in two years, again with one very large buyer.', 'c215 c231 c26'),
+  ('Then sales grew nearly sevenfold in two years, but Credo was still leaning on a few very large buyers.', 'c215 c231'),
   ("The other is the distance growing, and that's the day a copper man would need a light company.", 'c121 c142'))
 p('Two calendar pages: MARVELL\'S CABLES, GENERAL SALE EXPECTED JANUARY TO MARCH 2027, and CREDO\'S NEXT RESULTS, DAY NOT ANNOUNCED AS OF 30 DECEMBER 2026, small print FORECAST: SALES OF $645M TO $655M (c136); under them, IS ONE BUYER STILL HALF? Re-check both on upload day. Source: Marvell release, 8 Dec 2026; Credo Form 8-K, 1 Dec 2026; Credo events page, read 30 Dec 2026.',
   ('Two things should tell us more.', ''),
@@ -237,8 +237,8 @@ p('First picture, for the first two sentences: the hook\'s purple cable on the f
   ("If you ran Credo, what would worry you more, one buyer or one more metre?", ''))
 
 SAYS_PART = {   # (row, start of sentence): the piece of the sentence that row holds
- ('c26', 'But in December 2026'): "so we read Customer A as xAI",
- ('c26', 'Then sales grew'): "again with one very large buyer",
+ ('c215', 'Then sales grew'): "Then sales grew nearly sevenfold in two years",
+ ('c231', 'Then sales grew'): "Credo was still leaning on a few very large buyers",
  ('c05', 'But on the December'): "Brennan told investors that a single customer had come to about half of the quarter's sales",
  ('c39', "Credo's sales had doubled"): "Credo's sales had doubled",
  ('c64', 'The cable is seven'): "The cable is seven metres long at most",
@@ -249,6 +249,10 @@ SAYS_PART = {   # (row, start of sentence): the piece of the sentence that row h
  ('c134', 'Sales for the whole'): "came in hardly higher, and Credo lost money",
  ('c220', 'Back in 2018'): "Credo had already developed cables that reached seven metres, but they ran at half the speed",
  ('c225', 'Back in 2018'): "Credo had already developed cables that reached seven metres, but they ran at half the speed",
+}
+OURS = {        # what a sentence adds beyond its rows, and is spoken as ours
+ 'But in December 2026 its chief': 'the reading of Customer A as xAI is ours',
+ 'We found no figure': 'that we found no figure and no words from Musk is our own search',
 }
 def part(i, s):
     for (row, start), piece in SAYS_PART.items():
@@ -279,7 +283,7 @@ def log(led, prev):
     return out
 
 def sources(says_rows, led):
-    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft5.yaml.', '']
+    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft6.yaml.', '']
     for t, ps in S:
         out.append(f'- **{t}**')
         for _, ss in ps:
@@ -289,6 +293,7 @@ def sources(says_rows, led):
                     c = led[i]
                     if c['kind'] == 'own': bits.append(f"{i} (our own sum, {c['calc']} = {c['value']})")
                     else: bits.append(f"{i} ({c['source']}, as of {c['as_of']}: \"{' '.join(str(c.get('quote') or 'reported value ' + str(c.get('value'))).split())[:170]}\")")
+                bits += [v for k, v in OURS.items() if s.startswith(k)]
                 out.append(f'  - {s} <- ' + ('; '.join(bits) if bits else 'ours or narration'))
         out.append('')
     return '\n'.join(out)
@@ -297,19 +302,19 @@ if __name__ == '__main__':
     led = {c['id']: c for c in yaml.safe_load(open(V/'claims.yaml'))['claims']}
     old = {i: c.get('says') or [] for i, c in led.items()}
     script = ' '.join(s for _, ps in S for _, ss in ps for s, _ in ss)
-    prev = (V/'drafts/script_draft4.md').read_text().split('## Sources')[0]
+    prev = (V/'drafts/script_draft5.md').read_text().split('## Sources')[0]
     says = {}       # only rows a changed sentence touches: the ledger's says that are still spoken, plus the new sentences
     for i, c in led.items():
         keep = [x for x in c.get('says') or [] if x in script]
         new = [part(i, s) for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and s not in prev]
         keep = [x for x in keep if not any(x in n for n in new)]
         if new or len(keep) != len(c.get('says') or []): says[i] = keep + new
-    head = '''# Proposed "says" for claims.yaml, script draft 5 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+    head = '''# Proposed "says" for claims.yaml, script draft 6 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
 # Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
 # Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
 '''
-    (V/'drafts/says_proposed_draft5.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
-    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 5 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
+    (V/'drafts/says_proposed_draft6.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
+    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 6 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
     n = 0
     for t, ps in S:
         body.append('## ' + t); w = 0
@@ -317,5 +322,5 @@ if __name__ == '__main__':
             sp = ' '.join(s for s, _ in ss); w += len(sp.split()); body.append(f'[{note}] {sp}')
         body.append(''); n += w; print(f'{w:5} {n:5}  {t}')
     txt = '\n'.join(body) + '\n' + sources(says, led) + '\n'
-    (V/'drafts/script_draft5.md').write_text(txt)
+    (V/'drafts/script_draft6.md').write_text(txt)
     if '--land' in sys.argv: (V/'script.md').write_text(txt)
