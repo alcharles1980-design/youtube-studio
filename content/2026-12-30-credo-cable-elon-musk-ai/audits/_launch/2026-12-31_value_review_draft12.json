@@ -1,0 +1,81 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-30-credo-cable-elon-musk-ai",
+  "draft": "12",
+  "round": 4,
+  "scored_rounds_before": 3,
+  "report": "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_value_review_draft12.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: 74a988765079",
+    "Claims sha: ea2e34df4693",
+    "Revision: 755ab5dd",
+    "Claims blob: fdb1e771757d5d9ec9f7edc9ed2084c8c52c8275",
+    "Spoken sha: a1896b504617",
+    "Screen sha: 10752746bd91",
+    "Scope: full",
+    "Brief sha: 2ac61b26ac15"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2026-12-31_viewer_12/content/2026-12-30-credo-cable-elon-musk-ai",
+  "script_sha": "74a988765079",
+  "script_blob": "b1ce1d7e0d0b0fc0893bfa539ea9388ccc883e9e",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "755ab5dda970d1ecbc46a9b7a8d150c19b026fa7",
+  "precheck": "precheck script PASS at e683fb5a (2026-12-31 15:31 ET)",
+  "tree": {
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_ai_tells_cold_draft12_round4.txt": [
+      "??",
+      "3da400ccd7f336f2"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_ai_tells_fact_draft12_round4.txt": [
+      "??",
+      "3da400ccd7f336f2"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_contract_check_fact_draft12_round4.txt": [
+      "??",
+      "3084fc7cb1f3f185"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_fact_diff_cold_draft12_round4.txt": [
+      "??",
+      "d138255f2744c142"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_fact_diff_fact_draft12_round4.txt": [
+      "??",
+      "d138255f2744c142"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_facts_check_fact_draft12_round4.txt": [
+      "??",
+      "58a8d76b36182ff2"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/_launch/2026-12-31_fact_review_draft12.json": [
+      "??",
+      "f6844938a2acd5e6"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/_launch/2026-12-31_scorecard_draft12.json": [
+      "??",
+      "20aee2272b04460f"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/_launch/old_script_f57fa1b9cc.md": [
+      "??",
+      "29f079390003e9e6"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 15:32 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-31 15:36 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "706949565fcb319c2eddb44f7423c3c04c0824eea9d8b4eabcf0e8eef7c39e12"
+}

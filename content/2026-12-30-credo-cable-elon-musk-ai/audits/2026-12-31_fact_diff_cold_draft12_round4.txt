@@ -1,0 +1,140 @@
+(compared with the script as the previous review (content/2026-12-30-credo-cable-elon-musk-ai/audits/2026-12-31_value_review_draft8.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-credo/content/2026-12-30-credo-cable-elon-musk-ai/audits/_launch/old_script_f57fa1b9cc.md -> /home/claude/youtube-studio-video-credo/content/2026-12-30-credo-cable-elon-musk-ai/script.md
+
+19 fact mentions gone, 14 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `1` x2: On 1 March 2023, Brennan had to face analysts about it on a call.
+- **number** `2023` x2: In 2023 his largest customer cut its forecast, and sales fell by about two fifths in a quarter.
+- **number** `2026`: In the three months to October 2026, one customer bought about 275 million dollars' worth from Credo.
+- **number** `24`: On 24 August 2023 he wrote: "We believe our growth will be led by multiple customers".
+- **number** `27`: In between, on 27 January 2022, its shares started trading on the Nasdaq stock market.
+- **number** `28`: In the three months to 28 January 2023, a single customer made up 52 percent of Credo's sales.
+- **number** `31`: On the day those results came out, 31 May 2023, Brennan was already writing about where computing was heading.
+- **date** `August 2023`: On 24 August 2023 he wrote: "We believe our growth will be led by multiple customers".
+- **date** `December 2026`: By December 2026 he was saying it had changed over wholesale, from light to copper.
+- **date** `June 2026`: In June 2026 he said xAI was the only customer he could call fully deployed.
+- **date** `March 2023`: On 1 March 2023, Brennan had to face analysts about it on a call.
+- **name** `August`: Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.
+- **name** `December`: "They were using all optics previously", Brennan says on a page of Credo's website dated December 2025.
+- **name** `June`: In June 2026 he said xAI was the only customer he could call fully deployed.
+- **name** `March`: On 1 March 2023, Brennan had to face analysts about it on a call.
+- **absolute** `only` x2: Links of light can drop for many reasons, from heat and faulty parts to damage during fitting. xAI wasn't the only one fighting them.
+
+## New (in the new version, not the old)
+- **number** `90 percent`: Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth.
+- **number** `99.9 percent`: And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.
+- **date** `September 2026`: And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.
+- **name** `Brennan` x2: So why did Musk's company swap light for Brennan's copper cable, and how safe is Credo?
+- **name** `Broadcom`: In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.
+- **name** `Credo` x5: In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer.
+- **name** `Musk`: So why did Musk's company swap light for Brennan's copper cable, and how safe is Credo?
+- **name** `September`: And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.
+- **absolute** `largest`: In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - AI would later help to change those numbers. <- c210 (Credo, press release "Credo Reports Second Quarter of Fiscal Year 2025 Financial Results", 2 Dec 2024, as of 2024-12-02: "I am pleased to shar
+- added:   - About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. <- c111 (Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by S
+- added:   - And after a year in which one buyer had mattered so much, he described a different kind of growth. <- c209 (Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal
+- added:   - And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime. <- c20 (Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as pr
+- added:   - And in general, Credo's customers aren't tied down by much. <- c166 (Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303, as of 2026-06-15:
+- added:   - As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. <- c39 (Credo, second-quarter fiscal 
+- removed:   - As for how safe Credo is, two risks stand out, and Brennan can't stop either of them. <- ours or narration
+- added:   - But a lot was resting on one buyer, because in the three months to January 2023 a single customer made up 52 percent of Credo's sales. <- c104 (Credo, Form 10-Q for the quarter to 28 Jan 2023, fil
+- removed:   - But a lot was resting on one buyer. <- ours or narration
+- added:   - But in xAI's new row of just six racks, seven metres would reach every link. <- c15 (Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAn
+- removed:   - But it played out, he said, just the way they'd thought. <- c93 (Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript
+- removed:   - But the cable Credo was offering reached only three. <- c15 (Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's 
+- removed:   - By December 2024 Brennan could write that "we are experiencing even greater demand than initially projected". <- c210 (Credo, press release "Credo Reports Second Quarter of Fiscal Year 2025 Financ
+- removed:   - By December 2026 he was saying it had changed over wholesale, from light to copper. <- c06 (Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a t
+- added:   - Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty. <- c166 (Credo, Form 10-K for the year to 2 May 2
+- removed:   - Credo's chief, Bill Brennan, has leaned on one buyer before. <- c104 (Credo, Form 10-Q for the quarter to 28 Jan 2023, filed 2 Mar 2023, accession 0001628280-23-006114, as of 2023-01-28: "Customer
+- added:   - Credo's filing for the quarter doesn't say how much came from the seven-metre one. <- c239 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accessio
+- added:   - Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product. <- c90 (Barclays Global Technology Conference, 10 Dec 202
+- removed:   - Credo's first approach to the cable didn't work, he says, because it wasn't thinking about taking charge of the whole product. <- c90 (Barclays Global Technology Conference, 10 Dec 2025, Bill Bren
+- removed:   - Customers had been using layouts with links longer than seven metres, Brennan says, and that was too far for his copper. <- c259 (BofA Global Technology Conference, 4 Jun 2026, Bill Brennan, trans
+- added:   - He put that down to AI, and to deeper ties with customers. <- c210 (Credo, press release "Credo Reports Second Quarter of Fiscal Year 2025 Financial Results", 2 Dec 2024, as of 2024-12-02: "I am p
+- removed:   - He told them he was disappointed. <- c111 (Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+- added:   - In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter. <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, ac
+- removed:   - In 2023 his largest customer cut its forecast, and sales fell by about two fifths in a quarter. <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504, as 
+- removed:   - In June 2026 he said xAI was the only customer he could call fully deployed. <- c09 (Credo, fourth-quarter fiscal 2026 earnings call, 1 Jun 2026, transcript as printed by StockAnalysis (a third pa
+- added:   - In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another. <- c117 (Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The
+- removed:   - In March 2026 its chief, Hock Tan, said they're fine with light for linking one rack to another. <- c117 (Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The Motl
+- added:   - In November 2022 he wrote that "we continue to expect we will achieve at least $200 million in revenue" for the full financial year. <- c208 (Credo, press release "Credo Technology Group Holding L
+- removed:   - In November 2022, he wrote that for the financial year "we continue to expect we will achieve at least $200 million in revenue". <- c208 (Credo, press release "Credo Technology Group Holding Ltd R
+- removed:   - In a row of just six racks, seven metres would reach every link. <- c15 (Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis (a th
+- added:   - In between, in January 2022, its shares started trading on the Nasdaq stock market. <- c96 (Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-0
+- removed:   - In between, on 27 January 2022, its shares started trading on the Nasdaq stock market. <- c96 (Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-2
+- removed:   - In the three months to 28 January 2023, a single customer made up 52 percent of Credo's sales. <- c104 (Credo, Form 10-Q for the quarter to 28 Jan 2023, filed 2 Mar 2023, accession 0001628280-23-0
+- removed:   - In the three months to October 2026, one customer bought about 275 million dollars' worth from Credo. <- c45 (our own sum, c26 / 100 * c37 = 275496390)
+- added:   - In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer. <- c45 (our own sum, c26 / 100 * c37 = 275496390)
+- removed:   - Its filing gives no name. <- c26 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748, as of 2026-10-31: "Customer A 51 %
+- added:   - Its largest customer had cut its forecast for some Credo products, "for reasons Credo understands are unrelated to Credo's performance". <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 
+- removed:   - Its largest customer had cut its forecast, "for reasons Credo understands are unrelated to Credo's performance". <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 00016282
+- added:   - Its official report gives no name. <- c26 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748, as of 2026-10-31: "Custom
+- added:   - Later that summer he wrote: "We believe our growth will be led by multiple customers". <- c209 (Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal Year 2024 F
+- removed:   - Links of light can drop for many reasons, from heat and faulty parts to damage during fitting. <- c240 (Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", co
+- added:   - Links of light can drop for many reasons. <- c240 (Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 20
+- added:   - Looking back in December 2026, Brennan said it had played out just the way they'd thought. <- c93 (Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAn
+- added:   - Marvell expects its cables to be on general sale in the first three months of 2027, and that should show how far copper can reach. <- c128 (Marvell Technology, Inc., press release "Marvell Introdu
+- removed:   - Marvell expects its cables to be on general sale in the first three months of 2027. <- c128 (Marvell Technology, Inc., press release "Marvell Introduces Industry-leading Active Electrical Cable Pr
+- added:   - Massine Merzouk, who was assisting xAI from X, Musk's social network, said the cables "offer the stable transport platform we need to build such massive systems". <- c02 (Credo, press release "Cre
+- removed:   - Massine Merzouk, who worked at X and was assisting xAI, said the cables "offer the stable transport platform we need to build such massive systems". <- c02 (Credo, press release "Credo Introduces 
+- added:   - More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe. <- c121 (Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as 
+- removed:   - On 1 March 2023, Brennan had to face analysts about it on a call. <- c111 (Credo, third-quarter fiscal 2023 earnings call, 1 Mar 2023, transcript as printed by StockAnalysis (a third party's trans
+- removed:   - On 10 October 2024, Credo launched its new family of seven-metre cables, and by Brennan's account they worked. <- c01 (Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support A
+- added:   - On 10 October 2024, Credo launched its new family of seven-metre cables. <- c01 (Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support AI Backend Networks", 10 Oct 2024, as o
+- added:   - On 14 February 2023, Credo put out a short filing, an official notice to investors. <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504, as of 2023-02-1
+- removed:   - On 24 August 2023 he wrote: "We believe our growth will be led by multiple customers". <- c209 (Credo, press release "Credo Technology Group Holding Ltd Reports First Quarter of Fiscal Year 2024 F
+- added:   - On Credo's page, Brennan puts a figure on it. His customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly". <- c21 (Credo, "The Path to Zero Flap
+- added:   - On that figure, the customer that had come to him very frustrated was now losing almost no time. <- c20 (Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript a
+- added:   - On the December 2026 call, an analyst asked him whether customers might move to light. <- c121 (Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis 
+- removed:   - On the call of 1 December 2026, an analyst asked him whether customers might move to light. <- c121 (Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnal
+- added:   - On the day he had to report that, in May 2023, Brennan was already writing about where computing was heading. <- c113 (Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accessi
+- removed:   - On the day those results came out, 31 May 2023, Brennan was already writing about where computing was heading. <- c113 (Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, access
+- added:   - On the same page, Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. <- c256 (Credo, "The Path to Zero Flap: Reinven
+- added:   - One customer made up about half of Credo's sales in the latest quarter, and ten made up about 90 percent in its last full year. <- c26 (Credo Technology Group Holding Ltd, Form 10-Q for the quarte
+- removed:   - One is Credo's biggest buyer slowing down. <- c26 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748, as of 2026-10-31:
+- added:   - People laughed at them, and even friendly rivals suggested it might not be the smartest move. <- c92 (Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by Stoc
+- removed:   - People laughed at them, he said in December 2026, and even friendly rivals suggested it might not be the smartest move. <- c92 (Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, tra
+- added:   - Sales had gone from 54 million dollars in one quarter to 32 million in the next. <- c105 (Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhi
+- removed:   - Sales went from 54 million dollars in one quarter to 32 million in the next. <- c105 (Credo, fourth-quarter and fiscal 2023 results, 31 May 2023 (Form 8-K, accession 0001628280-23-020320, Exhibit 
+- added:   - So most of that growth hung on what one customer decided to buy. <- c202 (our own sum, c199 / c198 * 100 = 85.47)
+- removed:   - So the seller of the cable and the owner of xAI had both bought into light. <- c142 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 00016
+- added:   - Some of Credo's customers had links longer than seven metres, Brennan says, and that was too far for his copper. <- c259 (BofA Global Technology Conference, 4 Jun 2026, Bill Brennan, transcript as
+- removed:   - Steve Manley is a network engineer at Oracle. <- c256 (Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summi
+- removed:   - Still, those customers aren't tied down by much. <- c166 (Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303, as of 2026-06-15: "We genera
+- removed:   - That happened in 2023, when sales fell by about two fifths in a quarter, and the next full financial year brought in only a little more than the one before. <- c101 (Credo, Form 8-K dated and file
+- removed:   - That puts one buyer's extra purchases close to the growth of the whole company. <- c202 (our own sum, c199 / c198 * 100 = 85.47)
+- removed:   - That summer he also put in writing who he thought would bring the growth. <- ours or narration
+- added:   - That's about half its total. <- c26 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748, as of 2026-10-31: "Customer A 5
+- removed:   - That's about half of everything Credo sold. <- c26 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748, as of 2026-10-31
+- removed:   - The customer on Credo's page was losing "about 20 to 30% of their productivity", Brennan says, because it was "fighting link flaps constantly". <- c21 (Credo, "The Path to Zero Flap: Reinventing O
+- removed:   - The filing doesn't say how much came from the seven-metre one. <- c239 (Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-0767
+- removed:   - The other is the distance growing past what copper can reach. <- c121 (Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcri
+- added:   - The trouble was that the cable Credo was offering reached only three. <- c15 (Goldman Sachs Communacopia + Technology Conference, 10 Sep 2026, Bill Brennan, transcript as printed by StockAnalysis 
+- added:   - The turning point had arrived, Brennan wrote in December 2024, and "we are experiencing even greater demand than initially projected". <- c210 (Credo, press release "Credo Reports Second Quarter o
+- added:   - The year Brennan had expected to bring in at least 200 million dollars ended at 184 million. <- c208 (Credo, press release "Credo Technology Group Holding Ltd Reports Second Quarter of Fiscal Year
+- removed:   - The year that was meant to bring in at least 200 million dollars ended at 184 million. <- c208 (Credo, press release "Credo Technology Group Holding Ltd Reports Second Quarter of Fiscal Year 2023 
+- added:   - Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. <- c240 (Credo, "The Path to Zero Flap: Reinventing Optic
+- added:   - Then that buyer pulled back. <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504, as of 2023-02-14: "largest customer has reduced its demand forecast fo
+- removed:   - Then, on 14 February 2023, Credo put out a short filing. <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504, as of 2023-02-14: "largest customer has re
+- added:   - They'd realised that otherwise the product might never exist. <- c91 (Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's tran
+- removed:   - What wasn't a problem in a smaller system, he says on Credo's site, becomes a very big one at ten times the size. <- c72 (Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalabl
+- removed:   - What would change those numbers barely came up. <- ours or narration
+- removed:   - When Credo listed its shares, Brennan said in December 2024, they were hardly talking about AI. <- c99 (Barclays Global Technology Conference, 11 Dec 2024, Bill Brennan, transcript as printed by S
+- added:   - When Credo's largest customer cut its forecast in 2023, in a weaker economy too, sales fell by about two fifths in a quarter. <- c101 (Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, acces
+- removed:   - Without that, he says, the product might never have existed. <- c91 (Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's trans
+- added:   - Yet when Credo listed its shares, Brennan said in December 2024, they were hardly talking about it. <- c99 (Barclays Global Technology Conference, 11 Dec 2024, Bill Brennan, transcript as printed 
+- added:   - xAI changed over wholesale, Brennan says, from light to copper. <- c06 (Credo, second-quarter fiscal 2027 earnings call, 1 Dec 2026, transcript as printed by StockAnalysis (a third party's transcr
+- added: Each spoken sentence with the ledger rows behind it, each row's source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row.
+- removed: Each spoken sentence with the ledger rows behind it, each row's source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row.
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
