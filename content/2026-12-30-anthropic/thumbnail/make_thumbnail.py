@@ -1,14 +1,15 @@
-"""Thumbnail A, for title A ("Where Does Anthropic's $17 Billion Go?"): the film's painted Dario Amodei (an_p03_04, the portrait of the opening) beside
-an open till full of gold (an_p00_04, the first paragraph's picture). Words: AMODEI: WHO KEEPS IT? (proposed, not approved). True to the film: its question is
-"who ends up with it?" and its answer is the companies that own the computers. He looks at the words, not at the gold, and touches nothing.
+"""Thumbnail A, for title A ("Where Does Anthropic's $17 Billion Go?"): the painted Dario Amodei on an orange and turquoise ground (pics/tp_a1.jpg) and one of the
+computers of the film's workshop (an_p48_02, shown at "most of that computing"). Words: AMODEI: WHO KEEPS IT? True to the film: its question is "who ends up with it?"
+and its answer is the companies that own the computers, so the object is a computer and not gold: beside gold the words read as "he keeps it".
 usage: python3 make_thumbnail.py"""
 from thumb_common import *
-till = vivid(pic('an_p00_04.jpg', (60, 60, 1860, 1080), (900, 510)), 1.2, 1.15, 1.12)
-bg = Image.new('RGB', (W, H), (4, 44, 32)); fade = Image.linear_gradient('L').resize((900, 510)).point(lambda v: min(255, int(v * 3.2)))
-bg.paste(till, (440, 210), fade)
-face = vivid(pic('an_p03_04.jpg', (300, 20, 1481, 1083), (800, 720)), 1.2, 1.08, 1.08)
-layer = Image.new('RGB', (W, H)); layer.paste(face, (-110, 0))
-bg.paste(layer, (0, 0), brush_edge(590))
-word(bg, 'AMODEI:', (652, 14), 150, WHITE, 600)
-word(bg, 'WHO KEEPS IT?', (652, 184), 200, YEL, 610, stroke=10)
-save(bg, 'thumbnail.png')
+im = vivid(pic('tp_a1.jpg', (170, 34, 1530, 799), (W, H), OWN), 1.22, 1.1, 1.08)
+hsv = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2HSV).astype(np.float32); teal = np.clip(1 - np.abs(hsv[..., 0] - 90) / 22, 0, 1); teal[:, :520] = 0      # the turquoise strokes of the ground, as strong as the orange
+teal = cv2.GaussianBlur(teal, (0, 0), 2) * np.clip(hsv[..., 1] / 60, 0, 1); hsv[..., 1] = np.clip(hsv[..., 1] * (1 + .9 * teal), 0, 255)
+im = Image.fromarray(cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB))
+src = vivid(pic('an_p48_02.jpg'), 1.2, 1.12, 1.25)
+box = [(822, 622), (836, 615), (977, 597), (1215, 646), (1215, 982), (1195, 992), (1042, 1032), (1025, 1027), (830, 945), (823, 939)]
+place(im, src, outline_mask(src.size, box), 400, (806, 350))
+word(im, 'AMODEI:', (1240, 14), 130, WHITE, 640, anchor='ra')
+word(im, 'WHO KEEPS IT?', (1240, 172), 200, YEL, 725, stroke=10, anchor='ra')
+save(im, 'thumbnail.png')

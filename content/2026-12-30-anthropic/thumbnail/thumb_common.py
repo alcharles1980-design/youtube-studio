@@ -1,12 +1,14 @@
-"""Shared pieces for the two thumbnails (30 Dec 2026), the same look as the SpaceX pair Albert approved on 29 Dec 2026 (that video's
-thumbnail/thumb_common.py): the film's own painted portrait on its canvas, one real-looking picture of the film behind a torn brush edge, big Anton words.
-No logo, no photo of a person, no letters made by a picture model. All local, $0. Pictures: visuals/backgrounds of this video, or the folder in PICS_DIR."""
+"""Shared pieces for the two thumbnails (30 Dec 2026, remade after Albert, 20:43 ET: "No need thumbnail to match video images and style (same as spcx video style)").
+The look of the SpaceX lead (MUSK'S PROFIT ENGINE): one loose bright two-colour oil ground with the painted founder on it, one real object from the film cut out at the
+lower right, two lines of Anton. The portraits are in pics/ (made for these thumbnails with the film's picture tool and portrait style); the objects are pictures of the film.
+No logo, no photo of a person, no letters made by a picture model. Film pictures: visuals/backgrounds of this video, or the folder in PICS_DIR."""
 import os, pathlib
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = pathlib.Path(__file__).resolve().parent
 PICS = pathlib.Path(os.environ.get('PICS_DIR', HERE.parent / 'visuals/backgrounds'))
+OWN = HERE / 'pics'
 W, H = 1280, 720
 YEL, WHITE, INK = (255, 214, 40), (255, 255, 255), (12, 12, 18)
 
@@ -15,8 +17,8 @@ def font_path():
     return str(HERE.parents[2] / 'env/fonts/Anton-Regular.ttf')      # the bundled font (PL205)
 
 
-def pic(name, box=None, size=None):
-    im = Image.open(PICS / name).convert('RGB')
+def pic(name, box=None, size=None, folder=PICS):
+    im = Image.open(folder / name).convert('RGB')
     if box: im = im.crop(box)
     return im.resize(size, Image.LANCZOS) if size else im
 
@@ -28,14 +30,20 @@ def vivid(im, sat=1.2, con=1.08, gain=1.0):
     return Image.fromarray(cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB))
 
 
-def brush_edge(x, slant=70, rough=16, seed=5):
-    """A mask, white left of a slanted edge near x, broken up like dry brush, so the portrait reads as a painted canvas."""
-    r = np.random.default_rng(seed)
-    n = sum(cv2.resize(r.normal(size=(H // sy, W // sx)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) * k
-            for sx, sy, k in ((160, 40, 1.0), (60, 6, .7), (30, 3, .45)))
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    d = x + slant * (.5 - yy / H) - xx + n * rough
-    return Image.fromarray(np.clip(d * 90 + 128, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8))
+def place(im, src, mask, width, pos, shade=(20, 12, 40)):
+    """one object cut out of a film picture (mask: white = the object), with a soft shadow, pasted at pos; what runs past the frame is cut off by it"""
+    box = mask.point(lambda v: 255 if v > 20 else 0).getbbox(); size = (width, round((box[3] - box[1]) * width / (box[2] - box[0])))
+    ob, om = src.crop(box).resize(size, Image.LANCZOS), mask.crop(box).resize(size, Image.LANCZOS)
+    sh = Image.new('L', (W, H), 0); sh.paste(om.point(lambda v: v * .6), (pos[0] + 14, pos[1] + 16))
+    im.paste(Image.new('RGB', (W, H), shade), (0, 0), sh.filter(ImageFilter.GaussianBlur(16)))
+    im.paste(ob, pos, om)
+    return im
+
+
+def outline_mask(size, points):
+    """a mask from the object's own straight edges, drawn at double size so the edge is smooth"""
+    m = Image.new('L', (size[0] * 2, size[1] * 2), 0); ImageDraw.Draw(m).polygon([(x * 2, y * 2) for x, y in points], fill=255)
+    return m.resize(size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
 
 
 def word(im, text, xy, size, fill, max_w=None, stroke=9, anchor='la'):

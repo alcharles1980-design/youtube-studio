@@ -1,0 +1,33 @@
+images:
+  tp_a1:
+    h: 1088
+    hard: false
+    hard_why: thumbnail candidate, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, three quarter view, calm and curious, head and shoulders on the left third, large, looking to the right, warm light with loose coloured brushstrokes on skin and hair, bright tangerine orange and turquoise painted background, the whole ground broad loose visible brushstrokes, the two bright colours meeting and mixing in ragged strokes in the middle, right half open painted ground.
+    p: 3
+    portrait: true
+    w: 1920
+  tp_a2:
+    h: 1088
+    hard: false
+    hard_why: thumbnail candidate, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain navy t-shirt, three quarter view, slight questioning half smile, head and shoulders on the left third, large, looking to the right, warm light with loose coloured brushstrokes on skin and hair, vivid tangerine orange on the left and deep turquoise on the right painted background, the whole ground broad loose visible brushstrokes, the two bright colours meeting and mixing in ragged strokes in the middle, right half open painted ground.
+    p: 3
+    portrait: true
+    w: 1920
+  tp_b1:
+    h: 1088
+    hard: false
+    hard_why: thumbnail candidate, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, three quarter view, serious and thoughtful, head and shoulders on the left third, large, looking to the right, warm light with loose coloured brushstrokes on skin and hair, bright coral pink and royal violet painted background, the whole ground broad loose visible brushstrokes, the two bright colours meeting and mixing in ragged strokes in the middle, right half open painted ground.
+    p: 3
+    portrait: true
+    w: 1920
+  tp_b2:
+    h: 1088
+    hard: false
+    hard_why: thumbnail candidate, one version each
+    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain grey t-shirt, almost front view, thoughtful, head and shoulders on the left third, large, looking to the right, warm light with loose coloured brushstrokes on skin and hair, vivid coral pink on the left and rich violet purple on the right painted background, the whole ground broad loose visible brushstrokes, the two bright colours meeting and mixing in ragged strokes in the middle, right half open painted ground.
+    p: 3
+    portrait: true
+    w: 1920

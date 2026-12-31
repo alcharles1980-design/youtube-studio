@@ -51,15 +51,15 @@ The three searches to win (our picks, no keyword volume bought): 1. how does ant
 
 Dropped from 29 Dec: "BOLD BUT SANE?" (beside his name it can read as asking whether he is sane, and the phrase is from a letter signed by seven) and "WHO GETS PAID?" (The Money Timeline's phrase).
 
-| | Words | Shown with | Picture (both already in the film) | File |
+| | Words | Shown with | Picture (portrait made for the thumbnail, object from the film) | File |
 |---|---|---|---|---|
-| A | AMODEI: / WHO KEEPS IT? | title A | painted Dario Amodei an_p03_04, beside an open till of gold an_p00_04 | thumbnail/thumbnail.png |
-| B | AMODEI: / CAN CLAUDE PAY? | title B | painted Dario Amodei an_p18_02, eyes lowered; a long blank receipt down a staircase an_p28_02 | thumbnail/thumbnail-b.png |
+| A | AMODEI: / WHO KEEPS IT? | title A | painted Dario Amodei on orange and turquoise (pics/tp_a1.jpg); one computer cut out of an_p48_02 | thumbnail/thumbnail.png |
+| B | AMODEI: / CAN CLAUDE PAY? | title B | painted Dario Amodei on coral and violet (pics/tp_b2.jpg); the big gold coin of an_p09_03 | thumbnail/thumbnail-b.png |
 
-Drafts made 30 Dec 2026 (packager), $0, no new picture. No logo of anyone's, no dollar figure in the picture, no photo of a person; he touches neither the gold nor the receipt.
+**Remade 30 Dec 2026 after Albert's no (20:43 ET: "No need thumbnail to match video images and style (same as spcx video style)").** The first pair (flat red ground, torn edge, till of gold, receipt) is replaced. Both now follow MUSK'S PROFIT ENGINE: one loose two-colour oil ground, the painted founder at the left looking to the words, one real object at the lower right, white line then yellow line. Four portraits made with the film's tool and portrait style ($0.08; prompts in thumbnail/pics/prompts.yaml), two used. Beside the SpaceX pair and at 168 px: thumbnail/seen/four-up.jpg. No logo, no dollar figure, no photo of a person; he touches nothing. NOT yet approved.
 - **True to the film:** A: "who ends up with it?" (hook) is answered in the payoff, the companies that own the computers. B: whether the customers will keep paying is chapters 4 to 6, and the payoff says it is still unknown.
 - **Look:** the painted style of the SpaceX pair Albert approved on 29 Dec 2026, not layout 6 with the cartoon Analyst (PACKAGING section 2, STYLE.md): his later words won there, and we follow the same reading here.
-- **Doubt on A:** his face beside gold and "who keeps it?" can read as "he keeps it". Alternative words, not made: A "AMODEI: FOLLOW THE MONEY", B "AMODEI: RUINOUS IF WRONG?" ("ruinous" is his own word, c29). Both lint 100 with their titles.
+- **Doubt on A, answered 30 Dec:** beside gold the words could read as "he keeps it"; the object is now a computer, which is where the film says the money goes. A till with one coin was tried and read as a sink.
 - Checked at 168 and 180 px high: [x] words readable [x] face clear [x] nothing that matters under the timestamp [x] no lettering in the pictures
 
 ## 4. Description, tags, hashtags, chapters
