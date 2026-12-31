@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-30_marvell-topic/winners.csv",
+  "sha256": "c1edb17016b974e97932474e64ca49f33035973e3679f64bc5ea35f2a0772dab",
+  "created_utc": "2026-12-31T02:00:13+00:00",
+  "commit": "f9d82e86",
+  "branch": "research/next-video",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-30_marvell-topic/winners.csv --model claude-sonnet-5-6 --notes prevideo.py study, null entries skipped by a wrapper",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "claude-sonnet-5-6",
+  "notes": "prevideo.py study, null entries skipped by a wrapper"
+}

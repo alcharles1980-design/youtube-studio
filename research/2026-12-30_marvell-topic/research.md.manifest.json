@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-30_marvell-topic/research.md",
+  "sha256": "e6adac02bcabbe09b2588b48136342a2dda8d1ebe13f0dc60dca7a8d5224664d",
+  "created_utc": "2026-12-31T02:00:13+00:00",
+  "commit": "f9d82e86",
+  "branch": "research/next-video",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-30_marvell-topic/research.md --model claude-sonnet-5-6 --notes gate 1: SEC filings, public pages, yt-dlp, 5 vidIQ credits",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "claude-sonnet-5-6",
+  "notes": "gate 1: SEC filings, public pages, yt-dlp, 5 vidIQ credits"
+}
