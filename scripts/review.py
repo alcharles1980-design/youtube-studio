@@ -333,7 +333,7 @@ def precheck_gate(kind, folder, args):
     -> the text recorded in the launch record."""
     if os.environ.get('YS_TEST_NO_PRECHECK'): return 'skipped (test environment)'
     import precheck
-    ok, why = precheck.stamp_ok(folder, kind)
+    ok, why = precheck.stamp_ok(folder, kind, args.get('cut'))
     skip = args.get('skip-precheck')
     if ok: return why
     if skip is None: die(why + '\nOr, to go ahead without it: --skip-precheck "<reason, 15+ characters>" (logged in the launch record and gate_log.csv).')
@@ -613,6 +613,7 @@ def save(kind, folder, args=None):
     if standing == 'NEEDS ALBERT':
         print(f'STANDING: NEEDS ALBERT. {rnd} scored rounds counted and no clear pass: the next step is his word, not another round. Ask him; record it with scripts/approve.py record; then review.py launch.')
     else: print(f'STANDING: {standing}' + (f' (round {rnd} of {lim} before Albert decides)' if standing == 'FIX FIRST' and k['scored'] else ''))
+    import status_sync; status_sync.after(folder)      # the boxes this review proves are ticked now, not by hand later (30 Dec 2026)
     return 0
 
 

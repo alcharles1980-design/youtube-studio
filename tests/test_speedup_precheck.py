@@ -20,7 +20,7 @@ def test_stamp_matches_committed_content(monkeypatch=None):
         (v / 'status.md').write_text('changed\n'); git(d, 'commit', '-qam', 'status'); assert precheck.stamp_ok(v, 'cold')[0]       # notes do not invalidate it
         (v / 'script.md').write_text('b\n'); git(d, 'commit', '-qam', 'script'); assert not precheck.stamp_ok(v, 'cold')[0]       # a script change does
         f.write_text(json.dumps(dict(result='FAIL', hash=precheck.video_hash(v)))); assert not precheck.stamp_ok(v, 'cold')[0]
-        pf = precheck.stamp_path(v, 'pictures'); pf.write_text(json.dumps(dict(result='PASS', hash=precheck.video_hash(v)))); assert precheck.stamp_ok(v, 'cold')[0] and precheck.stamp_ok(v, 'opening')[0]
+        pf = precheck.stamp_path(v, 'pictures'); pf.write_text(json.dumps(dict(result='PASS', hash=precheck.video_hash(v)))); assert precheck.stamp_ok(v, 'cold')[0] and not precheck.stamp_ok(v, 'opening')[0]      # 30 Dec 2026: the opening review has a stage of its own
     mp.undo()
 
 def test_ai_tells_rule():
