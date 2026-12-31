@@ -67,6 +67,13 @@ def test_shots_nothing_else_opens():
     assert len(fails(shots(v))) == n, 'plan changed and not committed after his word'
 
 
+def test_builder_code_is_not_the_picture_plan():
+    """merging main into SpaceX changes visuals/v5/*.py: the order he accepted has not moved, the screens may have."""
+    v = film(); (v / 'visuals/v5').mkdir(); (v / 'visuals/v5/build_scenes.py').write_text('x = 1\n')
+    assert len(fails(shots(v))) == 1
+    assert [l for l, m in pictures(v)] == ['FAIL']
+
+
 def test_precheck_agrees():
     import precheck
     keep = shot_kind.run
