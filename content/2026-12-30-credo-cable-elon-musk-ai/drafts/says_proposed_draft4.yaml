@@ -1,0 +1,8 @@
+# Proposed "says" for claims.yaml, script draft 4 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
+# Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+says:
+  c55:
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  - The quarter it starts from was the smallest of Customer A's latest six, at about 43 million dollars
+  - That jump begins at a low point, though

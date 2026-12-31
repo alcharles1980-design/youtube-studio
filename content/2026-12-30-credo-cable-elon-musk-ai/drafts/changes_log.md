@@ -1,5 +1,8 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 4 (31 Dec 2026): draft 3 with one sentence of line 46 changed (handoff 10); nothing else.
+- "That jump begins at a low point, though." <- c55: our own sum, c27 / 100 * c38 (about 43 million, the smallest of the latest six quarters)
+
 Draft 3 (31 Dec 2026): draft 2 with the fixes of handoff 08 and a shorter run-up to the hook's question; nothing else. One sentence is cut ("xAI's machines, he says, kept losing touch."), 8 are new or reworded:
 - "That's half of everything Credo sold, and more than its total in the same months a year before." <- c26 (research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt): "Customer A 51 % 16 % 40 % 25 %"; c46: our own sum, c45 / c38
 - "Joining them is our reading." <- ours or narration

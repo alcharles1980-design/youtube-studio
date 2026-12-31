@@ -1,5 +1,5 @@
-"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 3; draft 2's version is in git, commit 3462d956).
-usage: python3 drafts/build_draft.py   (from the video folder) writes script.md, drafts/script_draft3.md, drafts/says_proposed_draft3.yaml
+"""One source for the script, its Sources section and the proposed says (scriptwriter, 31 Dec 2026, draft 4; draft 3's version is in git, commit b33421e1).
+usage: python3 drafts/build_draft.py   (from the video folder) writes script.md, drafts/script_draft4.md, drafts/says_proposed_draft4.yaml
 Each spoken sentence carries the ledger rows it rests on; "" = narration, a question or our own opinion."""
 import yaml, pathlib, textwrap
 V = pathlib.Path(__file__).resolve().parents[1]
@@ -148,7 +148,7 @@ p('Three bars that add up to the whole rise of $272M: CUSTOMER A +$233M, EVERYON
   ('The rest of the buyers, taken together, grew too.', 'c201'),
   ('But Customer D, the biggest one of that earlier quarter, shrank, and cancelled out part of the rise.', 'c200 c185'))
 p('One buyer\'s latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT A, UP ABOUT 18%; WITHOUT A AND D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: "MEANS: THIS BUYER\'S ORDERS SWING". Source: Credo Forms 10-Q, 2025 and 2026; Form 10-K, 15 Jun 2026; our sums.',
-  ("That jump looks as big as it could, though.", 'c55'),
+  ("That jump begins at a low point, though.", 'c55'),
   ("The quarter it starts from was the smallest of Customer A's latest six, at about 43 million dollars.", 'c55'),
   ("Credo's filings change the letters each time, so the matching is ours.", 'c28'),
   ('By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled.', 'c54 c55 c56 c57 c58 c45'))
@@ -247,7 +247,7 @@ p('First picture, for the first two sentences: the hook\'s purple cable on the f
   ("If you ran Credo, what would worry you more, one buyer or one more metre?", ''))
 
 def sources(says_rows, led):
-    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft3.yaml.', '']
+    out = ['## Sources', 'Each spoken sentence with the ledger rows behind it, each row\'s source and a piece of its quote; our own sums show their working. "Ours or narration" = no figure, date, name or quote that needs a row. The says of this draft are proposed in drafts/says_proposed_draft4.yaml.', '']
     for t, ps in S:
         out.append(f'- **{t}**')
         for _, ss in ps:
@@ -265,19 +265,19 @@ if __name__ == '__main__':
     led = {c['id']: c for c in yaml.safe_load(open(V/'claims.yaml'))['claims']}
     old = {i: c.get('says') or [] for i, c in led.items()}
     script = ' '.join(s for _, ps in S for _, ss in ps for s, _ in ss)
-    prev = (V/'drafts/script_draft2.md').read_text().split('## Sources')[0]
+    prev = (V/'drafts/script_draft3.md').read_text().split('## Sources')[0]
     says = {}       # only rows a changed sentence touches: the ledger's says that are still spoken, plus the new sentences
     for i, c in led.items():
         keep = [x for x in c.get('says') or [] if x in script]
         new = [s.rstrip('.') for _, ps in S for _, ss in ps for s, r in ss if i in r.split() and s not in prev]
         keep = [x for x in keep if not any(x in n for n in new)]
         if new or len(keep) != len(c.get('says') or []): says[i] = keep + new
-    head = '''# Proposed "says" for claims.yaml, script draft 3 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+    head = '''# Proposed "says" for claims.yaml, script draft 4 (31 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
 # Only the rows that a changed sentence touches. Each list REPLACES that row's says. No new rows are proposed.
 # Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
 '''
-    (V/'drafts/says_proposed_draft3.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
-    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 3 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
+    (V/'drafts/says_proposed_draft4.yaml').write_text(head + yaml.safe_dump({'says': dict(sorted(says.items(), key=lambda x: int(x[0][1:])))}, sort_keys=False, allow_unicode=True, width=1000))
+    body = ["# The 7-Meter Cable Behind Elon Musk's AI: script draft 4 (31 Dec 2026)", '', 'One paragraph per line: `[visual note for the picture plan] spoken words`. Title B: "One Buyer, Half of Credo\'s Quarter: Is It Elon Musk\'s AI?". Told through Bill Brennan. Words from calls and conferences are reported speech, not quotes: no recording has been heard.', '']
     n = 0
     for t, ps in S:
         body.append('## ' + t); w = 0
@@ -285,4 +285,4 @@ if __name__ == '__main__':
             sp = ' '.join(s for s, _ in ss); w += len(sp.split()); body.append(f'[{note}] {sp}')
         body.append(''); n += w; print(f'{w:5} {n:5}  {t}')
     txt = '\n'.join(body) + '\n' + sources(says, led) + '\n'
-    (V/'script.md').write_text(txt); (V/'drafts/script_draft3.md').write_text(txt)
+    (V/'script.md').write_text(txt); (V/'drafts/script_draft4.md').write_text(txt)
