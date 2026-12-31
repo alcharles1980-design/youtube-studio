@@ -30,6 +30,13 @@ fi
 case "$NAME" in
   showrunner|orchestrator|main) echo "commit-msg: 'Agent: $NAME' may not own script.md, claims.yaml or visuals/*.py. Hand the change to its owner (channel/TEAM.md) and name that agent." >&2; exit 1 ;;
 esac
+# The ledger is the source-researcher's (channel/TEAM.md). One exception (30 Dec 2026): the scriptwriter may commit what scripts/ledger_apply.py
+# writes, a change of `says` alone that passes the tool's own safety rules. Checked here on the staged file, so no trailer or word is trusted.
+if [ "$NAME" = scriptwriter ] && [ -f scripts/ledger_apply.py ]; then
+  for L in $(printf '%s\n' "$OWNED" | grep '/claims\.yaml$'); do
+    python3 scripts/ledger_apply.py "${L%/claims.yaml}" --verify-staged || { echo "commit-msg: 'Agent: scriptwriter' may change claims.yaml only as scripts/ledger_apply.py does (safe 'says' changes and nothing else). Hand the rest to the source-researcher." >&2; exit 1; }
+  done
+fi
 if [ -d .claude/agents ] && [ ! -f ".claude/agents/$NAME.md" ]; then
   echo "commit-msg: 'Agent: $NAME' is not a specialist (no .claude/agents/$NAME.md). Names: $(ls .claude/agents | sed 's/\.md$//' | tr '\n' ' ')" >&2; exit 1
 fi

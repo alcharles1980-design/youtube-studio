@@ -2,6 +2,12 @@
 
 **First, the cloud (30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py pictures content/<folder>` on the pushed commit; do not run the pack on this machine (a local run holds the heavy lock the film needs). This holds wherever this page names the pack.
 
+## Before the script: the outline, and the ledger after a draft (30 Dec 2026)
+| Command | What you get | Test |
+|---|---|---|
+| `outline_check.py content/<folder>` (or `precheck.py ... --stage outline`), then one fresh read with `outline_read_prompt.md` | FAIL: a figure with no row id, our own sum not marked, a chapter with no turn or no lead, a plant or promise the ending drops, an unfinished table. It caught 0 of the 31 faults Credo's two fresh reads found (bases, unmarked joinings, overclaims): it is a form check, the read is the judge | `tests/test_outline_check.py` |
+| `../../scripts/ledger_apply.py content/<folder> <says file> [--dry-run]` | the scriptwriter's safe `says` in `claims.yaml`; the rest in `drafts/needs_researcher.md`. On Marvell's four says files: 136 of 219 rows applied (135 as the researcher did them), 83 sent on | `tests/test_ledger_apply.py` |
+
 ## Before the voice: the two early reads (scene films, 30 Dec 2026; advice, no check calls them)
 | Command | Then a fresh reader takes | What you get | Test |
 |---|---|---|---|
