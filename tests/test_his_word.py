@@ -259,6 +259,16 @@ def test_a_yes_recorded_for_another_box_passes_nothing_on_any_day():
     assert engine.albert_word(f'{ROUNDS} **Albert (31 Dec 2026):** "I accept it"', v.name) is None, 'the box itself does not count it either'
 
 
+def test_the_one_rule_needs_a_row_of_this_video_and_this_box_even_on_a_later_day():
+    import his_word
+    v = film(day='22 Dec 2026'); box = f'{ROUNDS} **Albert (22 Dec 2026):** "5. Its fine"'
+    assert his_word.yes_for(v, box, ['visuals']), 'the pictures changed on the 20th, he said it on the 22nd'
+    ledger(('22 Dec 2026', 'Albert approves the voice spend of up to $2', '5. Its fine', 'yes'))
+    assert his_word.yes_for(v, box, ['visuals']) is None, 'the only row is for another box'
+    ledger(('22 Dec 2026', ROUNDS_ROW, '5. Its fine', 'yes')); approve.LEDGER.write_text(approve.LEDGER.read_text().replace(v.name, '2026-12-22-y'))
+    assert his_word.yes_for(v, box, ['visuals']) is None, 'the only row is for another video'
+
+
 def test_the_same_short_yes_to_two_boxes_on_one_day_gets_two_rows():
     film(ledger=False)
     for box in ('Albert approves the script of this film', 'Albert approves the voice spend of up to $2'):
