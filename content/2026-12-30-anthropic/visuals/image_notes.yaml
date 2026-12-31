@@ -44,6 +44,13 @@ images:
     w: 1920
     h: 1088
     setting: receipt across the shop floor
+  an_p01_04:
+    p: 1
+    note: very close view along the front of open computer server racks packed with stacked units with metal cooling fins and bright green and white status lights, neat bundles of orange cables, deep blue
+      light, filling the whole frame.
+    w: 1920
+    h: 1088
+    setting: open accelerator racks, close
   an_p02_01:
     p: 2
     note: very close view of one thick brass token with a plain blank face standing on edge on a brass ledge against a deep bottle green wooden door, warm side light.
@@ -77,38 +84,42 @@ images:
     setting: cabinets soft focus
   an_p03_04:
     p: 3
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark sweater, head and shoulders, three quarter view looking right, placed right of centre with plain open background
-      on the left, deep press-red painted background.
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
+      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
+      over an open collared white shirt, three quarter view turned to the left, eyes looking to the left, alert serious look, head and shoulders, placed right of centre, plain open space on the left, behind
+      him a data centre aisle with tall black server racks and small blue status lights, painted in the same loose brushstrokes.
     w: 1920
     h: 1088
-    setting: portrait on red ground
+    setting: portrait in the data centre aisle
     portrait: true
     hard: true
     hard_why: painted likeness, must match the other portraits
-  an_p03_05:
-    p: 3
-    note: three thick solid brass tokens with plain blank faces, a raised rim and chunky edges lying side by side in an open small wooden box on a warm wood table, soft daylight.
-    w: 1920
-    h: 1088
-    setting: three tokens leaving a box
   an_p04_01:
     p: 4
-    note: a small podcast studio at night, two empty chairs facing each other across a wooden table with two microphones on arms, one warm lamp, city lights outside.
+    note: a small podcast studio at night, two empty chairs facing each other across a wooden table, two microphones each on a short round desk stand in the middle of the table, nothing above them, one
+      warm table lamp, city lights outside the window.
     w: 1920
     h: 1088
     setting: night podcast studio
+  an_p04_02:
+    p: 4
+    note: very close view of one pair of black studio headphones resting on a dark wooden table beside a small glowing red recording lamp, warm evening light, soft background of orange acoustic panels.
+    w: 1920
+    h: 1088
+    setting: headphones by the recording lamp
   an_p04_03:
     p: 4
-    note: aerial view of an enormous flat building site with rows of new concrete foundation slabs stretching to the horizon under a heavy blue evening sky.
+    note: wide high view from a gantry over an immense data centre hall, dozens of long rows of server racks with small blue and violet lights running away to the far distance, white cable trays overhead,
+      shiny floor.
     w: 1920
     h: 1088
-    setting: vast building site of slabs
+    setting: immense data hall from a gantry
   an_p04_04:
     p: 4
-    note: one large square computer chip on a clean dark bench, fine gold contacts catching blue light, very close.
+    note: very close view of an open computer server tray pulled out of a rack, four large processor lids of perfectly blank smooth silver metal in a row with copper heat pipes and gold contacts, blue light.
     w: 1920
     h: 1088
-    setting: chip on a bench
+    setting: open server tray
   an_p04_05:
     p: 4
     note: an old brass balance scale, one pan hanging much lower than the other, against a plain dark blue wall.
@@ -117,7 +128,7 @@ images:
     setting: balance scales
   an_p04_06:
     p: 4
-    note: the dark podcast studio seen from the doorway, one empty chair lit by a single cool lamp, the right half deep shadow.
+    note: a dim podcast studio at night, one empty chair and one microphone on a boom arm on the left lit by a single cool lamp, the whole right half a wall of soft deep blue acoustic foam in gentle shadow.
     w: 1920
     h: 1088
     setting: night podcast studio, from the door
@@ -239,10 +250,11 @@ images:
     setting: rain on the shop street
   an_p08_05:
     p: 8
-    note: a row of temporary white equipment containers with thick black cables set down on gravel beside a building, bright midday.
+    note: a temporary data centre container standing on gravel with its wide end doors open, inside two rows of server racks full of blinking green and blue lights, thick black cables running across the
+      gravel, overcast daylight.
     w: 1920
     h: 1088
-    setting: rented cooling containers
+    setting: open temporary data container
   an_p08_06:
     p: 8
     note: a wooden donation box with a brass slot on a deep bottle green counter beside a stack of plain blank certificates.
@@ -333,10 +345,10 @@ images:
     setting: Washington federal avenue (archive)
   an_p11_02:
     p: 11
-    note: two identical long windowless white computing halls side by side on a plain, seen from above at dawn.
+    note: seen straight on, two separate glass walled server rooms side by side, each full of tall server racks, the left one lit cool blue and the right one lit warm amber, a solid dark wall between them.
     w: 1920
     h: 1088
-    setting: two identical halls
+    setting: two server rooms side by side
   an_p11_03:
     p: 11
     note: a blank white sheet of paper on a dark walnut desk, seen from above.
@@ -423,8 +435,9 @@ images:
     setting: string under the back door
   an_p15_01:
     p: 15
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain shirt, front view, looking thoughtful, placed right of centre with plain open background on the left, deep bottle
-      green painted background.
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
+      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
+      over an open collared white shirt, front view, thoughtful look, mouth closed, head and shoulders, placed right of centre, plain open deep bottle green painted background on the left.
     w: 1920
     h: 1088
     setting: portrait on green ground
@@ -544,8 +557,10 @@ images:
     setting: shop side door with a long shadow on the step
   an_p18_02:
     p: 18
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view with eyes lowered in thought, placed right of centre with plain open background
-      on the left, deep ochre painted background.
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
+      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
+      over an open collared white shirt, side profile facing left with eyes lowered, writing at a desk under a green shaded lamp, head, shoulders and the desk, placed right of centre, plain open deep ochre
+      painted background on the left.
     w: 1920
     h: 1088
     setting: portrait on ochre ground
@@ -749,8 +764,10 @@ images:
     setting: two plain dice on green cloth
   an_p24_01:
     p: 24
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, three quarter view looking left, placed right of centre with plain open background
-      on the left, slate blue painted background.
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
+      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
+      over an open collared white shirt, seen from a little below, three quarter view, calm careful expression, seated in a brown leather armchair, waist up, smaller in the frame, placed on the right, plain
+      open slate blue painted background on the left.
     w: 1920
     h: 1088
     setting: portrait on slate blue ground
@@ -1569,8 +1586,10 @@ images:
     setting: US Capitol at dusk in winter
   an_p46_02:
     p: 46
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders in profile turned slightly forward, placed right of centre with plain open background
-      on the left, deep plum painted background.
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
+      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
+      over an open collared white shirt, head turned a little to one side and tilted, eyes on the viewer, listening, very large close-up of the face on the right half, deep plum painted background on the
+      left.
     w: 1920
     h: 1088
     setting: portrait on plum ground
@@ -1603,10 +1622,10 @@ images:
     setting: a river delta from above
   an_p47_02:
     p: 47
-    note: a vast computing campus seen from the air at night, long halls lit brilliant white to the horizon.
+    note: aerial night view of a vast data centre campus, very long low windowless white halls with rows of large round cooling fans on their flat roofs, an electricity substation beside them, floodlights.
     w: 1920
     h: 1088
-    setting: vast computing campus at night lit white
+    setting: data campus at night from the air
   an_p48_01:
     p: 48
     note: a large round golden pie-like disc cut into unequal wedges on a wooden chopping board, one wedge much bigger, from above.
@@ -1700,8 +1719,10 @@ images:
     setting: the green shop at sunrise, open
   an_p51_03:
     p: 51
-    note: Dario Amodei, a man in his early forties with dark curly hair and glasses, plain dark top, head and shoulders, front view looking straight out as if waiting for a question, placed right of centre
-      with plain open background on the left, deep bottle green painted background.
+    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
+      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
+      over an open collared white shirt, front view looking straight out as if waiting for a question, seated behind a wooden witness table with one small microphone, waist up, placed right of centre, behind
+      him warm wood panelling of a hearing room, painted in the same loose brushstrokes, open wall on the left.
     w: 1920
     h: 1088
     setting: last portrait, waiting for a question

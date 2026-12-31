@@ -1,12 +1,12 @@
 # R18b (channel/SOURCES_YAML.md): the archive pictures, crops of US government documents (17 USC 105); emblems and the GPO stamp cropped out. Made by visuals/docs.py.
 # Found and opened by the source-researcher, 30 Dec 2026 (handoff/26-source-researcher-to-art-director.md). Every credit_line goes in the package description.
 items:
-- id: doc_p01_title
-  url: https://www.congress.gov/crs_external_products/R/PDF/R48646/R48646.3.pdf
-  title: Congressional Research Service R48646, Data Centers and Their Energy Consumption, PDF page 1
-  author: Congressional Research Service
+- id: doc_p03_ceo
+  url: https://www.govinfo.gov/content/pkg/CHRG-118shrg53503/pdf/CHRG-118shrg53503.pdf
+  title: US Senate hearing S. Hrg. 118-108, Oversight of A.I., 25 July 2023, PDF page 10 (heading of Dario Amodei's statement)
+  author: US Senate Committee on the Judiciary
   licence: US government public domain
-  credit_line: 'Photo: page only, Congressional Research Service, R48646'
+  credit_line: 'Photo: page only, US Senate, S. Hrg. 118-108'
   date_fetched: '2026-12-30'
   chapter: Hook
   kind: document
@@ -38,11 +38,11 @@ items:
   chapter: 3
   kind: document
 - id: doc_p25_centre
-  url: https://www.congress.gov/crs_external_products/R/PDF/R48646/R48646.3.pdf
-  title: Congressional Research Service R48646, Data Centers and Their Energy Consumption, PDF page 8
+  url: https://www.congress.gov/crs_external_products/IF/PDF/IF12899/IF12899.4.pdf
+  title: Congressional Research Service IF12899, Data Centers and Cloud Computing, PDF page 1 (capacity and AI demand)
   author: Congressional Research Service
   licence: US government public domain
-  credit_line: 'Photo: page only, Congressional Research Service, R48646'
+  credit_line: 'Photo: page only, Congressional Research Service, IF12899'
   date_fetched: '2026-12-30'
   chapter: 4
   kind: document

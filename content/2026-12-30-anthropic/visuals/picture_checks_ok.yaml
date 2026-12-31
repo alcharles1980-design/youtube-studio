@@ -1,3 +1,6 @@
 # reviewed false alarms (pipeline/qa/pic_common.py)
 ocr:
   an_p10_02: {words: [agi], reason: "rows of rooftop fan grilles with blue lights, looked at full size: no lettering (art-director, 30 Dec 2026)"}
+note_match:
+  an_p03_04: {reason: "painted portrait in a data centre aisle, looked at full size against its note: matches; the score is low because six portraits share one long likeness description (art-director, 30 Dec 2026)"}
+  an_p18_02: {reason: "profile writing at a desk under a green lamp on ochre, looked at full size: matches; same shared likeness description lowers the score (art-director, 30 Dec 2026)"}

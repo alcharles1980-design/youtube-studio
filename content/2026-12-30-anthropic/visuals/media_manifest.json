@@ -3,10 +3,10 @@
  "note": "pictures live on Hugging Face, not in git; `python3 pipeline/imagery/media_sync.py fetch content/<folder>` restores them",
  "files": [
   {
-   "path": "visuals/archive/doc_p01_title.jpg",
-   "sha256": "38ce4b82601140ab8f3dfa6807a526c59bfe3f8485deb692df31eaba0935de45",
-   "size": 172707,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p01_title.jpg",
+   "path": "visuals/archive/doc_p03_ceo.jpg",
+   "sha256": "6ea517b11ca082f34502245c140ea5b5cd15e7b0f9ff61b23336c5093b9529f9",
+   "size": 171604,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p03_ceo.jpg",
    "source": "visuals/sources.yaml"
   },
   {
@@ -25,22 +25,22 @@
   },
   {
    "path": "visuals/archive/doc_p20_cloud.jpg",
-   "sha256": "faf3d902c542768666227aa618baf12a4266dcfc4c70cc459da8b0e3ccae3d21",
-   "size": 170830,
+   "sha256": "3fcfd46f920e6b3d1b5ce745cbbc48862372f0b7f9f63d7568211c50f7a386f2",
+   "size": 216368,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p20_cloud.jpg",
    "source": "visuals/sources.yaml"
   },
   {
    "path": "visuals/archive/doc_p25_centre.jpg",
-   "sha256": "e90b1700d8ee3b5dc0e0200ea3d42e273bf8a8e21b704bf7ac1519a42013be5a",
-   "size": 284570,
+   "sha256": "5ad110ce0206ca6faa3bad8b418291d13cd098127733eb1d07943519e65bd6bb",
+   "size": 166639,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p25_centre.jpg",
    "source": "visuals/sources.yaml"
   },
   {
    "path": "visuals/archive/doc_p46_300m.jpg",
-   "sha256": "19aa563515b82490b036e05f1282a34313a9febe636abd3aa9380469e303c473",
-   "size": 193895,
+   "sha256": "70aa7df645d98538bda9677f5157e8b1dd5bb3bb1764578acddd47962728b5fe",
+   "size": 196182,
    "hf_path": "videos/2026-12-30-anthropic/visuals/archive/doc_p46_300m.jpg",
    "source": "visuals/sources.yaml"
   },
@@ -101,10 +101,10 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
-   "path": "visuals/backgrounds/an_p01_03.jpg",
-   "sha256": "31a84c6f4a2dd743a4effb157b05d4c527e468b8a9e16bf1fb00bb19d8d23a4d",
-   "size": 611630,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p01_03.jpg",
+   "path": "visuals/backgrounds/an_p01_04.jpg",
+   "sha256": "284b0ac60d992d73015e7d134dd5633089e691bf8a795e3d2972724eb443b3ed",
+   "size": 633618,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p01_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
@@ -144,8 +144,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p03_04.jpg",
-   "sha256": "73cfc562c784e3737f947f014aabe757715219a2adaf95a930f80c126c7b2226",
-   "size": 475573,
+   "sha256": "cab3851e098c94772ec1c9459e740083820e24f721ab61080d4d2a85b9f4f963",
+   "size": 441516,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p03_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -158,22 +158,29 @@
   },
   {
    "path": "visuals/backgrounds/an_p04_01.jpg",
-   "sha256": "76987c4f8e9986c9f61ae1f111639ae5b5c4d273d438516266cadbe50c7ea6ae",
-   "size": 444398,
+   "sha256": "bbc61953238773a7f4c0aa162598291abf3591615e2cfe249d77bbbf82c08500",
+   "size": 348636,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p04_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/an_p04_02.jpg",
+   "sha256": "4463a34d5576943fd551652e813e0812ad16b4f30a04f75111f6ff12297d87b2",
+   "size": 282127,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p04_02.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/an_p04_03.jpg",
-   "sha256": "2f42b82220c6b7bd05d73f31e24610002e088040b9f1034d7d5cc12ad3182de9",
-   "size": 602146,
+   "sha256": "19d3f40317c2f3548138b1a0808dff82cbad7fe1d4e03dca9d1434fcffc4b0d0",
+   "size": 585204,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p04_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/an_p04_04.jpg",
-   "sha256": "cb57545829ad5e22cb295dfebdf6bcb5e0dafde336057df2fc11b7a1b13a2020",
-   "size": 429603,
+   "sha256": "8c81caa6d7a2b551ed3921ce239cbd99fc73c5ab8340628a62bcb1ee472f6656",
+   "size": 574270,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p04_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -186,8 +193,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p04_06.jpg",
-   "sha256": "44c01a629f3493619bb1f3824029ac1566306d68fc399d10ddbab5bfd5c8a73d",
-   "size": 370937,
+   "sha256": "3472d4d99d4e83bf6d2279eb134d83dc7659504fd21224abc72434d830b7493f",
+   "size": 490412,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p04_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -207,8 +214,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p05_03.jpg",
-   "sha256": "41314d0892f8dfd345546435d1a8286c86da972ba5db31c96e96ee5e284345c3",
-   "size": 475251,
+   "sha256": "2cf12a3e663d614804032c27f712ed8667490d306c85d5cb1410944becfa4245",
+   "size": 453926,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p05_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -326,8 +333,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p08_05.jpg",
-   "sha256": "94ca77b6efcf885a1c2baae194aff9e189cfb8c30dd8bcc9f19e160612286865",
-   "size": 572864,
+   "sha256": "8e61eecf32b8aa2df919ce7feb9d994659c4a3abbd548a94de6ae6d0f84fdc9b",
+   "size": 621654,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p08_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -438,8 +445,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p11_02.jpg",
-   "sha256": "8a51b3401e8d692556a0e1a94d9d45986b04977a6d592682ec3b8f6b9bb1f59b",
-   "size": 520769,
+   "sha256": "9901d26a004f3aed498eead49a6e987c03eb0a96af482abbe031b5e41d347d14",
+   "size": 900392,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p11_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -564,8 +571,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p15_01.jpg",
-   "sha256": "9d55fa1a14690523d5f519fba49052c8aed9a2f9ae0a5f0dbdaaba533de73acf",
-   "size": 531538,
+   "sha256": "436ba5e0bf8c08555d4416ea891cbaff810bcbf8dc132cda33930b75a1174a7a",
+   "size": 472647,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p15_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -683,8 +690,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p18_02.jpg",
-   "sha256": "3c840384459588dd5f1c043dfc3a34fadcd670a626d67a370ced5be0dca6e889",
-   "size": 506765,
+   "sha256": "76a1ffd50dec73ee86f58996f0f44236419b469bd931f7a0fe07cd3182ff15e3",
+   "size": 429261,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p18_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -928,8 +935,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p24_01.jpg",
-   "sha256": "ab6b25a494346e7e94df554a216384c17dc6578103935fe34a8d99fa92dfddad",
-   "size": 346880,
+   "sha256": "f04446eb6bf358fa0701ea4c549debcc312ddde744841d7b7103f75edbd4e4af",
+   "size": 396405,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p24_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -969,13 +976,6 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
-   "path": "visuals/backgrounds/an_p25_02.jpg",
-   "sha256": "acf5587a1bd56aec1f8a4079bc18270a1e7390492989da4ef7fea9eefefc74e2",
-   "size": 1458841,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p25_02.jpg",
-   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
-  },
-  {
    "path": "visuals/backgrounds/an_p25_03.jpg",
    "sha256": "a76a5841ade08b9f42c433228f6d310085409fc002f27824f324b05a62147461",
    "size": 586567,
@@ -994,6 +994,13 @@
    "sha256": "686e3d42a9106afaf40e890c6e26426c3bfc28ca7bdf4da5fde9e11b4084aee3",
    "size": 388982,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p25_05.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/an_p25_06.jpg",
+   "sha256": "843dd7ef4a2a27e9442de4e2d980cd9ad3525762e38e86d2ab8422d6ed83902a",
+   "size": 629810,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p25_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
@@ -1866,8 +1873,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p46_02.jpg",
-   "sha256": "1f766c28bd6381a4046993f2c6a4e61175146cd7f0c34dab051c6ca316ad3d38",
-   "size": 439286,
+   "sha256": "ebf36592f3be3bbbfa84474dcf1c938b42fbb9d821cbb2b7c1cd755fff7e6a69",
+   "size": 424969,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p46_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1901,8 +1908,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p47_02.jpg",
-   "sha256": "d6e61ab412afcf695bf79103b0476a0632a355cd17696bcfe13eab6eb2777324",
-   "size": 837338,
+   "sha256": "c743d92891affc75a61136a883f3b6c0c4e18d7527f3a0e74745ddd36a5613cd",
+   "size": 826762,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p47_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2027,8 +2034,8 @@
   },
   {
    "path": "visuals/backgrounds/an_p51_03.jpg",
-   "sha256": "fbaa60b5f1a3013cea1e07a9b6c87f509004a92505d42b574327bc6b18175008",
-   "size": 390795,
+   "sha256": "21f17c978bb2938cc9dfbad2d65787a472dc8be44c438208bcdfc762cfae76a1",
+   "size": 441869,
    "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p51_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2082,10 +2089,10 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
-   "path": "visuals/depth/an_p01_03.png",
-   "sha256": "704ce70e3c52f8a66f91a0a23f21d13dfb74723551c41b9631b817601af6ab43",
-   "size": 106391,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p01_03.png",
+   "path": "visuals/depth/an_p01_04.png",
+   "sha256": "202c6d7fb29687a3961143f8c8f9ff3a01fa998ce1687088eb412fd8c0f08b9f",
+   "size": 163775,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p01_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
@@ -2125,8 +2132,8 @@
   },
   {
    "path": "visuals/depth/an_p03_04.png",
-   "sha256": "9af8125a800153441a647b01069d1556a4f850f3ba8adf9fb0f99196c4170cc1",
-   "size": 173222,
+   "sha256": "f3efa8edffc221562c31f5e272b34dd7445e91b6b3f6f3d5efcbd7f22f23fe92",
+   "size": 137633,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p03_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2139,22 +2146,29 @@
   },
   {
    "path": "visuals/depth/an_p04_01.png",
-   "sha256": "80269a3e41ea536e913edf6f9da1bc518da2fd12b4ff7c9723f6883f4cadf6c6",
-   "size": 154128,
+   "sha256": "b7ad4b5d0e6e251d842f6e1c55e77e670f7cc384d85618e2afb49d62a8cf65af",
+   "size": 142409,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p04_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/depth/an_p04_02.png",
+   "sha256": "7acdaab0fcbd339e3561a1604486afc1c42be53bc8ba88b71d6ebc025ee8fda1",
+   "size": 130770,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p04_02.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/depth/an_p04_03.png",
-   "sha256": "04ffecdd77b380143fcc9e10cc4e01780a917c19b43f980f3fb1f170137669e3",
-   "size": 65666,
+   "sha256": "f6f18896debc1cc84250c273d4b73e1f51c7acae64a1609f61651607f85ba55b",
+   "size": 159334,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p04_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/an_p04_04.png",
-   "sha256": "142698d3a36f304f50ee26b641860b5365889881e2490909312cf9a837d72ac5",
-   "size": 126740,
+   "sha256": "2950e0453dbe82253ea038f7ff6b90ab74a69f0423b93bd3518d4e03fe5808b8",
+   "size": 224987,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p04_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2167,8 +2181,8 @@
   },
   {
    "path": "visuals/depth/an_p04_06.png",
-   "sha256": "f4bff2ed46909bc4566f4049bf3c072b2982307d71b4ca1c2f67cb7f80020013",
-   "size": 66516,
+   "sha256": "1c2f3b4a11d5095ab4977d932ebef122e6eeb48a0e45215e198ccf15701d5ece",
+   "size": 137938,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p04_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2307,8 +2321,8 @@
   },
   {
    "path": "visuals/depth/an_p08_05.png",
-   "sha256": "19224572cf1aa0cbbed87a0785bde1536a719c0948324408a275251025c98950",
-   "size": 118341,
+   "sha256": "fa80d0a214b334d2106e63dcc118428b21d071db466b1fab1d4c084665ac11e6",
+   "size": 98899,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p08_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2419,8 +2433,8 @@
   },
   {
    "path": "visuals/depth/an_p11_02.png",
-   "sha256": "65bac8c07a8086a93e6b64f5f151dce56de713c8e2113273cafe25dcb02b7d35",
-   "size": 167712,
+   "sha256": "e90fa9602bafa5347884b01cb161feff27a8a7521208be36dfa3090ea34b4712",
+   "size": 266724,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p11_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2545,8 +2559,8 @@
   },
   {
    "path": "visuals/depth/an_p15_01.png",
-   "sha256": "1ec1c7034127eb3605699f6ee58c1e8fd7e07ac4a6af6b1e87e2045b97cc4dfb",
-   "size": 175776,
+   "sha256": "1903d07a1e2d396ae7ce8a916a1de4b767743723ff7c88992136ca33779428e2",
+   "size": 175397,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p15_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2664,8 +2678,8 @@
   },
   {
    "path": "visuals/depth/an_p18_02.png",
-   "sha256": "224d7f99ea1f9237ebfdaff8ae14f39dff0c3509c9209d2fde7bd2188aae87ce",
-   "size": 174669,
+   "sha256": "f623462bef67fce7c3c5ac99fedf7557f2bc2bc846553a76c5d3bfc9bc554bff",
+   "size": 186271,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p18_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2909,8 +2923,8 @@
   },
   {
    "path": "visuals/depth/an_p24_01.png",
-   "sha256": "5e9e4528e07d08347dd4fbd4240c700cfa8f08c1fa2ba0036adb30d8753a18fc",
-   "size": 140414,
+   "sha256": "353cbfe27d3bd3d20fa1ab9209ecb42c5b19ccb6d8e3b42b7b194e0d042dd6be",
+   "size": 158989,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p24_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2950,13 +2964,6 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
-   "path": "visuals/depth/an_p25_02.png",
-   "sha256": "10b3f76644c4cef644c0e7449f62b790058115b80a914d550bae42d43b9c0cde",
-   "size": 438937,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p25_02.png",
-   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
-  },
-  {
    "path": "visuals/depth/an_p25_03.png",
    "sha256": "6e87c0bfcd08c2893c5375d0266bb4e32ce69920e62ba9c47930b1c9fe6b64d1",
    "size": 106435,
@@ -2975,6 +2982,13 @@
    "sha256": "3a27fb161963bf3fb41b12c4ea50d5ff7aa20b079a96c4bb6c8b10ae8fef8356",
    "size": 164634,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p25_05.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/an_p25_06.png",
+   "sha256": "72fa690089ce5836ca576df9dbb9e212e1d5ce4d8fc2b2123b7e96ef40b46942",
+   "size": 85361,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p25_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
@@ -3847,8 +3861,8 @@
   },
   {
    "path": "visuals/depth/an_p46_02.png",
-   "sha256": "fc1459bd5ac892a8009ff977d8005a719b85b35106fb1f5f33dc81373f5c87a0",
-   "size": 139506,
+   "sha256": "452089a4530d6c80bdd2a874e6e62aa56f1d4aba12db2e6ccc8d3528ad00f6ff",
+   "size": 200885,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p46_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3882,8 +3896,8 @@
   },
   {
    "path": "visuals/depth/an_p47_02.png",
-   "sha256": "ebfbe31968dac460252b031b734da6c03db26bd654eaab952993642e88e72e96",
-   "size": 178597,
+   "sha256": "fcdc0486031f26c38f72a186ff0eee0cdba440c8fa86d3d21a571b47cd78685e",
+   "size": 191113,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p47_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4008,8 +4022,8 @@
   },
   {
    "path": "visuals/depth/an_p51_03.png",
-   "sha256": "c7535f5c9816b3525ce6cb7ba41ba6f880444cab7a1261b9bb927852fb2d1fa8",
-   "size": 168700,
+   "sha256": "d2d68b9bd4ac1655e0236ba0f9e20c2656b2bf802ef2d2d1f28c07d6e70fb7c2",
+   "size": 114805,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p51_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   }

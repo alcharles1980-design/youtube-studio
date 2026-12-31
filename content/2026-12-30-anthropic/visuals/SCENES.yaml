@@ -125,19 +125,19 @@ scenes:
         value: 386000000
         shown: $386m
         claim: c44
-        'on': '2024'
+        'on': '2023'
         colour: cyan
       - label: '2025'
         value: 4585000000
         shown: $4.6bn
         claim: c45
-        'on': '2025'
+        'on': '2023'
         colour: cyan
       - label: Jul to Sep 2026
         value: 16956000000
         shown: $17bn
         claim: c48
-        'on': put together
+        'on': more than
         colour: yellow
     shot:
       framing: wide
@@ -181,25 +181,18 @@ scenes:
       arrives_on: 900 billion
       place: top right
       at_about_s: 16.83
-      number_style: T
-    layout: sum
+      number_style: C
+    layout: photo
     rows:
     - c81
     credit: ILLUSTRATION
-    graphic:
-      terms:
-      - big: About $900bn
-        small: committed spend, the prospectus calls it
-        claim: c81
-        'on': 900 billion
-        colour: yellow
     shot:
       framing: wide
       place: inside
       angle: aerial
       kind: chart
       tone: warm
-  - file: visuals/archive/doc_p01_title.jpg
+  - file: visuals/backgrounds/an_p01_04.jpg
     from_words: nearly all of it
     words: nearly all of it on the computers that run its AI.
     seconds: 4.07
@@ -212,18 +205,17 @@ scenes:
     layout: photo
     rows:
     - c81
-    credit: 'Photo: page only, Congressional Research Service, R48646'
-    archive_wanted: report title page
+    credit: ILLUSTRATION
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: document
+      kind: photo
       tone: warm
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
 - paragraph: 2
   scene: h02
-  headline: Three doors into the shop
+  headline: Follow the money
   spoken: So when money goes into Anthropic, who ends up with it?
   t0: 21.87
   dur: 4.07
@@ -266,7 +258,7 @@ scenes:
       tone: cool
 - paragraph: 3
   scene: h03
-  headline: Two unflattering answers
+  headline: Two awkward facts
   spoken: Following the money turns up two awkward facts. In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario
     Amodei, has sold shares of his own three times.
   t0: 25.94
@@ -278,7 +270,7 @@ scenes:
     seconds: 2.96
     text:
       type: key phrase
-      words: Two awkward facts
+      words: The computer bill and the share sales
       arrives_on: awkward facts
       place: top right
       at_about_s: 28.06
@@ -342,7 +334,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/an_p03_04.jpg
+  - file: visuals/archive/doc_p03_ceo.jpg
     from_words: And its chief executive,
     words: And its chief executive, Dario Amodei,
     seconds: 2.22
@@ -350,37 +342,38 @@ scenes:
       type: name
       words: Dario Amodei, chief executive
       arrives_on: Dario Amodei
-      place: left third
+      place: right third
       at_about_s: 39.27
     layout: photo
-    credit: PAINTED PORTRAIT
+    credit: 'Photo: page only, US Senate, S. Hrg. 118-108'
+    archive_wanted: heading of the statement of Dario Amodei
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
-      kind: illustration
+      kind: document
       tone: warm
-  - file: visuals/backgrounds/an_p03_05.jpg
+  - file: visuals/backgrounds/an_p03_04.jpg
     from_words: has sold shares
     words: has sold shares of his own three times.
     seconds: 2.96
     text:
       type: figure
       words: Sold shares of his own three times
-      arrives_on: three times
-      place: top right
-      at_about_s: 42.11
+      arrives_on: sold shares
+      place: left third
+      at_about_s: 40.32
     layout: photo
     rows:
     - c227
     - c265
     - c112
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026; our sum.'
 - paragraph: 4
@@ -393,20 +386,41 @@ scenes:
   pictures:
   - file: visuals/backgrounds/an_p04_01.jpg
     from_words: The computers could sink
-    words: The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.
-    seconds: 4.81
+    words: The computers could sink him,
+    seconds: 1.85
     text:
       type: date
       words: The computers could sink him
       arrives_on: could sink him
       place: bottom left
-      at_about_s: 43.83
+      at_about_s: 43.89
     layout: photo
     rows:
     - c28
     credit: ILLUSTRATION
     shot:
       framing: wide
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/an_p04_02.jpg
+    from_words: Amodei told the
+    words: Amodei told the Dwarkesh Podcast in February 2026.
+    seconds: 2.96
+    text:
+      type: date
+      words: Dwarkesh Podcast, February 2026
+      arrives_on: Dwarkesh Podcast
+      place: bottom left
+      at_about_s: 45.79
+      number_style: L
+    layout: photo
+    rows:
+    - c28
+    credit: ILLUSTRATION
+    shot:
+      framing: close
       place: inside
       angle: ground
       kind: photo
@@ -418,9 +432,9 @@ scenes:
     text:
       type: figure
       words: 'Supposed case: a trillion dollars a year of computers'
-      arrives_on: trillion dollars a year
+      arrives_on: Suppose he ordered
       place: top right
-      at_about_s: 49.19
+      at_about_s: 47.78
     layout: photo
     rows:
     - c28
@@ -479,7 +493,7 @@ scenes:
         value: 800
         shown: $800bn
         claim: c28
-        'on': 800 billion
+        'on': sales came
         colour: cyan
     shot:
       framing: medium
@@ -499,7 +513,7 @@ scenes:
       at_about_s: 57.19
       who: Dario Amodei
       when: 13 February 2026
-      where: Dwarkesh Podcast, on a supposed case
+      where: 'Dwarkesh Podcast. Supposed: $1 trillion of computers, $800bn of sales. Hedge: protection if a bet goes wrong'
       design: side
     layout: photo
     rows:
@@ -523,7 +537,7 @@ scenes:
       at_about_s: 62.14
       who: Dario Amodei
       when: 13 February 2026
-      where: 'Dwarkesh Podcast, on a supposed case. Hedge: protection if a bet goes wrong'
+      where: Dwarkesh Podcast, on that supposed case
       design: side
     layout: photo
     rows:
@@ -538,7 +552,7 @@ scenes:
   source_line: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
 - paragraph: 5
   scene: h05
-  headline: Buying a hell of a lot
+  headline: But still buying
   spoken: That was why he wouldn't buy that much. But in the same interview he said, "We're buying a lot. We're buying a hell of a lot."
   t0: 65.17
   dur: 9.63
@@ -2514,7 +2528,7 @@ scenes:
     rows:
     - c57
     credit: 'Photo: page only, Congressional Research Service, IF12899'
-    archive_wanted: the congressional note that explains cloud computing
+    archive_wanted: what a cloud is
     shot:
       framing: medium
       place: inside
@@ -3198,8 +3212,8 @@ scenes:
     layout: photo
     rows:
     - c298
-    credit: 'Photo: page only, Congressional Research Service, R48646'
-    archive_wanted: the report on the equipment in a data centre
+    credit: 'Photo: page only, Congressional Research Service, IF12899'
+    archive_wanted: capacity cannot meet demand
     shot:
       framing: close
       place: inside

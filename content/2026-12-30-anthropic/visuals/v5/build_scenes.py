@@ -144,6 +144,11 @@ def quote_times(sh):
     ix = IDX[sh['p']]
     if t is None or k + len(quote.split()) > len(ix): return []
     return [tm[i][0] if i in tm else t for i in ix[k:k + len(quote.split())]]
+def least(pic):      # P27: a number holds MIN; a picture with no figure may be shorter, so a short sentence does not push the later pictures off their words (opening review 11, findings 1 and 3)
+    return MIN if re.search(r'\d', pic['text']['words']) else 2.0
+def runs_on(i):      # one quotation split over two cards: the first need not stand after its last word, the voice goes straight on
+    a, b = shots[i], shots[i + 1] if i + 1 < len(shots) else None
+    return bool(b and a['sc'] is b['sc'] and a['pic']['text'].get('who') and b['pic']['text'].get('who') and not a['pic']['text']['words'].rstrip('"').endswith(('.', '?', '!')))
 def need(sh):
     pic, key = sh['pic'], f"{sh['sc']['scene']}.{sh['pi']}"
     if full(pic):
@@ -157,7 +162,7 @@ def need(sh):
         return max(sh['base'], min(late + hold(kind) + 0.03, sh['room'] + WAIT))
     if pic['text'].get('who'):          # a spoken quotation: its picture stays until the last quoted word has been said, and a little longer
         times = quote_times(sh)
-        return max(MIN, times[-1] - sh['t'] + QUOTE_HOLD) if times else MIN
+        return max(least(pic), times[-1] - sh['t'] + (0.5 if runs_on(shots.index(sh)) else QUOTE_HOLD)) if times else least(pic)
     a = 0
     g = GRAPH.get(key)
     if g: a = panel_anim(g['mode'], len(g.get('items', [1])))
@@ -168,7 +173,7 @@ def need(sh):
     anim_ = a
     if said is not None: a = max(a, min(said - sh['t'] - EARLY - lead(sh) + anim_, sh['room'] - lead(sh) - HOLD - 0.02))
     if key in HOLD_TAG: a = max(a, 0.3 + 0.03 - lead(sh))          # its figure comes with the picture and then stays HOLD s (P27)
-    return max(MIN, lead(sh) + a + HOLD + 0.02) if a else MIN
+    return max(MIN, lead(sh) + a + HOLD + 0.02) if a else least(pic)
 HOLD_TAG = set(GRAPH.get('hold_tag', []))
 VIEWS = GRAPH.get('views', {})
 WAIT = float(os.environ.get('V5_WAIT', 0.5))                          # seconds a graphic may take from the next pictures to wait for a word
@@ -181,6 +186,9 @@ for i_, x in enumerate(shots):                                        # a label 
     stems_ = [norm(w)[:5] for w in tx_['words'].split() if len(norm(w)) >= 3]
     said_ = [w[1] for w in W if x['t'] - 0.2 <= w[1] <= x['t'] + 3.5 and any(norm(w[0]).startswith(m) for m in stems_)]
     if said_: M[i_] = max(M[i_], round(said_[0] - x['t'] + 0.25, 2))
+for i_, x in enumerate(shots):      # a quotation at the end of the hook or the film cannot hold past the voice: it must not pull the pictures before it off their words
+    if x['pic']['text'].get('who') and (i_ + 1 == len(shots) or (x['p'] < HOOK_N <= shots[i_ + 1]['p'])):
+        M[i_] = max(least(x['pic']), min(M[i_], round((HOOK_END if x['p'] < HOOK_N else END) - x['t'], 3)))
 # every picture as near its words as the needed lengths allow: isotonic regression (pool adjacent violators), the start of the
 # video and of the body fixed. t[i] = u[i] + the lengths needed before i, and u may never fall.
 ideal = [x['t'] for x in shots]
@@ -223,7 +231,7 @@ for _ in range(900):                       # wait for every word, then take back
     if not cut: break
 for i, x in enumerate(shots):              # a quotation stands whole after its last word: the next picture (and any it crowds) starts later
     times = quote_times(x) if x['pic']['text'].get('who') else []
-    if not times or i + 1 >= len(shots): continue
+    if not times or i + 1 >= len(shots) or runs_on(i): continue
     t_, j, moved = times[-1] + QUOTE_AFTER, i + 1, {}
     while j < len(shots) and shots[j]['t'] < t_ - 0.001:        # each crowded picture keeps the length it needs (M: a chart stays whole)
         moved[j] = t_; t_, j = t_ + M[j], j + 1
@@ -454,8 +462,9 @@ for j, i in enumerate(use):
     if pic['text']['type'] in ('label', 'name') and not isfull and not label_spoken(pic['text']['words'], W, s['t'], s['end']): UNSPOKEN.append(f"{key} \"{pic['text']['words']}\" ({s['t']:.1f}-{s['end']:.1f}: " + " ".join(w[0] for w in W if s['t'] - 0.5 <= w[1] <= s['end'] + 0.3) + ")")
     at, _ = find(s['p'], pic['text']['arrives_on'], max(0, s['k'] - 3))
     at = (at - T0 - 0.05) if at is not None else t + 0.4
-    el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - 1.6)), 3); el['t1'] = round(end - 0.02, 3)
-    if key in HOLD_TAG: el['t0'] = round(t + 0.3, 3)               # not on its word: too late to be read for HOLD s
+    read_ = 1.6 if re.search(r'\d', pic['text']['words']) else 1.0      # how long a card must stand before the cut; a card with no figure may wait for its word
+    el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - read_)), 3); el['t1'] = round(end - 0.02, 3)
+    if key in HOLD_TAG: el['t0'] = round(t + 0.02, 3)               # not on its word: too late to be read for HOLD s
     if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
     point = None if isfull or side else GRAPH.get('points', {}).get(stem)
@@ -537,7 +546,15 @@ html = (open(HERE / 'page2.html').read().replace('__BEATS__', json.dumps(BEATS))
 out = work / ('hook.html' if mode == 'hook' else 'page.html'); out.write_text(html)
 import glyphs; glyphs.check_file(out)
 json.dump(dict(T0=T0, TOTAL=TOTAL, mode=mode, beats=[{k: b[k] for k in ('t0', 'dur', 'para', 'id', 'add')} for b in BEATS], whole=WHOLE, parts=PARTS), open(work / ('hook_meta.json' if mode == 'hook' else 'meta.json'), 'w'))
-(work / 'build_warnings.txt').write_text('\n'.join(WARN))
+late = []      # a picture or its text more than 1 s off the word it goes with (opening review 11: the suggested check)
+for i in use:
+    s = shots[i]; key = f"{s['sc']['scene']}.{s['pi']}"
+    if abs(s['t'] - ideal[i]) > 1.0 and not s['chapter'] and i: late.append(f"{key} picture {s['t'] - ideal[i]:+.1f} s from its first words")
+    said_ = word_at(s, s['pic']['text']['arrives_on'])
+    tags = [o for b in BEATS if b['id'] == key for o in b['add'] if o['k'] == 'tag']
+    if said_ is not None and tags and abs(tags[0]['t0'] + T0 - said_) > 1.0: late.append(f"{key} text {tags[0]['t0'] + T0 - said_:+.1f} s from \"{s['pic']['text']['arrives_on']}\"")
+print(f'words and pictures more than 1 s apart: {len(late)}' + ''.join(f'\n  {x}' for x in late))
+(work / 'build_warnings.txt').write_text('\n'.join(WARN + late))
 ds = [b['dur'] for b in BEATS]
 print(f'scene page [{mode}]: {len(BEATS)} pictures, {TOTAL:.1f} s, clock 0 = video {T0:.2f} s; {len(BEATS) / TOTAL * 60:.1f} a minute; '
       f'shortest {min(ds):.1f}, longest {max(ds):.1f}, under 2.5: {sum(d < 2.5 for d in ds)}, over 5.5: {sum(d > 5.5 for d in ds)}; {len(WARN)} word-match warnings')

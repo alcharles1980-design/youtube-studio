@@ -1,0 +1,20 @@
+# confirmed picks of the hard pictures (pipeline/imagery/picks.py)
+picks:
+  an_p03_04:
+    sha256: cab3851e098c94772ec1c9459e740083820e24f721ab61080d4d2a85b9f4f963
+    version: 3
+  an_p15_01:
+    sha256: 436ba5e0bf8c08555d4416ea891cbaff810bcbf8dc132cda33930b75a1174a7a
+    version: 3
+  an_p18_02:
+    sha256: 76a1ffd50dec73ee86f58996f0f44236419b469bd931f7a0fe07cd3182ff15e3
+    version: 2
+  an_p24_01:
+    sha256: f04446eb6bf358fa0701ea4c549debcc312ddde744841d7b7103f75edbd4e4af
+    version: 3
+  an_p46_02:
+    sha256: ebf36592f3be3bbbfa84474dcf1c938b42fbb9d821cbb2b7c1cd755fff7e6a69
+    version: 1
+  an_p51_03:
+    sha256: 21f17c978bb2938cc9dfbad2d65787a472dc8be44c438208bcdfc762cfae76a1
+    version: 3

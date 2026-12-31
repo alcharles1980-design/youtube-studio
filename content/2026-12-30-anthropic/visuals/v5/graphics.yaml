@@ -5,5 +5,5 @@ views: {}
 ops:
   "$18.8bn": ["", "&rarr;", "="]      # c1e.2: computers, of which serving customers, = at most 26% (our sum)
   "$1.96bn": ["", "&rarr;"]           # chapter 5: seven founders together -> each
-# 30 Dec 2026 (opening, P27): figure cards with no graphic whose word comes too late in the picture to be read for 2.5 s: the card comes with its picture
-hold_tag: [h03.4, h04.1]
+# 30 Dec 2026 (opening, P27): list here a figure card whose word comes too late in the picture to be read for 2.5 s: it then comes with its picture
+hold_tag: [h01.1, h03.4, h04.2]

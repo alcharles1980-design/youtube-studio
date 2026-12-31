@@ -75,11 +75,41 @@ jobs:
   hardware: a100-large
   est_usd: 0.1
   actual_usd: 0.0821
-  note: 6 thumbnail portraits, 3 for this film and 3 for SpaceX (thumbnail/pics), job 6b35b79496fdc27e8a624e34, COMPLETED
+  note: 6 thumbnail portraits, 3 for this film and 3 for SpaceX (thumbnail/pics),
+    job 6b35b79496fdc27e8a624e34, COMPLETED
 - id: anthropic-image-20261231T034336-46b11f
   kind: image
   model: Z-Image-Turbo
   hardware: a100-large
   est_usd: 0.11
   actual_usd: 0.1
-  note: 9 for the thumbnails (6 likeness portraits, 3 data centres; thumbnail/pics), job 6b35cfa68ed4b5948f9f64f0, COMPLETED
+  note: 9 for the thumbnails (6 likeness portraits, 3 data centres; thumbnail/pics),
+    job 6b35cfa68ed4b5948f9f64f0, COMPLETED
+- id: anthropic-image-20261231T035833-59c528
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.18
+  actual_usd: 0.1979
+  note: 27 pictures, job 6b35d3088ed4b5948f9f6949, COMPLETED
+- id: anthropic-image-20261231T040442-8a9232
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.08
+  actual_usd: 0.0821
+  note: 1 pictures, job 6b35d45c8ed4b5948f9f6afc, COMPLETED
+- id: anthropic-image-20261231T040929-a01c95
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.08
+  actual_usd: 0.0563
+  note: 1 pictures, job 6b35d59996fdc27e8a628784, COMPLETED
+- id: anthropic-image-20261231T042313-f7f49a
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.15
+  actual_usd: 0.1492
+  note: 18 pictures, job 6b35d8d18ed4b5948f9f7112, COMPLETED

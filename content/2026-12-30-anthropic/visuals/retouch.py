@@ -425,13 +425,23 @@ def racks_mirrored(im):                  # a maker's sign on the wall goes, then
     out = marks(im, [(1650, 270, 1700, 380)], lambda p, g, m: np.ones(g.shape, bool), grow=3, radius=8)
     return cv2.flip(out, 1)
 
+def plain_trailers(im):                 # a garbled fleet number on the near trailer (opening review 11, finding 11)
+    dark = lambda p, g, m: (m - g) > 18
+    return marks(im, [(1390, 766, 1492, 816)], dark, grow=7, radius=6)
+
+def one_lamp(im): return crop(im, (188, 220, 1731, 1088))      # the second shade hanging with no cord goes (opening fix batch, draft 11)
+
+def no_red_sign(im): return crop(im, (212, 63, 1920, 1025))     # a small red sign with a garbled mark beside the hall is cut off
+
+def plain_earcup(im): return marks(im, [(696, 686, 790, 752)], lambda p, g, m: (g - m) > 9, grow=7, radius=6)      # a garbled maker's name on the earcup
+
 EDITS2 = {
     'p33_01': ('1c668d5ddab3f67f', ticker_screens), 'p23_06': ('adca097a151e9dce', chalk_stacks), 'p24_09': ('2ae495538b396227', honest_dice),
     'p50_05': ('bb80fb008d2aed20', nozzle_no_bell), 'p28_04': ('c99eb21b9dabf1dc', pad_no_rocket), 'p28_06': ('9a230b40ad37172a', empty_table),
     'p43_04': ('482e123bfefc6a4d', leaves_only), 'p09_03': ('e6a0551d3532726c', dollar_coin), 'p18_05': ('e3743b4fb27f5d4d', coin_pile),
     'p26_08': ('985fed5ec3844140', half_receipt), 'p49_03': ('fb39c35555f4d916', paid_column), 'p38_04': ('fc980b0bc6a22d86', three_days),
     'p39_11': ('47e1ef7d7fff1ef5', benches_close), 'p34_08': ('859074c07e1af863', envelopes_up), 'p48_06': ('f464905a91ead068', pouches_up),
-    'p18_07': ('89ef976c1c231183', mirror), 'p24_04': ('6512ebbeb82a5780', mirror), 'p45_03': ('b0173a5cdabd7b99', racks_mirrored),
+    'p18_07': ('89ef976c1c231183', mirror), 'p24_04': ('6512ebbeb82a5780', mirror), 'p45_03': ('b0173a5cdabd7b99', racks_mirrored), 'p04_01': ('d49196f5e56a3fe9', one_lamp), 'p47_02': ('fab9248235cc5ca9', no_red_sign), 'p04_02': ('ddb032b611a374bb', plain_earcup), 'p05_03': ('41314d0892f8dfd3', plain_trailers),
 }
 
 def main(only):

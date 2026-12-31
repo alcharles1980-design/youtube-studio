@@ -55,13 +55,13 @@
   "tone": "warm",
   "setting": "receipt across the shop floor"
  },
- "doc_p01_title": {
+ "an_p01_04": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "document",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "Congressional report on data centres (document)"
+  "setting": "open accelerator racks, close"
  },
  "an_p02_01": {
   "framing": "close",
@@ -103,21 +103,21 @@
   "tone": "cool",
   "setting": "cabinets soft focus"
  },
+ "doc_p03_ceo": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "Senate hearing record, his statement"
+ },
  "an_p03_04": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "illustration",
   "tone": "warm",
-  "setting": "portrait on red ground"
- },
- "an_p03_05": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "three tokens leaving a box"
+  "setting": "portrait in the data centre aisle"
  },
  "an_p04_01": {
   "framing": "wide",
@@ -127,13 +127,21 @@
   "tone": "warm",
   "setting": "night podcast studio"
  },
+ "an_p04_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "headphones by the recording lamp"
+ },
  "an_p04_03": {
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "vast building site of slabs"
+  "setting": "immense data hall from a gantry"
  },
  "an_p04_04": {
   "framing": "close",
@@ -141,7 +149,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "chip on a bench"
+  "setting": "open server tray"
  },
  "an_p04_05": {
   "framing": "medium",
@@ -317,7 +325,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "rented cooling containers"
+  "setting": "open temporary data container"
  },
  "an_p08_06": {
   "framing": "close",
@@ -437,7 +445,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two identical halls"
+  "setting": "two server rooms side by side"
  },
  "an_p11_03": {
   "framing": "close",
@@ -1037,7 +1045,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "warm",
-  "setting": "Congressional report on data centre equipment"
+  "setting": "Congressional note on computing capacity"
  },
  "an_p26_06": {
   "framing": "medium",
@@ -2125,7 +2133,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "vast computing campus at night lit white"
+  "setting": "data campus at night from the air"
  },
  "an_p48_01": {
   "framing": "close",
