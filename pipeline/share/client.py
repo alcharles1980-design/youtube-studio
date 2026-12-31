@@ -2,7 +2,7 @@
 
 Settings come from the environment, else ~/.config/cu/share.env (mode 600, never in git): SHARE_PAGE_URL, SHARE_UPLOAD_TOKEN, SHARE_PAGE_PASSWORD.
 No error message holds an address, a token or a password: they are secrets (the address holds the page id)."""
-import hashlib, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
+import hashlib, http.client, json, os, pathlib, time, urllib.error, urllib.parse, urllib.request
 
 PART = 40 * 1024 * 1024          # under the free plan's 100 MB request limit; every part but the last must be the same size
 UA = 'capital-unwrapped-share/1.0'   # Python's own User-Agent gets a 403 from Cloudflare
@@ -37,9 +37,18 @@ def urlopen(req, timeout):
     return urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
 
 
+def web(url, method='GET', data=None, headers=None):
+    """A visitor's request, redirects not followed. -> (status, headers, response to read). The caller sees any status."""
+    try: r = urlopen(urllib.request.Request(url, data=data, headers={'User-Agent': UA, **(headers or {})}, method=method), 600)
+    except urllib.error.HTTPError as e: return e.code, e.headers, e
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, http.client.HTTPException) as e: raise ShareError(f'a request to the page failed: {type(e).__name__}')
+    return r.status, r.headers, r
+
+
 class Client:
     def __init__(self, base, token, opener=None, sleep=time.sleep):
-        if not (base.startswith('https://') or base.startswith('http://127.0.0.1:')): raise ShareError('SHARE_PAGE_URL must start with https://')
+        u = urllib.parse.urlsplit(base)      # plain http only to this machine itself, never with a user part in front of another host
+        if not (u.scheme == 'https' or (u.scheme == 'http' and u.hostname == '127.0.0.1' and u.username is None)): raise ShareError('SHARE_PAGE_URL must start with https://')
         self.base, self.token, self.opener, self.sleep = base.rstrip('/'), token, opener or urlopen, sleep
 
     def call(self, method, path, data=None, headers=None, missing_ok=False):
@@ -51,7 +60,7 @@ class Client:
             except urllib.error.HTTPError as e:
                 if e.code == 404 and missing_ok: return None
                 why, again = f'HTTP {e.code}', e.code == 429 or e.code >= 500
-            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError) as e:
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError, http.client.HTTPException) as e:
                 why, again = type(e).__name__, True
             if not again or attempt == TRIES:
                 hint = ' (wrong upload token, or the Worker is not this one)' if why == 'HTTP 404' else ''

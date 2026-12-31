@@ -9,8 +9,15 @@
 
 ## What we use it for
 - Albert, 30 Dec 2026 22:00 ET: "Yes, go ahead and build this": one private page per video from which someone else can download everything for upload.
-- `python3 scripts/share_page.py content/<folder>` (`--check`, `--take-down`). The command refuses an incomplete package and names what is missing.
+- `python3 scripts/share_page.py content/<folder>` (`--check`, `--verify`, `--handout`, `--take-down`). The command refuses an incomplete package and names what is missing.
 - It uploads nothing to YouTube and approves nothing: a page can exist for a video Albert has not approved, so send it only after his yes.
+
+## Secrets: how they move
+- `share_page.py init` makes them; they sit only in `share.env` (mode 600, outside the repo). Nobody opens that file.
+- `--handout` prints the link and password **once**, for the main chat to relay. Nothing else prints them.
+- **Change the password after sharing** (once the person has their files): `python3 scripts/share_page.py init --new-password`
+  (then set the printed hash on the Worker; `pipeline/share/DEPLOY.md`). It passed through a chat, so treat it as used.
+- The secret scanner (`.githooks/secret-patterns.txt`) refuses a commit holding a page link, the password or its settings line.
 
 ## Endpoints we use
 | Endpoint | Purpose | Pagination | Rate limit | Notes |
@@ -39,6 +46,9 @@ Above the free storage R2 bills (USD 0.0185 a GB-month from 1 Jan 2027): take pa
 
 ## Health check
 `curl -s -A capital-unwrapped-share/1.0 "$SHARE_PAGE_URL/health"` answers `{"ok":true}`; also the `share_page` entry of `data/feeds.yaml`.
+Film store still private (needs no key; 401 is right, 200 means check the dataset's settings at once):
+`curl -s -o /dev/null -w '%{http_code}\n' https://huggingface.co/api/datasets/Greattests/youtube-studio-media`
+(30 Dec 2026: 401). `--verify` checks the same.
 
 ## Take a page down
 `python3 scripts/share_page.py content/<folder> --take-down` (page first, then its files).

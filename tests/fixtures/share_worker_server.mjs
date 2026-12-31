@@ -1,9 +1,12 @@
 // Runs pipeline/share/worker.js on 127.0.0.1 with an in-memory R2 and rate limiter (tests/test_share_page.py). Env: the three secrets.
 import http from 'node:http';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 const worker = await import(process.argv[2]);
 
-const store = new Map(), uploads = new Map();
+const dump = process.argv[3], store = new Map(), uploads = new Map();
+if (dump && fs.existsSync(dump)) for (const [k, o] of JSON.parse(fs.readFileSync(dump))) store.set(k, { data: Buffer.from(o.data, 'base64'), meta: o.meta });
+const save = () => dump && fs.writeFileSync(dump, JSON.stringify([...store].map(([k, o]) => [k, { data: o.data.toString('base64'), meta: o.meta }])));
 const bytes = async (v) => Buffer.from(await new Response(v).arrayBuffer());
 const info = (key, o) => ({ key, size: o.data.length, customMetadata: o.meta, httpEtag: `"${createHash('md5').update(o.data).digest('hex')}"` });
 const BUCKET = {
@@ -40,6 +43,7 @@ const server = http.createServer(async (req, res) => {
   const out = Buffer.from(await r.arrayBuffer());
   const h = Object.fromEntries(r.headers);
   if (req.method !== 'HEAD') h['content-length'] = String(out.length);
+  if (req.method !== 'GET' && req.method !== 'HEAD') save();
   res.writeHead(r.status, h); res.end(out);
 });
 server.listen(0, '127.0.0.1', () => console.log(server.address().port));

@@ -184,6 +184,20 @@ async function api(request, env, url) {
   return notFound();
 }
 
+// the body, or null once it passes the cap: a chunked body has no Content-Length to trust
+async function readCapped(request, cap) {
+  if (!request.body) return '';
+  const reader = request.body.getReader(), dec = new TextDecoder();
+  let n = 0, out = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return out + dec.decode();
+    n += value.length;
+    if (n > cap) { await reader.cancel(); return null; }
+    out += dec.decode(value, { stream: true });
+  }
+}
+
 export async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -199,8 +213,9 @@ export async function handle(request, env) {
     if (request.method !== 'POST') return notFound();
     const { success } = await env.LOGIN_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') || 'unknown' });
     if (!success) return loginPage(id, 'Too many tries. Wait a minute.', 429);
-    if (Number(request.headers.get('content-length') || 0) > 2000) return reply('Too large', 413);
-    const password = String((await request.formData()).get('password') || '').trim();
+    const form = await readCapped(request, 2000);
+    if (form === null) return reply('Too large', 413);
+    const password = (new URLSearchParams(form).get('password') || '').trim();
     if (!same(await sha256(password), env.PASSWORD_HASH)) return loginPage(id, 'Wrong password.', 401);
     const exp = Math.floor(Date.now() / 1000) + SESSION_S;
     return reply(null, 303, {

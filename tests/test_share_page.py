@@ -1,6 +1,6 @@
 """The private download page (scripts/share_page.py, pipeline/share/). No Cloudflare and no internet: the Worker runs under node on 127.0.0.1
 with an in-memory store. Without node the Worker half says NOT RUN."""
-import contextlib, hashlib, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
+import contextlib, hashlib, http.client as http_client, io, json, os, pathlib, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts')); sys.path.insert(0, str(ROOT / 'pipeline/share'))
@@ -62,6 +62,47 @@ def test_client_retries(tmp):
     except share.ShareError: pass
 
 
+def test_client_addresses_and_errors(tmp):
+    for bad in ('http://127.0.0.1:1@other.invalid', 'http://127.0.0.1.invalid:80', 'ftp://127.0.0.1'):
+        try: share.Client(bad, 't'); raise AssertionError('accepted ' + bad)
+        except share.ShareError: pass
+
+    def cut(req, timeout): raise http_client.InvalidURL('https://secret-host.invalid')
+    try: share.Client('https://secret-host.invalid', 't', opener=cut, sleep=lambda s: None).usage(); raise AssertionError('no error')
+    except share.ShareError as e: assert 'secret-host' not in str(e)
+
+
+def test_init_puts_secrets_itself(tmp):
+    """With a Cloudflare token in the environment init sends the hashes and a session key to the Worker and prints no value and no hash."""
+    os.environ.update(CLOUDFLARE_API_TOKEN='x' * 10, CLOUDFLARE_ACCOUNT_ID='acc', SHARE_ENV_FILE=str(tmp / 'share.env'))
+    sent, old = [], share.urlopen
+    share.urlopen = lambda req, timeout: (sent.append((req.full_url, json.loads(req.data))), io.BytesIO(b'{"success": true}'))[1]
+    try: rc, text = run('init')
+    finally: share.urlopen = old
+    cfg = share.settings()
+    got = {d['name']: d['text'] for _, d in sent}
+    assert rc == 0 and set(got) == {'PASSWORD_HASH', 'UPLOAD_TOKEN_HASH', 'SESSION_KEY'}, text
+    assert got['PASSWORD_HASH'] == hashlib.sha256(cfg['SHARE_PAGE_PASSWORD'].encode()).hexdigest()
+    assert all(u.endswith('/accounts/acc/workers/scripts/cu-share/secrets') for u, _ in sent)
+    for x in (*got.values(), cfg['SHARE_PAGE_PASSWORD'], cfg['SHARE_UPLOAD_TOKEN']): assert x not in text
+    def refused(req, timeout): raise urllib.error.HTTPError(req.full_url, 403, 'x', {}, None)
+    share.urlopen = refused
+    try: rc, text = run('init', '--new-password')      # a refusal is said, not hidden
+    finally: share.urlopen = old
+    assert rc == 1 and 'HTTP 403' in text and share.settings()['SHARE_PAGE_PASSWORD'] not in text, text
+
+
+def test_scanner_and_ignores(tmp):
+    """The secret scanner catches a pasted link, password or settings line; git ignores the files that hold them."""
+    sys.path.insert(0, str(ROOT / '.githooks')); import secret_patterns
+    pw = '-'.join(['abcde', 'fgh23', 'mnp45', 'qrs67'])
+    for text in ('Link: https://x.invalid' + '/p/' + '0af' * 10 + '12', 'Password: ' + pw, 'SHARE_PAGE_' + 'PASSWORD=' + 'hunter2hunter2', pw):
+        assert secret_patterns.find(text), text[:12]
+        assert subprocess.run(['grep', '-qE', '-f', str(secret_patterns.LIST)], input=text, text=True).returncode == 0, 'grep misses ' + text[:12]
+    for name in ('pipeline/share/.dev.vars', 'pipeline/share/.wrangler/x', 'share.env', 'share_handout_x.txt'):
+        assert subprocess.run(['git', '-C', str(ROOT), 'check-ignore', '-q', name]).returncode == 0, name + ' is not ignored'
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k): return None
 
@@ -84,13 +125,17 @@ def test_worker_end_to_end(tmp):
     s = share.settings(); hashes = dict(l.split() for l in text.splitlines() if l.startswith(('PASSWORD_HASH', 'UPLOAD_TOKEN_HASH')))
     assert s['SHARE_UPLOAD_TOKEN'] not in text and s['SHARE_PAGE_PASSWORD'] not in text and cfg.stat().st_mode & 0o777 == 0o600
     shutil.copy(ROOT / 'pipeline/share/worker.js', tmp / 'worker.mjs')
-    proc = subprocess.Popen([node, str(ROOT / 'tests/fixtures/share_worker_server.mjs'), (tmp / 'worker.mjs').as_uri()],
-                            stdout=subprocess.PIPE, text=True, env={**os.environ, **hashes, 'SESSION_KEY': 'k' * 64})
-    old_open = share.urlopen
+    procs = []
+
+    def restart():
+        if procs: procs[-1].kill(); procs[-1].wait()
+        procs.append(subprocess.Popen([node, str(ROOT / 'tests/fixtures/share_worker_server.mjs'), (tmp / 'worker.mjs').as_uri(), str(tmp / 'r2.json')],
+                                      stdout=subprocess.PIPE, text=True, env={**os.environ, **hashes, 'SESSION_KEY': 'k' * 64}))
+        os.environ['SHARE_PAGE_URL'] = f'http://127.0.0.1:{procs[-1].stdout.readline().strip()}'
+    old_open, old_private = share.urlopen, getattr(share_page, 'hf_private', None)
     try:
-        base = f'http://127.0.0.1:{proc.stdout.readline().strip()}'
-        share.urlopen = lambda req, timeout: urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=timeout)
-        os.environ['SHARE_PAGE_URL'] = base
+        restart(); base = os.environ['SHARE_PAGE_URL']
+        share.urlopen = lambda req, timeout: urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect).open(req, timeout=timeout)
         real_publish = share_page.publish
         share_page.publish = lambda *a: real_publish(*a, part=300_000)      # four parts
         try:
@@ -99,9 +144,31 @@ def test_worker_end_to_end(tmp):
         finally: share_page.publish = real_publish
         page = share_page.page_id(s['SHARE_UPLOAD_TOKEN'], v.name)
         for secret in (page, s['SHARE_UPLOAD_TOKEN'], s['SHARE_PAGE_PASSWORD'], base): assert secret not in text + again, 'a secret was printed'
-        handout = tmp / f'share_handout_{v.name}.txt'
-        assert f'{base}/p/{page}' in handout.read_text() and handout.stat().st_mode & 0o777 == 0o600
         url = f'{base}/p/{page}'
+        secrets_ = (page, s['SHARE_UPLOAD_TOKEN'], s['SHARE_PAGE_PASSWORD'], base)
+        for f in tmp.iterdir():      # nothing but share.env keeps a secret on disk
+            if f.is_file() and f.name not in ('share.env', 'r2.json'): assert not any(x.encode() in f.read_bytes() for x in secrets_[:3]), f.name
+        # one command checks the live page and prints no secret; run first, on a fresh rate limit
+        share_page.hf_private = lambda repo: True
+        rc, text = run(v, '--verify'); assert rc == 0 and 'FAIL' not in text and text.count('PASS') >= 6, text
+        for secret in secrets_: assert secret not in text, 'verify printed a secret'
+        share_page.hf_private = lambda repo: False
+        rc, text = run(v, '--verify'); assert rc == 1 and 'FAIL the film store' in text, text
+        restart()      # the checks used up the login limit
+        # the link and password are shown once, only after the Worker accepts the password
+        rc, text = run(v, '--handout'); assert rc == 0 and os.environ['SHARE_PAGE_URL'] + f'/p/{page}' in text and s['SHARE_PAGE_PASSWORD'] in text, text
+        rc, text = run(v, '--handout'); assert rc == 1 and s['SHARE_PAGE_PASSWORD'] not in text and page not in text, text
+        rc, text = run('init', '--new-password'); new = share.settings()['SHARE_PAGE_PASSWORD']
+        assert rc == 0 and new != s['SHARE_PAGE_PASSWORD'] and new not in text and share.settings()['SHARE_UPLOAD_TOKEN'] == s['SHARE_UPLOAD_TOKEN'], text
+        rc, text = run(v, '--handout'); assert rc == 1 and new not in text and 'does not accept' in text, text      # the Worker still has the old hash
+        hashes.update(l.split() for l in run('init')[1].splitlines() if l.startswith('PASSWORD_HASH'))
+        restart()
+        url = f'{share.settings()["SHARE_PAGE_URL"]}/p/{page}'
+        rc, text = run(v, '--handout'); assert rc == 0 and new in text, text
+        s = share.settings()
+        restart()
+        url = f'{share.settings()["SHARE_PAGE_URL"]}/p/{page}'
+        base = share.settings()['SHARE_PAGE_URL']
         # nothing without the password, nothing listed
         for path in ('/', '/p/', '/p/x', f'/p/{page}/f/', '/api/usage', f'/api/v/{page}/manifest.json'): assert http(base + path)[0] == 404, path
         st, h, body = http(url)
@@ -131,21 +198,27 @@ def test_worker_end_to_end(tmp):
         cl = share.Client(base, 'not-the-token')
         try: cl.take_down(page); raise AssertionError('wrong token accepted')
         except share.ShareError: pass
-        rc, text = run(v, '--take-down'); assert rc == 0 and not handout.exists(), text
+        # the 2,000-byte cap holds for a body sent without a length (chunked), and another body type is a wrong password, not an error
+        restart(); base = os.environ['SHARE_PAGE_URL']; url = f'{base}/p/{page}'
+        conn = http_client.HTTPConnection('127.0.0.1', int(base.rsplit(':', 1)[1]), timeout=30)
+        conn.request('POST', f'/p/{page}/login', body=iter([b'password=' + b'a' * 100_000] * 5), headers=form, encode_chunked=True)
+        assert conn.getresponse().status == 413; conn.close()
+        assert http(url + '/login', 'POST', b'{"password": 1}', {'Content-Type': 'application/json'})[0] == 401
+        rc, text = run(v, '--take-down'); assert rc == 0, text
         assert http(url, headers=c)[0] == 404 and http(url + '/f/film.mp4', headers=c)[0] == 404
         (tmp / 'film.mp4').write_bytes(b'other')
         rc, text = run(v, '--film', tmp / 'film.mp4'); assert rc == 1 and 'sha256 differs' in text, text
     finally:
-        share.urlopen = old_open
-        proc.kill(); proc.wait()
+        share.urlopen = old_open; share_page.hf_private = old_private
+        for p in procs: p.kill(); p.wait()
 
 
 if __name__ == '__main__':
     saved = dict(os.environ)
-    for t in (test_package, test_client_retries, test_worker_end_to_end):
+    for t in (test_package, test_client_retries, test_client_addresses_and_errors, test_init_puts_secrets_itself, test_scanner_and_ignores, test_worker_end_to_end):
         with tempfile.TemporaryDirectory() as d:
             os.environ.clear(); os.environ.update(saved)
-            for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD'): os.environ.pop(k, None)
+            for k in ('SHARE_PAGE_URL', 'SHARE_UPLOAD_TOKEN', 'SHARE_PAGE_PASSWORD', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'): os.environ.pop(k, None)
             os.environ['SHARE_ENV_FILE'] = str(pathlib.Path(d) / 'none.env')
             t(pathlib.Path(d)); print('ok', t.__name__)
     print('share page tests: all passed')

@@ -4,19 +4,22 @@
   python3 scripts/share_page.py content/<folder> [--film /path/to/film.mp4]   make or refresh the page
   python3 scripts/share_page.py content/<folder> --check                      say what is missing; no network
   python3 scripts/share_page.py content/<folder> --take-down                  delete the page and its files
-  python3 scripts/share_page.py init                                          make the password and upload token (once)
+  python3 scripts/share_page.py content/<folder> --verify                     check the live page; prints PASS/FAIL only
+  python3 scripts/share_page.py content/<folder> --handout                    print the link and password, ONCE, to relay to the owner
+  python3 scripts/share_page.py init [--new-password]                         make the secrets and hand their hashes to the Worker
 
 The page holds the film, thumbnails A and B, the captions, both titles, the description, tags, pinned comment and upload settings.
 The film is the one UPLOAD.md's "File:" line names; it must be listed in media.json with that sha256. It is fetched from the
 Hugging Face store unless --film gives a local copy. An incomplete package is refused and nothing is uploaded.
-The link and password are never printed: they are written to ~/.config/cu/share_handout_<folder>.txt (mode 600).
+Only --handout prints the link and password, and only once per password. The values live in ~/.config/cu/share.env (mode 600): never open or print that file.
 Setup and deploy: pipeline/share/DEPLOY.md. Exit 0 ready, 1 failed, 2 package incomplete or not set up."""
-import datetime, hashlib, hmac, json, os, pathlib, re, secrets, sys
+import datetime, hashlib, hmac, json, os, pathlib, re, secrets, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/share')); sys.path.insert(0, str(ROOT / 'scripts'))
 import client as share  # noqa: E402
 
+WORKER = 'cu-share'
 LIMIT = 9_000_000_000           # stay under R2's free 10 GB-month: no spend
 ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'      # no 0/o, 1/l/i: it is typed on a phone
 CATEGORIES = {'27': 'Education', '25': 'News & Politics', '22': 'People & Blogs', '28': 'Science & Technology'}
@@ -137,15 +140,106 @@ def private_write(path, text):
     os.chmod(path, 0o600)
 
 
-def init():
-    """Make the two long random secrets if missing. Prints only their SHA-256 (what the Worker stores), never the values."""
+def init(new_password=False):
+    """Make the long random secrets if missing and give the Worker their SHA-256. No value is ever printed.
+    With CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID set it sets the Worker secrets itself; without, it prints the two hashes (useless to log in with)."""
     have = share.settings(); p = share.config_path()
+    if new_password: have.pop('SHARE_PAGE_PASSWORD', None)
     token = have.get('SHARE_UPLOAD_TOKEN') or secrets.token_hex(32)
     password = have.get('SHARE_PAGE_PASSWORD') or '-'.join(''.join(secrets.choice(ALPHABET) for _ in range(5)) for _ in range(4))
     private_write(p, f'SHARE_PAGE_URL={have.get("SHARE_PAGE_URL", "")}\nSHARE_UPLOAD_TOKEN={token}\nSHARE_PAGE_PASSWORD={password}\n')
-    print(f'Saved in {p} (mode 600). Set these two as Worker secrets (they are hashes, not the values):')
-    print(f'PASSWORD_HASH {hashlib.sha256(password.encode()).hexdigest()}')
-    print(f'UPLOAD_TOKEN_HASH {hashlib.sha256(token.encode()).hexdigest()}')
+    hashes = {'PASSWORD_HASH': hashlib.sha256(password.encode()).hexdigest(), 'UPLOAD_TOKEN_HASH': hashlib.sha256(token.encode()).hexdigest()}
+    api, account = os.environ.get('CLOUDFLARE_API_TOKEN'), os.environ.get('CLOUDFLARE_ACCOUNT_ID')
+    if api and account:
+        try:
+            for name, text in {**hashes, 'SESSION_KEY': secrets.token_hex(32)}.items(): put_secret(account, api, name, text)
+        except share.ShareError as e:
+            print(f'share_page: {e}. The values are saved in {p}; run init again.', file=sys.stderr); return 1
+        print(f'Saved in {p} (mode 600). Worker secrets set: PASSWORD_HASH, UPLOAD_TOKEN_HASH, SESSION_KEY.'); return 0
+    print(f'Saved in {p} (mode 600). Set these two as Worker secrets (hashes, not the values; SESSION_KEY: pipeline/share/DEPLOY.md):')
+    for name, text in hashes.items(): print(f'{name} {text}')
+    return 0
+
+
+def put_secret(account, token, name, text):
+    req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{account}/workers/scripts/{WORKER}/secrets',
+                                 data=json.dumps({'name': name, 'text': text, 'type': 'secret_text'}).encode(),
+                                 headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'User-Agent': share.UA}, method='PUT')
+    try:
+        with share.urlopen(req, 60) as r: ok = json.load(r).get('success')
+    except urllib.error.HTTPError as e: raise share.ShareError(f'Cloudflare refused {name}: HTTP {e.code}')
+    except (OSError, ValueError) as e: raise share.ShareError(f'Cloudflare was not reached for {name}: {type(e).__name__}')
+    if not ok: raise share.ShareError(f'Cloudflare did not accept {name}')
+
+
+def hf_private(repo):
+    """Is the film store closed to the public? Asked with no token. -> True, False, or None when it could not be asked."""
+    try: status, _, r = share.web(f'https://huggingface.co/api/datasets/{repo}')
+    except share.ShareError: return None
+    if status in (401, 403, 404): return True
+    if status != 200: return None
+    try: return bool(json.load(r).get('private'))
+    except ValueError: return None
+
+
+FORM = {'Content-Type': 'application/x-www-form-urlencoded'}
+
+
+def login(url, password):
+    """-> (status, cookie or '')."""
+    status, headers, _ = share.web(url + '/login', 'POST', urllib.parse.urlencode({'password': password}).encode(), FORM)
+    return status, (headers.get('set-cookie') or '').split(';')[0] if status == 303 else ''
+
+
+def verify(url, password, film, store_repo):
+    """Check the live page without showing anything secret. -> 0 when every line is PASS."""
+    bad = []
+
+    def say(ok, what):
+        print(f'{"PASS" if ok else "FAIL"} {what}')
+        if not ok: bad.append(what)
+
+    status, _, r = share.web(url)
+    say(status == 200 and b'name="password"' in r.read(), 'without the password the page shows only the login form')
+    say(share.web(url + '/f/film.mp4')[0] == 401, 'without the password the film is refused')
+    status, cookie = login(url, password)
+    say(bool(cookie), f'the password opens the page (status {status})')
+    if cookie:
+        status, headers, r = share.web(url + '/f/film.mp4', headers={'Cookie': cookie})
+        size = int(headers.get('content-length') or 0)
+        start, want, seen, digest, middle = size // 2, 65536, 0, hashlib.sha256(), b''
+        if status == 200:
+            for block in iter(lambda: r.read(1 << 20), b''):
+                digest.update(block)
+                a, b = max(start - seen, 0), min(start + want - seen, len(block))
+                if b > a: middle += block[a:b]
+                seen += len(block)
+        say(status == 200 and seen == size and digest.hexdigest() == film['sha256'], f'the film downloads whole ({seen} bytes) with the sha256 in media.json')
+        status, _, r = share.web(url + '/f/film.mp4', headers={'Cookie': cookie, 'Range': f'bytes={start}-{start + len(middle) - 1}'})
+        say(bool(middle) and status == 206 and r.read() == middle, 'a download resumes from the middle with the same bytes')
+    say(login(url, 'not-the-password')[0] == 401, 'a wrong password is refused')
+    codes = []
+    while len(codes) < 15 and 429 not in codes: codes.append(login(url, 'not-the-password')[0])
+    say(429 in codes, 'repeated tries are stopped (429)')
+    private = hf_private(store_repo)
+    say(private is True, 'the film store on Hugging Face is private' if private else 'the film store on Hugging Face ' + ('is PUBLIC' if private is False else 'could not be asked'))
+    return 1 if bad else 0
+
+
+def shown_file(folder):
+    return share.config_path().parent / f'share_shown_{folder}'
+
+
+def handout(folder, url, cl, page, password):
+    mark, now = shown_file(folder), hashlib.sha256(password.encode()).hexdigest()[:16]
+    if mark.is_file() and mark.read_text() == now:
+        print('share_page: already shown once for this password. To send it again: python3 scripts/share_page.py init --new-password', file=sys.stderr); return 1
+    if not cl.head(page, 'manifest.json'): raise share.ShareError('there is no page for this video: publish it first')
+    status, cookie = login(url, password)
+    if status == 429: raise share.ShareError('too many tries just now: wait a minute and run it again')
+    if not cookie: raise share.ShareError(f'the Worker does not accept the password yet (status {status}): set PASSWORD_HASH (share_page.py init)')
+    private_write(mark, now)
+    print(f'Relay this to the owner; it is not shown again.\nLink: {url}\nPassword: {password}')
     return 0
 
 
@@ -180,21 +274,21 @@ def publish(folder, pack, film_path, cl, page, part=share.PART):
 
 def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0
-    if a == ['init']: return init()
+    if a[:1] == ['init'] and a[1:] in ([], ['--new-password']): return init(bool(a[1:]))
     film_arg, mode, rest = None, 'publish', list(a[1:])
     while rest:
         o = rest.pop(0)
         if o == '--film' and rest: film_arg = rest.pop(0)
-        elif o in ('--check', '--take-down'): mode = o[2:]
+        elif o in ('--check', '--take-down', '--verify', '--handout'): mode = o[2:]
         else: print(f'share_page: unknown option {o}', file=sys.stderr); return 2
     v = pathlib.Path(a[0])
     if not v.is_dir(): v = ROOT / 'content' / a[0]
     if not v.is_dir(): print(f'share_page: {a[0]} is not a video folder', file=sys.stderr); return 2
     v = v.resolve()
     pack = None
-    if mode != 'take-down':
+    if mode in ('publish', 'check', 'verify'):
         pack, missing = gather(v)
-        if missing:
+        if missing and (mode != 'verify' or not pack['film']):
             print(f'NOT READY: the package of {v.name} is incomplete. Missing:\n' + '\n'.join(f'  - {m}' for m in missing), file=sys.stderr); return 2
         if mode == 'check': print(f'complete: {v.name} has everything the page needs ({pack["film"]["key"]})'); return 0
     cfg = share.settings()
@@ -203,15 +297,16 @@ def main(a):
     try:
         cl = share.Client(cfg['SHARE_PAGE_URL'], cfg['SHARE_UPLOAD_TOKEN'])
         page = page_id(cfg['SHARE_UPLOAD_TOKEN'], v.name)
-        handout = share.config_path().parent / f'share_handout_{v.name}.txt'
+        url = f'{cl.base}/p/{page}'
+        if mode == 'verify': return verify(url, cfg['SHARE_PAGE_PASSWORD'], pack['film'], pack['film']['repo'])
+        if mode == 'handout': return handout(v.name, url, cl, page, cfg['SHARE_PAGE_PASSWORD'])
         if mode == 'take-down':
-            n = cl.take_down(page); handout.unlink(missing_ok=True)
+            n = cl.take_down(page); shown_file(v.name).unlink(missing_ok=True)
             print(f'taken down: {v.name} ({n} files deleted)'); return 0
         sent = publish(v.name, pack, fetch_film(pack['film'], film_arg), cl, page)
-        private_write(handout, f'Link: {cl.base}/p/{page}\nPassword: {cfg["SHARE_PAGE_PASSWORD"]}\n')
     except (share.ShareError, OSError) as e:
         print(f'share_page: {e if isinstance(e, share.ShareError) else type(e).__name__}', file=sys.stderr); return 1
-    print(f'page ready: {v.name} ({sent} of {len(pack["files"]) + 1} files uploaded, the rest unchanged). Link and password: {handout} (not printed).')
+    print(f'page ready: {v.name} ({sent} of {len(pack["files"]) + 1} files uploaded, the rest unchanged). Next: --verify, then --handout.')
     return 0
 
 
