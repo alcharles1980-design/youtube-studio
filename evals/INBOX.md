@@ -547,3 +547,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i703 | 2026-12-31 | retro d0365e03953d (gotcha) | showrunner | the per-page lock is shared by anyone holding the link: document it and keep sessions unaffected | NEW |  | open | 2027-01-07 |
 | i712 | 2026-12-31 | retro 35a405e0b54b (gotcha) | showrunner | a result is not proven unless every input it read can be re-checked; design that before building | NEW |  | open | 2027-01-07 |
 | i715 | 2026-12-31 | retro 14d99932abaf (gotcha) | showrunner | run tests/test_docs_quotes.py on a branch before shipping it | NEW |  | open | 2027-01-07 |
+| i717 | 2026-12-31 | retro 9fd24e775944 (gotcha) | showrunner | never restate a rule by hand: a rule lives in several pages and linters; generate the comparison instead | NEW |  | open | 2027-01-07 |
