@@ -1,0 +1,61 @@
+# Proposed "says" for claims.yaml, script draft 7 (31 Dec 2026), from the scriptwriter. claims.yaml is NOT changed: the source-researcher applies these.
+# Only changed rows; each list is the row's WHOLE new says. used_in becomes "script" for c49, c292 and c293.
+# c293 was proposed with draft 6 and never applied: line 50 still rests on it.
+# c188, c221, c222 are on cards only, says stay []: used_in "script".
+# ROW WANTED 1 (the call names the rule), from research/sources/oracle-2026-12-14-earnings-call-transcript.txt, Hilary Maxson, 14 Dec 2026:
+#   "RPO at the end of this Q2 does reflect the removal of certain contracts following the US Department of Commerce's new interim final rule addressing remote access to advanced semiconductors"
+#   With it the card in line 68 may name the rule and her. The notes of c287 and c290 ("the match is ours") are wrong and need the same correction.
+# ROW WANTED 2 (orders leave the pile as sales), same answer: "Every quarter also, a lot of our RPO translates into revenues"
+#   Then move "Some orders left it as they turned into sales" from c143 to it.
+says:
+  c16:
+  - His marriage didn't last either
+  - Before his wife divorced him
+  - she told me I lacked ambition
+  c44:
+  - Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year
+  c49:
+  - along with sales that Ellison's company had already counted
+  c60:
+  - a near death experience because of its aggressive accounting
+  c79:
+  - By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994
+  c89:
+  - renting out computing power brought in 138 million dollars of sales in three months
+  c124:
+  - said that month that OpenAI is counted in the orders
+  c134:
+  - rents a whole building for up to 19 years
+  - The leases run for 15 to 19 years
+  c142:
+  - By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders
+  - to 638 billion
+  c143:
+  - Oracle expects only about 15 percent of that pile to become sales within twelve months
+  - so most of those sales are more than a year away
+  - Some orders left it as they turned into sales
+  c164:
+  - That's more than everything it sold
+  c167:
+  - even with some customers paying in advance
+  c180:
+  - with a profit of 9.7 billion dollars in the six months to November 2026
+  - This time it's making money
+  c184:
+  - its leases and customers' contracts typically don't line up
+  c244:
+  - four years later, sales were only 7 percent higher
+  c258:
+  - Oracle ended the year to May 1991 with a loss of 12.4 million dollars
+  - it was losing money
+  c269:
+  - out of Oracle's 8.6 billion
+  c274:
+  - its first losing year
+  - there's one big difference from 1991
+  c286:
+  - the building took 29.8 billion dollars more cash than the business brought in
+  c292:
+  - In that partnership, Ellison's Oracle builds the data centres
+  c293:
+  - On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump
