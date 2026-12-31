@@ -7,6 +7,6 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
 - i728 NEW -> have contract_check require, for every "both years" or "like for like" card, the source... -> no check yet
+- i738 NEW -> have contract_check fail when a row named in Sources has an empty says, and... -> no check yet
 - i001 N20 -> check: golden:contract_check/n20a
-- i006 N20 -> check: test:tests/test_v5_scene_tools.py
-- ... and 20 more caught by a check: `evals/INBOX.md`
+- ... and 21 more caught by a check: `evals/INBOX.md`

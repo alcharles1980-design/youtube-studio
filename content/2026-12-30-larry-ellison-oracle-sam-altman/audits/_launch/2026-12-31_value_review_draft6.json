@@ -1,0 +1,81 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-30-larry-ellison-oracle-sam-altman",
+  "draft": "6",
+  "round": 2,
+  "scored_rounds_before": 1,
+  "report": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_value_review_draft6.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: 775ce511c986",
+    "Claims sha: afe55a415dd3",
+    "Revision: ad293254",
+    "Claims blob: 692da08ba76499243e28e46bdab10ae820e9cdfa",
+    "Spoken sha: fec1996c631a",
+    "Screen sha: none",
+    "Scope: full",
+    "Brief sha: 41ded197d2ab"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2026-12-31_viewer_6/content/2026-12-30-larry-ellison-oracle-sam-altman",
+  "script_sha": "775ce511c986",
+  "script_blob": "94e08a1e450fdaf03a752411bbb2205e7a28dfa5",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "ad293254e891d166ca89dd1a91022606d3174861",
+  "precheck": "precheck script PASS at 8778393c (2026-12-31 14:56 ET)",
+  "tree": {
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_ai_tells_cold_draft6_round2.txt": [
+      "??",
+      "a5f549cfdaee03e1"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_ai_tells_fact_draft6_round2.txt": [
+      "??",
+      "a5f549cfdaee03e1"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_contract_check_fact_draft6_round2.txt": [
+      "??",
+      "cf47b599e6c1f3ff"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_fact_diff_cold_draft6_round2.txt": [
+      "??",
+      "6fe3f711230881e0"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_fact_diff_fact_draft6_round2.txt": [
+      "??",
+      "6fe3f711230881e0"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_facts_check_fact_draft6_round2.txt": [
+      "??",
+      "4eec6c2cf57e6a84"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/2026-12-31_fact_review_draft6.json": [
+      "??",
+      "b2d1a18bf00468a6"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/2026-12-31_scorecard_draft6.json": [
+      "??",
+      "7898b281a6424293"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/old_script_10769af598.md": [
+      "??",
+      "039785943fcc67ae"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 14:56 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-31 15:02 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 2,
+  "report_sha256": "164cce5bf9680e3cf56eacdf0e4ec799c90277924b414bfe83c63d02cf07a36f"
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-30-larry-ellison-oracle-sam-altman",
+  "draft": "6",
+  "round": 2,
+  "scored_rounds_before": 1,
+  "report": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_scorecard_draft6.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 775ce511c986",
+    "Claims sha: afe55a415dd3",
+    "Revision: 0343db56",
+    "Claims blob: 692da08ba76499243e28e46bdab10ae820e9cdfa",
+    "Spoken sha: fec1996c631a",
+    "Screen sha: none",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2026-12-31_cold_6/content/2026-12-30-larry-ellison-oracle-sam-altman",
+  "script_sha": "775ce511c986",
+  "script_blob": "94e08a1e450fdaf03a752411bbb2205e7a28dfa5",
+  "tools": {
+    "ai_tells": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_ai_tells_cold_draft6_round2.txt",
+    "fact_diff": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_fact_diff_cold_draft6_round2.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "0343db5608b26e69e13d0bf64e3df501c24d3682",
+  "precheck": "precheck script PASS at 8778393c (2026-12-31 14:56 ET)",
+  "tree": {
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_ai_tells_cold_draft6_round2.txt": [
+      "??",
+      "a5f549cfdaee03e1"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_ai_tells_fact_draft6_round2.txt": [
+      "??",
+      "a5f549cfdaee03e1"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_contract_check_fact_draft6_round2.txt": [
+      "??",
+      "cf47b599e6c1f3ff"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_fact_diff_cold_draft6_round2.txt": [
+      "??",
+      "6fe3f711230881e0"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_fact_diff_fact_draft6_round2.txt": [
+      "??",
+      "6fe3f711230881e0"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_facts_check_fact_draft6_round2.txt": [
+      "??",
+      "4eec6c2cf57e6a84"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/2026-12-31_fact_review_draft6.json": [
+      "??",
+      "b2d1a18bf00468a6"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/old_script_10769af598.md": [
+      "??",
+      "039785943fcc67ae"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 14:56 ET",
+  "state": "rejected",
+  "albert_word": null,
+  "frames": [],
+  "why": "the report is not complete: the Scorecard has no line for criterion 7. The required headings are in pipeline/qa/report_headings.json."
+}

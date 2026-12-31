@@ -1,0 +1,275 @@
+(compared with the script as the previous review (content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_value_review_draft3.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-oracle/content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/old_script_10769af598.md -> /home/claude/youtube-studio-video-oracle/content/2026-12-30-larry-ellison-oracle-sam-altman/script.md
+
+26 fact mentions gone, 27 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `1991` x2: The danger in 1991, though, was running out of money.
+- **number** `1997` x3: "I believed until I was twelve years old that I was not adopted," he said in a 1997 interview.
+- **number** `2007` x2: In 2007, reporters heard him tell a conference that he "drove the company into a brick wall at 150 miles per hour".
+- **number** `2016`: In 2016, he told a crowd of graduates what he did about it.
+- **number** `60 billion`: By our sum, that promise comes to 60 billion dollars a year, spread evenly.
+- **number** `67.4 billion`: Everything Oracle sold in the year to May 2026 came to 67.4 billion.
+- **number** `77.8 billion`: By the end of November 2026, it had borrowed 134.9 billion dollars, against 77.8 billion of sales in twelve months.
+- **date** `May 1991`: In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million.
+- **quote** `And if I couldn't make that decision, then I had to go,`: "And if I couldn't make that decision, then I had to go," he said.
+- **quote** `And in fact we did,`: "And in fact we did," Ellison said in 1997.
+- **quote** `I had no choice.`: Asked what had kept him going, he said, "I had no choice." Otherwise, he explained, there wouldn't be any Oracle left.
+- **quote** `I had to ask people who I had worked with for a decade to leave,`: "I had to ask people who I had worked with for a decade to leave," he said.
+- **quote** `I had to fire people.`: "I had to fire people."
+- **quote** `Of course, the other possibility is you're crazy.`: "Of course, the other possibility is you're crazy."
+- **quote** `She told me I lacked ambition.`: Of his first wife, he said, "She told me I lacked ambition." Then she divorced him.
+- **quote** `So I decided to stop trying,`: "So I decided to stop trying," he said.
+- **quote** `When people start telling you that you're crazy, you just might be on to the most important innovation in your life,`: "When people start telling you that you're crazy, you just might be on to the most important innovation in your life," he said.
+- **quote** `Whenever I feel even remotely close to being at risk of failure, I can't stop working,`: "Whenever I feel even remotely close to being at risk of failure, I can't stop working," he said in 1997.
+- **name** `Ellison`: By his own account, Ellison had nearly lost that company once before.
+- **name** `Everything Oracle`: Everything Oracle sold in the year to May 2026 came to 67.4 billion.
+- **name** `Otherwise`: Asked what had kept him going, he said, "I had no choice." Otherwise, he explained, there wouldn't be any Oracle left.
+- **name** `Whether Oracle`: Whether Oracle is growing too rapidly again, we can't tell yet, but three things could show it.
+
+## New (in the new version, not the old)
+- **number** `1993`: In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak
+- **number** `1994`: In the year to May 1994, it made a profit of 283.7 million dollars.
+- **number** `2008`: In September 2008, as InformationWeek transcribed it, Ellison said what he made of all the talk.
+- **number** `2027`: That's nearly three times what it expects to sell in its year to May 2027, to be paid over 15 to 19 years, while the partnership OpenAI announced covers five.
+- **number** `283.7 million`: In the year to May 1994, it made a profit of 283.7 million dollars.
+- **number** `29.8 billion`: In those six months, the building took 29.8 billion dollars more cash than the business brought in.
+- **number** `39.7 billion`: Some customers paid in advance, and investors put in 39.7 billion dollars.
+- **number** `8.65 percent`: The dearest of those new bonds cost it 8.65 percent a year.
+- **date** `May 1994`: In the year to May 1994, it made a profit of 283.7 million dollars.
+- **date** `May 2027`: That's nearly three times what it expects to sell in its year to May 2027, to be paid over 15 to 19 years, while the partnership OpenAI announced covers five.
+- **quote** `And if I couldn't make that decision, then I had to go.`: "And if I couldn't make that decision, then I had to go."
+- **quote** `And in fact we did.`: Years later, Ellison could say, "And in fact we did." Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982.
+- **quote** `I had no choice,`: "I had no choice," he said, because otherwise there wouldn't be any Oracle left.
+- **quote** `She told me I lacked ambition,`: "She told me I lacked ambition," he told the graduates.
+- **quote** `So I decided to stop trying.`: "So I decided to stop trying." He was 21 when he left college, packed everything he owned into his car and drove to California.
+- **quote** `Whenever I feel even remotely close to being at risk of failure, I can't stop working.`: "Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+- **quote** `is going to have to be translated into products that are sold`: In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have to be 
+- **name** `CRN`: In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have to be 
+- **name** `Ellison Oracle`: That was the customer Ellison's Oracle was building for.
+- **name** `IBM`: The four men wanted to reach the market before IBM, with IBM's own idea.
+- **name** `July`: That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more together.
+- **name** `May`: Spread evenly, by our sum, that's nearly as much in a year as everything Oracle sold in the year to May 2026.
+- **name** `OpenAI`: In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years.
+- **name** `SEC`: In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak
+- **absolute** `all` x2: He put in 1,200 dollars, all the money in his pocket.
+- **absolute** `only`: The experts weren't the only ones to beat.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - ""And if I couldn't make that decision, then I had to go,"" <- c75 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "And if I couldn’t make that decisio
+- added:   - ""And if I couldn't make that decision, then I had to go."" <- c75 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "And if I couldn’t make that decisio
+- removed:   - ""And in fact we did,"" <- c34 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Oracle decided to see if we (we were four guys) couldn’t beat IBM to ma
+- added:   - ""I had no choice,"" <- c74 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "That I had no choice. I had to ask them to leave Oracle, or everyone had t
+- removed:   - ""I had to ask people who I had worked with for a decade to leave,"" <- c73 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I had to ask people who I 
+- added:   - ""I had to ask people who I had worked with for a decade to leave." <- c73 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I had to ask people who I h
+- removed:   - ""I had to fire people."" <- c73 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I had to ask people who I had worked with for a decade to leave. I ha
+- removed:   - ""Of course, the other possibility is you're crazy."" <- c37 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "When people start telling you that you’re
+- added:   - ""She told me I lacked ambition,"" <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irresponsible, and she told me I lac
+- removed:   - ""So I decided to stop trying,"" <- c14 (University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the : "“Whatever the underlying reasons, I was unable to make myself 
+- added:   - ""So I decided to stop trying."" <- c14 (University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the : "“Whatever the underlying reasons, I was unable to make myself 
+- removed:   - ""When people start telling you that you're crazy, you just might be on to the most important innovation in your life,"" <- c37 (Larry Ellison, USC commencement address, 13 May 2016, transcript by
+- added:   - ""When people start telling you that you're crazy, you just might be on to the most important innovation in your life." <- c37 (Larry Ellison, USC commencement address, 13 May 2016, transcript by 
+- removed:   - ""Whenever I feel even remotely close to being at risk of failure, I can't stop working,"" <- c10 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "When
+- added:   - ""Whenever I feel even remotely close to being at risk of failure, I can't stop working."" <- c10 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "When
+- added:   - "A US rule of November 2026 restricts some advanced computing services for customers based in certain places, and Oracle took some contracts out because of it." <- c150 (Oracle Corporation, Form 1
+- added:   - "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "A profit like that depends on customers paying." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "After years of buying back its own shares, Oracle was now selling new ones, and borrowing more through bonds, which are loans from investors." <- c171 (Oracle Corporation, Form 10-Q for the quart
+- removed:   - "After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors." <- c171 (Oracle Corporation, Form 10-Q for the quarter t
+- added:   - "Almost a third of that profit was later taken back out." <- c53 (ours: (c48 - c50) / c48 * 100, = 31.1)
+- added:   - "And Ellison has said himself what has to happen." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "And he counted himself in." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "And on a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold." <- c238 
+- removed:   - "And that January, its banks cut its line of credit by more than half." <- c59 (International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (r: "Oracle’s bankers had cu
+- added:   - "And the building for it was up to Ellison's Oracle." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Asked what had kept him going, he said, "I had no choice."" <- c74 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "That I had no choice. I had to ask
+- removed:   - "At 82, Ellison is Oracle's executive chair and technology chief, and in September 2026 he held 38.2 percent of the company." <- c96 (Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed
+- added:   - "At 82, Ellison is still Oracle's executive chair and technology chief." <- c96 (Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep 2026, accession 0001: "Lawrence J. Ellison Ex
+- added:   - "At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents." <- c163 (ours: (c154 + c155) / (c130 + c160 - c161), = 1.733)
+- removed:   - "Back in 1991, Forbes had already reported Ellison as saying that you pay a price for growing too rapidly." <- c76 (International Directory of Company Histories, "Oracle Corporation", on Encyclope
+- added:   - "Being first didn't pay the bills, though." <- c31 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Two years later, in June 1979, the Company introduc
+- removed:   - "Both the orders and the bill that comes with them are for all of its customers, not just OpenAI." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "But Oracle is carrying far more debt for each dollar it sells than it did then, and it's counting on other people to keep their word." <- c268 (ours: ((c154 + c155) / (c130 + c160 - c161)) / ((c6
+- added:   - "But Oracle lived." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "But in that 1997 interview, he did say what drives people like him." <- c09 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I think most overachiever
+- removed:   - "But it lived." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for." <- c183 (Oracle Corporation, Form 10-K for the year t
+- removed:   - "By 21 January 2025, he was at the front door, at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI, with Oracle among its first funders." 
+- added:   - "By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders, from all of its customers and not just OpenAI." <- c142 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2
+- removed:   - "By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders." <- c142 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Remaining p
+- removed:   - "By Oracle's own account, it alleged no fraud, and Oracle settled without admitting anything." <- c69 (Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618: "
+- removed:   - "By a 2007 report, he put in 1,200 dollars, all the money in his pocket." <- c38 (The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his O: "Ellison contributed a
+- added:   - "By his own account, Ellison had already come close to losing that company once." <- c254 (Network World, "Show kicks off with SNL skits, mellow Ellison", November 2007 (report from: "Ellison was 
+- removed:   - "By his own account, Ellison had nearly lost that company once before." <- c74 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "That I had no choice. I
+- added:   - "By its own count, OpenAI ended 2025 selling at a pace of more than 20 billion dollars a year, about a third of our figure." <- c127 (OpenAI, "A business that scales with the value of intelligence
+- removed:   - "By its own count, it ended 2025 selling at a pace of more than 20 billion dollars a year." <- c127 (OpenAI, "A business that scales with the value of intelligence", January 2026: "$2B ARR in 2023
+- removed:   - "By our sum from a later filing, almost a third of that profit was taken back out." <- c53 (ours: (c48 - c50) / c48 * 100, = 31.1)
+- removed:   - "By our sum, that promise comes to 60 billion dollars a year, spread evenly." <- c129 (ours: c121 / 5, = 60000000000)
+- added:   - "By our sum, that's about nine times as much for each dollar of sales, and it leaves out today's leases." <- c268 (ours: ((c154 + c155) / (c130 + c160 - c161)) / ((c63 + c64) / c55), = 8.995)
+- removed:   - "By the end of November 2026, it had borrowed 134.9 billion dollars, against 77.8 billion of sales in twelve months." <- c156 (ours: c154 + c155, = 134851000000); c162 (ours: c130 + c160 - c161, =
+- added:   - "By the year to May 2017, they had grown to 37.8 billion." <- c241 (SEC EDGAR company facts (XBRL), Oracle Corporation, from its yearly Form 10-K filings)
+- added:   - "By then, Oracle was making money again." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Ellison gave his own verdict to Forbes in 1991, and it was that you pay a price for growing too rapidly." <- c76 (International Directory of Company Histories, "Oracle Corporation", on Encycloped
+- removed:   - "Ellison hasn't answered that anywhere we could find, but his company's yearly report has." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Ellison isn't handing 300 billion dollars to Sam Altman, who runs OpenAI." <- c121 (OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",: "This represents a 
+- added:   - "Ellison put the blame on how the company was run." <- c72 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Suddenly we hit a wall. We reached a billio
+- added:   - "Ellison remembered running a company with thousands of people, "growing so fast that it was impossible for anyone to control"." <- c45 (Larry Ellison, USC commencement address, 13 May 2016, trans
+- removed:   - "Ellison said in 1997." <- c263 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I believed until I was twelve years old that I was not adopted.")
+- removed:   - "Ellison said in 2016." <- c42 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "I never expected the company to grow beyond 50 people.")
+- added:   - "Ellison said." <- c24 (The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his O: "It took us nine months to get paid by the CIA and we were already getting lots 
+- added:   - "Ellison told the graduates." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Ellison told those graduates." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Ellison wanted the top spot too, and in 1997 he said his job was "to move from the number two software company in the world to become the number one software company in the world." <- c82 (Academ
+- removed:   - "Ellison's story starts with a young man giving up on what everyone wanted him to be." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Every figure here comes from a dated source shown on screen, or is our own sum from one." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Every figure here comes from a source named on screen, or is our own sum." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Everything Oracle sold in the year to May 2026 came to 67.4 billion." <- c130 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026: "Total revenues $ 67,357
+- removed:   - "For the year to May 1990, Oracle had first reported a profit of 117.4 million dollars." <- c48 (International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (r: "Oracle
+- added:   - "Four years later, in 1990, Oracle's numbers stopped adding up." <- c68 (Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618: "The Commission alleged that th
+- removed:   - "From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars to 37.8 billion." <- c55 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 00
+- removed:   - "He paid it, and the next year Oracle was making money again." <- c79 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Net income (loss) 283,720 98,256
+- added:   - "He put in 1,200 dollars, all the money in his pocket." <- c38 (The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his O: "Ellison contributed all $1,200 in his p
+- removed:   - "He was right, but being right didn't pay the bills." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "His story starts with a young man giving up on what everyone wanted him to be." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "His wife divorced him." <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irresponsible, and she told me I lacked ambiti
+- added:   - "I had to fire people."" <- c73 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I had to ask people who I had worked with for a decade to leave. I had
+- added:   - "IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again." <- c29 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, a
+- removed:   - "IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again." <- c29 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, a
+- removed:   - "IBM's first one didn't follow until February 1982." <- c32 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "IBM's first relational product, SQL/DS, wa
+- added:   - "If that slips, so does our answer." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "If the money arrives, one customer will bring in nearly as much in a year as all of them did then." <- c131 (ours: (c121 / 5) / c130, = 0.891)
+- removed:   - "In 1986, Oracle sold its shares to the public for the first time." <- c43 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "since the Company's initial
+- added:   - "In 1991, Ellison had talked about the price of growing too rapidly, and here is what growing costs his company now." <- c76 (International Directory of Company Histories, "Oracle Corporation", on
+- removed:   - "In 1991, Ellison had talked about the price of growing too rapidly, and here is what growing costs his company now." <- c76 (International Directory of Company Histories, "Oracle Corporation", on
+- added:   - "In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak." <- c68 (Oracle Systems Corporati
+- removed:   - "In 1997, Ellison said what he was there for, "to move from the number two software company in the world to become the number one software company in the world." <- c82 (Academy of Achievement, in
+- added:   - "In 2008, he had called the talk of the cloud gibberish." <- c85 (InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'", : "maybe I'm an idiot--but I have NO ide
+- removed:   - "In 2016, he told a crowd of graduates what he did about it." <- c14 (University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the : "“Whatever the underlying reasons,
+- added:   - "In 2016, speaking to a crowd of graduates, he told them what he did about it." <- c14 (University of Southern California, USC Today, on its 133rd commencement, 13 May 2016 (the : "“Whatever the u
+- removed:   - "In September 2008, according to a transcript in InformationWeek, Ellison said what he thought of it." <- c85 (InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idioc
+- added:   - "In September 2008, as InformationWeek transcribed it, Ellison said what he made of all the talk." <- c85 (InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'",
+- added:   - "In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years." <- c121 (OpenAI, "OpenAI, Oracle,
+- added:   - "In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have to be translated into products that are s
+- added:   - "In September 2026 he held 38.2 percent of the company, more than a third, so what happens to Oracle happens to him." <- c100 (Oracle Corporation, 2026 proxy statement (Form DEF 14A), filed 25 Sep
+- added:   - "In that partnership, Ellison's side is to build." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "In the six months to November 2026, it was making it." <- c180 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Net income $ 4,958 $ 6,135 $ 9,718 $ 9
+- removed:   - "In the year to May 1991, Oracle was losing money." <- c258 (ours: -1 * c54, = 12401000)
+- added:   - "In the year to May 1994, it made a profit of 283.7 million dollars." <- c79 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Net income (loss) 283,720
+- added:   - "In the year to May 2026, no single customer, OpenAI included, made up a tenth of its sales." <- c261 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026: "
+- added:   - "In the year to May 2026, sales from renting out computing power rose 77 percent, to 18.1 billion dollars." <- c213 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 
+- added:   - "In those six months, the building took 29.8 billion dollars more cash than the business brought in." <- c286 (ours: -1 * c169, = 29814000000)
+- added:   - "It had first reported a profit of 117.4 million dollars for the year to May 1990." <- c48 (International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (e: "Oracle init
+- removed:   - "It took two days to turn that into a bet." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "It wasn't living off OpenAI in the year to May 2026, because no single customer made up a tenth of its sales." <- c261 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), fi
+- added:   - "Its finance chief said most of their value was replaced within those three months, and the rest in early December." <- c267 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 
+- added:   - "Larry Ellison was born in New York City in 1944." <- c01 (Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025: "August 17, 1944"); c02 (Academy of Achievement, bi
+- removed:   - "Larry Ellison was born in New York City in 1944." <- c01 (Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026): "August 17, 1944"); c02 (Academy of Achievement, biography of L
+- added:   - "Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back." <- c59 (International Directory of Company Histories, "Oracle Corporation", on Encyc
+- removed:   - "Last time, sales it had already reported came back out." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Looking back on those years, Ellison said he'd found himself running a company with thousands of people, "growing so fast that it was impossible for anyone to control"." <- c45 (Larry Ellison, US
+- removed:   - "More than 300 billion dollars over five years is what OpenAI, the company that makes ChatGPT, said in September 2025 its deal with Larry Ellison's Oracle was worth." <- c121 (OpenAI, "OpenAI, Ora
+- removed:   - "No Oracle filing we've seen uses that word about those years, but in 1997 Ellison did say what had gone wrong." <- c72 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 199
+- removed:   - "Nobody could control it, as he put it, and in 1990 Oracle's numbers stopped adding up." <- c45 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "Instea
+- added:   - "Now he was putting his name to Oracle's own cloud, and to its part in the race." <- c98 (Oracle Corporation, release naming Clay Magouyrk and Mike Sicilia chief executives, 22 Sep: "Humanity is i
+- added:   - "Of course, the other possibility is you're crazy."" <- c37 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "When people start telling you that you’re 
+- removed:   - "Of his first wife, he said, "She told me I lacked ambition."" <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irrespon
+- added:   - "On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI." <- c114 (OpenAI and SoftBank, "Announcing The Sta
+- added:   - "On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump." <- c293 (Oracle Corporation, Q
+- added:   - "Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982." <- c31 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 00008916
+- removed:   - "Oracle brought out its database in June 1979." <- c31 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Two years later, in June 1979, the Company intr
+- removed:   - "Oracle builds the data centres, great halls of computers, and OpenAI is meant to pay for using them." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them." <- c123 (Oracle Corporation, "Oracle announces Equity and Debt
+- added:   - "Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year." <- c258 (ours: -1 * c54, = 12401000); c274 (International Directory of Company Histories, "Oracle Co
+- removed:   - "Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year." <- c258 (ours: -1 * c54, = 12401000); c274 (International Directory of Company Histories, "Oracle Co
+- removed:   - "Oracle expects more cash to come in than go out in the second half of its year to May 2028, and if that slips, so does our answer." <- c262 (Oracle Corporation, results release for the quarter to
+- added:   - "Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes." <- c262 (Oracle Corporation, results release for the quarter to 30 N
+- removed:   - "Oracle says it took out some contracts because of a new US rule, and its finance chief said most of their value was replaced within those three months, and the rest in early December." <- c150 (O
+- added:   - "Oracle was one of its first funders." <- c115 (OpenAI and SoftBank, "Announcing The Stargate Project", 21 Jan 2025: "The initial equity funders in Stargate are SoftBank, OpenAI, Oracle, and MGX."
+- removed:   - "Otherwise, he explained, there wouldn't be any Oracle left." <- c74 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "That I had no choice. I had to as
+- added:   - "Over five years, by our sum, that averages 60 billion a year." <- c129 (ours: c121 / 5, = 60000000000)
+- added:   - "Put plainly, it could be stuck paying for buildings it doesn't need." <- c183 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026: "if we overestimate cust
+- added:   - "Seven months later, Oracle came in by the front door." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "So Oracle was now building for a customer that had promised far more than it was bringing in itself, and that was the bet." <- narration or our reading, with no figure, date, name or quote of its
+- added:   - "So the building alone cost more than everything it sold." <- c164 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Capital expenditures ( 59,324 ) ( 2
+- removed:   - "So the promise was OpenAI's, and the building was up to Ellison's Oracle." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "So what happens if a big one can't?" <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Some customers paid in advance, and Oracle also went to investors." <- c167 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Increase in deferred reve
+- added:   - "Some customers paid in advance, and investors put in 39.7 billion dollars." <- c167 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Increase in defer
+- added:   - "Spread evenly, by our sum, that's nearly as much in a year as everything Oracle sold in the year to May 2026." <- c130 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), fi
+- added:   - "That January, its banks cut its line of credit by more than half, though they also eased its loan terms." <- c59 (International Directory of Company Histories, "Oracle Corporation", on Encycloped
+- removed:   - "That July, OpenAI and Oracle agreed to build much more." <- c120 (OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", July 2025: "Oracle and OpenAI have entered an agreement to devel
+- added:   - "That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more together." <- c120 (OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", 22 Jul 2025: "Oracl
+- added:   - "That sum covers all 134.9 billion dollars Oracle had borrowed, though, not the cost of one deal, and Oracle already owed well over half that much before OpenAI used its computers." <- c156 (ours:
+- removed:   - "That sum covers all of Oracle's debt, though, not the cost of one deal, and Oracle already owed well over half that much before OpenAI used its computers." <- c272 (ours: c270 + c271, = 868690000
+- added:   - "That was the customer Ellison's Oracle was building for." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "That's nearly three times what it expects to sell in its year to May 2027, to be paid over 15 to 19 years, while the partnership OpenAI announced covers five." <- c121 (OpenAI, "OpenAI, Oracle, a
+- added:   - "The 300 billion is announced, but it isn't in the Oracle filings we searched." <- c121 (OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",: "This represent
+- added:   - "The SEC alleged no fraud, Oracle said, and Oracle settled without admitting any wrongdoing." <- c69 (Oracle Systems Corporation, Form 10-Q for the quarter to 30 Nov 1993, accession 0000891618: "T
+- removed:   - "The banks were cutting its credit then, while investors are still putting money in, at a price." <- c59 (International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (r
+- removed:   - "The danger in 1991, though, was running out of money." <- c61 (Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, refere: "We needed to get some funding to meet p
+- added:   - "The dearest of those new bonds cost it 8.65 percent a year." <- c174 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "$1.5 billion of 8.65% senior not
+- added:   - "The experts weren't the only ones to beat." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "The fastest-growing part is renting out computing power, up 77 percent in the year to May 2026, to 18.1 billion dollars, and that's what OpenAI would be paying for." <- c213 (Oracle Corporation, 
+- added:   - "The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive." <- c24 (The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2007 (report of his O:
+- removed:   - "The first copy sold for 48,000 dollars, by that 2007 report, and Ellison said the money took nine months to arrive." <- c24 (The Philippine Star, "Ellison recounts early days of Oracle", 26 Nov 2
+- added:   - "The four men wanted to reach the market before IBM, with IBM's own idea." <- c34 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Oracle decided to se
+- removed:   - "The man who had called the cloud gibberish was now entering Oracle's own cloud in humanity's race." <- c85 (InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'
+- added:   - "The managers were still the people who had built Oracle with him when it was small, and it had outgrown them." <- c275 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 199
+- removed:   - "The managers were the same people who had built Oracle with him when it was small, and it had outgrown them." <- c275 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997
+- added:   - "The next day, OpenAI made public how big July's agreement was, more than 300 billion dollars." <- c121 (OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",:
+- removed:   - "The next day, OpenAI put its price on the deal, the 300 billion." <- c121 (OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",: "This represents a partnersh
+- removed:   - "The promise, at 60 billion a year, was about three times that." <- c129 (ours: c121 / 5, = 60000000000); c132 (ours: (c121 / 5) / c127, = 3.0)
+- added:   - "The terms aren't public, so we can't say who pays how much, or when." <- c123 (Oracle Corporation, "Oracle announces Equity and Debt Financing Plan for Calendar Year 202: "the contracted demand f
+- added:   - "The trouble over its books lasted longer." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Then she divorced him." <- c16 (Larry Ellison, USC commencement address, 13 May 2016, transcript by The Singju Post (unoff: "She accused me of being irresponsible, and she told me I lacked ambiti
+- added:   - "Then the cash ran short." <- c61 (Computer History Museum, RDBMS Workshop: Oracle, oral history recorded 12 Jun 2007, refere: "We needed to get some funding to meet payroll and sold an interest t
+- added:   - "Then the growth all but stopped, and in the year to May 2021, sales were only 7 percent higher than four years before." <- c244 (ours: (c242 / c241 - 1) * 100, = 7.1)
+- removed:   - "Then, by the year to May 2021, sales were only 7 percent higher than four years before." <- c244 (ours: (c242 / c241 - 1) * 100, = 7.1)
+- added:   - "Then, in 1986, Oracle sold its shares to the public for the first time." <- c43 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "since the Company's i
+- removed:   - "They run for 15 to 19 years, and OpenAI's promise covers five." <- c121 (OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites",: "This represents a partnership
+- added:   - "They were about 1 billion dollars in the year to May 1991." <- c55 (Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94: "Revenues $2,001,147 $1,502,768 $1,
+- added:   - "This time it's making money, and investors are still putting more in, at a price." <- c173 (ours: c171 + c172, = 39737000000); c180 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, 
+- added:   - "This time, OpenAI is the customer, and Oracle has to build first." <- c123 (Oracle Corporation, "Oracle announces Equity and Debt Financing Plan for Calendar Year 202: "the contracted demand from
+- removed:   - "This time, a customer has promised Oracle the money, but Oracle has to build first." <- c123 (Oracle Corporation, "Oracle announces Equity and Debt Financing Plan for Calendar Year 202: "the cont
+- removed:   - "This time, the danger is sales it has been promised that never come." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "Three things could change that answer." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Three years later, the US markets regulator, the SEC, alleged that Oracle's reports had been inaccurate because its accounting controls were too weak." <- c68 (Oracle Systems Corporation, Form 10
+- removed:   - "To measure how heavy that is, we did a sum of our own, dividing everything Oracle had borrowed by a year of its sales, once for the crisis and once for today." <- narration or our reading, with n
+- added:   - "To see how heavy that load is, we divided what Oracle owed by a year of its sales, once for the crisis and once for today." <- narration or our reading, with no figure, date, name or quote of its
+- removed:   - "Up to then, OpenAI was a customer." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "We call it a bet, and the word is ours." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "We call this a bet, and the word is ours." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "We do know how he says he behaves when failure comes near." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay." <- c01 (Academy of Achievement, biography of Larry J. Ellison (page l
+- removed:   - "We haven't found Ellison saying why, in his eighties, he would build on this scale." <- c01 (Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026): "August 17, 1944")
+- added:   - "What OpenAI uses is a newer part of the business, renting out computing power." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "What the filings do show is growth." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "What the four men wanted was to beat IBM to market with IBM's own idea." <- c34 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Oracle decided to see
+- removed:   - "What we do have, from that 1997 interview, is his view of what drives people like him." <- c09 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I thin
+- added:   - "What's different is where the danger lies." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "What's the same is that his company is growing fast and needs other people's money to do it." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Whether Oracle is growing too rapidly again, we can't tell yet, but three things could show it." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "With Ellison still at the top, it now owed 1 dollar and 73 cents, about nine times as much for each dollar of sales." <- c163 (ours: (c154 + c155) / (c130 + c160 - c161), = 1.733); c268 (ours: ((
+- added:   - "Years later, Ellison could say, "And in fact we did."" <- c34 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Oracle decided to see if we (we were fo
+- removed:   - "You won't find the 300 billion in the Oracle filings we searched." <- c122 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "primarily attributable to 
+- removed:   - "he said in 1997." <- c10 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Whenever I feel even remotely close to being at risk of failure, I can’t sto
+- removed:   - "he said in a 1997 interview." <- c263 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I believed until I was twelve years old that I was not adopted.
+- added:   - "he said in an interview in 1997." <- c263 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "I believed until I was twelve years old that I was not adop
+- added:   - "he said, because otherwise there wouldn't be any Oracle left." <- c74 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "That I had no choice. I had to 
+- removed:   - "he said." <- c10 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "Whenever I feel even remotely close to being at risk of failure, I can’t stop workin
+- added:   - "he said." <- c82 (Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy': "It’s my job for Oracle — to move from the number two software company in the world t
+- added:   - "he told the graduates." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - Sales chart: c49, c55, c276, c277, c278 (Oracle 10-K for the year to 31 May 1994); c241 to c243, c279 to c285 (Oracle's 10-Ks and our SEC pull). Shareholders' suit, 23.25 million: c71. The supplie
+- added:   - The name of the US rule and its day, 19 November 2026: c290 (Federal Register, 91 FR 74970). Oracle's report names no rule: the match is ours. OpenAI's yearly pace set against one year of the part
+- added: - **Figures on cards only (not spoken)**
+- removed: Built from the spoken words, claims.yaml and drafts/says_proposed_draft3.yaml with the SpaceX folder's drafts/build_sources.py (PILOT_LESSONS 95): every spoken sentence, the rows whose `says` hold its
+- added: Built from the spoken words, claims.yaml and drafts/says_proposed_draft6.yaml with the SpaceX folder's drafts/build_sources.py (PILOT_LESSONS 95): every spoken sentence, the rows whose `says` hold its
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
