@@ -1,0 +1,8 @@
+# Handoff: story-editor to scriptwriter (31 Dec 2026)
+
+1. **Done:** `brief.md` and `outline.md` (revision 1) written in full; `metadata.json` `structure` and `lead` filled. Titles not touched. Evidence for status section 1 (brief, blueprint, the VALUE lines) and section 2 (outline filled, R14 table, R27 table, structure choices) is in those files.
+2. **Checks run:** none by script (no shell). By hand: the ratios used were worked out again from their rows and agree; at most three spoken figures a chapter; every fact has a row, except two plain-word glosses marked in the text (request 7).
+3. **Open doubts:** (a) `metadata.json` "title" still holds the second title and "title_b" is empty: the lead title is not recorded there. (b) Two planned quotes are press only: c253 (opening) and c85 (chapter 4). The plan passes the quote standard on paper without them. (c) Chapter 7 is dense at 270 words: cut its cards first. (d) Type A was kept from the research gate; type B would also fit a life story.
+4. **For the next stage:** the fresh outline read comes before any sentence. Then the researcher: requests 1 (sales by year), 7 (glosses), 2 (Abilene) and 8 (cash) are quick, their sources are already saved, except request 7. Say "Oracle", not "Ellison", for borrowing, leases and share sales. Never speak 19 cents and 1.73 dollars without the loss then and the profit now. Keep 19 cents out of chapter 3.
+5. **Definition of done met:** no. The fresh agent's outline read has not been done, and no check has been run.
+6. **Suggestion:** NEW: a returning board or graphic needs a line in the outline template saying which cells fill in which chapter. Here a first draft filled the 1991 column in chapter 3 and would have shown the climax's number three chapters early.
