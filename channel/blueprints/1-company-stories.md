@@ -40,6 +40,7 @@ R27 -> told through the founder: `channel/STORY_STANDARD.md` (contract_check, te
 - How [Company] Actually Makes Money
 
 ## Thumbnail
+(Since 30 Dec 2026: the film's own look, `channel/PACKAGING.md` section 2; how a person is shown: same section; the look described below is history, the sentence on logos is not.)
 Company logo (or its product; **until Albert decides otherwise, draw the name in our lettering or the product, not the logo: `channel/POLICY.md`, third read, point E**) + a drawn character of the boss with a clear emotion, or a bar chart that shocks
 ("SpaceX $1.75T" vs "Coca-Cola + McDonald's + Disney $0.91T"). Three words: "It's A Trap.", "WHO DID IT?"
 

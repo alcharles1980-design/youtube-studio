@@ -38,6 +38,8 @@ if both sides added rows to `ops/fix_rounds.csv` or `memory/DECISIONS.md`, the b
 - A head commit, or a title, carrying a skip mark (`[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]`, `[actions skip]`, `skip-checks: true`):
   GitHub would start no run. A real ship, `--prepare` and `after_pass.sh` add one plain commit on top themselves (30 Dec 2026); `--preflight`
   and `--resume` write nothing, so they refuse and give the command (`git commit --allow-empty -m "run the checks"`). No older commit is changed.
+- (30 Dec 2026, P123) A real ship with no review record for HEAD stops in its first lines, before the fetch and the ship queue.
+- (30 Dec 2026, P122) `ops/fix_areas.yaml` only gaining a new area for files new on the branch is announced, not a `--checks-changed` stop.
 - (30 Dec 2026) A missing or old review record, log rows out of order (main's first, new rows at the end) and a stale `content/BOARD.md` stop
   a real ship within seconds, each with its command, before the slow checks. Nothing is skipped: every check below still runs.
 - `git fetch origin main` fails twice: nothing is judged against an old main.
