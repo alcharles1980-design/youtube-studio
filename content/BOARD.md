@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [Nvidia Invested $2 Billion in Marvell. Why?](2026-12-30-nvidia-invested-billion-marvell/) | 2. Story outline (gate 1b) | A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sen... | story-editor | 22 / 137 / 0 |
+| [Nvidia Invested $2 Billion in Marvell. Why?](2026-12-30-nvidia-invested-billion-marvell/) | 3. Script (gates 2-3) | Written from the approved outline; hook: biggest number by 0:10, twist and question by 0:30 (rule R2) (31 Dec ... | scriptwriter | 23 / 136 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]

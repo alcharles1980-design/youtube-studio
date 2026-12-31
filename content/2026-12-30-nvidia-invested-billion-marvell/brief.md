@@ -31,7 +31,7 @@ Where draft 3 answers them: 1 in chapter 4 and the Payoff; 2 in chapter 5; 3 in 
 - **Our own data:** Marvell's net profit or loss and sales by year, pulled from SEC EDGAR with `python3 pipeline/facts/facts.py company MRVL --out content/2026-12-30-nvidia-invested-billion-marvell`. Kept in `research/data/edgar_MRVL.csv` (90 rows, with its manifest). Years the pull lacks are read by hand from the 10-Ks filed in March 2017 and March 2019 (saved excerpts). It becomes two charts in chapter 3: five years of losses, then sales by year from January 2015 to January 2026. May it be shown? Yes, with the filing named (manifest). Share prices: only figures printed in a company's own filing.
 - **Our own analysis** (`kind: own` rows, shown step by step):
   - Main sum: Nvidia's 2,876,415 Lumentum shares x 4.5, plus up to 21,778,000 from its Marvell stake = up to about 34.7 million Marvell shares, for $4 billion paid, if the deal closes and both stakes are converted (c49, c50). Chapter 6.
-  - 240 steps x $500 million = $120 billion of purchases to earn Google's whole right apart from a small time-based part, more than 14 times Marvell's sales in the year to 31 January 2026 (c73, c74). Chapter 5.
+  - 240 steps x $500 million = $120 billion of purchases by 29 January 2033 to earn Google's whole right apart from a small time-based part: spread evenly, about $18 billion a year, more than twice Marvell's sales in the year to 31 January 2026 (c73, c309, c310, c311). Chapter 5.
   - Five years of net losses add up to about $2.68 billion (c163). Chapter 3.
   - Nvidia's share of the votes, 15 December 2026: about 2.4 percent at Marvell, 3.1 percent at Lumentum (c45, c47). Chapter 6.
 - **Our own research (optional):** none. No research-lab result and no study is used.
