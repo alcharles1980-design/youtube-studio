@@ -8,6 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
+| [Nvidia Invested $2 Billion in Marvell. Why?](2026-12-30-nvidia-invested-billion-marvell/) | 0. Start | Branch `video/nvidia-invested-billion-marvell` made and pushed (the push is the claim: channel/ENGINE.md secti... | showrunner | 0 / 159 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -100,6 +101,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (rights-reread) May the rights register’s first four rows be re-read every 90 days, or when a licence page changes? [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
+- Which topic starts next? The launch order says #16: How Bernie Madoff Stole $65 Billion, Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
@@ -109,7 +111,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 To prepare and send to him next (not asked yet):
 - `2026-12-17-spacex-filings-story`: `python3 pipeline/qa/contract_check.py content/2026-12-17-spacex-filings-story` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists) (19 Dec 2026: NOT ticked. --stage render: PICTURES, NUMBERS, CLAIMS, HOLDS PASS; 5 FAIL remain, none a picture-content fault: SCREEN-CHANGED (fact review of the screens), PICTURES-REVIEW (stale screen sha), GATE-4 (R14 box, viewer test), VALUE_REVIEW (stale on script 3t), TIMINGS (sentences.json 137 vs lines.json 140, until the voice re-take)) [~] overtaken by Albert's word 29 Dec 2026 (not ticked)
 - `2026-12-17-spacex-filings-story`: Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot (19 Dec 2026: NOT ticked. 7 rounds used (r7 FIX FIRST, 2 REAL fixed and re-shot, plus finding 11 found after); waits on Albert's word on a round 8 or acceptance and on the re-shoot) Albert (19 Dec 2026, no): "Yes" (19 Dec 2026 16:40 ET: round 8 PASS, 0 REAL, audits/2026-12-19_pictures_review_draft3u.md; round 7 REAL fixed and re-shot) Albert (19 Dec 2026, no): "Go ahead and make a new better version" Albert (19 Dec 2026, no): "Yes run it" Albert (19 Dec 2026, no): "Yes" Albert (20 Dec 2026, no): "Yes and I will sleep now so build out the whole of v3 dont wait for me to see the preview" Albert (20 Dec 2026, no): "Yes to: Speed-up plan: may I build items 1, 2, 3 and 6, and do you agree to the standing yes in item 7" Albert (21 Dec 2026, no): "No let me see it first" Albert (21 Dec 2026, no): "I don't like that 3D depth parallax move. It's way too much. It's in every image. I don't like it completely. Also, I like bright, vibrant colors." Albert (28 Dec 2026, no): "As for questions 1,2,3 Yes to all" Albert (28 Dec 2026, no): "As for questions 1,2,3 Yes to all" Albert (28 Dec 2026, no): "Yes to the V5 picture limits, yes run one more picture review, and close 173." Albert (29 Dec 2026): "1. Accept and yes" Albert (29 Dec 2026, no): "2. No I will shortly and then give you feedback" Albert (29 Dec 2026, not yet): "2. No I will shortly and then give you feedback"
-- (later, in order: 18 more approval(s) of his on the videos above; each video's `status.md` lists them)
+- (later, in order: 25 more approval(s) of his on the videos above; each video's `status.md` lists them)
 - **The channel does not exist yet**, so nothing can be uploaded: `channel/LAUNCH.md` is his one-time list (1 video(s) at the package or upload stage).
 
 ## Next topics (launch order, `channel/CONTENT_GUIDE.md` section 6): 14 not started
@@ -125,7 +127,7 @@ To prepare and send to him next (not asked yet):
 | 8 | 34 | A | The ENTIRE History of Apple in 15 Minutes |
 
 ## Brakes and settings (`ops/engine.json`)
-- Videos in production (an open box before the package stage): **2** of 2 allowed.
+- Videos in production (an open box before the package stage): **3** of 5 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
 - Spend logged for 2026-12: **$33.45** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
