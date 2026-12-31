@@ -1,0 +1,8 @@
+# 47: art-director -> showrunner (31 Dec 2026, the two fixes of fact review round 14)
+
+1. **Done:** h04b: "Shown: NASA's Discover supercomputer, 2010" now arrives with the photograph, 50.15 to 52.11 s of its 50.13 to 52.13 (was 51.13 to 52.11); picture times unchanged (`with_picture` in v5/graphics.yaml). c4b: card keeps "Anthropic's prospectus: it typically buys 12 to 18 months ahead" (row c298) and adds "Page shown: a Congressional Research Service paper" (IF12899, sources.yaml), arriving on "have to be bought". Chapter 4 has no other document scene: no other mislabel.
+2. **Checks run:** hook built, 0 words or pictures over 1 s off; h04b and c4b stills looked at (c4b on a one-card test page: no body page without voice/body.wav); hook number holds unchanged; scene_check, card_sweep, shot_kind, near_copy, layout_variety, ai_disclosure, note_screen, note_match, archive_sources, card_sources 0 FAIL. contract_check: 13 FAIL (audits/2026-12-31_art_openingfix_contract_check.txt): 12 wait for the cloud pack, embeddings, scrap report or pictures review; 1 is SCREEN-CHANGED from these edits. Spend $0.
+3. **Open doubts:** the h04b picture is only 2.0 s, so the line is up about 1.9 s. Chapter 2 (c2c) carries the same "Shown:" line on a card that arrives on "more computers": likely short, not measured, not changed. docpage_quotes.py crashes on a scene video (no `panels` module).
+4. **For the next stage:** showrunner: screen fact check of the new screen sha (two small lines), then render-engineer films the opening.
+5. **Definition of done met:** yes for the two fixes.
+6. **Suggestion:** NEW: the build should fail when a "Shown:" line stands under 2 seconds.

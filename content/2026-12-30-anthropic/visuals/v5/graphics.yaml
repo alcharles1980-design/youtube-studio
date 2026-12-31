@@ -7,3 +7,6 @@ ops:
   "$1.96bn": ["", "&rarr;"]           # chapter 5: seven founders together -> each
 # 30 Dec 2026 (opening, P27): list here a figure card whose word comes too late in the picture to be read for 2.5 s: it then comes with its picture
 hold_tag: [h04b.0]
+# 31 Dec 2026 (fact review r14, finding 1): a card that says what a photograph is comes with the photograph and leaves with it. The picture's length is not
+# changed (hold_tag would lengthen it and push the voice's words off their pictures)
+with_picture: [h04b.1]

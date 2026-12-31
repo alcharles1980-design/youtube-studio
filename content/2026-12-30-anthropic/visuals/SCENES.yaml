@@ -517,9 +517,9 @@ scenes:
     text:
       type: label
       words: 'Compute: the computers that run AI'
-      arrives_on: computers that run AI
+      arrives_on: meaning the computers
       place: bottom left
-      at_about_s: 51.9
+      at_about_s: 51.09
       small: 'Shown: NASA''s Discover supercomputer, 2010'
     layout: photo
     rows:
@@ -3300,9 +3300,10 @@ scenes:
     text:
       type: figure
       words: 'Anthropic''s prospectus: it typically buys 12 to 18 months ahead'
-      arrives_on: year or more
+      arrives_on: have to be bought
       place: right third
-      at_about_s: 487.72
+      at_about_s: 486.26
+      small: 'Page shown: a Congressional Research Service paper'
       number_style: C
     layout: photo
     rows:

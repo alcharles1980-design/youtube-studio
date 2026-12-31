@@ -464,7 +464,7 @@ for j, i in enumerate(use):
     at = (at - T0 - 0.05) if at is not None else t + 0.4
     read_ = 1.6 if re.search(r'\d', pic['text']['words']) else 1.0      # how long a card must stand before the cut; a card with no figure may wait for its word
     el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - read_)), 3); el['t1'] = round(end - 0.02, 3)
-    if key in HOLD_TAG: el['t0'] = round(t + 0.02, 3)               # not on its word: too late to be read for HOLD s
+    if key in HOLD_TAG or key in GRAPH.get('with_picture', []): el['t0'] = round(t + 0.02, 3)               # not on its word: too late to be read for HOLD s (or says what the photograph is)
     if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
     point = None if isfull or side else GRAPH.get('points', {}).get(stem)
