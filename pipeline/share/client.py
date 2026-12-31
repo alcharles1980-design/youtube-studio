@@ -73,6 +73,11 @@ class Client:
     def head(self, page, name):
         return self.call('GET', f'/api/v/{page}/{name}', missing_ok=True)
 
+    def names(self, page):
+        """-> every stored name under the page, or None when the Worker cannot list."""
+        got = self.call('GET', f'/api/v/{page}', missing_ok=True)
+        return None if got is None else got['names']
+
     def take_down(self, page):
         return self.call('DELETE', f'/api/v/{page}')['deleted']
 
