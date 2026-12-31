@@ -6,7 +6,7 @@ Branch: ops/ledger-apply
 Status: reviewing
 
 ## Next step
-- a fresh reviewer reads `git diff origin/main...ops/ledger-apply`, then `python3 scripts/agents.py reviewed ops/ledger-apply <report> <commit>`
+- a fresh reviewer reads `git diff origin/main...ops/ledger-apply` and writes its report, then `python3 scripts/agents.py reviewed` records it
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: reviewing
 Objective: Faster video production (Albert: get the upgrades done first)
 Current task: ledger_apply.py and outline_check.py: built, with tests; ready for review
 Status: reviewing
-Next step: a fresh reviewer reads `git diff origin/main...ops/ledger-apply`, then `python3 scripts/agents.py reviewed ops/ledger-apply <report> <commit>`
+Next step: a fresh reviewer reads `git diff origin/main...ops/ledger-apply` and writes its report, then `python3 scripts/agents.py reviewed` records it
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
