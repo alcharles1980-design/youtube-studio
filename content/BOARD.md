@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [Nvidia Invested $2 Billion in Marvell. Why?](2026-12-30-nvidia-invested-billion-marvell/) | 1. Topic and research (gate 1) | RECORD: python3 scripts/approve.py record-topic content/2026-12-30-nvidia-invested-billion-marvell --box topic | showrunner | 21 / 138 / 0 |
+| [Nvidia Invested $2 Billion in Marvell. Why?](2026-12-30-nvidia-invested-billion-marvell/) | 2. Story outline (gate 1b) | A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sen... | story-editor | 22 / 137 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -102,6 +102,9 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
 - Which topic starts next? The launch order says #16: How Bernie Madoff Stole $65 Billion, Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
+
+## Ticked from your topic messages (tell us if one is not yours)
+- 2026-12-30-nvidia-invested-billion-marvell: "Albert said yes to the topic, title A and the angle" ticked 30 Dec 2026 from your topic message "1. Yes 2. Yes b is good" (chat, 30 Dec 2026 21:05 ET, answering: go ahead with Marvell on the Matt Murphy angle? lead with title B (Nvidia Invested $2 Billion in Marvell. Why?)? He named the company at 20:43 ET: '2. Mrvl')
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)

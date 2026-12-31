@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch video/nvidia-invested-billion-marvell)",
   "objective": "build a faceless YouTube channel business",
-  "current_task": "1. Topic and research (gate 1): RECORD: python3 scripts/approve.py record-topic content/2026-12-30-nvidia-invested-billion-marvell --box topic",
+  "current_task": "2. Story outline (gate 1b): A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written (31 Dec 2026, showrunner: OPE...",
   "project": "youtube-studio",
   "branch": "video/nvidia-invested-billion-marvell",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/engine.py next  (stage: 1. Topic and research (gate 1); then do the box named there)",
+  "next_step": "python3 scripts/engine.py next  (stage: 2. Story outline (gate 1b); then do the box named there)",
   "blockers": [],
   "needs_albert": [
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
@@ -128,10 +128,10 @@
     },
     {
       "folder": "2026-12-30-nvidia-invested-billion-marvell",
-      "stage": "1. Topic and research (gate 1)",
+      "stage": "2. Story outline (gate 1b)",
       "who": "agent",
       "held": false,
-      "next": "RECORD: python3 scripts/approve.py record-topic content/2026-12-30-nvidia-invested-billion-marvell --box topic",
+      "next": "A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written (31 Dec 2026, showrunner: OPEN. No saved outline read in audits/ or h...",
       "command": "python3 scripts/engine.py next"
     }
   ],

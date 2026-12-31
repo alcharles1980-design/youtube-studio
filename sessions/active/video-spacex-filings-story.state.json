@@ -130,10 +130,10 @@
     },
     {
       "folder": "2026-12-30-nvidia-invested-billion-marvell",
-      "stage": "1. Topic and research (gate 1)",
+      "stage": "2. Story outline (gate 1b)",
       "who": "agent",
       "held": false,
-      "next": "RECORD: python3 scripts/approve.py record-topic content/2026-12-30-nvidia-invested-billion-marvell --box topic",
+      "next": "A fresh agent read the outline and named the main question, each chapter's turn and the ending, before any sentence was written (31 Dec 2026, showrunner: OPEN. No saved outline read in audits/ or h...",
       "command": "python3 scripts/engine.py next"
     }
   ],
