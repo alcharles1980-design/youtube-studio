@@ -105,13 +105,19 @@ def narration_source(path, video, work=None):
     return 'Hugging Face (downloaded copy)' if 'hf' in p.parts else str(p.parent)
 
 
+def input_names(video_dir, mode):
+    """the one list of the files of the video that a render of `mode` is made from, besides the narration wav (video-relative): input_record hashes these, and his yes on an opening
+    expires when one of them changes (scripts/approve.py opening_inputs)."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import versions
+    return RECORD_FILES[mode] + versions.scene_screen_files(video_dir)
+
+
 def input_record(video_dir, mode, narration=None):
     """sha256 of every input file a rendered video is made from (the ones that exist), and of the narration files actually chosen when they live in the
     video folder (hook_mix.wav or hook.wav, body.wav). A fresh clone has new modification times, so freshness is judged on content: render_video.py writes
     this record beside the video; scripts/pre_albert.py compares it with the files as they are now."""
     v = pathlib.Path(video_dir)
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import versions
-    out = {n: sha256(v / n) for n in RECORD_FILES[mode] + versions.scene_screen_files(v) if (v / n).exists()}
+    out = {n: sha256(v / n) for n in input_names(v, mode) if (v / n).exists()}
     for part in ('hook', 'body') if mode == 'render' else ('hook',):
         p = (narration or {}).get(part) or pick_narration(v, None, part, download=False)
         if p and pathlib.Path(p).is_file() and v.resolve() in pathlib.Path(p).resolve().parents: out[str(pathlib.Path(p).resolve().relative_to(v.resolve()))] = sha256(p)

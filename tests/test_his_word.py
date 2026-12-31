@@ -399,6 +399,41 @@ def test_the_repos_own_pages_hold_only_the_words_written_on_a_second_box():
     finally: approve.LEDGER = keep
 
 
+OPENING_FILES = ('script.md', 'visuals/hook_page.py', 'visuals/SCENES.yaml', 'visuals/scene.yaml', 'visuals/v5/graphics.yaml', 'visuals/v5/page.html', 'visuals/spec.py', 'visuals/shots.json',
+                 'visuals/imagery_plan.json', 'visuals/media_manifest.json', 'voice/hook_durs.json', 'voice/hook_words.json', 'voice/hook_punch.json', 'voice/hook_sfx.json', 'voice/hook_gaps.json',
+                 'voice/hook_sentences.json', 'voice/hook_joined_lines.json', 'voice/lines.json')
+
+
+def opening_film():
+    """a film with every file of the opening saved on 21 Dec and his yes of 25 Dec on the opening's rounds box"""
+    v = film(); box = 'Opening review by a fresh agent; at most 7 rounds, then Albert decides'
+    for f in (*OPENING_FILES, 'voice/new_input.json'):
+        p = v / f; p.parent.mkdir(parents=True, exist_ok=True)
+        if not p.exists(): p.write_text('first\n')
+    (v / 'status.md').write_text(f'## 4b. Opening\n- [x] {box} **Albert (25 Dec 2026):** "Its good"\n')
+    ledger(('25 Dec 2026', box[:60] + ' [rounds when recorded: opening=1]', 'Its good', 'yes'))
+    git(v, 'add', '-A'); git(v, 'commit', '-qm', 'opening', GIT_COMMITTER_DATE='2026-12-21T01:00:00-05:00')
+    assert approve.opening_yes(engine, v, v / 'audits' / NM), 'his yes covers the opening as saved'
+    return v
+
+
+def test_his_yes_on_the_opening_expires_when_anything_the_opening_is_built_from_changes():
+    missed = []
+    for f in OPENING_FILES:
+        v = opening_film(); edit(v, f, when='2026-12-26T01:00:00-05:00')
+        if approve.opening_yes(engine, v, v / 'audits' / NM): missed.append(f)
+    assert not missed, missed
+
+
+def test_a_new_input_of_the_render_reaches_the_opening_yes_by_itself():
+    import voice_check
+    keep = voice_check.RECORD_FILES['opening']; voice_check.RECORD_FILES['opening'] = keep + ['voice/new_input.json']
+    try:
+        v = opening_film(); edit(v, 'voice/new_input.json', when='2026-12-26T01:00:00-05:00')
+        assert not approve.opening_yes(engine, v, v / 'audits' / NM)
+    finally: voice_check.RECORD_FILES['opening'] = keep
+
+
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'): f(); print('ok', n)
