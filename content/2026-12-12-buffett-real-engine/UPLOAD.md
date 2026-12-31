@@ -5,10 +5,12 @@ File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py), both remade 31 Dec 2026. The two thumbnails on Hugging Face (final/) are still the old ones of 13 Dec: take these from this folder.
 Category: Education. Audience: not made for kids. Language: English. Paid promotion: none. Visibility on upload: private.
 
-## YouTube's AI question ("altered or synthetic content"): Albert decides
+## YouTube's AI question ("altered or synthetic content"): No
+- Altered or synthetic content (YouTube Studio): **No** (decided by Albert, 31 Dec 2026 17:32 ET, in his words "3. No").
 - **The rule:** YouTube asks for the label when AI content looks realistic; drawings do not need it (channel/POLICY.md, "AI labels").
 - **This film:** ink drawings made with AI, no realistic pictures or clips, no AI music, and a synthetic narrator. By the rule, the label is not required.
-- **What is left open:** the film draws real people (Greg Abel, Ajit Jain and Warren Buffett as a student among them) and the thumbnails draw Warren Buffett, in imagined scenes. Our suggestion is Yes, to be safe; a Yes adds a label to the video. This is the open question `yt-ai-question`. (This page said "No" from 13 Dec 2026; that answer was never his.)
+- **The question he answered:** "AI-disclosure setting for Nvidia and Buffett: declare 'altered or synthetic content' or not? The rule exempts drawings, but it is your call."
+- **Background, not in that question:** the film draws real people (Greg Abel, Ajit Jain and Warren Buffett as a student among them) and the thumbnails draw Warren Buffett, in imagined scenes. Our earlier suggestion was Yes, to be safe.
 - **The voice, what we know:** AI-made with the Chatterbox engine, shaped on a 12-second clip made from Kokoro's ready-made voice am_fenrir. Kokoro's maker does not say where that voice came from (channel/RIGHTS.md, row 2). So do not repeat the words "copies no real person" from the generated block below: that is not proven.
 
 ## Title
@@ -91,7 +93,7 @@ Made from the voice timings and `metadata.json` (video length 16:44).
 Which mattered more: the stocks he picked, or the money he picked them with?
 
 ## Before it can go up
-- Albert's word on: the new words of thumbnail A and the look of both (`pilot-thumbnail-a`, `pilot-thumbnail-b-face`), title A beside the float figure (`pilot-title-a-float`), the new description, and the AI question.
+- Albert's word on: the new words of thumbnail A and the look of both (`pilot-thumbnail-a`, `pilot-thumbnail-b-face`), title A beside the float figure (`pilot-title-a-float`) and the new description.
 - His own words for the opening approval of 13 Dec 2026 were never saved, so the engine holds this video (status.md section 8).
 - The film names its next video on the end card ("What Happens to Berkshire Hathaway Now Buffett Is Gone?"). That video does not exist yet.
 - The last chapter is dated to September 2026: on upload day, check whether Berkshire has published anything newer (its annual report is due in late February 2027) and, if so, add a dated line to the description.
