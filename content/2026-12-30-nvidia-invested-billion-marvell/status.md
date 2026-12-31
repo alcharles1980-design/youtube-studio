@@ -1,6 +1,6 @@
 # Status and checklist: Nvidia Invested $2 Billion in Marvell. Why?
 
-**Now:** script review (gate 4): script draft 9 (bede0e47) frozen; fact PASS 0 REAL, viewer PASS 0 REAL, cold 84 of 85. Open before the opening (4b): the read aloud (section 3), the cold-review box (awaits the record of the standing acceptance) and the PL21 list. **Waiting on:** Claude.
+**Now:** opening (4b): script draft 9 accepted by Albert (31 Dec 2026); every box above the opening test is closed, the PL21 list included. Next: the hook lines (voice-producer). No body work before the opening. **Waiting on:** Claude.
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
@@ -67,7 +67,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] Fresh fact-integrity review of the FINAL draft (after the last rewrite, not only the last scored round), by a fresh agent with `pipeline/qa/fact_review_prompt.md`: PASS, saved in audits/ (31 Dec 2026, showrunner: round 6 on the final draft 9: PASS, 0 REAL (audits/2026-12-31_fact_review_draft9.md; evals/gate_log.csv line 288); `contract_check.py --stage script` today: REVIEWED-VERSION PASS, the script and ledger are the ones it read)
   (PILOT_LESSONS 72 -> no notes-only edit to script.md before the full render (no check))
   (Held by a check: `pre_albert.py` refuses reviews with a stale script sha; no box needed.)
-- [ ] **fact-checker** PL21 -> a fact a reviewer fails is re-checked at its source first; say which side was wrong (no check) (added 18 Dec 2026, pre-flight) (31 Dec 2026, showrunner: OPEN. Fact rounds 1 to 5 failed findings and fixes followed (handoff/09 to 18), some re-worked at the source (c77, handoff/18), but no file says for each failed fact that its source was re-read first and which side was wrong. Needed: the fact-checker lists each one with the source read and the side that was wrong; no frozen file changes)
+- [x] **fact-checker** PL21 -> a fact a reviewer fails is re-checked at its source first; say which side was wrong (no check) (added 18 Dec 2026, pre-flight) (31 Dec 2026, showrunner: audits/2026-12-31_failed_facts_draft9.md: 9 failed facts in rounds 1 to 5, each re-read at its source; wrong side: the script alone in 5, script and ledger in 4, the reviewer in none; rounds 6 and 7 failed none; c111, wrong at the time of that list, is now corrected. Re-read after the fixes, not before them)
 
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.

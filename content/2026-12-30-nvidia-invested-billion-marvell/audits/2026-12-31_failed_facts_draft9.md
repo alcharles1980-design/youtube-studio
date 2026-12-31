@@ -137,3 +137,7 @@ Open: c111 is wrong in the ledger (item 1 above). A ledger change will make the 
 Limits: the prospectus was searched, not read in full; the court papers are linked, not saved.
 Not changed: script, ledger, status page, outline, brief.
 Suggestion: NEW: have contract_check warn when a row about a verdict, fine or ruling has no court or regulator document as its source.
+
+## Added 31 Dec 2026 (showrunner helper): rounds 6 and 7
+- Rounds 6 (`2026-12-31_fact_review_draft9.md`) and 7 (`2026-12-31_fact_review_draft9_r2.md`) are both PASS with 0 REAL: no further failed fact.
+- Row c111, called wrong above, has since been corrected (1,169,140,271 dollars, from the court judgment of 14 Jan 2013, saved in `research/sources/`); round 7 read it and passed it.
