@@ -198,7 +198,8 @@ def missing(name, lines):
             if stop.match(nxt): break
             body.append(nxt)
         held.setdefault(m.group(1).strip().lower(), []).append(bool(re.sub(r'[\s|:.\-#*]', '', ''.join(body))))
-    return [w for w in NEEDED[name] if not any(k.startswith(w) and any(v) for k, v in held.items())]
+    has = lambda k, w: k.startswith(w) or (name == 'outline.md' and re.search(r'\b' + re.escape(w), k))      # "6. Payoff and ending" holds the ending
+    return [w for w in NEEDED[name] if not any(has(k, w) and any(v) for k, v in held.items())]
 DOCS = ('brief.md', 'outline.md', 'metadata.json')
 
 

@@ -1,107 +1,180 @@
-"""status_sync.py (30 Dec 2026: the STOP "status behind the work" held a video 45 minutes while the files existed): it ticks what a check proves, with the evidence;
-it never ticks a box of Albert's, a "(no check)" box, a box whose check failed or is stale; a second run changes nothing; review.py save and step_done.sh call it."""
-import json, os, pathlib, shutil, subprocess, sys
+"""status_sync.py REPORTS which open boxes a check proves and writes nothing (30 Dec 2026). Each refusal here fails when its guard is removed: the review of the first
+version switched twelve off with every test still passing."""
+import json, pathlib, subprocess, sys
 T = pathlib.Path(__file__).resolve().parent; R = T.parent
-sys.path.insert(0, str(T))
-from review_fixture import Scratch, git, sh
+sys.path.insert(0, str(R / 'scripts')); sys.path.insert(0, str(R / 'pipeline/qa')); sys.path.insert(0, str(T))
+import pytest
+import engine, precheck, status_sync as ss, versions, voice_check, pre_albert
 
-FILLED = R / 'content/2026-12-17-spacex-filings-story'
+
+def git(cwd, *a): return subprocess.run(['git', '-c', 'user.email=t@t', '-c', 'user.name=t', *a], cwd=cwd, capture_output=True, text=True)
+
+
+def commit(tmp_path): git(tmp_path, 'add', '-A'); git(tmp_path, 'commit', '-qm', 'c')
+
+
+def video(tmp_path, files=None):
+    v = tmp_path / 'content/2026-12-17-v'; (v / 'audits/_launch').mkdir(parents=True); (v / 'voice').mkdir(); (v / 'visuals').mkdir()
+    for name, text in {'script.md': '## Hook\n[x] a\n', **(files or {})}.items():
+        (v / name).parent.mkdir(parents=True, exist_ok=True); (v / name).write_text(text)
+    git(tmp_path, 'init', '-q'); commit(tmp_path)
+    return v
+
+
+def left(fn, *a):
+    with pytest.raises(ss.Left) as e: fn(*a)
+    return str(e.value)
+
+
+def fake_review(monkeypatch, v, tmp_path, text='x\nREAL: 0\n', state='current', verdict=True, saved=True, name='2026-12-30_r_draft1.md'):
+    f = v / 'audits' / name; f.write_text(text); commit(tmp_path)
+    monkeypatch.setattr(versions, 'review_status', lambda *a: dict(file=f, state=state, verdict=verdict, verdict_note='PASS'))
+    monkeypatch.setattr(versions, 'tool_saved', lambda *a: (saved, 'not saved through review.py'))
+    return f
+
+
+@pytest.mark.parametrize('box', [ss.box_fact, ss.box_pictures])
+def test_a_review_box_needs_a_current_saved_committed_pass_with_no_real_finding(tmp_path, monkeypatch, box):
+    v = video(tmp_path); c = ss.Ctx(v)
+    fake_review(monkeypatch, v, tmp_path); assert 'REAL' in box(c)
+    for kw, why in ((dict(state='stale'), 'did not read the files'), (dict(verdict=False), 'not a pass'), (dict(saved=False), 'not saved through'),
+                    (dict(text='REAL: 2\n'), '2 REAL'), (dict(text='1. REAL, not cosmetic: wrong\n'), 'no "REAL: N" line')):
+        fake_review(monkeypatch, v, tmp_path, **kw); assert why in left(box, c), kw
+    fake_review(monkeypatch, v, tmp_path); (v / 'audits/2026-12-30_r_draft1.md').write_text('REAL: 0\nmore\n'); assert 'not committed' in left(box, c)
+
+
+def test_viewer_and_cold_and_round_limit(tmp_path, monkeypatch):
+    v = video(tmp_path); c = ss.Ctx(v)
+    fake_review(monkeypatch, v, tmp_path, text='no real line\n'); assert 'PASS' in ss.box_viewer(c)
+    fake_review(monkeypatch, v, tmp_path, verdict=False); assert 'not a pass' in left(ss.box_viewer, c)
+    fake_review(monkeypatch, v, tmp_path)
+    def gate(blocked, n): monkeypatch.setattr(engine, 'gate_decision', lambda *a: dict(blocked=blocked, rounds={'cold': n}, limit=3))
+    gate([], 2); assert 'round 2 of 3' in ss.box_cold(c)
+    gate([], 4); assert 'limit of 3' in left(ss.box_cold, c)
+    gate(['cold'], 3); assert "Albert's now" in left(ss.box_cold, c)
+
+
+def test_wording_needs_all_five_lists_empty(tmp_path):
+    out = ''.join(f'{n} (x)\n\n' for n in ss.WORDING_LISTS)
+    assert len(ss.WORDING_LISTS) == 5 and ss.wording_lists(out) == []
+    for n in ss.WORDING_LISTS:
+        assert ss.wording_lists(out.replace(f'{n} (x)\n', f'{n} (x)\n  a finding\n')) == [n]
+    assert 'not printed' in ss.wording_lists(out.replace('TIME RUNS BACKWARDS', 'x'))[0]
+    v = video(tmp_path, {'script.md': '# t\n\n## Money\n[p] In 2024 the firm sold it. Then in 2019 it bought it back.\n'})
+    assert 'TIME RUNS BACKWARDS' in left(ss.box_ai_tells, ss.Ctx(v))
+
+
+def test_sources_and_contract_script(tmp_path, monkeypatch):
+    v = video(tmp_path, {'claims.yaml': 'scope: all\n'}); c = ss.Ctx(v)
+    fake_review(monkeypatch, v, tmp_path)
+    assert 'no VERIFY' in ss.box_sources(c)
+    (v / 'script.md').write_text('That number is VERIFY.\n'); assert 'VERIFY mark' in left(ss.box_sources, c)
+    c.cache['script'] = [('PASS', 'x')]; assert '0 FAIL' in ss.box_contract_script(c)
+    c.cache['script'] = [('WARN', 'w')]; assert 'warnings handed to' in ss.box_contract_script(c)
+    fake_review(monkeypatch, v, tmp_path, state='stale'); assert 'did not read' in left(ss.box_contract_script, c)      # warnings nobody was handed
+    c.cache['script'] = [('FAIL', 'CLAIMS: bad')]; assert '1 FAIL' in left(ss.box_contract_script, c)
+    (v / 'claims.yaml').write_text('scope: numbers\n'); c.cache['script'] = []; assert 'scope: all' in left(ss.box_contract_script, c)
+
+
+def test_contract_lines_voice_and_timings(tmp_path):
+    v = video(tmp_path); c = ss.Ctx(v)
+    c.cache['script'] = [('PASS', 'R14: ok'), ('PASS', 'STORY: ok'), ('PASS', 'VALUE: ok')]
+    assert 'R14 PASS' in ss.passes(c, 'R14')
+    assert 'no "lead"' in left(ss.box_r27, c)
+    (v / 'metadata.json').write_text('{"lead": "A"}'); assert 'lead: A' in ss.box_r27(c)
+    c.cache['script'] = [('WARN', 'R14: unsure')]; assert 'unsure' in left(ss.passes, c, 'R14')
+    assert 'no R27 line' in left(ss.passes, c, 'R27')
+    assert 'no voice/lines.json' in left(ss.box_contract_voice, c)
+    (v / 'voice/lines.json').write_text('[]'); c.cache['voice'] = [('WARN', 'LINES: not checked')]; assert 'not checked' in left(ss.box_contract_voice, c)
+    c.cache['voice'] = [('PASS', 'LINES: ok'), ('FAIL', 'x')]; assert left(ss.box_contract_voice, c)
+    c.cache['voice'] = [('PASS', 'LINES: ok')]; assert 'LINES PASS' in ss.box_contract_voice(c)
+    assert 'no voice timings' in left(ss.box_contract_timings, c)
+    (v / 'voice/sentences.json').write_text('[]'); c.cache['render'] = [('PASS', 'x')]; assert 'TIMINGS' in left(ss.box_contract_timings, c)
+    c.cache['render'] = [('PASS', 'TIMINGS: ok')]; assert 'TIMINGS PASS' in ss.box_contract_timings(c)
+
+
+def test_structure_words_and_filled_files(tmp_path):
+    real = R / 'content/2026-12-17-spacex-filings-story'
+    v = video(tmp_path, {n: (real / n).read_text() for n in precheck.DOCS}); c = ss.Ctx(v)
+    assert 'codebook' in ss.box_structure(c)
+    m = json.loads((v / 'metadata.json').read_text()); m['structure']['order'] = 'sideways'; (v / 'metadata.json').write_text(json.dumps(m))
+    assert 'not a word of' in left(ss.box_structure, c)
+    (v / 'outline.md').write_text(''); assert 'empty' in left(ss.filled, c, 'outline.md')
+    assert 'no thing.md' in left(ss.filled, c, 'thing.md')
+
+
+def test_a_precheck_row_counts_only_for_this_version_and_only_as_pass(tmp_path, monkeypatch):
+    v = video(tmp_path); c = ss.Ctx(v)
+    monkeypatch.setattr(precheck, 'ROOT', tmp_path); monkeypatch.setenv('YS_PRECHECK_DIR', str(tmp_path / 'stamps'))
+    def rec(h, status):
+        f = precheck.last_path(v, 'pictures'); f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(dict(stage='pictures', hash=h, head='abcdef12', ts=1, rows=[['shot_kind', status]])))
+    rec(precheck.video_hash(v), 'PASS'); assert 'shot_kind PASS' in c.precheck_rows(['shot_kind'])
+    rec('another', 'PASS'); assert 'no precheck result for this version' in left(c.precheck_rows, ['shot_kind'])
+    rec(precheck.video_hash(v), 'NOTE'); assert 'shot_kind NOTE' in left(c.precheck_rows, ['shot_kind'])
+
+
+def test_opening_review_is_refused_once_the_hook_is_voiced_again(tmp_path, monkeypatch):
+    v = video(tmp_path, {'voice/hook_gaps.json': '[1]', 'visuals/hook_page.py': '1\n'}); c = ss.Ctx(v)
+    f = fake_review(monkeypatch, v, tmp_path)
+    assert 'does not say what the opening was made of' in left(ss.box_opening, c)
+    (v / 'audits/_launch' / (f.stem + '.json')).write_text(json.dumps(dict(film_inputs=voice_check.opening_inputs(v))))
+    assert 'as it heard them' in ss.box_opening(c)
+    (v / 'voice/hook_gaps.json').write_text('[2]'); assert 'voice/hook_gaps.json' in left(ss.box_opening, c)
+
+
+def test_pre_albert_record_is_judged_by_what_it_read(tmp_path):
+    v = video(tmp_path, {'visuals/hook_page.py': '1\n', 'brief.md': 'After watching, the viewer can explain\n1. a\n', 'claims.yaml': 'scope: all\n'}); c = ss.Ctx(v)
+    assert 'no pre_albert' in left(ss.box_pre_albert, c)
+    film = tmp_path / 'f.mp4'; film.write_bytes(b'x')
+    def record(passed=True, read=True):
+        pre_albert.save_record(v, film, 'opening', 't', passed, pre_albert.judged(v, 'opening') if read else ()); commit(tmp_path)
+    record(False); assert 'not a PASS' in left(ss.box_pre_albert, c)
+    record(read=False); assert 'does not say what it judged' in left(ss.box_pre_albert, c)
+    record(); assert 'PASS' in ss.box_pre_albert(c)
+    for name in ('visuals/hook_page.py', 'brief.md', 'claims.yaml'):
+        record(); (v / name).write_text((v / name).read_text() + '2. b\n'); commit(tmp_path)      # changed after, committed: the record's own commit date says nothing
+        assert 'judged another version' in left(ss.box_pre_albert, c), name
+
+
+# every box below begins like a rule, so only the guard named beside it can refuse it
 STATUS = """# Status
 
-## 2. Story outline (gate 1b)
-- [ ] outline.md filled in (promise, main question)
-- [ ] A fresh agent read the outline and named the main question
-- [ ] **Albert said yes** to the outline.md filled in (date)
+## 2. Story outline
+- [ ] outline.md filled in (promise)
+- [ ] outline.md filled in, then Albert's yes
+- [ ] outline.md filled in (no check)
+- [ ] outline.md filled in (asked 30 Dec 2026)
+- [ ] A box no rule knows
+- [x] outline.md filled in already
 
-## 3. Script
-- [ ] Read aloud as one passage
-- [ ] Every number, date, name and quote has its Sources line (document, date)
-- [ ] Scene plan before any build (no check)
-
-## 4. Script cold review (gate 4)
-- [ ] Fresh fact-integrity review of the FINAL draft (after the last rewrite)
-
-## 6. Pictures
-- [ ] **art-director** PILOT_LESSONS 999 -> every picture labelled (shot_kind)
+## Notes
+- [ ] outline.md filled in (promise)
 """
 
 
-def sync(S, *a, env=None):
-    r = sh([sys.executable, 'scripts/status_sync.py', 'content/x', *a], S.S, env=dict(os.environ, YS_PRECHECK_DIR=str(S.tmp / 'stamps'), **(env or {})))
-    assert r.returncode == 0, r.stdout + r.stderr
-    return r.stdout
+def test_the_report_names_lines_and_writes_nothing(tmp_path):
+    v = video(tmp_path, {'status.md': STATUS, 'outline.md': (R / 'content/2026-12-17-spacex-filings-story/outline.md').read_text()})
+    rows = ss.report(v)
+    assert [r[1] for r in rows] == [4, 5, 6, 7, 8], rows
+    assert [r[0] for r in rows] == [True, False, False, False, False], rows
+    assert rows[0][4].startswith('- [x] outline.md filled in (promise) (') and 'status_sync: ' in rows[0][4] and 'commit ' in rows[0][4], rows[0][4]
+    assert "Albert's box" in rows[1][4] and '(no check)' in rows[2][4] and 'put to Albert' in rows[3][4], rows
+    ss.main([str(v)])
+    assert (v / 'status.md').read_text() == STATUS and git(tmp_path, 'status', '--porcelain').stdout == ''
+    (v / 'script.md').write_text('moving\n'); r = ss.report(v)[0]; assert r[0] is False and 'uncommitted' in r[4], r
+    assert ss.main([str(v), '--branch']) == 2
 
 
-def ticked(S): return [l for l in (S.c / 'status.md').read_text().splitlines() if l.startswith('- [x]')]
-
-
-def scratch():
-    S = Scratch(status_from=STATUS)
-    for d in ('_template', 'topics'): shutil.copytree(R / 'content' / d, S.S / 'content' / d)
-    for d in ('tests', 'projects', 'continuity'): shutil.copytree(R / d, S.S / d, ignore=shutil.ignore_patterns('__pycache__'))
-    shutil.copy(FILLED / 'outline.md', S.c / 'outline.md'); S.commit('outline')
-    return S
-
-
-def test_ticks_only_what_a_check_proves_and_only_once():
-    S = scratch()
-    try:
-        before = (S.c / 'status.md').read_text()
-        out = sync(S, '--dry-run'); assert '1 box(es) would be ticked' in out and (S.c / 'status.md').read_text() == before, out
-        (S.c / 'script.md').write_text((S.c / 'script.md').read_text() + '\n')
-        out = sync(S); assert '0 box(es) ticked' in out and 'uncommitted' in out, out      # a moving file proves nothing
-        git(S.S, 'checkout', '-q', '--', 'content/x/script.md')
-        out = sync(S)
-        rows = ticked(S)
-        assert len(rows) == 1 and 'outline.md filled in (promise' in rows[0] and 'status_sync: outline.md: no template placeholder' in rows[0] and 'commit ' in rows[0], rows
-        for why in ("Albert's box", 'no outline read saved', 'no machine-readable check', 'no saved fact review', 'marked "(no check)"', 'no precheck result for this version'):
-            assert why in out, (why, out)
-        once = (S.c / 'status.md').read_text()
-        assert '0 box(es) ticked' in sync(S) and (S.c / 'status.md').read_text() == once
-    finally: S.cleanup()
-
-
-def test_an_unfilled_file_and_a_check_that_did_not_pass_stay_open():
-    S = scratch()
-    try:
-        shutil.copy(R / 'content/_template/outline.md', S.c / 'outline.md'); S.commit('blank outline')
-        h = sh([sys.executable, '-c', "import sys; sys.path.insert(0,'scripts'); import precheck; print(precheck.video_hash('content/x'))"], S.S).stdout.strip()
-        d = S.tmp / 'stamps'; d.mkdir()
-        def rec(status): (d / 'x.pictures.last.json').write_text(json.dumps(dict(stage='pictures', hash=h, head='abcdef12', ts=1, rows=[['shot_kind', status]])))
-        rec('NOTE'); out = sync(S)
-        assert not ticked(S) and 'outline.md is not filled in: outline.md line' in out and 'shot_kind NOTE' in out, out      # a NOTE is not a PASS
-        rec('PASS'); sync(S)
-        assert len(ticked(S)) == 1 and 'PILOT_LESSONS 999' in ticked(S)[0] and 'precheck pictures: shot_kind PASS' in ticked(S)[0]
-    finally: S.cleanup()
-
-
-def test_saving_a_review_ticks_its_box_and_a_stale_one_does_not():
-    S = scratch()
+def test_saving_a_review_leaves_status_alone():
+    from review_fixture import Scratch, STATUS as S_STATUS
+    S = Scratch()
     try:
         r = S.rv('launch', 'fact', 'content/x', '--draft', '1'); assert r.returncode == 0, r.stderr[-500:]
         rec = S.rec('fact'); (S.S / rec['report']).write_text(S.good_fact_report(r.stdout).replace('Findings: 1', 'Findings: 1\nREAL: 0'))
         r = S.rv('save', 'fact', 'content/x'); assert r.returncode == 0, r.stdout[-500:] + r.stderr[-500:]
-        boxes = ' '.join(ticked(S))
-        assert 'Fresh fact-integrity review of the FINAL draft' in boxes and 'fact_review' in boxes and 'Sources line' in boxes, r.stdout[-800:]
-        S.commit('saved')
-        (S.c / 'status.md').write_text(STATUS); (S.c / 'script.md').write_text((S.c / 'script.md').read_text().replace('## ', '## New: ', 1)); S.commit('script moved')
-        out = sync(S); assert 'Fresh fact-integrity' not in ' '.join(ticked(S)) and 'did not read the files as they are now' in out, out
-    finally: S.cleanup()
-
-
-def test_step_done_commits_the_ticks():
-    S = scratch()
-    try:
-        (S.S / 'sessions/active').mkdir(parents=True, exist_ok=True)
-        bare = S.tmp / 'o.git'; sh(['git', 'init', '-q', '--bare', str(bare)], S.tmp)
-        git(S.S, 'remote', 'add', 'origin', str(bare)); git(S.S, 'branch', '-M', 'main'); git(S.S, 'push', '-q', 'origin', 'main')
-        git(S.S, 'checkout', '-q', '-b', 'work'); v = S.S / 'content/2026-12-30-y'; shutil.copytree(S.c, v); git(S.S, 'add', '-A'); git(S.S, 'commit', '-qm', 'video y')
-        r = sh(['bash', 'scripts/step_done.sh', 'outline written'], S.S)
-        head = git(S.S, 'show', 'origin/work:content/2026-12-30-y/status.md').stdout
-        assert '- [x] outline.md filled in' in head, (r.stdout + r.stderr)[-1500:]
+        assert (S.c / 'status.md').read_text() == S_STATUS
     finally: S.cleanup()
 
 
 if __name__ == '__main__':
-    for n, f in list(globals().items()):
-        if n.startswith('test_'): f(); print('ok', n)
+    sys.exit(pytest.main([__file__, '-q']))
