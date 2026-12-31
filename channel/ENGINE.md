@@ -60,7 +60,7 @@ something only he can give (the numbers after an upload): the engine lists it un
    `content/BOARD.md` is a generated file: if a merge conflicts on it, merge main into the branch and run
    `board --write` again; never merge it by hand.
 
-**Finish before starting.** `next` always picks the video furthest along. At most `wip_limit` videos (2) are in
+**Finish before starting.** `next` always picks the video furthest along. At most `wip_limit` videos (5 since 30 Dec 2026; was 2) are in
 production at once (an open box before the package stage), so approvals never pile up.
 
 **Which topic comes next is Albert's to say** (PRODUCTION_PROCESS step 0b). The engine proposes the next one in the
@@ -105,6 +105,8 @@ the template) are changed on their own small branch and merged before the other 
 (Added 14 Dec 2026, setup review: these are the gating approvals. His other yeses are listed in `channel/PRODUCTION_PROCESS.md` under "Albert approves five times". The opening test is status section 4b, straight after gate 4. When he answers, the word is recorded with `scripts/approve.py record` (usage at the top of `content/_template/status.md`).)
 
 
+(Dated line, 30 Dec 2026 ET; Albert, 22:03 ET: "As for video angles, I need you to research the best angles in terms of what's most likely to gain the most traction. So what you did with linking Marvel to NVIDIA was smart. So you need to proceed. If I do not respond in a timely manner, such as an hour, to your request, and continue and build out the script.") **Angles are ranked by the traction they are likely to get, the link to a bigger name tested first** (as Marvel was linked to NVIDIA); the top-ranked angle and its title are what is asked. **An angle-and-title ask he has not answered within 60 minutes lets the top-ranked one proceed and the script is built:** `python3 scripts/approve.py proceed-angle content/<folder> --sent "<D Mon YYYY HH:MM>"` (the time `ask` printed; it needs his topic message on record). His later answer wins (`record` or `record --no`). It covers angle and title only: never upload, publish, spend past a cap, or any other box of his. Not yet a tool: nothing offers this step by itself; the main chat watches the clock.
+
 | Approval (box) | Send | Ask |
 |---|---|---|
 | Topic, title, angle | the verdict and best rival video, title A and B, both thumbnail ideas, our angle (research skill, step 6) | "Go with this topic and title A?" |
@@ -147,7 +149,7 @@ the repo the same day (QUALITY_STANDARD section 1, item 11).
 (Added 14 Dec 2026, setup review, replaces "no tool counts them" in the row above: `python3 scripts/review.py launch|save` counts the scored rounds from `audits/` and, from the fourth round of a gate, asks for Albert's word in the one written form. A `[~]` with a reason an agent wrote is not that word.)
 
 ## 6. Settings: `ops/engine.json`
-`wip_limit` 2 · `video_budget_usd` 5 · `month_budget_usd` 40 · `max_fix_rounds` 3 · `formula_share_warn` 0.5 (warns when
+`wip_limit` 2 (5 since 30 Dec 2026, Albert 03:24 ET: "Raise the limit to 5") · `video_budget_usd` 5 · `month_budget_usd` 40 · `max_fix_rounds` 3 · `formula_share_warn` 0.5 (warns when
 more than half of the next ten titles use one formula) · `channel_created` false (set to true on the day Albert says
 the channel exists; until then the board says nothing can be uploaded) · `start_without_asking` false and `next_topic_asked` (section 2) ·
 `last_policy_check` and `last_demand_scan` with their intervals. These are starting values (13 Dec 2026): Albert

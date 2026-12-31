@@ -32,6 +32,11 @@ his word reaches a status page:
       (Albert, 23 Dec 2026 21:30 and 23:21 ET: his topic message is his yes to the topic box and to the opening approval.) Takes no words, date or box text:
       all come from that record. It can tick those two boxes only, and refuses without the record, with any box above still open (or [~] without its stated reason it does not apply; no [~] in 4b), (opening) without a
       saved PASS of the fresh opening review, on a held video, or once he has been asked or has said no. Every other box of his needs `record`.
+  python3 scripts/approve.py proceed-angle content/<folder> --sent "30 Dec 2026 21:00"
+      (Albert, 30 Dec 2026 22:03 ET) an angle-and-title ask he has not answered within 60 minutes: the top-ranked angle proceeds. --sent is when the ask was sent (ET; its
+      day must be the box's "(asked <date>)"). Ticks the topic box ONLY, with his standing rule's own words, and the ledger row names the rule and the sent time. Refuses
+      without his topic message on record (the topic itself must be his), before 60 minutes, once any answer of his is on the box, and on a held video. It never covers
+      upload, publish, spend past a cap or any other box. A later answer of his is recorded with `record` (or record --no) as always, and wins.
   python3 scripts/approve.py check [content/<folder> ...]
       FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
       ledger has a row whose words are no longer on the page or in the file its source column names. A row edited after the fact is caught by the repo-wide
@@ -274,7 +279,11 @@ def ask(a):
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4)).rstrip()
     lines[n] = f'{b.group(1)}{b.group(2)}{b.group(3)}{text} (asked {clock.day_text()})'
     (folder / 'status.md').write_text('\n'.join(lines))
-    print(f'marked "(asked {clock.day_text()})" on {folder.name}/status.md line {n + 1}.\n\nSend Albert exactly this:\n---\n{folder.name[11:]}: {re.sub(r"[`*]", "", text)[:90]}\n\n{q}\n\nReply with your own words; I write them down exactly.\n---')
+    hour = ''
+    if b.group(4).startswith(TOPIC_BOXES['topic'][1]) and topic_record(folder)[0]:      # his rule of 30 Dec 2026: told in the message, and the sent time printed for proceed-angle
+        hour = '\nNo reply within an hour: I go ahead with this title and angle and build the script; a later answer of yours wins.'
+        print(f'sent time for proceed-angle, if unanswered after 60 minutes: --sent "{clock.day_text()} {clock.now():%H:%M}"')
+    print(f'marked "(asked {clock.day_text()})" on {folder.name}/status.md line {n + 1}.\n\nSend Albert exactly this:\n---\n{folder.name[11:]}: {re.sub(r"[`*]", "", text)[:90]}\n\n{q}\n\nReply with your own words; I write them down exactly.{hour}\n---')
     return 0
 
 
@@ -472,8 +481,10 @@ def settled(e, folder, want, text):
 
 
 def topic_boxes_recorded():
-    """One line per box ticked from a topic message, for the report he sees: a false record is visible to him."""
-    return [f"{r['video']}: \"{r['box'].split(' (date')[0]}\" ticked {r['date']} from your topic message \"{r['words']}\" ({r['source'][len(TOPIC_SOURCE):].split('; standing decisions')[0]})"
+    """One line per box ticked from a topic message or under his standing rule on angles, for the report he sees: a false record is visible to him."""
+    angles = [f"{r['video']}: topic box ticked under your standing rule on angles, not by an answer to the question ({r['source'].split('; ', 1)[-1]})"
+              for r in in_force(ledger_rows()) if r['yn'] == 'yes' and r['source'].startswith(ANGLE_SOURCE)]
+    return angles + [f"{r['video']}: \"{r['box'].split(' (date')[0]}\" ticked {r['date']} from your topic message \"{r['words']}\" ({r['source'][len(TOPIC_SOURCE):].split('; standing decisions')[0]})"
             for r in in_force(ledger_rows()) if r['yn'] == 'yes' and r['source'].startswith(TOPIC_SOURCE)]
 
 
@@ -587,17 +598,58 @@ def record_topic(a):
     return 0
 
 
+ANGLE_SOURCE = "Albert's standing rule on angles, "      # a ledger source that starts so came from proceed-angle (engine.ledger_row_for counts it on its own box only)
+ANGLE_DATE, ANGLE_SAID = '30 Dec 2026', 'chat, 30 Dec 2026 22:03 ET'
+ANGLE_WAIT = datetime.timedelta(minutes=60)
+ANGLE_WORDS = ("As for video angles, I need you to research the best angles in terms of what's most likely to gain the most traction. So what you did with linking Marvel to NVIDIA "
+               "was smart. So you need to proceed. If I do not respond in a timely manner, such as an hour, to your request, and continue and build out the script.")
+
+
+def proceed_angle(a):
+    opt, pos = parse(a, ('--sent',))
+    if len(pos) != 1 or not opt.get('sent'): die('usage: approve.py proceed-angle content/<folder> --sent "D Mon YYYY HH:MM" (ET, when the angle-and-title question was sent)')
+    m = re.match(r'^(\d{1,2} ' + MON + r' \d{4}) (\d{1,2}):(\d{2})(?: ET)?$', opt['sent'].strip())
+    day = day_of(m.group(1)) if m else None
+    if day is None or int(m.group(3)) > 23 or int(m.group(4)) > 59: die(f'--sent {opt["sent"]!r} is not "D Mon YYYY HH:MM" (ET); nothing was changed.')
+    sent = datetime.datetime(day.year, day.month, day.day, int(m.group(3)), int(m.group(4)), tzinfo=clock.TZ)
+    waited = clock.now() - sent
+    if waited < ANGLE_WAIT: die(f'the question was sent {max(0, int(waited.total_seconds() // 60))} minutes ago: his rule gives him an hour. Nothing was changed.')
+    e = eng(); folder = folder_of(pos[0]); page = folder / 'status.md'; want = TOPIC_BOXES['topic'][1]
+    try: held = e.moves(e.snapshot())[folder.name]
+    except (Exception, SystemExit) as err: die(f'the engine cannot say whether {folder.name} is held ({type(err).__name__}: {err}); nothing was changed.')
+    if held['held']: die(f'{folder.name} is HELD by a STOP; nothing is recorded on it: {held["why"][:300]}')
+    if topic_record(folder)[0] is None: die(f'his rule covers the angle and title, not the topic: {topic_record(folder)[1]}. Nothing was changed.')
+    lines = page.read_text().split('\n')
+    hits = [(i, b) for i, l in enumerate(lines) if (b := BOX_LINE.match(l)) and b.group(4).startswith(want)]
+    if len(hits) != 1: die('the topic box is not on the page once, word for word; nothing was changed.')
+    n, b = hits[0]; rest = b.group(4)[len(want):].strip()
+    asked = re.fullmatch(r'\(asked (\d{1,2} ' + MON + r' \d{4})\)', rest)
+    if not asked or b.group(2) != ' ': die('the topic box must be open with one "(asked <date>)" and nothing else: not asked yet, already answered or edited. Only approve.py record can answer it.')
+    if day_of(asked.group(1)) != day: die(f'the box says it was asked {asked.group(1)}, --sent says {m.group(1)}; nothing was changed.')
+    said = [r for r in ledger_rows() if r['video'] == folder.name and r['box'].startswith(re.sub(r'[`*]', '', want)[:40]) and r['yn'] != 'topic']
+    if said: die(f'an answer of his on this box is already in memory/APPROVALS.md ("{said[-1]["words"][:60]}"); nothing was changed.')
+    sent_text = f'{clock.day_text(day)} {sent.hour:02d}:{sent.minute:02d} ET'
+    form = f'**Albert ({ANGLE_DATE}):** "{ANGLE_WORDS}"'
+    lines[n] = f'{b.group(1)}x{b.group(3)}{want} {rest} {form} (his standing rule, not an answer to this question: asked {sent_text}, no reply in 60 minutes, the top-ranked angle and title proceed)'
+    if not e.albert_word(lines[n]): die('the line would not be read back as his word; nothing was changed.')
+    ledger_add(ANGLE_DATE, folder.name, re.sub(r'[`*]', '', want)[:90], ANGLE_WORDS, f'{ANGLE_SOURCE}{ANGLE_SAID}; angle and title asked {sent_text}, unanswered after 60 minutes', again=True)
+    put(page, '\n'.join(lines))
+    print(f'recorded on {folder.name}/status.md line {n + 1}: the topic box is ticked under his standing rule of {ANGLE_SAID} (asked {sent_text}, unanswered). Angle and title only.')
+    return 0
+
+
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
     if a[0] == 'close': return close(a[1:])
     if a[0] == 'raise': return raise_ask(a[1:])
     if a[0] == 'topic-message': return topic_message(a[1:])
     if a[0] == 'record-topic': return record_topic(a[1:])
+    if a[0] == 'proceed-angle': return proceed_angle(a[1:])
     if a[0] == 'record': return record_thaw(a[1:]) if '--thaw' in a else record(a[1:])
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
-    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, check, close, raise, list. See: python3 scripts/approve.py --help')
+    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, proceed-angle, ask, check, close, raise, list. See: python3 scripts/approve.py --help')
 
 
 if __name__ == '__main__':

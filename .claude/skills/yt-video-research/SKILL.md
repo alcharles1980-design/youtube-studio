@@ -97,9 +97,11 @@ Fill `research.md` section 5, then copy the key lines into `brief.md`:
   the bridge lines and the planted ending from `FIRST_CUT.md`).
 - **Sources to pull** (primary only): filings, court records, official reports.
 
+**Rank the angles (30 Dec 2026).** Albert, 22:03 ET: "As for video angles, I need you to research the best angles in terms of what's most likely to gain the most traction. So what you did with linking Marvel to NVIDIA was smart. So you need to proceed. If I do not respond in a timely manner, such as an hour, to your request, and continue and build out the script." Write 3 or more angles in `research.md`, ranked by the traction each is likely to get (search demand, comparable videos' views), and test the link to a bigger name first (as Marvel to NVIDIA). A link the sources do not support is not used. The top-ranked angle is our angle.
+
 ## Step 6. Report and record
 - Tell Albert in a few lines, standouts first: the topic and its verdict, the best rival video (views, multiple),
-  our title pick, the A and B thumbnail ideas, our angle. Wait for his yes before `outline.md` if the topic is new.
+  our title pick, the A and B thumbnail ideas, our angle. Wait for his yes before `outline.md` if the topic is new; an angle-and-title ask unanswered for 60 minutes proceeds with the top-ranked angle (`scripts/approve.py proceed-angle`; angle and title only, and his later answer wins).
 - `brief.md` "Why now / evidence it works" points to `research/research.md`.
 - Log spend (vidIQ credits) in `sessions/costs.csv`; write the retro; add new gotchas to `LEARNINGS.md` here.
 - If the topic is new, add its row to `content/topics/2026-12-12_first-30-topics.csv`.
