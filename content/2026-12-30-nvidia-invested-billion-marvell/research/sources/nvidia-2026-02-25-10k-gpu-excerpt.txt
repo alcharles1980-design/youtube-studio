@@ -1,0 +1,6 @@
+SOURCE: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1: what a GPU does (copied from the extract saved for the Nvidia video)
+URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films. Today, it also simulates human intelligence, enabling a deeper understanding of language, science, and the physical world. Its parallel processing capabilities, supported by tens of thousands of computing cores, are essential for deep learning algorithms.

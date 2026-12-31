@@ -1,0 +1,6 @@
+SOURCE: US National Institute of Standards and Technology (NIST), Computer Security Resource Center glossary, "network"
+URL: https://csrc.nist.gov/glossary/term/network
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+A system implemented with a collection of interconnected components. Such components may include routers, hubs, cabling, telecommunications controllers, key distribution centers, and technical control devices.

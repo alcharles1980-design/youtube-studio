@@ -1,0 +1,6 @@
+SOURCE: Marvell Technology, Inc., Q2 fiscal 2027 earnings call, 27 Aug 2026, transcript as printed by Yahoo Finance (a third party's transcript)
+URL: https://finance.yahoo.com/markets/stocks/articles/marvell-mrvl-q2-2027-earnings-132154654.html
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+The most recent example of this momentum is the 8-K we filed last week, disclosing an expanded commercial agreement and associated warrant with a key hyperscaler, one of the largest adopters of custom silicon. The warrant agreement encompasses custom programs already in execution that were awarded to Marvell over the past several years, new design wins and future potential programs. The warrant structure reflects the scale and long-term potential of the relationship and further aligns common interest as our work together expands, expands a broad range of custom silicon programs, including those that attached to the TPU ecosystem such as AI inference accelerators, storage controllers, network interface controllers, memory interface controllers and near-memory compute.

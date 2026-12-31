@@ -1,0 +1,6 @@
+SOURCE: NVIDIA Corporation and Mellanox Technologies, joint release, 11 Mar 2019 (NVIDIA Form 8-K, Exhibit 99.1): what a data centre is (copied from the release saved for the Nvidia video)
+URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Datacenters in the future will be architected as giant compute engines with tens of thousands of compute nodes, designed holistically with their interconnects for optimal performance.

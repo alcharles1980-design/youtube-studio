@@ -1,0 +1,8 @@
+SOURCE: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
+URL: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+holders of Lumentum Series A Preferred Stock are entitled to vote together with holders of Lumentum Common Stock as a single class on an as-converted basis on each of the proposals to be considered at the Lumentum Stockholders Meeting.
+[...]
+Marvell Common Equivalent Shares of Series B Preferred Stock ​ ​ ​ ​ 12,943,868

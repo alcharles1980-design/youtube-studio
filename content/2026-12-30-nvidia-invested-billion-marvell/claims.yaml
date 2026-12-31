@@ -1,6 +1,6 @@
 # Claims ledger, video 37: Marvell (2026-12-30-nvidia-invested-billion-marvell; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Lead title "Nvidia Invested $2 Billion in Marvell. Why?"; second title "Marvell: The 10-Year Bet That Won Google". Told through Matt Murphy.
-# Until the script speaks a row it has says: [] and used_in: [outline]. "fact" is plain words for the story-editor, not script wording.
+# Until the script speaks a row it has says: [] and used_in: [outline]. The says of draft 1 were applied 30 Dec 2026 (four refused or cut: handoff 04). "fact" is plain words for the story-editor, not script wording.
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 # A FIGURE NEVER WITHOUT ITS PERIOD: Marvell's fiscal 2026 ended 31 Jan 2026, its fiscal 2027 ends 30 Jan 2027. as_of is the period's last day; the note gives the length.
 # 2026 quarters are UNAUDITED. kind: own is OUR arithmetic (calc shows the working): say "our sum".
@@ -15,9 +15,10 @@ claims:
 # ===== 1. NVIDIA'S 2 BILLION DOLLARS: WHAT WAS BOUGHT, WHEN, ON WHAT TERMS (the title) =====
 - id: c01
   fact: On 31 March 2026 Marvell sold 2,000,000 preferred shares to Nvidia. This is the investment in the title.
-  says: []
+  says:
+  - a stake in another chip company
   used_in:
-  - outline
+  - script
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -32,9 +33,12 @@ claims:
   note: 'New shares sold by Marvell to Nvidia: the money went to Marvell, not to other shareholders. A private placement.'
 - id: c02
   fact: Nvidia paid 2 billion dollars in cash.
-  says: []
+  says:
+  - Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026
+  - For its 2 billion dollars
+  - why did Nvidia put 2 billion dollars into a competitor
   used_in:
-  - outline
+  - script
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -49,9 +53,11 @@ claims:
   note: Paid and completed the same day, not a promise. "Invested" is right.
 - id: c03
   fact: The preferred shares can turn into at most 21,778,000 ordinary Marvell shares.
-  says: []
+  says:
+  - can turn into at most about 22 million ordinary Marvell shares
+  - add the 22 million or so that its Marvell stake can turn into
   used_in:
-  - outline
+  - script
   value: 21778000
   unit: common shares
   as_of: '2026-03-31'
@@ -96,9 +102,11 @@ claims:
   counterparty: 'not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30'
 - id: c06
   fact: Nvidia may NOT vote for Marvell's directors.
-  says: []
+  says:
+  - these shares can't vote on who sits on Marvell's board
+  - They do count in other votes
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -123,9 +131,10 @@ claims:
   counterparty: 'not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30'
 - id: c08
   fact: No right to demand the money back.
-  says: []
+  says:
+  - Nvidia has no right to ask for the money back
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -137,9 +146,10 @@ claims:
   note: Not a loan. In a winding-up Nvidia shares equally with ordinary holders; no priority despite the word "preferred".
 - id: c09
   fact: By 31 October 2026 Nvidia had not converted any of them.
-  says: []
+  says:
+  - As of 31 October 2026, Nvidia held shares that can turn into Marvell stock
   used_in:
-  - outline
+  - script
   as_of: '2026-10-31'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -153,9 +163,11 @@ claims:
   note: 'So on screen: "preferred shares that can become up to 21.8 million Marvell shares". Never "Nvidia owns 21.8 million Marvell shares".'
 - id: c10
   fact: 'What the two companies said the partnership is: link Marvell to Nvidia''s AI systems through NVLink Fusion.'
-  says: []
+  says:
+  - Nvidia's own connection technology, NVLink Fusion, ties it all together
+  - It fits what the two companies agreed to build
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -167,9 +179,10 @@ claims:
   counterparty_checked: 2026-12-30 0001045810-26-000101
 - id: c11
   fact: Nvidia's own page says it in one line.
-  says: []
+  says:
+  - the cash, which gets one line in the announcement and no reason
   used_in:
-  - outline
+  - script
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -181,12 +194,13 @@ claims:
   saved: research/sources/nvidia-2026-03-31-press-release-marvell.txt
   counterparty: NVIDIA Corporation
   counterparty_checked: 2026-12-30 0001045810-26-000101
-  note: Same words in Marvell's 8-K exhibit. The release gives NO reason for the money itself.
+  note: 'Same words in Marvell''s 8-K exhibit. The RELEASE gives no reason for the money itself. Huang did, on television the same morning (c274 to c276): "no reason" may be said of the announcement only, never of the companies.'
 - id: c12
   fact: 'Who brings what: Marvell the custom chips and networking, Nvidia the rest of the system.'
-  says: []
+  says:
+  - Marvell brings custom chips and networking, Nvidia brings other parts of the system
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -199,9 +213,11 @@ claims:
   note: XPU = a custom AI processor.
 - id: c13
   fact: They also said they will work together on silicon photonics (sending data by light).
-  says: []
+  says:
+  - They'll also work on sending data by light
+  - The two agreed to work on it together
   used_in:
-  - outline
+  - script
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -240,20 +256,21 @@ claims:
   saved: research/sources/marvell-2026-03-31-8k-nvidia-preferred.txt
   note: Press-release prose. The keynote rows are better spoken.
 - id: c16
-  fact: 'HUANG ANSWERS THE TITLE, on Marvell''s stage, June 2026: buy something from us.'
-  says: []
+  fact: 'Huang on Marvell''s stage, June 2026, about customers who design their own chips: buy something from us.'
+  says:
+  - '"You don''t have to buy everything from us", he said. "Just buy something from us."'
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Jensen Huang
   quote: if you buy nothing but NVIDIA, it's okay. ... we're still happy having NVIDIA be inside that data center. ... you don't have to buy everything from us. Just buy something from us.
-  recording_check: 'NOT YET HEARD: 24:23 to 24:58 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 24:23 to 24:58 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1463s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
-  note: 'THE strongest evidence for "Why?". Three places in one answer: never run together as one sentence. The caption has no "JH:" label on this turn (context makes it Huang): HEAR IT. He was speaking of customers who design their own chips. It is a stated business logic, not a statement that this is why the 2 billion was paid.'
+  note: 'NOT the strongest evidence for "Why?" any more (30 Dec 2026): c274 to c276 are, his answer on CNBC the day of the deal when asked why he invests. Three places in one answer: never run together as one sentence. The caption has no "JH:" label on this turn; "we''re still happy having NVIDIA be inside" makes it Huang: HEAR IT. He speaks ABOUT customers who design their own chips, to a conference audience, not TO customers.'
 - id: c17
   fact: 'Huang on NVLink Fusion with Marvell: when a cloud company wants its own chip.'
   says: []
@@ -265,25 +282,26 @@ claims:
   kind: primary
   speaker: Jensen Huang
   quote: sometimes maybe the CSP wants to design their own custom chip and between us, we also partner together on NVLink fusion
-  recording_check: 'NOT YET HEARD: 22:09 to 22:45 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 22:09 to 22:45 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1329s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: CSP = cloud service provider (Google, Amazon, Microsoft).
 - id: c18
   fact: Huang, joking about the investment.
-  says: []
+  says:
+  - Huang joked about that in Taipei, asking "Who doesn't love making money?"
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Jensen Huang
   quote: Who doesn't love making money?
-  recording_check: 'NOT YET HEARD: 23:19 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 23:19 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1399s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
-  note: 'A joke on stage. Show it as one. R5: do not present it as the reason.'
+  note: 'A joke on stage, answering Murphy''s thanks for the investment. Show it as one. The same point said in earnest: c276.'
 - id: c19
   fact: 'Huang, joking: he loves getting rich; give Matt all his money.'
   says: []
@@ -295,7 +313,7 @@ claims:
   kind: primary
   speaker: Jensen Huang
   quote: I love getting rich. ... Give Matt all my money and just watch him make money.
-  recording_check: 'NOT YET HEARD: 23:19 to 23:49 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 23:19 to 23:49 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1399s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'A joke, between interruptions by Murphy. Not advice: do not run it with "Buy Marvell" (Huang''s exit line at 27:17), which we do not quote.'
@@ -310,21 +328,22 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: I think memorializing it with the investment which we really appreciate. ... it's been huge for us. We're honored to have it.
-  recording_check: 'NOT YET HEARD: 23:19 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 23:19 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1399s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c21
   fact: 'Huang walks on: "The next trillion-dollar company, ladies and gentlemen."'
-  says: []
+  says:
+  - Jensen Huang, Nvidia's chief executive, came on and introduced it to the crowd as "the next trillion-dollar company, ladies and gentlemen"
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Jensen Huang
   quote: The next trillion-dollar company, ladies and gentlemen.
-  recording_check: 'NOT YET HEARD: 18:46 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 18:46 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1126s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'A forecast by a man whose company had paid 2 billion dollars for Marvell preferred shares two months before: say so in the same breath.'
@@ -339,14 +358,16 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We got a little work to do, but we're on our way.
-  recording_check: 'NOT YET HEARD: 20:27 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 20:27 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1227s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c23
   fact: 'THE TWIST: Nvidia''s own annual report named Marvell as a competitor, five weeks before the investment.'
-  says: []
+  says:
+  - Nvidia's own annual report had put Marvell on its list of competitors in networking
+  - which is on that same list of networking competitors
   used_in:
-  - outline
+  - script
   as_of: '2026-02-25'
   source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1, "Our current competitors include"
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
@@ -373,9 +394,10 @@ claims:
   counterparty: 'not a deal: a list of competitors in a yearly report, reviewed by source-researcher, 2026-12-30'
 - id: c25
   fact: 'Marvell''s proxy: Murphy himself made the partnership with his counterpart at Nvidia.'
-  says: []
+  says:
+  - Marvell's board says Murphy worked on the partnership personally, with "his counterpart at Nvidia"
   used_in:
-  - outline
+  - script
   as_of: '2026-05-13'
   source: Marvell Technology, Inc., 2026 proxy statement (DEF 14A), filed 13 May 2026, accession 0001104659-26-060253
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926060253/tm261486-1_def14a.htm
@@ -404,9 +426,10 @@ claims:
   counterparty_checked: 2026-12-30 0001045810-26-000101
 - id: c27
   fact: 'Outside view: Nvidia invested in the firm whose clients want to depend on it less.'
-  says: []
+  says:
+  - just after Nvidia's deal, the news site Tom's Hardware wrote that cloud companies like Amazon's, Microsoft and Google use the AI chips Marvell designs "to reduce their dependence on Nvidia GPUs"
   used_in:
-  - outline
+  - script
   as_of: '2026-04-02'
   source: Luke James, "Why Nvidia just poured $2 billion into AI ASIC competitor Marvell", Tom's Hardware, about 1 Apr 2026
   url: https://www.tomshardware.com/tech-industry/nvidia-invests-2-billion-in-marvell-whose-biggest-clients-are-trying-to-replace-nvidia-chips
@@ -417,9 +440,10 @@ claims:
   note: The writer's analysis. Marvell's filings do not say this about named customers. Attribute to Tom's Hardware. R5.
 - id: c28
   fact: 'Outside view on the why: Nvidia earns even where its main chips are replaced.'
-  says: []
+  says:
+  - Tom's Hardware reads it in much the same way
   used_in:
-  - outline
+  - script
   as_of: '2026-04-02'
   source: Luke James, "Why Nvidia just poured $2 billion into AI ASIC competitor Marvell", Tom's Hardware, about 1 Apr 2026
   url: https://www.tomshardware.com/tech-industry/nvidia-invests-2-billion-in-marvell-whose-biggest-clients-are-trying-to-replace-nvidia-chips
@@ -535,9 +559,10 @@ claims:
 # ===== 2. NVIDIA IS ON BOTH SIDES OF THE LUMENTUM DEAL (found in the filings; not seen in the rival videos read) =====
 - id: c37
   fact: Four weeks before Marvell, on 2 March 2026, Nvidia put the same sum into Lumentum, a laser maker.
-  says: []
+  says:
+  - in the very month it paid Marvell, Nvidia also bought its stake in a laser maker
   used_in:
-  - outline
+  - script
   value: 2876415
   unit: preferred shares
   as_of: '2026-03-02'
@@ -551,9 +576,10 @@ claims:
   counterparty_checked: 2026-12-30 0001045810-26-000101
 - id: c38
   fact: 2 billion dollars in cash, at 695.31 dollars a share.
-  says: []
+  says:
+  - On 2 March 2026, four weeks before it paid Marvell, Nvidia had put the same amount, 2 billion dollars in cash, into Lumentum
   used_in:
-  - outline
+  - script
   value: 2000000000
   unit: USD
   as_of: '2026-03-02'
@@ -567,9 +593,10 @@ claims:
   counterparty_checked: 2026-12-30 0001045810-26-000101
 - id: c39
   fact: With it came a multi-billion dollar promise by Nvidia to buy, on terms that are not exclusive.
-  says: []
+  says:
+  - the money did come with a promise by Nvidia to buy, a "multi-billion purchase commitment"
   used_in:
-  - outline
+  - script
   as_of: '2026-03-02'
   source: Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 (sale of Series A preferred stock to NVIDIA; Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1633978/000119312526085412/0001193125-26-085412.txt
@@ -612,9 +639,10 @@ claims:
   counterparty_checked: 2026-12-30 0001104659-26-140110
 - id: c42
   fact: Nvidia's Marvell shares vote on the deal, on Marvell's side.
-  says: []
+  says:
+  - That gives Nvidia a vote on both sides
   used_in:
-  - outline
+  - script
   as_of: '2026-12-15'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -659,9 +687,10 @@ claims:
   counterparty_checked: 2026-12-30 0001045810-26-000101
 - id: c45
   fact: OUR SUM. That is about 2.4 percent of Marvell's votes.
-  says: []
+  says:
+  - as of 15 December 2026, Nvidia has about 2.4 percent of the votes at Marvell
   used_in:
-  - outline
+  - script
   value: 2.42
   unit: percent
   as_of: '2026-12-15'
@@ -689,9 +718,10 @@ claims:
   counterparty_checked: 2026-12-30 0001104659-26-140110
 - id: c47
   fact: OUR SUM. About 3.1 percent of Lumentum's votes.
-  says: []
+  says:
+  - about 3.1 percent at Lumentum
   used_in:
-  - outline
+  - script
   value: 3.07
   unit: percent
   as_of: '2026-12-15'
@@ -701,9 +731,11 @@ claims:
   stale_after: '2027-02-09'
 - id: c48
   fact: 'The swap: 4.5 Marvell shares for each Lumentum share.'
-  says: []
+  says:
+  - giving 4.5 of its own shares for every Lumentum share
+  - swap each one for 4.5 Marvell shares
   used_in:
-  - outline
+  - script
   value: 4.5
   unit: Marvell shares per Lumentum share
   as_of: '2026-11-01'
@@ -718,9 +750,10 @@ claims:
   counterparty_checked: 2026-12-30 0001104659-26-140110
 - id: c49
   fact: OUR SUM. Nvidia's Lumentum stake would become about 12.9 million more Marvell shares.
-  says: []
+  says:
+  - they become about 12.9 million Marvell shares
   used_in:
-  - outline
+  - script
   value: 12943867.5
   unit: shares
   as_of: '2026-12-22'
@@ -730,36 +763,40 @@ claims:
   note: Only IF the purchase closes. Nvidia may instead take a new preferred share that converts at the same rate.
 - id: c50
   fact: OUR SUM. Together up to about 34.7 million Marvell shares, for 4 billion dollars paid.
-  says: []
+  says:
+  - If the deal closes, and if both stakes are turned into ordinary shares, Nvidia would hold up to about 34.7 million Marvell shares
   used_in:
-  - outline
+  - script
   value: 34721867.5
   unit: shares
   as_of: '2026-12-22'
   kind: own
   calc: c03 + c49
   stale_after: '2027-02-09'
-  note: 'If both stakes are counted as converted and the purchase closes. Ours: no filing adds the two.'
+  note: 'If both stakes are counted as converted and the purchase closes. Ours: the full joint prospectus was searched for NVIDIA on 30 Dec 2026 and does not add the two. Its page 61 gives the Lumentum part itself: 12,943,868 (c49).'
 - id: c51
   fact: Murphy on Nvidia's two stakes, 2 December 2026.
-  says: []
+  says:
+  - '"There''s mutual investment, right?", Murphy said on that UBS stage. "They put into us and to them."'
   used_in:
-  - outline
+  - script
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
   kind: primary
   speaker: Matt Murphy
   quote: there’s mutual investment, right? They put into us and to them.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026 (Marvell filed the transcript)'
+  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026 (Marvell filed the transcript). Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: Transcript wording filed with the SEC. Said when asked how the Nvidia and Google partnerships would work after the purchase.
 - id: c52
   fact: Both votes are on 9 February 2027.
-  says: []
+  says:
+  - Shareholders at both companies are due to vote on 9 February 2027
+  - One is 9 February 2027, when both sets of shareholders vote on the Lumentum deal
   used_in:
-  - outline
+  - script
   as_of: '2027-02-09'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -773,9 +810,10 @@ claims:
 # ===== 3. GOOGLE: THE CUSTOMER AND THE PRICE OF KEEPING IT (second title) =====
 - id: c60
   fact: '29 July 2026: Marvell and Google sign a commercial agreement for custom chips.'
-  says: []
+  says:
+  - On 29 July 2026, Marvell and Google signed a commercial agreement for custom chips
   used_in:
-  - outline
+  - script
   as_of: '2026-07-29'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -788,9 +826,11 @@ claims:
   note: 'A date row. Google has made no announcement that we found: Marvell''s filing is the only source.'
 - id: c61
   fact: 'What Marvell makes for Google: chips that ATTACH TO Google''s own AI chip system, not the TPU itself.'
-  says: []
+  says:
+  - Marvell's are chips that attach to the TPU system, from storage and memory controllers to AI accelerators
+  - an "expanded partnership"
   used_in:
-  - outline
+  - script
   as_of: '2026-07-29'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -803,9 +843,10 @@ claims:
   note: 'THE LIMIT ON THE SECOND TITLE. "expanded": Google was already a customer, so 2026 is not when Google was first won.'
 - id: c62
   fact: 'The TPU itself: Broadcom said in April 2026 it has a long-term agreement to develop and supply it.'
-  says: []
+  says:
+  - Broadcom said in April 2026 that it has a long-term agreement to develop and supply that
   used_in:
-  - outline
+  - script
   as_of: '2026-04-06'
   source: Broadcom Inc., Form 8-K dated 6 Apr 2026, accession 0001193125-26-144028
   url: https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm
@@ -818,9 +859,10 @@ claims:
   note: Must be said near "won Google". The agreements run up to 2031.
 - id: c63
   fact: '18 August 2026: Marvell gives Google a warrant, the right to buy up to 58,970,907 Marvell shares.'
-  says: []
+  says:
+  - Marvell gave Google a warrant, a right to buy up to a set number of Marvell shares at a fixed price
   used_in:
-  - outline
+  - script
   value: 58970907
   unit: shares
   as_of: '2026-08-18'
@@ -851,9 +893,10 @@ claims:
   counterparty_checked: 2026-12-30 0001652044-26-000084
 - id: c65
   fact: 'The right to most of the shares is earned by buying: 240 equal steps.'
-  says: []
+  says:
+  - there are 240 batches
   used_in:
-  - outline
+  - script
   value: 240
   unit: steps
   as_of: '2026-08-18'
@@ -867,9 +910,10 @@ claims:
   counterparty_checked: 2026-12-30 0001652044-26-000084
 - id: c66
   fact: Each step takes 500 million dollars of chip purchases.
-  says: []
+  says:
+  - For each 500 million dollars' worth of these chips it buys, Google earns the right to one more batch of shares
   used_in:
-  - outline
+  - script
   value: 500000000
   unit: USD per step
   as_of: '2026-08-18'
@@ -883,9 +927,11 @@ claims:
   counterparty_checked: 2026-12-30 0001652044-26-000084
 - id: c67
   fact: 'Google need not buy: the filing calls the purchases discretionary.'
-  says: []
+  says:
+  - on 18 August 2026
+  - The filing calls the purchases "discretionary"
   used_in:
-  - outline
+  - script
   as_of: '2026-08-18'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -946,9 +992,10 @@ claims:
   note: The 10-Q says "a customer"; size, price and date match the Google warrant in the 8-K. A model value, not cash.
 - id: c71
   fact: It is booked as a cut from sales, as the sales come.
-  says: []
+  says:
+  - its value is taken off Marvell's sales as Google buys
   used_in:
-  - outline
+  - script
   as_of: '2026-10-31'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -960,9 +1007,10 @@ claims:
   counterparty_checked: 2026-12-30 0001652044-26-000084
 - id: c72
   fact: None of it had vested by 31 October 2026.
-  says: []
+  says:
+  - as of 31 October 2026 none of the right had been earned
   used_in:
-  - outline
+  - script
   as_of: '2026-10-31'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -976,9 +1024,10 @@ claims:
   note: The first time-based part was due three months after 18 Aug, so on 18 Nov 2026.
 - id: c73
   fact: OUR SUM. To fill the whole warrant Google would have to buy 120 billion dollars of these chips.
-  says: []
+  says:
+  - To fill the whole card, Google would have to buy 120 billion dollars' worth
   used_in:
-  - outline
+  - script
   value: 120000000000
   unit: USD
   as_of: '2026-08-18'
@@ -987,9 +1036,10 @@ claims:
   note: '240 steps of 500 million. Ceiling, not a forecast (c67). Futurum and Stocktwits print the same 120: do not claim nobody has done it.'
 - id: c74
   fact: OUR SUM. That is 14.6 times everything Marvell sold in its last full year.
-  says: []
+  says:
+  - more than 14 times everything Marvell sold in the year to January 2026
   used_in:
-  - outline
+  - script
   value: 14.64
   unit: times
   as_of: '2026-01-31'
@@ -1012,9 +1062,10 @@ claims:
   note: 'Rough: the 8.1 billion includes the small time-based part. If Google buys less, only the vested part is booked.'
 - id: c76
   fact: 'OUR SUM. At 15 December''s close the right was "under water": the market price was about 28 percent below Google''s price.'
-  says: []
+  says:
+  - on 15 December 2026 Marvell's share price closed about 28 percent below the price fixed on that paper
   used_in:
-  - outline
+  - script
   value: 27.8
   unit: percent
   as_of: '2026-12-15'
@@ -1067,24 +1118,27 @@ claims:
   note: Only a press report. No filed transcript of this call was found. Do not speak it before a recording check. An analyst had spread the 120 billion over the years.
 - id: c80
   fact: Murphy in December on the Google programs, in a transcript Marvell filed.
-  says: []
+  says:
+  - '"They''re across all four US hyperscalers", he told investors on 1 December 2026, "including the meaningful one"'
+  - He pointed to the August 2026 filing, which names Google
   used_in:
-  - outline
+  - script
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accession 0001104659-26-133817
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
   kind: primary
   speaker: Matt Murphy
   quote: They’re across all four US hyperscalers, including the meaningful one that we outlined in August in the 8-K that we did.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Ben Reitzes'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Ben Reitzes. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
-  note: He does not name Google here; the August 8-K does. Hyperscaler = one of the biggest cloud companies.
+  note: '"They" are the "XPU-attached programs", chips that attach to a customer''s own AI processor (the sentence before), NOT rights to shares: do not let it follow the warrants with "this". He does not name Google here; the August 8-K does (c60). Hyperscaler = one of the biggest cloud companies.'
 - id: c81
   fact: 'Google was not alone: in December 2024 Marvell gave Amazon a warrant too.'
-  says: []
+  says:
+  - Amazon had been given a right to a smaller number of shares, with its own agreement
   used_in:
-  - outline
+  - script
   value: 4180683
   unit: shares
   as_of: '2024-12-02'
@@ -1114,16 +1168,18 @@ claims:
   counterparty_checked: 2026-12-30 0001018724-26-000040
 - id: c83
   fact: With it, a five-year agreement with Amazon Web Services that includes custom AI products.
-  says: []
+  says:
+  - In December 2024, Marvell signed a 5-year agreement with Amazon Web Services that includes custom AI products
+  - in 2024
   used_in:
-  - outline
+  - script
   value: 5
   unit: years
   as_of: '2024-12-02'
   source: Marvell Technology, Inc., Form 8-K dated 2 Dec 2024, accession 0001835632-24-000193 (Items 7.01 and 8.01; Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563224000193/0001835632-24-000193.txt
   kind: primary
-  quote: through a five-year, multi-generational agreement that includes collaboration across multiple AWS products
+  quote: through a five-year, multi-generational agreement that includes collaboration across multiple AWS products ... including the supply of custom AI products
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2024-12-02-8k-aws-warrant.txt
   counterparty: Amazon Web Services (Amazon.com, Inc.)
@@ -1131,20 +1187,21 @@ claims:
   note: The filing does not name Trainium.
 - id: c84
   fact: 'A third customer warrant, given in the year to 31 January 2026: 1.0 million shares. The customer is not named.'
-  says: []
+  says:
+  - one customer Marvell doesn't name held rights to buy some
   used_in:
-  - outline
+  - script
   value: 1000000
   unit: shares
-  as_of: '2026-01-31'
+  as_of: '2026-10-31'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
   kind: primary
-  quote: During fiscal 2026, the Company issued a warrant to a customer for the purchase of up to 1.0 million shares
+  quote: During fiscal 2026, the Company issued a warrant to a customer for the purchase of up to 1.0 million shares ... None of the Fiscal 2026 Warrant Shares were vested as of October 31, 2026.
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-10q.txt
   counterparty: 'not a deal: the filing does not name the customer, reviewed by source-researcher, 2026-12-30'
-  note: UNNAMED. Do not guess Microsoft or Meta.
+  note: UNNAMED. Do not guess Microsoft or Meta. Given in the year to 31 Jan 2026; still outstanding and unearned at 31 Oct 2026, so "held a right" on that day is right.
 - id: c85
   fact: OUR SUM. In all, customers hold rights to up to about 64 million Marvell shares.
   says: []
@@ -1161,9 +1218,10 @@ claims:
 # ===== 4. THE FOUNDERS, 1961 TO 2016 =====
 - id: c90
   fact: Sehat Sutardja was born in Indonesia in 1961.
-  says: []
+  says:
+  - Sehat Sutardja grew up in Indonesia
   used_in:
-  - outline
+  - script
   as_of: '1961-12-31'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1174,9 +1232,10 @@ claims:
   note: A date row; no day given.
 - id: c91
   fact: 'He got a radio repair licence as a boy: certified by 13, in Jakarta.'
-  says: []
+  says:
+  - by the time he was 13 he was already a certified radio repair technician
   used_in:
-  - outline
+  - script
   value: 13
   unit: years old
   as_of: '2024-09-18'
@@ -1206,9 +1265,11 @@ claims:
   note: The lecture day is not stated; the video was published 25 Mar 2014.
 - id: c93
   fact: '10 February 1995: he, his wife Weili Dai and his brother Pantas incorporate Marvell, with savings and her parents'' money.'
-  says: []
+  says:
+  - On 10 February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas
+  - They used some savings and money from Dai's parents
   used_in:
-  - outline
+  - script
   as_of: '1995-02-10'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1219,9 +1280,10 @@ claims:
   note: A date row.
 - id: c94
   fact: Around a kitchen table.
-  says: []
+  says:
+  - at a kitchen table
   used_in:
-  - outline
+  - script
   as_of: '1995-02-10'
   source: Marvell, "Remembering Sehat Sutardja, Marvell Co-Founder", September 2024
   url: https://www.marvell.com/blogs/remembering-sehat-sutardja-marvell-co-founder.html
@@ -1258,9 +1320,10 @@ claims:
   note: Dai recalling it to IEEE Spectrum in 2010. Said in the 1980s; heard only in print.
 - id: c97
   fact: First chips by Christmas 1995.
-  says: []
+  says:
+  - By Christmas they had working chips
   used_in:
-  - outline
+  - script
   as_of: '1995-12-25'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1271,9 +1334,10 @@ claims:
   note: A date row.
 - id: c98
   fact: 'A product and no customer: Dai phoned directory information for the number of every disk drive maker.'
-  says: []
+  says:
+  - Dai rang directory information and got the number of every disk drive maker she could think of
   used_in:
-  - outline
+  - script
   as_of: '2010-10-29'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1284,9 +1348,10 @@ claims:
   note: SCENE. No year given for the calls (late 1995 or 1996).
 - id: c99
   fact: Seagate says yes and becomes the first customer.
-  says: []
+  says:
+  - The one that became Marvell's first customer was Seagate
   used_in:
-  - outline
+  - script
   as_of: '2010-10-29'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1340,9 +1405,12 @@ claims:
   note: 'He had just explained putting analog and digital on one cheap chip. Automatic captions, rough: hear it before use.'
 - id: c103
   fact: 'In the year before the listing five disk-drive names were almost the whole business: 98 percent of sales.'
-  says: []
+  says:
+  - In the year to January 2000
+  - its five largest customers made up about 98 percent of its sales
+  - a company that once lived off five customers
   used_in:
-  - outline
+  - script
   value: 98
   unit: percent of sales
   as_of: '2000-01-31'
@@ -1355,9 +1423,10 @@ claims:
   note: 'Seagate was 24 percent of it. The old pattern: one market, few customers.'
 - id: c104
   fact: Marvell lists its shares in June 2000 at 15 dollars.
-  says: []
+  says:
+  - a few months before it sold shares to the public
   used_in:
-  - outline
+  - script
   value: 15.0
   unit: USD per share
   as_of: '2000-06-26'
@@ -1459,9 +1528,10 @@ claims:
   note: 'Vice president of investor relations, in IEEE Spectrum. R5: goes with c107.'
 - id: c111
   fact: 'December 2012: a jury finds against Marvell in Carnegie Mellon''s patent case, about 1.54 billion dollars.'
-  says: []
+  says:
+  - a case over the university's patents that a jury had decided against the company
   used_in:
-  - outline
+  - script
   value: 1540000000
   unit: USD
   as_of: '2012-12-31'
@@ -1474,9 +1544,10 @@ claims:
   sensitive: true
 - id: c112
   fact: '17 February 2016: they settle; Marvell pays 750 million dollars.'
-  says: []
+  says:
+  - By early 2016, trouble was arriving from two directions. In February 2016, Marvell agreed to pay 750 million dollars to Carnegie Mellon University
   used_in:
-  - outline
+  - script
   value: 750000000
   unit: USD
   as_of: '2016-02-17'
@@ -1491,9 +1562,10 @@ claims:
   note: Fully paid in April 2016 (fiscal 2017 10-K).
 - id: c113
   fact: '1 March 2016: the board''s own investigation ends. It "identified no fraudulent activity".'
-  says: []
+  says:
+  - a committee of its board finished looking into how some sales had been recorded. It said it "identified no fraudulent activity"
   used_in:
-  - outline
+  - script
   as_of: '2016-03-01'
   source: Marvell Technology Group Ltd., press release on the Audit Committee investigation, 1 Mar 2016 (Form 8-K, accession 0001193125-16-486940, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516486940/0001193125-16-486940.txt
@@ -1505,22 +1577,24 @@ claims:
   note: 'SETTLES the scout''s open point: "no fraud" is in Marvell''s own release, not only the press. Always with c114.'
 - id: c114
   fact: But it found some sales booked too early, and heavy pressure to hit targets.
-  says: []
+  says:
+  - It also found some sales booked too early, and "significant pressure on sales and finance personnel to meet revenue targets"
   used_in:
-  - outline
+  - script
   as_of: '2016-03-01'
   source: Marvell Technology Group Ltd., press release on the Audit Committee investigation, 1 Mar 2016 (Form 8-K, accession 0001193125-16-486940, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516486940/0001193125-16-486940.txt
   kind: primary
-  quote: certain “tone at the top” issues, including significant pressure on sales and finance personnel to meet revenue targets
+  quote: revenue from certain pull-in and distributor transactions was recognized prematurely ... certain “tone at the top” issues, including significant pressure on sales and finance personnel to meet revenue targets
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2016-03-01-8k-audit-committee.txt
   sensitive: true
 - id: c115
   fact: '1 April 2016: the board ends the employment of both founders who ran the company.'
-  says: []
+  says:
+  - On 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja, the chief executive, and Weili Dai, the president
   used_in:
-  - outline
+  - script
   as_of: '2016-04-01'
   source: Marvell Technology Group Ltd., Form 8-K dated 1 Apr 2016, filed 5 Apr 2016, accession 0001193125-16-530109 (Item 5.02; Exhibit 99.1 press release)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516530109/0001193125-16-530109.txt
@@ -1532,9 +1606,10 @@ claims:
   note: 'CORRECTS the scout: the filing says "terminated by Marvell''s Board", not only "left". Use the filing''s words. Do NOT say it was because of the investigation: the filing gives no cause.'
 - id: c116
   fact: 'The public words that day: thanks, and a new direction.'
-  says: []
+  says:
+  - its lead outside director thanked them and said "the time has come to move in a new leadership direction"
   used_in:
-  - outline
+  - script
   as_of: '2016-04-05'
   source: Marvell Technology Group Ltd., Form 8-K dated 1 Apr 2016, filed 5 Apr 2016, accession 0001193125-16-530109 (Item 5.02; Exhibit 99.1 press release)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516530109/0001193125-16-530109.txt
@@ -1560,9 +1635,10 @@ claims:
   counterparty: closed 2016-04-25
 - id: c118
   fact: 'The regulator''s end of the 2015 sales story: Marvell pays 5.5 million dollars in September 2019.'
-  says: []
+  says:
+  - It neither admitted nor denied them
   used_in:
-  - outline
+  - script
   value: 5500000
   unit: USD
   as_of: '2019-09-16'
@@ -1577,9 +1653,10 @@ claims:
   note: 'About sales in the quarters BEFORE Murphy came. The order is against the company: name no person.'
 - id: c119
   fact: 'What it was about: sales pulled forward to meet guidance, not told to investors.'
-  says: []
+  says:
+  - In 2019, Marvell would settle charges by the SEC, the US markets regulator, that it had misled investors about how it was meeting its sales forecasts
   used_in:
-  - outline
+  - script
   as_of: '2019-09-16'
   source: US Securities and Exchange Commission, press release 2019-175 on Marvell Technology Group, Ltd., September 2019
   url: https://www.sec.gov/newsroom/press-releases/2019-175
@@ -1622,9 +1699,10 @@ claims:
 # ===== 5. MURPHY'S BET, 2016 TO 2026 =====
 - id: c125
   fact: '20 June 2016: Matthew J. Murphy named chief executive, from 11 July 2016.'
-  says: []
+  says:
+  - When Marvell named Matt Murphy chief executive on 20 June 2016
   used_in:
-  - outline
+  - script
   as_of: '2016-06-20'
   source: Marvell Technology Group Ltd., Form 8-K dated 15 Jun 2016, filed 20 Jun 2016, accession 0001193125-16-626575 (Item 5.02; Exhibit 99.1 press release)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516626575/0001193125-16-626575.txt
@@ -1635,9 +1713,10 @@ claims:
   note: A date row.
 - id: c126
   fact: He was 43.
-  says: []
+  says:
+  - he was 43
   used_in:
-  - outline
+  - script
   value: 43
   unit: years old
   as_of: '2016-06-20'
@@ -1649,9 +1728,10 @@ claims:
   saved: research/sources/marvell-2016-06-20-8k-murphy-appointed-excerpt.txt
 - id: c127
   fact: After 22 years at Maxim Integrated, another chip maker.
-  says: []
+  says:
+  - he'd spent the past 22 years at another chip maker, Maxim Integrated
   used_in:
-  - outline
+  - script
   value: 22
   unit: years
   as_of: '2016-06-20'
@@ -1672,60 +1752,65 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: It was called the job that nobody wanted.
-  recording_check: 'NOT YET HEARD: 30:29 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 30:29 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=1829s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: The title of a note he wrote to staff on his fifth anniversary. The note itself was not found. He goes on that it covered jobs at his earlier company too.
 - id: c129
   fact: Why he left a sure thing.
-  says: []
+  says:
+  - Looking back in an interview published in February 2026
+  - needed me more than Maxim needed me
   used_in:
-  - outline
+  - script
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: needed me more than Maxim needed me
-  recording_check: 'NOT YET HEARD: 50:02 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 50:02 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=3002s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'The caption writes "Marll" for Marvell. Before it: "I''m probably the best person in the world to fix this."'
 - id: c130
   fact: '"I bet on myself."'
-  says: []
+  says:
+  - I bet on myself
   used_in:
-  - outline
+  - script
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: I bet on myself
-  recording_check: 'NOT YET HEARD: 50:58 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 50:58 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=3058s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: THE BET, in three or four words, spoken. He says "I kind of I bet on myself".
 - id: c131
   fact: 'THE BARBIE SCENE: the big design win he was shown in his first week.'
-  says: []
+  says:
+  - '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he told the crowd in Taipei ten years later. "That was our big design win."'
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse. That was our big design win.
-  recording_check: 'NOT YET HEARD: 6:24 to 6:59 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 6:24 to 6:59 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=384s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: His words, ten years later. Marvell's 2015 release proves a chip in the Hello Barbie DOLL (c132); no document for the Dreamhouse was found. Attribute the house to him.
 - id: c132
   fact: 'Marvell''s own release, September 2015: its Wi-Fi chip is in the Hello Barbie doll.'
-  says: []
+  says:
+  - a Marvell release from September 2015 does put its Wi-Fi chip inside a talking Barbie doll
   used_in:
-  - outline
+  - script
   as_of: '2015-09-22'
   source: Marvell, "Marvell's EZ-Connect MW300 Wi-Fi Microcontroller Powers Mattel's Interactive New Hello Barbie Fashion Doll", 22 Sep 2015
   url: https://www.marvell.com/company/newsroom/marvells-ez-connect-mw300-wi-fi-microcontroller-powers-mattels-interactive-new-hello-barbie-fashion-doll.html
@@ -1737,23 +1822,25 @@ claims:
   note: Independent support for the Barbie story, and a good archive document to show.
 - id: c133
   fact: '"It was real. In fact, the first week I was at Marvell, the team briefed me on what a good design win it was."'
-  says: []
+  says:
+  - In his first week, by his account, the team sat him down to brief him
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: In fact, the first week I was at Marvell, the team briefed me on what a good design win it was.
-  recording_check: 'NOT YET HEARD: 6:24 to 6:59 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 6:24 to 6:59 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=384s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c134
   fact: 'How little he had to go on: under 10 percent of sales from data centres.'
-  says: []
+  says:
+  - data centres brought in less than 10 percent of Marvell's sales when he started, he says
   used_in:
-  - outline
+  - script
   value: 10
   unit: percent (upper limit)
   as_of: '2026-06-02'
@@ -1762,7 +1849,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Less than 10 percent of our revenue 10 years ago was coming from data center. That’s it. A couple hundred million bucks.
-  recording_check: 'NOT YET HEARD: 6:24 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 6:24 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=384s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'CONFLICT: in February 2026 he said "less than 50 million bucks a year" (c135). Company figures by market for 2016 were not published in this form (the 10-K had storage, networking, connectivity). Use "less than 10 percent, he says" and leave out both dollar figures.'
@@ -1779,45 +1866,49 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: there was probably less than 50 million bucks a year out of the two billion that was in in data center or cloud
-  recording_check: 'NOT YET HEARD: 6:15 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 6:15 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=375s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: Do not use beside c134. Kept so nobody finds it later and thinks we missed it.
 - id: c136
   fact: 'THE BET: "So we decided to bet the whole future of Marvell on it."'
-  says: []
+  says:
+  - chips that move, store and process enormous amounts of data
+  - '"So we decided to bet the whole future of Marvell on it", he said in Taipei'
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: So we decided to bet the whole future of Marvell on it.
-  recording_check: 'NOT YET HEARD: 6:59 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 6:59 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=419s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: '"It" = the chips that move, store and process data for companies like Google, Amazon, Microsoft and Meta.'
 - id: c137
   fact: Who he was betting on, named back then as today.
-  says: []
+  says:
+  - companies like Google, Amazon, Microsoft and Meta
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: Back then it was still the same ones as today, companies like Google, Amazon, Microsoft, Meta.
-  recording_check: 'NOT YET HEARD: 5:53 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 5:53 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=353s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: A look back from 2026. No document from 2016 naming Google was found.
 - id: c138
   fact: 'December 2016, the board room: one slide, four companies to buy.'
-  says: []
+  says:
+  - In December 2016, he took a slide to his board with 4 names on it. "We were four companies and we acquired three of the four", he said
   used_in:
-  - outline
+  - script
   value: 4
   unit: companies
   as_of: '2026-02-20'
@@ -1826,15 +1917,17 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: I listed on the slide, we were four companies and we acquired three of the four.
-  recording_check: 'NOT YET HEARD: 9:03 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 9:03 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=543s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: SCENE. "I outlined for my board in December 2016". He does not name the four here.
 - id: c139
   fact: 'What he inherited: sales of 2.3 billion dollars in his first year.'
-  says: []
+  says:
+  - a business whose sales were shrinking
+  - In the year to January 2017 it sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that
   used_in:
-  - outline
+  - script
   value: 2317674000
   unit: USD
   as_of: '2017-01-28'
@@ -1847,9 +1940,10 @@ claims:
   note: Year to 28 Jan 2017 (fiscal 2017), as first reported. Later filings restate it to 2,301.0 million after businesses were sold. Down from 3.6 billion two years earlier.
 - id: c140
   fact: 'Last full year: 8.19 billion dollars of sales.'
-  says: []
+  says:
+  - the 8.2 billion or so it sold in the year to January 2026
   used_in:
-  - outline
+  - script
   value: 8194600000
   unit: USD
   as_of: '2026-01-31'
@@ -1863,9 +1957,10 @@ claims:
   note: Year to 31 Jan 2026 (fiscal 2026).
 - id: c141
   fact: OUR SUM. Sales grew about three and a half times in nine years.
-  says: []
+  says:
+  - sales had grown far beyond where he began, partly because the companies he bought brought their own
   used_in:
-  - outline
+  - script
   value: 3.536
   unit: times
   as_of: '2026-01-31'
@@ -1888,9 +1983,11 @@ claims:
   stale_after: '2027-03-01'
 - id: c143
   fact: '2 November 2016: about 900 jobs go.'
-  says: []
+  says:
+  - In November 2016
+  - Marvell announced a plan to cut about 900 jobs
   used_in:
-  - outline
+  - script
   value: 900
   unit: jobs
   as_of: '2016-10-31'
@@ -1903,9 +2000,10 @@ claims:
   note: Approved by the board 31 Oct, announced 2 Nov 2016. Under four months after he started.
 - id: c144
   fact: '20 November 2017: he buys Cavium for about 6 billion dollars.'
-  says: []
+  says:
+  - On 20 November 2017, Marvell agreed to buy Cavium, another chip maker, for about 6 billion dollars
   used_in:
-  - outline
+  - script
   value: 6000000000
   unit: USD
   as_of: '2017-11-20'
@@ -1918,9 +2016,10 @@ claims:
   counterparty: closed 2018-07-06
 - id: c145
   fact: 'How big that was: "we spent 85% of our enterprise value to buy it".'
-  says: []
+  says:
+  - '"We spent 85% of our enterprise value to buy it", Murphy says, and enterprise value is roughly what the whole of Marvell was worth, debts included'
   used_in:
-  - outline
+  - script
   value: 85
   unit: percent
   as_of: '2026-02-20'
@@ -1929,43 +2028,46 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we spent 85% of our enterprise value to buy it
-  recording_check: 'NOT YET HEARD: 12:24 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 12:24 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=744s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: His figure; not worked out by us. Enterprise value = what the whole company was worth, debts included, cash taken off.
 - id: c146
   fact: The risk, in his words.
-  says: []
+  says:
+  - we were going to go take a huge huge risk. I mean nobody spends that percentage of their company on something
   used_in:
-  - outline
+  - script
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: we were going to go take a huge huge risk. I mean nobody spends that percentage of their company on something
-  recording_check: 'NOT YET HEARD: 13:23 to 13:50 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 13:23 to 13:50 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=803s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
 - id: c147
   fact: And the board had to be won over.
-  says: []
+  says:
+  - It took a lot of convincing
   used_in:
-  - outline
+  - script
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: it took a lot of convincing to do cavium in the end
-  recording_check: 'NOT YET HEARD: 13:23 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 13:23 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=803s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
 - id: c148
   fact: Cavium closes on 6 July 2018.
-  says: []
+  says:
+  - That deal closed in July 2018
   used_in:
-  - outline
+  - script
   as_of: '2018-07-06'
   source: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
   url: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
@@ -1976,10 +2078,12 @@ claims:
   counterparty: closed 2018-07-06
   note: A date row.
 - id: c149
-  fact: 'October 2020: next, Inphi, whose chips turn electric signals into light.'
-  says: []
+  fact: 'October 2020: next, Inphi, whose parts carry data as light between and inside data centres.'
+  says:
+  - in October 2020 it agreed to buy Inphi
+  - to pay for it partly in Marvell shares
   used_in:
-  - outline
+  - script
   as_of: '2020-10-29'
   source: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
@@ -1988,7 +2092,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2020-10-29-8k-inphi-excerpt.txt
   counterparty: closed 2021-04-20
-  note: Marvell's 8-K of 20 Apr 2021 records completion (seen in the SEC filing list, not read in full).
+  note: 'What Inphi makes: c284. "Turn electric signals into light" is in NO source we saved: do not say it. Marvell''s 8-K of 20 Apr 2021 records completion (seen in the SEC filing list, not read in full).'
 - id: c150
   fact: He puts Inphi at 10 billion dollars, his largest purchase until then.
   says: []
@@ -2002,30 +2106,32 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: In 2021, we followed all that up by acquiring Inphi for 10 billion dollars. It was our largest acquisition to date
-  recording_check: 'NOT YET HEARD: 8:36 to 9:12 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 8:36 to 9:12 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=516s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   counterparty: closed 2021-04-20
 - id: c151
   fact: 'He also sold: the Wi-Fi business, the one with the Barbie chip, went in 2019.'
-  says: []
+  says:
+  - In 2019 Marvell sold its Wi-Fi business
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: In 2019, we divested our WiFi business.
-  recording_check: 'NOT YET HEARD: 8:36 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 8:36 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=516s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: 'SCENE: the toy chip leaves. That the Barbie chip belonged to this unit is a fair reading (c132: a Wi-Fi chip), not stated. Buyer not in our saved sources.'
 - id: c152
   fact: '14 August 2025: the car network chips go to Infineon for 2.5 billion dollars in cash.'
-  says: []
+  says:
+  - it sold off its chips for car networks
   used_in:
-  - outline
+  - script
   value: 2500000000
   unit: USD
   as_of: '2025-08-14'
@@ -2049,7 +2155,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we've invested roughly $22.5 billion through acquisitions
-  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=582s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c154
@@ -2065,7 +2171,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We spent $18 billion organically inside of Marvell to develop a platform.
-  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=582s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c155
@@ -2081,7 +2187,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we divested approximately $4.5 billion worth of assets
-  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 9:42 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=582s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c156
@@ -2097,7 +2203,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we've invested roughly $36 billion investing in this platform
-  recording_check: 'NOT YET HEARD: 10:13 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 10:13 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=613s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: THE SIZE OF THE BET. Six months later he rounded it to "$20 plus billion of M&A, $20 plus billion of organic investment" (1 Dec call).
@@ -2178,9 +2284,10 @@ claims:
   saved: research/data/edgar_MRVL.csv
 - id: c163
   fact: OUR SUM. Five years of net losses in a row, about 2.68 billion dollars together.
-  says: []
+  says:
+  - added them up
   used_in:
-  - outline
+  - script
   value: -2680200000
   unit: USD
   as_of: '2025-02-01'
@@ -2189,9 +2296,10 @@ claims:
   note: 'Fiscal 2021 to 2025, net loss under US accounting rules. Never without c246: in the last two of these years the yearly write-down of what was bought was bigger than the loss itself.'
 - id: c164
   fact: 'Then a profit: 2.67 billion dollars in the year to 31 January 2026.'
-  says: []
+  says:
+  - In the year to January 2026, Marvell made a net profit of about 2.67 billion dollars
   used_in:
-  - outline
+  - script
   value: 2670100000
   unit: USD
   as_of: '2026-01-31'
@@ -2205,9 +2313,10 @@ claims:
   note: 'NEVER without c165: a one-off sale made most of it.'
 - id: c165
   fact: 'Of which a one-off: 1.8 billion before tax from selling the car business.'
-  says: []
+  says:
+  - much of that came from one sale
   used_in:
-  - outline
+  - script
   value: 1800000000
   unit: USD
   as_of: '2026-01-31'
@@ -2281,9 +2390,10 @@ claims:
 # ===== 6. MONEY, PLANS AND DEALS (R14: every revenue line, stated plan, investment and partnership in the latest filings) =====
 - id: c170
   fact: 'Latest quarter: 3.155 billion dollars of sales, a record.'
-  says: []
+  says:
+  - In the three months to 31 October 2026 it sold about 3.16 billion dollars
   used_in:
-  - outline
+  - script
   value: 3155200000
   unit: USD
   as_of: '2026-10-31'
@@ -2297,9 +2407,10 @@ claims:
   note: 'Three months to 31 Oct 2026. Unaudited. Exact: 3,155.2 million.'
 - id: c171
   fact: Up 52 percent on a year before.
-  says: []
+  says:
+  - Marvell had just had a record quarter for sales
   used_in:
-  - outline
+  - script
   value: 52
   unit: percent
   as_of: '2026-10-31'
@@ -2357,9 +2468,10 @@ claims:
   note: Three months to 31 Oct 2026.
 - id: c175
   fact: That is 84 percent of sales.
-  says: []
+  says:
+  - Out of every 100 dollars of that, 84 came from data centres
   used_in:
-  - outline
+  - script
   value: 84
   unit: percent of sales
   as_of: '2026-10-31'
@@ -2428,31 +2540,33 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Scale-out interconnect remains our largest business
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
   note: 'CORRECTS a common story: Marvell is NOT mainly a custom AI chip maker today. No dollar split is given.'
 - id: c180
   fact: The same in plain words, June 2026.
-  says: []
+  says:
+  - in the data centre business, "the vast majority of our revenue actually comes from connectivity"
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: the vast majority of our revenue actually comes from connectivity
-  recording_check: 'NOT YET HEARD: 12:23 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 12:23 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=743s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: He is speaking of the data centre business.
 - id: c181
   fact: What the custom business is, from the annual report.
-  says: []
+  says:
+  - chips designed around a single customer's needs
   used_in:
-  - outline
+  - script
   as_of: '2026-03-11'
   source: Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835632-26-000011
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm
@@ -2464,9 +2578,10 @@ claims:
   note: Plain-word gloss for "custom chips" (PL94).
 - id: c182
   fact: 'What Marvell is: a "fabless" company. It designs; others make.'
-  says: []
+  says:
+  - Marvell designs chips and has other companies make them
   used_in:
-  - outline
+  - script
   as_of: '2026-03-11'
   source: Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835632-26-000011
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm
@@ -2507,9 +2622,10 @@ claims:
   note: Three months to 30 Jan 2027. Forecast given 1 Dec 2026.
 - id: c185
   fact: 'PLAN. Next fiscal year: over 22 billion dollars.'
-  says: []
+  says:
+  - he'd raised his forecast for the year to January 2028 to over 22 billion dollars
   used_in:
-  - outline
+  - script
   value: 22000000000
   unit: USD (company forecast, "over")
   as_of: '2028-01-31'
@@ -2518,7 +2634,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We now expect fiscal 2028 revenue of over $22 billion, representing more than 80% year-over-year growth.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2536,7 +2652,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We outlined a fiscal 2031 target model of $80 billion in revenue at the midpoint, representing a 10x increase from fiscal 2026
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2551,7 +2667,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: We recognize these are ambitious targets.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
 - id: c188
@@ -2567,7 +2683,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: putting us on track to achieve our $30 billion revenue target fiscal 2031
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2582,7 +2698,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we are planning on production starting to ramp in the second half next year
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   stale_after: '2027-03-01'
@@ -2598,7 +2714,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we believe there is no longer a market for dedicated UAL switches
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: 'UAL was the open rival to Nvidia''s NVLink. Marvell moved to Ethernet, not to NVLink. Do not suggest Nvidia''s money caused it: no source says so.'
@@ -2651,9 +2767,10 @@ claims:
   note: Small. Close day not read; the date is the quarter end.
 - id: c194
   fact: 'DEAL OPEN. 1 November 2026: agreement to buy Lumentum, the laser maker Nvidia also backs.'
-  says: []
+  says:
+  - On 1 November 2026, Marvell agreed to buy the whole company
   used_in:
-  - outline
+  - script
   as_of: '2026-11-01'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -2716,9 +2833,10 @@ claims:
   saved: research/sources/marvell-2026-12-22-424b3-lumentum-excerpt.txt
 - id: c198
   fact: 'OUR SUM. In 17 trading days the share price roughly halved: down 51 percent from 28 October.'
-  says: []
+  says:
+  - In about three weeks, up to 20 November 2026, Marvell's share price fell by about 51 percent
   used_in:
-  - outline
+  - script
   value: 51.4
   unit: percent
   as_of: '2026-11-20'
@@ -2740,9 +2858,10 @@ claims:
   stale_after: '2027-01-30'
 - id: c200
   fact: 'What Marvell''s owners give up: about 33 percent of the joined company to Lumentum''s owners.'
-  says: []
+  says:
+  - Lumentum's owners will hold about a third of the joined company
   used_in:
-  - outline
+  - script
   value: 33
   unit: percent
   as_of: '2026-12-15'
@@ -2791,31 +2910,34 @@ claims:
   note: In certain circumstances only; 3.2 billion in certain regulatory ones.
 - id: c203
   fact: 'THE OTHER SIDE, to his face, 2 December 2026: UBS''s analyst on the market''s view.'
-  says: []
+  says:
+  - On 2 December 2026, the two chief executives sat on a stage at a conference run by the bank UBS
+  - '"The market reacted fairly negatively to the deal", he told them'
   used_in:
-  - outline
+  - script
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
   kind: primary
   speaker: Timothy Arcuri
-  quote: The market reacted fairly negatively to the deal.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026'
+  quote: The market reacted fairly negatively to the deal. The market’s been down. But Matt, your multiple has come in about 2x what the overall market has during that time.
+  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
-  note: 'SCENE: stage, two chief executives, first question. He adds "The market’s been down" as well: keep both.'
+  note: 'SCENE: stage, two chief executives, first question. Never stop at "the market''s been down": his harder half is c258, and Lumentum''s chief executive disputed it (c259).'
 - id: c204
   fact: Murphy's answer on waiting.
-  says: []
+  says:
+  - Murphy said, "I don't think there's any sense in waiting"
   used_in:
-  - outline
+  - script
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
   kind: primary
   speaker: Matt Murphy
   quote: I don’t think there’s any sense in waiting.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026'
+  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
 - id: c205
@@ -2843,7 +2965,7 @@ claims:
   kind: primary
   speaker: Michael Hurlston
   quote: And for us to participate in 33% of that company is unbelievable.
-  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026'
+  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
   note: 'He gains from the deal: interest to be named.'
@@ -2896,9 +3018,10 @@ claims:
   counterparty_checked: 2026-12-30 0001104659-26-140110
 - id: c210
   fact: '11 August 2026: the two chief executives over dinner.'
-  says: []
+  says:
+  - Back on 11 August 2026, a week before Google's paper was signed, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum
   used_in:
-  - outline
+  - script
   as_of: '2026-08-11'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -3121,9 +3244,10 @@ claims:
 # ===== 7. WHAT COULD BREAK THE BET, AND BOTH SIDES =====
 - id: c230
   fact: 'One buyer: 22 percent of the latest quarter''s sales. The filing does not name it.'
-  says: []
+  says:
+  - In the three months to 31 October 2026, one unnamed customer made up 22 percent of its sales
   used_in:
-  - outline
+  - script
   value: 22
   unit: percent of sales
   as_of: '2026-10-31'
@@ -3137,9 +3261,10 @@ claims:
   note: 'Do NOT write Amazon or Google: not named.'
 - id: c231
   fact: 'One distributor: 46 percent. Not named either.'
-  says: []
+  says:
+  - one unnamed distributor, which sells on to others, made up another 46 percent
   used_in:
-  - outline
+  - script
   value: 46
   unit: percent of sales
   as_of: '2026-10-31'
@@ -3181,9 +3306,10 @@ claims:
   note: Distributors counted.
 - id: c234
   fact: 'Marvell''s own warning: big customers may make their own.'
-  says: []
+  says:
+  - The report also warns that large customers may start making their own chips
   used_in:
-  - outline
+  - script
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -3194,9 +3320,10 @@ claims:
   stale_after: '2027-03-01'
 - id: c235
   fact: And orders can be cancelled at short notice.
-  says: []
+  says:
+  - orders can be cancelled at relatively short notice
   used_in:
-  - outline
+  - script
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -3235,46 +3362,53 @@ claims:
   note: Marvell's account of what the analyst wrote; the analyst's note was not read.
 - id: c238
   fact: Murphy on the fear of an AI spending stop.
-  says: []
+  says:
+  - on 1 December 2026
+  - Murphy took on their bigger worry, that the spending on AI won't last
   used_in:
-  - outline
+  - script
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accession 0001104659-26-133817
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
   kind: primary
   speaker: Matt Murphy
   quote: We understand investor concerns regarding the sustainability of the AI infrastructure buildout
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: The transcript goes on "at a macro level, especially for calendar ‘28 and beyond".
 - id: c239
   fact: And his honest half-sentence.
-  says: []
+  says:
+  - '"We think we''ve got it captured in terms of the risks", he said, "but you never know"'
   used_in:
-  - outline
+  - script
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accession 0001104659-26-133817
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
   kind: primary
   speaker: Matt Murphy
   quote: we think we’ve got it captured in terms of the risks, but you never know
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Ben Reitzes'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Ben Reitzes. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
   note: STRONG CLOSE LINE for a bet story.
 - id: c240
   fact: '"In many ways... we are the Switzerland of the industry. We work with everybody."'
-  says: []
+  says:
+  - On 2 June 2026, on a stage in Taipei
+  - we are the Switzerland of the industry. We work with everybody.
+  - Murphy had just called Marvell the Switzerland of the industry
+  - We work with everybody
   used_in:
-  - outline
+  - script
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
   kind: primary
   speaker: Matt Murphy
   quote: we are the Switzerland of the industry. We work with everybody.
-  recording_check: 'NOT YET HEARD: 17:34 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 17:34 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=1054s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: Said seconds before he brings on Huang. The tension of the film in one line.
@@ -3289,7 +3423,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: And this last decade of investment we put into Marvell, $20 plus billion of M&A, $20 plus billion of organic investment, all the focus on AI and data center over the last five years is really paying off.
-  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Harlan Sur'
+  recording_check: 'NOT YET HEARD: Q3 fiscal 2027 earnings call, 1 Dec 2026, answer to Harlan Sur. Hear it at https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf (Marvell IR calendar, 1 Dec 2026)'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
 - id: c242
@@ -3303,7 +3437,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: This is a very different company. The thesis played out.
-  recording_check: 'NOT YET HEARD: 13:30 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 13:30 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=810s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c243
@@ -3333,15 +3467,16 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we've grown our R&D every single year
-  recording_check: 'NOT YET HEARD: 16:13 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 16:13 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=973s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'The filings do not bear it out: 1,080.4 million in the year to 1 Feb 2020, then 1,072.7 million in the year to 30 Jan 2021 (edgar_MRVL.csv). It may include bought companies or another measure.'
 - id: c245
   fact: WHAT TO WATCH 2. The next quarterly results. Last year's came on 5 March; the 2027 day is not announced.
-  says: []
+  says:
+  - No date had been announced for those as of 30 December 2026, but the last ones for a full year came out in March 2026
   used_in:
-  - outline
+  - script
   as_of: '2026-12-30'
   source: Marvell Investor Relations, IR calendar, as shown on 30 Dec 2026
   url: https://investor.marvell.com/news-events/ir-calendar
@@ -3355,9 +3490,10 @@ claims:
 # ===== 8. ADDED: THE COST OF THE BET, AND MURPHY'S OTHER TURNING POINTS =====
 - id: c246
   fact: 'Why the losses: writing down the companies it bought cost 1,052.6 million dollars in the year to 1 February 2025.'
-  says: []
+  says:
+  - In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss
   used_in:
-  - outline
+  - script
   value: 1052600000
   unit: USD
   as_of: '2025-02-01'
@@ -3368,33 +3504,37 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-03-11-10k.txt
   note: 'A yearly, non-cash charge. More than that year''s net loss of 885.0 million (c162). The year before: 1,097.9 against a loss of 933.4 (c161). That year also had 711.8 million of restructuring charges.'
+  counterparty: 'not a deal: a yearly charge in Marvell''s own accounts, reviewed by source-researcher, 2026-12-30'
 - id: c247
   fact: '2017 or 2018: Murphy and his colleague conclude the big cloud companies will design their own AI chips.'
-  says: []
+  says:
+  - The part of the bet that brings Nvidia in goes back to 2017 or 2018
+  - '"This whole AI thing is going to happen but the hyperscalers are going to just build these themselves", he recalls'
   used_in:
-  - outline
+  - script
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: this whole AI thing is going to happen but the hyperscalers are going to just build these themselves
-  recording_check: 'NOT YET HEARD: 70:55 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 70:55 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4255s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'TURNING POINT: why Marvell chose to help customers build theirs. "back in 1718" in the caption = 2017-18. The colleague is Raghib Hussain, co-founder of Cavium.'
 - id: c248
   fact: '"Ours was to bet on custom."'
-  says: []
+  says:
+  - '"ours was to bet on custom", he says'
   used_in:
-  - outline
+  - script
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
   kind: primary
   speaker: Matt Murphy
   quote: ours was to bet on custom
-  recording_check: 'NOT YET HEARD: 70:55 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 70:55 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4255s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: The word BET again, on custom chips. Then Marvell bought Avera, the custom chip team.
@@ -3409,7 +3549,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Marvell skipped 7nm completely.
-  recording_check: 'NOT YET HEARD: 10:44 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 10:44 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=644s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
   note: nm = nanometre, the name of a chip generation; smaller is newer.
@@ -3424,7 +3564,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: Nobody takes that kind of a risk or a bet, but we did, and it worked.
-  recording_check: 'NOT YET HEARD: 10:44 to 11:17 of DSnugwGCBrQ'
+  recording_check: 'NOT YET HEARD: 10:44 to 11:17 of DSnugwGCBrQ. Hear it at https://www.youtube.com/watch?v=DSnugwGCBrQ&t=644s'
   retrieved: '2026-12-30'
   saved: research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - id: c251
@@ -3440,7 +3580,7 @@ claims:
   kind: primary
   speaker: Matt Murphy
   quote: we're going to do $200 million in AI this year, 2023
-  recording_check: 'NOT YET HEARD: 72:51 of gYJIZdmLMUI'
+  recording_check: 'NOT YET HEARD: 72:51 of gYJIZdmLMUI. Hear it at https://www.youtube.com/watch?v=gYJIZdmLMUI&t=4371s'
   retrieved: '2026-12-30'
   saved: research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
   note: 'A look back, told from memory. His claim that the shares rose "40 50% in one day" is not checked: leave it out.'
@@ -3500,3 +3640,434 @@ claims:
   saved: research/sources/marvell-2026-12-01-10q.txt
   stale_after: '2027-01-10'
   note: 'Marvell''s own wording: reporting, not a ban. The rule is from the US Bureau of Industry and Security. The December 2026 act of Congress has NO row: we read no official text.'
+
+# ===== ROWS ADDED AFTER SCRIPT DRAFT 1 (30 Dec 2026; handoff 04). c273 to c279 CORRECT two lines of the draft: both companies HAVE spoken about why. =====
+- id: c256
+  fact: OUR SUM, the loss said as a positive figure. Five years of net losses in a row came to about 2.68 billion dollars.
+  value: 2680200000
+  unit: USD
+  as_of: '2025-02-01'
+  kind: own
+  calc: 0 - c163
+  note: 'c163 holds the sum as a negative number, which the check cannot match to spoken words. Same figure, same rule: never without c246.'
+  says:
+  - It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all
+  used_in:
+  - script
+- id: c257
+  fact: OUR SUM. Nvidia paid 4 billion dollars in all for its two stakes, 2 billion to Lumentum on 2 March 2026 and 2 billion to Marvell on 31 March 2026.
+  value: 4000000000
+  unit: USD
+  as_of: '2026-03-31'
+  kind: own
+  calc: c02 + c38
+  note: The two 2 billions as one value.
+  says:
+  - for the 4 billion dollars it has already paid
+  used_in:
+  - script
+- id: c258
+  fact: 'UBS''s analyst, the harder half: Marvell''s valuation had shrunk about twice as much as the whole market''s.'
+  says: []
+  used_in:
+  - outline
+  value: 2
+  unit: times
+  as_of: '2026-12-02'
+  source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
+  kind: primary
+  speaker: Timothy Arcuri
+  quote: But Matt, your multiple has come in about 2x what the overall market has during that time.
+  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026, first question. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
+  note: '"Multiple" = the share price set against profit or sales (he does not say which). "Come in" = shrunk. "During that time" is not dated. His figure, not checked by us. The script may say: "and that Marvell''s valuation had come down about twice as much as the overall market''s". Then c259.'
+- id: c259
+  fact: 'Lumentum''s chief executive answered him: we are down in line with the market.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-02'
+  source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
+  kind: primary
+  speaker: Michael Hurlston
+  quote: So, I would counter that we’re down in line with the market
+  recording_check: 'NOT YET HEARD: UBS conference webcast, 2 Dec 2026. Hear it at https://event.webcasts.com/starthere.jsp?ei=1783839 (Marvell IR calendar, 2 Dec 2026, "Webcast Audio")'
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
+  note: 'R5: the counterpoint to c258. "We" follows "Our numbers have gone up since this thing happened": he speaks for the companies on stage or for Lumentum; the transcript does not settle which.'
+- id: c260
+  fact: 'What Nvidia''s money at LUMENTUM was for, as announced: research, future capacity and operations, while it builds a new US factory.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-02'
+  source: Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 (sale of Series A preferred stock to NVIDIA; Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1633978/000119312526085412/0001193125-26-085412.txt
+  kind: primary
+  quote: NVIDIA is investing $2 billion in Lumentum to support R&D, future capacity and operations as the company builds out its U.S.-based manufacturing capabilities in a new fab.
+  retrieved: '2026-12-30'
+  saved: research/sources/lumentum-2026-03-02-8k-nvidia-preferred-excerpt.txt
+  counterparty: NVIDIA Corporation
+  counterparty_checked: 2026-12-30 0001045810-26-000101
+  note: LUMENTUM only. The Marvell release has no such line; Murphy's "infusion of capital" (c277) is the nearest.
+- id: c261
+  fact: 'Cavium was paid for partly in cash, partly in Marvell shares: 40 dollars and 2.1757 Marvell shares for each Cavium share.'
+  says: []
+  used_in:
+  - outline
+  value: 2.1757
+  unit: Marvell shares per Cavium share, plus 40.00 USD in cash
+  as_of: '2017-11-20'
+  source: Marvell Technology Group Ltd. and Cavium, Inc., joint release, 20 Nov 2017 (Form 8-K, accession 0001193125-17-347459, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000119312517347459/0001193125-17-347459.txt
+  kind: primary
+  quote: Marvell will pay Cavium shareholders $40.00 in cash and 2.1757 Marvell common shares for each share of Cavium common stock.
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2017-11-20-8k-cavium.txt
+  counterparty: closed 2018-07-06
+  note: The terms as announced; the 10-K for the year to 2 Feb 2019 confirms them as paid. "Partly in shares" is right.
+- id: c262
+  fact: Cavium's owners were expected to hold about 25 percent of the joined company.
+  says: []
+  used_in:
+  - outline
+  value: 25
+  unit: percent
+  as_of: '2017-11-20'
+  source: Marvell Technology Group Ltd. and Cavium, Inc., joint release, 20 Nov 2017 (Form 8-K, accession 0001193125-17-347459, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000119312517347459/0001193125-17-347459.txt
+  kind: primary
+  quote: Cavium shareholders are expected to own approximately 25% of the combined company on a pro forma basis.
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2017-11-20-8k-cavium.txt
+  counterparty: closed 2018-07-06
+  note: 'The SAME measure as Lumentum''s 33 percent (c200): a fair then-and-now, unlike 85 percent of enterprise value (c145). An expectation at signing.'
+- id: c263
+  fact: 'Sales, year to 3 February 2018: 2.41 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2409170000
+  unit: USD
+  as_of: '2018-02-03'
+  source: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
+  kind: primary
+  quote: Net revenue $ 2,865,791 $ 2,409,170 $ 2,300,992
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2019-03-28-10k-excerpt.txt
+  note: In thousands. This filing restates the year to 28 Jan 2017 as 2,301.0 million; the chart's 2,317.7 (c139) is as first reported. Say so in small print or use 2,301.0 for all.
+- id: c264
+  fact: 'Sales, year to 2 February 2019: 2.87 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2865791000
+  unit: USD
+  as_of: '2019-02-02'
+  source: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
+  kind: primary
+  quote: Net revenue $ 2,865,791 $ 2,409,170 $ 2,300,992
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2019-03-28-10k-excerpt.txt
+  note: In thousands. Holds about seven months of Cavium (closed 6 Jul 2018, c148).
+- id: c265
+  fact: 'Sales, year to 1 February 2020: 2.70 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2699161000
+  unit: USD
+  as_of: '2020-02-01'
+  source: Marvell Technology, Inc., Form 10-K filed 2022-03-10, accession 0001835632-22-000016 (XBRL us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, year to 2020-02-01)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563222000016/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_MRVL.csv
+- id: c266
+  fact: 'Sales, year to 30 January 2021: 2.97 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2968900000
+  unit: USD
+  as_of: '2021-01-30'
+  source: Marvell Technology, Inc., Form 10-K filed 2023-03-09, accession 0001835632-23-000013 (XBRL us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, year to 2021-01-30)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563223000013/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_MRVL.csv
+- id: c267
+  fact: 'Sales, year to 29 January 2022: 4.46 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 4462400000
+  unit: USD
+  as_of: '2022-01-29'
+  source: Marvell Technology, Inc., Form 10-K filed 2024-03-13, accession 0001835632-24-000009 (XBRL us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, year to 2022-01-29)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563224000009/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_MRVL.csv
+- id: c268
+  fact: 'Sales, year to 28 January 2023: 5.92 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 5919600000
+  unit: USD
+  as_of: '2023-01-28'
+  source: Marvell Technology, Inc., Form 10-K filed 2025-03-12, accession 0001835632-25-000057 (XBRL us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, year to 2023-01-28)
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563225000057/
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/data/edgar_MRVL.csv
+- id: c269
+  fact: 'Sales, year to 31 January 2015: 3.64 billion dollars, two years before his first.'
+  says: []
+  used_in:
+  - outline
+  value: 3637206000
+  unit: USD
+  as_of: '2015-01-31'
+  source: Marvell Technology Group Ltd., Form 10-K for the year to 28 Jan 2017 (fiscal 2017), filed 28 Mar 2017, accession 0001628280-17-002968
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000162828017002968/mrvl-1282017x10k.htm
+  kind: primary
+  quote: Net revenue $ 2,317,674 $ 2,649,216 $ 3,637,206
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2017-03-28-10k-excerpt.txt
+  note: In thousands.
+- id: c270
+  fact: OUR SUM. Sales fell 36 percent in the two years to January 2017.
+  says:
+  - More than a third of its sales had gone
+  used_in:
+  - script
+  value: 36.3
+  unit: percent
+  as_of: '2017-01-28'
+  kind: own
+  calc: (1 - c139 / c269) * 100
+  tolerance: 0.05
+  note: 1 less 2,317.7 over 3,637.2. Both from the one filing, on the same basis.
+- id: c271
+  fact: OUR SUM. The profit of the year to January 2026 came to 99.6 percent of the five years of losses before it.
+  says:
+  - almost as much as it had lost
+  used_in:
+  - script
+  value: 99.6
+  unit: percent
+  as_of: '2026-01-31'
+  kind: own
+  calc: c164 / c256 * 100
+  tolerance: 0.05
+  note: '2,670.1 over 2,680.2 million. NEVER without c165: a one-off sale made much of the profit.'
+- id: c272
+  fact: 'GLOSS (PL94), networking: the parts that join computers into one system.'
+  says:
+  - the gear that links computers together
+  used_in:
+  - script
+  as_of: '2026-12-30'
+  source: US National Institute of Standards and Technology (NIST), Computer Security Resource Center glossary, "network"
+  url: https://csrc.nist.gov/glossary/term/network
+  kind: primary
+  quote: A system implemented with a collection of interconnected components. Such components may include routers, hubs, cabling
+  retrieved: '2026-12-30'
+  saved: research/sources/nist-glossary-network-excerpt.txt
+  note: 'Nvidia''s own list (c23) says what the products are: switches, network adapters, cable solutions.'
+- id: c273
+  fact: 'He WAS asked. CNBC, the morning of the deal: why do you choose to make an investment along with every one of these announcements?'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-31'
+  url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+  source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
+  quote: i'm curious as to why you choose to make an ... investment. along with every one of these announcements.
+  recording_check: 'NOT YET HEARD: about 9:22 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1320/end/1390 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  note: The interviewer is addressed as David in the captions; name him only after hearing it. This row ENDS the line "neither company has said why".
+- id: c274
+  fact: 'Huang''s answer: every one of these is an expansion of our ecosystem.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-31'
+  url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+  source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
+  speaker: Jensen Huang
+  quote: every one of these announcements, as you see, is an expansion of our ecosystem.
+  recording_check: 'NOT YET HEARD: about 9:23 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1380/end/1450 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  note: 'Then, on Marvell: "our partnership is to expand the nvidia ai ecosystem in the data center as it pertains to semi-custom asics" (chips made to one customer''s needs).'
+- id: c275
+  fact: 'Huang on Marvell itself: the partnership connects customers'' own chips to Nvidia''s system.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-31'
+  url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+  source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
+  speaker: Jensen Huang
+  quote: our partnership is to expand the nvidia ai ecosystem in the data center as it pertains to semi-custom asics.
+  recording_check: 'NOT YET HEARD: about 9:23 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1380/end/1450 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+- id: c276
+  fact: 'HUANG ANSWERS THE TITLE, asked if that is why he wanted 2 billion dollars of the stock: we want a stake in that future.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-31'
+  url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+  source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
+  speaker: Jensen Huang
+  quote: this investment is really a fantastic investment for us. ... we want to be an investor in them. we want to have a stake in that future.
+  recording_check: 'NOT YET HEARD: about 9:24 to 9:25 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1440/end/1530 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  note: 'THE strongest evidence for "Why?". The question before it: "that''s why you wanted to own $2 billion worth of stock". He also says "we''re also smart investors" and "we''ve expanded the tam for both of us" (TAM = the size of the market). It is his public account, by a man with an interest; it need not be the whole reason.'
+- id: c277
+  fact: 'Murphy, same interview: what the money does for Marvell. An infusion of capital.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-31'
+  url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+  source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
+  speaker: Matt Murphy
+  quote: this just helps turbocharge our growth and our opportunity and gives us an infusion of capital that actually allows us to go do that.
+  recording_check: 'NOT YET HEARD: about 9:26 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1560/end/1600 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+- id: c278
+  fact: 'Huang joking that morning: "marvell is a marvelous investment".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-31'
+  url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
+  source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
+  speaker: Jensen Huang
+  quote: marvell is a marvelous investment. you know, i've been dying to say that.
+  recording_check: 'NOT YET HEARD: about 9:24 EDT in the broadcast. Hear it at https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street/start/1440/end/1500 or in CNBC''s own clip, "Nvidia''s Jensen Huang on $2 billion Marvell investment", cnbc.com, 31 Mar 2026'
+  note: Sherwood News printed the same words on 31 Mar or 1 Apr 2026, so the caption is right.
+- id: c279
+  fact: 'Murphy DID give a reason for Google''s right to shares: it "further aligns common interest".'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-08-27'
+  source: Marvell Technology, Inc., Q2 fiscal 2027 earnings call, 27 Aug 2026, transcript as printed by Yahoo Finance (a third party's transcript)
+  url: https://finance.yahoo.com/markets/stocks/articles/marvell-mrvl-q2-2027-earnings-132154654.html
+  kind: secondary
+  speaker: Matt Murphy
+  quote: The warrant structure reflects the scale and long-term potential of the relationship and further aligns common interest as our work together expands
+  recording_check: 'NOT YET HEARD: Q2 fiscal 2027 earnings call, 27 Aug 2026, prepared remarks. The webcast is on Marvell''s IR calendar: https://investor.marvell.com/news-events/ir-calendar/detail/20260827-q2-2027-marvell-technology-inc-earnings-conference-call'
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-08-27-q2-earnings-call-transcript-excerpt.txt
+  counterparty: Google LLC (Alphabet Inc.)
+  counterparty_checked: 2026-12-30 0001652044-26-000084
+  note: ENDS the line "We found no reason given for offering it". No transcript filed by Marvell was found for this call.
+- id: c280
+  fact: 'GLOSS (PL94), data centre: tens of thousands of computers working as one.'
+  says:
+  - the huge halls of computers behind the internet and AI
+  used_in:
+  - script
+  as_of: '2019-03-11'
+  source: NVIDIA Corporation and Mellanox Technologies, joint release, 11 Mar 2019 (NVIDIA Form 8-K, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
+  kind: primary
+  quote: giant compute engines with tens of thousands of compute nodes
+  retrieved: '2026-12-30'
+  saved: research/sources/nvidia-2019-03-11-release-datacenter-excerpt.txt
+  counterparty: 'not a deal: this row only explains what data centres are, reviewed by source-researcher, 2026-12-30'
+  note: 'Said in 2019 of data centres "in the future". Marvell''s own list of what goes into them: c281.'
+- id: c281
+  fact: 'GLOSS (PL94), data centre, Marvell''s own list: AI systems, servers, storage, and the links between them.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-03-11'
+  source: Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835632-26-000011
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm
+  kind: primary
+  quote: Cloud and on-premise AI servers•Cloud and on-premise general-purpose servers•Cloud and on-premise storage area networks
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-03-11-10k.txt
+- id: c282
+  fact: 'GLOSS (PL94), GPU: Nvidia''s chip that does the many calculations AI needs at once.'
+  says:
+  - the AI chips Nvidia sells
+  used_in:
+  - script
+  as_of: '2026-02-25'
+  source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
+  kind: primary
+  quote: Its parallel processing capabilities, supported by tens of thousands of computing cores, are essential for deep learning algorithms.
+  retrieved: '2026-12-30'
+  saved: research/sources/nvidia-2026-02-25-10k-gpu-excerpt.txt
+- id: c283
+  fact: Nvidia's Lumentum shares vote on the deal too, on Lumentum's side.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-15'
+  source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
+  url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
+  kind: primary
+  quote: holders of Lumentum Series A Preferred Stock are entitled to vote together with holders of Lumentum Common Stock as a single class on an as-converted basis
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2026-12-22-424b3-lumentum-votes-excerpt.txt
+  stale_after: '2027-02-09'
+  counterparty: Lumentum Holdings Inc.
+  counterparty_checked: 2026-12-30 0001104659-26-140110
+  note: With c42 this carries "a vote on both sides".
+- id: c284
+  fact: 'What Inphi makes: electro-optics, the links that carry data between and inside data centres.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2020-10-29'
+  source: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
+  kind: primary
+  quote: Inphi’s high-speed electro-optics portfolio provides the connectivity fabric for cloud data centers
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2020-10-29-release-inphi-optics-excerpt.txt
+  counterparty: 'not a deal: what the company makes, reviewed by source-researcher, 2026-12-30'
+  note: 'Say: "Inphi, whose parts help carry data as light between computers".'
+- id: c285
+  fact: 'Sales, year to 30 January 2016: 2.65 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2649216000
+  unit: USD
+  as_of: '2016-01-30'
+  source: Marvell Technology Group Ltd., Form 10-K for the year to 28 Jan 2017 (fiscal 2017), filed 28 Mar 2017, accession 0001628280-17-002968
+  url: https://www.sec.gov/Archives/edgar/data/1058057/000162828017002968/mrvl-1282017x10k.htm
+  kind: primary
+  retrieved: '2026-12-30'
+  saved: research/sources/marvell-2017-03-28-10k-excerpt.txt
+  quote: Net revenue $ 2,317,674 $ 2,649,216 $ 3,637,206
+  note: In thousands. For the cards of p11 ("$2.65B") and p23 ("$2.6B"); round both the same way.

@@ -1,0 +1,10 @@
+SOURCE: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1): what Inphi makes
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Inphi’s high-speed electro-optics portfolio provides the connectivity fabric for cloud data centers and wired and wireless carrier networks, just as Marvell’s copper physical layer portfolio does for enterprise and future in-vehicle networks.
+[...]
+This trend drives hyper-connectivity within the data center, putting electro-optical interconnects at the heart of the cloud architecture.
+[...]
+About Inphi Inphi corporation is a leader in high-speed data movement. We move big data fast, throughout the globe, between data centers, and inside data centers.

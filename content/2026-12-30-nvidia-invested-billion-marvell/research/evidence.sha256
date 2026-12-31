@@ -3,6 +3,7 @@ b8286190b33291726de9026879bc81f2e11e9b7364b5ab2c2456c3ee01434852  research/sourc
 3d30917bdaaa0c04b1bde9bbbdf286ba056ba8df3ea3b495b7f175ad6e094aad  research/sources/berkeley-2014-03-kuh-lecture-sutardja-captions-excerpt.txt
 a9a535e8a35f84681a08b916c6481dc841887221d3594662e86f69af8c68ab7a  research/sources/berkeley-2024-09-sutardja-has-died-excerpt.txt
 daf3d47afa11720eae706236248cddc6396a4f23147d917bb0ed475ddac104b6  research/sources/broadcom-2026-04-06-8k-google-tpu.txt
+b80a8b468e2787e5c168a925a9b3cb07736bad5f5d7f1f41266462451a7ccd0b  research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
 02996b9f7a9c5140c0812202f301720434bbefba82384219e28c4d837a15cbd1  research/sources/ieee-spectrum-2010-10-29-sutardja-excerpt.txt
 eb46842a296ddc9fb2a8697fe51f5548990933aadb292753bb8d3ce619861043  research/sources/lumentum-2026-03-02-8k-nvidia-preferred-excerpt.txt
 f3527ccaec233371c494b34068e6bf0aa21211020703ab3aed68407f3c3c207b  research/sources/marvell-2000-06-27-424b4-excerpt.txt
@@ -17,6 +18,7 @@ abb4e4731088963277ee7333c7febf11ad16a504481852886666b1a3223f2c2b  research/sourc
 7bd75fc9b4a2bb2d2b5f9b97f46a544fe813a9ff71cb84c3a5d0e9d5cc8fb791  research/sources/marvell-2017-11-20-8k-cavium.txt
 7a4c368e2322d19e5eadfe026fc91b8e3cb1005225758446b8a421b6759f5ef5  research/sources/marvell-2019-03-28-10k-excerpt.txt
 7a54770fd62ed2966672659d9b6e766bedca1a1b97807d10bc6f3a4a86df13b9  research/sources/marvell-2020-10-29-8k-inphi-excerpt.txt
+3e0979669773b4bff545c657997d301bc4727f62ee2cf99f7b59d8b1f62e964b  research/sources/marvell-2020-10-29-release-inphi-optics-excerpt.txt
 11af7fc76192489c0f1e52305967306d78a590f5ba90c2b96893f5f151ba7940  research/sources/marvell-2024-09-remembering-sutardja-excerpt.txt
 3489b1a24b6b3e6ad19059a8a970b1e266d912a29e69f97ded1661d84978e166  research/sources/marvell-2024-12-02-8k-aws-warrant.txt
 0917f545e103606a0dbfafd9e6f4c157475342330bf5e7f57a3a96f2d3bb1887  research/sources/marvell-2026-03-11-10k.txt
@@ -26,6 +28,7 @@ abb4e4731088963277ee7333c7febf11ad16a504481852886666b1a3223f2c2b  research/sourc
 a03ec599f116d91783678941226cd76aa5d316eb35ac4e1ac63e7aecb1ba3ff5  research/sources/marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 0f14c060d81c8964cee4a2bd46bcb20de8a8e9efe730d3bffdca322917989f5c  research/sources/marvell-2026-06-11-8k-cfo-excerpt.txt
 5f450fdabcf47d2bb98999fe20517b29df974832e922fa032d1a8d77a918c165  research/sources/marvell-2026-08-19-8k-google-warrant.txt
+a520f98e0dc58c0ed1c2a61470bb90d1357fd780416feb66516e798727f96e9f  research/sources/marvell-2026-08-27-q2-earnings-call-transcript-excerpt.txt
 f5218e12f82341b7235e7ace9a6574cde9440d2a122f0bdba6b44f2938d5488b  research/sources/marvell-2026-09-25-8k-dividend.txt
 2445efc07a5828d91db61e03c0ef998f3ff07e896d799a5bd7a72e900a98cf89  research/sources/marvell-2026-11-02-8k-lumentum-release-excerpt.txt
 b37826cac7fd06c714cc8b744e182116aac9c1e7a33f1d8392f889220540ea41  research/sources/marvell-2026-12-01-10q.txt
@@ -33,8 +36,12 @@ b37826cac7fd06c714cc8b744e182116aac9c1e7a33f1d8392f889220540ea41  research/sourc
 14a0fe7becd28e477bbeec2c31cc94f4a68a46b7f85a1fbae2125bd86b8aa0a6  research/sources/marvell-2026-12-01-earnings-call-transcript-425.txt
 63c778a81bc1115ea5747f53483e148c320746553b4dec67ada576b929144a6f  research/sources/marvell-2026-12-02-ubs-fireside-transcript-425.txt
 4c28f091f37375ecbece2d94f6716418aac04af0d10a09991cde4a70fe27cad7  research/sources/marvell-2026-12-22-424b3-lumentum-excerpt.txt
+0c2e1f7a3a61e5b43e6277bd8420df9b2aa335e62820329b08f0979d7ac78e26  research/sources/marvell-2026-12-22-424b3-lumentum-votes-excerpt.txt
 8c160cfb4447468ce88672f2d6486aa61b671a184ab439312a1916552155e72f  research/sources/marvell-2026-12-30-ir-calendar-excerpt.txt
+d05687ec4cc86b68d0e2040b5937c5915c4e9b0477e058de15917b1343e90957  research/sources/nist-glossary-network-excerpt.txt
+70e6281008cc701dbce5eab79745ce892fe89605dfa6facd06a965a599288126  research/sources/nvidia-2019-03-11-release-datacenter-excerpt.txt
 ddd21ce506dcba6dbb44f116a54576bd61d00564f42394adc1e28447d30c83dd  research/sources/nvidia-2026-02-25-10k-excerpt.txt
+55eb1087c6195ac3aacc4c4b5723af6867016374dd9b9c3cac5049b5f50365fd  research/sources/nvidia-2026-02-25-10k-gpu-excerpt.txt
 faec8a6326002e8095cbd370758bf3b7b56a270e1fbdb7b0cdee31e64b8ac81d  research/sources/nvidia-2026-03-31-press-release-marvell.txt
 15036e7a83d49fdf6f97b7c803546d65ea8cc4d0e354af9c6b16fda8eca058f3  research/sources/nvidia-2026-05-20-10q-excerpt.txt
 4f42a2f5cd8bf125b14b29c84995c852aead09f54f6c762ef0f5b90b93fb64ef  research/sources/sec-2008-05-08-lr20559-marvell-dai.txt
