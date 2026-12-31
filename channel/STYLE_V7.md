@@ -25,7 +25,7 @@ Your checklist: `channel/STYLE_V7_CHECKLISTS.md`. Examples: `python3 scripts/sty
 | v7.10 | A chapter's first sentence picks up the last one's thought ("A rocket that can fly that often still needs something to carry.") | voice/lines.json | ours |
 | v7.11 | The payoff asks the hook's question again and answers it payer by payer, says what is our reading, then what is still to come. The close says where the figures come from, "not investment advice", and asks the viewer one question | voice/lines.json p57 to p61 | ours |
 
-## Pictures (`visuals/SCENES.yaml`, `visuals/shots.json`, the built pages)
+## Pictures (the film folder's SCENES.yaml and shots.json, and the built pages)
 | Line | What v7 does | Measured from | Rests on |
 |---|---|---|---|
 | v7.20 | 267 pictures: 15.4 a minute, 4.3 a paragraph | SCENES.yaml | Albert, 28 Dec 19:52: yes to at least 3 a paragraph; the count is ours |
