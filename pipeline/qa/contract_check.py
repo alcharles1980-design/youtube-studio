@@ -560,7 +560,7 @@ def pictures_accepted(v, nm):
     import his_word
     word = versions.round_check(v, 'pictures')['word']
     day = datetime.date.fromisoformat(word[0])
-    if his_word.not_before(v, day, word[1], his_word.changed_at(v)): return his_word.quote((day, word[1])), ''
+    if his_word.not_before(v, day, word[1], his_word.changed_at(v), his_word.rounds_rows(v, 'pictures')): return his_word.quote((day, word[1])), ''
     return '', (f'{nm} is not a current pass, and Albert\'s yes on the pictures rounds box ({word[0]}) is older than the last change under visuals/ (or that change cannot be dated). '
                 'review.py refuses another round after his yes, so only a new word of his closes this: ask whether the pictures are fine as they are now, and record it on that box (scripts/approve.py ask / record)')
 
@@ -999,7 +999,7 @@ def script_accepted(v):
     v = pathlib.Path(v).resolve()
     try:
         d = engine.gate_decision(v, '4')
-        if d.get('accepted'): return True, f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
+        if d.get('accepted') and not d.get('blocked'): return True, f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
     except Exception: pass
     out = []; check_cold_viewer(v, lambda l, m: out.append((l, m)), 'render')
     bad = [m for l, m in out if l == 'FAIL']
@@ -1110,7 +1110,7 @@ def check_scene_events(v, add):
     what = f'{missing} of {total} pictures of visuals/SCENES.yaml have no "event" field' if missing else f'the scene file could not be judged ({info})'
     if word: add('WARN', f'NOTE SCENE-UNMEASURED: event pictures not measured ({what}); dropped for this film by {his_word.quote(word)}'); return
     add('FAIL', f'SCENE-UNMEASURED: {SCENE_EVENTS_UNMEASURED}: {what}. Write "event: none" or "event: {{name, words}}" on each (pipeline/qa/scene_events.py), '
-                'or get his yes on a box naming SCENE-UNMEASURED')
+                'or add the box "**Albert** drops SCENE-UNMEASURED for this film" and record his word on it')
 
 
 def check_frame_variety(v, add):
@@ -1342,10 +1342,15 @@ def check_reviewed(v, add, stage):
 
 
 def _accepted_after(v, key, nm):
-    """True when the rounds box carries Albert's recorded yes (round_check 'accepted', at or past the limit) dated on or after the review file's date (YYYY-MM-DD prefix)."""
+    """True when Albert's recorded yes on the rounds box decided THIS review kind (round_check 'decided': a kind at its limit when he said it; the cold review and the viewer
+    test share one box), the kind is at or past the limit, and the yes is not older than the review file: a later day, or the same day with a time in the ledger row's source
+    that is not before the file's commit. A script edited after his yes is not judged here (the fact review guards the new text)."""
     info = versions.round_check(v, versions.KEY_KIND[key])
-    word = info.get('word') or ('', '')
-    return bool(info.get('ok') and info.get('accepted') and info['rounds'] >= info['limit'] and nm[:10] and word[0] >= nm[:10])
+    word = info.get('word')
+    if not (info.get('ok') and info.get('accepted') and info.get('decided') and info['rounds'] >= info['limit'] and nm[:10] and word): return False
+    if word[0] != nm[:10]: return word[0] > nm[:10]
+    import his_word
+    return his_word.not_before(v, datetime.date.fromisoformat(word[0]), word[1], his_word.changed_at(v, [f'audits/{nm}']), his_word.rounds_rows(v, versions.KEY_KIND[key]))
 
 
 def check_cold_viewer(v, add, stage):
@@ -1362,8 +1367,8 @@ def check_cold_viewer(v, add, stage):
         elif r['verdict'] is not True:
             # 19 Dec 2026 (SpaceX, viewer round 8): past the round limit, Albert's recorded yes on the rounds box accepts the work as it stands
             # (versions.round_check 'accepted', the same answer engine.gate_decision gives); before this, the voice guard refused what he accepted.
-            info = versions.round_check(v, versions.KEY_KIND[key])
-            if info['rounds'] >= info['limit'] and info.get('ok') and info.get('accepted'):
+            if _accepted_after(v, key, nm):
+                info = versions.round_check(v, versions.KEY_KIND[key])
                 add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands after {info['rounds']} rounds (his recorded word on the rounds box)")
             else: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
         else:

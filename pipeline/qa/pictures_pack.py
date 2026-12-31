@@ -240,6 +240,11 @@ def r19_into_map(video, out, real=None):
         except Exception as e:
             why = f'could not run: {type(e).__name__}: {str(e)[:100]}'
             lines.append(f'{label} NOTE ({scene_plan.advisory_text(None, why)})' if note else f'{label} NOT RUN ({why})'); continue
+        if mod == 'shot_kind':      # his recorded yes on the shot_kind box, read from the REAL folder, as contract_check and precheck read it
+            found_n = len(f); f, his = shot_kind.accepted(real, f)
+            if his:
+                lines.append(f'{label} NOTE ({his})')
+                if not f and found_n: continue
         if note:
             must, rest = shot_kind.split(f)      # P28 blocks, said first; only the rest advises
             if must:

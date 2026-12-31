@@ -168,3 +168,4 @@ date,area,event,real,findings,source,sha
 2026-12-30,review-learning,review,1,finding-1,docs/reviews/coach_dec30_review1.md,90e315feda03e666e26b3fccf46327be5aeaded91fd4c441f4cc20ad013c50d9
 2026-12-30,review-learning,review,0,,docs/reviews/coach_dec30_review2.md,26a413ec41a1e9ec00bf05cc944ed4611fc6ea36caf09ed169a8bd01c9032949
 2026-12-30,share-page,review,0,,docs/reviews/download_page_review2.md,cd7a8e21e8ffeab8632937aeeaba7f280cb428cfc908a1287be5c3622cdfdf03
+2026-12-31,review-gates,review,5,finding-1;finding-2;finding-3;finding-4;finding-5,docs/reviews/his_word_review1.md,326c0bdc69fb128d399d5ef5174176e81b5b3d985d4080261af92d46daf77375

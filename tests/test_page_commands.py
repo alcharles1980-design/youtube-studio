@@ -64,7 +64,7 @@ try:
         return r.returncode == 0 and re.search(r'\{[^}]*\b' + sub + r'\b[^}]*\}', r.stdout) is not None and '--commit' in r.stdout
 
     def topic(c):      # no video of that name: the form is read (no usage error) and the tool names the missing folder; nothing is written
-        argv = shlex.split(c.replace('content/<folder>', 'content/none-such').replace('topic|opening', 'topic').replace('<D Mon YYYY he sent it>', '24 Dec 2026').replace('<D Mon YYYY HH:MM>', '24 Dec 2026 10:00'))[1:]
+        argv = shlex.split(c.replace('content/<folder>', 'content/none-such').replace('topic|opening', 'topic').replace('<D Mon YYYY he sent it>', '24 Dec 2026'))[1:]
         r = run(argv); return r.returncode != 0 and 'none-such' in r.stdout + r.stderr and 'usage' not in (r.stdout + r.stderr).lower()
 
     RUNNERS = [('python3 scripts/approve.py topic-message ', topic), ('python3 scripts/approve.py record-topic ', topic), ('python3 scripts/approve.py proceed-angle ', topic), ('python3 scripts/approve.py raise ', raise_ask), ('python3 scripts/fix_rounds.py redesign ', redesign),

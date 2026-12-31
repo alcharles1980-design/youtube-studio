@@ -32,11 +32,12 @@ his word reaches a status page:
       (Albert, 23 Dec 2026 21:30 and 23:21 ET: his topic message is his yes to the topic box and to the opening approval.) Takes no words, date or box text:
       all come from that record. It can tick those two boxes only, and refuses without the record, with any box above still open (or [~] without its stated reason it does not apply; no [~] in 4b), (opening) without a
       saved PASS of the fresh opening review, on a held video, or once he has been asked or has said no. Every other box of his needs `record`.
-  python3 scripts/approve.py proceed-angle content/<folder> --sent "30 Dec 2026 21:00"
-      (Albert, 30 Dec 2026 22:03 ET) an angle-and-title ask he has not answered within 60 minutes: the top-ranked angle proceeds. --sent is when the ask was sent (ET; its
-      day must be the box's "(asked <date>)"). Ticks the topic box ONLY, with his standing rule's own words, and the ledger row names the rule and the sent time. Refuses
-      without his topic message on record (the topic itself must be his), before 60 minutes, once any answer of his is on the box, and on a held video. It never covers
-      upload, publish, spend past a cap or any other box. A later answer of his is recorded with `record` (or record --no) as always, and wins.
+  python3 scripts/approve.py proceed-angle content/<folder>
+      (Albert, 30 Dec 2026 22:03 ET) an angle-and-title ask he has not answered within 60 minutes: the top-ranked angle proceeds. It takes no time: the sent time is the
+      `asked_at` line `ask --ask <id>` wrote on the open ask in ops/asks.yaml, or that line's commit time if later (commit it when you send; a repeated ask restarts the hour).
+      Ticks the topic box ONLY, with his standing rule's own words, and the ledger row names the rule, the ask and the sent time. Refuses without his topic message on
+      record (the topic itself must be his), without such an ask or with it uncommitted, before 60 minutes, once any answer of his is on the box, and on a held video. It never
+      covers upload, publish, spend past a cap or any other box. A later answer of his is recorded with `record` (or record --no) as always, and wins.
   python3 scripts/approve.py check [content/<folder> ...]
       FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
       ledger has a row whose words are no longer on the page or in the file its source column names. A row edited after the fact is caught by the repo-wide
@@ -55,7 +56,7 @@ his word reaches a status page:
   python3 scripts/approve.py --help
 
 Dates are Albert's day (scripts/clock.py). The words are his: never reword them; our own label for the box is marked as ours in the ledger."""
-import datetime, hashlib, os, pathlib, re, sys
+import datetime, hashlib, os, pathlib, re, subprocess, sys
 DEFER = re.compile(r"^\W*(no|nope|not yet|not now|not sure|wait|later|hold on|hold|pending|maybe|undecided|no thanks|don't|do not|stop)\b[\s\S]{0,40}$", re.I)   # a short answer that starts with a refusal or a deferral ("not yet, wait") is not a yes either
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -258,8 +259,8 @@ def mark_asked(e, ask_id):
     out = []; inside = False
     for ln in e.ASKS.read_text().split('\n'):
         if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
-        if inside and re.match(r'  asked:', ln): continue
-        if inside and re.match(r'  status:', ln): out.append(f'  asked: "{clock.today().isoformat()}"')
+        if inside and re.match(r'  asked(_at)?:', ln): continue
+        if inside and re.match(r'  status:', ln): out += [f'  asked: "{clock.today().isoformat()}"', f'  asked_at: "{clock.today().isoformat()} {clock.now():%H:%M} ET"']
         out.append(ln)
     e.ASKS.write_text('\n'.join(out))
 
@@ -275,14 +276,17 @@ def ask(a):
     n = hits[0]; b = re.match(r'(\s*- \[)( |x|X|~)(\] )(.*)$', lines[n])
     if not (e.ALBERT.search(b.group(4)) or e.is_decision_box(folder, b.group(4))): die('that box is not one of Albert\'s (no **Albert** in it, and it does not say Albert decides): an agent does that work; nothing to ask.')
     if e.albert_word(b.group(4)): die('that box already carries his word.')
+    topic = b.group(4).startswith(TOPIC_BOXES['topic'][1])
+    if topic and not opt.get('ask') and any(x['status'] == 'open' and x.get('asked_at') and x.get('video') == folder.name and x.get('covers') and x['covers'] in b.group(4) for x in e.load_asks()):
+        die('an open ask already times this box: give --ask <id>, so the hour restarts with this question. Nothing was changed.')
     if opt.get('ask'): ask_problem(e, opt['ask'], folder, b.group(4)); mark_asked(e, opt['ask'])
     text = re.sub(r'\s*\(asked[^)]*\)', '', b.group(4)).rstrip()
     lines[n] = f'{b.group(1)}{b.group(2)}{b.group(3)}{text} (asked {clock.day_text()})'
     (folder / 'status.md').write_text('\n'.join(lines))
     hour = ''
-    if b.group(4).startswith(TOPIC_BOXES['topic'][1]) and topic_record(folder)[0]:      # his rule of 30 Dec 2026: told in the message, and the sent time printed for proceed-angle
+    if topic and opt.get('ask') and topic_record(folder)[0]:      # his rule of 30 Dec 2026: told in the message
         hour = '\nNo reply within an hour: I go ahead with this title and angle and build the script; a later answer of yours wins.'
-        print(f'sent time for proceed-angle, if unanswered after 60 minutes: --sent "{clock.day_text()} {clock.now():%H:%M}"')
+        print('Commit ops/asks.yaml now: the hour counts from it. Unanswered after 60 minutes: python3 scripts/approve.py proceed-angle content/' + folder.name)
     print(f'marked "(asked {clock.day_text()})" on {folder.name}/status.md line {n + 1}.\n\nSend Albert exactly this:\n---\n{folder.name[11:]}: {re.sub(r"[`*]", "", text)[:90]}\n\n{q}\n\nReply with your own words; I write them down exactly.{hour}\n---')
     return 0
 
@@ -605,15 +609,22 @@ ANGLE_WORDS = ("As for video angles, I need you to research the best angles in t
                "was smart. So you need to proceed. If I do not respond in a timely manner, such as an hour, to your request, and continue and build out the script.")
 
 
+def line_committed(path, ask_id, key):
+    """-> when the commit that holds this ask's `key` line was made (aware, ET); None when it is not committed or git cannot say."""
+    inside = False
+    for n, ln in enumerate(path.read_text().split('\n'), 1):
+        if ln.startswith('- id:'): inside = ln.split(':', 1)[1].strip().strip('"') == ask_id
+        if inside and ln.startswith(f'  {key}:'):
+            r = subprocess.run(['git', '-C', str(path.parent), 'blame', '--porcelain', '-L', f'{n},{n}', '--', path.name], capture_output=True, text=True, timeout=60)
+            at = re.search(r'^committer-time (\d+)$', r.stdout, re.M)
+            if r.returncode or not at or r.stdout.startswith('0' * 40): return None
+            return datetime.datetime.fromtimestamp(int(at.group(1)), clock.TZ)
+    return None
+
+
 def proceed_angle(a):
-    opt, pos = parse(a, ('--sent',))
-    if len(pos) != 1 or not opt.get('sent'): die('usage: approve.py proceed-angle content/<folder> --sent "D Mon YYYY HH:MM" (ET, when the angle-and-title question was sent)')
-    m = re.match(r'^(\d{1,2} ' + MON + r' \d{4}) (\d{1,2}):(\d{2})(?: ET)?$', opt['sent'].strip())
-    day = day_of(m.group(1)) if m else None
-    if day is None or int(m.group(3)) > 23 or int(m.group(4)) > 59: die(f'--sent {opt["sent"]!r} is not "D Mon YYYY HH:MM" (ET); nothing was changed.')
-    sent = datetime.datetime(day.year, day.month, day.day, int(m.group(3)), int(m.group(4)), tzinfo=clock.TZ)
-    waited = clock.now() - sent
-    if waited < ANGLE_WAIT: die(f'the question was sent {max(0, int(waited.total_seconds() // 60))} minutes ago: his rule gives him an hour. Nothing was changed.')
+    opt, pos = parse(a, ())      # no time is taken from the caller
+    if len(pos) != 1: die('usage: approve.py proceed-angle content/<folder>')
     e = eng(); folder = folder_of(pos[0]); page = folder / 'status.md'; want = TOPIC_BOXES['topic'][1]
     try: held = e.moves(e.snapshot())[folder.name]
     except (Exception, SystemExit) as err: die(f'the engine cannot say whether {folder.name} is held ({type(err).__name__}: {err}); nothing was changed.')
@@ -625,14 +636,24 @@ def proceed_angle(a):
     n, b = hits[0]; rest = b.group(4)[len(want):].strip()
     asked = re.fullmatch(r'\(asked (\d{1,2} ' + MON + r' \d{4})\)', rest)
     if not asked or b.group(2) != ' ': die('the topic box must be open with one "(asked <date>)" and nothing else: not asked yet, already answered or edited. Only approve.py record can answer it.')
-    if day_of(asked.group(1)) != day: die(f'the box says it was asked {asked.group(1)}, --sent says {m.group(1)}; nothing was changed.')
+    timed = [x for x in e.load_asks() if x['status'] == 'open' and x.get('video') == folder.name and x.get('asked_at') and x.get('covers') and x['covers'] in b.group(4)]
+    if len(timed) != 1: die(f'{len(timed)} open asks in ops/asks.yaml time this box (there must be one: approve.py raise, then ask --ask <id>); nothing was changed.')
+    stamp = re.fullmatch(r'(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}) ET', timed[0]['asked_at'])
+    try: sent = datetime.datetime.combine(datetime.date.fromisoformat(stamp.group(1)), datetime.time(int(stamp.group(2)), int(stamp.group(3))), clock.TZ)
+    except (AttributeError, ValueError): die(f'the asked_at of ask {timed[0]["id"]} is not "YYYY-MM-DD HH:MM ET"; nothing was changed.')
+    if day_of(asked.group(1)) != sent.date(): die(f'the box says it was asked {asked.group(1)}, ask {timed[0]["id"]} says {timed[0]["asked_at"]}: ask again with --ask; nothing was changed.')
+    committed = line_committed(e.ASKS, timed[0]['id'], 'asked_at')
+    if committed is None: die('the ask is not committed (git commit ops/asks.yaml when you send it): the hour cannot be shown to have passed; nothing was changed.')
+    sent = max(sent, committed)
+    waited = clock.now() - sent
+    if waited < ANGLE_WAIT: die(f'the question was sent {max(0, int(waited.total_seconds() // 60))} minutes ago: his rule gives him an hour. Nothing was changed.')
     said = [r for r in ledger_rows() if r['video'] == folder.name and r['box'].startswith(re.sub(r'[`*]', '', want)[:40]) and r['yn'] != 'topic']
     if said: die(f'an answer of his on this box is already in memory/APPROVALS.md ("{said[-1]["words"][:60]}"); nothing was changed.')
-    sent_text = f'{clock.day_text(day)} {sent.hour:02d}:{sent.minute:02d} ET'
+    sent_text = f'{clock.day_text(sent.date())} {sent.hour:02d}:{sent.minute:02d} ET'
     form = f'**Albert ({ANGLE_DATE}):** "{ANGLE_WORDS}"'
     lines[n] = f'{b.group(1)}x{b.group(3)}{want} {rest} {form} (his standing rule, not an answer to this question: asked {sent_text}, no reply in 60 minutes, the top-ranked angle and title proceed)'
     if not e.albert_word(lines[n]): die('the line would not be read back as his word; nothing was changed.')
-    ledger_add(ANGLE_DATE, folder.name, re.sub(r'[`*]', '', want)[:90], ANGLE_WORDS, f'{ANGLE_SOURCE}{ANGLE_SAID}; angle and title asked {sent_text}, unanswered after 60 minutes', again=True)
+    ledger_add(ANGLE_DATE, folder.name, re.sub(r'[`*]', '', want)[:90], ANGLE_WORDS, f'{ANGLE_SOURCE}{ANGLE_SAID}; angle and title asked {sent_text} (ops/asks.yaml {timed[0]["id"]}), unanswered after 60 minutes', again=True)
     put(page, '\n'.join(lines))
     print(f'recorded on {folder.name}/status.md line {n + 1}: the topic box is ticked under his standing rule of {ANGLE_SAID} (asked {sent_text}, unanswered). Angle and title only.')
     return 0
