@@ -512,6 +512,17 @@ def topic_record(folder):
     return dict(date=d, words=words, source=source), None
 
 
+# what his yes on the opening accepts, beside the latest opening review: the words, the hook page and the hook's voice lines
+OPENING = ('script.md', 'visuals/hook_page.py', 'voice/lines.json', 'voice/hook_sentences.json', 'voice/hook_joined_lines.json')
+
+
+def opening_yes(e, folder, report):
+    """True when his yes on the opening's rounds box covers the opening as it is now (his_word.yes_for, the one rule)."""
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import his_word
+    paths = OPENING + ((str(report),) if report.is_file() else ())
+    return bool(his_word.yes_for(folder, e.decision_text(folder, '4b'), paths))
+
+
 def topic_problem(e, folder, which):
     """None when `record-topic --box which` may tick that box now (held videos aside: record_topic asks the engine), else (kind, why).
     kind: 'work' = agents still have something to finish; 'ask' = this message cannot stand for this box."""
@@ -543,10 +554,10 @@ def topic_problem(e, folder, which):
         if which == 'opening':
             for s in ('4', '4b'):
                 if e.gate_decision(folder, s)['blocked']: return 'work', f'the review rounds of section {s} are over the limit and wait for his decision'
-            if not e.gate_decision(folder, '4b')['accepted']:
-                rows = e.kind_rows(folder, 'opening')
-                last = rows[-1] if rows else {}
-                rep = ROOT / (last.get('report') or 'no-report')
+            rows = e.kind_rows(folder, 'opening')
+            last = rows[-1] if rows else {}
+            rep = ROOT / (last.get('report') or 'no-report')
+            if not (e.gate_decision(folder, '4b')['accepted'] and opening_yes(e, folder, rep)):
                 if (last.get('verdict') or '').upper() != 'PASS' or not rep.is_file() or hashlib.sha256(rep.read_bytes()).hexdigest() != last.get('report_sha256'):
                     return 'work', 'the latest fresh opening review is not a saved PASS (evals/gate_log.csv and its report: review.py launch opening, then save)'
     except (OSError, UnicodeError, ValueError, KeyError) as err:
