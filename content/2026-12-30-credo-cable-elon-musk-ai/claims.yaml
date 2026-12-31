@@ -1,6 +1,6 @@
 # Claims ledger, video 38: Credo (2026-12-30-credo-cable-elon-musk-ai; source-researcher). Built 30 Dec 2026. Format: content/_template/claims.yaml.
 # Title A "The 7-Meter Cable Behind Elon Musk's AI"; title B "One Buyer, Half of Credo's Quarter: Is It Elon Musk's AI?". Told through Bill Brennan (chief executive since December 2013; the IPO prospectus counts him among its founders, c260).
-# Says applied from script draft 11 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13, 18, 23 and 25.
+# Says applied from script draft 11 on 31 Dec 2026; rows with used_in: [outline] are cards or spare. "fact" is plain words, not script wording. Lines sent back: handoff 06, 08, 10, 13, 18, 23, 25 and 27 (every card, audited).
 # Quotes are exact; "..." joins places in one source, never one spoken sentence. Table rows read across.
 #
 # WHAT THE xAI ANGLE RESTS ON (read this first)
@@ -698,13 +698,14 @@ claims:
   value: 479003000
   unit: USD
   as_of: '2026-08-01'
-  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
-  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  source: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q1/5dc6309a-2351-473d-a121-a726e57c924f.pdf
   kind: primary
-  quote: Revenue $ 540,189 $ 479,003 $ 268,027
-  retrieved: '2026-12-30'
-  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  quote: Revenue $ 479,003 $ 223,074
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2026-09-02-10q-q1fy27-sales.txt
   stale_after: '2027-03-01'
+  note: 'SOURCE CORRECTED 31 Dec 2026: was the 8-K of 1 Dec 2026, same figure. Now the 10-Q, the document the card on script line 45 names.'
 - id: c41
   fact: 'Quarter to 2 May 2026: 437.0 million dollars.'
   says: []
@@ -727,12 +728,13 @@ claims:
   value: 407012000
   unit: USD
   as_of: '2026-01-31'
-  source: Credo, fourth-quarter and fiscal 2026 results, 1 Jun 2026 (Form 8-K, accession 0001628280-26-039474, Exhibit 99.1)
-  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026039474/credoq42026ex-991.htm
+  source: Credo, Form 10-Q for the quarter to 31 Jan 2026, filed 3 Mar 2026, accession 0001628280-26-014017 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2026/q3/6e1f5af2-9b9e-4e88-98ad-0bd39bb5610e.pdf
   kind: primary
-  quote: Revenue $ 437,003 $ 407,012 $ 170,025 $ 1,335,116 $ 436,775
-  retrieved: '2026-12-30'
-  saved: research/sources/credo-2026-06-01-results-q4fy26-excerpt.txt
+  quote: Revenue 407,012 135,002 898,113 266,750
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2026-03-03-10q-q3fy26-sales.txt
+  note: 'SOURCE CORRECTED 31 Dec 2026: was the 8-K of 1 Jun 2026, same figure. Now the 10-Q, the document the card on script line 45 names.'
 - id: c43
   fact: 'Quarter to 2 August 2025: 223.1 million dollars.'
   says: []
@@ -741,12 +743,13 @@ claims:
   value: 223074000
   unit: USD
   as_of: '2025-08-02'
-  source: Credo, first-quarter fiscal 2026 results, 3 Sep 2025 (Form 8-K, accession 0001807794-25-000018, Exhibit 99.1)
-  url: https://www.sec.gov/Archives/edgar/data/1807794/000180779425000018/credoq12026ex-991.htm
+  source: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q1/5dc6309a-2351-473d-a121-a726e57c924f.pdf
   kind: primary
-  quote: Total revenue 223,074 170,025 59,714
-  retrieved: '2026-12-30'
-  saved: research/sources/credo-2025-09-03-results-q1fy26-excerpt.txt
+  quote: Revenue $ 479,003 $ 223,074
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2026-09-02-10q-q1fy27-sales.txt
+  note: 'SOURCE CORRECTED 31 Dec 2026: was the 8-K of 3 Sep 2025, same figure. Now the 10-Q of 2 Sep 2026, year-ago column, the same filing that gives the 35 percent (c30).'
 - id: c44
   fact: 'Fiscal 2026 (to 2 May 2026): 1.335 billion dollars; the year before 436.8 million.'
   says:
@@ -2176,6 +2179,7 @@ claims:
   quote: ZF optical transceivers; optical components including SiPho PICs and DSPs; OmniConnect AI memory and chip-to-chip interconnect; and retimers for Ethernet and PCIe
   retrieved: '2026-12-30'
   saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  note: 'The same words are in the release of 12 October 2026 (saved with c146), which the card on script line 61 names. Read 31 Dec 2026.'
 - id: c140
   fact: 'The light business: more than 600 million dollars expected in fiscal 2027.'
   says:
@@ -2387,14 +2391,14 @@ claims:
   value: 4100000
   unit: shares
   as_of: '2026-05-02'
-  source: Credo Technology Group Holding Ltd, Form 10-Q for the quarter to 31 Oct 2026, filed 2 Dec 2026, accession 0001628280-26-076748
-  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076748/crdo-20261031.htm
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2026/q4/a4179788-9dac-4cf3-9082-3e17792eb967.pdf
   kind: primary
-  quote: A total of 4.1 million Customer Warrant shares were fully vested and exercised as of May 2, 2026.
-  retrieved: '2026-12-30'
-  saved: research/sources/credo-2026-12-02-10q-q2fy27-excerpt.txt
+  quote: The shares issuable vest in tranches over the contract term based on the amount of global payments by Holder and its affiliates to the Company ... A total of 4.1 million Customer Warrant shares were vested as of May 3, 2025. As of May 2, 2026, the Holder has exercised all Customer Warrant shares
+  retrieved: '2026-12-31'
+  saved: research/sources/credo-2026-06-15-10k-fy26-warrant.txt
   counterparty: closed 2026-05-02
-  note: So Amazon earned the whole warrant. Whether it kept the shares is not stated.
+  note: 'So Amazon earned the whole warrant. Whether it kept the shares is not stated. SOURCE CORRECTED 31 Dec 2026: was the 10-Q of 2 Dec 2026, which says the same. This 10-K passage alone carries the whole Amazon card on script line 52 (a right to buy shares, earned by buying, all used by May 2026), and the card names this 10-K.'
 - id: c154
   fact: 'The plan: 5 billion dollars a year by the end of fiscal 2031.'
   says: []
@@ -3789,13 +3793,16 @@ claims:
   used_in:
   - outline
   as_of: '2024-04-27'
-  source: 'SEC EDGAR company facts (XBRL) for Credo, our pull of 30 Dec 2026: Net income, 10-K filed 2026-06-15, accession 0001628280-26-043303, tag us-gaap:NetIncomeLoss'
-  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303 (consolidated statement of operations)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
   kind: primary
   retrieved: '2026-12-30'
-  saved: research/data/edgar_CRDO.csv
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
   value: -28369000
   unit: USD
+  quote: Net income (loss) $ 472,279 $ 52,183 $ (28,369)
+  xbrl: us-gaap:NetIncomeLoss,2024-04-27
+  note: 'SOURCE CORRECTED 31 Dec 2026: the label opened with our EDGAR pull and hid the filing, and the card on script line 38 then named an 8-K. The document is the 10-K of 15 June 2026. The 8-K of 1 June 2026 does not show this year. The pull agrees (the xbrl line).'
 - id: c250
   fact: 'Quarter to 2 November 2024: today''s Customer A (called B there) was 14% of sales.'
   says: []

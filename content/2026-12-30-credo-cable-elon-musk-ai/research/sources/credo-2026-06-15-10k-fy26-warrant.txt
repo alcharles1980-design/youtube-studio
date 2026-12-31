@@ -1,0 +1,11 @@
+SOURCE: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303 (the company's own copy, investor site)
+URL: https://s205.q4cdn.com/511065572/files/doc_financials/2026/q4/a4179788-9dac-4cf3-9082-3e17792eb967.pdf
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+During fiscal year 2022, the Company issued a warrant to Amazon.com NV Investment Holdings LLC (Holder) to purchase an aggregate of up
+to 4.1 million of our ordinary shares at an exercise price of $10.74 per share (the Customer Warrant). The exercise period of the Customer Warrant
+is through the seventh anniversary of the issue date. The shares issuable vest in tranches over the contract term based on the amount of global
+payments by Holder and its affiliates to the Company, up to $201.0 million in aggregate payments. A total of 4.1 million Customer Warrant shares
+were vested as of May 3, 2025. As of May 2, 2026, the Holder has exercised all Customer Warrant shares, resulting in a net issuance of 3.8 million
+shares after 0.3 million shares withheld for exercise price.

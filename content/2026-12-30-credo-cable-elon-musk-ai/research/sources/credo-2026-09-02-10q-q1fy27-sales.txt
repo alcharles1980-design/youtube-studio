@@ -1,0 +1,10 @@
+SOURCE: Credo, Form 10-Q for the quarter to 1 Aug 2026, filed 2 Sep 2026, accession 0001628280-26-060111 (the company's own copy, investor site)
+URL: https://s205.q4cdn.com/511065572/files/doc_financials/2027/q1/5dc6309a-2351-473d-a121-a726e57c924f.pdf
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the passages the ledger rests on; [...] marks a gap; table columns closed up to single spaces)
+
+Condensed Consolidated Statements of Operations
+(unaudited, in thousands, except per share amounts)
+Three Months Ended
+August 1, 2026 August 2, 2025
+Revenue $ 479,003 $ 223,074
