@@ -222,7 +222,7 @@ Rules: 379. Left out on purpose: 11. Could not place: 8.
 - **PL170** A video branch committed its background images ... [no check] -> PL:PL170 +1
 - **PL180** Albert, after SpaceX v3 and v4: 4 ... [near_copy] -> PL:PL180 +1
 - **PL181** A picture in a different file can ... [scene_similarity] -> PL:PL181 +1
-- **PL182** Pictures came in the same framing and ... [shot_kind] -> PL:PL182 +1
+- **PL182** Pictures came in the same framing and ... [his_word] -> PL:PL182 +1
 - **PL200** The machine restarted four times in one ... [stepstate] -> PL:PL200 +1
 - **PL202** The pictures pack deleted its work folder ... [stepstate] -> PL:PL202 +1
 - **PL204** The chunk key hashed one picture file ... [test_chunks_key] -> PL:PL204 +1
