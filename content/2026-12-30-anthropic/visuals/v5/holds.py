@@ -13,7 +13,7 @@ for b in meta['beats']:
     p = pics[b['id']]
     if not (p.get('graphic') or p['text']['type'] in ('figure', 'sum')): continue
     # a figure on a plain card is on screen from the card's own start, not from the picture's; a graphic fills the picture
-    start = b['t0'] if p.get('graphic') else min(o['t0'] for o in b['add'] if o['k'] in ('tag', 'qcard', 'panel'))
+    start = min(o['t0'] for o in b['add'] if o['k'].startswith('g')) if p.get('graphic') else min(o['t0'] for o in b['add'] if o['k'] in ('tag', 'qcard', 'panel'))
     rows.append((round(start, 3), round(b['t0'] + b['dur'], 3), p['text']['words']))
 f = video / 'visuals/hook_page.py'
 new, n = re.subn(r'(?ms)^NUMBER_HOLDS = \[.*?\]$', lambda _: 'NUMBER_HOLDS = [' + ''.join(f'\n    {r!r},' for r in rows) + ('\n' if rows else '') + ']', f.read_text())

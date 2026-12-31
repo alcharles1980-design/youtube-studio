@@ -61,19 +61,34 @@ scenes:
     text:
       type: date
       words: July to September 2026
-      arrives_on: September 2026
+      arrives_on: three months
       place: bottom left
-      at_about_s: 6.79
+      at_about_s: 5.67
       number_style: L
-    layout: photo
+    layout: chart
     rows:
     - c48
     credit: ILLUSTRATION
+    graphic:
+      title: THREE MONTHS OF 2026
+      points:
+      - when: July
+        what: ''
+        claim: c48
+        'on': in
+      - when: August
+        what: ''
+        claim: c48
+        'on': in
+      - when: September
+        what: ''
+        claim: c48
+        'on': in
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/an_p00_04.jpg
     from_words: That's sales, not
@@ -96,7 +111,7 @@ scenes:
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
 - paragraph: 0
   scene: h00b
-  headline: More than three years together
+  headline: One quarter beat three years
   spoken: and it's more than it sold in 2023, 2024 and 2025 put together.
   t0: 9.27
   dur: 4.81
@@ -107,10 +122,11 @@ scenes:
     seconds: 2.22
     text:
       type: key phrase
-      words: More than it sold
+      words: Against 2023 to 2025
       arrives_on: more than
       place: bottom left
       at_about_s: 9.98
+      number_style: O
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -309,7 +325,7 @@ scenes:
   t0: 28.51
   dur: 8.89
   pictures:
-  - file: visuals/backgrounds/an_p03_02.jpg
+  - file: visuals/backgrounds/dr_p03_months.jpg
     from_words: In the first nine
     words: In the first nine months of 2026, by our sum,
     seconds: 3.7
@@ -320,17 +336,29 @@ scenes:
       place: bottom left
       at_about_s: 29.63
       number_style: L
-    layout: photo
+    layout: chart
     rows:
     - c71
     credit: ILLUSTRATION
+    graphic:
+      title: NINE MONTHS OF 2026
+      points:
+      - when: January
+        what: ''
+        claim: c71
+        'on': first
+      - when: September
+        what: ''
+        claim: c71
+        'on': nine
+        state: 'on'
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: photo
-      tone: cool
-  - file: visuals/backgrounds/an_p03_03.jpg
+      kind: chart
+      tone: warm
+  - file: visuals/backgrounds/dr_p03_till.jpg
     from_words: most of its computer
     words: most of its computer bill did not go on serving the customers who pay.
     seconds: 5.19
@@ -353,7 +381,7 @@ scenes:
         shown: 26%
         label: at most, on serving paying customers
         claim: c255
-        'on': serving
+        'on': most
         colour: yellow
     shot:
       framing: medium
@@ -387,7 +415,7 @@ scenes:
       angle: ground
       kind: illustration
       tone: warm
-  - file: visuals/backgrounds/an_p04_04.jpg
+  - file: visuals/backgrounds/an_p03_02.jpg
     from_words: has sold shares
     words: has sold shares of his own three times.
     seconds: 2.96
@@ -397,7 +425,7 @@ scenes:
       arrives_on: sold shares
       place: lower band, full width
       at_about_s: 39.93
-      number_style: T
+      number_style: L
     layout: chart
     rows:
     - c227
@@ -416,7 +444,7 @@ scenes:
         claim: c265
         'on': of his own
       - when: November 2026
-        what: Sold in the listing
+        what: Sold when shares went public
         claim: c112
         'on': three times
         state: 'on'
@@ -440,7 +468,7 @@ scenes:
     seconds: 1.85
     text:
       type: key phrase
-      words: Dario Amodei's warning
+      words: 'The danger: buying too many'
       arrives_on: could sink him
       place: bottom left
       at_about_s: 43.5
@@ -464,7 +492,7 @@ scenes:
       arrives_on: Dwarkesh Podcast
       place: bottom left
       at_about_s: 45.4
-      number_style: L
+      number_style: O
     layout: photo
     rows:
     - c28
@@ -503,24 +531,22 @@ scenes:
       angle: aerial
       kind: photo
       tone: cool
-  - file: visuals/archive/nasa_gsfc_e002027.jpg
+  - file: visuals/backgrounds/an_p04_04.jpg
     from_words: meaning the computers
     words: meaning the computers that run AI,
     seconds: 2.22
     text:
-      type: label
+      type: key phrase
       words: 'Compute: the computers that run AI'
-      arrives_on: meaning the computers
+      arrives_on: compute
       place: bottom left
-      at_about_s: 51.09
-      small: 'Shown: NASA''s Discover supercomputer, 2010'
+      at_about_s: 51.9
     layout: photo
     rows:
     - c28
-    credit: 'Photo: NASA, May 2010'
-    archive_wanted: an aisle of a NASA supercomputer
+    credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: photo
@@ -553,7 +579,7 @@ scenes:
         value: 800
         shown: $800bn
         claim: c28
-        'on': sales came
+        'on': and sales
         colour: cyan
     shot:
       framing: medium
@@ -564,7 +590,7 @@ scenes:
   source_line: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
 - paragraph: 4
   scene: h04c
-  headline: No hedge on earth, he said
+  headline: Dario Amodei's warning
   spoken: There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
   t0: 56.27
   dur: 8.51
@@ -575,7 +601,7 @@ scenes:
     seconds: 3.7
     text:
       type: quote
-      words: '"There''s no force on earth, there''s no hedge on earth"'
+      words: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
       arrives_on: no force on earth
       place: right third
       at_about_s: 56.8
@@ -600,14 +626,14 @@ scenes:
     seconds: 4.81
     text:
       type: quote
-      words: '"that could stop me from going bankrupt if I buy that much compute"'
+      words: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
       arrives_on: going bankrupt
       place: right third
       at_about_s: 61.75
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
-      note: On that supposed case
+      note: 'Supposed case. Hedge: protection if a bet goes wrong'
       design: side
     layout: photo
     rows:
@@ -622,22 +648,21 @@ scenes:
   source_line: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
 - paragraph: 5
   scene: h05
-  headline: But still buying
-  spoken: That was why he wouldn't buy that much. But in the same interview he said, "We're buying a lot. We're buying a hell of a lot."
+  headline: Why he wouldn't buy that much
+  spoken: That was why he wouldn't buy that much.
   t0: 64.78
-  dur: 9.63
+  dur: 2.96
   pictures:
   - file: visuals/backgrounds/an_p05_01.jpg
     from_words: That was why he
-    words: That was why he wouldn't buy that much. But in the same interview he said,
-    seconds: 5.56
+    words: That was why he wouldn't buy that much.
+    seconds: 2.96
     text:
-      type: label
-      words: 'February 2026: why he would not buy that much'
+      type: key phrase
+      words: The risk of going bankrupt
       arrives_on: wouldn't buy
       place: top right
-      at_about_s: 66.03
-      number_style: O
+      at_about_s: 66.06
     layout: photo
     rows:
     - c28
@@ -648,16 +673,24 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
+  source_line: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
+- paragraph: 5
+  scene: h05b
+  headline: But still buying
+  spoken: But in the same interview he said, "We're buying a lot. We're buying a hell of a lot."
+  t0: 67.74
+  dur: 6.67
+  pictures:
   - file: visuals/backgrounds/an_p05_03.jpg
-    from_words: '"We''re buying a lot.'
-    words: '"We''re buying a lot. We''re buying a hell of a lot."'
-    seconds: 4.07
+    from_words: but in the same
+    words: But in the same interview he said, "We're buying a lot. We're buying a hell of a lot."
+    seconds: 6.67
     text:
       type: quote
       words: '"We''re buying a lot. We''re buying a hell of a lot."'
-      arrives_on: hell of a lot
+      arrives_on: buying
       place: right third
-      at_about_s: 73.23
+      at_about_s: 71.03
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast

@@ -76,18 +76,18 @@ images:
     w: 1920
     h: 1088
     setting: two sealed envelopes
-  an_p03_02:
+  dr_p03_months:
     p: 3
-    note: a long aisle between tall black computer cabinets with blue and green lights, cold light, wide view.
+    note: a drawn wall planner of twelve month cards, the first nine filled in warm colour.
     w: 1920
     h: 1088
-    setting: server hall aisle
-  an_p03_03:
+    setting: drawn wall planner
+  dr_p03_till:
     p: 3
-    note: soft-focus rows of small blue and amber lights on computer cabinets in a dark room.
+    note: drawn out of focus lamps over a shop counter.
     w: 1920
     h: 1088
-    setting: cabinets soft focus
+    setting: drawn lamps over a counter
   an_p03_04:
     p: 3
     note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
@@ -100,12 +100,12 @@ images:
     portrait: true
     hard: true
     hard_why: painted likeness, must match the other portraits
-  an_p04_04:
+  an_p03_02:
     p: 3
-    note: very close view of an open computer server tray pulled out of a rack, four large processor lids of perfectly blank smooth silver metal in a row with copper heat pipes and gold contacts, blue light.
+    note: a long aisle between tall black computer cabinets with blue and green lights, cold light, wide view.
     w: 1920
     h: 1088
-    setting: open server tray
+    setting: server hall aisle
   an_p04_01:
     p: 4
     note: a small podcast studio at night, two empty chairs facing each other across a wooden table, two microphones each on a short round desk stand in the middle of the table, nothing above them, one
@@ -126,6 +126,12 @@ images:
     w: 1920
     h: 1088
     setting: immense data hall from a gantry
+  an_p04_04:
+    p: 4
+    note: very close view of an open computer server tray pulled out of a rack, four large processor lids of perfectly blank smooth silver metal in a row with copper heat pipes and gold contacts, blue light.
+    w: 1920
+    h: 1088
+    setting: open server tray
   an_p04_05:
     p: 4
     note: an old brass balance scale, one pan hanging much lower than the other, against a plain dark blue wall.

@@ -226,8 +226,8 @@ const GL=col=>`0 0 38px ${col}66, 0 10px 34px rgba(0,0,0,.6)`;
 function gtitle(o,x,y,w,a){return o.title?`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:center;font:800 ${o.tsize||46}px Inter;letter-spacing:6px;text-transform:uppercase;color:#fff;opacity:${E(a/0.3)};text-shadow:0 0 18px #000,0 3px 12px #000">${o.title}</div>`:''}
 const SH='0 0 24px rgba(0,0,0,.85),0 4px 14px #000';
 /* the empty frame (28 Dec, build-up): drawn from the first frame, dim, dashed, softly pulsing, with a question mark where a value will stand: never a missing number */
-const GH=a=>E(a/0.15)*(0.82+0.18*Math.sin(a*3.2));
-const hole=(x,y,w,h,op,q,r)=>op>0.01?`<div data-hole="1" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;box-sizing:border-box;border:5px dashed rgba(255,255,255,.55);border-radius:${r!=null?r:16}px;background:rgba(3,6,16,.42);opacity:${op};display:flex;align-items:center;justify-content:center">${q?`<span class="a" style="font-size:${q}px;line-height:1.1;color:rgba(255,255,255,.6)">?</span>`:''}</div>`:'';
+const GH=a=>0;      // 31 Dec 2026 (opening review 3): no empty frame and no "?" before a figure lands: a part arrives complete
+const hole=()=>'';
 O.gchart=(o,a)=>{const [x,y,w,h]=o.box,n=o.items.length,vals=o.items.map(i=>i[1]),hi=o.max||Math.max(0,...vals),lo=Math.min(0,...vals),slot=w/n,bw=Math.min(440,slot*0.64),V=Math.min(o.vsize||150,...o.items.map(i=>slot/String(i[2]).length*1.9)),T=o.title?76:0,lab=84,top=T+V*1.22,H=h-top-lab-(lo<0?V*1.22+4:0),unit=H/Math.max(hi-lo,o.max&&lo>=0?o.max:hi-lo),base=y+top+Math.max(hi,0)*unit;
   let g=gtitle(o,x,y,w,a);o.items.forEach((it,i)=>{const p=E((a-(it[4]!=null?it[4]:0.15+i*0.18))/0.55),col=c(it[3]||'cyan'),hh=Math.abs(it[1])*unit*p,cx=x+slot*(i+0.5),up=it[1]>=0;
     const eh=Math.max(70,0.6*(up?base-(y+top):y+h-lab-base));g+=hole(cx-bw/2,up?base-eh:base,bw,eh,GH(a)*(1-E((a-(it[4]!=null?it[4]:0.15+i*0.18))/0.25)),p>0?0:Math.min(130,eh*0.7));
@@ -269,12 +269,12 @@ O.gshare=(o,a)=>{const [x,y,w,h]=o.box,T=o.title?80:0,R=Math.min(370,(h-T)/2-8),
 /* two shares side by side: items [[share, shown, label, colour, delay]] */
 O.grings=(o,a)=>{const [x,y,w,h]=o.box,n=o.items.length,slot=w/n,T=o.title?80:0,R=Math.min(290,(h-T-100)/2),cy=y+T+R+4,len=2*Math.PI*R*0.79;let g=gtitle(o,x,y,w,a);
   o.items.forEach((it,i)=>{const cx=x+slot*(i+0.5),col=c(it[3]),q=E((a-it[4]+0.2)/0.3),f=it[0]*IO((a-it[4])/1.0);
-    if(q<1)g+=`<svg data-hole="1" class="abs" width="1920" height="1080" style="opacity:${GH(a)*(1-q)}"><circle cx="${cx}" cy="${cy}" r="${R*0.79}" fill="rgba(3,6,16,.45)" stroke="rgba(255,255,255,.3)" stroke-width="${R*0.4}"/></svg><div class="a" style="position:absolute;left:${cx-R}px;width:${2*R}px;text-align:center;top:${cy-80}px;font-size:130px;color:rgba(255,255,255,.6);opacity:${q>0?0:GH(a)}">${q>0?'':'?'}</div>`;
+    if(q<1)g+=`<svg data-hole="1" class="abs" width="1920" height="1080" style="opacity:${GH(a)*(1-q)}"><circle cx="${cx}" cy="${cy}" r="${R*0.79}" fill="rgba(3,6,16,.45)" stroke="rgba(255,255,255,.3)" stroke-width="${R*0.4}"/></svg><div class="a" style="position:absolute;left:${cx-R}px;width:${2*R}px;text-align:center;top:${cy-80}px;font-size:130px;color:rgba(255,255,255,.6);opacity:0"></div>`;
     g+=`<svg class="abs" width="1920" height="1080" style="opacity:${q}"><circle cx="${cx}" cy="${cy}" r="${R*0.79}" fill="rgba(3,6,16,.45)" stroke="rgba(255,255,255,.3)" stroke-width="${R*0.4}"/><circle cx="${cx}" cy="${cy}" r="${R*0.79}" fill="none" stroke="${col}" stroke-width="${R*0.4}" stroke-dasharray="${f*len} ${len}" transform="rotate(-90 ${cx} ${cy})"/></svg><div class="a" style="position:absolute;left:${cx-R}px;width:${2*R}px;text-align:center;top:${cy-80}px;font-size:130px;color:${col};opacity:${q};text-shadow:${SH}">${it[1]}</div><div style="position:absolute;left:${cx-slot/2}px;width:${slot}px;text-align:center;top:${cy+R+22}px;font:800 58px Inter;color:#fff;opacity:${q+(1-q)*0.55*GH(a)};text-shadow:${SH}">${it[2]}</div>`});return g};
 /* Who has paid: one graphic that gains a payer each chapter; items [[name, when, colour, state, delay]], state lit | new | empty */
 O.gwho=(o,a)=>{const [x,y,w,h]=o.box,n=o.items.length,gap=24,cw=(w-gap*(n-1))/n,T=o.title?100:0,ch=Math.min(660,h-T),top=y+T+(h-T-ch)/2;let g=gtitle(o,x,y,w,a);
   o.items.forEach((it,i)=>{const isNew=it[3]==='new',col=c(it[2]||'cyan'),lx=x+i*(cw+gap),q=isNew?E((a-(it[4]!=null?it[4]:0.3))/0.4):it[3]==='lit'?E((a-0.05-i*0.05)/0.3):0;
-    if(q<1){const p=E(a/0.3)*(1-q);g+=`<div style="position:absolute;left:${lx}px;top:${top}px;width:${cw}px;height:${ch}px;border-radius:28px;border:5px dashed rgba(255,255,255,.6);background:rgba(3,6,16,.45);opacity:${p};text-align:center;box-sizing:border-box"><div class="a" style="font-size:200px;color:rgba(255,255,255,.55);margin-top:${ch/2-140}px">${q>0?'':'?'}</div></div>`}
+    if(q<1){const p=E(a/0.3)*(1-q);g+=`<div style="position:absolute;left:${lx}px;top:${top}px;width:${cw}px;height:${ch}px;border-radius:28px;border:5px dashed rgba(255,255,255,.6);background:rgba(3,6,16,.45);opacity:${p};text-align:center;box-sizing:border-box"><div class="a" style="font-size:200px;color:rgba(255,255,255,.55);margin-top:${ch/2-140}px"></div></div>`}
     if(q>0)g+=`<div style="position:absolute;left:${lx}px;top:${top+(1-q)*40}px;width:${cw}px;height:${ch}px;border-radius:28px;background:linear-gradient(180deg,${col}${isNew?'66':'30'},rgba(8,14,34,.94) 75%);border:${isNew?9:4}px solid ${col};opacity:${q};box-shadow:${isNew?GL(col):'0 14px 40px rgba(0,0,0,.55)'};text-align:center;box-sizing:border-box;overflow:hidden">${it[5]?`<img src="${it[5]}" style="position:absolute;left:0;bottom:0;width:100%;height:${ch*0.36}px;object-fit:cover;border-top:4px solid ${col}">${it[6]?`<div style="position:absolute;left:0;right:0;bottom:0;font:600 19px Inter;letter-spacing:1px;color:#fff;background:rgba(4,8,18,.75);padding:4px 0">${it[6]}</div>`:''}`:''}<div class="a" style="font-size:${ch*(it[5]?0.18:0.21)}px;line-height:1.15;color:${col};margin-top:6px">${i+1}</div><div class="a" data-fit="1" style="font-size:${o.vsize||54}px;line-height:1.1;color:#fff;margin:4px 6px 0">${it[0]}</div><div style="font:800 30px Inter;color:#dbe8ff;margin:10px 6px 0;line-height:1.22">${it[1]||''}</div></div>`});return g};
 /* numbered list; items [[n, words, delay]]; mark = a sign shown after every row (an open question) */
 O.glist=(o,a)=>{const [x,y,w,h]=o.box,n=o.items.length,T=o.title?100:0,rh=Math.min(230,(h-T)/n),top=y+T+(h-T-rh*n)/2,lw=Math.min(1600,w),lx=x+(w-lw)/2;let g=gtitle(o,x,y,w,a);
@@ -327,6 +327,8 @@ function paint(i,t){const s=SHOTS[i],d=layer(i);const a=Math.max(0,t-s.t0),dur=(
     gl.style.background=`radial-gradient(ellipse 1500px 800px at 50% 60%,rgba(3,8,22,.34),transparent 75%),linear-gradient(180deg,rgba(4,8,20,.22),rgba(4,8,20,0) 35%,rgba(4,8,20,.3))`;return d}
   d.lastChild.style.transformOrigin=`${s.fx!=null?s.fx:50}% ${s.fy!=null?s.fy:50}%`;d.lastChild.querySelector('img').style.objectPosition=`${s.ox!=null?s.ox:50}% ${s.oy!=null?s.oy:50}%`;
   d.lastChild.style.transform=`translate(${x.toFixed(2)}px,${s.ty||0}px) scale(${((s.z||1)*z).toFixed(4)})`;d.lastChild.style.filter=s.dim?'saturate(.9) brightness(.42)':'saturate(1.1) contrast(1.04)';return d}
+/* an overlay leaves while the next picture comes in, so no bare frame stands between two scenes (31 Dec 2026, opening review 3, finding 12) */
+const CARRY=0.14;
 function render(t){
   let i=0;while(i<SHOTS.length-1&&t>=SHOTS[i+1].t0-1e-6)i++;
   const s=SHOTS[i],stage=document.getElementById('stage'),scr=document.getElementById('scrim'),fx=document.getElementById('fx');
@@ -341,7 +343,7 @@ function render(t){
   kids.push(cur);
   if(stage.children.length!==kids.length||kids.some((k,n)=>stage.children[n]!==k))stage.replaceChildren(...kids);
   scr.style.background='linear-gradient(180deg,rgba(3,6,14,.55) 0%,rgba(3,6,14,0) 24%,rgba(3,6,14,0) 62%,rgba(3,6,14,.5) 100%)';scr.style.opacity=1;
-  let h='';for(const o of ELS){const la=t-o.t0;if(la<0||t>=o.t1)continue;const f=O[o.k];if(!f)continue;const out=C((o.t1-t)/0.3),inn=o.k==='head'||o.k==='chap'?C(la/0.35):C(la/0.22);
+  let h='';for(const o of ELS){const la=t-o.t0;if(la<0||t>=o.t1+CARRY)continue;const f=O[o.k];if(!f)continue;const out=C((o.t1+CARRY-t)/0.15),inn=o.k==='head'||o.k==='chap'?C(la/0.35):C(la/0.22);
     h+=`<div class="abs" style="left:0;top:0;width:1920px;height:1080px;opacity:${Math.min(inn,out).toFixed(3)}">${f(o,la)}</div>`}
   fx.innerHTML=h;fit(fx);
 }

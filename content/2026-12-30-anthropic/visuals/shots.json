@@ -19,7 +19,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "shop window at summer's end"
  },
@@ -95,21 +95,21 @@
   "tone": "cool",
   "setting": "two sealed envelopes"
  },
- "an_p03_02": {
+ "dr_p03_months": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "server hall aisle"
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "drawn wall planner"
  },
- "an_p03_03": {
+ "dr_p03_till": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "cabinets soft focus"
+  "setting": "drawn lamps over a counter"
  },
  "an_p03_04": {
   "framing": "medium",
@@ -119,13 +119,13 @@
   "tone": "warm",
   "setting": "portrait in the data centre aisle"
  },
- "an_p04_04": {
+ "an_p03_02": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "open server tray"
+  "setting": "server hall aisle"
  },
  "an_p04_01": {
   "framing": "wide",
@@ -151,13 +151,13 @@
   "tone": "cool",
   "setting": "immense data hall from a gantry"
  },
- "nasa_gsfc_e002027": {
-  "framing": "medium",
+ "an_p04_04": {
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "NASA supercomputer aisle, dark"
+  "setting": "open server tray"
  },
  "an_p04_05": {
   "framing": "medium",

@@ -144,6 +144,10 @@ def quote_times(sh):
     ix = IDX[sh['p']]
     if t is None or k + len(quote.split()) > len(ix): return []
     return [tm[i][0] if i in tm else t for i in ix[k:k + len(quote.split())]]
+def same_quote(i, j):      # one quotation card held across two pictures of a scene: its words are written on both (31 Dec 2026, opening review 3)
+    if not (0 <= i < len(shots) and 0 <= j < len(shots)): return False
+    a, b = shots[i], shots[j]
+    return bool(a['sc'] is b['sc'] and a['pic']['text'].get('who') and a['pic']['text']['words'] == b['pic']['text']['words'])
 def least(pic):      # P27: a number holds MIN; a picture with no figure may be shorter, so a short sentence does not push the later pictures off their words (opening review 11, findings 1 and 3)
     return MIN if re.search(r'\d', pic['text']['words']) else 2.0
 def runs_on(i):      # one quotation split over two cards: the first need not stand after its last word, the voice goes straight on
@@ -160,6 +164,8 @@ def need(sh):
         # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
         sh['base'] = max(MIN, lead(sh) + build + hold(kind, key) + 0.03)
         return max(sh['base'], min(late + hold(kind, key) + 0.03, sh['room'] + WAIT))
+    i_ = shots.index(sh)
+    if same_quote(i_, i_ + 1) or same_quote(i_ - 1, i_): return max(least(pic), MIN_S.get(f"{sh['sc']['scene']}.{sh['pi']}", 0))      # one card over both pictures: neither waits for the last word (the next picture still does)
     if pic['text'].get('who'):          # a spoken quotation: its picture stays until the last quoted word has been said, and a little longer
         times = quote_times(sh)
         return max(least(pic), times[-1] - sh['t'] + (0.5 if runs_on(shots.index(sh)) else QUOTE_HOLD)) if times else least(pic)
@@ -234,7 +240,7 @@ for _ in range(900):                       # wait for every word, then take back
     if not cut: break
 for i, x in enumerate(shots):              # a quotation stands whole after its last word: the next picture (and any it crowds) starts later
     times = quote_times(x) if x['pic']['text'].get('who') else []
-    if not times or i + 1 >= len(shots) or runs_on(i): continue
+    if not times or i + 1 >= len(shots) or runs_on(i) or same_quote(i, i + 1): continue
     t_, j, moved = times[-1] + QUOTE_AFTER, i + 1, {}
     while j < len(shots) and shots[j]['t'] < t_ - 0.001:        # each crowded picture keeps the length it needs (M: a chart stays whole)
         moved[j] = t_; t_, j = t_ + M[j], j + 1
@@ -429,10 +435,16 @@ for j, i in enumerate(use):
     elif iw / ih < 1.2:                                                         # an upright picture: half the frame, the words on the other half
         side = 'left' if 'right' in pic['text']['place'] or 'left' not in pic['text']['place'] else 'right'
         shot['split'], shot['cw'] = side, 960
+    if same_quote(i - 1, i): shot['tr'] = 'wipe'      # the card stays while the picture behind it changes, soft-edged (a plain dissolve under the dark wash read as no change)
     add = [shot]
+    rf = GRAPH.get('reframe', {}).get(key)      # a second framing of the same picture on a word, soft-edged (no picture is added)
+    if rf:
+        at_ = word_at(s, rf['on'])
+        if at_ is None: sys.exit(f'V5 BUILD FAIL: {key} reframe: "{rf["on"]}" is not said in its paragraph')
+        add.append(dict(shot, t0=round(at_ - T0, 3), tr='wipe', z=rf['z'], fx=rf['fx'], fy=rf['fy']))
     hy = 0
     if s['scene_first'] or j == 0:
-        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.2, 3), t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - 0.02, 3))
+        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3), t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - 0.02, 3))
         if s['chapter'] and kicker(SEC[s['p']]): head['kick'] = esc(kicker(SEC[s['p']]))
         add.append(head)
     has_kick = any(kicker(SEC[x['p']]) for x in shots if x['sc'] is sc and x['chapter'])
@@ -452,7 +464,7 @@ for j, i in enumerate(use):
         if not times: sys.exit(f'V5 BUILD FAIL: {key} shows a quotation whose words are not spoken in its paragraph: {tx["words"]}')
         start = t + min(lead(s), 0.3)
         el = dict(k='say', design=tx.get('design', 'lower'), side='right' if 'right' in tx['place'] else 'left', who=esc(tx['who']), when=esc(tx['when']), where=esc(where_line(tx)), note=esc(tx.get('note', '')),
-                  words=[[esc(w), 0.0 if s['p'] < HOOK_N else round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(quote_parts(tx['words'])[1].split(), times)], quote_start=round(start, 3))
+                  words=[[esc(w), round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(quote_parts(tx['words'])[1].split(), times)], quote_start=round(start, 3))
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
         el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912, w=1700)
@@ -487,7 +499,11 @@ for j, i in enumerate(use):
         e_['t0'] = round(max(t + lead(s), min(e_['t0'], end - 0.02 - a_ - HOLD)), 3)
         WHOLE.append((key, e_['mode'], round(end - e_['t0'] - a_, 2), HOLD))
     if el['k'] == 'panel': hold_panel(el)
-    if not (isfull and not takeaway(sc['headline'], pic)): add.append(el)
+    if same_quote(i - 1, i) and el['k'] == 'say':      # the same card as the picture before: it stays, no second one
+        SAY['t1'] = round(end - 0.02, 3)
+    elif not (isfull and not takeaway(sc['headline'], pic)):
+        add.append(el)
+        if el['k'] == 'say': SAY = el
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
         if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline

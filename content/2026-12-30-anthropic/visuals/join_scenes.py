@@ -30,7 +30,8 @@ def number_styles(scenes):
     for x in (x for sc in scenes for x in sc['pictures']):
         if not any(re.search(r'\d', str(w)) for w in scene_plan.shown_text(x, None)): continue
         g, t = x.get('graphic'), x['text']; d = (g or {}).get('design')
-        if g: fixed = 'G' if 'rings' in g or d == 'share' else 'B' if 'bars' in g or d == 'compare' or len(g.get('terms', [])) > 1 else 'T'
+        if g and 'points' in g: fixed = 'L'      # a figure told as points on a timeline ribbon
+        elif g: fixed = 'G' if 'rings' in g or d == 'share' else 'B' if 'bars' in g or d == 'compare' or len(g.get('terms', [])) > 1 else 'T'
         elif t['type'] == 'quote': fixed = 'T'
         else: fixed = None
         ways = {'date': 'LO', 'figure': 'CT', 'sum': 'CT'}.get(t['type'], 'OT') + 'TOCL'

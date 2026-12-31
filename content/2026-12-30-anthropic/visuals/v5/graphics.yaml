@@ -9,17 +9,26 @@ ops:
 hold_tag: [h04b.0]
 # 31 Dec 2026 (fact review r14, finding 1): a card that says what a photograph is comes with the photograph and leaves with it. The picture's length is not
 # changed (hold_tag would lengthen it and push the voice's words off their pictures)
-with_picture: [h04b.1, h03c.0]
+with_picture: [h03c.0]
 # 31 Dec 2026 (opening v2, pace and reading times): the shortest a picture may stand, in seconds, where its words need longer to be read
 min_s:
+  h04c.0: 3.2      # the picture behind the quote card changes so that neither half stands over 4 s (the opening limit)
+  h03b.0: 2.9      # the nine months: whole for 2.5 s from when the line is drawn
+  h00.2: 2.65      # the three months: whole for 2.5 s from when the calendar is drawn
+  h00b.1: 2.7
   h03c.0: 2.6      # the chief executive's name (the card comes with the picture: full about 2.1 s)
-  h04b.1: 2.8      # "Shown: NASA's Discover supercomputer, 2010"
-  h04c.0: 3.5      # so the second half of the quotation does not stand over 4 s (the opening limit)
+  h04b.2: 2.9      # the two bars: the $800bn one stands 2.5 s and until the word has been said
 # a two-bar comparison read at a glance may stand whole for less than stops.HOLD; its picture still holds 2.5 s or more (P27)
 hold:
   h00b.1: 1.5
-  h04b.2: 1.7
-# the second half of the "hedge" quotation must not stand over 4 s (the opening limit): the longest it may ask for
-max_s:
-  h04c.1: 3.6
+  h00.2: 1.4      # three months, read at a glance
+  h03b.0: 1.2
 # 31 Dec 2026 (fact review r16, finding 3): no door names on an_p02_02: the voice names the three doors only in chapter 1 (scene c1a). The card shows the question alone
+# 31 Dec 2026 (opening review 3, finding 13): the blurred server tray behind the share-sale timeline read as people: darker
+layout:
+  an_p03_02: {bright: 0.45}      # opening review 3, finding 13: the blurred server tray behind the share-sale timeline read as people
+# the longest a picture may ask for
+max_s: {}
+# 31 Dec 2026 (opening review 3): the closing quotation stands 4.6 s on one picture; at "hell" the picture moves in on the crates being lowered
+reframe:
+  h05b.0: {"on": "hell", z: 1.7, fx: 42, fy: 22}

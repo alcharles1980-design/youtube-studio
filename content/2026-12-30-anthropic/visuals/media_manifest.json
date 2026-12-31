@@ -2054,6 +2054,20 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/dr_p03_months.jpg",
+   "sha256": "a101e16993b338a5f7c4908677f18634a8d00d81e8a50c212a036e1c20770d00",
+   "size": 148245,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/dr_p03_months.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/dr_p03_till.jpg",
+   "sha256": "229b012d387c21aa753c8349347a6823f57ba341ec885fdc7a5270234fd5c51f",
+   "size": 123605,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/dr_p03_till.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/depth/an_p00_01.png",
    "sha256": "dff16cf41f74eb589fb85d77f40ed8bc86e805d798b5d31772256a9b673ae3c5",
    "size": 119048,
