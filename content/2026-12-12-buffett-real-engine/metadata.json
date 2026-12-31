@@ -1,15 +1,18 @@
 {
   "title": "How Warren Buffett Turned Insurance Into $176 Billion",
-  "thumbnail_text": "BUFFETT'S SECRET / $176 BILLION",
-  "description": "How did Warren Buffett really get rich? Not luck. Berkshire Hathaway's insurance float: $176 billion of other people's money that it gets to invest, and in good years is even paid to hold.\n\nFrom a $8.6 million insurance deal in Omaha in 1967 to the 2018 study \"Buffett's Alpha\", this is how the float worked, what it bought, and why you can't simply copy it.\n\nChapters\n0:00 $176 billion of other people's money\n0:58 What insurance float is\n4:23 How a dying textile mill got an engine\n9:22 What the money bought\n10:24 What the researchers found\n13:25 Why you can't just copy it\n15:07 The real engine\n15:41 What to watch next\n\nSources\n- Berkshire Hathaway 2025 Annual Report and results; Q3 2026 results (float ~$178.5B at 30 Sep 2026)\n- Berkshire shareholder letters: 1995, 2004, 2008, 2012, 2014, 2016; Greg Abel's 2025 letter\n- GEICO 1995 proxy statement; Berkshire 2010 10-K (BNSF); Financial History no. 125 (Buffett's 1951 GEICO purchase)\n- Frazzini, Kabiller & Pedersen, \"Buffett's Alpha\", Financial Analysts Journal, 2018\n- Business Insurance (May 1999); FreightWaves (Dec 2026); Motley Fool (2019)\nOur own arithmetic: float growth 1967-2025 ≈ 17% a year ($20M to $176B over 58 years).\n\nEducational only. Not investment advice.\nNarrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.\n\n#WarrenBuffett #BerkshireHathaway #Investing",
+  "thumbnail_text": "BUFFETT'S / MONEY MACHINE",
+  "description": "How did Warren Buffett really get rich? A big part of the answer is Berkshire Hathaway's insurance float: other people's money that it gets to invest.\nWhat float is, how he built it up to about $176 billion by the end of 2025, and what the study \"Buffett's Alpha\" found in his record.\n\nIt starts on a Saturday in January 1951, when a 20-year-old student knocks on the locked door of an insurance company, GEICO, to learn how it works. In 1964 an offer an eighth of a dollar too low makes him angry enough to take over a struggling textile company, a decision he later called \"monumentally stupid\". In 1967 that company, Berkshire Hathaway, pays $8.6 million for an Omaha insurer, and for the first time it has money arriving before the bills. \"Float is wonderful - if it doesn't come at a high price,\" Buffett wrote in his 2004 letter. The video follows both halves of that sentence: what the money bought, the years it did cost something, and why an ordinary investor can't simply copy it.\n\nChapters\n0:00 $176 billion of other people's money\n0:58 What insurance float is\n4:23 How a dying textile mill got an engine\n9:22 What the money bought\n10:24 What the researchers found\n13:25 Why you can't just copy it\n15:07 The real engine\n15:41 What to watch next\n\nSources\n- Berkshire Hathaway 2025 annual report and results, with Greg Abel's first shareholder letter (28 February 2026)\n- Berkshire Hathaway results for the third quarter of 2026 (7 November 2026)\n- Berkshire Hathaway press release, 1 December 2026 (Business Wire); ABC News, the same day\n- Warren Buffett's shareholder letters for 1995, 2004, 2008, 2012, 2013, 2014 and 2016\n- Berkshire Hathaway 2010 annual report (Form 10-K), on BNSF; the BNSF announcement of 3 November 2009, as reported by Reuters\n- GEICO proxy statement (DEFM14A), 1995\n- Frazzini, Kabiller and Pedersen, \"Buffett's Alpha\", Financial Analysts Journal 74(4), 2018, and the CFA Institute's summary. The authors work at AQR, an investment firm\n- Financial History magazine no. 125, on Buffett's 1951 GEICO purchase\n- Business Insurance, May 1999, on General Re and Berkshire's float; Business Insurance on Ajit Jain joining in 1986\n- Fortune, 28 February 2015; The Motley Fool, 2019; FreightWaves, December 2026; Carrier Management, March 2026\n\nOur own arithmetic, from those sources: the float grew about 17% a year from 1967 to 2025 (about $20 million to about $176 billion over 58 years).\n\nThe figures are dated: the $176 billion is for 31 December 2025, and the last chapter uses Berkshire's results to 30 September 2026. The $176 billion is Berkshire's insurance float, not Warren Buffett's own wealth.\n\nThe companies named here belong to their owners and are named only to tell the story. None of them has endorsed this video.\n\nEducational only. Not investment advice.\nNarrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.\nThe scenes and the people in them, and Warren Buffett on the thumbnail, are drawings made with AI, not photographs.\n\n#WarrenBuffett #BerkshireHathaway #Investing",
   "tags": [
     "warren buffett",
     "berkshire hathaway",
-    "buffett float",
-    "insurance float",
     "how did warren buffett get rich",
-    "buffett's alpha",
+    "insurance float",
+    "buffett float",
     "berkshire hathaway float",
+    "buffett's alpha",
+    "warren buffet",
+    "warren buffett documentary",
+    "berkshire hathaway history",
     "geico",
     "national indemnity",
     "ajit jain",
@@ -79,9 +82,13 @@
     "chapters": 8,
     "twist_pct": null,
     "ending_type": "whats_next",
-    "title_formula": "How [person] turned [thing] into [$ figure]",
+    "title_formula": "A: How [person] turned [thing] into [$ figure]; B: The Real [thing] Behind [person]'s [thing]",
     "minutes": 16.7,
     "planned_change": "none",
     "why": "filled in on 14 Dec 2026, after the video was final: it was made before structure choices were recorded"
-  }
+  },
+  "chapters_status": "each time is the start of the chapter's first sentence (voice/hook_durs.json 45.2 s plus body_sentences.json), rounded down; looked at on frames of the v6 phone copy either side of each start, 31 Dec 2026",
+  "pinned_comment": "Which mattered more: the stocks he picked, or the money he picked them with?",
+  "ai_disclosure": null,
+  "ai_disclosure_reason": "NOT DECIDED: Albert's (ask yt-ai-question). The rule (channel/POLICY.md, 'AI labels'): disclosure is required when altered or synthetic content looks realistic; drawn or clearly unrealistic content does not need it. This film: ink drawings made with AI, no realistic pictures, no AI clips, no AI music, a synthetic narrator. By that rule it does not need the label. Left open: it draws real people (Greg Abel, Ajit Jain and Warren Buffett as a student among them in the film, Warren Buffett on the thumbnails) in imagined scenes; our suggestion there is Yes, to be safe. contains_synthetic_media is the template's starting value and follows his answer."
 }

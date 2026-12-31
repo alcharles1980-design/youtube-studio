@@ -33,4 +33,15 @@ Chapters v6 (8). Pinned comment in UPLOAD.md.
 ## 5. A/B test log
 | Started | Test | Options | Ended | Result | Watch-time shares |
 |---|---|---|---|---|---|
-| (when public) | title and thumbnail pairs | 1 = title A + thumbnail B; 2 = title B + thumbnail A | | | |
+| (when public) | title and thumbnail pairs | 1 = title A + thumbnail B; 2 = title B + thumbnail A (thumbnails of section 6) | | | |
+
+## 6. The package brought up to date (packager, 31 Dec 2026)
+Where this differs from sections 2 to 4, this section is the current one.
+- **Titles:** A and B unchanged (Albert, 13 Dec 2026). B scores 76, under our aim of 85; it is his choice, so it stays.
+- **Why both thumbnails were remade:** both used the old layout (white ground, the Analyst, logo, boxes, arrow), which `channel/PACKAGING.md` section 2 retired on 30 Dec 2026. The new ones are laid out like SpaceX concept 3: one scene of this film fills the frame, Buffett large, words big, nothing else.
+- **Thumbnail A:** BUFFETT'S / MONEY MACHINE, with title B. The film's engine room (`engine.jpg`) and the drawn Buffett. True to the film: its payoff says "what's left is a machine", and its own card near 13:20 reads "BUILT THE MONEY MACHINE". New words, not yet put to Albert: they drop the dollar figure beside his name (compliance finding 1), which the suggested "BORROWED / $176 BILLION" would have kept.
+- **Thumbnail B:** BUFFETT'S / OTHER PEOPLE'S MONEY, with title A: the same words and drawn scene as 13 Dec, closer in, without the mascot and his dollar-sign eyes (finding 6). True to the film: its first line is "176 billion dollars of other people's money".
+- **The look:** this film's own ink drawings, so they match this film. They are not the realistic painted look of SpaceX: this film has no such pictures, and no recorded words of Albert's cover a painted portrait of Buffett. His to accept or change.
+- **Phone size:** both looked at 320 px wide: words and face read, the bottom right corner is clear of words, no lettering in the drawings beyond a dollar sign on a board in the engine room.
+- **Description:** rewritten to carry all three searches in lines 1-2, the story with two dated quotes from his letters, every source with its date, and a line saying the $176 billion is not his own wealth. **Tags:** 14 (three added: the misspelling "warren buffet", documentary, history).
+- **Cost:** $0, nothing generated. The 13 Dec thumbnails are in git (commit bafa7495).

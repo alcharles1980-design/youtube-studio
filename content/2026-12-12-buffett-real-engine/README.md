@@ -22,7 +22,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `visuals/backgrounds/*.jpg` | the drawn backgrounds ; prompts and the maker in `visuals/background_prompts.py` | a picture is wrong |
 | `thumbnail/make_thumbnail.py`, `make_thumbnail_b.py` | rebuild `thumbnail.png` (A) and `thumbnail-b.png` (B) | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
-| `thumbnail/thumbnail.png`, `thumbnail-b.png` | thumbnail A ("BUFFETT'S SECRET / $176 BILLION") and B (drawn caricature) | rebuilt by the scripts |
+| `thumbnail/thumbnail.png`, `thumbnail-b.png` | thumbnail A ("BUFFETT'S / MONEY MACHINE") and B ("BUFFETT'S / OTHER PEOPLE'S MONEY"), both remade 31 Dec 2026 from the film's drawings (`film_kit.py`); why: packaging.md section 6 | rebuilt by the scripts |
 | `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps, punches and effects | the hook's timing or effects change |
 | `voice/hook_sentences.json`, `body_sentences.json`, `takes_v5.json` | per-part timings (listen-back input); the v5 take picks for lines 091-173 (v6's 8 re-voiced lines are not in it; the mastered audio is on Hugging Face) | rebuilt by the voice step |
 | `drafts/opening_test2_superseded/` | an earlier opening-test timing set (superseded; history only) | never |

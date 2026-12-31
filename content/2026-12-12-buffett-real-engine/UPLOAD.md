@@ -1,21 +1,26 @@
 # Upload package: How Warren Buffett Turned Insurance Into $176 Billion (pilot)
 
-- File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
-- Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
-- Altered or synthetic content label (YouTube Studio): No. The video is a non-realistic cartoon with a synthetic narrator;
-YouTube does not require the label for that (Help article 14328491, re-read 13 Dec 2026). The description says how it is made
-anyway ("Narrated with a synthetic voice and illustrated with AI tools"). The facts for the upload question: "Upload-day extras" below.
-- Category: Education. Audience: not made for kids. Paid promotion: none.
+**Completed 31 Dec 2026. Not cleared for upload:** see "Before it can go up" at the end.
+File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps, 16:44)
+Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py), both remade 31 Dec 2026. The two thumbnails on Hugging Face (final/) are still the old ones of 13 Dec: take these from this folder.
+Category: Education. Audience: not made for kids. Language: English. Paid promotion: none. Visibility on upload: private.
+
+## YouTube's AI question ("altered or synthetic content"): Albert decides
+- **The rule:** YouTube asks for the label when AI content looks realistic; drawings do not need it (channel/POLICY.md, "AI labels").
+- **This film:** ink drawings made with AI, no realistic pictures or clips, no AI music, and a synthetic narrator. By the rule, the label is not required.
+- **What is left open:** the film draws real people (Greg Abel, Ajit Jain and Warren Buffett as a student among them) and the thumbnails draw Warren Buffett, in imagined scenes. Our suggestion is Yes, to be safe; a Yes adds a label to the video. This is the open question `yt-ai-question`. (This page said "No" from 13 Dec 2026; that answer was never his.)
+- **The voice, what we know:** AI-made with the Chatterbox engine, shaped on a 12-second clip made from Kokoro's ready-made voice am_fenrir. Kokoro's maker does not say where that voice came from (channel/RIGHTS.md, row 2). So do not repeat the words "copies no real person" from the generated block below: that is not proven.
 
 ## Title
-A (Albert, 13 Dec 2026): How Warren Buffett Turned Insurance Into $176 Billion
-B (A/B test): The Real Engine Behind Warren Buffett's Fortune
+A: How Warren Buffett Turned Insurance Into $176 Billion (Albert, 13 Dec 2026; title.py 94). Open question `pilot-title-a-float`: the $176 billion is Berkshire's float, not his own money.
+B (for the title test): The Real Engine Behind Warren Buffett's Fortune (Albert, 13 Dec 2026; title.py 76, under our aim of 85: kept because it is his choice)
 
 ## Description (copy everything between the lines)
 ---
-How did Warren Buffett really get rich? Not luck. Berkshire Hathaway's insurance float: $176 billion of other people's money that it gets to invest, and in good years is even paid to hold.
+How did Warren Buffett really get rich? A big part of the answer is Berkshire Hathaway's insurance float: other people's money that it gets to invest.
+What float is, how he built it up to about $176 billion by the end of 2025, and what the study "Buffett's Alpha" found in his record.
 
-From a $8.6 million insurance deal in Omaha in 1967 to the 2018 study "Buffett's Alpha", this is how the float worked, what it bought, and why you can't simply copy it.
+It starts on a Saturday in January 1951, when a 20-year-old student knocks on the locked door of an insurance company, GEICO, to learn how it works. In 1964 an offer an eighth of a dollar too low makes him angry enough to take over a struggling textile company, a decision he later called "monumentally stupid". In 1967 that company, Berkshire Hathaway, pays $8.6 million for an Omaha insurer, and for the first time it has money arriving before the bills. "Float is wonderful - if it doesn't come at a high price," Buffett wrote in his 2004 letter. The video follows both halves of that sentence: what the money bought, the years it did cost something, and why an ordinary investor can't simply copy it.
 
 Chapters
 0:00 $176 billion of other people's money
@@ -28,42 +33,47 @@ Chapters
 15:41 What to watch next
 
 Sources
-- Berkshire Hathaway 2025 Annual Report and results; Q3 2026 results (float ~$178.5B at 30 Sep 2026)
-- Berkshire shareholder letters: 1995, 2004, 2008, 2012, 2014, 2016; Greg Abel's 2025 letter
-- GEICO 1995 proxy statement; Berkshire 2010 10-K (BNSF); Financial History no. 125 (Buffett's 1951 GEICO purchase)
-- Frazzini, Kabiller & Pedersen, "Buffett's Alpha", Financial Analysts Journal, 2018
-- Business Insurance (May 1999); FreightWaves (Dec 2026); Motley Fool (2019)
-Our own arithmetic: float growth 1967-2025 ≈ 17% a year ($20M to $176B over 58 years).
+- Berkshire Hathaway 2025 annual report and results, with Greg Abel's first shareholder letter (28 February 2026)
+- Berkshire Hathaway results for the third quarter of 2026 (7 November 2026)
+- Berkshire Hathaway press release, 1 December 2026 (Business Wire); ABC News, the same day
+- Warren Buffett's shareholder letters for 1995, 2004, 2008, 2012, 2013, 2014 and 2016
+- Berkshire Hathaway 2010 annual report (Form 10-K), on BNSF; the BNSF announcement of 3 November 2009, as reported by Reuters
+- GEICO proxy statement (DEFM14A), 1995
+- Frazzini, Kabiller and Pedersen, "Buffett's Alpha", Financial Analysts Journal 74(4), 2018, and the CFA Institute's summary. The authors work at AQR, an investment firm
+- Financial History magazine no. 125, on Buffett's 1951 GEICO purchase
+- Business Insurance, May 1999, on General Re and Berkshire's float; Business Insurance on Ajit Jain joining in 1986
+- Fortune, 28 February 2015; The Motley Fool, 2019; FreightWaves, December 2026; Carrier Management, March 2026
+
+Our own arithmetic, from those sources: the float grew about 17% a year from 1967 to 2025 (about $20 million to about $176 billion over 58 years).
+
+The figures are dated: the $176 billion is for 31 December 2025, and the last chapter uses Berkshire's results to 30 September 2026. The $176 billion is Berkshire's insurance float, not Warren Buffett's own wealth.
+
+The companies named here belong to their owners and are named only to tell the story. None of them has endorsed this video.
 
 Educational only. Not investment advice.
 Narrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.
+The scenes and the people in them, and Warren Buffett on the thumbnail, are drawings made with AI, not photographs.
 
 #WarrenBuffett #BerkshireHathaway #Investing
 ---
 
-## Tags (YouTube treats these as a weak signal: spellings and names only)
-warren buffett, berkshire hathaway, buffett float, insurance float, how did warren buffett get rich, buffett's alpha,
-berkshire hathaway float, geico, national indemnity, ajit jain, greg abel
+## Tags (8-15, under 500 characters: names, spellings, key phrases)
+warren buffett, berkshire hathaway, how did warren buffett get rich, insurance float, buffett float, berkshire hathaway float, buffett's alpha, warren buffet, warren buffett documentary, berkshire hathaway history, geico, national indemnity, ajit jain, greg abel
 
-## The three searches this video should win
-1. "how did warren buffett get rich" -> first description line: "How did Warren Buffett really get rich?"
-2. "berkshire hathaway insurance float" -> first line: "Berkshire Hathaway's insurance float"
-3. "buffett's alpha" -> the description's second paragraph names the study (below the "...more" fold: package_check WARN, accepted).
-Note: title A carries "Warren Buffett", "insurance" and "$176 billion" (the float); title B is the curiosity version.
-The description carries the remaining search words.
-
-## Chapter check (YouTube's rules)
-First chapter at 0:00; 8 chapters; all at least 10 seconds; times ascending. Times read from the render's own timings
-(hook 45.2 s + body sentence starts; WORK/chapters.json).
-
-## Hashtags (exactly 3, last line of the description)
+## Hashtags (exactly 3, on the description's last line: person, company or event, subject)
 #WarrenBuffett #BerkshireHathaway #Investing
 
+## The three searches this video should win
+1. "how did warren buffett get rich" -> description line 1
+2. "berkshire hathaway insurance float" -> description line 1
+3. "buffett's alpha" -> description line 2, and the chapter at 10:24
+
 ## A/B test plan (YouTube Studio > the video > Title or Thumbnail > A/B Testing; desktop; Advanced features needed)
-Pairs (each thumbnail with the title it doesn't repeat; Buffett's name on both, Albert 13 Dec 2026):
-1 = title A "How Warren Buffett Turned Insurance Into $176 Billion" + thumbnail B (drawn caricature, "BUFFETT'S / OTHER PEOPLE'S MONEY");
-2 = title B "The Real Engine Behind Warren Buffett's Fortune" + thumbnail A (layout 6, "BUFFETT'S SECRET / $176 BILLION").
-In YouTube Studio choose "Title and thumbnail". Start when the video goes public; log the result in packaging.md.
+Choose "Title and thumbnail", with these pairs (metadata.json ab_test). Each thumbnail goes with the title it does not repeat:
+- Pair 1: title A + thumbnail B (BUFFETT'S / OTHER PEOPLE'S MONEY).
+- Pair 2: title B + thumbnail A (BUFFETT'S / MONEY MACHINE).
+We suggest uploading with pair 1; which pair goes live is Albert's (open question `pilot-go-live-pair`).
+Start when the video goes public; log the result in packaging.md.
 
 <!-- publish_prep:start (generated by pipeline/publish/publish_prep.py: do not edit between the markers) -->
 ## Upload-day extras
@@ -77,5 +87,12 @@ Made from the voice timings and `metadata.json` (video length 16:44).
 - **After publishing:** the video id into `status.md`; pin the comment; start the A/B test; two days later `python3 scripts/scoreboard.py add 2026-12-12-buffett-real-engine 48h views=... impressions=... ctr=... avd=m:ss apv=... hours=... subs=...`.
 <!-- publish_prep:end -->
 
-## Pinned comment (optional)
+## Pinned comment
 Which mattered more: the stocks he picked, or the money he picked them with?
+
+## Before it can go up
+- Albert's word on: the new words of thumbnail A and the look of both (`pilot-thumbnail-a`, `pilot-thumbnail-b-face`), title A beside the float figure (`pilot-title-a-float`), the new description, and the AI question.
+- His own words for the opening approval of 13 Dec 2026 were never saved, so the engine holds this video (status.md section 8).
+- The film names its next video on the end card ("What Happens to Berkshire Hathaway Now Buffett Is Gone?"). That video does not exist yet.
+- The last chapter is dated to September 2026: on upload day, check whether Berkshire has published anything newer (its annual report is due in late February 2027) and, if so, add a dated line to the description.
+- The compliance review (gate 11b) must be run again on this package.
