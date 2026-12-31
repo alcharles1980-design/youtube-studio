@@ -41,7 +41,7 @@ go stale (a filed history, not "latest"). Figures: sales $6.91 billion (fiscal 2
 Every title above is under 60 characters except #10. "Bets" is the business meaning (what the company chose to build); no
 reading as a recommendation to bet on the shares.
 - **Title A (proposed; Albert approves at gate 1):** Jensen Huang's Three Bets: How NVIDIA Grew 31 Times (98). If Albert prefers to keep the person out of the title while the news runs: #1.
-- **Title B (different formula, for the title test):** NVIDIA: $6.9 Billion to $215.9 Billion in 9 Years (98). Re-check before upload: the
+- **Title B as first proposed (replaced 31 Dec 2026, section 6):** NVIDIA: $6.9 Billion to $215.9 Billion in 9 Years (98). Re-check before upload: the
   figures are history so they do not go stale, but the 10-Q shows fiscal 2027 sales will pass them.
 - **Under option (b)** title A would be #10 (84, over length; shorten to "Huang Left NVIDIA for 11 Days. What Do the Filings Say?" and re-lint) or
   #4.
@@ -66,4 +66,15 @@ Phone-size check and fake-lettering check: at gate 11.
 ## 5. A/B test log
 | Started | Test | Options | Ended | Result | Watch-time shares |
 |---|---|---|---|---|---|
-| (when public) | title and thumbnail pairs | 1 = title A + thumbnail B; 2 = title B + thumbnail A | | | |
+| (when public) | title and thumbnail pairs | 1 = title A + thumbnail A; 2 = title B + thumbnail B (section 6) | | | |
+
+## 6. The finished package (gate 11, packager, 31 Dec 2026)
+Where this differs from sections 2 to 4, this section is the current one.
+- **Title B:** "How Did Jensen Huang Build NVIDIA?" (34 characters, title.py 98). It is the film's own question with the founder's name (STYLE_V7 v7.84), a different form from title A, and it shows whole on a phone. The film answers it with the three bets. The first proposal, "NVIDIA: $6.9 Billion to $215.9 Billion in 9 Years", does not say the figures are sales, so it could be read as the company's value.
+- **Other B candidates linted the same day:** "How Jensen Huang Built NVIDIA: The History in 13 Minutes" 100; "Which 3 Bets Built Jensen Huang's NVIDIA?" 100 (too close to A); "What Did Jensen Huang's Three Bets Cost NVIDIA?" 88; "How NVIDIA Makes Money: Jensen Huang's Three Bets" 84.
+- **Thumbnail A:** HUANG / GAMES TO AI, with title A. The film's opening data centre (`packed_datacentre`) and its drawn Huang (`refs/huang_63`). True to the film: the first bet was a chip for games; 90 percent of sales in the year to January 2026 came from data centres (c82).
+- **Thumbnail B:** HUANG'S / 3 BETS, with title B. The three cards of the film's promise and payoff (`three_cards_v3`) and the same drawn Huang.
+- **The look:** laid out like SpaceX concept 3 (one film scene fills the frame, the founder large on the right, words on the left, no Analyst, logo or chart). The pictures are this film's own ink drawings, so they match this film. They are NOT the realistic painted look of SpaceX: this film has no such pictures, and no recorded words of Albert's cover a painted portrait of Huang. His to accept or change.
+- **Phone size:** both looked at 320 px wide: words and face read, the bottom right corner is clear of words, no lettering in the drawings. Repairs: the stray marks on the first card and one on the cheek are painted out.
+- **Cost:** $0, nothing generated.
+- **Files:** `packaging.md` (this), `metadata.json`, `UPLOAD.md`, `captions.srt`, `thumbnail/`.

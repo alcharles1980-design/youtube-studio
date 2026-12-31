@@ -1,0 +1,59 @@
+package_check, 31 Dec 2026, packager
+PASS  title 51 characters (about 60 show in desktop search)
+PASS  thumbnail A: 1280x720, 1252 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail A "HUANG GAMES TO AI" shown with title "Jensen Huang's Three Bets: How NVIDIA Grew 31 Times": no repeat beyond the name, 2-4 words
+PASS  thumbnail B: 1280x720, 1186 KB (needs 1280x720, under 2 MB)
+PASS  thumbnail B "HUANG'S 3 BETS" shown with title b "How Did Jensen Huang Build NVIDIA?": no repeat beyond the name, 2-4 words
+PASS  pair_1 read as one line: "HUANG GAMES TO AI" + "Jensen Huang's Three Bets: How NVIDIA Grew 31 Times"
+PASS  pair_2 read as one line: "HUANG'S 3 BETS" + "How Did Jensen Huang Build NVIDIA?"
+PASS  title B score 98/100
+PASS  title score 98/100 (title.py; aim 85+)
+PASS  description opening: 229 characters before "...more"
+PASS  description has "Not investment advice"
+PASS  description has "synthetic voice"
+PASS  search "nvidia history": 2/2 key words in the title or first two lines
+PASS  search "jensen huang story": 3/3 key words in the title or first two lines
+PASS  search "how nvidia makes money": 3/3 key words in the title or first two lines
+PASS  hashtags: 3 (#JensenHuang #NVIDIA #Business); rule: exactly 3, on the last line
+PASS  tags: 14, 190 characters (rule: 8-15, under 500)
+PASS  chapters: 9, first 0:00, ascending and 10 s+ apart, last inside 13:33
+
+0 FAIL, 0 WARN
+
+safety_check
+PASS  no advice wording in the narration or the package
+PASS  the narrator speaks as the channel, never as a human expert ("I am an analyst", "in my experience")
+PASS  the narration ends with the education-only, not-investment-advice line
+PASS  description has "not investment advice"
+PASS  description has "synthetic voice"
+PASS  description says the pictures are made with AI tools (YouTube shows labels for non-realistic AI content in the description)
+WARN  the script carries the channel's own analysis ("our arithmetic", "in our view"): none found; say what is ours (DECISIONS 12 Dec 2026)
+PASS  brief.md says what this video adds that others do not ("Original angle")
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: ""I was a dishwasher, I was a busboy, I waited tables," he later recalled, before adding, "No one can carry more coffee cups than I"
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "By the end of 1996, the PC industry had settled on Microsoft's Direct3D and SGI's OpenGL, and NV1 sales fell away."
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "It came close to bankruptcy, and Sega's leaders helped it avoid that."
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive."
+WARN  ACCUSATION-WEAK: a softer legal or trouble word (resigned, settled, fired, bankrupt ...): read it against the record: "Then, on the 22nd, the board voted unanimously to reinstate him."
+WARN  6 sentence(s) carry accusation-type words (investigation, lawsuit, violation, resigned, fined ...): each is checked below against the ledger; the compliance review reads every one (RULES R5, POLICY)
+WARN  ACCUSATION-STRONGER: "The question is whether that relationship broke U.S. law or NVIDIA's own policies." says "broke", a stronger word than its source's own (c142): Albert decides; the script is not edited by this check
+FAIL  ACCUSATION-NO-ROW: no ledger row supports the clause "the second is the board's investigation." (it carries "investigation") of "Its financial year ends on 31 January 2027, so the first thing to watch is the annual report that covers it, a"; c198 covers only another part of the sentence. Remedy (source-researcher): add the clause's words, exactly as the script has them, to the `says` of the sensitive row that holds this matter (c153 or c142), or give it a new primary row with `sensitive: true`; do not mark an unrelated row sensitive
+WARN  SENSITIVE-SENTENCE: "In November 2026, the man who made the three bets stepped down and came back." <- c143; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "On the 8th, NVIDIA's board began an independent investigation." <- c142; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "NVIDIA's later quarterly report to the US regulator says it concerns Huang's relationship with a former executive of a c" <- c142; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "The question is whether that relationship broke U.S. law or NVIDIA's own policies." <- c142; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "The board accepted his resignation on the 11th, and the finance chief, Colette Kress, became interim chief executive." <- c143, c145; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "Then, on the 22nd, the board voted unanimously to reinstate him." <- c147, c148; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "In that quarterly report, signed on 9 December 2026, NVIDIA also disclosed what it calls material weaknesses in its fina" <- c154, c163; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "It says they did not change any of its past figures, so the numbers on our chart stand as filed." <- c156; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+WARN  SENSITIVE-SENTENCE: "The board's investigation is not finished, and no filing gives a date for its end." <- c153; source: NVIDIA Corporation, Form 8-K, Exhibit 99.1 press release "NVIDIA Board Reinstates Jensen Huang as President, C
+WARN  SENSITIVE-SENTENCE: "Government bodies are also investigating, and the shareholder lawsuits that have been filed are claims, not findings." <- c157, c159; source: NVIDIA Corporation, Quarterly Report on Form 10-Q for the quarter ended 25 Oct 2026, signed 9 Dec 2026, access
+PASS  metadata.json made_for_kids is false
+NOTE  logo file nvidia_wordmark.svg is listed in visuals/logos/SOURCES.md: allowed where Albert asked for it for this video (POLICY section E); check his words are in that file, the file is the official one, unaltered, and only names the company
+WARN  visual notes mention photos: only drawn pictures, public documents and our own screenshots (R6); a company logo only as POLICY section E allows
+PASS  captions.srt made
+PASS  end card on screen 21.7 s (YouTube's end screen uses the last 5-20 s; our aim of 15-20 s is proposed, not yet a rule: channel/GROWTH.md section 4)
+
+1 FAIL, 19 WARN  (answer every WARN in status.md; then the fresh-agent compliance review)
+
+DISCLOSURE: not needed
+AI_DISCLOSURE: PASS (0 FAIL, 0 WARN; R18 advisory)

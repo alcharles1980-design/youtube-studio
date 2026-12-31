@@ -1,6 +1,6 @@
 {
   "title": "Jensen Huang's Three Bets: How NVIDIA Grew 31 Times",
-  "title_b": "",
+  "title_b": "How Did Jensen Huang Build NVIDIA?",
   "topic_id": 11,
   "pillar": "A/B",
   "structure": {
@@ -12,31 +12,87 @@
     "chapters": 7,
     "twist_pct": 39,
     "ending_type": "answer_callback",
-    "title_formula": "[Person]'s [N] Bets: How [Company] Grew [N] Times (name + list + number)",
+    "title_formula": "A: [Person]'s [N] Bets: How [Company] Grew [N] Times (name + list + number); B: How Did [Person] Build [Company]? (the film's own question, with the founder's name)",
     "minutes": 13.5,
     "planned_change": "The money-in / money-out picture moves from 0:45 (before any history) to chapter 5 (about 9:30), so the story of 1993 starts at 0:25, straight after a 25-second cold open on the fiscal 2026 figure.",
     "why": "Albert (14 Dec 2026) asked for a documentary told in order of events that opens on how it began; and blueprint 1's own open question (does the money picture before any history keep viewers past 2:00?) can only be read if one video tries the other way. Founder beats borrowed from 2-famous-investors.md v1 only where the ledger has rows. Recorded by the story-editor in outline.md, 14 Dec 2026."
   },
-  "thumbnail_text": "",
-  "thumbnail_b_text": "",
-  "name_in_thumbnails": "",
+  "thumbnail_text": "HUANG / GAMES TO AI",
+  "thumbnail_b_text": "HUANG'S / 3 BETS",
+  "name_in_thumbnails": "HUANG",
   "ab_test": {
     "pair_1": {
       "title": "title",
-      "thumbnail": "thumbnail_b"
+      "thumbnail": "thumbnail"
     },
     "pair_2": {
       "title": "title_b",
-      "thumbnail": "thumbnail"
+      "thumbnail": "thumbnail_b"
     }
   },
-  "description": "",
-  "tags": [],
-  "chapters": [],
+  "description": "The history of NVIDIA and the Jensen Huang story, told through three bets: games, CUDA and the data centre.\nHow NVIDIA makes money, what it risked first, and how its yearly sales grew 31 times in nine years, from its own filings.\n\nIt starts in 1993, when three friends in a Denny's booth planned a graphics chip for personal computers. Their first chip lost out to a rival standard, and the company came close to bankruptcy. \"Many nearly doomed us,\" Huang said in 2023, looking back on his failures. From there the video follows what each bet cost before the sales came: years of losses, a research bill far bigger than profit, and one purchase priced at 93 percent of the cash and securities it held.\n\nChapters\n0:00 Three bets: how did NVIDIA get here?\n0:41 1993: a Denny's booth and a chip for games\n3:26 CUDA: a chip anyone could program\n5:38 The data centre bet: DGX-1, Mellanox, Arm\n7:48 2023: the quarter it paid\n9:15 How NVIDIA makes money, and where it goes\n10:17 Who NVIDIA's customers are\n11:14 November 2026: a dated report\n12:19 What the three bets add up to\n\nSources\n- NVIDIA share sale prospectus (Form 424B4), 22 January 1999\n- NVIDIA annual reports (Form 10-K, and 10-K405 for fiscal 2000), from years between fiscal 2000 and fiscal 2026\n- NVIDIA quarterly report (Form 10-Q) for the quarter to 25 October 2026, signed 9 December 2026\n- NVIDIA results releases, 22 February, 24 May and 23 August 2023\n- NVIDIA and Mellanox release and Form 8-K, 11 March 2019\n- NVIDIA and SoftBank release on Arm and Form 8-K, September 2020; Form 8-K on the end of the deal, 8 February 2022\n- NVIDIA releases on its chief executive, 12 and 23 November 2026\n- NVIDIA newsroom, 5 April 2016 (the DGX-1)\n- NVIDIA blog, 26 May 2023 (Huang's speech to National Taiwan University graduates) and 26 September 2023 (the Denny's story)\n- Krizhevsky, Sutskever and Hinton, \"ImageNet Classification with Deep Convolutional Neural Networks\", 2012\n- SEC EDGAR company data for NVIDIA, pulled by us on 14 December 2026\n\nOur own arithmetic, from those filings: sales of $215.9 billion in the year to January 2026 divided by $6.9 billion nine years before (31 times); six years of research spending set against six years of profit; ten years of buybacks set against ten years of research; shares of sales.\n\nThe November 2026 chapter reports what NVIDIA had filed by 9 December 2026. The board's investigation was not finished then, and the lawsuits it mentions are claims, not findings.\n\nNVIDIA's name and wordmark belong to NVIDIA Corporation and are shown only to name the company. No organisation named here has endorsed this video.\n\nEducational only. Not investment advice.\nNarrated with a synthetic voice and illustrated with AI tools. Research, script, illustration direction and editing by Capital Unwrapped.\nThe scenes and the people, Jensen Huang included, are drawings made with AI, not photographs.\n\n#JensenHuang #NVIDIA #Business",
+  "tags": [
+    "nvidia",
+    "jensen huang",
+    "nvidia history",
+    "history of nvidia",
+    "jensen huang story",
+    "how nvidia makes money",
+    "nvidia explained",
+    "nvda",
+    "nvidia ceo",
+    "jenson huang",
+    "nvidea",
+    "cuda",
+    "nvidia data center",
+    "nvidia documentary"
+  ],
+  "chapters": [
+    {
+      "time": "0:00",
+      "title": "Three bets: how did NVIDIA get here?"
+    },
+    {
+      "time": "0:41",
+      "title": "1993: a Denny's booth and a chip for games"
+    },
+    {
+      "time": "3:26",
+      "title": "CUDA: a chip anyone could program"
+    },
+    {
+      "time": "5:38",
+      "title": "The data centre bet: DGX-1, Mellanox, Arm"
+    },
+    {
+      "time": "7:48",
+      "title": "2023: the quarter it paid"
+    },
+    {
+      "time": "9:15",
+      "title": "How NVIDIA makes money, and where it goes"
+    },
+    {
+      "time": "10:17",
+      "title": "Who NVIDIA's customers are"
+    },
+    {
+      "time": "11:14",
+      "title": "November 2026: a dated report"
+    },
+    {
+      "time": "12:19",
+      "title": "What the three bets add up to"
+    }
+  ],
   "category_id": "27",
   "made_for_kids": false,
   "contains_synthetic_media": false,
   "privacy": "private",
   "publish_at": null,
-  "language": "en"
+  "language": "en",
+  "chapters_status": "each time is the start of the chapter's first sentence (voice/hook_durs.json 25.2 s plus body_sentences.json), rounded down; looked at on frames of full video v2 either side of each start, 31 Dec 2026",
+  "pinned_comment": "Which of the three bets took the most nerve: the game chips, CUDA or the data centre, and why?",
+  "ai_disclosure": null,
+  "ai_disclosure_reason": "NOT DECIDED: Albert's (ask yt-ai-question). The rule (channel/POLICY.md, 'AI labels'): disclosure is required when altered or synthetic content looks realistic; drawn or clearly unrealistic content does not need it. This film: ink drawings made with AI, no realistic pictures, no AI clips, no AI music, a synthetic narrator. By that rule it does not need the label. Left open: it draws real people (Jensen Huang and others) in imagined scenes; our suggestion there is Yes, to be safe. contains_synthetic_media is the template's starting value and follows his answer."
 }

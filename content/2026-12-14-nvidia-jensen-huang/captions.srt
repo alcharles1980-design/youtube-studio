@@ -1,0 +1,989 @@
+1
+00:00:00,000 --> 00:00:07,020
+In the year to January 2026, NVIDIA's
+sales came to 215.9 billion dollars.
+
+2
+00:00:07,020 --> 00:00:10,345
+That's 31 times what it
+sold nine years before.
+
+3
+00:00:10,345 --> 00:00:13,395
+Yet it nearly went under
+after its very first chip.
+
+4
+00:00:13,395 --> 00:00:19,170
+Its co-founder, Jensen Huang, later said
+of his failures, "Many nearly doomed us".
+
+5
+00:00:19,170 --> 00:00:22,074
+So how did three bets take
+that company from a failed
+
+6
+00:00:22,074 --> 00:00:25,198
+first chip to sales that big,
+and what did each one cost?
+
+7
+00:00:25,198 --> 00:00:27,278
+The first bet was a chip for games.
+
+8
+00:00:27,278 --> 00:00:31,591
+The second, CUDA, let programmers use
+that chip for far more than games,
+
+9
+00:00:31,591 --> 00:00:35,423
+and the third was the data centre,
+a building full of computers.
+
+10
+00:00:35,423 --> 00:00:41,139
+Along the way, we'll do the sums
+ourselves, from NVIDIA's own filings.
+
+11
+00:00:41,139 --> 00:00:45,338
+NVIDIA began in 1993 in a Denny's
+booth, where three friends
+
+12
+00:00:45,338 --> 00:00:49,745
+planned a chip for realistic 3D
+graphics on personal computers.
+
+13
+00:00:49,746 --> 00:00:53,336
+They were Jensen Huang, Chris
+Malachowsky and Curtis Priem.
+
+14
+00:00:53,336 --> 00:00:56,228
+Huang lived nearby, with
+his wife and children.
+
+15
+00:00:56,228 --> 00:00:58,205
+He knew the chain from the inside,
+
+16
+00:00:58,205 --> 00:01:01,808
+because at 15 his first job had
+been at a Denny's in Portland.
+
+17
+00:01:01,809 --> 00:01:06,019
+"I was a dishwasher, I was a busboy,
+I waited tables," he later recalled,
+
+18
+00:01:06,019 --> 00:01:09,593
+before adding, "No one can carry
+more coffee cups than I can".
+
+19
+00:01:09,593 --> 00:01:12,020
+The place suited them
+because, as he put it,
+
+20
+00:01:12,020 --> 00:01:15,935
+"It had all the coffee you could drink
+and no one could chase you out".
+
+21
+00:01:15,935 --> 00:01:18,448
+Huang had designed microprocessors at AMD,
+
+22
+00:01:18,448 --> 00:01:22,515
+and the other two had designed
+graphics systems at Sun Microsystems.
+
+23
+00:01:22,515 --> 00:01:27,120
+From the first day, Huang ran the
+company as its chief executive.
+
+24
+00:01:27,121 --> 00:01:32,311
+Their first chip, the NV1,
+came out in May 1995.
+
+25
+00:01:32,311 --> 00:01:35,376
+NVIDIA built it so that
+its own way of drawing 3D
+
+26
+00:01:35,376 --> 00:01:37,690
+would become the industry's standard,
+
+27
+00:01:37,690 --> 00:01:41,442
+the set of software instructions
+that games are written for.
+
+28
+00:01:41,442 --> 00:01:42,962
+It didn't work out that way.
+
+29
+00:01:42,962 --> 00:01:48,365
+By the end of 1996, the PC industry
+had settled on Microsoft's
+
+30
+00:01:48,365 --> 00:01:52,808
+Direct3D and SGI's OpenGL,
+and NV1 sales fell away.
+
+31
+00:01:52,808 --> 00:01:57,463
+NVIDIA had also won a key early contract
+to help Sega build a games console.
+
+32
+00:01:57,463 --> 00:02:02,283
+But the industry was changing fast, and
+NVIDIA had to give that contract up.
+
+33
+00:02:02,283 --> 00:02:06,584
+It came close to bankruptcy, and
+Sega's leaders helped it avoid that.
+
+34
+00:02:06,584 --> 00:02:10,376
+Years later, in 2023, Huang
+told graduates in Taipei,
+
+35
+00:02:10,376 --> 00:02:15,741
+"Confronting our mistake and, with
+humility, asking for help saved NVIDIA".
+
+36
+00:02:15,741 --> 00:02:19,466
+Back then, NVIDIA switched to
+the standard that had beaten it.
+
+37
+00:02:19,466 --> 00:02:24,153
+Its next chip, the RIVA 128,
+began shipping in August 1997,
+
+38
+00:02:24,153 --> 00:02:27,488
+and it was built for Microsoft's Direct3D.
+
+39
+00:02:27,488 --> 00:02:31,083
+The company had lost money in
+every year since it started,
+
+40
+00:02:31,083 --> 00:02:34,119
+a run that ended only in
+the last months of 1997.
+
+41
+00:02:34,119 --> 00:02:39,695
+That year, two companies that made
+graphics boards bought 63 and 31 percent
+
+42
+00:02:39,695 --> 00:02:45,122
+of everything NVIDIA sold, so nearly
+all of its sales hung on two buyers.
+
+43
+00:02:45,122 --> 00:02:48,487
+Its shares began trading
+on 22 January 1999,
+
+44
+00:02:48,487 --> 00:02:53,533
+and later that year came the GeForce
+256, which NVIDIA called "the
+
+45
+00:02:53,533 --> 00:02:57,738
+world's first GPU", short for
+graphics processing unit.
+
+46
+00:02:57,738 --> 00:03:02,473
+Then Microsoft, whose standard had
+beaten NVIDIA's, became a customer.
+
+47
+00:03:02,473 --> 00:03:07,799
+On 5 March 2000, it agreed to pay
+NVIDIA 200 million dollars in advance,
+
+48
+00:03:07,799 --> 00:03:12,533
+against chip purchases and for a
+licence to NVIDIA's technology.
+
+49
+00:03:12,533 --> 00:03:18,085
+The chips were for a product Microsoft was
+still developing, the Xbox games console.
+
+50
+00:03:18,086 --> 00:03:22,278
+In the four years after
+it listed, NVIDIA's sales
+
+51
+00:03:22,278 --> 00:03:26,384
+grew about 12 times, and
+the first bet had paid.
+
+52
+00:03:26,384 --> 00:03:29,894
+The second bet grew out of what
+made a graphics chip fast.
+
+53
+00:03:29,894 --> 00:03:33,130
+Instead of working through
+one long sum step by step,
+
+54
+00:03:33,130 --> 00:03:36,426
+it works out a great many
+small sums at the same time.
+
+55
+00:03:36,426 --> 00:03:40,525
+NVIDIA calls that parallel processing,
+and plenty of jobs besides
+
+56
+00:03:40,525 --> 00:03:45,002
+games can be split up the same way,
+if programmers can get at the chip.
+
+57
+00:03:45,002 --> 00:03:48,126
+In November 2006, NVIDIA,
+still led by Huang,
+
+58
+00:03:48,126 --> 00:03:51,597
+brought out its GeForce 8
+chip together with CUDA.
+
+59
+00:03:51,597 --> 00:03:54,698
+For the first time, the company
+said, programmers could
+
+60
+00:03:54,698 --> 00:03:57,855
+write programs for its graphics
+chips in the C language.
+
+61
+00:03:57,855 --> 00:03:59,942
+While NVIDIA was building CUDA,
+
+62
+00:03:59,942 --> 00:04:03,575
+what it spent on research
+ran far ahead of its profit.
+
+63
+00:04:03,575 --> 00:04:08,444
+We added up NVIDIA's research spending
+over the six years to January 2012,
+
+64
+00:04:08,444 --> 00:04:12,720
+from its annual reports, and then
+its profit over the same years.
+
+65
+00:04:12,720 --> 00:04:16,711
+Divide one by the other, and
+NVIDIA spent about 2 dollars
+
+66
+00:04:16,711 --> 00:04:20,350
+and 50 cents on research
+for every dollar of profit.
+
+67
+00:04:20,350 --> 00:04:23,755
+Those figures cover all of
+the company's research,
+
+68
+00:04:23,755 --> 00:04:27,840
+not CUDA alone, and in two of
+those years NVIDIA lost money.
+
+69
+00:04:27,840 --> 00:04:31,243
+Huang remembered those years
+in the same Taipei speech:
+
+70
+00:04:31,243 --> 00:04:33,965
+"We suffered many years
+of poor performance.
+
+71
+00:04:33,965 --> 00:04:39,840
+Our shareholders were skeptical of CUDA
+and preferred we improve profitability".
+
+72
+00:04:39,841 --> 00:04:43,357
+Then, in 2012, three
+researchers at the University
+
+73
+00:04:43,357 --> 00:04:45,747
+of Toronto built a neural network,
+
+74
+00:04:45,747 --> 00:04:49,683
+a program that learns to
+recognise images from examples.
+
+75
+00:04:49,683 --> 00:04:54,108
+They were Alex Krizhevsky, Ilya
+Sutskever and Geoffrey Hinton,
+
+76
+00:04:54,108 --> 00:04:57,104
+and their network is now known as AlexNet.
+
+77
+00:04:57,105 --> 00:05:00,290
+The team trained it on two
+NVIDIA graphics cards,
+
+78
+00:05:00,290 --> 00:05:05,227
+and because the network was too big for
+one card, they split it across both.
+
+79
+00:05:05,227 --> 00:05:09,492
+They wrote their own code for the training
+and published it as cuda-convnet.
+
+80
+00:05:09,492 --> 00:05:13,209
+In their paper, they said the
+results could improve "by waiting
+
+81
+00:05:13,209 --> 00:05:16,572
+for faster GPUs and bigger
+datasets to become available".
+
+82
+00:05:16,573 --> 00:05:21,427
+AlexNet won that year's ImageNet
+contest with an error rate of
+
+83
+00:05:21,427 --> 00:05:26,045
+15.3 percent, against 26.2
+percent for the next best entry.
+
+84
+00:05:26,045 --> 00:05:30,825
+NVIDIA's annual report now calls that
+win the "Big Bang" moment of AI.
+
+85
+00:05:30,825 --> 00:05:34,678
+It says that CUDA opened up
+its chips' parallel power,
+
+86
+00:05:34,678 --> 00:05:38,102
+"paving the way for the
+emergence of modern AI".
+
+87
+00:05:38,102 --> 00:05:40,617
+The third bet was the data centre.
+
+88
+00:05:40,617 --> 00:05:43,222
+In the first full year
+after AlexNet's win,
+
+89
+00:05:43,222 --> 00:05:47,280
+data centres still brought in only
+a small slice of NVIDIA's sales.
+
+90
+00:05:47,280 --> 00:05:50,801
+Then, on 5 April 2016,
+NVIDIA unveiled the DGX-1,
+
+91
+00:05:50,801 --> 00:05:55,615
+which it billed as "the world's
+first deep learning supercomputer",
+
+92
+00:05:55,615 --> 00:05:59,351
+built for AI that learns
+from large amounts of data.
+
+93
+00:05:59,351 --> 00:06:03,049
+Huang said that day, "Artificial
+intelligence is the most
+
+94
+00:06:03,049 --> 00:06:06,682
+far-reaching technological
+advancement in our lifetime".
+
+95
+00:06:06,682 --> 00:06:10,984
+In March 2019, NVIDIA announced
+that it had agreed to buy Mellanox,
+
+96
+00:06:10,984 --> 00:06:15,991
+which made the networking equipment that
+links computers inside a data centre.
+
+97
+00:06:15,991 --> 00:06:19,076
+The price came to 93
+percent of all the cash
+
+98
+00:06:19,076 --> 00:06:22,371
+and securities NVIDIA had
+at its last year-end.
+
+99
+00:06:22,371 --> 00:06:28,061
+And over the financial year in which the
+deal was announced, NVIDIA's sales fell.
+
+100
+00:06:28,061 --> 00:06:31,995
+Huang explained the purchase at
+the time: AI and data science
+
+101
+00:06:31,995 --> 00:06:35,992
+were "fueling skyrocketing demand
+on the world's datacenters".
+
+102
+00:06:35,993 --> 00:06:39,696
+Meeting that demand, he said,
+would take designs that connect
+
+103
+00:06:39,696 --> 00:06:43,156
+vast numbers of fast computers
+over intelligent networks.
+
+104
+00:06:43,156 --> 00:06:46,881
+NVIDIA then went after something
+far bigger than Mellanox.
+
+105
+00:06:46,881 --> 00:06:51,649
+On 13 September 2020, it agreed
+to buy the processor designer
+
+106
+00:06:51,649 --> 00:06:56,182
+Arm from SoftBank, in a deal
+valued at 40 billion dollars.
+
+107
+00:06:56,182 --> 00:06:57,836
+It never went through.
+
+108
+00:06:57,836 --> 00:07:01,246
+The two sides called it
+off on 8 February 2022,
+
+109
+00:07:01,246 --> 00:07:04,656
+"because of significant
+regulatory challenges".
+
+110
+00:07:04,656 --> 00:07:08,242
+SoftBank kept part of the money
+NVIDIA had paid up front,
+
+111
+00:07:08,242 --> 00:07:11,324
+and NVIDIA kept its licence
+to use Arm's designs.
+
+112
+00:07:11,324 --> 00:07:15,768
+NVIDIA counted the money it lost
+on the deal as a cost in the
+
+113
+00:07:15,768 --> 00:07:20,139
+year to January 2023, when its
+old business was sagging too.
+
+114
+00:07:20,139 --> 00:07:23,323
+As the economy changed, the
+partners who sell its gaming
+
+115
+00:07:23,323 --> 00:07:26,393
+cards were left with too much
+stock, so NVIDIA offered
+
+116
+00:07:26,393 --> 00:07:29,235
+them special pricing and
+shipped them fewer chips.
+
+117
+00:07:29,235 --> 00:07:32,756
+Its profit for the year
+fell by more than half.
+
+118
+00:07:32,757 --> 00:07:36,662
+Yet that same year, data
+centres outsold gaming.
+
+119
+00:07:36,662 --> 00:07:42,448
+NVIDIA's annual reports give its sales by
+market back to the year to January 2014,
+
+120
+00:07:42,448 --> 00:07:48,374
+and this was the first full year in those
+figures that data centres came out on top.
+
+121
+00:07:48,374 --> 00:07:52,302
+NVIDIA reported that year's
+results on 22 February 2023,
+
+122
+00:07:52,302 --> 00:07:57,071
+and its sales for the last three
+months were down on a year earlier.
+
+123
+00:07:57,071 --> 00:08:02,589
+In the same release, though, Huang
+said, "AI is at an inflection point".
+
+124
+00:08:02,589 --> 00:08:06,219
+He pointed to generative AI
+and large language models.
+
+125
+00:08:06,219 --> 00:08:09,702
+NVIDIA's AI supercomputer
+was in full production,
+
+126
+00:08:09,702 --> 00:08:13,539
+he said, built around the
+H100, its new flagship chip.
+
+127
+00:08:13,539 --> 00:08:17,892
+Three months later, Huang said the
+computer industry was going through
+
+128
+00:08:17,892 --> 00:08:22,369
+"two simultaneous transitions",
+accelerated computing and generative AI.
+
+129
+00:08:22,369 --> 00:08:27,042
+The same day, NVIDIA forecast
+11 billion dollars of sales for
+
+130
+00:08:27,042 --> 00:08:31,715
+its next quarter, far above the
+quarter it had just reported.
+
+131
+00:08:31,715 --> 00:08:35,756
+When the real figure came
+out on 23 August 2023,
+
+132
+00:08:35,756 --> 00:08:40,385
+sales for those three months
+were 13.5 billion dollars.
+
+133
+00:08:40,385 --> 00:08:45,628
+That was almost double the quarter before,
+and more than even NVIDIA had forecast.
+
+134
+00:08:45,628 --> 00:08:51,069
+"The race is on to adopt generative AI,"
+Huang said as the figures came out.
+
+135
+00:08:51,069 --> 00:08:55,248
+The jump looked like an
+overnight success, but it came
+
+136
+00:08:55,248 --> 00:08:59,813
+after CUDA in 2006, the DGX-1
+in 2016 and Mellanox in 2019.
+
+137
+00:08:59,813 --> 00:09:02,665
+Training an AI is the
+same work of many small
+
+138
+00:09:02,665 --> 00:09:05,706
+sums at once that graphics
+chips were built for.
+
+139
+00:09:05,706 --> 00:09:11,796
+In the three months to January 2024, the
+biggest buyers were large cloud providers,
+
+140
+00:09:11,796 --> 00:09:15,978
+which use the computing power
+themselves and rent it out.
+
+141
+00:09:15,978 --> 00:09:19,316
+With that much money coming
+in, where does it all go?
+
+142
+00:09:19,316 --> 00:09:22,780
+To find out, we built our own
+chart from the reports NVIDIA
+
+143
+00:09:22,780 --> 00:09:25,891
+files with the US Securities
+and Exchange Commission.
+
+144
+00:09:25,891 --> 00:09:30,099
+It covers the ten years to January 2026.
+
+145
+00:09:30,100 --> 00:09:33,536
+Over those years, profit
+grew even faster than sales,
+
+146
+00:09:33,536 --> 00:09:38,526
+and in the final one NVIDIA kept 56 cents
+of every dollar of sales as profit.
+
+147
+00:09:38,526 --> 00:09:41,593
+It helped that NVIDIA
+now keeps more of each
+
+148
+00:09:41,593 --> 00:09:44,381
+sale after the cost of making its chips.
+
+149
+00:09:44,381 --> 00:09:48,850
+And its research spending has
+grown more slowly than its sales.
+
+150
+00:09:48,850 --> 00:09:52,377
+NVIDIA has also handed money
+back to its shareholders by
+
+151
+00:09:52,377 --> 00:09:56,092
+buying its own shares from them,
+which is called a buyback.
+
+152
+00:09:56,092 --> 00:10:03,055
+Over the same ten years, those buybacks
+added up to 96.6 billion dollars.
+
+153
+00:10:03,055 --> 00:10:07,183
+Back in the CUDA years, NVIDIA's
+research bill was about two and a half
+
+154
+00:10:07,183 --> 00:10:11,020
+times its profit, and shareholders,
+as Huang said, were skeptical.
+
+155
+00:10:11,020 --> 00:10:14,487
+Over these ten years,
+NVIDIA spent about one and
+
+156
+00:10:14,487 --> 00:10:17,953
+a half times as much on
+buybacks as on research.
+
+157
+00:10:17,953 --> 00:10:22,537
+NVIDIA still depends on a few big
+buyers, though far less than in 1997,
+
+158
+00:10:22,537 --> 00:10:26,088
+when two board makers bought
+almost everything it sold.
+
+159
+00:10:26,088 --> 00:10:30,050
+In the year to January
+2026, two direct customers
+
+160
+00:10:30,050 --> 00:10:33,446
+bought 22 and 14 percent of all its sales.
+
+161
+00:10:33,446 --> 00:10:38,141
+A direct customer can also be a manufacturer
+building computers for someone else,
+
+162
+00:10:38,141 --> 00:10:41,154
+so the report alone can't
+tell us who those two are.
+
+163
+00:10:41,154 --> 00:10:45,234
+NVIDIA's own list of competitors
+includes the in-house
+
+164
+00:10:45,234 --> 00:10:49,237
+chip teams of Alphabet,
+Amazon, Microsoft and others.
+
+165
+00:10:49,237 --> 00:10:54,116
+On top of that, NVIDIA's annual report
+describes three years of shifting and
+
+166
+00:10:54,116 --> 00:10:59,187
+expanding export rules, which limit who
+it can serve outside the United States.
+
+167
+00:10:59,187 --> 00:11:03,512
+The company says those rules have
+already harmed its position.
+
+168
+00:11:03,512 --> 00:11:09,077
+Over the long term, it warns, the harm
+will grow, for example if buyers turn
+
+169
+00:11:09,077 --> 00:11:14,202
+to competitors, or "if customers
+develop their own internal solution".
+
+170
+00:11:14,202 --> 00:11:19,506
+In November 2026, the man who made the
+three bets stepped down and came back.
+
+171
+00:11:19,506 --> 00:11:23,716
+On the 8th, NVIDIA's board began
+an independent investigation.
+
+172
+00:11:23,716 --> 00:11:27,845
+NVIDIA's later quarterly report to
+the US regulator says it concerns
+
+173
+00:11:27,845 --> 00:11:31,426
+Huang's relationship with a
+former executive of a customer.
+
+174
+00:11:31,426 --> 00:11:37,649
+The question is whether that relationship
+broke U.S. law or NVIDIA's own policies.
+
+175
+00:11:37,649 --> 00:11:40,571
+The board accepted his
+resignation on the 11th,
+
+176
+00:11:40,571 --> 00:11:44,859
+and the finance chief, Colette Kress,
+became interim chief executive.
+
+177
+00:11:44,859 --> 00:11:50,150
+Then, on the 22nd, the board voted
+unanimously to reinstate him.
+
+178
+00:11:50,150 --> 00:11:54,790
+In that quarterly report, signed
+on 9 December 2026, NVIDIA also
+
+179
+00:11:54,790 --> 00:11:59,865
+disclosed what it calls material
+weaknesses in its financial controls.
+
+180
+00:11:59,865 --> 00:12:03,278
+It says they did not change
+any of its past figures,
+
+181
+00:12:03,278 --> 00:12:06,099
+so the numbers on our
+chart stand as filed.
+
+182
+00:12:06,099 --> 00:12:11,584
+The board's investigation is not finished,
+and no filing gives a date for its end.
+
+183
+00:12:11,584 --> 00:12:15,796
+Government bodies are also
+investigating, and the shareholder
+
+184
+00:12:15,796 --> 00:12:19,593
+lawsuits that have been filed
+are claims, not findings.
+
+185
+00:12:19,593 --> 00:12:23,066
+Whatever the board finds,
+the three bets are already
+
+186
+00:12:23,066 --> 00:12:26,272
+in the filings, and each
+time NVIDIA paid first,
+
+187
+00:12:26,272 --> 00:12:30,078
+in losses, in research or in
+cash, before the sales came.
+
+188
+00:12:30,078 --> 00:12:34,733
+In 2023, one quarter's sales
+beat even NVIDIA's own forecast.
+
+189
+00:12:34,733 --> 00:12:38,962
+And over nine years, its
+yearly sales grew 31 times.
+
+190
+00:12:38,962 --> 00:12:43,955
+In the nine months to October
+2026, NVIDIA's sales reached 293.7
+
+191
+00:12:43,955 --> 00:12:49,182
+billion dollars, already more than
+in the whole of the year before.
+
+192
+00:12:49,182 --> 00:12:53,999
+Its financial year ends on 31 January
+2027, so the first thing to watch is
+
+193
+00:12:53,999 --> 00:12:59,075
+the annual report that covers it, and
+the second is the board's investigation.
+
+194
+00:12:59,075 --> 00:13:03,083
+In 1993, three friends sat in
+a Denny's booth and planned a
+
+195
+00:13:03,083 --> 00:13:07,837
+graphics chip for personal computers,
+and in the year to January 2026,
+
+196
+00:13:07,837 --> 00:13:11,844
+90 percent of their company's
+sales came from data centres.
+
+197
+00:13:11,844 --> 00:13:15,884
+Every figure in this video comes
+from a dated source shown on screen,
+
+198
+00:13:15,884 --> 00:13:18,694
+and most of them come from
+NVIDIA's own filings.
+
+199
+00:13:18,694 --> 00:13:22,399
+Which of the three bets do you
+think took the most nerve,
+
+200
+00:13:22,399 --> 00:13:24,999
+the game chips, CUDA or the data centre?
+
+201
+00:13:24,999 --> 00:13:29,424
+This video is for education
+only, not investment advice.
