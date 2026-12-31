@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [The 7-Meter Cable Behind Elon Musk's AI](2026-12-30-credo-cable-elon-musk-ai/) | 0. Start | Branch `video/credo-cable-elon-musk-ai` made and pushed (the push is the claim: channel/ENGINE.md section 3) a... | showrunner | 26 / 133 / 0 |
+| [The 7-Meter Cable Behind Elon Musk's AI](2026-12-30-credo-cable-elon-musk-ai/) | 3. Script (gates 2-3) | Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences ... | scriptwriter | 31 / 128 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -102,6 +102,9 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 - [not asked yet; raised 15 Dec 2026] (video-length-range) Which one range for long videos, in your words? Pages say 11-17, 12-16, 12-18 and 9-16 minutes; your saved decision of 12 Dec says 12-16. [blocks: later]
 - [not asked yet; raised 15 Dec 2026] (wake-up-self-schedule) May a working session schedule its own next wake-up when work is waiting that does not need you, or should every scheduled job be listed in ops/SCHEDULES.md first and none run until you switch them on? [blocks: later]
 - Which topic starts next? The launch order says #16: How Bernie Madoff Stole $65 Billion, Explained Like You're 5 (PRODUCTION_PROCESS step 0b: Albert says which).
+
+## Ticked from your topic messages (tell us if one is not yours)
+- 2026-12-30-credo-cable-elon-musk-ai: "Albert said yes to the topic, title A and the angle" ticked 30 Dec 2026 from your topic message "Yes, okay, go ahead and link to Elon Musk AI company, etc. So angle 1." (chat, 30 Dec 2026 22:00 and 22:47 ET; 22:47 answers the angle ask (angle 1 = Musk's xAI and a 7-metre cable; title A The 7-Meter Cable Behind Elon Musk's AI, title B One Customer, 50% of Credo: Elon Musk's AI). He named the company at 22:00 ET: 'And the other video that we will do is Credo, C-R-D-O')
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)

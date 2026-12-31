@@ -132,11 +132,11 @@
     },
     {
       "folder": "2026-12-30-credo-cable-elon-musk-ai",
-      "stage": "0. Start",
+      "stage": "3. Script (gates 2-3)",
       "who": "agent",
       "held": false,
-      "next": "Branch `video/credo-cable-elon-musk-ai` made and pushed (the push is the claim: channel/ENGINE.md section 3) and session started (`bash scripts/session.sh start`); this \"Now\" line set (process step...",
-      "command": "bash scripts/session.sh start"
+      "next": "Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29) (31 Dec 2026, showrunner hel...",
+      "command": "python3 scripts/engine.py next"
     }
   ],
   "schedules": [

@@ -5,6 +5,7 @@ Filled in 30 Dec 2026 by the story-editor, with the outline and before any scrip
 **Albert's direction, his words** (`memory/APPROVALS.md`, `memory/DECISIONS.md`): "And the other video that we will do is Credo, C-R-D-O" (30 Dec 2026, 22:00 ET, naming the company). "Yes, okay, go ahead and link to Elon Musk AI company, etc. So angle 1." (22:47 ET, answering the angle ask: angle 1, Musk's xAI and a 7-metre cable, with title A leading).
 
 - **Type and blueprint:** A company story · `channel/blueprints/1-company-stories.md`, version 1. Evidence block read (30 Dec 2026): it began as 2 hit videos, grade D. The 21 Dec 2026 comparison (9 breakout, 11 ordinary videos) leaves one lead, the big-number hook (6 of 9 against 3 of 10), still grade D. Nothing in it is proven: the beats are guesses to test.
+- **channel/EVIDENCE.md rows for type A (read 31 Dec 2026, showrunner helper: rows 13 and 25-29 with both 21 Dec corrections).** Proven: nothing. Guesses, all grade D: the blueprint itself (row 13); the one lead, a hook that opens on a big number (row 25). Descriptions only, not leads: first number by about 3 s (26), question by about 0:20 (27), a spoken roadmap (28). Withdrawn: more chapters (29).
 - **Codebook words** (as in `metadata.json`): hook_type `big_number`; order `now_then_back`; ending_type `answer_callback`; 6 chapters; main turn planned at 56%.
 - **One planned change from the blueprint:** the first spoken sentence carries the big number, by 0:03.
 - **Format:** Long, 16:9. Planned 14:58 (outline, 2,320 words).
