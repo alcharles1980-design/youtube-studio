@@ -1175,7 +1175,7 @@ claims:
   says:
   - 'One thing that could slow a buyer is the cable''s reach, because copper only wins while the distance stays short'
   - 'In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five'
-  - 'That was too far for his copper'
+  - 'His copper couldn''t reach that far'
   used_in:
   - script
   as_of: '2025-09-10'
@@ -3936,7 +3936,7 @@ claims:
 - id: c259
   fact: 4 June 2026, before the change, some customers had links longer than seven metres; he names xAI in the next sentence.
   says:
-  - Some of Credo's customers had links longer than seven metres, Brennan says, and that was too far for his copper
+  - Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them
   used_in:
   - script
   as_of: '2026-06-04'
