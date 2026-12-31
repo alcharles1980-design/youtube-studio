@@ -77,12 +77,16 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
   (30 Dec 2026, voice-producer: 7 joined passages, 13 sentences, 69.8 s, raw chain; 4 takes each, passage 4 from the one retake of 8; hook_mix -16.2 LUFS, equal to hook.wav (no punches or effects yet); scrap_check PASS; listen_check 0 NUMBER?, 3 soft flags kept (`audits/2026-12-30_listen_hook.md`); close listen 0 missed; voice_check PASS. Monotony report: pace variation 0.075 under its provisional 0.13, 0 flat stretches.)
   (24 Dec 2026 ET: the box above needs no new yes of his: R13 -> joined passages are the standard (RULES))
-- [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
-- [ ] `python pipeline/render/engine/render_video.py content/2026-12-30-anthropic WORK --opening` made `WORK/opening-test.mp4`
+- [x] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
+  (30 Dec 2026, render-engineer: built on the real hook timings, 23 pictures, 69.8 s; NUMBER_HOLDS 7 stretches, all 2.5 s+, PASS; text_fit measured on the built hook page, 92 samples, 436 boxes, 0 FAIL; pace 37.8 a minute, longest still stretch 3.8 s. chart_complete NOT JUDGED on a scene film (not a PASS); the charts were looked at on the stills)
+- [x] `python pipeline/render/engine/render_video.py content/2026-12-30-anthropic WORK --opening` made `WORK/opening-test.mp4`
+  (30 Dec 2026, render-engineer: WORK/anthropic/opening-test.mp4, hook only 69.8 s (body not voiced); frames filmed on Hugging Face (cloud_render.py on the hook page, $0.012 for both takes), joined and checked by render_video --opening; opening_check PASS, -16.2 LUFS)
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-30-anthropic`, then `review.py save opening content/2026-12-30-anthropic`): REAL findings fixed
 - [ ] `python3 scripts/pre_albert.py content/2026-12-30-anthropic --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
+  (30 Dec 2026, render-engineer: FAIL, one line: VIEWER-TEST, audits/2026-12-30_value_review_draft9.md read script 4dc1a64ff56d, not the current 544645ae1875; audits/2026-12-30_pre_albert_opening.md)
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
-- [ ] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent
+- [x] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent
+  (30 Dec 2026, render-engineer: WORK/anthropic/opening-test-contact.jpg looked at, every second; heard by measure only: listen_check 3 soft flags, the same as the voiced hook, close listen 0 missed (audits/2026-12-30_listen_opening_film.md, _listen_close_opening_film.md). Nothing was sent)
 - [ ] **render-engineer** The outline and the opening sent to him for information, not for approval (when his topic message is on record): name `outline.md` and the opening file in the handoff note; the main chat sends them with `python3 scripts/deliver.py content/2026-12-30-anthropic --file WORK/opening-test.mp4 --name opening-v1-phone.mp4`; tick when sent, no reply is needed (with no topic message: [~] n/a, the approval request carries both)
 - [ ] **Albert approved the opening** (date; his own words only tick this box)
 
