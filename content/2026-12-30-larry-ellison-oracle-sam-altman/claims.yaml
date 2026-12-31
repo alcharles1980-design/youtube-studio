@@ -1921,6 +1921,7 @@ claims:
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
   note: 'Searched in full, 30 Dec 2026: 0 hits for OpenAI in this 10-Q, the 10-Q of 11 Sep 2026, the 10-K of 22 Jun 2026, the proxy and the December results release. Never say a filing shows the 300 billion.'
+  counterparty: 'not a deal: a search of a filing for a name, reviewed by source-researcher, 2026-12-31'
 - id: c123
   fact: Oracle itself does name OpenAI as a customer, in a release of 1 February 2026.
   says: []
@@ -2090,8 +2091,8 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
-  counterparty: 'not a deal: a total in a filing, reviewed by source-researcher, 2026-12-30'
   note: 'The filing discloses it: never "hidden". It names no customer: never "for OpenAI".'
+  counterparty: 'not a deal: the total of leases not yet started, no landlord named, reviewed by source-researcher, 2026-12-31'
 - id: c134
   fact: For 15 to 19 years.
   says:
@@ -2224,6 +2225,7 @@ claims:
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
   note: Contracts signed, not yet delivered. Not sales, not cash.
+  counterparty: 'not a deal: the total of all signed orders, no customer named, reviewed by source-researcher, 2026-12-31'
 - id: c143
   fact: About 15 percent of it falls due within 12 months.
   says:
@@ -4023,3 +4025,167 @@ claims:
   retrieved: '2026-12-30'
   note: 'Helper row: the year of the interview: c04 and c34 carry other values (12 years old, 4 people)'
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 16:50 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho)'
+
+# ===== 19. ROWS THE SCRIPT ASKED FOR (31 Dec 2026): not spoken yet; on speaking one, add its says and its line in Sources =====
+- id: c264
+  fact: 'What a large language model is: software trained on a very large amount of text, which answers a question put to it.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-03-14'
+  source: 'UK National Cyber Security Centre, "ChatGPT and large language models: what''s the risk?", 14 Mar 2023'
+  url: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+  kind: primary
+  quote: An LLM is where an algorithm has been trained on a large amount of text-based data, typically scraped from the open internet
+  retrieved: '2026-12-31'
+  saved: research/sources/ncsc-2023-03-14-chatgpt-and-llms-excerpt.txt
+  note: A government body's own explanation. It does not say these models are "the software behind today's artificial intelligence".
+- id: c265
+  fact: OpenAI makes ChatGPT, and ChatGPT runs on a language model.
+  says: []
+  used_in:
+  - outline
+  as_of: '2023-03-14'
+  source: 'UK National Cyber Security Centre, "ChatGPT and large language models: what''s the risk?", 14 Mar 2023'
+  url: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+  kind: primary
+  quote: ChatGPT is an artificial intelligence chatbot developed by OpenAI, a US tech startup. It's based on GPT-3 , a language model released in 2020 that uses deep learning to produce human-like text
+  retrieved: '2026-12-31'
+  saved: research/sources/ncsc-2023-03-14-chatgpt-and-llms-excerpt.txt
+  note: 'Outline request 7. The model named is the one of 2023: say "a language model", never which one it runs on now.'
+- id: c266
+  fact: OUR SUM. 45.9 billion dollars of signed orders left the pile between 31 August and 30 November 2026 in another way than the quarter's sales.
+  says: []
+  used_in:
+  - outline
+  value: 45900000000
+  unit: USD
+  as_of: '2026-11-30'
+  kind: own
+  calc: c148 + c194 - c212 - c142
+  stale_after: '2027-03-11'
+  note: '664 + 42 - 22.1 = 683.9; 683.9 - 638 = 45.9 billion. Say "about 46 billion, by our sum": the inputs are rounded, the 42 is cloud infrastructure only, and not every sale has to come out of the orders. Oracle gives no figure for what it took out under the US rule: never call the 45.9 Oracle''s figure or "cancelled orders". Beside it goes c267.'
+- id: c267
+  fact: 'Oracle''s answer on the orders it took out: most of their value was replaced within the quarter, the rest in early December.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: Net-net due to strong demand, we were able to replace a majority of the value of those removed contracts within the quarter itself at similar or better terms, and we signed additional new contracts to replace the remainder in the first weeks of December
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  speaker: Hilary Maxson
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  stale_after: '2027-03-11'
+  counterparty: 'not a deal: the finance chief on many contracts, no customer named, reviewed by source-researcher, 2026-12-31'
+  note: 'The fair other side of c150 and c266. The December contracts are not in the 638 billion. Same page in the call: she lists new contracts, sales and the removals as "basically" all that moved the orders.'
+- id: c268
+  fact: OUR SUM. For each dollar of yearly sales, Oracle owed about nine times as much at 30 November 2026 as at 31 May 1991.
+  says: []
+  used_in:
+  - outline
+  value: 8.995
+  unit: times
+  as_of: '2026-11-30'
+  kind: own
+  calc: ((c154 + c155) / (c130 + c160 - c161)) / ((c63 + c64) / c55)
+  stale_after: '2027-03-11'
+  note: '1.733 / 0.1927 = 8.995. Same units both years: all borrowings, no leases, over twelve months of sales. Say "about nine times as much for each dollar of sales", never "nine times the debt" (the debt itself is about 680 times bigger).'
+- id: c269
+  fact: 'Oracle''s whole sales in the quarter to 31 August 2014: 8.6 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 8596000000
+  unit: USD
+  as_of: '2014-08-31'
+  source: Oracle Corporation, results release for the quarter to 31 Aug 2014, 18 Sep 2014 (Form 8-K, accession 0001193125-14-345688, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312514345688/d788531dex991.htm
+  kind: primary
+  quote: Total Revenues 8,596 100% 8,372 100% 3%
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2014-09-18-8k-results-full.txt
+  note: 'In millions. The base for the 138 million of the same quarter (c89): 1.6 percent. Three months against three months.'
+- id: c270
+  fact: 'Oracle''s borrowings due within a year at 31 May 2024: 10.6 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 10605000000
+  unit: USD
+  as_of: '2024-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2024 (fiscal 2024), filed 20 Jun 2024, accession 0000950170-24-075605
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm
+  kind: primary
+  quote: Notes payable and other borrowings, current $ 10,605 $ 4,061
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2024-06-20-10k.txt
+  note: In millions; the second figure is 2023.
+- id: c271
+  fact: 'Oracle''s borrowings due later at 31 May 2024: 76.3 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 76264000000
+  unit: USD
+  as_of: '2024-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2024 (fiscal 2024), filed 20 Jun 2024, accession 0000950170-24-075605
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm
+  kind: primary
+  quote: Notes payable and other borrowings, non-current 76,264 86,420
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2024-06-20-10k.txt
+  note: In millions; the second figure is 2023.
+- id: c272
+  fact: OUR SUM. Eleven days before OpenAI turned to its computers, Oracle already owed 86.9 billion dollars.
+  says: []
+  used_in:
+  - outline
+  value: 86869000000
+  unit: USD
+  as_of: '2024-05-31'
+  kind: own
+  calc: c270 + c271
+  note: 'The 10-K prints the same total, 86,869. It is 64 percent of the 134.9 billion of 30 November 2026 (c156): the filings show no loan as being "for OpenAI", on either date. OpenAI date: 11 June 2024 (c110).'
+- id: c273
+  fact: 'OUR SUM. All Oracle''s borrowings at 31 May 1991: 198.1 million dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 198056000
+  unit: USD
+  as_of: '1991-05-31'
+  kind: own
+  calc: c63 + c64
+  note: The top half of the 19 cents (c65).
+- id: c274
+  fact: The year to May 1991 was Oracle's first losing year.
+  says: []
+  used_in:
+  - outline
+  as_of: '1991-05-31'
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
+  kind: secondary
+  quote: posted its first annual loss in history, of $12.4 million
+  retrieved: '2026-12-31'
+  saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
+  note: Carries only the words "its first losing year"; the amount is c54, from the filing. Add the line to says and to Sources with the next draft.
+- id: c275
+  fact: In 1990 the managers were still the people who had built Oracle with him when it was small, and it had outgrown them (his words).
+  says: []
+  used_in:
+  - outline
+  as_of: '1997-05-22'
+  source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
+  url: https://www.achievement.org/achiever/larry-j-ellison/
+  kind: primary
+  quote: The people who were running the company, the billion-dollar company, were the same people that had run the company when we were a 15 million-dollar company, one twentieth the size. I had an incredible sense of loyalty to those people who had worked with me to build Oracle. ... The company had outgrown the management.
+  speaker: Larry Ellison
+  retrieved: '2026-12-31'
+  saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
+  recording_check: 'NOT CHECKED word for word against the recording: published transcript only. Tell it, do not voice it as a quotation'
+  note: 'For the line "The managers were the same people who had built Oracle with him when it was small, and it had outgrown them", instead of a longer c73. His arithmetic slips ("one twentieth"): do not use it.'
