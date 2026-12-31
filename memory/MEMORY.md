@@ -116,6 +116,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-31 · a result is not proven unless every input it read can be re-checked; design that before building _(ops/status-autotick, unknown)_
 - 2026-12-31 · run tests/test_docs_quotes.py on a branch before shipping it _(ops/status-autotick, unknown)_
 - 2026-12-31 · never restate a rule by hand: a rule lives in several pages and linters; generate the comparison instead _(ops/style-v7, unknown)_
+- 2026-12-31 · several passed changes queue behind one merge slot: each must re-join main and be re-stamped; merge the tool fixes first next time _(ops/ship-trips, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

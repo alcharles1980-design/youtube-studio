@@ -551,3 +551,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i720 | 2026-12-31 | retro 712a4544d0e1 (gotcha) | showrunner | a new test that scans the repo must be added to affected.py's lists in the same change | NEW | near i654 | open | 2027-01-07 |
 | i708 | 2026-12-31 | retro a6d411dad3ac (gotcha) | showrunner | three failed rounds on one part: split it, do not patch a fourth time | NEW |  | open | 2027-01-07 |
 | i713 | 2026-12-31 | retro a071688343bb (gotcha) | showrunner | run tests/test_c9_clean_tree.py locally before a ship whenever ship.sh or its messages name a new script | NEW |  | open | 2027-01-07 |
+| i723 | 2026-12-31 | retro 5ad3c0995f1e (gotcha) | showrunner | several passed changes queue behind one merge slot: each must re-join main and be re-stamped; merge the tool fixes first next time | NEW |  | open | 2027-01-07 |
