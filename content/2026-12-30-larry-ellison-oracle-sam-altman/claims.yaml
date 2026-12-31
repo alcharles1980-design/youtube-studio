@@ -247,8 +247,9 @@ claims:
 - id: c16
   fact: 'His first wife left: he "lacked ambition".'
   says:
-  - She told me I lacked ambition
-  - His wife divorced him
+  - His marriage didn't last either
+  - Before his wife divorced him
+  - she told me I lacked ambition
   used_in:
   - script
   as_of: '2016-05-13'
@@ -696,7 +697,7 @@ claims:
 - id: c44
   fact: 'Double every year: the order he gave.'
   says:
-  - Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set, which was to double sales every year
+  - Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year
   used_in:
   - script
   as_of: '2007-06-12'
@@ -776,9 +777,10 @@ claims:
   saved: research/sources/encyclopedia-oracle-corporation-1990-92-excerpt.txt
 - id: c49
   fact: 'The same year after correction: sales of 916.4 million dollars.'
-  says: []
+  says:
+  - along with sales that Ellison's company had already counted
   used_in:
-  - outline
+  - script
   value: 916390000
   unit: USD
   as_of: '1990-05-31'
@@ -933,7 +935,7 @@ claims:
 - id: c60
   fact: A near-death experience, says an early employee who stayed.
   says:
-  - a near death experience
+  - a near death experience because of its aggressive accounting
   used_in:
   - script
   as_of: '2007-06-12'
@@ -1235,7 +1237,7 @@ claims:
 - id: c79
   fact: Within three years it was earning 283.7 million dollars.
   says:
-  - In the year to May 1994, it made a profit of 283.7 million dollars
+  - By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994
   used_in:
   - script
   value: 283720000
@@ -1395,7 +1397,7 @@ claims:
 - id: c89
   fact: In summer 2014 renting out computing power brought in 138 million dollars a quarter.
   says:
-  - renting out computing power was still small, at 138 million dollars in three months
+  - renting out computing power brought in 138 million dollars of sales in three months
   used_in:
   - script
   value: 138000000
@@ -1950,7 +1952,7 @@ claims:
 - id: c124
   fact: Asked about OpenAI on 14 December 2026, Oracle's finance chief said they are confident, and that it is in the audited orders.
   says:
-  - said that month that OpenAI is counted in the orders, but she didn't say how large a part it is
+  - said that month that OpenAI is counted in the orders
   used_in:
   - script
   as_of: '2026-12-14'
@@ -2106,7 +2108,7 @@ claims:
   fact: For 15 to 19 years.
   says:
   - rents a whole building for up to 19 years
-  - to be paid over 15 to 19 years
+  - The leases run for 15 to 19 years
   used_in:
   - script
   as_of: '2026-11-30'
@@ -2220,8 +2222,8 @@ claims:
 - id: c142
   fact: 'Signed orders: 638 billion dollars.'
   says:
-  - to that 638
   - By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders
+  - to 638 billion
   used_in:
   - script
   value: 638000000000
@@ -2240,7 +2242,7 @@ claims:
   fact: About 15 percent of it falls due within 12 months.
   says:
   - Oracle expects only about 15 percent of that pile to become sales within twelve months
-  - so most of the money is more than a year away
+  - so most of those sales are more than a year away
   used_in:
   - script
   value: 15
@@ -2528,7 +2530,7 @@ claims:
 - id: c164
   fact: 'Spent on equipment and buildings in those six months: 59.3 billion dollars.'
   says:
-  - So the building alone cost more than everything it sold
+  - That's more than everything it sold
   used_in:
   - script
   value: 59324000000
@@ -2571,7 +2573,7 @@ claims:
 - id: c167
   fact: Of which customers paid 11.9 billion in advance.
   says:
-  - Some customers paid in advance
+  - even with some customers paying in advance
   used_in:
   - script
   value: 11867000000
@@ -2760,7 +2762,7 @@ claims:
 - id: c180
   fact: 'Profit in the same six months: 9.7 billion dollars.'
   says:
-  - it made a profit of 9.7 billion dollars in the six months to November 2026
+  - with a profit of 9.7 billion dollars in the six months to November 2026
   - This time it's making money
   used_in:
   - script
@@ -2826,7 +2828,7 @@ claims:
 - id: c184
   fact: The leases run longer than the customers' contracts.
   says:
-  - its leases and its customers' contracts typically don't line up
+  - its leases and customers' contracts typically don't line up
   used_in:
   - script
   as_of: '2026-05-31'
@@ -2883,7 +2885,7 @@ claims:
   fact: Fully funded until 2030, says Oracle.
   says: []
   used_in:
-  - outline
+  - script
   as_of: '2026-12-14'
   source: Oracle Corporation, results release for the quarter to 30 Nov 2026, 14 Dec 2026 (Form 8-K, accession 0001193125-26-495937, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
@@ -3387,7 +3389,7 @@ claims:
   fact: 'Plan: growth pays for itself from the year to May 2029.'
   says: []
   used_in:
-  - outline
+  - script
   as_of: '2026-10-28'
   source: 'Oracle Corporation, "Oracle Investor Day 2026: Accelerating Value Creation", 28 Oct 2026 (Form 8-K, accession 0001193125-26-435853, Exhibit 99.1)'
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm
@@ -3400,7 +3402,7 @@ claims:
   fact: 'Plan: building peaks in the years to May 2027 and 2028.'
   says: []
   used_in:
-  - outline
+  - script
   as_of: '2026-10-28'
   source: 'Oracle Corporation, "Oracle Investor Day 2026: Accelerating Value Creation", 28 Oct 2026 (Form 8-K, accession 0001193125-26-435853, Exhibit 99.1)'
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538dex991.htm
@@ -3747,7 +3749,7 @@ claims:
 - id: c244
   fact: 'OUR SUM. Sales grew only 7 percent in the four years to May 2021: the cost of coming late to the cloud.'
   says:
-  - in the year to May 2021, sales were only 7 percent higher than four years before
+  - four years later, sales were only 7 percent higher
   used_in:
   - script
   value: 7.1
@@ -3953,7 +3955,6 @@ claims:
   fact: 'The loss of the year to 31 May 1991, as a size: 12.4 million dollars.'
   says:
   - Oracle ended the year to May 1991 with a loss of 12.4 million dollars
-  - while his company was losing money in the year to May 1991
   - it was losing money
   used_in:
   - script
@@ -4115,7 +4116,7 @@ claims:
 - id: c269
   fact: 'Oracle''s whole sales in the quarter to 31 August 2014: 8.6 billion dollars.'
   says:
-  - renting out computing power was still small
+  - out of Oracle's 8.6 billion
   used_in:
   - script
   value: 8596000000
@@ -4185,6 +4186,7 @@ claims:
   fact: The year to May 1991 was Oracle's first losing year.
   says:
   - its first losing year
+  - there's one big difference from 1991
   used_in:
   - script
   as_of: '1991-05-31'
@@ -4368,7 +4370,7 @@ claims:
 - id: c286
   fact: OUR SUM, a size only. In the six months to 30 November 2026, Oracle's buildings and equipment took 29.8 billion dollars more cash than its business brought in.
   says:
-  - In those six months, the building took 29.8 billion dollars more cash than the business brought in
+  - the building took 29.8 billion dollars more cash than the business brought in
   used_in:
   - script
   value: 29814000000
@@ -4453,9 +4455,10 @@ claims:
   note: Supports "In 1990, Ellison realised he'd have to change the people running it". Never "in 1990 he fired them".
 - id: c292
   fact: In the partnership with OpenAI, Oracle is the one developing the new sites (OpenAI's statement).
-  says: []
+  says:
+  - In that partnership, Ellison's Oracle builds the data centres
   used_in:
-  - outline
+  - script
   as_of: '2025-09-23'
   source: OpenAI, "OpenAI, Oracle, and SoftBank expand Stargate with five new AI data center sites", 23 Sep 2025
   url: https://openai.com/index/five-new-stargate-sites/
@@ -4469,9 +4472,10 @@ claims:
   note: 'SUPPORTS LINE 11: "In that partnership, Ellison''s side is to build. Oracle builds the data centres". Give it those says when the script''s Sources section names c292 (handoff 11). "Builds" is our plain word for "developed by". Oracle does not do it alone: the page''s update of 22 October 2025 says the Wisconsin site is developed by Oracle "in partnership with Vantage", and Oracle rents many of its data centres (its 10-Q, 263 billion dollars of leases). Never say Oracle owns them. The page also names Sam Altman "CEO of OpenAI".'
 - id: c293
   fact: On 9 September 2025, on its results call, Oracle's chief executive named OpenAI first among customers it had signed significant cloud contracts with.
-  says: []
+  says:
+  - On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump
   used_in:
-  - outline
+  - script
   as_of: '2025-09-09'
   source: Oracle Corporation, Q1 FY2026 earnings call, 9 Sep 2025, transcript carried by Stock Analysis (not Oracle's own copy)
   url: https://stockanalysis.com/stocks/orcl/transcripts/355250-q1-2026/
