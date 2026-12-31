@@ -16,6 +16,9 @@ claims:
   value: 2000000000
   as_of: '2026-03-31'
   quote: we want to have a stake in that future
+  speaker: Jensen Huang
+  url: https://example.com/8k
+  saved: research/sources/x.txt
   note: 'REFUSED: "we want to be an investor in them".'
 # a comment between rows
 - id: c2
@@ -29,7 +32,7 @@ claims:
   used_in: [outline]
   sensitive: true
 '''
-GOOD = 'Nvidia paid 2 billion dollars for Marvell shares on 31 March 2026'
+GOOD = 'Nvidia paid 2 billion dollars in cash for Marvell shares on 31 March 2026'
 BAD = {      # wording -> what the reason must name
     'Nvidia paid 3 billion dollars for Marvell shares': 'figure',
     'Nvidia paid 2 billion dollars for Marvell shares, 40 percent more': 'figure',
@@ -88,6 +91,35 @@ def test_a_quote_must_be_the_rows_word_for_word():
         v = make(d, [f'He said "{ok}"', f'He said "{wrong}"'])
         run(v, {'c1': [f'He said "{wrong}"']}); assert (v / 'claims.yaml').read_text() == LEDGER
         code, out = run(v, {'c1': [f'He said "{ok}"']}); assert 'applied  c1' in out, out
+
+
+KIND = {      # no new number, name or claim word: each adds or drops something the row does not say (c149 was the first)
+    'clause': 'Nvidia paid 2 billion dollars in cash for Marvell shares, whose chips turn electric signals into light',
+    'cause': 'Nvidia paid 2 billion dollars in cash for Marvell shares to secure supply',
+    'comparison': 'Nvidia paid 2 billion dollars in cash for Marvell shares, like its earlier deals',
+    'qualifier': 'Nvidia paid 2 billion dollars in cash for Marvell shares at a discount',
+    'attribution': 'Huang said Nvidia paid 2 billion dollars in cash for Marvell shares',
+    'around a quote': 'He admitted "we want to have a stake in that future"',
+    'swapped': 'Marvell shares paid 2 billion dollars in cash for Nvidia',
+}
+
+
+def test_wording_the_row_does_not_say_is_never_applied():
+    with tempfile.TemporaryDirectory() as d:
+        v = make(d, KIND.values())
+        for name, says in KIND.items():
+            code, out = run(v, {'c1': [says]})
+            assert code == 0 and (v / 'claims.yaml').read_text() == LEDGER, (name, out)
+            note = (v / 'drafts/needs_researcher.md').read_text()
+            assert '- why: ' in note and '- fact: Nvidia paid' in note and '- source: https://example.com/8k (saved: research/sources/x.txt)' in note, note
+
+
+def test_a_dropped_hedge_goes_to_the_researcher():
+    with tempfile.TemporaryDirectory() as d:
+        v = make(d, ['the shares turn into 22 million', 'the shares can turn into at most 22 million'])
+        (v / 'claims.yaml').write_text(LEDGER + '- id: c4\n  fact: If approved, the shares can turn into at most 22 million.\n  says: []\n  used_in: [outline]\n')
+        code, out = run(v, {'c4': ['the shares can turn into at most 22 million']}); assert '0 row(s) applied' in out and 'if' in out, out
+        code, out = run(v, {'c4': ['the shares turn into 22 million']}); assert '0 row(s) applied' in out, out
 
 
 def test_the_hook_takes_a_says_only_change_from_the_scriptwriter_and_nothing_else():

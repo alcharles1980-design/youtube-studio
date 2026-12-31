@@ -7,6 +7,8 @@ usage: python3 scripts/ledger_apply.py content/<folder> <says file> [--dry-run] 
 The says file is `says: {c01: [words], ...}` (the file contract_check --says reads). Each list REPLACES that row's says.
 
 A row is applied only when nothing but `says` changes and every NEW wording (a wording the row already has is not judged again):
+  - outside its quotation marks, is the row's own words: one unbroken run of one sentence of its fact, quote or present says ("a", "an",
+    "the" aside), keeping that sentence's hedges; around a quotation only the row's own speaker and "said";
   - stands in a spoken paragraph of script.md;
   - holds no number, date or name that the row's own fact, value, unit, as_of, source, quote, speaker or counterparty does not hold
     (never its note: a note can hold what was refused), and its figures agree with the row's value as contract_check reads them;
@@ -15,8 +17,8 @@ A row is applied only when nothing but `says` changes and every NEW wording (a w
   - brings no negation, superlative, "only/first/every" or "because" that the row's own words do not have;
   - is not on a row marked `sensitive: true`.
 Everything else goes to drafts/needs_researcher.md with the reason. What was applied is added to drafts/ledger_apply_log.md (who proposed
-it, old words, new words). Running it twice changes nothing. NOT judged: whether the sentence means what the source means (who did what
-to whom). The fact review reads the script and the changed rows for that. Exit 0 = ran (read the counts); 2 = could not run."""
+it, old words, new words). Running it twice changes nothing. So it applies restatements, trims and removals; script wording of its own
+goes to the researcher (30 Dec 2026: a looser rule applied a clause no source held, Marvell c149). Exit 0 = ran (read the counts); 2 = could not run."""
 import datetime, hashlib, os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -42,6 +44,12 @@ CLAIM_WORDS = {'a negation': r"\b(?:no|not|never|nobody|none|nothing|nowhere|wit
 OPENERS = set("""Asked All Also Another Any Around As Both Can Could Did Do Does Had Has Have How Is Are Was Were May Might Must Now Once One
 Said Says Should Some Such Than Then They Things Today Together Was Will Would Which Its Let Look Put Take Nothing Nobody None Never Instead
 Back Next Last First Later Earlier Again Yet Too Very Much More Less Few Several Other Others Same Each Either Whether Where While Whose""".split())
+
+
+# words whose loss changes a claim: a matched sentence that holds one is only restated by a wording that keeps it
+HEDGES = set("""may might can could would should will expect expects expected plan plans planned forecast aim aims about around roughly nearly almost
+up most least if unless until not no never none only some part partly less more than agreed proposed announced alleged charged according
+reported reportedly says said claims claimed estimated estimate unaudited""".split())
 
 
 class CannotRun(Exception): pass
@@ -121,6 +129,40 @@ def unconfirmed(row):
     return bool(r) and not r.upper().startswith('CONFIRMED')
 
 
+def tokens(text):
+    """the words of a sentence as compared: contract_check's normal form, without dates, "a", "an", "the" or end punctuation."""
+    return [w for w in (x.strip(".'") for x in cc.norm(dates_in(text)[1]).split()) if w and w not in ('a', 'an', 'the')]
+
+
+def row_sentences(row):
+    """the sentences a new wording may restate: the fact, the quote and wordings already in the ledger."""
+    return [s for text in [row.get('fact'), row.get('quote'), *(row.get('says') or [])] for s in re.split(r'(?<=[.!?])["”]?\s+|\.\.\.|…|;', str(text or '')) if s.strip()]
+
+
+def restates(row, phrase):
+    """None when the wording, outside its quotation marks, is one unbroken run of words of ONE sentence of the row, keeping that sentence's
+    hedges; else why not. A clause, cause, comparison, qualifier or attribution of the writer's own cannot pass: its words are not in the run."""
+    outside = cc.QUOTED.sub(' | ', phrase)
+    dates = dates_in(outside)[0]; as_of = dates_in(str(row.get('as_of') or ''))[0]
+    want = [tokens(part) for part in outside.split('|')]
+    want = [w for w in want if w]
+    if quoted(phrase):      # words around a quotation: only who said it, and only the row's own speaker
+        who = set(cc.norm(str(row.get('speaker') or '')).split())
+        if not who and want: return 'words around a quotation on a row with no speaker'
+        extra = [t for w in want for t in w if t not in who | {'he', 'she', 'said', 'says'}]
+        return f'words around the quotation that are more than who said it ("{" ".join(extra)[:60]}")' if extra else None
+    words = want[0] if want else []
+    why = 'the wording is not the row\'s own words (one unbroken run of one sentence of its fact, quote or present says)'
+    for sent in row_sentences(row):
+        have = tokens(sent)
+        if not words or not any(have[i:i + len(words)] == words for i in range(len(have) - len(words) + 1)): continue
+        if any(not any(all(a is None or a == b for a, b in zip(d, h)) for h in dates_in(sent)[0] + as_of) for d in dates): why = 'a date that does not stand in the same sentence of the row (or its as_of)'; continue
+        lost = sorted((HEDGES & set(have)) - set(words))
+        if lost: why = f'the row\'s sentence also says "{" ".join(lost)}", which the wording leaves out'; continue
+        return None
+    return why
+
+
 def judge(row, phrase, spoken, ordinary):
     """-> the reasons this new wording needs the researcher ([] = safe)."""
     why = []; p = cc.norm(phrase)
@@ -164,6 +206,7 @@ def judge(row, phrase, spoken, ordinary):
     ours = low(cc.QUOTED.sub(' ', phrase))      # a quotation's own words were judged above
     for kind, pat in CLAIM_WORDS.items():
         if re.search(pat, ours) and not re.search(pat, sup): why.append(f'{kind} ("{re.search(pat, ours).group(0)}") that the row\'s own words do not have')
+    if not why and (not_said := restates(row, phrase)): why.append(not_said)      # the specific reasons above come first; this one stands behind them
     return list(dict.fromkeys(why))
 
 
@@ -276,7 +319,12 @@ def apply(v, says_file, dry=False, by='scriptwriter'):
         note = v / 'drafts/needs_researcher.md'
         if ask:
             note.parent.mkdir(exist_ok=True)
-            atomic(note, f'# Says the tool did not apply, from {says_file.name}: for the source-researcher\n' + ''.join(f'- {c}: ' + ' | '.join(w) + f'\n  - proposed: {says.get(c, "")}\n' for c, w in ask.items()))
+            def entry(c, w):
+                r = rows.get(c, {})
+                lines = [f'## {c}', *(f'- why: {x}' for x in w), f'- proposed: {says.get(c, "")}']
+                if r: lines += [f'- fact: {r.get("fact", "")}', f'- source: {r.get("url") or r.get("source") or "none"}' + (f' (saved: {r["saved"]})' if r.get('saved') else '')]
+                return '\n'.join(lines) + '\n'
+            atomic(note, f'# Says the tool did not apply ({len(ask)}), from {says_file.name}: for the source-researcher\n' + ''.join(entry(c, w) for c, w in ask.items()))
         elif note.exists(): note.unlink()
     return changes, ask, same
 
