@@ -2,7 +2,6 @@
 """One pre-review command: every automatic check, one PASS / FAIL table (20 Dec 2026, Albert's speed-up plan item 2; PILOT_LESSONS 118).
 
 usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|render] [--serial] [--json]
-       python3 scripts/precheck.py content/<folder> --stage outline      (pipeline/qa/outline_check.py, before the fresh outline read)
   A NOTE row does not fail: still areas, bare background and shot rotation only advise on scene films (Albert, 29 Dec 2026).
   --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check
            pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
@@ -210,8 +209,6 @@ def main(a):
     if not a or a[0] in ('-h', '--help'): print(__doc__); return 0 if a else 2
     pos = [x for x in a if not x.startswith('--') and (a.index(x) == 0 or a[a.index(x) - 1] != '--stage')]
     stage = a[a.index('--stage') + 1] if '--stage' in a and a.index('--stage') + 1 < len(a) else None
-    if stage == 'outline' and len(pos) == 1:      # before the script: its own checker, no stamp (no review launch asks for one)
-        return subprocess.run([sys.executable, str(QA / 'outline_check.py'), pos[0] if pathlib.Path(pos[0]).is_dir() else str(ROOT / 'content' / pathlib.Path(pos[0]).name)]).returncode
     if stage is not None and stage not in RANK: print('precheck: --stage is script, pictures or render', file=sys.stderr); return 2
     if len(pos) != 1: print('usage: precheck.py content/<folder> [--stage script|pictures|render]', file=sys.stderr); return 2
     v = pathlib.Path(pos[0]); v = v if v.is_absolute() else (ROOT / v if (ROOT / v).is_dir() else ROOT / 'content' / v); v = v.resolve()

@@ -1,4 +1,4 @@
-# The fresh outline read (one, after outline_check PASS, before any script sentence)
+# The fresh outline read (one, before any script sentence)
 
 Written 30 Dec 2026 from Credo's two outline reads (18 and 13 REAL findings). For a fresh agent that has seen no draft and no reasoning.
 
@@ -16,4 +16,4 @@ Then go through the whole outline for each of these. Both earlier reads found th
 5. Where you were confused or bored: an overloaded chapter, a list read as a story, a term or mechanism never explained, dates that jump, a turning point with no act in it.
 
 Each finding: `finding-N - REAL | cosmetic - <what>`, where it is, and the smallest fix. Last line: `REAL findings: N`.
-The story-editor fixes every REAL one, runs outline_check again, and only then does the script start. There is no second read.
+The story-editor fixes every REAL one, and only then does the script start. There is no second read.

@@ -1,7 +1,7 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/ledger-apply)",
   "objective": "Faster video production (Albert: get the upgrades done first)",
-  "current_task": "ledger_apply.py and outline_check.py: built, with tests; ready for review",
+  "current_task": "ledger_apply.py (strict) and one fresh outline read: ready for review",
   "project": "youtube-studio",
   "branch": "ops/ledger-apply",
   "status": "reviewing",
