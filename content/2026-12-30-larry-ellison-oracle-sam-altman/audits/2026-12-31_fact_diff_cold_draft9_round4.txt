@@ -1,0 +1,82 @@
+(compared with the script as the previous review (content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2026-12-31_value_review_draft8.md) saw it)
+# Fact diff: /home/claude/youtube-studio-video-oracle/content/2026-12-30-larry-ellison-oracle-sam-altman/audits/_launch/old_script_ba18b4b9ea.md -> /home/claude/youtube-studio-video-oracle/content/2026-12-30-larry-ellison-oracle-sam-altman/script.md
+
+10 fact mentions gone, 11 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `8.65 percent`: The dearest of those new bonds cost it 8.65 percent a year.
+- **name** `CRN`: In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have to be 
+- **name** `InformationWeek`: In September 2008, as InformationWeek transcribed it, Ellison said what he made of all the talk.
+- **name** `OpenAI` x2: In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years.
+- **name** `Oracle` x2: Spread evenly, by our sum, that's nearly as much in a year as everything Oracle sold in the year to May 2026.
+- **name** `TechCrunch`: In fairness, by 2012 he had stopped fighting the word, TechCrunch reported.
+- **absolute** `all` x2: He put in 1,200 dollars, all the money in his pocket.
+
+## New (in the new version, not the old)
+- **number** `100`: On the costliest new ones, it pays 8 dollars and 65 cents a year for every 100 borrowed.
+- **number** `2026`: Spread evenly, by our sum, that's nearly as much in a year as everything Oracle sold in the year to May 2026.
+- **number** `638 billion`: By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders, from all of its customers and not just OpenAI.
+- **number** `65 cents`: On the costliest new ones, it pays 8 dollars and 65 cents a year for every 100 borrowed.
+- **number** `8 dollars`: On the costliest new ones, it pays 8 dollars and 65 cents a year for every 100 borrowed.
+- **date** `November 2026`: By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders, from all of its customers and not just OpenAI.
+- **name** `June`: Years later, Ellison could say, "And in fact we did." Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982.
+- **name** `November` x2: By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders, from all of its customers and not just OpenAI.
+- **name** `Stargate`: On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.
+- **absolute** `every`: Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "And a US rule of November 2026 restricts some advanced computing services for customers based in certain places, and Oracle took some contracts out because of it." <- c150 (Oracle Corporation, Fo
+- added:   - "But that says nothing about the years ahead." <- narration or our reading, with no figure, date, name or quote of its own
+- added:   - "But the next four years added only 7 percent." <- c244 (ours: (c242 / c241 - 1) * 100, = 7.1)
+- removed:   - "By its own count, OpenAI ended 2025 selling at a pace of more than 20 billion dollars a year, about a third of our figure." <- c127 (OpenAI, "A business that scales with the value of intelligence
+- added:   - "By its own count, OpenAI ended 2025 selling at a pace of more than 20 billion dollars a year." <- c127 (OpenAI, "A business that scales with the value of intelligence", January 2026: "$2B ARR in 
+- removed:   - "By our sum, that's about nine times as much for each dollar of sales, and it leaves out today's leases." <- c268 (ours: ((c154 + c155) / (c130 + c160 - c161)) / ((c63 + c64) / c55), = 8.995)
+- removed:   - "Even so, its pile of orders shrank, from 664 billion to 638 billion." <- c142 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Remaining performance o
+- added:   - "Even so, more orders left its pile than came in, and it shrank from 664 billion to 638 billion." <- c142 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accessio
+- removed:   - "Every quarter, Oracle says, part of that pile turns into sales." <- c295 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published : "Every quarter also, a lot of
+- removed:   - "In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak." <- c68 (Oracle Systems Corporati
+- added:   - "In 1993, Oracle settled with the US markets regulator, the SEC, which had alleged that its reports were inaccurate because its accounting controls were too weak." <- c68 (Oracle Systems Corporati
+- added:   - "In September 2008, Ellison said what he made of all the talk." <- c85 (InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'", : "maybe I'm an idiot--but I have 
+- removed:   - "In September 2008, as InformationWeek transcribed it, Ellison said what he made of all the talk." <- c85 (InformationWeek, Bob Evans, "Oracle's Larry Ellison Embraces Cloud Computing's 'Idiocy'",
+- removed:   - "In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have to be translated into products that are s
+- added:   - "In September 2025, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have to be translated into products that are sold"." <- c238 (CRN 
+- removed:   - "In fairness, by 2012 he had stopped fighting the word, TechCrunch reported." <- c87 (TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage : "I’m no longer res
+- added:   - "In fairness, by 2012 he had stopped fighting the word." <- c87 (TechCrunch, "Larry Ellison Has Learned To Embrace Cloud Computing", 30 May 2012 (on-stage : "I’m no longer resisting the name. Call
+- removed:   - "In the year to May 2026, no single customer, OpenAI included, made up a tenth of its sales." <- c261 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 Jun 2026: "
+- added:   - "It came to 134.9 billion dollars across the whole company, and was already well over half that much before OpenAI used its computers." <- c156 (ours: c154 + c155, = 134851000000); c272 (ours: c27
+- removed:   - "Its finance chief said most of their value was replaced within those three months, and the rest in early December." <- c267 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 
+- added:   - "Its finance chief said new ones replaced most of their value by the end of November, and the rest in early December, too late for the 638 billion." <- c267 (Oracle Corporation, Q2 FY2027 Earnings
+- added:   - "Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026." <- c261 (Oracle Corporation, Form 10-K for the year to 31 May 2026 (fiscal 2026), filed 22 
+- removed:   - "On that day's call, by an outside transcript, its chief executive named OpenAI among the customers it had signed, but gave no figure for OpenAI's part of the jump." <- c293 (Oracle Corporation, Q
+- added:   - "On that day's call, its chief executive named OpenAI among the customers it had signed." <- c293 (Oracle Corporation, Q1 FY2026 earnings call, 9 Sep 2025, transcript carried by Stock Analy: "We h
+- added:   - "On the costliest new ones, it pays 8 dollars and 65 cents a year for every 100 borrowed." <- c174 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "$1.
+- added:   - "Oracle also took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places." <- c150 (Oracle Corporation, Form 10-Q f
+- added:   - "Oracle's debt isn't the cost of one deal, though." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "Oracle's finance chief, Hilary Maxson, said that month that OpenAI is counted in the orders." <- c124 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published : 
+- added:   - "Part of it turned into sales, as Oracle says happens every quarter." <- c295 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published : "Every quarter also, a lo
+- added:   - "So an average year of the partnership is about three times its customer's sales pace." <- c132 (ours: (c121 / 5) / c127, = 3.0)
+- added:   - "That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more for Stargate." <- c120 (OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", 22 Jul 2025: "O
+- removed:   - "That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more together." <- c120 (OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", 22 Jul 2025: "Oracl
+- added:   - "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure." <- c124 (Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 20
+- removed:   - "That sum covers all 134.9 billion dollars Oracle had borrowed, though, not the cost of one deal, and Oracle already owed well over half that much before OpenAI used its computers." <- c156 (ours:
+- added:   - "That's about nine times as much for each dollar of sales, and it leaves out today's leases." <- c268 (ours: ((c154 + c155) / (c130 + c160 - c161)) / ((c63 + c64) / c55), = 8.995)
+- removed:   - "That's more than everything it sold." <- c164 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "Capital expenditures ( 59,324 ) ( 20,535 )")
+- added:   - "That's why we call it a bet." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "The dearest of those new bonds cost it 8.65 percent a year." <- c174 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, filed 15 Dec 2026, accession: "$1.5 billion of 8.65% senior not
+- removed:   - "Then growth all but stopped, and four years later, sales were only 7 percent higher." <- c244 (ours: (c242 / c241 - 1) * 100, = 7.1)
+- added:   - "This time it's making money, and from June to November 2026 investors put more in, at a price." <- c173 (ours: c171 + c172, = 39737000000); c180 (Oracle Corporation, Form 10-Q for the quarter to 
+- removed:   - "This time it's making money, and investors are still putting more in, at a price." <- c173 (ours: c171 + c172, = 39737000000); c180 (Oracle Corporation, Form 10-Q for the quarter to 30 Nov 2026, 
+- removed:   - "We call building for that customer a bet, and the word is ours." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - Sales chart: c49, c55, c276, c277, c278 (Oracle 10-K for the year to 31 May 1994); c241 to c243, c279 to c285 (Oracle's 10-Ks and our SEC pull). Shareholders' suit, 23.25 million: c71. The supplie
+- added:   - Sales chart: c49, c55, c276, c277, c278 (Oracle 10-K for the year to 31 May 1994); c241 to c243, c279 to c285 (Oracle's 10-Ks and our SEC pull). Shareholders' suit, 23.25 million: c71. The supplie
+- removed: Built from the spoken words, claims.yaml and drafts/says_proposed_draft8.yaml with the SpaceX folder's drafts/build_sources.py (PILOT_LESSONS 95): every spoken sentence, the rows whose `says` hold its
+- added: Built from the spoken words, claims.yaml and drafts/says_proposed_draft9.yaml with the SpaceX folder's drafts/build_sources.py (PILOT_LESSONS 95): every spoken sentence, the rows whose `says` hold its
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
