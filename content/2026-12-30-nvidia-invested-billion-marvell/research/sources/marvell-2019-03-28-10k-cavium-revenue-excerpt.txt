@@ -1,0 +1,10 @@
+SOURCE: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Net revenue in fiscal 2019 was $2.9 billion and was 19% higher than net revenue of $2.4 billion in fiscal 2018. The increase was primarily due to a 37% increase in sales of our networking products and 10% increase in sales of our storage products, mainly due to the addition to revenue from our Cavium businesses, offset by a 9% decrease in sales of our other products.
+[...]
+Our net revenue for fiscal 2019 increased by $456.6 million compared to net revenue for fiscal 2018. This increase was primarily due to increased sales of our networking products by 37% and higher sales of our storage products by 10%, with sales benefiting from our acquisition of Cavium, which occurred in the second quarter of fiscal 2019. This increase was partially offset by decreased sales of our other products, which were down 9% compared to fiscal 2018. Average selling prices increased 23% compared to fiscal 2018, and unit shipments were 5% lower compared to fiscal 2018, for an overall increase in net revenue of 19%.
+[...]
+Since the date of the acquisition, Cavium contributed $487.1 million of the consolidated net revenue for the year ended February 2, 2019. Post-acquisition income (loss) on a standalone basis is impracticable to determine as the Company has been integrating Cavium into the Company's existing operations.

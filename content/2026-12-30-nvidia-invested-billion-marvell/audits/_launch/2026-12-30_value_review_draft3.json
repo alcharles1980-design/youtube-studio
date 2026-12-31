@@ -1,0 +1,52 @@
+{
+  "kind": "viewer",
+  "key": "value_review",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "3",
+  "round": 1,
+  "scored_rounds_before": 0,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-30_value_review_draft3.md",
+  "prompt": "pipeline/qa/value_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Viewer test",
+  "stamp": [
+    "Script sha: a2705d05898e",
+    "Claims sha: 91be5247c171",
+    "Revision: c06c0c84",
+    "Claims blob: d60dc89eecab98112524663aaa19b73e0f019264",
+    "Spoken sha: 30330ae5965e",
+    "Screen sha: 10752746bd91",
+    "Scope: full",
+    "Brief sha: 071b30c37796"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2026-12-30_viewer_3/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "a2705d05898e",
+  "script_blob": "5e7e24b758adcb3ba008363e04c7a7677a7b04a6",
+  "tools": {},
+  "attach": [],
+  "cut": null,
+  "head": "c06c0c84bab9c84112aec9a5d6b10b6910e93a91",
+  "precheck": "precheck script PASS at 4644abf8 (2026-12-30 23:11 ET)",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-30_ai_tells_cold_draft3_round1.txt": [
+      "??",
+      "20b32bcee00faf61"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-30_fact_diff_cold_draft3_round1.txt": [
+      "??",
+      "28d6f64bd31f377e"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/2026-12-30_scorecard_draft3.json": [
+      "??",
+      "2bce2739be6a57ed"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-30 23:14 ET",
+  "state": "launched",
+  "albert_word": null,
+  "frames": []
+}

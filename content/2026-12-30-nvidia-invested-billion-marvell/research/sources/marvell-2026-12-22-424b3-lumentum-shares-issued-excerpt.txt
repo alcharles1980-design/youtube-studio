@@ -1,0 +1,11 @@
+SOURCE: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
+URL: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
+READ: 2026-12-30 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Shares of Lumentum Common Stock Outstanding as of October 29, 2026
+90,684,914
+[...]
+The unaudited pro forma condensed combined financial information reflects the acquisition of Lumentum for an estimated preliminary merger consideration of $52.0 billion. The fair value of the merger consideration expected to be transferred on the closing date includes (a) the estimated fair value of approximately $49.9 billion for approximately 408,180,653 shares of Marvell Common Stock to be issued, calculated using a closing share price of $122.28 as of November 20, 2026, (b) the estimated fair value of approximately $1.6 billion of Lumentum Series A Preferred Stock to be converted into Marvell Series B Preferred Stock, (c) the fair value of replacement equity awards attributable to pre-combination services of $510.0 million and (d) $0.4 million for the effective settlement of Marvell’s pre-existing outstanding accounts receivable from Lumentum as of October 31, 2026. The unaudited pro forma condensed combined financial information does not include equity awards that will, in the ordinary course of Lumentum’s business, either vest and settle and/or be granted between signing and closing of the merger.
+[...]
+Reflects the estimated fair value of 408.2 million shares of Marvell Common Stock to be issued to Lumentum common stockholders in connection with the Merger, based on 90.7 million Lumentum common shares outstanding, 10,374 common shares issued for the accelerated RSUs, 11,523 common shares issued for the accelerated ESPP, at an exchange ratio of 4.5. The estimated fair value of $49.9 billion is based on the Marvell share price of $122.28 as of November 20, 2026 used in the pro forma purchase consideration analysis and common stock value reflecting a $0.002 par value. The final number and fair value of shares issued will be determined at closing and may differ from these estimates.
