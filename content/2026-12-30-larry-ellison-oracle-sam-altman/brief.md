@@ -26,7 +26,7 @@ Written 31 Dec 2026 by the story-editor, before the outline. Facts are rows of `
 ## What the titles must prove
 | Words | What carries them | What the film says |
 |---|---|---|
-| Near bankruptcy | c253, c254 (Ellison on a stage in 2007, press reports); c58, c60, c61 (a biography and an early employee) | It is his account and an insider's. No filing we hold says it. The annual reports of 1990 and 1991 are not online; Oracle's 1994 report gives those years' numbers (c49, c50, c54, c62, c63) |
+| Near bankruptcy | c253, c254 (Ellison on a stage in 2007, press reports); c58, c60, c61 (a biography and an early employee) | The word comes from a reporter's account of his talk; his own quoted words are the brick wall; an early employee said "a near death experience". No filing we hold says it. The annual reports of 1990 and 1991 are not online; Oracle's 1994 report gives those years' numbers (c49, c50, c54, c62, c63) |
 | $300 billion | c121, OpenAI's own statement, 23 September 2025 | "OpenAI said". Oracle's filings never name OpenAI (c122) |
 | Bet | nobody: our word | Said as ours. The money is meant to flow from OpenAI to Oracle; what Oracle risks is what it builds, borrows and rents first |
 | on Sam Altman (second title) | c111, c119, c121 | Altman heads OpenAI; Ellison is not handing him 300 billion dollars |
