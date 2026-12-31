@@ -7,13 +7,14 @@ Written 30 Dec 2026 from Credo's two outline reads (18 and 13 REAL findings). Fo
 
 First tell it back: the main question, the promise, each chapter's turn, the midpoint flip, the ending and what was planted, who it is told through and at which turns that person is absent. Where you cannot, that is a finding.
 
-Then go through the whole outline for each of these. Both earlier reads found the first two, again and again.
+Then go through the whole outline for each of these. Both earlier reads found the first two, again and again; look for all of the first four at every chapter and at the ending.
 
 1. **A number without its base or scope.** For every figure a viewer will hear: of what, over which period, compared with what, and what is in it that the viewer will think is not (or the reverse)? Look for: a share of a rise read as a share of the whole; one quarter read as a year; a low starting point; a total that sounds like one product; two numbers side by side that measure different things; a chart whose time span differs from the sentence that follows.
 2. **An inference not marked as ours where it is used.** For every joining of two sources, every "why", every identification of an unnamed party, and every one side's account: is it said to be ours, or theirs, AT EACH PLACE it is used (question, chapter turns, flip, ending, picture, cards, titles), not only the first? Is anything "a second witness" that is really on the seller's own page? Does a caveat come after the line so that the line wins?
-3. Claims stronger than what the outline itself shows (a last line, a climax picture, "came through it"), and anything the viewer will wrongly conclude from two facts told next to each other.
-4. A promise or title claim the film never delivers, a caveat promised in the header that no chapter plans to say, and a question a chapter opens and does not answer.
-5. Where you were confused or bored: an overloaded chapter, a list read as a story, a term or mechanism never explained, dates that jump, a turning point with no act in it.
+3. **A promise planted and not paid.** The title, package promise, opening plant, every caveat the header promises and every question a chapter opens: find where each is paid, by name. A plant the ending does not return to, or returns to as something else, is a finding.
+4. **The lead missing at a turn.** At each chapter's turn and the midpoint flip: what did the lead person face, decide or say? A turn that is only our sum or another company's act, or a "decision" with no act on record, is a finding.
+5. Claims stronger than what the outline itself shows (a last line, a climax picture, "came through it"), and anything the viewer will wrongly conclude from two facts told next to each other.
+6. Where you were confused or bored: an overloaded chapter, a list read as a story, a term or mechanism never explained, dates that jump, a turning point with no act in it.
 
 Each finding: `finding-N - REAL | cosmetic - <what>`, where it is, and the smallest fix. Last line: `REAL findings: N`.
 The story-editor fixes every REAL one, and only then does the script start. There is no second read.

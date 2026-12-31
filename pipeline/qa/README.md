@@ -2,12 +2,6 @@
 
 **First, the cloud (30 Dec 2026, P117):** the main chat runs `python3 pipeline/cloud_checks.py pictures content/<folder>` on the pushed commit; do not run the pack on this machine (a local run holds the heavy lock the film needs). This holds wherever this page names the pack.
 
-## Before the script, and after each draft (30 Dec 2026)
-| Command | What you get | Test |
-|---|---|---|
-| one fresh read with `outline_read_prompt.md` | the outline's one gate. No static check: a form check was tried on Credo and caught 1 of 31 faults at most | - |
-| `../../scripts/ledger_apply.py content/<folder> <says file> [--dry-run]` | removals, trims and word-for-word restatements go into `claims.yaml`; the rest, with reason, fact and source link, into `drafts/needs_researcher.md`. On Marvell: 23 of 219 applied, none wrongly; a researcher run is still needed | `tests/test_ledger_apply.py` |
-
 ## Before the voice: the two early reads (scene films, 30 Dec 2026; advice, no check calls them)
 | Command | Then a fresh reader takes | What you get | Test |
 |---|---|---|---|

@@ -116,5 +116,3 @@ why Albert's opening test and full watch stay. The **review pack** (`pipeline/qa
 puts the riskiest moments of a cut in front of him first, in about three minutes: the opening, one clip from every
 chapter (chapter starts, numbers on screen, people named or quoted, lines the checks flagged), and the end card. It is
 an addition to the full watch; only Albert can make it a replacement.
-
-(Added 30 Dec 2026, ours.) **One exception to "the source-researcher writes the ledger":** `scripts/ledger_apply.py`, run by the scriptwriter, writes `says` alone, and only removals, trims and word-for-word restatements of the row; the commit-msg hook re-checks the staged file. Everything else goes back to the source-researcher. Before the script, the outline passes one fresh read (`channel/ENGINE.md`).
