@@ -27,6 +27,9 @@ When no file of the change is in any area of `ops/fix_areas.yaml`, `--new-area "
 the same step. The patterns may match only files new on the branch. Such a pure addition needs no new review and does not
 make `ship.sh` ask for `--checks-changed`; any other edit of that file still does.
 
+A stale branch on GitHub that is not the one being shipped does not stop it (30 Dec 2026, P128): a `WARNING` line gives the
+command that records why the branch waits.
+
 ## Main first
 If main added lines to an append-only file (cost rows, the review log) that the branch lacks, the push hook would refuse the
 record commits. The script says so before writing anything: `bash scripts/merge_main.sh`, then run it again.
