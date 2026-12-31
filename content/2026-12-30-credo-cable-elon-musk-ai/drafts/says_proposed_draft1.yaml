@@ -1,0 +1,474 @@
+# Proposed "says" for claims.yaml, script draft 1 (30 Dec 2026), from the scriptwriter. NOT applied by the scriptwriter: the source-researcher applies them.
+# Each list is that row's says (used_in: [outline] becomes [script]). Test: python3 pipeline/qa/contract_check.py content/<folder> --stage script --says <this file>
+# new_rows: own sums, and quotes already in our saved sources. STILL WANTED, no source held: c229 (what a rack is), c230 (hyperscale = owners of the biggest data centres).
+says:
+  c01:
+  - Credo launched its new family of seven-metre cables
+  c02:
+  - What we do have from xAI's side is one engineer, in Credo's own launch release
+  - Massine Merzouk, who worked at X and was assisting xAI, said the cables "offer the stable transport platform we need to build such massive systems"
+  - One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find
+  c04:
+  - But by transcripts of its 1 December 2026 call, Credo's chief, Bill Brennan, said the customer that surged was xAI, Elon Musk's AI company
+  - One is that single buyer, which we read as xAI, though no filing names it, slowing down
+  c06:
+  - On his December 2026 call he said xAI had changed over wholesale, from light to copper, and in an earlier talk he'd said its machines are now up nearly all the time
+  - By the transcripts, Brennan said he wasn't concerned, and pointed to xAI, which had gone the other way because it needed a network it could rely on
+  - By his account, xAI traded light for copper because its links kept dropping, and because its row of machines had shrunk until copper could reach across it
+  c07:
+  - By the transcripts, Brennan said he wasn't concerned, and pointed to xAI, which had gone the other way because it needed a network it could rely on
+  - By his account, xAI traded light for copper because its links kept dropping, and because its row of machines had shrunk until copper could reach across it
+  c12:
+  - But at a bank's conference in December 2025, a transcript has him telling the same story, and there the customer is xAI
+  - By his account, xAI had come to Credo about 18 to 20 months earlier, so around the spring of 2024
+  - The machines there stood in a row of 18 racks, tied together by light
+  c13:
+  - With liquid cooling it could pack its machines much tighter, and 18 racks became 6
+  c14:
+  - As Brennan tells it, xAI said that if Credo could build one that long, xAI could build a group of machines whose links don't drop
+  c15:
+  - So xAI asked Credo to stretch its cable from three metres to seven
+  - By his account, xAI traded light for copper because its links kept dropping, and because its row of machines had shrunk until copper could reach across it
+  - For one row of six racks, by his account, that was enough
+  c16:
+  - This wasn't Colossus, xAI's giant data centre in Memphis, but an earlier site
+  c17:
+  - Again and again a link would let go for a moment and come straight back, which engineers call a flap
+  c18:
+  - And the seven-metre cable, Brennan says, began with a customer whose links kept dropping
+  - So xAI asked Credo to stretch its cable from three metres to seven, Brennan told another conference in September 2026, because seven would reach every link in the row
+  - By his account, xAI traded light for copper because its links kept dropping, and because its row of machines had shrunk until copper could reach across it
+  - What xAI asked Brennan for was a purple copper cable, seven metres long
+  c20:
+  - from light to copper, and in an earlier talk he'd said its machines are now up nearly all the time
+  c21:
+  - And the seven-metre cable, Brennan says, began with a customer whose links kept dropping
+  - He says the customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly"
+  c22:
+  - '"They were using all optics previously", Brennan says on Credo''s own website, about a customer he doesn''t name'
+  - In plain words, every one of its links ran on light
+  c23:
+  - With liquid cooling it could pack its machines much tighter, and 18 racks became 6
+  - For one row of six racks, by his account, that was enough
+  c26:
+  - That's half of everything Credo sold, and more than the whole company had sold in the same months a year before
+  - Its filing calls the buyer only Customer A
+  - Sales had doubled, and half of the new total was Customer A, the one we read as xAI
+  - One is that single buyer, which we read as xAI, though no filing names it, slowing down
+  c28:
+  - Its filing calls the buyer only Customer A
+  - Now look at only the latest three months, those to October 2026, against the same three a year earlier
+  - Credo's filings change the letters each time, so the matching is ours
+  c37:
+  - In those three months to October 2026, Credo sold 540 million dollars' worth in all
+  c39:
+  - Sales had doubled, and half of the new total was Customer A, the one we read as xAI
+  c44:
+  - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
+  c45:
+  - One customer bought about 275 million dollars' worth from a company called Credo in the three months to October 2026, by our sum
+  - Credo's filing doesn't say how much of the 275 million was this cable
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  c46:
+  - That's half of everything Credo sold, and more than the whole company had sold in the same months a year before
+  c54:
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  c55:
+  - That jump looks as big as it could, though, because the quarter it starts from was Customer A's smallest of the six we can trace, at about 43 million dollars
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  c56:
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  c57:
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  c58:
+  - By that matching, its orders nearly halved, then nearly quadrupled, then drifted down for two quarters, and then doubled
+  c60:
+  - It's thin copper with an ordinary plug at each end, and inside each plug sits a chip that cleans up the signal
+  c61:
+  - It's thin copper with an ordinary plug at each end, and inside each plug sits a chip that cleans up the signal
+  c62:
+  - Between racks, the tall frames that hold the machines, Credo says it's going the other way
+  - One place to look is the cable itself, because it only wins while the distance stays short
+  - On its call in March 2026, by a transcript, its chief executive, Hock Tan, said they're fine with light for linking one rack to another, which is the job Credo's cable does up to seven metres
+  c63:
+  - The cable is purple, and it's seven metres long at most
+  - What xAI asked Brennan for was a purple copper cable, seven metres long
+  c64:
+  - The cable is purple, and it's seven metres long at most
+  c65:
+  - The older choices, in Credo's words, are plain copper, short and thick, and light, which costs more and uses more power
+  c69:
+  - So a flap sounds harmless, but Brennan says the first link out of each chip has no spare, and losing one can send the whole job back to its last saved point
+  c70:
+  - So a flap sounds harmless, but Brennan says the first link out of each chip has no spare, and losing one can send the whole job back to its last saved point
+  c72:
+  - On Credo's own site, though, a network engineer from Oracle, Steve Manley, describes much the same trouble
+  - What wasn't a problem in a smaller system, he says, becomes a very big one when it's ten times the size
+  c73:
+  - On Credo's own site, though, a network engineer from Oracle, Steve Manley, describes much the same trouble
+  - At the back of a data hall he finds buckets of the plug-in parts that send and receive the light
+  - '"They''re full of optics", he says, and nobody can tell him what''s wrong with any of them'
+  c74:
+  - One place to look is the cable itself, because it only wins while the distance stays short
+  - Going by the transcript of a bank's conference in September 2025, Brennan thought seven metres would be the maximum
+  c75:
+  - That matters because, by Brennan's rule of thumb, the faster the signal, the shorter the copper that can carry it
+  - At the next speed up, he said, it probably goes from seven down to five
+  c79:
+  - Two engineers from the chip company Marvell had founded Credo in 2008
+  c80:
+  - Two engineers from the chip company Marvell had founded Credo in 2008
+  - On 8 December 2026, Marvell, where Brennan and both founders once worked, launched a line of its own
+  c81:
+  - Two engineers from the chip company Marvell had founded Credo in 2008
+  - On 8 December 2026, Marvell, where Brennan and both founders once worked, launched a line of its own
+  c83:
+  - Brennan isn't one of them, but he'd spent 11 years at Marvell too, and he took over in December 2013
+  c84:
+  - Brennan isn't one of them, but he'd spent 11 years at Marvell too, and he took over in December 2013
+  - On 8 December 2026, Marvell, where Brennan and both founders once worked, launched a line of its own
+  c90:
+  - To see what Credo had by then, go back to its first try at a cable like this, which didn't work
+  - The first approach failed, he says, because they weren't thinking of owning the whole system
+  c91:
+  - So Credo decided to answer for the complete cable, and not only the chip inside it
+  - Otherwise, he says, the product might never have existed
+  c92:
+  - Looking back in December 2026, he told a conference that sure, they were laughed at, and that friendly rivals suggested it might not be the smartest move
+  c93:
+  - By his account, it then played out just the way they'd thought
+  c96:
+  - On 27 January 2022, its shares started trading on the Nasdaq stock market
+  c98:
+  - Credo's sales for that whole financial year were 106 million dollars, about a fifth of what it now sells in three months
+  c99:
+  - And the thing that would change all that hardly came up, because, as Brennan told a conference later, they'd hardly been talking about AI
+  c101:
+  - Credo didn't say who it was, so we won't guess
+  - On 14 February 2023, Credo put out a short filing
+  - Its largest customer had cut its forecast, "for reasons Credo understands are unrelated to Credo's performance"
+  - The filings we read don't say whether it was Customer D, or the customer that cut back in 2023
+  - Brennan was talking about customers who speed up, and in February 2023, one had slowed down
+  - When his largest customer cut its forecast in 2023, sales were flat for a year, and then they grew, again with one very large buyer
+  c104:
+  - What Credo did have, about a year after that debut, was one very big customer
+  - Then, in the three months to 28 January 2023, a single buyer made up 52 percent of its sales
+  c105:
+  - Credo blamed that and a weak economy for what it now expected, and its sales went from 54 million dollars in one quarter to 32 million in the next
+  c106:
+  - Credo blamed that and a weak economy for what it now expected, and its sales went from 54 million dollars in one quarter to 32 million in the next
+  c109:
+  - Clearly, he said, they were learning that things can change
+  c110:
+  - What had made him more confident, according to a transcript, was the orders and the forecast he had in his hand
+  c111:
+  - On 1 March 2023, Brennan had to talk about it on a call with analysts, and he said he was disappointed
+  c112:
+  - Sales then hardly grew for a whole year, to April 2024, and Credo lost money
+  - Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026
+  - When his largest customer cut its forecast in 2023, sales were flat for a year, and then they grew, again with one very large buyer
+  c113:
+  - 'And he went straight on to say where he thought it was going: "Compute is now facing a new horizon – generative AI."'
+  c117:
+  - On its call in March 2026, by a transcript, its chief executive, Hock Tan, said they're fine with light for linking one rack to another, which is the job Credo's cable does up to seven metres
+  c119:
+  - The day after Marvell's launch, he was on stage at a bank's conference, and a transcript has him giving his rule
+  - If you can use copper, he said, you will use copper
+  - 'If you can use copper, you will: that''s Brennan''s rule, and it''s the first half of our answer'
+  c120:
+  - Never in history, he claimed, has light replaced copper where copper could do the job
+  c121:
+  - That brings us back to the December 2026 call, where an analyst asked whether customers might move to light
+  - But he also said that designs can change, and connections can become longer
+  - The other is the distance growing, and by our reading, that's the day a copper man would need a light company
+  c122:
+  - He expects his cables to keep growing too, but light to grow faster
+  c123:
+  - On the December 2026 call, by the transcripts, he said such swings aren't new, because customers speed up when they're racing to switch on a big batch of machines
+  - Brennan was talking about customers who speed up, and in February 2023, one had slowed down
+  c124:
+  - His finance chief said to expect several big customers in the coming quarters
+  c126:
+  - On 8 December 2026, Marvell, where Brennan and both founders once worked, launched a line of its own
+  c127:
+  - Marvell claims up to 12 metres, with an optional extra, at the speed where Credo's reaches seven
+  c128:
+  - So far it's only sending out samples, but if that length holds up, it would reach rows that Credo's cable can't
+  - Marvell expects its cables to be on general sale in the first three months of 2027
+  c130:
+  - Broadcom, a rival by Credo's own list, has no quarrel with light
+  c131:
+  - SpaceX, which already owned xAI, completed its purchase of Mesh Optical, a maker of light links for data centres, for 249 million dollars on 6 July 2026
+  - So the seller of the cable and the owner of xAI had both bought makers of light
+  - SpaceX's filing doesn't say that Mesh will replace a single cable
+  c133:
+  - Out of every 100 dollars of that, about 29 was left as profit
+  c134:
+  - Sales then hardly grew for a whole year
+  - Along the way, its loss turned into a profit
+  c136:
+  - will show whether one buyer is still half of its sales
+  c140:
+  - By the transcript of a call on 1 September 2026, Brennan said Credo was on track for more than 600 million dollars of sales from light in the year to about May 2027
+  c142:
+  - On 13 April 2026, Credo announced it was buying DustPhotonics, which develops chips that work with light
+  - The deal closed on 28 May 2026, and it was worth 1.3 billion dollars
+  - So the seller of the cable and the owner of xAI had both bought makers of light
+  - The other is the distance growing, and by our reading, that's the day a copper man would need a light company
+  c143:
+  - That's nearly as much as everything Credo had sold in its whole financial year, which had ended that same month
+  c148:
+  - With Oracle, Credo went to work on a steadier link of light instead
+  c156:
+  - Brennan has money riding on this, since a share award in his pay depends on Credo's sales and its share price
+  c166:
+  - '"We generally do not obtain long-term commitments with our customers", says Credo''s annual report from June 2026'
+  - By Credo's own report, its customers have generally made no long-term promise to buy
+  c172:
+  - This wasn't Colossus, xAI's giant data centre in Memphis, but an earlier site
+  c182:
+  - SpaceX, which already owned xAI, completed its purchase of Mesh Optical, a maker of light links for data centres, for 249 million dollars on 6 July 2026
+  c185:
+  - The rest of the buyers, taken together, grew too, but Customer D, the biggest one of that earlier quarter, shrank and cancelled out part of it
+  c198:
+  - In all, sales rose by about 272 million dollars, and Customer A alone bought about 233 million more than before
+  c199:
+  - We took each customer's share from the filing, turned it into dollars and compared the two years
+  - In all, sales rose by about 272 million dollars, and Customer A alone bought about 233 million more than before
+  c200:
+  - We took each customer's share from the filing, turned it into dollars and compared the two years
+  - The rest of the buyers, taken together, grew too, but Customer D, the biggest one of that earlier quarter, shrank and cancelled out part of it
+  c201:
+  - We took each customer's share from the filing, turned it into dollars and compared the two years
+  - The rest of the buyers, taken together, grew too, but Customer D, the biggest one of that earlier quarter, shrank and cancelled out part of it
+  c202:
+  - So its extra orders come to about 85 percent of the whole rise
+  c206:
+  - Some links are out of copper's reach, though, and for those Brennan had already gone shopping, back in the spring of 2026
+  - On 13 April 2026, Credo announced it was buying DustPhotonics, which develops chips that work with light
+  - '"We are building a vertically integrated connectivity platform that spans from copper to optical", he wrote'
+  - From then on, Credo would be making parts for both kinds of link
+  c207:
+  - But near the start of that year, on 31 May 2023, Brennan had written to investors about the companies that own the biggest data centres
+  - '"Most recently", he wrote, "the hyperscale landscape has shifted swiftly and dramatically"'
+  c208:
+  - In November 2022, Brennan wrote that for the financial year "we continue to expect we will achieve at least $200 million in revenue"
+  - The year that was meant to bring in at least 200 million dollars fell short, at 184 million
+  c209:
+  - That wave came, and Brennan believed it would bring Credo many customers
+  - '"We believe our growth will be led by multiple customers", he wrote in August 2023'
+  c213:
+  - The year that was meant to bring in at least 200 million dollars fell short, at 184 million
+  c215:
+  - That's nearly seven times as much in two years
+  c216:
+  - Oracle wanted the same cure for its dropping links, Brennan said at the same event a year later, but its links were longer than seven metres and it couldn't redesign
+  c220:
+  - Credo had made cables up to seven metres long before
+  - so by the time xAI asked, Credo had been making them for about six years
+new_rows:
+- id: c222
+  fact: 'OUR SUM: from the first cables (2018) to xAI''s request (about spring 2024) is about six years.'
+  value: 6
+  unit: years
+  as_of: '2024-12-31'
+  kind: own
+  calc: 2024 - 2018
+  note: Proposed by the scriptwriter, 30 Dec 2026. 2018 from c220; spring 2024 from c12 (18 to 20 months before 10 Dec 2025).
+  source: Our own sum, from the rows in calc and note
+  says:
+  - so by the time xAI asked, Credo had been making them for about six years
+  used_in:
+  - script
+- id: c223
+  fact: 'OUR SUM: sales of the whole year to 30 April 2022 were about a fifth of the three months to 31 October 2026.'
+  value: 0.1971
+  unit: of the quarter
+  as_of: '2026-10-31'
+  kind: own
+  calc: c98 / c37
+  source: Our own sum, from the rows in calc and note
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - about a fifth of what it now sells in three months
+  used_in:
+  - script
+- id: c224
+  fact: 'OUR SUM: the light sales he expects (over 600 million) would be about 1.4 times all of Credo''s sales in the year to May 2025.'
+  value: 1.374
+  unit: times
+  as_of: '2026-09-01'
+  kind: own
+  calc: c140 / c214
+  note: 'Proposed by the scriptwriter, 30 Dec 2026. A forecast against a filed figure: say "if he''s right".'
+  source: Our own sum, from the rows in calc and note
+  says:
+  - If he's right, light alone would bring in more than the whole company had sold two years earlier
+  used_in:
+  - script
+- id: c225
+  fact: 'OUR SUM: the 2024 family runs at 800G, the 2018 cables at 400G: twice the speed.'
+  value: 2
+  unit: times
+  as_of: '2024-10-10'
+  kind: own
+  calc: 800 / 400
+  note: Proposed by the scriptwriter, 30 Dec 2026. 400G from c220, 800G from c01.
+  source: Our own sum, from the rows in calc and note
+  says:
+  - Credo had made cables up to seven metres long before
+  - This time the cable had to reach just as far at double the speed
+  used_in:
+  - script
+- id: c226
+  fact: 'The Oracle engineer: nobody can tell him what is wrong with the parts in the bucket.'
+  as_of: '2025-12-10'
+  source: 'Credo, "The Path to Zero Flap: Reinventing Optical Reliability for Scalable AI Clusters", company blog on its session at the OCP Global Summit 2025 (page carries the date 10 Dec 2025)'
+  url: https://credosemi.com/blogs/the-path-to-zero-flap-reinventing-optical-reliability-for-scalable-ai-clusters/
+  kind: primary
+  quote: And the universal standard with the bucket of optics is that no one can tell me what’s wrong with any of the optics.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-blog-zero-flap-excerpt.txt
+  speaker: Steve Manley
+  recording_check: 'WRITTEN STATEMENT in the company''s own document: nothing to hear.'
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - '"They''re full of optics", he says, and nobody can tell him what''s wrong with any of them'
+  used_in:
+  - script
+- id: c227
+  fact: 'Credo gave two reasons for its lower forecast: the customer''s cut and the wider economy.'
+  as_of: '2023-02-14'
+  source: Credo, Form 8-K dated and filed 14 Feb 2023, Item 7.01, accession 0001628280-23-003504
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828023003504/crdo-20230214.htm
+  kind: primary
+  quote: As a result of this reduction and macroeconomic headwinds, Credo now expects fiscal fourth quarter revenue, ending April 29, 2023, in the range of $30 million to $32 million.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-02-14-8k-forecast-cut.txt
+  happened_on: '2023-02-14'
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - Credo blamed that and a weak economy for what it now expected, and its sales went from 54 million dollars in one quarter to 32 million in the next
+  used_in:
+  - script
+- id: c228
+  fact: 'PLAIN WORDS for "cluster": very many AI chips connected and working as one computer.'
+  as_of: '2025-12-10'
+  source: Barclays Global Technology Conference, 10 Dec 2025, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/484659-barclays-23rd-annual-global-technology-conference/
+  kind: secondary
+  quote: the nature of the cluster is 100,000 GPUs, million GPUs, all connected together, all acting in unison as one big supercomputer.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2025-12-10-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - Training an AI takes thousands of chips, all working together as one big computer
+  used_in:
+  - script
+- id: c234
+  fact: Rivals he was friendly with suggested it might not be the smartest move.
+  as_of: '2026-12-09'
+  source: Barclays Global Technology Conference, 9 Dec 2026, Bill Brennan, transcript as printed by StockAnalysis (a third party's transcript, not filed by the company)
+  url: https://stockanalysis.com/stocks/crdo/transcripts/824703-barclays-24th-annual-global-technology-conference/
+  kind: secondary
+  quote: so even with our competition, friendly conversation about how that might not be the smartest move.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-09-barclays-transcript-excerpt.txt
+  speaker: Bill Brennan
+  recording_check: NOT CONFIRMED against the recording (the replay asks for a registration in a person's name; YouTube refused the audio, 30 Dec 2026). Third-party transcript read. Word it as reported, or have it heard first.
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - Looking back in December 2026, he told a conference that sure, they were laughed at, and that friendly rivals suggested it might not be the smartest move
+  used_in:
+  - script
+- id: c235
+  fact: 'OUR SUM: the Oracle engineer compares 2,000 with 20,000 machines: ten times the size.'
+  value: 10
+  unit: times
+  as_of: '2025-12-10'
+  kind: own
+  calc: 20000 / 2000
+  note: Proposed by the scriptwriter, 30 Dec 2026. Both figures are in c72.
+  source: Our own sum, from the rows in calc and note
+  says:
+  - What wasn't a problem in a smaller system, he says, becomes a very big one when it's ten times the size
+  used_in:
+  - script
+- id: c236
+  fact: 'The DATE of the launch: 10 October 2024 (a date gets its own row with no value).'
+  as_of: '2024-10-10'
+  source: Credo, press release "Credo Introduces 800G HiWire ZeroFlap AECs to Support AI Backend Networks", 10 Oct 2024
+  url: https://investors.credosemi.com/news-events/news/news-details/2024/Credo-Introduces-800G-HiWire-ZeroFlap-AECs-to-Support-AI-Backend-Networks-10-10-2024/default.aspx
+  kind: primary
+  quote: new 800G ZeroFlap (ZF) family of HiWire Active Electrical Cables (AECs) reaching lengths of 7 m
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2024-10-10-release-zeroflap-aec.txt
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - On 10 October 2024, Credo launched its new family of seven-metre cables
+  used_in:
+  - script
+- id: c237
+  fact: 'The YEAR of the first cables: 2018 (a date gets its own row with no value).'
+  as_of: '2018-12-31'
+  source: Credo, Form 10-K for the year to 29 Apr 2023 (fiscal 2023), filed 23 Jun 2023, accession 0001628280-23-023187 (the company's own copy, investor site)
+  url: https://s205.q4cdn.com/511065572/files/doc_financials/2023/q4/0001628280-23-023187.pdf
+  kind: primary
+  quote: In 2018, we created AECs, a new category of datacenter system products, beginning with developing 400G DDC solutions up to seven meters in length.
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2023-06-23-10k-fy23-milestones-excerpt.txt
+  note: Proposed by the scriptwriter, 30 Dec 2026.
+  says:
+  - Credo had made cables up to seven metres long before, back in 2018, but they ran at half the speed
+  - The first of these cables came in 2018, so by the time xAI asked, Credo had been making them for about six years
+  used_in:
+  - script
+- id: c238
+  fact: As of 30 December 2026 Credo had announced no day for its next results.
+  as_of: '2026-12-01'
+  source: Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K, accession 0001628280-26-076473, Exhibit 99.1)
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm
+  kind: primary
+  quote: Revenue is expected to be between $645.0 million and $655.0 million
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-12-01-results-q2fy27-excerpt.txt
+  stale_after: '2027-03-01'
+  note: 'Proposed by the scriptwriter, 30 Dec 2026. Rests on the note of c136. OWED: the event page read on 30 Dec 2026 as its own source line; re-check on upload day.'
+  says:
+  - And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales
+  used_in:
+  - script
+- id: c231
+  fact: One customer was 63% of sales in the year to 3 May 2025; today's Customer A (called B there) was under 10% that year.
+  as_of: '2025-05-03'
+  source: Credo, Form 10-K for the year to 2 May 2026 (fiscal 2026), filed 15 Jun 2026, accession 0001628280-26-043303
+  url: https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm
+  kind: primary
+  quote: Customer B 32 % * Customer D 33 % 63 % Customer E 19 % *
+  retrieved: '2026-12-30'
+  saved: research/sources/credo-2026-06-15-10k-fy26-excerpt.txt
+  value: 63
+  unit: percent of revenue
+  note: Proposed by the scriptwriter, 30 Dec 2026. The star means under 10%. Matching the letters across filings is OURS.
+  counterparty_checked: 'not a deal: a customer share printed in the annual report'
+  says:
+  - In the year to May 2025, one customer made up 63 percent of its sales, nearly two dollars in every three
+  - By our matching, that wasn't today's Customer A
+  - When his largest customer cut its forecast in 2023, sales were flat for a year, and then they grew, again with one very large buyer
+  used_in:
+  - script
+- id: c233
+  fact: 'OUR SUM: from 28 May to 6 July 2026 is 39 days, under six weeks.'
+  value: 5.571
+  unit: weeks
+  as_of: '2026-07-06'
+  kind: own
+  calc: 39 / 7
+  note: Proposed by the scriptwriter, 30 Dec 2026. Dates from c142 and c131. 3 days left of May, 30 of June, 6 of July.
+  source: Our own sum, from the rows in calc and note
+  says:
+  - Less than six weeks later, another buyer of light turned up
+  used_in:
+  - script
