@@ -26,11 +26,11 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Thumbnail
 - [ ] One big idea, readable on a phone at a glance
 - [ ] Five words or fewer (three is better), saying something the title doesn't
-- [ ] A face showing a clear emotion, drawn in our own style (no real photos of famous people)
+- [ ] A face showing a clear emotion (no real photos of famous people), in the film's own look since 30 Dec 2026
 - [ ] Or one simple chart, ideally past vs now ("2008" vs "2026") with "we are here"
 - [ ] One device at most: a split "vs", an arrow, or a big round number
 - [ ] Red for danger, yellow for the key word, white or dark background chosen on purpose
-- [ ] Same layout, font and character as our other thumbnails (during the A/B test, 13 Dec 2026: two thumbnails, A = layout 6 and B = drawn scene, both loaded into YouTube Studio A/B testing; channel/CONTENT_GUIDE.md section 4)
+- [ ] Two thumbnails, both in the film's own realistic look (since 30 Dec 2026, `channel/PACKAGING.md` section 2), both loaded into YouTube Studio A/B testing
 
 ## Structure
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
@@ -56,7 +56,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 
 ## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
 - [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 with the person's name on both, nothing else repeated from the paired title
-- [ ] Thumbnail A (layout 6) and B (drawn caricature of the real person, never a photo); phone-size check
+- [ ] Thumbnails A and B in the film's own realistic look, a real person as `channel/PACKAGING.md` section 2 says, never a photo; phone-size check
 - [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
 - [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md
 

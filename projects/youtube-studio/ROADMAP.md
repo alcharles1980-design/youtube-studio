@@ -103,7 +103,7 @@ the engine, more than 15 specialists without a measured reason.
 - [ ] `video-render`: script beats → animated scenes (pipeline/render) → MP4
 - [ ] `voiceover`: Chatterbox voice D at the R13 settings (pipeline/voice/: four takes, pick_takes.py, gaps by meaning), timed per line
 - [ ] `ai-clips`: Kie.ai (Seedance/Kling/Veo) and Wan for realistic shots, with cost quotes
-- [ ] `thumbnail`: designed in code, checked with /yt-package
+- [ ] `thumbnail`: designed in code, checked with /yt-package. First (31 Dec 2026, P130): bring SpaceX v7's `make_concepts.py` into the template as the thumbnail maker and retire the two old ones
 - [ ] `upload`: YouTube Data API with schedule, thumbnail, captions; GitHub Action for scheduled publishing
 - [ ] `video-end-to-end`: topic → uploaded private video, one command
 

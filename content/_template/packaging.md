@@ -20,8 +20,8 @@ The three searches this video should win (phrases people type): 1. 2. 3.
 ## 3. Thumbnails
 | | Words (2-4, with the person's name; nothing else from its paired title) | Shown with (title A or B) / lint | Hero / scene | Face | File |
 |---|---|---|---|---|---|
-| A (layout 6) | | | | | thumbnail/thumbnail.png |
-| B (drawn scene) | | | caricature of <name>, drawn (R6) | | thumbnail/thumbnail-b.png |
+| A (the film's own look, PACKAGING section 2) | | | | | thumbnail/thumbnail.png |
+| B (the film's own look) | | | <name>, shown as R6 says, never a photo | | thumbnail/thumbnail-b.png |
 - B scene prompt used: <paste>; picked from <n> drafts because <reason>
 - Checked at phone size (320 px): [ ] words readable [ ] hero recognisable [ ] nothing under the timestamp [ ] no fake lettering
 
