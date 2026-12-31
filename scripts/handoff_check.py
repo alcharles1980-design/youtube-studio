@@ -52,7 +52,21 @@ def check_engine(root):      # exit 3 = every STOP is listed by an open ask: fin
     return c_tool(root, 'scripts/engine.py', ['check'], (0, 3), 'no unlisted STOP', 'python3 scripts/engine.py check, then list it in ops/asks.yaml (approve.py raise) or fix it')
 
 
-def check_pm(root): return c_tool(root, 'scripts/pm.py', ['check'], (0,), 'pm.py check has 0 REAL', 'python3 scripts/pm.py check, then route each REAL finding (python3 scripts/pm.py report)')
+def check_pm(root, before_push=False):
+    """Before a push (ship.sh, after_pass), a stale branch on origin that is NOT the one being shipped is said as a warning with the command that
+    records why it waits, not a stop (30 Dec 2026, P128). Every other REAL finding stops, and pm.py check itself still counts it REAL."""
+    ok, msg = c_tool(root, 'scripts/pm.py', ['check'], (0,), 'pm.py check has 0 REAL', 'python3 scripts/pm.py check, then route each REAL finding (python3 scripts/pm.py report)')
+    if ok is not False or not before_push: return ok, msg
+    rc, out = sh(root, sys.executable, str(root / 'scripts/pm.py'), 'check')
+    real = re.findall(r'(?m)^REAL ([\w-]+): (.*)$', out); total = re.search(r'(?m)^pm check: (\d+) REAL', out)
+    own = f'origin/{branch_of(root)}'
+    stale = [re.match(r'(origin/[A-Za-z0-9._/-]+): ', text) for code, text in real if code == 'branch-stale']
+    if rc != 1 or not total or int(total.group(1)) != len(real) or not real or len(stale) != len(real) or not all(stale) or own == 'origin/' or any(m.group(1) == own for m in stale): return ok, msg
+    lines = []
+    for m in stale:
+        name = m.group(1); tip = sh(root, 'git', 'rev-parse', '--short=8', name)[1].strip()
+        lines.append(f'WARNING stale branch {name}, not the one being shipped (no stop). To keep it on purpose:  echo "{name} {tip} $(TZ=America/New_York date +%F) <why it waits>" >> ops/kept_branches.txt   (or merge or delete it)')
+    return True, f'pm.py check: {len(lines)} stale unrelated branch(es)\n' + '\n'.join(lines)
 
 
 def check_rules(root):
@@ -187,7 +201,7 @@ def run(root, skip=(), before_push=False):
     for name in ALL:
         if name in skip or (name == 'pushed' and before_push):
             res.append((name, None, 'skipped' + (' (ship.sh pushes next)' if name == 'pushed' and before_push else ''))); continue
-        ok, msg = FUNCS[name](root); res.append((name, ok, msg))
+        ok, msg = check_pm(root, before_push) if name == 'pm' else FUNCS[name](root); res.append((name, ok, msg))
     return res
 
 

@@ -603,6 +603,7 @@ PY
 elif [ "${SHIP_NO_RETRO_CHECK:-0}" = 1 ]; then loud "SHIP_NO_RETRO_CHECK=1: the retro check is skipped"; fi
 if [ -f scripts/handoff_check.py ]; then
   HCO=$(python3 scripts/handoff_check.py --before-push --skip state 2>&1) || soft "handoff check failed (python3 scripts/handoff_check.py --before-push): $(echo "$HCO" | grep -E '^ *FAIL' | head -n 6 | tr '\n' ' ' | cut -c1-600)"
+  grep '^WARNING ' <<<"$HCO" | sed 's/^/ship: /' >&2
 fi
 if [ -f scripts/evals.py ]; then
   python3 scripts/evals.py lessons --check >/dev/null 2>&1 || soft "the lessons index is stale or differs from a fresh build: python3 scripts/evals.py lessons --write, commit."

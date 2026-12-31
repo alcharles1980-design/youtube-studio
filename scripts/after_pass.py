@@ -390,6 +390,8 @@ def finish(branch, left, report, rev, sha):
         print('  the head commit carried the skip-tests mark: added one plain commit')
     out = run(queued(sys.executable, 'scripts/handoff_check.py', '--before-push'), 'handoff_check.py')
     if out[0]: raise Stop('the hand-off check failed; nothing was pushed: ' + ' | '.join(l.strip() for l in (out[1] + out[2]).splitlines() if 'FAIL' in l or 'Error' in l)[:900])
+    for l in out[1].splitlines():
+        if l.startswith('WARNING '): print('  ' + l)
     check_agents(report, branch, rev, False)      # again, now that learn.py and the generators have written: ship asks the same question
     head = git('rev-parse', 'HEAD')
     if remote_head(branch) != head: must(['git', 'push', '-q', 'origin', f'HEAD:refs/heads/{branch}'], 'git push', PUSH)
