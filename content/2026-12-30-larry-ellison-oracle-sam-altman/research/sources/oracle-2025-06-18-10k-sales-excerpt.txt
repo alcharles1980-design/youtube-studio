@@ -1,0 +1,173 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-K for the year to 31 May 2025 (fiscal 2025), filed 18 Jun 2025, accession 0000950170-25-087926
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm
+Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses (tables read down, one cell a line).
+----
+We also have audited, in accordance with the standards of the Public Company Accounting Oversight Board (United States) (PCAOB), the consolidated balance sheets of the Company as of May 31, 2025 and 2024, the related consolidated statements of operations, comprehensive income, stockholders’ equity and cash flows for each of the three years in the period ended May 31, 2025, and the related notes and our report dated June 18, 2025 expressed an unqualified opinion thereon.
+Basis for Opinion
+The Company’s management is responsible for maintaining effective internal control over financial reporting and for its assessment of the effectiveness of internal control over financial reporting included in the accompanying Management’s Report on Internal Control over Financial Reporting. Our responsibility is to express an opinion on the Company’s internal control over financial reporting based on our audit. We are a public accounting firm registered with the PCAOB and are required to be independent with respect to the Company in accordance with the U.S. federal securities laws and the applicable rules and regulations of the Securities and Exchange Commission and the PCAOB.
+We conducted our audit in accordance with the standards of the PCAOB. Those standards require that we plan and perform the audit to obtain reasonable assurance about whether effective internal control over financial reporting was maintained in all material respects.
+Our audit included obtaining an understanding of internal control over financial reporting, assessing the risk that a material weakness exists, testing and evaluating the design and operating effectiveness of internal control based on the assessed risk, and performing such other procedures as we considered necessary in the circumstances. We believe that our audit provides a reasonable basis for our opinion.
+Definition and Limitations of Internal Control Over Financial Reporting
+A company’s internal control over financial reporting is a process designed to provide reasonable assurance regarding the reliability of financial reporting and the preparation of financial statements for external purposes in accordance with generally accepted accounting principles. A company’s internal control over financial reporting includes those policies and procedures that (1) pertain to the maintenance of records that, in reasonable detail, accurately and fairly reflect the transactions and dispositions of the assets of the company; (2) provide reasonable assurance that transactions are recorded as necessary to permit preparation of financial statements in accordance with generally accepted accounting principles, and that receipts and expenditures of the company are being made only in accordance with authorizations of management and directors of the company; and (3) provide reasonable assurance regarding prevention or timely detection of unauthorized acquisition, use, or disposition of the company’s assets that could have a material effect on the financial statements.
+Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.
+/s/ Ernst & Young LLP
+San Jose, California
+June 18, 2025
+63
+Table of Contents
+ORACLE CORPORATION
+CONSOLIDATED B ALANCE SHEETS
+As of May 31, 2025 and 2024
+May 31,
+(in millions, except per share data)
+2025
+2024
+ASSETS
+Current assets:
+Cash and cash equivalents
+$
+10,786
+$
+10,454
+Marketable securities
+417
+207
+Trade receivables, net of allowances for credit losses of $ 557 and $ 485 as of May 31, 2025 and May 31, 2024, respectively
+8,558
+7,874
+Prepaid expenses and other current assets
+4,818
+4,019
+Total current assets
+24,579
+22,554
+Non-current assets:
+Property, plant and equipment, net
+43,522
+21,536
+Intangible assets, net
+4,587
+6,890
+Goodwill
+62,207
+62,230
+Deferred tax assets
+11,877
+12,273
+Other non-current assets
+21,589
+15,493
+Total non-current assets
+143,782
+118,422
+Total assets
+$
+168,361
+$
+140,976
+LIABILITIES AND STOCKHOLDERS’ EQUITY
+Current liabilities:
+Notes payable and other borrowings, current
+$
+7,271
+$
+10,605
+Accounts payable
+5,113
+2,357
+Accrued compensation and related benefits
+2,243
+1,916
+Deferred revenues
+9,387
+9,313
+Other current liabilities
+8,629
+7,353
+Total current liabilities
+32,643
+31,544
+Non-current liabilities:
+Notes payable and other borrowings, non-current
+85,297
+76,264
+Income taxes payable
+10,269
+10,817
+Operating lease liabilities
+11,536
+6,255
+Other non-current liabilities
+7,647
+6,857
+Total non-current liabilities
+114,749
+100,193
+Commitments and contingencies
+Oracle Corporation stockholders’ equity:
+Preferred stock, $ 0.01 par value—authorized: 1.0 shares; outstanding: none
+—
+—
+Common stock, $ 0.01 par value and additional paid in capital—authorized: 11,000 shares; outstanding: 2,807 shares and 2,755 shares as of May 31, 2025 and 2024, respectively
+37,107
+32,764
+Accumulated deficit
+( 15,481
+)
+( 22,628
+)
+Accumulated other comprehensive loss
+( 1,175
+)
+( 1,432
+)
+Total Oracle Corporation stockholders’ equity
+20,451
+8,704
+Noncontrolling interests
+518
+535
+Total stockholders’ equity
+20,969
+9,239
+Total liabilities and stockholders’ equity
+$
+168,361
+$
+140,976
+See notes to consolidated financial statements.
+64
+Table of Contents
+ORACLE CORPORATION
+CONSOLIDATED STATEM ENTS OF OPERATIONS
+For the Years Ended May 31, 2025, 2024 and 2023
+Year Ended May 31,
+(in millions, except per share data)
+2025
+2024
+2023
+Revenues:
+Cloud services and license support
+$
+44,029
+$
+39,383
+$
+35,307
+Cloud license and on-premise license
+5,201
+5,081
+5,779
+Hardware
+2,936
+3,066
+3,274
+Services
+5,233
+5,431
+5,594
+Total revenues
+57,399
+52,961
+49,954
+Operating expenses:

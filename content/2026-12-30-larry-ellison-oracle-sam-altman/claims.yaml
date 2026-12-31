@@ -17,7 +17,7 @@ claims:
   fact: Larry Ellison was born on 17 August 1944.
   says:
   - Larry Ellison was born in New York City in 1944
-  - at 81
+  - why, in his eighties, he would build on this scale
   used_in:
   - script
   as_of: '1944-08-17'
@@ -247,8 +247,8 @@ claims:
 - id: c16
   fact: 'His first wife left: he "lacked ambition".'
   says:
-  - she told me I lacked ambition
-  - and then she divorced him
+  - She told me I lacked ambition
+  - Then she divorced him
   used_in:
   - script
   as_of: '2016-05-13'
@@ -294,10 +294,9 @@ claims:
 # ===== 3. AMPEX, THE CIA PROJECT AND THE NAME =====
 - id: c19
   fact: 'His jobs before Oracle, from Oracle''s own filing: Omex, Ampex, Amdahl.'
-  says:
-  - he went on to technical jobs at electronics and computer companies
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '1994-05-31'
   source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
   url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
@@ -372,7 +371,6 @@ claims:
   fact: It took nine months to be paid.
   says:
   - Ellison said the money took nine months to arrive
-  - New orders were coming in, but the cash wasn't
   used_in:
   - script
   value: 9
@@ -439,7 +437,7 @@ claims:
 - id: c28
   fact: Founded in 1977 to build a database from IBM's published design.
   says:
-  - In 1977, he found something worth betting on
+  - In 1977, he found something worth trying
   used_in:
   - script
   value: 1977
@@ -505,7 +503,7 @@ claims:
 - id: c32
   fact: 'IBM''s own first product came in February 1982: beaten on its own idea by two and a half years.'
   says:
-  - IBM's first one didn't follow until February 1982, more than two and a half years later
+  - IBM's first one didn't follow until February 1982
   used_in:
   - script
   value: 1982
@@ -534,8 +532,9 @@ claims:
 - id: c34
   fact: Four men against IBM (his words).
   says:
-  - Ellison and three other men set out to build one and sell it
   - And in fact we did
+  - Ellison and three other men set out to build one
+  - What the four men wanted was to beat IBM to market with IBM's own idea
   used_in:
   - script
   value: 4
@@ -600,7 +599,7 @@ claims:
 - id: c38
   fact: He put in 1,200 dollars, all he had in his pocket.
   says:
-  - By a 2007 report, he put in 1,200 dollars, which was all the money in his pocket
+  - By a 2007 report, he put in 1,200 dollars, all the money in his pocket
   used_in:
   - script
   value: 1200
@@ -663,7 +662,7 @@ claims:
 - id: c42
   fact: He never meant it to be big.
   says:
-  - I never expected the company to grow beyond 50 people
+  - '"I never expected the company to grow beyond 50 people," Ellison said in 2016'
   used_in:
   - script
   value: 50
@@ -696,7 +695,7 @@ claims:
 - id: c44
   fact: 'Double every year: the order he gave.'
   says:
-  - Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set for them, which was to double sales every year
+  - Mike Humphries, who worked there in the 1980s, remembered the goal Ellison had set, which was to double sales every year
   used_in:
   - script
   as_of: '2007-06-12'
@@ -715,6 +714,7 @@ claims:
   - running a company with thousands of people
   - growing so fast that it was impossible for anyone to control
   - It was like sailing in a hurricane
+  - Nobody could control it, as he put it
   used_in:
   - script
   as_of: '2016-05-13'
@@ -762,7 +762,7 @@ claims:
 - id: c48
   fact: 'The first reported 1990 profit: 117.4 million dollars.'
   says:
-  - For the year to May 1990, it had first reported a profit of 117.4 million dollars
+  - For the year to May 1990, Oracle had first reported a profit of 117.4 million dollars
   used_in:
   - script
   value: 117400000
@@ -829,7 +829,7 @@ claims:
 - id: c53
   fact: OUR SUM. That was 31 percent of the profit first reported.
   says:
-  - almost a third of that profit came back out
+  - almost a third of that profit was taken back out
   used_in:
   - script
   value: 31.1
@@ -855,7 +855,7 @@ claims:
 - id: c55
   fact: Sales that year still passed 1 billion dollars.
   says:
-  - they grew from about 1 billion dollars
+  - From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars
   used_in:
   - script
   value: 1027949000
@@ -869,10 +869,9 @@ claims:
   saved: research/sources/oracle-1994-10k-excerpt.txt
 - id: c56
   fact: 'First losing quarter, reported in September 1990: nearly 36 million dollars.'
-  says:
-  - That summer brought Oracle's first losing quarter
+  says: []
   used_in:
-  - script
+  - outline
   value: 36000000
   unit: USD
   as_of: '1990-08-31'
@@ -915,7 +914,8 @@ claims:
 - id: c59
   fact: Oracle's bankers cut its credit line from 170 million to 80 million dollars in January 1991.
   says:
-  - by more than half
+  - its banks cut its line of credit by more than half
+  - The banks were cutting its credit then
   used_in:
   - script
   value: 80000000
@@ -949,8 +949,8 @@ claims:
 - id: c61
   fact: They needed money to meet payroll.
   says:
-  - Back in 1991, though, the danger was running out of money
   - it needed cash just to meet payroll
+  - The danger in 1991, though, was running out of money
   used_in:
   - script
   as_of: '2007-06-12'
@@ -1021,7 +1021,7 @@ claims:
 - id: c66
   fact: Rescue money from Nippon Steel, agreed 9 December 1991.
   says:
-  - That December, a Japanese steel maker, Nippon Steel, lent it money
+  - In December 1991, a Japanese steel maker, Nippon Steel, lent it money
   used_in:
   - script
   as_of: '1991-12-09'
@@ -1052,7 +1052,7 @@ claims:
   fact: 'The regulator''s case: the SEC alleged inaccurate reports from August 1989 to November 1990.'
   says:
   - in 1990 Oracle's numbers stopped adding up
-  - alleged that Oracle's reports had been inaccurate because its controls over its own books were too weak
+  - Three years later, the US markets regulator, the SEC, alleged that Oracle's reports had been inaccurate because its accounting controls were too weak
   used_in:
   - script
   as_of: '1993-09-24'
@@ -1068,7 +1068,7 @@ claims:
 - id: c69
   fact: And it alleged no fraud.
   says:
-  - It alleged no fraud
+  - By Oracle's own account, it alleged no fraud
   used_in:
   - script
   as_of: '1993-09-24'
@@ -1153,6 +1153,7 @@ claims:
   fact: 'What kept him going: "I had no choice."'
   says:
   - I had no choice
+  - Otherwise, he explained, there wouldn't be any Oracle left
   used_in:
   - script
   as_of: '1997-05-22'
@@ -1183,8 +1184,8 @@ claims:
 - id: c76
   fact: His verdict at the time.
   says:
-  - In 1991, Forbes reported him as saying that you pay a price for growing too rapidly
   - In 1991, Ellison had talked about the price of growing too rapidly
+  - Back in 1991, Forbes had already reported Ellison as saying that you pay a price for growing too rapidly
   used_in:
   - script
   as_of: '1991-12-31'
@@ -1280,9 +1281,9 @@ claims:
 - id: c82
   fact: Beating Microsoft was the job (his words).
   says:
-  - In 1997, he said what he was there for
   - to move from the number two software company in the world to become the number one software company in the world
   - That's my job, that's what I'm paid for
+  - In 1997, Ellison said what he was there for
   used_in:
   - script
   as_of: '1997-05-22'
@@ -1328,7 +1329,8 @@ claims:
 - id: c85
   fact: 'September 2008: cloud computing is "complete gibberish".'
   says:
-  - In September 2008, according to a transcript in InformationWeek, Ellison gave his verdict. "It's really complete gibberish."
+  - In September 2008, according to a transcript in InformationWeek, Ellison said what he thought of it. "It's really complete gibberish."
+  - The man who had called the cloud gibberish
   used_in:
   - script
   as_of: '2008-09-30'
@@ -1391,7 +1393,7 @@ claims:
 - id: c89
   fact: In summer 2014 renting out computing power brought in 138 million dollars a quarter.
   says:
-  - renting out computing power had brought in 138 million dollars in three months
+  - renting out computing power was still small, at 138 million dollars in three months
   used_in:
   - script
   value: 138000000
@@ -1406,10 +1408,9 @@ claims:
   note: June to August 2014. The make-up of this line has changed since; treat the comparison as an order of magnitude.
 - id: c90
   fact: 'Latest quarter: 10.0 billion dollars.'
-  says:
-  - In the autumn of 2026, it brought in about 10 billion
+  says: []
   used_in:
-  - script
+  - outline
   value: 10037000000
   unit: USD
   as_of: '2026-11-30'
@@ -1868,7 +1869,7 @@ claims:
 - id: c120
   fact: 'July 2025: the agreement for 4.5 gigawatts.'
   says:
-  - That July, OpenAI and Oracle agreed to build much more together
+  - That July, OpenAI and Oracle agreed to build much more
   used_in:
   - script
   value: 4.5
@@ -1890,6 +1891,7 @@ claims:
   - Ellison isn't handing 300 billion dollars to Sam Altman
   - OpenAI put its price on the deal, the 300 billion
   - OpenAI's promise covers five
+  - said in September 2025 its deal with Larry Ellison's Oracle was worth
   used_in:
   - script
   value: 300000000000
@@ -1908,8 +1910,9 @@ claims:
 - id: c122
   fact: Oracle's 10-Q of 15 December 2026 never uses the word OpenAI. It says "certain significant cloud contracts".
   says:
-  - Its report of December 2026 never mentions OpenAI
   - certain significant cloud contracts
+  - You won't find the 300 billion in the Oracle filings we searched
+  - Oracle's report of December 2026 never mentions OpenAI
   used_in:
   - script
   as_of: '2026-11-30'
@@ -1924,9 +1927,10 @@ claims:
   counterparty: 'not a deal: a search of a filing for a name, reviewed by source-researcher, 2026-12-31'
 - id: c123
   fact: Oracle itself does name OpenAI as a customer, in a release of 1 February 2026.
-  says: []
+  says:
+  - a customer has promised Oracle the money
   used_in:
-  - outline
+  - script
   as_of: '2026-02-01'
   source: Oracle Corporation, "Oracle announces Equity and Debt Financing Plan for Calendar Year 2026", 1 Feb 2026 (Oracle release carried by PR Newswire)
   url: https://www.prnewswire.com/news-releases/oracle-announces-equity-and-debt-financing-plan-for-calendar-year-2026-302675778.html
@@ -1940,7 +1944,7 @@ claims:
 - id: c124
   fact: Asked about OpenAI on 14 December 2026, Oracle's finance chief said they are confident, and that it is in the audited orders.
   says:
-  - did say that month that OpenAI is counted in its orders, but not how large a part it is
+  - said that month that OpenAI is counted in the orders, but she didn't say how large a part it is
   used_in:
   - script
   as_of: '2026-12-14'
@@ -1990,8 +1994,7 @@ claims:
 - id: c127
   fact: 'OpenAI''s yearly sales pace at the end of 2025: more than 20 billion dollars.'
   says:
-  - it ended 2025 selling at a pace of
-  - 20 billion dollars a year
+  - it ended 2025 selling at a pace of more than 20 billion dollars a year
   used_in:
   - script
   value: 20000000000
@@ -2036,7 +2039,7 @@ claims:
 - id: c130
   fact: 'Oracle''s whole sales in the year to 31 May 2026: 67.4 billion dollars.'
   says:
-  - Everything Oracle sold in the year to May 2026, to all of its customers, came to 67.4 billion
+  - Everything Oracle sold in the year to May 2026 came to 67.4 billion
   used_in:
   - script
   value: 67357000000
@@ -2051,9 +2054,10 @@ claims:
   note: In millions. Also in the SEC data pull, research/data/edgar_ORCL.csv.
 - id: c131
   fact: OUR SUM. One customer's promise is worth about 89 cents a year for every dollar Oracle sold in all of last year.
-  says: []
+  says:
+  - one customer will bring in nearly as much in a year as all of them did then
   used_in:
-  - outline
+  - script
   value: 0.891
   unit: USD per USD
   as_of: '2026-05-31'
@@ -2078,7 +2082,7 @@ claims:
 - id: c133
   fact: 'Leases signed but not yet started: 263 billion dollars.'
   says:
-  - By 30 November 2026, Oracle had signed 263 billion dollars of leases, nearly all for data centres, that hadn't started yet
+  - By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres
   used_in:
   - script
   value: 263000000000
@@ -2230,6 +2234,7 @@ claims:
   fact: About 15 percent of it falls due within 12 months.
   says:
   - Oracle expects only about 15 percent of that pile to become sales within twelve months
+  - so most of the money is more than a year away
   used_in:
   - script
   value: 15
@@ -2323,7 +2328,7 @@ claims:
 - id: c150
   fact: 'Why: a new US rule of November 2026, among other things.'
   says:
-  - Oracle says it took out contracts it has cancelled, or doesn't expect to serve, under a new US rule
+  - Oracle says it took out some contracts because of a new US rule
   used_in:
   - script
   as_of: '2026-11-30'
@@ -2423,10 +2428,9 @@ claims:
   note: 'The filing states the same total in its fair-value note: 134.9 billion.'
 - id: c157
   fact: 'A year earlier, long-term: 100.0 billion.'
-  says:
-  - most of the debt was already there a year earlier
+  says: []
   used_in:
-  - script
+  - outline
   value: 99984000000
   unit: USD
   as_of: '2025-11-30'
@@ -2636,7 +2640,7 @@ claims:
 - id: c172
   fact: 'New bonds sold: 9.95 billion dollars.'
   says:
-  - borrowing more by selling bonds
+  - borrowing more through bonds, which are loans from investors
   used_in:
   - script
   value: 9951000000
@@ -2749,8 +2753,8 @@ claims:
 - id: c180
   fact: 'Profit in the same six months: 9.7 billion dollars.'
   says:
-  - In those six months of 2026, even while building at that speed, it made a profit of 9.7 billion dollars
-  - in 2026 it was making it
+  - it made a profit of 9.7 billion dollars in the six months to November 2026
+  - In the six months to November 2026, it was making it
   used_in:
   - script
   value: 9718000000
@@ -3289,7 +3293,7 @@ claims:
 - id: c215
   fact: 'Year to May 2026: software support 19.8 billion.'
   says:
-  - Much of what it sells is still support for software its customers already have
+  - Much of what Oracle sells is still support for software its customers already have
   used_in:
   - script
   value: 19804000000
@@ -3612,10 +3616,9 @@ claims:
   note: Announced 9 September 2025, two weeks before OpenAI named its price.
 - id: c236
   fact: Three customers signed four of those contracts.
-  says:
-  - Three customers had just signed contracts worth billions each, and it didn't name them
+  says: []
   used_in:
-  - script
+  - outline
   as_of: '2025-09-09'
   source: Oracle Corporation, results release for the quarter to 31 Aug 2025, 9 Sep 2025 (Form 8-K, accession 0001193125-25-199175, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525199175/orcl-ex99_1.htm
@@ -3643,7 +3646,7 @@ claims:
 - id: c238
   fact: And his own test of the whole boom.
   says:
-  - On a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold
+  - on a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold
   used_in:
   - script
   as_of: '2025-09-09'
@@ -3691,7 +3694,7 @@ claims:
 - id: c241
   fact: 'Sales, year to 31 May 2017: 37.8 billion dollars.'
   says:
-  - From the wall to 2017, they grew from about 1 billion dollars to 37.8 billion
+  - From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars to 37.8 billion
   used_in:
   - script
   value: 37792000000
@@ -3705,10 +3708,9 @@ claims:
   saved: research/data/edgar_ORCL.csv
 - id: c242
   fact: 'Sales, year to 31 May 2021: 40.5 billion dollars. Four flat years.'
-  says:
-  - Everything it sold in the year to May 2021 came to 40.5 billion
+  says: []
   used_in:
-  - script
+  - outline
   value: 40479000000
   unit: USD
   as_of: '2021-05-31'
@@ -3735,7 +3737,7 @@ claims:
 - id: c244
   fact: 'OUR SUM. Sales grew only 7 percent in the four years to May 2021: the cost of coming late to the cloud.'
   says:
-  - By the year to May 2021, sales were only 7 percent higher than four years before
+  - by the year to May 2021, sales were only 7 percent higher than four years before
   used_in:
   - script
   value: 7.1
@@ -3813,7 +3815,7 @@ claims:
 - id: c250
   fact: OUR SUM. 92.6 billion dollars spent buying back shares in four years. In the last six months Oracle sold 29.8 billion of new ones.
   says:
-  - In the four years to May 2022, Oracle bought back 92.6 billion dollars of its own shares
+  - After years of buying back its own shares
   used_in:
   - script
   value: 92562000000
@@ -3875,7 +3877,8 @@ claims:
 - id: c254
   fact: His finance chief told him the company was close to bankruptcy.
   says:
-  - A reporter at that 2007 conference wrote that Ellison's own finance chief had told him the company was teetering on bankruptcy
+  - Ellison had nearly lost that company once before
+  - By a reporter's account of that 2007 conference, Ellison said his finance chief had told him the company was teetering on bankruptcy
   used_in:
   - script
   as_of: '2007-11-11'
@@ -3940,8 +3943,8 @@ claims:
   fact: 'The loss of the year to 31 May 1991, as a size: 12.4 million dollars.'
   says:
   - Oracle ended the year to May 1991 with a loss of 12.4 million dollars
-  - In 1991, his company was losing money
-  - In 1991, Oracle was losing money
+  - while his company was losing money in the year to May 1991
+  - In the year to May 1991, Oracle was losing money
   used_in:
   - script
   value: 12401000
@@ -3965,7 +3968,7 @@ claims:
 - id: c260
   fact: Stargate was announced at the White House on 21 January 2025; Ellison and Altman both spoke.
   says:
-  - By 21 January 2025, he was at the front door. Ellison and Sam Altman were at the White House
+  - By 21 January 2025, he was at the front door, at the White House with Sam Altman
   used_in:
   - script
   as_of: '2025-01-21'
@@ -3981,7 +3984,7 @@ claims:
 - id: c261
   fact: No single customer was a tenth of Oracle's sales in the years to May 2024, 2025 or 2026 (c181 without its value).
   says:
-  - no single customer made up a tenth of its sales in any of the three years to May 2026
+  - It wasn't living off OpenAI in the year to May 2026, because no single customer made up a tenth of its sales
   used_in:
   - script
   as_of: '2026-05-31'
@@ -4029,9 +4032,10 @@ claims:
 # ===== 19. ROWS THE SCRIPT ASKED FOR (31 Dec 2026): not spoken yet; on speaking one, add its says and its line in Sources =====
 - id: c264
   fact: 'What a large language model is: software trained on a very large amount of text, which answers a question put to it.'
-  says: []
+  says:
+  - trained on large amounts of text
   used_in:
-  - outline
+  - script
   as_of: '2023-03-14'
   source: 'UK National Cyber Security Centre, "ChatGPT and large language models: what''s the risk?", 14 Mar 2023'
   url: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
@@ -4042,9 +4046,11 @@ claims:
   note: A government body's own explanation. It does not say these models are "the software behind today's artificial intelligence".
 - id: c265
   fact: OpenAI makes ChatGPT, and ChatGPT runs on a language model.
-  says: []
+  says:
+  - the company that makes ChatGPT
+  - That's the kind of software behind ChatGPT
   used_in:
-  - outline
+  - script
   as_of: '2023-03-14'
   source: 'UK National Cyber Security Centre, "ChatGPT and large language models: what''s the risk?", 14 Mar 2023'
   url: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
@@ -4067,9 +4073,10 @@ claims:
   note: '664 + 42 - 22.1 = 683.9; 683.9 - 638 = 45.9 billion. Say "about 46 billion, by our sum": the inputs are rounded, the 42 is cloud infrastructure only, and not every sale has to come out of the orders. Oracle gives no figure for what it took out under the US rule: never call the 45.9 Oracle''s figure or "cancelled orders". Beside it goes c267.'
 - id: c267
   fact: 'Oracle''s answer on the orders it took out: most of their value was replaced within the quarter, the rest in early December.'
-  says: []
+  says:
+  - its finance chief said most of their value was replaced within those three months, and the rest in early December
   used_in:
-  - outline
+  - script
   as_of: '2026-12-14'
   source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
   url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
@@ -4084,9 +4091,11 @@ claims:
   note: 'The fair other side of c150 and c266. The December contracts are not in the 638 billion. Same page in the call: she lists new contracts, sales and the removals as "basically" all that moved the orders.'
 - id: c268
   fact: OUR SUM. For each dollar of yearly sales, Oracle owed about nine times as much at 30 November 2026 as at 31 May 1991.
-  says: []
+  says:
+  - about nine times as much for each dollar of sales
+  - Oracle is carrying far more debt for each dollar it sells than it did then
   used_in:
-  - outline
+  - script
   value: 8.995
   unit: times
   as_of: '2026-11-30'
@@ -4096,9 +4105,10 @@ claims:
   note: '1.733 / 0.1927 = 8.995. Same units both years: all borrowings, no leases, over twelve months of sales. Say "about nine times as much for each dollar of sales", never "nine times the debt" (the debt itself is about 680 times bigger).'
 - id: c269
   fact: 'Oracle''s whole sales in the quarter to 31 August 2014: 8.6 billion dollars.'
-  says: []
+  says:
+  - renting out computing power was still small
   used_in:
-  - outline
+  - script
   value: 8596000000
   unit: USD
   as_of: '2014-08-31'
@@ -4141,9 +4151,10 @@ claims:
   note: In millions; the second figure is 2023.
 - id: c272
   fact: OUR SUM. Eleven days before OpenAI turned to its computers, Oracle already owed 86.9 billion dollars.
-  says: []
+  says:
+  - Oracle already owed well over half that much before OpenAI used its computers
   used_in:
-  - outline
+  - script
   value: 86869000000
   unit: USD
   as_of: '2024-05-31'
@@ -4163,9 +4174,10 @@ claims:
   note: The top half of the 19 cents (c65).
 - id: c274
   fact: The year to May 1991 was Oracle's first losing year.
-  says: []
+  says:
+  - its first losing year
   used_in:
-  - outline
+  - script
   as_of: '1991-05-31'
   source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
@@ -4176,9 +4188,10 @@ claims:
   note: Carries only the words "its first losing year"; the amount is c54, from the filing. Add the line to says and to Sources with the next draft.
 - id: c275
   fact: In 1990 the managers were still the people who had built Oracle with him when it was small, and it had outgrown them (his words).
-  says: []
+  says:
+  - The managers were the same people who had built Oracle with him when it was small, and it had outgrown them
   used_in:
-  - outline
+  - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
@@ -4189,3 +4202,155 @@ claims:
   saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
   recording_check: 'NOT CHECKED word for word against the recording: published transcript only. Tell it, do not voice it as a quotation'
   note: 'For the line "The managers were the same people who had built Oracle with him when it was small, and it had outgrown them", instead of a longer c73. His arithmetic slips ("one twentieth"): do not use it.'
+
+# ===== 20. SALES BY YEAR FOR THE CHART (31 Dec 2026): with c49, c55, c241, c242, c243. 1995 to 2016 have no rows: the gap stays marked, no line across it =====
+- id: c276
+  fact: 'Oracle''s sales, year to 31 May 1992: 1.18 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 1178496000
+  unit: USD
+  as_of: '1992-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Revenues $2,001,147 $1,502,768 $1,178,496 $1,027,949 $916,390
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-1994-10k-full.txt
+  note: For the sales chart. In thousands; columns are 1994, 1993, 1992, 1991, 1990.
+- id: c277
+  fact: 'Oracle''s sales, year to 31 May 1993: 1.50 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 1502768000
+  unit: USD
+  as_of: '1993-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Revenues $2,001,147 $1,502,768 $1,178,496 $1,027,949 $916,390
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-1994-10k-full.txt
+  note: For the sales chart. In thousands; columns are 1994, 1993, 1992, 1991, 1990.
+- id: c278
+  fact: 'Oracle''s sales, year to 31 May 1994: 2.00 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 2001147000
+  unit: USD
+  as_of: '1994-05-31'
+  source: Oracle Systems Corporation, Form 10-K for the year to 31 May 1994, accession 0000891618-94-000150
+  url: https://www.sec.gov/Archives/edgar/data/0000777676/000089161894000150/0000891618-94-000150.txt
+  kind: primary
+  quote: Revenues $2,001,147 $1,502,768 $1,178,496 $1,027,949 $916,390
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-1994-10k-full.txt
+  note: For the sales chart. In thousands; columns are 1994, 1993, 1992, 1991, 1990.
+- id: c279
+  fact: 'Oracle''s sales, year to 31 May 2018: 39.4 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 39383000000
+  unit: USD
+  as_of: '2018-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2019 (fiscal 2019), filed 21 Jun 2019, accession 0001564590-19-023119
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000156459019023119/orcl-10k_20190531.htm
+  kind: primary
+  quote: Total revenues 39,506 39,383 37,792
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2019-06-21-10k-sales-excerpt.txt
+  note: 'For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv). The 10-K of 22 Jun 2018 first gave 39,831: Oracle restated the year under a new accounting rule for sales, as it did 2017 (37,728 first, 37,792 later: c241). Use these two restated figures together.'
+- id: c280
+  fact: 'Oracle''s sales, year to 31 May 2019: 39.5 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 39506000000
+  unit: USD
+  as_of: '2019-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2019 (fiscal 2019), filed 21 Jun 2019, accession 0001564590-19-023119
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000156459019023119/orcl-10k_20190531.htm
+  kind: primary
+  quote: Total revenues 39,506 39,383 37,792
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2019-06-21-10k-sales-excerpt.txt
+  note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).
+- id: c281
+  fact: 'Oracle''s sales, year to 31 May 2020: 39.1 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 39068000000
+  unit: USD
+  as_of: '2020-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2020 (fiscal 2020), filed 22 Jun 2020, accession 0001564590-20-030125
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000156459020030125/orcl-10k_20200531.htm
+  kind: primary
+  quote: Total revenues 39,068 39,506 39,383
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2020-06-22-10k-sales-excerpt.txt
+  note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).
+- id: c282
+  fact: 'Oracle''s sales, year to 31 May 2022: 42.4 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 42440000000
+  unit: USD
+  as_of: '2022-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2022 (fiscal 2022), filed 21 Jun 2022, accession 0001564590-22-023675
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000156459022023675/orcl-10k_20220531.htm
+  kind: primary
+  quote: Total revenues 42,440 40,479 39,068
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2022-06-21-10k-sales-excerpt.txt
+  note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).
+- id: c283
+  fact: 'Oracle''s sales, year to 31 May 2023: 50.0 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 49954000000
+  unit: USD
+  as_of: '2023-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2023 (fiscal 2023), filed 20 Jun 2023, accession 0000950170-23-028914
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000095017023028914/orcl-20230531.htm
+  kind: primary
+  quote: Total revenues 49,954 42,440 40,479
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2023-06-20-10k-sales-excerpt.txt
+  note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).
+- id: c284
+  fact: 'Oracle''s sales, year to 31 May 2024: 53.0 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 52961000000
+  unit: USD
+  as_of: '2024-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2024 (fiscal 2024), filed 20 Jun 2024, accession 0000950170-24-075605
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm
+  kind: primary
+  quote: Total revenues 52,961 49,954 42,440
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2024-06-20-10k.txt
+  note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).
+- id: c285
+  fact: 'Oracle''s sales, year to 31 May 2025: 57.4 billion dollars.'
+  says: []
+  used_in:
+  - outline
+  value: 57399000000
+  unit: USD
+  as_of: '2025-05-31'
+  source: Oracle Corporation, Form 10-K for the year to 31 May 2025 (fiscal 2025), filed 18 Jun 2025, accession 0000950170-25-087926
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm
+  kind: primary
+  quote: Total revenues 57,399 52,961 49,954
+  retrieved: '2026-12-31'
+  saved: research/sources/oracle-2025-06-18-10k-sales-excerpt.txt
+  note: For the sales chart. In millions; the newest year comes first. Equals the SEC data pull (research/data/edgar_ORCL.csv).

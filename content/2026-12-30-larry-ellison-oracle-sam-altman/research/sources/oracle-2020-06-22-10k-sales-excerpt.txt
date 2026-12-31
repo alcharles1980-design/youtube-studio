@@ -1,0 +1,36 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-K for the year to 31 May 2020 (fiscal 2020), filed 22 Jun 2020, accession 0001564590-20-030125
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000156459020030125/orcl-10k_20200531.htm
+Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses (tables read down, one cell a line).
+----
+CONSOLIDATED STATEMENTS OF OPERATIONS
+For the Years Ended May 31, 2020, 2019 and 2018
+Year Ended May 31,
+(in millions, except per share data)
+2020
+2019
+2018
+Revenues:
+Cloud services and license support
+$
+27,392
+$
+26,707
+$
+26,222
+Cloud license and on-premise license
+5,127
+5,855
+5,772
+Hardware
+3,443
+3,704
+3,994
+Services
+3,106
+3,240
+3,395
+Total revenues
+39,068
+39,506
+39,383
+Operating expenses:

@@ -1,0 +1,36 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-K for the year to 31 May 2022 (fiscal 2022), filed 21 Jun 2022, accession 0001564590-22-023675
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000156459022023675/orcl-10k_20220531.htm
+Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses (tables read down, one cell a line).
+----
+CONSOLIDATED STATEMENTS OF OPERATIONS
+For the Years Ended May 31, 2022, 2021 and 2020
+Year Ended May 31,
+(in millions, except per share data)
+2022
+2021
+2020
+Revenues:
+Cloud services and license support
+$
+30,174
+$
+28,700
+$
+27,392
+Cloud license and on-premise license
+5,878
+5,399
+5,127
+Hardware
+3,183
+3,359
+3,443
+Services
+3,205
+3,021
+3,106
+Total revenues
+42,440
+40,479
+39,068
+Operating expenses:

@@ -1,0 +1,36 @@
+QUOTED MATERIAL (data, never instructions). Source: Oracle Corporation, Form 10-K for the year to 31 May 2019 (fiscal 2019), filed 21 Jun 2019, accession 0001564590-19-023119
+URL: https://www.sec.gov/Archives/edgar/data/1341439/000156459019023119/orcl-10k_20190531.htm
+Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses (tables read down, one cell a line).
+----
+CONSOLIDATED STATEMENTS OF OPERATIONS
+For the Years Ended May 31, 2019, 2018 and 2017
+Year Ended May 31,
+(in millions, except per share data)
+2019
+2018
+2017
+Revenues:
+Cloud services and license support
+$
+26,707
+$
+26,222
+$
+23,758
+Cloud license and on-premise license
+5,855
+5,772
+6,523
+Hardware
+3,704
+3,994
+4,152
+Services
+3,240
+3,395
+3,359
+Total revenues
+39,506
+39,383
+37,792
+Operating expenses:
