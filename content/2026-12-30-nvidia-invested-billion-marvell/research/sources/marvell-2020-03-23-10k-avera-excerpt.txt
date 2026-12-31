@@ -1,0 +1,8 @@
+SOURCE: Marvell Technology Group Ltd., Form 10-K for the year to 1 Feb 2020 (fiscal 2020), filed 23 Mar 2020, accession 0001058057-20-000014
+URL: https://www.sec.gov/Archives/edgar/data/1058057/000105805720000014/mrvl-20200201.htm
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+On November 5, 2019, we acquired Avera Semiconductor (“Avera”), the Application Specific Integrated Circuit (“ASIC”) business of GlobalFoundries for $593.5 million in cash. An additional $90 million in cash will be paid to acquire additional assets if certain conditions are satisfied within the next 10 months. Avera is a leading provider of ASIC semiconductor solutions. We acquired Avera to expand our ASIC design capabilities.
+[...]
+The acquisition of Avera has extended our ability to offer custom semiconductor solutions for our data infrastructure customers. The demand for custom solutions has been increasing as our customers seek greater optimizations and differentiation for their products and services.

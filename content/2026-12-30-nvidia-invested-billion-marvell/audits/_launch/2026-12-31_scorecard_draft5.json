@@ -1,0 +1,59 @@
+{
+  "kind": "cold",
+  "key": "scorecard",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "5",
+  "round": 2,
+  "scored_rounds_before": 1,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_scorecard_draft5.md",
+  "prompt": "pipeline/qa/cold_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "cold-reviewer",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: 7b8df0051901",
+    "Claims sha: 6d0707d6d874",
+    "Revision: ec166400",
+    "Claims blob: 19a16e5a0ac7c35c498929c507727cc4c12925fd",
+    "Spoken sha: 7ae87a54a1b6",
+    "Screen sha: 10752746bd91",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2026-12-31_cold_5/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "7b8df0051901",
+  "script_blob": "f93b783f580a9ed938d2f3cbcb6dafec8df9aead",
+  "tools": {
+    "ai_tells": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_cold_draft5_round2.txt",
+    "fact_diff": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_cold_draft5_round2.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "ec166400dc9a3512ec638c5c6e5533b539fd0b9b",
+  "precheck": "precheck script PASS at 3821ebff (2026-12-31 00:03 ET)",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_cold_draft5_round2.txt": [
+      "??",
+      "5e21d20d3bd725cf"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_cold_draft5_round2.txt": [
+      "??",
+      "8c7f88cab9b27dc0"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/old_script_5e7e24b758.md": [
+      "??",
+      "a2705d05898eb778"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 00:12 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2026-12-31 00:15 ET",
+  "verdict": "FIX FIRST",
+  "score": "84",
+  "real": 7,
+  "report_sha256": "98b99ffd1ffd419e2caf2bc2d0232dc7891c0b2bdfdba018c4f9a88d5861edf4"
+}

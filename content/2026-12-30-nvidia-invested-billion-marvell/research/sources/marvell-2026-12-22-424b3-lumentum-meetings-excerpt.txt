@@ -1,0 +1,8 @@
+SOURCE: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
+URL: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+NOTICE IS HEREBY GIVEN that a special meeting of stockholders of Marvell (the “Marvell Stockholders Meeting”) will be held at 10:00 AM, Pacific Time, on February 9, 2027 (unless it is adjourned or postponed to a later time or date) via live audio webcast at www.virtualshareholdermeeting.com/MRVL2027SM.
+[...]
+NOTICE IS HEREBY GIVEN that a special meeting of stockholders of Lumentum (the “Lumentum Stockholders Meeting”) will be held virtually at 10:00 AM, Pacific Time, on February 9, 2027 (unless it is adjourned or postponed to a later time or date) via live audio webcast at www.virtualshareholdermeeting.com/LITE2027SM.
