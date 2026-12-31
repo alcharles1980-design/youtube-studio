@@ -1,5 +1,6 @@
 """holds.py WORK_DIR: fill visuals/hook_page.py NUMBER_HOLDS from the built hook (WORK_DIR/hook_meta.json), so no second is typed by hand.
-A held figure is a picture with a graphic, or whose text is a figure or a sum: the whole picture, from its start to its end.
+A held figure is a picture with a graphic, or whose text is a figure or a sum: the whole picture, from its start to its end;
+for a figure on a plain card, from the moment the card is there.
 Run it after hook_page.py, BEFORE the reviews (hook_page.py is part of the Screen sha), and again if the voice changes."""
 import json, pathlib, re, sys
 
@@ -11,7 +12,9 @@ rows = []
 for b in meta['beats']:
     p = pics[b['id']]
     if not (p.get('graphic') or p['text']['type'] in ('figure', 'sum')): continue
-    rows.append((round(b['t0'], 3), round(b['t0'] + b['dur'], 3), p['text']['words']))
+    # a figure on a plain card is on screen from the card's own start, not from the picture's; a graphic fills the picture
+    start = b['t0'] if p.get('graphic') else min(o['t0'] for o in b['add'] if o['k'] in ('tag', 'qcard', 'panel'))
+    rows.append((round(start, 3), round(b['t0'] + b['dur'], 3), p['text']['words']))
 f = video / 'visuals/hook_page.py'
 new, n = re.subn(r'(?ms)^NUMBER_HOLDS = \[.*?\]$', lambda _: 'NUMBER_HOLDS = [' + ''.join(f'\n    {r!r},' for r in rows) + ('\n' if rows else '') + ']', f.read_text())
 assert n == 1

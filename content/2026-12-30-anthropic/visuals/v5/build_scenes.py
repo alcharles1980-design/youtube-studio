@@ -167,7 +167,9 @@ def need(sh):
     said = word_at(sh, on_) if a else None
     anim_ = a
     if said is not None: a = max(a, min(said - sh['t'] - EARLY - lead(sh) + anim_, sh['room'] - lead(sh) - HOLD - 0.02))
+    if key in HOLD_TAG: a = max(a, 0.3 + 0.03 - lead(sh))          # its figure comes with the picture and then stays HOLD s (P27)
     return max(MIN, lead(sh) + a + HOLD + 0.02) if a else MIN
+HOLD_TAG = set(GRAPH.get('hold_tag', []))
 VIEWS = GRAPH.get('views', {})
 WAIT = float(os.environ.get('V5_WAIT', 0.5))                          # seconds a graphic may take from the next pictures to wait for a word
 SPLIT = GRAPH.get('split', {})
@@ -453,6 +455,7 @@ for j, i in enumerate(use):
     at, _ = find(s['p'], pic['text']['arrives_on'], max(0, s['k'] - 3))
     at = (at - T0 - 0.05) if at is not None else t + 0.4
     el['t0'] = round(min(max(at, t + 0.3), max(t + 0.3, end - 1.6)), 3); el['t1'] = round(end - 0.02, 3)
+    if key in HOLD_TAG: el['t0'] = round(t + 0.3, 3)               # not on its word: too late to be read for HOLD s
     if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
     point = None if isfull or side else GRAPH.get('points', {}).get(stem)

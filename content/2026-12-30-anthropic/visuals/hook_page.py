@@ -6,11 +6,11 @@ import pathlib, subprocess, sys
 # Empty until the voice exists: then `python3 visuals/v5/holds.py WORK/<dir>` fills it from the built page (opening_check FAILs while it is empty).
 NUMBER_HOLDS = [
     (2.52, 5.7, '$17 billion of sales'),
-    (10.74, 14.955, 'More than 2023, 2024 and 2025 together'),
-    (17.475, 20.655, 'About $900bn'),
-    (33.255, 37.215, 'Most did not serve paying customers'),
-    (39.735, 42.255, 'Sold shares of his own three times'),
-    (46.185, 48.705, 'Supposed case: a trillion dollars a year of computers'),
+    (10.74, 15.055, 'More than 2023, 2024 and 2025 together'),
+    (17.575, 20.755, 'About $900bn'),
+    (33.355, 37.185, 'Most did not serve paying customers'),
+    (40.005, 42.555, 'Sold shares of his own three times'),
+    (46.155, 48.705, 'Supposed case: a trillion dollars a year of computers'),
     (51.225, 54.805, 'Supposed: sales of only $800 billion'),
 ]
 
