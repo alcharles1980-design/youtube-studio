@@ -1116,3 +1116,13 @@
   blocks: "first-upload"
   default: "(ours) Yes to all."
   source: "channel/LAUNCH.md (section 8)"
+
+- id: "oracle-angle"
+  ask: "Make the Oracle video on the Sam Altman angle, titled Larry Ellison’s $300 Billion Bet on Sam Altman?"
+  raised: "2026-12-30"
+  why: "The bigger searched name is OpenAI (search up 73% in four weeks); OpenAI itself said its Oracle partnership exceeds $300 billion."
+  unblocks: "Starts the Oracle source pack and script."
+  status: "open"
+  blocks: "now"
+  default: "(ours) Yes, the Altman angle with title A."
+  source: "research/2026-12-30_oracle-topic/research.md"

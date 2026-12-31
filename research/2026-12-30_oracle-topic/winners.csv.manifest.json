@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-30_oracle-topic/winners.csv",
+  "sha256": "75c4548200a77fec77051d008d79fe628cb029574d6edd30b2a75e2491b3b3be",
+  "created_utc": "2026-12-31T03:40:18+00:00",
+  "commit": "eb295d50",
+  "branch": "video/oracle",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-30_oracle-topic/winners.csv --model claude-sonnet-5-6 --notes gate 1: SEC filings, call transcript, OpenAI page, public pages, yt-dlp, 15 vidIQ credits",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "claude-sonnet-5-6",
+  "notes": "gate 1: SEC filings, call transcript, OpenAI page, public pages, yt-dlp, 15 vidIQ credits"
+}

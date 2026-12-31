@@ -4384,3 +4384,4 @@ utc,branch,project,service,what,est_usd,actual_usd,approved_by
 2026-12-30T11:40:56Z,ops/fewer-tests-dec30,youtube-studio,huggingface,"repochecks-check-20261230T112256-82b4ea ACTUAL (COMPLETED, 17.65 min, job 6b34e99062d8b2d468cf217a) [repo-checks]",,0.0088,agent within the $3 run limit (Albert 19 Dec 2026)
 2026-12-30T11:40:57Z,ops/fewer-tests-dec30,youtube-studio,huggingface,"repochecks-check-20261230T112300-7698b1 ACTUAL (COMPLETED, 17.63 min, job 6b34e994d7c8c7969f52cd04) [repo-checks]",,0.0088,agent within the $3 run limit (Albert 19 Dec 2026)
 2026-12-30T11:42:32Z,ops/fewer-tests-dec30,youtube-studio,huggingface,"repochecks-check-20261230T112251-565f57 ACTUAL (COMPLETED, 19.3 min, job 6b34e98bd7c8c7969f52ccf6) [repo-checks]",,0.0096,agent within the $3 run limit (Albert 19 Dec 2026)
+2026-12-30T23:30:00-05:00,video/oracle,youtube-studio,vidiq,"3 transcripts (Oracle rival videos study), 15 credits (40 -> 25)",0,0,free plan credits

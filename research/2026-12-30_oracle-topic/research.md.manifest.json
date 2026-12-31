@@ -1,0 +1,16 @@
+{
+  "output": "research/2026-12-30_oracle-topic/research.md",
+  "sha256": "67a4db9ecb67ae407fcc8720a2b15fc9635bf9a049be8282b7d895c874cf26cd",
+  "created_utc": "2026-12-31T03:40:18+00:00",
+  "commit": "eb295d50",
+  "branch": "video/oracle",
+  "dirty": true,
+  "command": "scripts/manifest.py research/2026-12-30_oracle-topic/research.md --model claude-sonnet-5-6 --notes gate 1: SEC filings, call transcript, OpenAI page, public pages, yt-dlp, 15 vidIQ credits",
+  "feeds": [],
+  "rows_fetched": {},
+  "params": {},
+  "experiment": "",
+  "cost_per_share_round_trip": 0.005,
+  "produced_by": "claude-sonnet-5-6",
+  "notes": "gate 1: SEC filings, call transcript, OpenAI page, public pages, yt-dlp, 15 vidIQ credits"
+}
