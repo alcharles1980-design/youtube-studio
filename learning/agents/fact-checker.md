@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
+- i721 NEW -> have contract_check list every ledger row with an empty `says` beside any "we found... -> no check yet
 - i001 N20 -> check: golden:contract_check/n20a
 - i006 N20 -> check: test:tests/test_v5_scene_tools.py
-- i007 NEW -> check: test:tests/check_repo.py
-- ... and 19 more caught by a check: `evals/INBOX.md`
+- ... and 20 more caught by a check: `evals/INBOX.md`
