@@ -790,7 +790,7 @@ claims:
   quote: Revenues $2,001,147 $1,502,768 $1,178,496 $1,027,949 $916,390
   retrieved: '2026-12-30'
   saved: research/sources/oracle-1994-10k-excerpt.txt
-  note: In thousands; columns are 1994, 1993, 1992, 1991, 1990.
+  note: 'In thousands; columns are 1994, 1993, 1992, 1991, 1990. The later figure for the year to May 1990; the first one, 970.8 million, is c47 (secondary) and the difference c51. The rows show THAT sales and profit came out. They do not say why: no source we hold ties the drop to one cause.'
 - id: c50
   fact: 'The same year after correction: profit of 80.9 million dollars.'
   says: []
@@ -948,7 +948,7 @@ claims:
   saved: research/sources/chm-2007-06-12-rdbms-workshop-oracle-excerpt.txt
   sensitive: true
   recording_check: OFFICIAL TRANSCRIPT READ (the museum's own), not heard
-  note: A named insider on record at a museum. The strongest line on how close it was.
+  note: A named insider on record at a museum. The strongest line on how close it was. "Aggressive accounting" is his own phrase, in the museum's own transcript (page 20 of 39; the sentence breaks off there in the original). It is one insider's view, given in 2007, not a finding, and he blames the company, not Ellison. Always with his name.
 - id: c61
   fact: They needed money to meet payroll.
   says:
@@ -2255,6 +2255,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
+  note: 'It says when orders are expected to become sales, not that some did: "Some orders left it as they turned into sales" is c295.'
 - id: c144
   fact: OUR SUM. That is about 96 billion dollars in the next 12 months.
   says: []
@@ -2586,6 +2587,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
+  note: 'INSIDE the 29.5 billion the business brought in (c166), so never beside the 29.8 billion gap as if it filled it: 59,324 - 29,510 = 29,814; without the advances the gap would be 41,681 (million dollars). Oracle is to refund part of its customers'' advances after the US rule (same filing).'
 - id: c168
   fact: OUR SUM. Without the advance payments the business brought in 17.6 billion, about 30 cents for each dollar spent building.
   says: []
@@ -2894,7 +2896,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-14-8k-results.txt
   stale_after: '2027-03-11'
-  note: The company's claim. "Excluding refinancing" belongs with it.
+  note: 'ORACLE''S CLAIM, its results release of 14 December 2026, repeated by its finance chief on the call that day. It is about ONE thing, "its fiscal 2027 through fiscal 2030 investment cycle", not the whole company: a card must say what is funded. "Excluding refinancing" belongs with it.'
 - id: c189
   fact: Customers and suppliers carry 110 billion dollars of the upfront bill.
   says: []
@@ -3398,6 +3400,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-10-28-8k-investor-day.txt
   stale_after: '2027-03-11'
+  note: ORACLE'S PLAN, its Investor Day release of 28 October 2026 ("Confirmed that growth will be self-funded beginning in FY29"); a forward-looking statement by its own safe harbor. Card only, as Oracle's forecast.
 - id: c222
   fact: 'Plan: building peaks in the years to May 2027 and 2028.'
   says: []
@@ -3411,6 +3414,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-10-28-8k-investor-day.txt
   stale_after: '2027-03-11'
+  note: ORACLE'S PLAN, the same release; its finance chief said it again on 14 December 2026 ("CapEx for this investment cycle will peak over fiscal 2027 and fiscal 2028"). Card only, as Oracle's forecast.
 - id: c223
   fact: A supplier lends up to 15.7 billion dollars to buy its equipment.
   says: []
@@ -4394,7 +4398,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-02-01'
-  note: Same page as c150. The filing names neither the rule nor the locations. The rule itself is c290.
+  note: 'Same page as c150. The filing names neither the rule nor the locations; Oracle''s finance chief named the rule the day before (c294), and the rule itself is c290. "Designated locations" are the filing''s words; "based in" is OURS and leaves out customers whose top parent company is headquartered there: a card tagged as the report''s words must not use it.'
 - id: c288
   fact: 'Oracle''s sales of the year to 31 May 2026 (c130 without its value: the figure is on the card).'
   says:
@@ -4437,7 +4441,7 @@ claims:
   retrieved: '2026-12-31'
   saved: research/sources/federal-register-2026-11-19-remote-access-semiconductors-excerpt.txt
   stale_after: '2027-01-19'
-  note: 'THE MATCH WITH ORACLE''S 10-Q (c150, c287) IS OURS: the 10-Q names no rule. Both speak of November 2026, of 90 days and of customers "headquartered, or with an ultimate parent headquartered" in listed places. It is an interim rule, open to comment until 19 January 2027. Country names are not in the passage saved: do not list them.'
+  note: 'Oracle''s 10-Q (c150, c287) names no rule, but its finance chief named this one on 14 December 2026 (c294), so the match is hers, not ours (corrected 31 Dec 2026). It is an interim rule, open to comment until 19 January 2027. "Designated locations" is not in the rule. Country names are not in the passage saved: do not list them.'
 - id: c291
   fact: 'He dates his decision on the managers to 1990: that year he realised he would have to change the management team (his words). The firings themselves have no date in any source we hold.'
   says: []
@@ -4487,4 +4491,38 @@ claims:
   recording_check: 'NOT CONFIRMED against a recording: third-party transcript only. Tell it, do not voice it as a quotation'
   counterparty: OpenAI
   counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
-  note: 'Said just before she gave the 455 billion of signed orders. It contradicts "It didn''t name the customers behind the jump" (draft 5, line 50). It gives no sum for OpenAI. Supports: "On a call that day, its chief executive named OpenAI among the customers it had signed, but not how much of the jump was OpenAI''s."'
+  note: 'Said just before she gave the 455 billion of signed orders. It contradicts "It didn''t name the customers behind the jump" (draft 5, line 50). It gives no sum for OpenAI. Supports: "On a call that day, its chief executive named OpenAI among the customers it had signed, but not how much of the jump was OpenAI''s." The whole page was read again on 31 December 2026: OpenAI is named three times, and only this once about a contract; no figure for it is given.'
+- id: c294
+  fact: Oracle's finance chief tied the contracts taken out of the orders to the Commerce Department's new rule, by its name.
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-12-14'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: RPO at the end of this Q2 does reflect the removal of certain contracts following the US Department of Commerce's new interim final rule addressing remote access to advanced semiconductors.
+  speaker: Hilary Maxson
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  stale_after: '2027-02-01'
+  counterparty: 'not a deal: a remark on a government rule, no customer named'
+  note: 'For the card at line 68: it may name the Commerce Department''s rule and her. She names no customer, no country and no sum. RPO = signed orders.'
+- id: c295
+  fact: 'Orders leave the pile when they become sales: about 22 billion dollars did in the quarter to 30 November 2026, by the finance chief''s account.'
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-30'
+  source: Oracle Corporation, Q2 FY2027 Earnings Call, Corrected Transcript, 14 Dec 2026 (published by Oracle investor relations)
+  url: https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf
+  kind: primary
+  quote: Every quarter also, a lot of our RPO translates into revenues, so that $22 billion in revenues, you can look to as something that translated out of our RPO.
+  speaker: Hilary Maxson
+  retrieved: '2026-12-30'
+  saved: research/sources/oracle-2026-12-14-earnings-call-transcript.txt
+  recording_check: OFFICIAL TRANSCRIPT READ (Oracle's own corrected transcript), not heard
+  stale_after: '2027-03-11'
+  counterparty: 'not a deal: the finance chief on all orders, no customer named'
+  note: 'SUPPORTS LINE 68, "Some orders left it as they turned into sales": give it that says when the script''s Sources section names c295 (handoff 14). About this very quarter. Her prepared remarks say the same: "we recognize quite a bit of revenue out of our RPO as we delivered capacity". No value on the row: the 22 billion is her loose use of the quarter''s sales, not a filed count of orders used up.'

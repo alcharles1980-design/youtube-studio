@@ -4,3 +4,11 @@ Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses.
 ----
 Safra Catz, CEO, Oracle Corporation:
 We have signed significant cloud contracts with the who's who of AI, including OpenAI, xAI, Meta, NVIDIA, AMD, and many others. At the end of Q1, remaining performance obligations, or RPOs, now top $455 billion.
+[...]
+This is up 359% from last year and up $317 billion from the end of Q4.
+[...]
+Goldman Sachs can't share all of its data with OpenAI.
+[...]
+We have to make it available for inferencing by the latest and best reasoning models from OpenAI and xAI and everyone else.
+----
+OUR NOTE (not the page's words), 31 Dec 2026: the whole page was fetched and searched. "OpenAI" is on it three times, all shown above. None gives a figure for OpenAI. Transcript supplied to the page by Quartr.
