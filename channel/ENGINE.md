@@ -248,4 +248,4 @@ The SpaceX body re-filmed all 58 paragraphs three times in one afternoon (about 
 
 ## Added 30 Dec 2026: two fixed steps (Albert, 23:58 ET: "Get the upgrades done first"; ours, additive)
 - **Outline:** story-editor, then `python3 scripts/precheck.py content/<folder> --stage outline` PASS, then ONE fresh outline read (`pipeline/qa/outline_read_prompt.md`), its REAL findings fixed and the check run again. No script sentence before that.
-- **Ledger after a draft:** the scriptwriter runs `python3 scripts/ledger_apply.py content/<folder> <says file>`. A source-researcher run is needed only when it writes `drafts/needs_researcher.md`.
+- **Ledger after a draft:** the scriptwriter runs `python3 scripts/ledger_apply.py content/<folder> <says file>`. A source-researcher run is needed only when the tool leaves rows for the researcher (it says so and writes their list in the video's drafts).
