@@ -21,7 +21,7 @@ claims:
   used_in:
   - script
   as_of: '1944-08-17'
-  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  source: Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025; read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: secondary
   quote: August 17, 1944
@@ -35,7 +35,7 @@ claims:
   used_in:
   - script
   as_of: '1944-08-17'
-  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  source: Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025; read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: secondary
   quote: Lawrence J. Ellison was born in the Bronx, New York.
@@ -112,7 +112,7 @@ claims:
   used_in:
   - outline
   as_of: '1997-05-22'
-  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  source: Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025; read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: secondary
   quote: His adoptive father had lost his real estate business in the Great Depression and made a modest living as an auditor for the public housing authority.
@@ -136,8 +136,8 @@ claims:
 - id: c09
   fact: Fear of failure drives him (his words).
   says:
-  - from that 1997 interview, is his view of what drives people like him
   - I think most overachievers are driven, not so much by the pursuit of success, but by the fear of failure
+  - in that 1997 interview, he did say what drives people like him
   used_in:
   - script
   as_of: '1997-05-22'
@@ -153,7 +153,7 @@ claims:
 - id: c10
   fact: Near failure he cannot stop working (his words).
   says:
-  - '"Whenever I feel even remotely close to being at risk of failure, I can''t stop working," he said in 1997'
+  - Whenever I feel even remotely close to being at risk of failure, I can't stop working
   used_in:
   - script
   as_of: '1997-05-22'
@@ -174,7 +174,7 @@ claims:
   used_in:
   - outline
   as_of: '1997-05-22'
-  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  source: Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025; read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: secondary
   quote: During the final exams in his second year, Larry Ellison’s adoptive mother died, and he dropped out of school.
@@ -187,7 +187,7 @@ claims:
   used_in:
   - outline
   as_of: '1997-05-22'
-  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  source: Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025; read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: secondary
   quote: He enrolled at the University of Chicago the following fall, but dropped out again after the first semester.
@@ -213,7 +213,7 @@ claims:
   fact: '"So I decided to stop trying."'
   says:
   - he couldn't turn himself into that person
-  - In 2016, he told a crowd of graduates what he did about it. "So I decided to stop trying," he said
+  - In 2016, speaking to a crowd of graduates, he told them what he did about it. "So I decided to stop trying."
   used_in:
   - script
   as_of: '2016-05-13'
@@ -248,7 +248,7 @@ claims:
   fact: 'His first wife left: he "lacked ambition".'
   says:
   - She told me I lacked ambition
-  - Then she divorced him
+  - divorced him
   used_in:
   - script
   as_of: '2016-05-13'
@@ -260,7 +260,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/usc-2016-05-13-ellison-speech-transcript-excerpt.txt
   recording_check: 'CONFIRMED AGAINST A RECORDING (30 Dec 2026, by speech recognition, not by a human ear): about 6:28 of the sound file of the USC speech on The Singju Post page'
-  note: His account only. Do not name her or guess hers.
+  note: 'His account only. Do not name her or guess hers. He says "my wife": no source we hold says "first". Say "his wife".'
 - id: c17
   fact: The lesson he draws from it.
   says: []
@@ -389,7 +389,7 @@ claims:
 - id: c25
   fact: 'First sale: 48,000 dollars, to the CIA, by his 2007 account.'
   says:
-  - The first copy sold for 48,000 dollars, by that 2007 report
+  - The first copy sold for 48,000 dollars
   used_in:
   - script
   value: 48000
@@ -476,7 +476,7 @@ claims:
   unit: year
   as_of: '1970-06-30'
   happened_on: '1970'
-  source: IBM, "The relational database", company history page (read 30 Dec 2026)
+  source: IBM, "The relational database", company history page (published 10 Nov 2025, changed 9 Dec 2025; read 30 Dec 2026)
   url: https://www.ibm.com/history/relational-database
   kind: primary
   quote: In his 1970 paper “A Relational Model of Data for Large Shared Data Banks,” Codd envisioned a software architecture
@@ -487,6 +487,7 @@ claims:
   fact: First product June 1979, "the first commercially available".
   says:
   - Oracle brought out its database in June 1979
+  - Being first didn't pay the bills, though
   used_in:
   - script
   value: 1979
@@ -499,7 +500,7 @@ claims:
   quote: Two years later, in June 1979, the Company introduced the ORACLE relational DBMS, the first commercially available relational DBMS.
   retrieved: '2026-12-30'
   saved: research/sources/oracle-1994-10k-excerpt.txt
-  note: 'Oracle''s own claim. IBM''s page says Ellison''s company produced the first commercial one "in 1977": the dates differ; use the filing''s June 1979.'
+  note: 'Oracle''s own claim. IBM''s page says Ellison''s company produced the first commercial one "in 1977": the dates differ; use the filing''s June 1979. "Being first didn''t pay the bills": this row holds "first"; the unpaid bills are c24 ("we didn''t have money"). Name c24 beside it in Sources.'
 - id: c32
   fact: 'IBM''s own first product came in February 1982: beaten on its own idea by two and a half years.'
   says:
@@ -522,7 +523,7 @@ claims:
   used_in:
   - outline
   as_of: '2026-12-30'
-  source: IBM, "The relational database", company history page (read 30 Dec 2026)
+  source: IBM, "The relational database", company history page (published 10 Nov 2025, changed 9 Dec 2025; read 30 Dec 2026)
   url: https://www.ibm.com/history/relational-database
   kind: primary
   quote: Larry Ellison’s company Relational Software, later renamed Oracle, produced the first commercially available relational database in 1977
@@ -534,7 +535,7 @@ claims:
   says:
   - And in fact we did
   - Ellison and three other men set out to build one
-  - What the four men wanted was to beat IBM to market with IBM's own idea
+  - The four men wanted to reach the market before IBM, with IBM's own idea
   used_in:
   - script
   value: 4
@@ -599,7 +600,7 @@ claims:
 - id: c38
   fact: He put in 1,200 dollars, all he had in his pocket.
   says:
-  - By a 2007 report, he put in 1,200 dollars, all the money in his pocket
+  - He put in 1,200 dollars, all the money in his pocket
   used_in:
   - script
   value: 1200
@@ -662,7 +663,7 @@ claims:
 - id: c42
   fact: He never meant it to be big.
   says:
-  - '"I never expected the company to grow beyond 50 people," Ellison said in 2016'
+  - I never expected the company to grow beyond 50 people
   used_in:
   - script
   value: 50
@@ -679,7 +680,7 @@ claims:
 - id: c43
   fact: Oracle went public in 1986.
   says:
-  - In 1986, Oracle sold its shares to the public for the first time
+  - Then, in 1986, Oracle sold its shares to the public for the first time
   used_in:
   - script
   value: 1986
@@ -714,7 +715,6 @@ claims:
   - running a company with thousands of people
   - growing so fast that it was impossible for anyone to control
   - It was like sailing in a hurricane
-  - Nobody could control it, as he put it
   used_in:
   - script
   as_of: '2016-05-13'
@@ -752,7 +752,7 @@ claims:
   value: 970800000
   unit: USD
   as_of: '1990-05-31'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: Oracle initially posted record sales of $970.8 million and a net of $117.4 million.
@@ -762,13 +762,13 @@ claims:
 - id: c48
   fact: 'The first reported 1990 profit: 117.4 million dollars.'
   says:
-  - For the year to May 1990, Oracle had first reported a profit of 117.4 million dollars
+  - It had first reported a profit of 117.4 million dollars for the year to May 1990
   used_in:
   - script
   value: 117400000
   unit: USD
   as_of: '1990-05-31'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: Oracle initially posted record sales of $970.8 million and a net of $117.4 million.
@@ -829,7 +829,7 @@ claims:
 - id: c53
   fact: OUR SUM. That was 31 percent of the profit first reported.
   says:
-  - almost a third of that profit was taken back out
+  - Almost a third of that profit was later taken back out
   used_in:
   - script
   value: 31.1
@@ -855,7 +855,7 @@ claims:
 - id: c55
   fact: Sales that year still passed 1 billion dollars.
   says:
-  - From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars
+  - They were about 1 billion dollars in the year to May 1991
   used_in:
   - script
   value: 1027949000
@@ -875,7 +875,7 @@ claims:
   value: 36000000
   unit: USD
   as_of: '1990-08-31'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: Oracle reported the company’s first-ever quarterly loss, posting a net loss of nearly $36 million
@@ -890,7 +890,7 @@ claims:
   value: 2700000000
   unit: USD
   as_of: '1990-09-30'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: the stock having lost more than $2.7 billion in market value in six months
@@ -904,7 +904,7 @@ claims:
   value: 80
   unit: percent
   as_of: '1990-12-31'
-  source: Academy of Achievement, biography of Larry J. Ellison (read 30 Dec 2026)
+  source: Academy of Achievement, biography of Larry J. Ellison (page last revised 11 Sep 2025; read 30 Dec 2026)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: secondary
   quote: Oracle’s market capitalization fell by 80 percent, and the company appeared to be on the verge of bankruptcy.
@@ -915,13 +915,14 @@ claims:
   fact: Oracle's bankers cut its credit line from 170 million to 80 million dollars in January 1991.
   says:
   - its banks cut its line of credit by more than half
-  - The banks were cutting its credit then
+  - though they also eased its loan terms
+  - its banks were pulling back
   used_in:
   - script
   value: 80000000
   unit: USD
   as_of: '1991-01-15'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: Oracle’s bankers had cut the company’s line of credit from $170 million to $80 million
@@ -950,7 +951,7 @@ claims:
   fact: They needed money to meet payroll.
   says:
   - it needed cash just to meet payroll
-  - The danger in 1991, though, was running out of money
+  - Then the cash ran short
   used_in:
   - script
   as_of: '2007-06-12'
@@ -1017,7 +1018,7 @@ claims:
   as_of: '1991-05-31'
   kind: own
   calc: (c63 + c64) / c55
-  note: 'Pairs with the 2026 row in section 9. Two different companies: Oracle lost money in 1991 and earns billions now. Say that beside it.'
+  note: 'Pairs with the 2026 row in section 9. Two different companies: Oracle lost money in 1991 and earns billions now. Say that beside it. The 1991 debt lines include capital leases (see c163).'
 - id: c66
   fact: Rescue money from Nippon Steel, agreed 9 December 1991.
   says:
@@ -1041,7 +1042,7 @@ claims:
   value: 80000000
   unit: USD
   as_of: '1991-12-09'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: Oracle negotiated an agreement for $80 million in financing from Nippon Steel Corporation
@@ -1051,8 +1052,8 @@ claims:
 - id: c68
   fact: 'The regulator''s case: the SEC alleged inaccurate reports from August 1989 to November 1990.'
   says:
-  - in 1990 Oracle's numbers stopped adding up
-  - Three years later, the US markets regulator, the SEC, alleged that Oracle's reports had been inaccurate because its accounting controls were too weak
+  - in 1990, Oracle's numbers stopped adding up
+  - alleged that its reports were inaccurate because its accounting controls were too weak
   used_in:
   - script
   as_of: '1993-09-24'
@@ -1068,7 +1069,8 @@ claims:
 - id: c69
   fact: And it alleged no fraud.
   says:
-  - By Oracle's own account, it alleged no fraud
+  - The SEC alleged no fraud, Oracle said
+  - In 1993, Oracle settled with the US markets regulator, the SEC
   used_in:
   - script
   as_of: '1993-09-24'
@@ -1079,11 +1081,11 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-1994-01-10q-excerpt.txt
   sensitive: true
-  note: 'MUST be said with the row above. Press and rivals say "double-billing": we hold no court text for that, so do not use it. As Oracle''s own filing tells it: the complaint is not online, so say whose account it is.'
+  note: 'MUST be said with the row above. Press and rivals say "double-billing": we hold no court text for that, so do not use it. As Oracle''s own filing tells it: the complaint is not online, so say whose account it is. "In 1993, Oracle settled": the settlement itself is c70 (judgment entered 20 October 1993, same page of the filing). Name c70 beside it in Sources.'
 - id: c70
   fact: Oracle settled without admitting wrongdoing and paid 100,000 dollars.
   says:
-  - Oracle settled without admitting anything
+  - Oracle settled without admitting any wrongdoing
   used_in:
   - script
   value: 100000
@@ -1118,8 +1120,8 @@ claims:
 - id: c72
   fact: '"Suddenly we hit a wall" (his words on 1990).'
   says:
-  - in 1997 Ellison did say what had gone wrong
   - We were having serious management problems all over the place
+  - Ellison put the blame on how the company was run
   used_in:
   - script
   as_of: '1997-05-22'
@@ -1153,7 +1155,7 @@ claims:
   fact: 'What kept him going: "I had no choice."'
   says:
   - I had no choice
-  - Otherwise, he explained, there wouldn't be any Oracle left
+  - because otherwise there wouldn't be any Oracle left
   used_in:
   - script
   as_of: '1997-05-22'
@@ -1165,7 +1167,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
   recording_check: 'TIDIED TRANSCRIPT: heard 30 Dec 2026 by speech recognition at about 4:33 of a podcast copy of the Academy''s full 1997 interview ("Billionaire Talks", 28 Dec 2026; the Academy''s own video: https://www.youtube.com/watch?v=qriZvWzNPho), he says: "I had no choice. I ... either ask them to leave Oracle or everyone would have to leave Oracle because there wouldn''t be any Oracle left". Same meaning, other words. On screen use the published words; words that are the same in both: "I had no choice"'
-  note: THE quote for the 1990 chapter.
+  note: 'THE quote for the 1990 chapter. The interviewer had asked: "What kept you going through that time?" (same page).'
 - id: c75
   fact: Or he had to go himself.
   says:
@@ -1185,12 +1187,12 @@ claims:
   fact: His verdict at the time.
   says:
   - In 1991, Ellison had talked about the price of growing too rapidly
-  - Back in 1991, Forbes had already reported Ellison as saying that you pay a price for growing too rapidly
+  - Ellison gave his own verdict to Forbes in 1991, and it was that you pay a price for growing too rapidly
   used_in:
   - script
   as_of: '1991-12-31'
   said_on: '1991'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: You pay a price for growing too rapidly.
@@ -1233,7 +1235,7 @@ claims:
 - id: c79
   fact: Within three years it was earning 283.7 million dollars.
   says:
-  - the next year Oracle was making money again
+  - In the year to May 1994, it made a profit of 283.7 million dollars
   used_in:
   - script
   value: 283720000
@@ -1283,7 +1285,7 @@ claims:
   says:
   - to move from the number two software company in the world to become the number one software company in the world
   - That's my job, that's what I'm paid for
-  - In 1997, Ellison said what he was there for
+  - in 1997 he said his job was
   used_in:
   - script
   as_of: '1997-05-22'
@@ -1329,8 +1331,8 @@ claims:
 - id: c85
   fact: 'September 2008: cloud computing is "complete gibberish".'
   says:
-  - In September 2008, according to a transcript in InformationWeek, Ellison said what he thought of it. "It's really complete gibberish."
-  - The man who had called the cloud gibberish
+  - In September 2008, as InformationWeek transcribed it, Ellison said what he made of all the talk. "It's really complete gibberish."
+  - In 2008, he had called the talk of the cloud gibberish
   used_in:
   - script
   as_of: '2008-09-30'
@@ -1495,7 +1497,7 @@ claims:
 - id: c96
   fact: He is 82, Executive Chair and Chief Technology Officer.
   says:
-  - At 82, Ellison is Oracle's executive chair and technology chief
+  - At 82, Ellison is still Oracle's executive chair and technology chief
   used_in:
   - script
   value: 82
@@ -1527,6 +1529,7 @@ claims:
   says:
   - Humanity is investing enormous resources in the race to advance Artificial Intelligence
   - Oracle Cloud Infrastructure is playing a major part in that effort
+  - Now he was putting his name to Oracle's own cloud, and to its part in the race
   used_in:
   - script
   as_of: '2025-09-22'
@@ -1558,7 +1561,7 @@ claims:
 - id: c100
   fact: That was 38.2 percent of the company.
   says:
-  - in September 2026 he held 38.2 percent of the company
+  - In September 2026 he held 38.2 percent of the company
   used_in:
   - script
   value: 38.2
@@ -1790,7 +1793,7 @@ claims:
 - id: c115
   fact: Oracle among the first funders.
   says:
-  - with Oracle among its first funders
+  - Oracle was one of its first funders
   used_in:
   - script
   as_of: '2025-01-21'
@@ -1869,13 +1872,14 @@ claims:
 - id: c120
   fact: 'July 2025: the agreement for 4.5 gigawatts.'
   says:
-  - That July, OpenAI and Oracle agreed to build much more
+  - That July, OpenAI and Oracle made the agreement
+  - to build much more together
   used_in:
   - script
   value: 4.5
   unit: gigawatts
   as_of: '2025-07-22'
-  source: OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", July 2025
+  source: OpenAI, "Stargate advances with 4.5 GW partnership with Oracle", 22 Jul 2025
   url: https://openai.com/index/stargate-advances-with-partnership-with-oracle/
   kind: primary
   quote: Oracle and OpenAI have entered an agreement to develop 4.5 gigawatts of additional Stargate data center capacity in the U.S.
@@ -1883,15 +1887,15 @@ claims:
   saved: research/sources/openai-2025-07-22-stargate-oracle-4-5-gw-excerpt.txt
   counterparty: OpenAI
   counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
-  note: The page shows no day in our copy; the 23 Sep page says "In July".
+  note: 'Dated from the page itself, 31 Dec 2026: it prints "July 22, 2025". It is the day of the announcement: neither page gives the day the agreement was signed. Say "in July".'
 - id: c121
-  fact: '23 September 2025: OpenAI puts a price on it: more than 300 billion dollars over five years.'
+  fact: '23 September 2025: OpenAI states the size of its partnership with Oracle, more than 300 billion dollars over five years.'
   says:
-  - More than 300 billion dollars over five years is what OpenAI
-  - Ellison isn't handing 300 billion dollars to Sam Altman
-  - OpenAI put its price on the deal, the 300 billion
-  - OpenAI's promise covers five
-  - said in September 2025 its deal with Larry Ellison's Oracle was worth
+  - In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years
+  - made the agreement behind the 300 billion
+  - OpenAI made public how big July's agreement was, more than 300 billion dollars
+  - while OpenAI's figure covers five
+  - The 300 billion is announced
   used_in:
   - script
   value: 300000000000
@@ -1906,13 +1910,13 @@ claims:
   stale_after: '2027-01-30'
   counterparty: OpenAI
   counterparty_checked: '2026-12-30 none files: private company, its S-1 is confidential'
-  note: THE TITLE'S NUMBER. It is OpenAI's own statement, not a filing. Always "OpenAI said in September 2025". Terms are not public. Watch for a public S-1.
+  note: 'THE TITLE''S NUMBER. It is OpenAI''s own statement, not a filing. Always "OpenAI said in September 2025". It is the stated size of a partnership: NOT a sum OpenAI promised, owes or pays, and never "handed" to anyone (round 1, fact finding 3; every such says withdrawn 31 Dec 2026). Terms are not public. The agreement itself is of July 2025 (same page). Watch for a public S-1.'
 - id: c122
   fact: Oracle's 10-Q of 15 December 2026 never uses the word OpenAI. It says "certain significant cloud contracts".
   says:
   - certain significant cloud contracts
-  - You won't find the 300 billion in the Oracle filings we searched
   - Oracle's report of December 2026 never mentions OpenAI
+  - it isn't in the Oracle filings we searched
   used_in:
   - script
   as_of: '2026-11-30'
@@ -1928,7 +1932,8 @@ claims:
 - id: c123
   fact: Oracle itself does name OpenAI as a customer, in a release of 1 February 2026.
   says:
-  - a customer has promised Oracle the money
+  - This time, OpenAI is the customer
+  - OpenAI is the customer that pays to use them
   used_in:
   - script
   as_of: '2026-02-01'
@@ -1994,7 +1999,7 @@ claims:
 - id: c127
   fact: 'OpenAI''s yearly sales pace at the end of 2025: more than 20 billion dollars.'
   says:
-  - it ended 2025 selling at a pace of more than 20 billion dollars a year
+  - OpenAI ended 2025 selling at a pace of more than 20 billion dollars a year
   used_in:
   - script
   value: 20000000000
@@ -2026,8 +2031,7 @@ claims:
 - id: c129
   fact: OUR SUM. 300 billion dollars over five years is 60 billion a year.
   says:
-  - that promise comes to 60 billion dollars a year
-  - The promise, at 60 billion a year
+  - that averages 60 billion a year
   used_in:
   - script
   value: 60000000000
@@ -2035,11 +2039,11 @@ claims:
   as_of: '2025-09-23'
   kind: own
   calc: c121 / 5
-  note: 'An average, not a schedule: nobody has published one. "exceeds" makes it a floor.'
+  note: 'An average, not a schedule: nobody has published one, and it is not a payment. OpenAI gives no yearly figure: say "by our sum" every time. "exceeds" makes it a floor.'
 - id: c130
   fact: 'Oracle''s whole sales in the year to 31 May 2026: 67.4 billion dollars.'
   says:
-  - Everything Oracle sold in the year to May 2026 came to 67.4 billion
+  - everything Oracle sold
   used_in:
   - script
   value: 67357000000
@@ -2053,9 +2057,9 @@ claims:
   saved: research/sources/oracle-2026-06-22-10k.txt
   note: In millions. Also in the SEC data pull, research/data/edgar_ORCL.csv.
 - id: c131
-  fact: OUR SUM. One customer's promise is worth about 89 cents a year for every dollar Oracle sold in all of last year.
+  fact: OUR SUM. OpenAI's stated partnership, spread evenly over five years, is about 89 cents a year for every dollar Oracle sold in all of last year.
   says:
-  - one customer will bring in nearly as much in a year as all of them did then
+  - that's nearly as much in a year
   used_in:
   - script
   value: 0.891
@@ -2065,9 +2069,9 @@ claims:
   calc: (c121 / 5) / c130
   note: 'An announcement set against audited sales: say both labels.'
 - id: c132
-  fact: OUR SUM. It is also three times what OpenAI itself was bringing in, by its own pace at the end of 2025.
+  fact: OUR SUM. Spread evenly, the stated partnership is about three times a year what OpenAI itself was selling, by its own pace at the end of 2025.
   says:
-  - three times that
+  - about three times what it was selling itself
   used_in:
   - script
   value: 3.0
@@ -2076,7 +2080,7 @@ claims:
   kind: own
   calc: (c121 / 5) / c127
   stale_after: '2027-01-30'
-  note: 'Old figure: say the date. A rival (Think School) made a like comparison. Corrected 31 Dec 2026 (it said "at most"): both figures are floors ("exceeds", "20B+"), so it is neither at most nor at least three: say "about three times".'
+  note: 'Old figure: say the date. A rival (Think School) made a like comparison. Corrected 31 Dec 2026 (it said "at most"): both figures are floors ("exceeds", "20B+"), so it is neither at most nor at least three: say "about three times". It measures sales against a yearly average only: it does not support "a customer much smaller than the deal" or "the deal is bigger than the customer" (no row holds the size or worth of OpenAI).'
 
 # ===== 10. WHAT ORACLE HAS PROMISED: LEASES, ORDERS, BORROWING, SPENDING =====
 - id: c133
@@ -2100,8 +2104,8 @@ claims:
 - id: c134
   fact: For 15 to 19 years.
   says:
-  - They run for 15 to 19 years
   - rents a whole building for up to 19 years
+  - to be paid over 15 to 19 years
   used_in:
   - script
   as_of: '2026-11-30'
@@ -2201,9 +2205,10 @@ claims:
   note: Year to 31 May 2027. A forecast.
 - id: c141
   fact: OUR SUM. The leases are worth just under three years of this year's expected sales.
-  says: []
+  says:
+  - That's nearly three times
   used_in:
-  - outline
+  - script
   value: 2.92
   unit: years
   as_of: '2026-11-30'
@@ -2214,8 +2219,8 @@ claims:
 - id: c142
   fact: 'Signed orders: 638 billion dollars.'
   says:
-  - By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders
   - to that 638
+  - By 30 November 2026, Oracle was sitting on 638 billion dollars of signed orders
   used_in:
   - script
   value: 638000000000
@@ -2328,7 +2333,7 @@ claims:
 - id: c150
   fact: 'Why: a new US rule of November 2026, among other things.'
   says:
-  - Oracle says it took out some contracts because of a new US rule
+  - Oracle took some contracts out because of it
   used_in:
   - script
   as_of: '2026-11-30'
@@ -2416,7 +2421,7 @@ claims:
 - id: c156
   fact: OUR SUM. 134.9 billion dollars borrowed in all.
   says:
-  - By the end of November 2026, it had borrowed 134.9 billion dollars
+  - That sum covers all 134.9 billion dollars Oracle had borrowed
   used_in:
   - script
   value: 134851000000
@@ -2497,10 +2502,9 @@ claims:
   saved: research/sources/oracle-2026-12-15-10q.txt
 - id: c162
   fact: 'OUR SUM. Sales over the last twelve months: 77.8 billion dollars.'
-  says:
-  - against 77.8 billion of sales in twelve months
+  says: []
   used_in:
-  - script
+  - outline
   value: 77808000000
   unit: USD
   as_of: '2026-11-30'
@@ -2510,7 +2514,7 @@ claims:
 - id: c163
   fact: OUR SUM. Today Oracle owes about 1.73 dollars for every dollar of yearly sales. In the crisis year 1991 it was 19 cents.
   says:
-  - it now owed 1 dollar and 73 cents
+  - At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents
   used_in:
   - script
   value: 1.733
@@ -2519,12 +2523,13 @@ claims:
   kind: own
   calc: (c154 + c155) / (c130 + c160 - c161)
   stale_after: '2027-03-11'
-  note: 'Borrowings only, no leases, both years. MUST carry the other side: in 1991 Oracle was losing money and could not pay easily; now it earned 9.7 billion in six months and has signed orders. A contrast, not a forecast.'
+  note: 'Borrowings only in 2026: finance leases (10.5 billion dollars at 30 November 2026, same 10-Q) are left out. The 1991 lines are debt as the 1994 10-K lists it, and that filing counts capital lease obligations as debt (its debt note: 9.0 million in 1994, 15.4 million in 1993; the 1991 amount is not stated). So the 1991 side is a little high and "about nine times" a little low. MUST carry the other side: in 1991 Oracle was losing money and could not pay easily; now it earned 9.7 billion in six months and has signed orders. A contrast, not a forecast.'
 - id: c164
   fact: 'Spent on equipment and buildings in those six months: 59.3 billion dollars.'
-  says: []
+  says:
+  - So the building alone cost more than everything it sold
   used_in:
-  - outline
+  - script
   value: 59324000000
   unit: USD
   as_of: '2026-11-30'
@@ -2604,7 +2609,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-12-15-10q.txt
   stale_after: '2027-03-11'
-  note: Speak it as "29.8 billion more went out than came in".
+  note: 'Oracle''s free cash flow: cash from operations (29.5 billion) less equipment and buildings (59.3 billion). Dividends, borrowing and share sales are outside it. Corrected 31 Dec 2026: NOT "more went out than came in" without saying so, because with investors'' money counted Oracle''s cash ROSE by 5.2 billion in the same six months (same cash flow statement).'
 - id: c170
   fact: 'In the quarter alone: minus 24.4 billion.'
   says: []
@@ -2624,7 +2629,7 @@ claims:
 - id: c171
   fact: 'New shares sold in the six months: 29.8 billion dollars.'
   says:
-  - it was now selling new ones
+  - Oracle was now selling new ones
   used_in:
   - script
   value: 29786000000
@@ -2656,7 +2661,8 @@ claims:
 - id: c173
   fact: OUR SUM. Together 39.7 billion dollars raised from investors in six months.
   says:
-  - investors are still putting money in
+  - investors put in 39.7 billion dollars
+  - investors are still putting more in
   used_in:
   - script
   value: 39737000000
@@ -2667,7 +2673,7 @@ claims:
 - id: c174
   fact: The dearest of those bonds pays 8.65 percent.
   says:
-  - investors are still putting money in, at a price
+  - The dearest of those new bonds cost it 8.65 percent a year
   used_in:
   - script
   value: 8.65
@@ -2754,7 +2760,7 @@ claims:
   fact: 'Profit in the same six months: 9.7 billion dollars.'
   says:
   - it made a profit of 9.7 billion dollars in the six months to November 2026
-  - In the six months to November 2026, it was making it
+  - This time it's making money
   used_in:
   - script
   value: 9718000000
@@ -2803,6 +2809,8 @@ claims:
   fact: What happens if they cannot pay, in Oracle's own risk list.
   says:
   - could be locked into multi-year commitments for excess data center space
+  - it could be stuck paying for buildings it doesn't need
+  - in sales that may never come after the buildings are paid for
   used_in:
   - script
   as_of: '2026-05-31'
@@ -2828,7 +2836,7 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-06-22-10k.txt
   stale_after: '2027-06-20'
-  note: 'The mechanism in one line: five years of promise (OpenAI''s words) against 15 to 19 years of rent.'
+  note: 'The mechanism in one line: a partnership of five years (OpenAI''s statement) against 15 to 19 years of rent.'
 - id: c185
   fact: Some customers may themselves be deep in debt.
   says: []
@@ -3264,7 +3272,7 @@ claims:
 - id: c213
   fact: 'Year to May 2026: cloud infrastructure 18.1 billion, up 77 percent.'
   says:
-  - renting out computing power, up 77 percent in the year to May 2026, to 18.1 billion dollars
+  - In the year to May 2026, sales from renting out computing power rose 77 percent, to 18.1 billion dollars
   used_in:
   - script
   value: 18101000000
@@ -3613,7 +3621,7 @@ claims:
   quote: Q1 Remaining Performance Obligations $455 billion, up 359% in both USD and constant currency
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2025-09-09-8k-results-excerpt.txt
-  note: Announced 9 September 2025, two weeks before OpenAI named its price.
+  note: 'Announced 9 September 2025, two weeks before OpenAI stated the size of the partnership. Three customers, not named: no link to OpenAI may be stated.'
 - id: c236
   fact: Three customers signed four of those contracts.
   says: []
@@ -3646,7 +3654,8 @@ claims:
 - id: c238
   fact: And his own test of the whole boom.
   says:
-  - on a call with investors in September 2025, he was reported as saying that in the end, the money going into training artificial intelligence has to turn into products that are sold
+  - In September 2025, as CRN reported it, he told investors that in the end, all the money being spent on training artificial intelligence
+  - is going to have to be translated into products that are sold
   used_in:
   - script
   as_of: '2025-09-09'
@@ -3694,7 +3703,7 @@ claims:
 - id: c241
   fact: 'Sales, year to 31 May 2017: 37.8 billion dollars.'
   says:
-  - From the year to May 1991 to the year to May 2017, they grew from about 1 billion dollars to 37.8 billion
+  - By the year to May 2017, they had grown to 37.8 billion
   used_in:
   - script
   value: 37792000000
@@ -3737,7 +3746,7 @@ claims:
 - id: c244
   fact: 'OUR SUM. Sales grew only 7 percent in the four years to May 2021: the cost of coming late to the cloud.'
   says:
-  - by the year to May 2021, sales were only 7 percent higher than four years before
+  - in the year to May 2021, sales were only 7 percent higher than four years before
   used_in:
   - script
   value: 7.1
@@ -3877,8 +3886,8 @@ claims:
 - id: c254
   fact: His finance chief told him the company was close to bankruptcy.
   says:
-  - Ellison had nearly lost that company once before
   - By a reporter's account of that 2007 conference, Ellison said his finance chief had told him the company was teetering on bankruptcy
+  - By his own account, Ellison had already come close to losing that company once
   used_in:
   - script
   as_of: '2007-11-11'
@@ -3944,7 +3953,7 @@ claims:
   says:
   - Oracle ended the year to May 1991 with a loss of 12.4 million dollars
   - while his company was losing money in the year to May 1991
-  - In the year to May 1991, Oracle was losing money
+  - it was losing money
   used_in:
   - script
   value: 12401000
@@ -3968,7 +3977,7 @@ claims:
 - id: c260
   fact: Stargate was announced at the White House on 21 January 2025; Ellison and Altman both spoke.
   says:
-  - By 21 January 2025, he was at the front door, at the White House with Sam Altman
+  - On 21 January 2025, Ellison stood at the White House with Sam Altman
   used_in:
   - script
   as_of: '2025-01-21'
@@ -3984,7 +3993,7 @@ claims:
 - id: c261
   fact: No single customer was a tenth of Oracle's sales in the years to May 2024, 2025 or 2026 (c181 without its value).
   says:
-  - It wasn't living off OpenAI in the year to May 2026, because no single customer made up a tenth of its sales
+  - In the year to May 2026, no single customer, OpenAI included, made up a tenth of its sales
   used_in:
   - script
   as_of: '2026-05-31'
@@ -4014,8 +4023,7 @@ claims:
 - id: c263
   fact: The Academy of Achievement interview was given on 22 May 1997.
   says:
-  - he said in a 1997 interview
-  - Ellison said in 1997
+  - he said in an interview in 1997
   used_in:
   - script
   as_of: '1997-05-22'
@@ -4047,8 +4055,8 @@ claims:
 - id: c265
   fact: OpenAI makes ChatGPT, and ChatGPT runs on a language model.
   says:
-  - the company that makes ChatGPT
   - That's the kind of software behind ChatGPT
+  - the company behind ChatGPT
   used_in:
   - script
   as_of: '2023-03-14'
@@ -4074,7 +4082,7 @@ claims:
 - id: c267
   fact: 'Oracle''s answer on the orders it took out: most of their value was replaced within the quarter, the rest in early December.'
   says:
-  - its finance chief said most of their value was replaced within those three months, and the rest in early December
+  - Its finance chief said most of their value was replaced within those three months, and the rest in early December
   used_in:
   - script
   as_of: '2026-12-14'
@@ -4093,7 +4101,7 @@ claims:
   fact: OUR SUM. For each dollar of yearly sales, Oracle owed about nine times as much at 30 November 2026 as at 31 May 1991.
   says:
   - about nine times as much for each dollar of sales
-  - Oracle is carrying far more debt for each dollar it sells than it did then
+  - it owes far more for each dollar it sells
   used_in:
   - script
   value: 8.995
@@ -4102,7 +4110,7 @@ claims:
   kind: own
   calc: ((c154 + c155) / (c130 + c160 - c161)) / ((c63 + c64) / c55)
   stale_after: '2027-03-11'
-  note: '1.733 / 0.1927 = 8.995. Same units both years: all borrowings, no leases, over twelve months of sales. Say "about nine times as much for each dollar of sales", never "nine times the debt" (the debt itself is about 680 times bigger).'
+  note: '1.733 / 0.1927 = 8.995. Not quite like for like: 1991 is debt as the filing lists it, capital leases included (amount for 1991 not stated); 2026 is borrowings only, finance leases of 10.5 billion left out. With them, 2026 would be about 1.87 dollars and 9.7 times. Both over twelve months of sales. Say "about nine times as much for each dollar of sales", never "nine times the debt" (the debt itself is about 680 times bigger).'
 - id: c269
   fact: 'Oracle''s whole sales in the quarter to 31 August 2014: 8.6 billion dollars.'
   says:
@@ -4179,7 +4187,7 @@ claims:
   used_in:
   - script
   as_of: '1991-05-31'
-  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (read 30 Dec 2026)
+  source: International Directory of Company Histories, "Oracle Corporation", on Encyclopedia.com (entry undated, its text runs to 1998; read 30 Dec 2026)
   url: https://www.encyclopedia.com/books/politics-and-business-magazines/oracle-corporation-0
   kind: secondary
   quote: posted its first annual loss in history, of $12.4 million
@@ -4189,14 +4197,14 @@ claims:
 - id: c275
   fact: In 1990 the managers were still the people who had built Oracle with him when it was small, and it had outgrown them (his words).
   says:
-  - The managers were the same people who had built Oracle with him when it was small, and it had outgrown them
+  - In 1990, the managers were still the people who had built Oracle with him when it was small, and it had outgrown them
   used_in:
   - script
   as_of: '1997-05-22'
   source: Academy of Achievement, interview with Larry Ellison, Baltimore, 22 May 1997 (the Academy's own published transcript)
   url: https://www.achievement.org/achiever/larry-j-ellison/
   kind: primary
-  quote: The people who were running the company, the billion-dollar company, were the same people that had run the company when we were a 15 million-dollar company, one twentieth the size. I had an incredible sense of loyalty to those people who had worked with me to build Oracle. ... The company had outgrown the management.
+  quote: The people who were running the company, the billion-dollar company, were the same people that had run the company when we were a 15 million-dollar company, one twentieth the size. I had an incredible sense of loyalty to those people who had worked with me to build Oracle. It was a very painful realization in 1990 that I was going to have to change the management team. The company had outgrown the management.
   speaker: Larry Ellison
   retrieved: '2026-12-31'
   saved: research/sources/academy-1997-05-22-ellison-interview-excerpt.txt
