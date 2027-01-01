@@ -1,0 +1,83 @@
+(compared with the script as the previous review (content/2026-12-30-anthropic/audits/2026-12-31_opening_review_draft11_r6.md) saw it)
+# Fact diff: /home/claude/wt/anthropic/content/2026-12-30-anthropic/audits/_launch/old_script_765b9322b9.md -> /home/claude/wt/anthropic/content/2026-12-30-anthropic/script.md
+
+8 fact mentions gone, 11 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **number** `2023`: That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.
+- **number** `2024`: That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.
+- **number** `2025`: That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.
+- **quote** `There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.`: "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
+- **name** `AI` x2: Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.
+- **name** `We're`: But in the same interview he said, "We're buying a lot.
+- **absolute** `first`: In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay.
+
+## New (in the new version, not the old)
+- **number** `1.1 billion`: In November 2026, Anthropic sold about 1.1 billion shares.
+- **number** `103 cents`: It still made a loss on day-to-day running, because by our sum every dollar of sales cost about 103 cents.
+- **number** `120 billion`: With a private sale and the founders' shares, that raised almost 120 billion.
+- **number** `280 million`: Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.
+- **number** `3.4 million`: Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.
+- **date** `November 2026`: In November 2026, Anthropic sold about 1.1 billion shares.
+- **quote** `there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.`: If sales came to only 800 billion, "there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
+- **name** `Anthropic` x2: So when money goes into Anthropic, who ends up with it?
+- **name** `November`: In November 2026, Anthropic sold about 1.1 billion shares.
+- **absolute** `every`: It still made a loss on day-to-day running, because by our sum every dollar of sales cost about 103 cents.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - ""There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."" <- c28 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 202
+- added:   - "All seven founders signed a letter inside the prospectus, dated 18 November 2026." <- c38 (Founder letter signed by all seven co-founders, inside the final prospectus (424B4 of 19 N: "forward inv
+- removed:   - "All seven founders signed a letter inside the prospectus, dated 18 November 2026." <- c38 (Founder letter signed by all seven co-founders, inside the final prospectus (424B4 of 19 N: "forward inv
+- removed:   - "And its chief executive, Dario Amodei, has sold shares of his own three times." <- c112 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Total | 245,2
+- added:   - "Anthropic disputes the claims, and they remain unproven." <- c221 (Bloomberg Government, "States Sue AI Giants Over 'Extinction'-Level Model Impacts", 16 Dec: "We agree with the states that AI ne
+- removed:   - "Anthropic disputes the claims, and they remain unproven." <- c221 (Bloomberg Government, "States Sue AI Giants Over 'Extinction'-Level Model Impacts", 16 Dec: "We agree with the states that AI ne
+- added:   - "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 1
+- removed:   - "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026,
+- added:   - "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year." <- c28 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, p
+- added:   - "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "are
+- removed:   - "But in the same interview he said, "We're buying a lot." <- c30 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "We’re buying a lot. We’re buying a hell 
+- added:   - "By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill." <- what the film answers, no figure: the customer's dollar (c168, c256), th
+- removed:   - "Following the money turns up two awkward facts." <- narration or our reading, with no figure, date, name or quote of its own
+- removed:   - "He also says Anthropic and six of its suppliers "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Eco
+- added:   - "He also says Anthropic and six of its suppliers "are essentially passing the same money back and forth"." <- c220 (Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Eco
+- added:   - "If sales came to only 800 billion, "there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."" <- c28 (Dwarkesh Podcast, second inte
+- added:   - "In November 2026, Anthropic sold about 1.1 billion shares." <- c110 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "1,103,351,354 shares sold by the 
+- removed:   - "In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay." <- c256 (ours: 100 - c230 / c71 * 100, = 74.4); c289 (Anthropic, PBC, final p
+- added:   - "Investors put in even more than customers did." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "the Concurrent Private Placement were approxi
+- removed:   - "It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest." <- c57 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 N
+- added:   - "It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest." <- c57 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 N
+- removed:   - "It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, a
+- added:   - "It still made a loss on day-to-day running, because by our sum every dollar of sales cost about 103 cents." <- c66 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 
+- added:   - "It writes that Amazon, Google and Microsoft "simultaneously serve as our investors, customers, distribution partners, and competitors"." <- c136 (Anthropic, PBC, final prospectus (Form 424B4), da
+- removed:   - "It writes that Amazon, Google and Microsoft "simultaneously serve as our investors, customers, distribution partners, and competitors"." <- c136 (Anthropic, PBC, final prospectus (Form 424B4), da
+- added:   - "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars." <- c112 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces:
+- added:   - "One special share, held by the founders, carries just over half the votes on most matters." <- c127 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "A
+- removed:   - "One special share, held by the founders, carries just over half the votes on most matters." <- c127 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "T
+- removed:   - "So do Google and Microsoft." <- c57 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "remit such amounts to us, net of applicable platform and other fe
+- added:   - "So do Google and Microsoft." <- c57 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "revenue generated from sales to customers through CSP marketplace
+- added:   - "Some investments, they wrote, "may seem irresponsibly large at first glance"." <- c38 (Founder letter signed by all seven co-founders, inside the final prospectus (424B4 of 19 N: "forward investm
+- removed:   - "Some investments, they wrote, "may seem irresponsibly large at first glance"." <- c38 (Founder letter signed by all seven co-founders, inside the final prospectus (424B4 of 19 N: "forward investm
+- removed:   - "Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion." <- c28 (Dwarkesh Podcast, second interview with Dario Amodei, 13 F
+- removed:   - "That was why he wouldn't buy that much." <- c335 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "I can’t buy $1 trillion a year of compute in 2027. If I
+- removed:   - "That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together." <- c288 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Re
+- removed:   - "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026." <- c28 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "it would be $1 
+- added:   - "The new owners don't get the last word on spending it." <- c127 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "Anthropic Founders, LLC (the “Founder
+- removed:   - "The new owners don't get the last word on spending it." <- c127 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "The Class F Common Stock is entitled 
+- removed:   - "The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back." <- c131 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, a
+- added:   - "The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back." <- c131 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, a
+- removed:   - "We're buying a hell of a lot."" <- c30 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "We’re buying a lot. We’re buying a hell of a lot.")
+- added:   - "With a private sale and the founders' shares, that raised almost 120 billion." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "the Concurrent
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- SCENES.yaml:h03 "Two awkward facts": holds the deleted words "two awkward facts"
+- SCENES.yaml:h04 "The computers could sink him": holds the deleted words "computers could sink"
+- SCENES.yaml:h00b.1 "More than 2023, 2024 and 2025 together": holds the deleted words "2023 2024 and"
+- SCENES.yaml:h03c.1 "Sold shares of his own three times": holds the deleted words "his own three"
+- SCENES.yaml:h04b.0 "A trillion dollars a year of computers": holds the deleted words "dollars a year"
+- SCENES.yaml:h05b.0 ""We're buying a lot. We're buying a hell of a lot."": holds the deleted words "a lot we're"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
