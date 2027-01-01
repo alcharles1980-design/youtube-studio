@@ -138,19 +138,21 @@ Dated lines (17 Dec 2026 ET, agent audit):
 
 ## 7. Voice (gate 8)
 - [ ] V15, V16, V17 -> varied pitch, pace and tone; close and clear, no processing of the take; no breath before a word (measured, then his ear)
-- [ ] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check)
-- [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
-- [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
-- [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
-- [ ] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
-- [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
+  (1 Jan 2027, voice-producer: measured, not ticked, his ear decides: monotony report FLAT (audits/2027-01-01b_monotony_body.md: spread 1.47 st, 2 flat stretches, long-pause share 0.139; accepted SpaceX 1.39-1.40, 1-2, 0.126-0.144); first-chapter check not flatter or more distant; 2.4 breaths before words a minute (its note level 2.0); raw takes, no processing.)
+- [x] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check) (1 Jan 2027, voice-producer: scrap check on v8 narration PASS, 0 in 77 takes, audits/2027-01-01_v8_scrap_check.md)
+- [x] One test line voiced for each new name or hard word before the full voice job (process step 8) (1 Jan 2027, voice-producer: 19 name lines x 3 takes voiced before the body run and heard by Whisper small and medium.en; no new respelling but "Jobe" for Job Lam and "red" for the past "read". Machine-heard only: known_names.txt not changed)
+- [x] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv (1 Jan 2027, voice-producer: six takes a passage, not four, 450 takes in six jobs, directed settings as the hook; costs in sessions/costs.csv)
+- [x] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7) (1 Jan 2027, voice-producer: picked as one read by directed.py pick, the v7 method, in place of pick_takes.py; 22 passages then re-picked after the listen and for variety; ENDS RISING down from 14 to 1 flag, 1 ENDS FLAT)
+- [~] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight) n/a: (1 Jan 2027, voice-producer: no long local pick; takes measured on a Hugging Face CPU job)
+- [x] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by (1 Jan 2027, voice-producer: 75 body passages, one generation each; every join measured in audits/2027-01-01_join_body.md: WARN "pasted-like" (mean gap 0.42 s, level step 1.27 st), a warning only; F29 is the script check, unchanged)
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
-- [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
+- [x] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS (1 Jan 2027, voice-producer: unchanged from the accepted opening: voice/hook_gaps.json, no speed change, hook -16.1 LUFS; body -16.3 LUFS; built with hook_assemble.py / body_assemble.py, not assemble.py)
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/); V10, V11, V12 -> 0 NUMBER? lines, every flagged line listened to (no check); flags below the benchmark (49)
+  (1 Jan 2027, voice-producer: PART done, not ticked. Cloud listen on v8: 0 real NUMBER? (the one line is "a hundred" heard for "100"), 35 of 166 flagged, 2 FORM? open (7:51.8 "xAI" and 14:56.4 the date, body times), audits/2027-01-01b_listen_body.md and _listen_close.md. Nobody has listened by ear.)
   (PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop))
   (17 Dec 2026, agent audit: no box for this line: it is a proposal until Albert says yes.)
   (PILOT_LESSONS 73 -> joined body: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
-- [ ] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box
+- [x] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box (1 Jan 2027, voice-producer: voice/body_sentences.json, 166 sentences, 930.3 s; voice_check PASS)
   (V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check))
   (Held by a check: DATES in `contract_check.py --stage voice`; `launch_job.py` refuses on it.)
   (PILOT_LESSONS 77 -> body listen-back saved in audits/; flagged names, product names and dates listened to in full (listen_check))
@@ -161,8 +163,8 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Held by a check: LISTEN-BODY; `render_video.py` refuses to film without it.)
   (PILOT_LESSONS 80 -> retake with retake_passages.py subset and swap; keep every pick folder on Hugging Face (test_pipeline_retake))
   (Held by a check: `retake_passages.py swap` never overwrites a pick; the Hugging Face pick folders have no check yet (INBOX i044): the box below.)
-- [ ] **voice-producer** PILOT_LESSONS 80 -> every pick folder is on Hugging Face `videos/2026-12-30-credo-cable-elon-musk-ai/voice/picks/<name>/` and listed in media.json (no check: i044)
-- [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
+- [x] **voice-producer** PILOT_LESSONS 80 -> every pick folder is on Hugging Face `videos/2026-12-30-credo-cable-elon-musk-ai/voice/picks/<name>/` and listed in media.json (no check: i044) (1 Jan 2027, voice-producer: media.json voice/picks/cvb1/body_takes.tar on Hugging Face holds every take, its rows and measures; the pick is voice/body_takes.json)
+- [~] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13) n/a: (1 Jan 2027, voice-producer: none made: the accepted opening film plays hook_mix.wav equal to hook.wav)
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-30-credo-cable-elon-musk-ai` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 

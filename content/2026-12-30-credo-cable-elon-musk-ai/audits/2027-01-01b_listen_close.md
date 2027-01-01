@@ -1,0 +1,94 @@
+# Close listen (medium.en): 2 of 30 date / name sentences not heard in their spoken form
+
+Stamp: sentences body_sentences.json sha256 05071537ccb7d04a; model medium.en; mode close; sound body.wav sha256 2bc270c374ec6c06644bc09cf5fc294e401c2f63537672893f820a7bfad48bd5
+
+- 7:51.8 FORM? name: xAI
+  - script: Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth.
+  - heard:  year before.
+- 14:56.4 FORM? date: the 30th of December
+  - script: And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales.
+  - heard:  Copper can reach, and Credo's next results, which had no date as of 30 December 2026,  will show whether one buyer is still half of its sales.
+- 0:00.0 OK
+  - script: The story starts in the spring of 2024, when xAI came to Credo very frustrated.
+  - heard:  The story starts in the spring of 2024, when XAI came to Credo very frustrated.  What it wanted...
+- 0:38.2 OK
+  - script: When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long.
+  - heard:  When XAI came asking, its machine stood in a data center that wasn't its own, in a row 18 racks long.  That's how Brennan...
+- 1:09.5 OK
+  - script: The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.
+  - heard:  2025. The page doesn't name the customer, but on stage that same month he told the  same story and there it was, X.A.I.
+- 1:52.0 OK
+  - script: Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.
+  - heard:  many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page  says, and parts can be faulty or get damaged during fitting. XAI wasn't the only one fighting them.  Steve Manley, a network
+- 2:18.1 OK
+  - script: Back at xAI, the row itself was about to change.
+  - heard:  Back at XAI, the row itself was about to change. It was moving into
+- 2:34.3 OK
+  - script: Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.
+  - heard:  had to run. Brennan says some of his customers were moving away from Rose with links longer  than 7 meters, and we take XAI to be one of them. His copper couldn't re-
+- 2:44.1 OK
+  - script: But in xAI's new row of just six racks, seven metres would reach every link.
+  - heard:  that far. But in XAI's new row of just 6 racks, 7 meters would reach every link.  The trouble was that...
+- 2:52.8 OK
+  - script: So xAI asked him to stretch it from three metres to seven.
+  - heard:  So, XAI asked him to stretch it from 3 meters to 7.  Credo could do th-
+- 2:56.8 OK
+  - script: If Credo could do that, xAI told him, it could build a group of machines whose links don't drop.
+  - heard:  to 7. If Credo could do that, XAI told him, it could build a group of machines whose  links don't drop. Credo had reached sev-
+- 3:12.4 OK
+  - script: On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper.
+  - heard:  On the 10th of October, 2024, Credo launched its new family of 7-meter cables.  XAI changed over wholesale, Brennan says, from light to copper, and in September...
+- 3:22.7 OK
+  - script: And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.
+  - heard:  light to copper, and in September 2026, he passed on a number that he said came from  XAI 99.9% uptime.  On that figure.
+- 3:35.6 OK
+  - script: We found no figure for how much of xAI runs on these cables, and no words from Musk about them.
+  - heard:  We found no figure for how much of XAI runs on these cables and no words from Musk about them.  The only praise that
+- 3:41.3 OK
+  - script: The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.
+  - heard:  The only praise that turned up from XAI's side comes from one engineer in Credo's own launch release.
+- 3:47.5 OK
+  - script: Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables "offer the stable transport platform we need to build such massive systems".
+  - heard:  launch release. Masin Mirzouk who was assisting XAI from X, Musk's social network, put it this way,  the cables offer the stable transport platform we need to build such massive systems.
+- 4:53.1 OK
+  - script: The first of these cables came in 2018, so by the time xAI asked, Credo had been working on them for about six years.
+  - heard:  The first of these cables came in 2018, so by the time XAI asked,  Credo had been working on them for about 6 years.
+- 5:54.1 OK
+  - script: On 14 February 2023, Credo put out a short filing, an official notice to investors.
+  - heard:  fire pulled back. On the 14th of February, 2023, Credo put out a short filing and official  notice to investors. Its largest
+- 8:15.9 OK
+  - script: But later on that call he named xAI as the customer that had surged.
+  - heard:  customer A. But later on, that call he named XAI as the customer that had surged.
+- 8:24.9 OK
+  - script: That's why we take Customer A to be xAI.
+  - heard:  King Close. That's why we take customer A to be XAI. If a filing
+- 11:06.9 OK
+  - script: Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026.
+  - heard:  Benin knows well. Marvel, where he'd spent those 11 years, launched its own line on  the 8th of December, 2026.
+- 11:51.6 OK
+  - script: On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.
+  - heard:  was on light. On the 13th of April, 2026, months before that day on stage, Credo announced it was  buying Dust Photonics, which develops chips for links made of light. Credo
+- 12:21.1 OK
+  - script: The deal closed on 28 May 2026, and it was worth 1.3 billion dollars.
+  - heard:  The deal closed on the 28th of May, 2026, and it was worth 1.3 billion dollars!  That's about as much as...
+- 12:37.5 OK
+  - script: SpaceX already owned xAI.
+  - heard:  into light as well. SpaceX already owned XAI, on the 6th of July.
+- 12:39.8 OK
+  - script: On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares.
+  - heard:  owned XAI. On the 6th of July, 2026, it took over Mesh Optical, which makes links of light  for data centers for $249 million in its own shares.
+- 12:49.1 OK
+  - script: SpaceX's filing doesn't say that Mesh will replace a single cable.
+  - heard:  shares. SpaceX's filing doesn't say that mesh will replace a single cable.
+- 12:53.4 OK
+  - script: On 1 September 2026, Brennan wrote about Credo: "Our portfolio now spans connectivity from millimeters to kilometers".
+  - heard:  On the 1st of September, 2026, Brennan wrote about Credo,  our portfolio now spans connectivity from millimeters to kilometers. On a call that day,
+- 13:25.1 OK
+  - script: Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.
+  - heard:  moved to light. Brennan said he wasn't concerned, and he pointed to XAI, which had gone the  other way because it needed a network it could rely on.
+- 13:52.0 OK
+  - script: One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.
+  - heard:  reach across it. One engineer praised the cables in public, but XAI itself hasn't  told that story anywhere we could find.
+- 15:06.0 OK
+  - script: What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough.
+  - heard:  What XAI asked for, Brennan says, was a copper cable, seven meters long, and for a row of six racks that was enough.  The sales figure
