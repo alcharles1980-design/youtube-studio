@@ -54,11 +54,11 @@ def main(mode, takes_dir):
         t.add(V / 'lines.json', 'code/video/voice/lines.json'); t.add(V / 'obv1_joined_lines.json', 'code/video/voice/joined.json')
         t.add(__file__, 'code/video/voice/body_cloud.py')
     api.upload_file(path_or_fileobj=str(tar), path_in_repo=f'{tag}/in.tar', repo_id=REPO, repo_type='dataset')
-    pkgs = 'faster-whisper==1.2.1 av==15.1.0' if mode == 'hear' else 'numpy scipy soundfile num2words onnxruntime'
+    pkgs = 'faster-whisper==1.2.1 av==15.1.0' if mode == 'hear' else 'numpy scipy soundfile num2words onnxruntime librosa'
     boot = ('apt-get update -qq && apt-get install -y -qq ffmpeg >/dev/null && ' if mode == 'analyse' else '') + (
         f'pip install -q huggingface_hub {pkgs} && mkdir -p /w && cd /w && hf download {REPO} {tag}/in.tar --repo-type dataset --local-dir dl && tar xf dl/{tag}/in.tar && '
         f'OMP_NUM_THREADS=1 python code/video/voice/body_cloud.py remote {mode} /w && tar cf out.tar out && hf upload {REPO} out.tar {tag}/out.tar --repo-type dataset')
-    job = api.run_job(image='python:3.11-slim', command=['bash', '-c', boot], flavor='cpu-upgrade', timeout=2400, secrets={'HF_TOKEN': get_token()})
+    job = api.run_job(image='python:3.11-slim', command=['bash', '-c', boot], flavor='cpu-upgrade', timeout=3000, secrets={'HF_TOKEN': get_token()})
     print('job', job.id, flush=True)
     while True:
         j = api.inspect_job(job_id=job.id); st = str(getattr(j.status, 'stage', j.status))

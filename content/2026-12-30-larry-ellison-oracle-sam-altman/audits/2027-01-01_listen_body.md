@@ -1,0 +1,110 @@
+# Listen-back check: 35 of 170 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 a63049c5f71793f1; model small.en; mode full; sound body.wav sha256 0968f7d06f410531e0ee4191beea61cbee448ff0fe903a98fb86a63fcd89115a
+11 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 13:22.7 (0.00)
+  - script: NUMBER? | In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.
+  - heard:  In  September  2026,  about  36  of  every  hundred  of  his  Oracle  shares  were  pledged  as  security  for  his  personal  loans.
+- 4:57.7 (0.89)
+  - script: UNCLEAR? markets | In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.
+  - heard:  In  1993,  Oracle  settled  with  the  SEC,  the  U .S.  markets  regulator,  without  admitting  any  wrongdoing.  The
+- 15:19.6 (0.90)
+  - script: UNCLEAR? Onscreen | Every figure here comes from a source named on screen, or is our own sum.
+  - heard:  Every  figure  here  comes  from  a  source  named  Onscreen  or  is  our  own  sum.
+- 11:40.6 (0.91)
+  - script: RUSHED END? "others." 0.26s | As well as building data centres, Oracle rents them from others.
+  - heard:  As  well  as  building  data  centers,  Oracle  rents  them  from  others.
+- 6:58.7 (0.92)
+  - script: ENDS RISING? pitch +11% | On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.
+  - heard:  On  the  21st  of  January  2025,  Ellison  stood  at  the  White  House  with  Sam  Altman  to  launch  Stargate,  a  new  company  that  would  build  data  centers  for  OpenAI.
+- 12:11.7 (0.92)
+  - script: UNCLEAR? contracts | Oracle itself says its leases and customers' contracts typically don't line up.
+  - heard:  Oracle  itself  says  its  leases  and  customers  contracts  typically  don't  line  up.
+- 6:42.8 (0.92)
+  - script: UNCLEAR? chat RUSHED END? "machines." 0.38s | That's the kind of software behind ChatGPT, and the race, he said, was "fueling unlimited demand" for Oracle's machines.
+  - heard:  That's  the  kind  of  software  behind  chat  GPT,  and  the  race,  he  said,  was  fueling  unlimited  demand  for  Oracle's  machines.
+- 14:55.6 (0.93)
+  - script: UNCLEAR? because | Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.
+  - heard:  Its  next  results,  expected  on  the  11th  of  March  2027,  could  show  whether  orders  are  leaving  because  customers  can't  pay.
+- 12:59.4 (0.94)
+  - script: UNCLEAR? because, advanced ENDS RISING? pitch +29% | And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.
+  - heard:  And  it  took  some  contracts  out  because  a  U .S.  rule  of  November  2026  restricts  some  advanced  computing  services  for  customers  based  in  certain  places.
+- 4:44.3 (0.95)
+  - script: UNCLEAR? saved RUSHED END? "company." 0.40s | In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.
+  - heard:  In  December  1991,  a  Japanese  steelmaker  Nippon  Steel  lent  it  money  and  in  1992  came  the  new  version  of  its  database  that  Jacobs  says,  saved  the  company.
+- 1:12.1 (0.98)
+  - script: RUSHED END? "California." 0.48s | "So I decided to stop trying." He was 21 when he left college, packed everything he owned into his car and drove to California.
+  - heard:  it.  So  I  decided  to  stop  trying.  He  was  21  when  he  left  college,  packed  everything  he  owned  into  his  car,  and  drove  to  California.
+- 1:53.0 (1.00)
+  - script: RUSHED END? "useful." 0.38s ENDS RISING? pitch +12% | The experts said that such a database could be built, but that it would never be fast enough to be useful.
+  - heard:  The  experts  said  that  such  a  database  could  be  built,  but  that  it  would  never  be  fast  enough  to  be  useful.
+- 2:37.9 (1.00)
+  - script: RUSHED END? "graduates." 0.40s ENDS RISING? pitch +56% | "I never expected the company to grow beyond 50 people," Ellison told the graduates.
+  - heard:  I  never  expected  the  company  to  grow  beyond  50  people,  Ellison  told  the  graduates.
+- 2:50.1 (1.00)
+  - script: ENDS RISING? pitch +11% | Ellison remembered running a company with thousands of people, "growing so fast that it was impossible for anyone to control".
+  - heard:  Ellison  remembered  running  a  company  with  thousands  of  people,  growing  so  fast  that  it  was  impossible  for  anyone  to  control.
+- 3:09.5 (1.00)
+  - script: ENDS RISING? pitch +60% | It had first reported a profit of 117.4 million dollars for the year to May 1990.
+  - heard:  It  had  first  reported  a  profit  of  $117 .4  million  for  the  year  to  May  1990.
+- 8:12.3 (1.00)
+  - script: ENDS RISING? pitch +18% | The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.
+  - heard:  The  next  day,  OpenAI  made  public  its  own  number  for  July's  agreement,  more  than  $300  billion.
+- 8:24.3 (1.00)
+  - script: ENDS RISING? pitch +39% | Over five years, by our sum, it averages 60 billion a year.
+  - heard:  Over  five  years  by  our  sum,  it  averages  $60  billion  a  year.
+- 8:52.3 (1.00)
+  - script: ENDS RISING? pitch +19% | But back in 1997, he did say what keeps him working.
+  - heard:  But  back  in  1997,  he  did  say  what  keeps  him  working.
+- 10:19.5 (1.00)
+  - script: ENDS RISING? pitch +26% | So Oracle turned to investors.
+  - heard:  so  Oracle  turned  to  investors.
+- 11:25.7 (1.00)
+  - script: ENDS RISING? pitch +35% | A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't.
+  - heard:  A  profit  like  that  depends  on  customers  paying,  and  Oracle's  yearly  report  says  what  happens  if  a  big  one  can't.
+- 4:37.1 (1.00)
+  - script: UNCLEAR? gave | That year, Ellison gave Forbes his own verdict.
+  - heard:  That  year,  Ellison  gave  Forbes  his  own  verdict.
+- 5:28.5 (1.00)
+  - script: UNCLEAR? paid | That's my job, that's what I'm paid for."
+  - heard:  That's  my  job,  that's  what  I'm  paid  for.
+- 5:30.7 (1.00)
+  - script: UNCLEAR? Cloud, computing,, internet. RUSHED END? "internet." 0.40s | Then another new idea came along, cloud computing, which means renting computers over the internet.
+  - heard:  Then  another  new  idea  came  along.  Cloud  computing,  which  means  renting  computers  over  the  internet.
+- 6:27.4 (1.00)
+  - script: UNCLEAR? though | Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.
+  - heard:  Our  reading  is  that  Oracle  was  paying  for  coming  late  to  the  cloud,  though  the  figures  alone  can't  show  why.
+- 9:13.9 (1.00)
+  - script: UNCLEAR? finance ENDS FLAT? pitch -1% | That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.
+  - heard:  That  month,  Oracle's  finance  chief  Hilary  Maxson  said  OpenAI  is  counted  in  the  orders,  but  gave  no  figure.
+- 9:23.7 (1.00)
+  - script: UNCLEAR? percent, | In the year to May 2026, sales from renting out computing power rose 77 percent.
+  - heard:  In  the  year  to  May  2026,  sales  from  renting  out  computing  power  rose  77  percent,
+- 12:06.8 (1.00)
+  - script: UNCLEAR? five. | The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.
+  - heard:  The  leases  run  for  15  to  19  years,  while  the  partnership  OpenAI  announced  covers  five.
+- 12:34.4 (1.00)
+  - script: UNCLEAR? though. | That was one group of chips, though.
+  - heard:  That  was  one  group  of  chips  though.
+- 13:30.7 (1.00)
+  - script: UNCLEAR? while | Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.
+  - heard:  Some  shareholders  have  told  Oracle  that  worries  them,  while  a  committee  of  its  board  sees  no  material  risk,  so  none  big  enough  to  matter.
+- 1:39.5 (1.00)
+  - script: RUSHED END? "again." 0.24s | IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again.
+  - heard:  IBM  had  published  the  idea  for  a  new  kind  of  database,  a  better  way  for  computers  to  store  facts  and  find  them  again.
+- 2:22.4 (1.00)
+  - script: RUSHED END? "though." 0.06s | Being first didn't pay the bills, though.
+  - heard:  Being  first  didn't  pay  the  bills,  though.
+- 3:41.2 (1.00)
+  - script: ENDS FLAT? pitch -1% | Ken Jacobs, an early employee, later said the company had "a near death experience because of its aggressive accounting", and that it needed cash just to meet payroll.
+  - heard:  Ken  Jacobs,  an  early  employee,  later  said  the  company  had  a  near -death  experience  because  of  its  aggressive  accounting  and  that  it  needed  cash  just  to  meet  payroll.
+- 10:54.5 (1.00)
+  - script: RUSHED END? "leases." 0.24s | Now it wouldn't cover it once, and that leaves out today's leases.
+  - heard:  Now  it  wouldn't  cover  it  once,  and  that  leaves  out  today's  leases.
+- 11:01.4 (1.00)
+  - script: RUSHED END? "computers." 0.40s | It's the whole company's, and it was already well over half that size before OpenAI used its computers.
+  - heard:  It's  the  whole  company's,  and  it  was  already  well  over  half  that  size  before  OpenAI  used  its  computers.
+- 11:44.1 (1.00)
+  - script: RUSHED END? "fewer." 0.24s | Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer.
+  - heard:  Think  of  a  man  who  rents  a  whole  building  for  many  years  and  lets  it  out  to  guests  who  have  signed  for  fewer.

@@ -30,7 +30,7 @@ for n in range(len(J)):
     pool = [x for x in pool if x[1]['acc'] >= min(0.99, best)]
     for k, t in pool: unary[k] = d.cost(t, J, D, 'A', ref)
     low = min(unary[k] for k, _ in pool)
-    clean = [(k, t) for k, t in pool if unary[k] <= low + 2.5 and t['clarity'] >= min(8.4, max(x['clarity'] for _, x in pool))
+    clean = [(k, t) for k, t in pool if unary[k] <= low + 3.0 and t['clarity'] >= min(8.4, max(x['clarity'] for _, x in pool))
              and not any(x.startswith('clipped') or x == 'wrong-words' for x in t.get('scraps', []))]
     pools.append(clean or [min(pool, key=lambda x: unary[x[0]])])
 
@@ -50,13 +50,26 @@ def measures(ch):
     return float(h.std()), int(runs), float(r.std() / r.mean()), float(np.median(np.abs(np.diff(h))))
 
 
+def ends(ch):
+    """(statements ending rising, statements ending flat, squeezed last words) by the takes' own measures"""
+    rise = flat = sq = 0
+    for _, t in ch[1:]:
+        for s, i in zip(t['sents'], J[t['row']]['idx']):
+            sq += bool(s['squeezed'])
+            if s['fall'] is None or D.lines[i]['text'].rstrip().endswith('?'): continue
+            rise += s['fall'] > 0.03; flat += -0.01 < s['fall'] <= 0.03
+    return rise, flat, sq
+
+
 def score(ch):
     sd, runs, cv, step = measures(ch)
-    return (0.35 * sum(unary[k] for k, _ in ch) + 2.5 * sum(len(t['loud_breaths']) for _, t in ch) + sum(join(ch[i - 1][1], ch[i][1]) for i in range(1, len(ch)))
+    r_, f_, q_ = ends(ch)
+    return (7 * r_ + 2.5 * f_ + 2 * q_ + 0.35 * sum(unary[k] for k, _ in ch) + 2.5 * sum(len(t['loud_breaths']) for _, t in ch) + sum(join(ch[i - 1][1], ch[i][1]) for i in range(1, len(ch)))
             + 120 * max(0, o.sd - sd) + 12 * runs + 150 * max(0, 0.125 - cv) + 10 * max(0, 1.2 - step) + 9 * sum(abs(b) > 5.5 for b in np.diff([st(s['hz']) for _, t in ch[1:] for s in t['sents']])))
 
 
 ch = [next((x for x in pools[n] if x[0] == first[n][0]), min(pools[n], key=lambda x: unary[x[0]])) for n in range(len(J))]
+print('current file: ends %d/%d/%d' % ends([first[0]] + [next(x for x in [(k, t) for k, t in res.items()] if x[0] == v) for k_, v in sorted(d.load(V / 'body_force.json').items(), key=lambda z: int(z[0]))]) if (V / 'body_force.json').exists() else '')
 print('first pick: sd %.2f, flat runs %d, rate cv %.3f, step %.2f' % measures(ch))
 for sweep in range(6):
     moved = 0
@@ -69,4 +82,5 @@ for sweep in range(6):
     print(f'sweep {sweep + 1}: sd %.2f, flat runs %d, rate cv %.3f, step %.2f' % measures(ch))
     if not moved: break
 (V / 'body_force.json').write_text(json.dumps({str(t['row'] + 2): k for k, t in ch[1:]}))
+print('ends rising %d, flat %d, squeezed %d' % ends(ch))
 print('changed from the first pick:', sum(x[0] != y[0] for x, y in zip(ch, first)), '| takes a passage allowed:', sorted(len(p) for p in pools[1:])[::10])

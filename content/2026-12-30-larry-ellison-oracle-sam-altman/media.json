@@ -95,8 +95,53 @@
   },
   "voice/picks/obv1/body_takes.tar": {
    "what": "body takes: 450 takes (6 jobs x 75 passages), the hook take j0, name test 28 takes; rows, word times, analysis (pick: voice/body_takes.json)",
-   "sha256": "ab32f5dcaa06ccf9d8f1a0bffa7b41d5e9b6573970f0956d0dcf7cb229c41c1a",
-   "size": 546764800
+   "sha256": "8a715b4379cb4c046823b5ade89b62fe7864ce2edfdd2ec4fefdab784103d705",
+   "size": 546785280
+  },
+  "voice/v3/final/hook.wav": {
+   "what": "narration v3: hook.wav (hook unchanged from v1)",
+   "sha256": "48896e34c2a0c579e9df9c1102f6903c1a3745e15b6a0bad7174a021a874a3e2",
+   "size": 3100390
+  },
+  "voice/v3/final/hook_mix.wav": {
+   "what": "narration v3: hook_mix.wav (hook unchanged from v1)",
+   "sha256": "48896e34c2a0c579e9df9c1102f6903c1a3745e15b6a0bad7174a021a874a3e2",
+   "size": 3100390
+  },
+  "voice/v3/final/hook_sentences.json": {
+   "what": "narration v3: hook_sentences.json (hook unchanged from v1)",
+   "sha256": "54fa771ed6103a1108fa5a7b4ba3e332b8c51cda28a162bbd79dda15f123549c",
+   "size": 3508
+  },
+  "voice/v3/final/hook_durs.json": {
+   "what": "narration v3: hook_durs.json (hook unchanged from v1)",
+   "sha256": "81598f059db0092bd802bcd61737820294633379853f73d7a4886cea06934757",
+   "size": 558
+  },
+  "voice/v3/final/body.wav": {
+   "what": "narration v3: body.wav",
+   "sha256": "bf436e25a25e5b1ae05e69a1bee4598527b4001ce09f040fd74d11b2d17ce194",
+   "size": 89340954
+  },
+  "voice/v3/final/narration.wav": {
+   "what": "narration v3: narration.wav",
+   "sha256": "be56ac7513c28524a9742a086d421c987b4f90f6fde8cb82e9c1223786894763",
+   "size": 92441232
+  },
+  "voice/v3/final/body_sentences.json": {
+   "what": "narration v3: body_sentences.json",
+   "sha256": "4de7bd1edceb976847f6d717c72d3f66f4298033462944c2f798e23682c78a1f",
+   "size": 140428
+  },
+  "voice/v3/final/sentences.json": {
+   "what": "narration v3: sentences.json",
+   "sha256": "084baacc42a4b8f91bed6dd468680877e0c9e5ebe3b67bf6150534eaaedbbb21",
+   "size": 143934
+  },
+  "voice/v3/final/narration_words.json": {
+   "what": "narration v3: narration_words.json",
+   "sha256": "7b648543b27c1c45065b4aa2f1bb07374fc09446c10e44800c0c238d12137fc7",
+   "size": 84836
   }
  },
  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
