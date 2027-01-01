@@ -167,6 +167,11 @@ scenes:
     set: data hall fading into fog
     s: a long data centre building at night with a few lights fading into fog
     rows: [c238]
+    g:
+      title: EARNINGS CALL, 1 DECEMBER 2026
+      lines:
+      - {text: Murphy took the worry head on, 'on': Murphy}
+      - {text: 'Will AI spending last?', 'on': worry}
   - f: captured in
     'on': never know
     t: '"We think we''ve got it captured in terms of the risks, but you never know"'
