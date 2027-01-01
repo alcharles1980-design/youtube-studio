@@ -182,6 +182,46 @@
       "what": "narration",
       "sha256": "c641a039b70d485461c3af28df96c36cde82cbc7f094d909bbe2e426bda244fb",
       "size": 96374376
+    },
+    "voice/v6/final/hook_mix.wav": {
+      "what": "narration",
+      "sha256": "5b5b7646a86c3a03f953d921992cfd8edcfc1a9b49127a3120ed48efacb22175",
+      "size": 5642478
+    },
+    "voice/v6/final/body.wav": {
+      "what": "narration",
+      "sha256": "ad64c999cea9e3989fd20ec382abbfa81343a3ee0cb00c300e7ca7d9537f9a00",
+      "size": 91462546
+    },
+    "voice/v6/final/hook_sentences.json": {
+      "what": "narration",
+      "sha256": "7258ee8eea54815df7d011aee8e061416bf9fc0dd2e70a53a9b6f94f6289ca64",
+      "size": 6738
+    },
+    "voice/v6/final/body_sentences.json": {
+      "what": "narration",
+      "sha256": "e273edf068a1e9df486233d4050148bc6dc739966ece502fd5b60e4feb54bb6b",
+      "size": 184556
+    },
+    "voice/v6/final/sentences.json": {
+      "what": "narration",
+      "sha256": "65d705021affd77ece904a6898292947586e342ca303c81a63f319bf784963ba",
+      "size": 191292
+    },
+    "voice/v6/final/hook_durs.json": {
+      "what": "narration",
+      "sha256": "517b58a482167ca7490386a73cd58c32781de36458197d43e3dede54d724b790",
+      "size": 1099
+    },
+    "voice/v6/final/narration_words.json": {
+      "what": "narration",
+      "sha256": "c9cc9d9c82dbc268a52bac4a53c5f8f8d913d55309a9cd0b4a9ac3a02cbbcc39",
+      "size": 89941
+    },
+    "voice/v6/final/narration.wav": {
+      "what": "narration",
+      "sha256": "ce0f3f1c732adca7b97b3676f7e489c70dac304c51365af686b13dd0fb3e6ed0",
+      "size": 97104912
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
