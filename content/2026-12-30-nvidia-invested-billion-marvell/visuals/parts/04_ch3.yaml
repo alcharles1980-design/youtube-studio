@@ -6,10 +6,18 @@ scenes:
   headline: He went shopping
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
-  - {f: To get there, 'on': shopping, t: 'To get there, he bought companies', k: key phrase, at: BL, sh: m i g p w, set: shop window of circuit boards, s: 'a lit shop window at night displaying assorted circuit boards on stands, no signs'}
+  - f: To get there
+    'on': shopping
+    t: To get there, he bought companies
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: shop window of circuit boards
+    s: a lit shop window at night displaying assorted circuit boards on stands, no signs
+    rows: [c138]
   - f: In December 2016
     'on': a slide
-    t: 'December 2016: a slide with 4 names'
+    t: 'December 2016, he says: 4 names on a slide'
     k: date
     at: TR
     sh: c i g d c
@@ -27,7 +35,7 @@ scenes:
     rows: [c138]
   - f: and Marvell went
     'on': 3 of them
-    t: Marvell went on to buy 3
+    t: Marvell went on to buy 3, he says
     k: figure
     at: BL
     sh: w i g p c
@@ -57,11 +65,11 @@ scenes:
     set: two stacks of share papers
     s: a stack of plain share certificates next to stacked banknotes on a steel desk
     rows: [c144]
-    g: {design: number, id: c144, label: 'for Cavium, announced November 2017', places: 0}
+    g: {design: number, id: c144, label: 'for Cavium, announced November 2017', places: 0, about: true}
 - p: 18
   id: c3c
   headline: 85% of the company, he says
-  src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026; BDC glossary, 17 Sep 2024.'
   pics:
   - f: Murphy puts that
     'on': 85 percent
@@ -84,7 +92,7 @@ scenes:
     sh: m i g p c
     set: house with mortgage papers
     s: a small house model beside a loan folder and a bundle of cash on a kitchen table
-    rows: [c145]
+    rows: [c145, c317]
 - p: 18
   id: c3cb
   headline: Why he calls it a huge risk
@@ -111,7 +119,7 @@ scenes:
 - p: 19
   id: c3d
   headline: Reshaping the company
-  src: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+  src: 'Facts: Marvell Form 10-K, 28 Mar 2019; Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Once that deal
     'on': July 2018
@@ -135,7 +143,7 @@ scenes:
 - p: 19
   id: c3db
   headline: Next, a deal for light
-  src: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+  src: 'Facts: joint release (Form 8-K), 29 Oct 2020.'
   pics:
   - f: In October 2020
     'on': Inphi
@@ -145,10 +153,10 @@ scenes:
     sh: w o g p c
     set: lab building at dusk
     s: a small research lab building with glowing windows at blue hour
-    rows: [c149, c298]
+    rows: [c149]
   - f: whose parts help
     'on': light
-    t: Parts that carry data as light
+    t: Parts that help carry data as light
     k: key phrase
     at: TR
     sh: c i g p w
@@ -168,7 +176,7 @@ scenes:
     sh: m i g p c
     set: ship loaded with crates
     s: a cargo ship loaded with containers at a dock in hazy light, seen from high up
-    rows: [c150, c298]
+    rows: [c150, c149]
     g:
       terms:
       - {big: $10bn, small: 'Murphy''s figure for Inphi, paid partly in Marvell shares', claim: c150, 'on': 10 billion, colour: yellow}
@@ -180,7 +188,7 @@ scenes:
   pics:
   - f: Murphy later said
     'on': homerun
-    t: '"Both worked out as homerun combinations for us"'
+    t: '"both worked out as homerun combinations for us"'
     k: quote
     at: R
     sh: m i g p w
@@ -191,14 +199,30 @@ scenes:
 - p: 20
   id: c3g
   headline: 'The accounts: five losing years'
-  src: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+  src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
-  - {f: The accounts tell, 'on': slower story, t: The accounts tell a slower story, k: key phrase, at: BL, sh: c i g d c, set: ledger book open at desk, s: 'an open accounting ledger with blank ruled columns and a pencil, cool window light'}
-  - {f: We pulled, 'on': filings, t: 'Our sum, from Marvell’s filings', k: key phrase, at: TR, sh: m i g p w, set: laptop beside printed filings, s: 'a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light'}
+  - f: The accounts tell
+    'on': slower story
+    t: The accounts tell a slower story
+    k: key phrase
+    at: BL
+    sh: c i g d c
+    set: ledger book open at desk
+    s: an open accounting ledger with blank ruled columns and a pencil, cool window light
+    rows: [c158, c159, c160, c161, c162]
+  - f: We pulled
+    'on': filings
+    t: Our sum, from Marvell’s filings
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: laptop beside printed filings
+    s: a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light
+    rows: [c163]
 - p: 20
   id: c3gb
   headline: We added up the losses
-  src: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+  src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
   - f: It made a net loss
     'on': five years
@@ -226,7 +250,7 @@ scenes:
     set: coins draining through a funnel
     s: gold coins pouring through a brass funnel into a dark bowl, side light
     rows: [c163, c256]
-    g: {design: number, id: c256, label: of net losses over five years (our sum), places: 2}
+    g: {design: number, id: c256, label: of net losses over five years (our sum), places: 2, about: true}
 - p: 20
   id: c3h
   headline: The write-down
@@ -260,7 +284,7 @@ scenes:
 - p: 21
   id: c3i
   headline: Sales up, then a profit
-  src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+  src: 'Facts: Marvell Forms 10-K, 28 Mar 2017, 28 Mar 2019 and 11 Mar 2026; our sum.'
   pics:
   - f: By the year to January 2026
     'on': three and a half
@@ -277,7 +301,7 @@ scenes:
       title: SALES GROWTH
   - f: helped by companies
     'on': he bought
-    t: 'Partly bought: Cavium brought $487.1m'
+    t: 'Partly bought: Cavium, $487.1m by Feb 2019'
     k: label
     at: TR
     sh: m i g p w
@@ -288,7 +312,7 @@ scenes:
 - p: 21
   id: c3ib
   headline: A profit, with a one-off inside
-  src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+  src: 'Facts: Marvell Form 10-K, 11 Mar 2026.'
   pics:
   - f: That same year
     'on': 2.67 billion
@@ -299,7 +323,7 @@ scenes:
     set: bright sunlit workroom
     s: a bright sunlit open office with coffee cups and a single green plant on the desks, morning
     rows: [c164]
-    g: {design: number, id: c164, label: 'net profit, year to January 2026', places: 2}
+    g: {design: number, id: c164, label: 'net profit, year to January 2026', places: 2, about: true}
   - f: But much of that
     'on': car networks
     t: '$1.8bn pre-tax gain: car chips sold'
@@ -313,8 +337,24 @@ scenes:
   id: c3j
   headline: 'Our view: profit not yet steady'
   pics:
-  - {f: To us, 'on': far more sales, t: 'Our view: far more sales', k: key phrase, at: TR, sh: w o g p w, set: tall stacks of boxes at a dock, s: 'tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind'}
-  - {f: but hadn't yet, 'on': steady profit, t: But not yet a steady profit, k: key phrase, at: BL, sh: c i g p c, set: wobbling stack of coins, s: 'a tall slightly leaning stack of coins on a windowsill about to tip, cool light'}
+  - f: To us
+    'on': far more sales
+    t: 'Our view: far more sales'
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: tall stacks of boxes at a dock
+    s: tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind
+    rows: [c141]
+  - f: but hadn't yet
+    'on': steady profit
+    t: But not yet a steady profit
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: wobbling stack of coins
+    s: a tall slightly leaning stack of coins on a windowsill about to tip, cool light
+    rows: [c163, c164, c165]
   - f: So why would
     'on': part of it
     t: So why would Nvidia want in?
@@ -325,3 +365,4 @@ scenes:
     s: a hand holding a plain key card up to a closed glass office door, dusk
     rows: [c01]
     people: true
+  src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; Form 8-K, 31 Mar 2026; our view.'

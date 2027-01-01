@@ -1894,6 +1894,8 @@ scenes:
       place: bottom left
       at_about_s: 279.1
     layout: photo
+    rows:
+    - c138
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -1907,7 +1909,7 @@ scenes:
     seconds: 4.44
     text:
       type: date
-      words: 'December 2016: a slide with 4 names'
+      words: 'December 2016, he says: 4 names on a slide'
       arrives_on: a slide
       place: top right
       at_about_s: 283.37
@@ -1948,7 +1950,7 @@ scenes:
     seconds: 3.33
     text:
       type: figure
-      words: Marvell went on to buy 3
+      words: Marvell went on to buy 3, he says
       arrives_on: 3 of them
       place: bottom left
       at_about_s: 289.4
@@ -2013,6 +2015,7 @@ scenes:
       id: c144
       label: for Cavium, announced November 2017
       places: 0
+      about: true
     shot:
       framing: medium
       place: inside
@@ -2070,6 +2073,7 @@ scenes:
     layout: photo
     rows:
     - c145
+    - c317
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -2077,7 +2081,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026; BDC glossary, 17 Sep 2024.'
 - paragraph: 18
   scene: c3cb
   headline: Why he calls it a huge risk
@@ -2175,7 +2179,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+  source_line: 'Facts: Marvell Form 10-K, 28 Mar 2019; Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 19
   scene: c3db
   headline: Next, a deal for light
@@ -2197,7 +2201,6 @@ scenes:
     layout: photo
     rows:
     - c149
-    - c298
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -2211,7 +2214,7 @@ scenes:
     seconds: 3.33
     text:
       type: key phrase
-      words: Parts that carry data as light
+      words: Parts that help carry data as light
       arrives_on: light
       place: top right
       at_about_s: 325.45
@@ -2225,7 +2228,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+  source_line: 'Facts: joint release (Form 8-K), 29 Oct 2020.'
 - paragraph: 19
   scene: c3e
   headline: The price of Inphi
@@ -2247,7 +2250,7 @@ scenes:
     layout: sum
     rows:
     - c150
-    - c298
+    - c149
     credit: ILLUSTRATION
     graphic:
       terms:
@@ -2277,7 +2280,7 @@ scenes:
     seconds: 5.19
     text:
       type: quote
-      words: '"Both worked out as homerun combinations for us"'
+      words: '"both worked out as homerun combinations for us"'
       arrives_on: homerun
       place: right third
       at_about_s: 335.14
@@ -2314,6 +2317,12 @@ scenes:
       place: bottom left
       at_about_s: 338.26
     layout: photo
+    rows:
+    - c158
+    - c159
+    - c160
+    - c161
+    - c162
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -2332,6 +2341,8 @@ scenes:
       place: top right
       at_about_s: 341.49
     layout: photo
+    rows:
+    - c163
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -2339,7 +2350,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+  source_line: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
 - paragraph: 20
   scene: c3gb
   headline: We added up the losses
@@ -2426,13 +2437,14 @@ scenes:
       id: c256
       label: of net losses over five years (our sum)
       places: 2
+      about: true
     shot:
       framing: medium
       place: inside
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+  source_line: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
 - paragraph: 20
   scene: c3h
   headline: The write-down
@@ -2555,7 +2567,7 @@ scenes:
     seconds: 1.85
     text:
       type: label
-      words: 'Partly bought: Cavium brought $487.1m'
+      words: 'Partly bought: Cavium, $487.1m by Feb 2019'
       arrives_on: he bought
       place: top right
       at_about_s: 376.29
@@ -2570,7 +2582,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+  source_line: 'Facts: Marvell Forms 10-K, 28 Mar 2017, 28 Mar 2019 and 11 Mar 2026; our sum.'
 - paragraph: 21
   scene: c3ib
   headline: A profit, with a one-off inside
@@ -2598,6 +2610,7 @@ scenes:
       id: c164
       label: net profit, year to January 2026
       places: 2
+      about: true
     shot:
       framing: wide
       place: inside
@@ -2626,7 +2639,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+  source_line: 'Facts: Marvell Form 10-K, 11 Mar 2026.'
 - paragraph: 21
   scene: c3j
   headline: 'Our view: profit not yet steady'
@@ -2645,6 +2658,8 @@ scenes:
       place: top right
       at_about_s: 390.88
     layout: photo
+    rows:
+    - c141
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -2663,6 +2678,10 @@ scenes:
       place: bottom left
       at_about_s: 393.68
     layout: photo
+    rows:
+    - c163
+    - c164
+    - c165
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -2690,6 +2709,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
+  source_line: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; Form 8-K, 31 Mar 2026; our view.'
 - paragraph: 22
   scene: c4a
   headline: The bet on custom chips
