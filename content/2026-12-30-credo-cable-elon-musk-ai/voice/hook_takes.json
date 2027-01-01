@@ -27,11 +27,16 @@
  },
  {
   "passage": 1,
-  "take": "003_01r2",
-  "acc": 0.988,
-  "clarity": 8.85,
-  "breaths": [],
-  "level": -16.45,
+  "take": "003_02r2",
+  "acc": 1.0,
+  "clarity": 8.57,
+  "breaths": [
+   [
+    13.43,
+    -29
+   ]
+  ],
+  "level": -17.38,
   "scraps": []
  }
 ]

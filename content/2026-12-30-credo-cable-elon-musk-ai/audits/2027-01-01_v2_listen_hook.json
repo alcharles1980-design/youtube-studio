@@ -1,0 +1,16 @@
+[
+ {
+  "t0": 17.84,
+  "sim": 0.96,
+  "flags": "RUSHED END? \"quarter.\" 0.22s",
+  "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "heard": "In  2023,  Credo's  chief,  Bill  Brennan,  saw  his  largest  customer  cut  its  forecast,  and  sales  fell  by  about  two -fifths  and  a  quarter."
+ },
+ {
+  "t0": 14.16,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"company.\" 0.36s",
+  "text": "We think it's xAI, Elon Musk's AI company.",
+  "heard": "We  think  it's  XAI  Elon  Musk's  AI  company."
+ }
+]
