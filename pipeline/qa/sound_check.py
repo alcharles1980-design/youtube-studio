@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sound check (28 Dec 2026, Albert on the v5 samples: "some kind of distant sounding voice", "like someone's taking a breath before speaking").
-usage: python3 pipeline/qa/sound_check.py NARRATION.wav [...]
+usage: python3 pipeline/qa/sound_check.py NARRATION.wav [...]      (the raw narration only: the film's sharper voice, voice_sound.py, measures about 1.8 dB lower on CLARITY by Albert's choice of 1 Jan 2027)
 Three measures, WARN only; every limit is provisional, ours, measured on a few files, and his ear decides:
   BREATHS  quiet, unvoiced, mid-pitched noise standing alone (a breath or mouth noise), with its time. Limit: none.
   CLARITY  harmonics-to-noise of the voiced frames. Diffuse, phasey or roomy speech scores lower. Measured: Buffett v6 8.75, the engine's

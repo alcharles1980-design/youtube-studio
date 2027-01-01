@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ['README.md', 'AGENTS.md', 'continuity/BOOTSTRAP_PROMPT.md']
 # what a newcomer needs, as the text each page must contain (state, engine, project manager, rules, ship, session, this check)
 COMMANDS = ['state.py show', 'session.sh start', 'session.sh end', 'engine.py next', 'pm.py report', 'ship.sh', 'rules.py stage', 'handoff_check.py']
-ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs']
+ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'lessons', 'session', 'clean', 'pushed', 'bundle', 'docs']
 
 
 def sh(root, *cmd, timeout=300):
@@ -142,6 +142,15 @@ def check_learn(root):
     return True, 'every retro is processed; learn.py would change no tracked file'
 
 
+def check_lessons(root):
+    """Every lesson filed on this branch is held by a check, a test or a page, or is called a one-off with the reason (scripts/kb.py; Albert, 31 Dec 2026: "as we go along")."""
+    if not have(root, 'scripts/kb.py'): return None, 'scripts/kb.py is not in this copy (n/a)'
+    rc, out = sh(root, sys.executable, str(root / 'scripts/kb.py'), 'open', '--here')
+    if rc == 0: return True, 'no lesson of this branch is open'
+    if rc != 1: return False, f'kb.py open failed (exit {rc}): {tail(out)}'
+    return False, f'lessons nothing holds yet: {tail(out, 4)}. For each: python3 scripts/kb.py lock <id> --by "<check, test or page>", or --once "<why it cannot come back>"'
+
+
 def check_clean(root):
     rc, out = sh(root, 'git', 'status', '--porcelain', '--', '.', ':!sessions/ledger', ':!sessions/logs')
     if rc != 0: return False, f'git status failed: {tail(out)}'
@@ -192,7 +201,7 @@ def check_docs(root):
     return True, f'README.md, AGENTS.md and BOOTSTRAP_PROMPT.md name all {len(COMMANDS)} commands a newcomer needs'
 
 
-FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, kb=check_kb, evals=check_evals, learn=check_learn, session=check_session,
+FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, kb=check_kb, evals=check_evals, learn=check_learn, lessons=check_lessons, session=check_session,
              clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs)
 
 

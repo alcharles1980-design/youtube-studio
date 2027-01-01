@@ -81,7 +81,7 @@ Four pages give four numbers for a held picture; they measure different things, 
 | Measure | The number | Measured by |
 |---|---|---|
 | Script pass mark | 85+ with fact integrity PASS, on the FINAL draft, stamped with the current script sha | cold review and fact review (`scripts/review.py`) |
-| Rounds at gate 4 | at most 3 scored rounds, then Albert decides (the older pages say "3 rounds" and "three fix rounds": same rule, `memory/DECISIONS.md` 13 Dec); from the fourth scored round `scripts/review.py launch` refuses without his word in the one written form | `scripts/review.py launch / save` |
+| Rounds at gate 4 | R11 -> 7 scored rounds, then Albert decides; older pages say 3 or 5 (`max_fix_rounds`, ops/engine.json) | `scripts/review.py launch / save` |
 | Pace, body | 15+ visible changes a minute; no stretch over 8 s without one | `pace_check.py` on the render |
 | Pace, opening | 25+ a minute; no gap over 4 s | `pace_check.py --opening` |
 | A held picture | frozen picture reported from 4 s with the voice on; LOW 5-8 s, MEDIUM 8 s+, HIGH when one runs into a chapter start; the chapter-break hold: section 3a | `final_check.py`, `seam_stills.py`, `plan_holds.py` |

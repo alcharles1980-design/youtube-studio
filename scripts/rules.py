@@ -344,8 +344,11 @@ def dead_spans(path):
     """-> [(first line, last line, heading)] a page's SUPERSEDED / NOT IN FORCE headings govern: their own lines and every deeper
     section under them. A banner (a dead heading with no lines of its own, followed by a section of the same level) also governs
     the sections after it, up to a higher heading or a line `<!-- end of SUPERSEDED ... -->`."""
-    if not path.is_file(): return []
-    lines = path.read_text().splitlines()
+    return dead_spans_in(path.read_text()) if path.is_file() else []
+
+
+def dead_spans_in(text):
+    lines = text.splitlines()
     heads = [(n, len(m.group(1)), m.group(2).strip()) for n, l in enumerate(lines, 1) for m in [re.match(r'(#{1,6})\s+(.*)', l)] if m]
     out = []
     for i, (n, level, title) in enumerate(heads):

@@ -139,6 +139,13 @@ def judged(folder, mode):
     return [f'- input {k}: {v}' for k, v in sorted(files.items())] + [f'- stamp {l}: {x}' for l, x in stamps]
 
 
+def accepted(folder, key):
+    """The voice check's own PASS line when Albert's recorded yes accepts this review as it stands, else ''. One function reads his yes, here too (P140: this page asked for a round he had closed)."""
+    import contract_check
+    out = []; contract_check.check_cold_viewer(pathlib.Path(folder).resolve(), lambda l, m: out.append((l, m)), 'voice')
+    return next((m for l, m in out if l == 'PASS' and m.startswith(key.upper() + ':') and 'Albert accepted' in m), '')
+
+
 def save_record(folder, video, mode, text, passed, read=()):
     """audits/<date>_pre_albert_<opening|render>.md: the full output, the file's sha256, where it is stored, the contact sheet. A 'PASS' in status.md points here."""
     from clock import today, stamp
@@ -200,6 +207,8 @@ def main():
         elif rec.get('mode') != ('opening' if opening else 'render'): bad.append(f"MADE-FROM: {recf.name} is a record of a {rec.get('mode')} film, not of this {'opening' if opening else 'render'}")
         elif rec.get('film') != video.name or rec.get('film_sha256') != voice_check.sha256(video): bad.append(f"MADE-FROM: {recf.name} describes another film ({rec.get('film')}, sha256 {str(rec.get('film_sha256'))[:12]}), not these bytes ({voice_check.sha256(video)[:12]}): film again")
         else:
+            sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import voice_sound
+            if rec.get('voice_sound', 'raw') != voice_sound.setting(folder): bad.append('MADE-FROM: the voice in this film does not have the sound in force (pipeline/render/engine/voice_sound.py): film it again')
             was = rec['inputs']; now = voice_check.input_record(folder, 'opening' if opening else 'render')
             for n in sorted(set(was) | set(now)):
                 if n not in was: bad.append(f'MADE-FROM: {n} exists now but the video was made without it: film again')
@@ -211,6 +220,7 @@ def main():
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': bad.append(f'{label}: no {what} in audits/')
         elif r['state'] == 'unstamped': bad.append(f'{label}: {nm} has no "Script sha:" line: which script it read is not recorded (stamp at launch: versions.py stamp)')
+        elif (r['state'] == 'stale' or r['verdict'] is not True) and accepted(folder, key): notes.append(accepted(folder, key))      # P140
         elif r['state'] == 'stale': bad.append(f"{label}: {nm} read script {r['stamp']}, not the current {r['now']}: the final draft has no {what}")
         elif r['verdict'] is not True: bad.append(f"{label}: {nm} is not a pass ({r['verdict_note']})")
         if r['state'] in ('current', 'current-spoken', 'current-accepted'):
