@@ -1,0 +1,155 @@
+# Listen-back check: 50 of 174 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 e273edf068a1e9df; model small.en; mode full; sound body.wav sha256 ad64c999cea9e3989fd20ec382abbfa81343a3ee0cb00c300e7ca7d9537f9a00
+22 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 0:11.4 (0.00)
+  - script: NUMBER? UNCLEAR? hundred | Out of every 100 dollars of that, 84 came from data centres, the huge halls of computers behind the internet and AI.
+  - heard:  Out  of  every  hundred  dollars  of  that,  84  came  from  data  centers,  the  huge  halls  of  computers  behind  the  internet  and  AI.
+- 12:16.6 (0.80)
+  - script: UNCLEAR? Marvel | Take Nvidia's shares in Lumentum, swap each one for 4.5 Marvell shares, and they become about 12.9 million Marvell shares.
+  - heard:  Take  Nvidia  shares  in  Lamentum,  swap  each  one  for  4 .5  Marvel  shares,  and  they  become  about  12 .9  million  Marvel  shares.
+- 1:05.4 (0.80)
+  - script: Seagate became Marvell's first customer.
+  - heard:  Seagate  became  Marvel's  first  customer.
+- 4:24.1 (0.83)
+  - script: Murphy later said Cavium and Inphi "both worked out as homerun combinations for us".
+  - heard:  Murphy  later  said  Cavium  and  InFi  both  worked  out  as  home  run  combinations  for  us.
+- 8:20.2 (0.83)
+  - script: Marvell's chips work alongside the TPU.
+  - heard:  Marvel's  chips  work  alongside  the  TPU.
+- 12:07.0 (0.83)
+  - script: RUSHED END? "neither." 0.24s | It's only two or three percent at each company, so control of neither.
+  - heard:  It's  only  2 %  or  3 %  at  each  company,  so  control  of  neither.
+- 10:31.1 (0.88)
+  - script: UNCLEAR? talk | But from 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent.
+  - heard:  But  from  the  28th  of  October  2026,  the  last  trading  day  before  talk  of  the  deal  began,  to  the  20th  of  November  2026,  Marvel's  share  price  fell  by  about  51%.
+- 3:10.8 (0.88)
+  - script: UNCLEAR? data | But by his count, data centres brought in less than 10 percent of Marvell's sales when he started.
+  - heard:  But  by  his  count,  data  centers  brought  in  less  than  10 %  of  Marvel's  sales  when  he  started.
+- 15:13.4 (0.88)
+  - script: UNCLEAR? momentum | One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal.
+  - heard:  One  is  the  9th  of  February,  2027,  when  shareholders  on  both  sides  are  due  to  vote  on  the  momentum  deal.
+- 3:04.0 (0.88)
+  - script: RUSHED END? "Metarun." 0.36s | What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.
+  - heard:  What  he  wanted  to  sell  instead  was  chips  for  the  big  data  centers  that  companies  like  Google,  Amazon,  Microsoft,  and  Metarun.
+- 4:12.8 (0.89)
+  - script: UNCLEAR? helped | In October 2020 it agreed to buy Inphi, whose parts help carry data as light between computers.
+  - heard:  In  October  2020,  it  agreed  to  buy  InFi,  whose  parts  helped  carry  data  as  light  between  computers.
+- 4:10.1 (0.89)
+  - script: RUSHED END? "business." 0.36s | The next year Marvell sold its Wi-Fi business.
+  - heard:  The  next  year,  Marvel  sold  its  Wi -Fi  business.
+- 1:48.0 (0.92)
+  - script: UNCLEAR? markets | In 2019, Marvell settled a charge by the US markets regulator that it had misled investors about how it was meeting its sales forecasts.
+  - heard:  In  2019,  Marvel  settled  the  charge  by  the  US  markets  regulator  that  it  had  misled  investors  about  how  it  was  meeting  its  sales  forecasts.
+- 11:29.5 (0.92)
+  - script: UNCLEAR? into | Four weeks before it paid Marvell, it had put the same amount, 2 billion dollars in cash, into Lumentum, on that same list of networking competitors.
+  - heard:  Four  weeks  before  it  paid  Marvel,  it  had  put  the  same  amount,  $2  billion  in  cash  into  Lamentum,  on  that  same  list  of  networking  competitors.
+- 7:33.0 (0.92)
+  - script: ENDS RISING? pitch +8% | "We want to have a stake in that future." Murphy, on the same programme, called the money "an infusion of capital" that would help Marvell grow.
+  - heard:  We  want  to  have  a  stake  in  that  future.  Murphy  on  the  same  program  called  the  money  an  infusion  of  capital  that  would  help  Marvel  grow.
+- 8:26.8 (0.92)
+  - script: UNCLEAR? expanded | Marvell calls it an "expanded partnership", so the two were already working together.
+  - heard:  Marvel  calls  it  an  expanded  partnership,  so  the  two  were  already  working  together.
+- 10:00.2 (0.93)
+  - script: UNCLEAR? discussed | A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies.
+  - heard:  A  week  before  Google  got  its  warrant,  he'd  had  dinner  with  Michael  Hurlston,  who  runs  a  laser  maker  called  Lamentum,  and  they  discussed  combining  the  two  companies.
+- 10:22.3 (0.93)
+  - script: UNCLEAR? joined | If the deal closes, Lumentum's owners will hold about a third of the joined company.
+  - heard:  If  the  deal  closes,  Lamentum's  owners  will  hold  about  a  third  of  the  joined  company.
+- 2:35.7 (0.94)
+  - script: UNCLEAR? about | In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that.
+  - heard:  In  the  year  to  January  2017,  Marvel  sold  about  $2 .3  billion  worth  of  chips,  down  from  about  $3 .6  billion  two  years  before  that.
+- 9:47.6 (0.95)
+  - script: UNCLEAR? Marvel | Amazon got a right like this in 2024, and later so did a customer Marvell doesn't name.
+  - heard:  Amazon  got  a  right  like  this  in  2024,  and  later  so  did  a  customer  Marvel  doesn't  name.
+- 13:32.0 (0.96)
+  - script: UNCLEAR? canceled | The report also warns that large customers may start making their own chips, and that many orders can be cancelled at relatively short notice.
+  - heard:  The  report  also  warns  that  large  customers  may  start  making  their  own  chips,  and  that  many  orders  can  be  canceled  at  relatively  short  notice.
+- 0:19.5 (0.96)
+  - script: RUSHED END? "connectivity." 0.44s ENDS RISING? pitch +50% | You might guess that means AI chips, but Murphy says that in the data centre business, "the vast majority of our revenue actually comes from connectivity".
+  - heard:  You  might  guess  that  means  AI  chips,  but  Murphy  says  that  in  the  data  center  business,  the  vast  majority  of  our  revenue  actually  comes  from  connectivity.
+- 5:54.7 (0.96)
+  - script: UNCLEAR? chips, Marvel | And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs.
+  - heard:  And  just  after  Nvidia's  deal,  the  news  site  Tom's  Hardware  gave  its  view  of  why  companies  like  Amazon,  Microsoft,  and  Google  use  the  AI  chips  Marvel  designs.
+- 6:18.6 (0.96)
+  - script: RUSHED END? "shares." 0.22s | For its 2 billion dollars, Nvidia got preferred shares, a special kind that can turn into at most about 22 million ordinary ones, or about 2.4 percent of Marvell's shares.
+  - heard:  For  its  $2  billion,  Nvidia  got  preferred  shares,  a  special  kind  that  can  turn  into  at  most  about  22  million  ordinary  ones  or  about  2 .4 %  of  Marvel's  shares.
+- 14:50.1 (0.97)
+  - script: UNCLEAR? Marvel | So whichever reading is right, we think his bet is what gave Nvidia something to buy into, and that to keep it going he's handed over one piece of Marvell after another.
+  - heard:  So  whichever  reading  is  right,  we  think  his  bet  is  what  gave  Nvidia  something  to  buy  into,  and  that  to  keep  it  going,  he's  handed  over  one  piece  of  Marvel  after  another.
+- 11:38.8 (0.97)
+  - script: UNCLEAR? research | That time, the announcement did say what the money was for, including research and future capacity.
+  - heard:  That  time,  the  announcement  did  say  what  the  money  was  for,  including  research  and  future  capacity.  It
+- 13:04.2 (0.97)
+  - script: UNCLEAR? It's | That would be more than two and a half times what it sold in its last full year.
+  - heard:  That  would  be  more  than  two  and  a  half  times  what  it  sold  in  its  last  full  year.  It's
+- 7:17.5 (0.98)
+  - script: UNCLEAR? Huang RUSHED END? "technology." 0.52s | Huang answered that each of them "is an expansion of our ecosystem", the circle of companies building on Nvidia's technology.
+  - heard:  one.  Huang  answered  that  each  of  them  is  an  expansion  of  our  ecosystem,  the  circle  of  companies  building  on  Nvidia's  technology.
+- 11:00.4 (1.00)
+  - script: ENDS RISING? pitch +11% | "The market reacted fairly negatively to the deal", the analyst told him.
+  - heard:  The  market  reacted  fairly  negatively  to  the  deal,  the  analyst  told  him.
+- 11:26.1 (1.00)
+  - script: ENDS RISING? pitch +10% | But one investor was on both sides of this deal: Nvidia.
+  - heard:  But  one  investor  was  on  both  sides  of  this  deal,  Nvidia.
+- 13:54.4 (1.00)
+  - script: ENDS RISING? pitch +30% | Huang's own answer is that the partnership expands Nvidia's ecosystem, and that he wanted a stake in where it leads.
+  - heard:  Huang's  own  answer  is  that  the  partnership  expands  Nvidia's  ecosystem  and  that  he  wanted  a  stake  in  where  it  leads.
+- 14:37.3 (1.00)
+  - script: RUSHED END? "Murphy." 0.26s ENDS RISING? pitch +4% | The other half of the answer is Murphy.
+  - heard:  The  other  half  of  the  answer  is  Murphy.
+- 0:27.7 (1.00)
+  - script: UNCLEAR? meant | He meant the parts that carry data from one machine to the next.
+  - heard:  He  meant  the  parts  that  carry  data  from  one  machine  to  the  next.
+- 3:59.0 (1.00)
+  - script: UNCLEAR? huge, nobody | He's called it a huge risk, and says nobody spends that much of their company on one thing.
+  - heard:  He's  called  it  a  huge  risk  and  says,  nobody  spends  that  much  of  their  company  on  one  thing.
+- 8:31.6 (1.00)
+  - script: UNCLEAR? work | By December 2026, Murphy said, work like this reached all four of the biggest US cloud companies.
+  - heard:  By  December  2026,  Murphy  said,  work  like  this  reached  all  four  of  the  biggest  US  cloud  companies.
+- 11:59.5 (1.00)
+  - script: UNCLEAR? into | "They put into us and to them."
+  - heard:  They  put  into  us,  and  to  them.
+- 12:40.0 (1.00)
+  - script: UNCLEAR? joined | That'd be only about 2.6 percent of the joined company's ordinary shares.
+  - heard:  That'd  be  only  about  2 .6 %  of  the  joined  company's  ordinary  shares.
+- 14:29.6 (1.00)
+  - script: UNCLEAR? fantastic | Huang himself called it "a fantastic investment for us".
+  - heard:  Huang  himself  called  it  a  fantastic  investment  for  us.
+- 15:37.7 (1.00)
+  - script: UNCLEAR? owner, | But Nvidia is now a part-owner, a partner and a competitor, all at once.
+  - heard:  But  Nvidia  is  now  a  part  owner,  a  partner,  and  a  competitor  all  at  once.
+- 1:15.0 (1.00)
+  - script: RUSHED END? "University." 0.66s | A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University.
+  - heard:  A  jury  had  found  against  it  about  three  years  earlier,  in  a  patent  case  brought  by  Carnegie  Mellon  University.
+- 3:33.6 (1.00)
+  - script: RUSHED END? "companies." 0.36s | To get there, he went shopping for companies.
+  - heard:  To  get  there,  he  went  shopping  for  companies.
+- 4:04.9 (1.00)
+  - script: RUSHED END? "company." 0.32s | Once that deal had closed, in July 2018, he kept reshaping the company.
+  - heard:  Once  that  deal  had  closed,  in  July  2018,  he  kept  reshaping  the  company.
+- 5:42.1 (1.00)
+  - script: RUSHED END? "business." 0.38s | In 2019 it bought a company called Avera to build that business.
+  - heard:  In  2019,  it  bought  a  company  called  Avera  to  build  that  business.
+- 7:28.0 (1.00)
+  - script: RUSHED END? "investor." 0.36s | Asked about the 2 billion dollars of stock, he said Nvidia wanted to be an investor.
+  - heard:  Asked  about  the  $2  billion  of  stock,  he  said,  Nvidia  wanted  to  be  an  investor.
+- 8:23.5 (1.00)
+  - script: RUSHED END? "memory." 0.32s | Some run AI, and others handle storage and memory.
+  - heard:  Some  run  AI,  and  others  handle  storage  and  memory.
+- 11:49.7 (1.00)
+  - script: RUSHED END? "other." 0.22s | So Nvidia had paid two companies on its own list within a month, and now one wants to buy the other.
+  - heard:  So,  Nvidia  had  paid  two  companies  on  its  own  list  within  a  month,  and  now,  one  wants  to  buy  the  other.
+- 12:11.7 (1.00)
+  - script: RUSHED END? "ourselves." 0.38s | No filing we read adds Nvidia's two stakes together, so we did it ourselves.
+  - heard:  No  filing  we  read  adds  Nvidia's  two  stakes  together,  so  we  did  it  ourselves.
+- 12:50.3 (1.00)
+  - script: RUSHED END? "business." 0.30s | The day before he faced that UBS analyst, Murphy had brought better news about the business.
+  - heard:  The  day  before  he  faced  that  UBS  analyst,  Murphy  had  brought  better  news  about  the  business.
+- 14:45.2 (1.00)
+  - script: RUSHED END? "company." 0.32s | By 2026, both Amazon and Google had custom chip agreements with his company.
+  - heard:  By  2026,  both  Amazon  and  Google  had  custom  chip  agreements  with  his  company.
+- 15:46.0 (1.00)
+  - script: RUSHED END? "everybody." 0.50s | In Taipei, Murphy said, "we work with everybody".
+  - heard:  In  Taipei,  Murphy  said,  we  work  with  everybody.
