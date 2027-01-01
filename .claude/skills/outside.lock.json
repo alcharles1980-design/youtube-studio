@@ -1,0 +1,100 @@
+{
+ "skills": {
+  "yt-script": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "3d2a521ec4cef0d24f5a38a9212a38fd284ce9dfd74b8776ed8df7de0b588c26",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-package": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "bc2f4374213445137cec715c16505dd7d8c7c33b3c2cc1cc8a03d5c42e3e1638",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-seo": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "f9662c7a26ee9273302f723aafdb2ebcadee1c93b92fbdbaa6f3cb652504fab8",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-chapters": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "b02f26c953f13dbcd093df7814c85980445125f91e73729887ddcf080b98ecaf",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-shorts": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "ac8118c3286d287727bcfd1b6871458662a4239e70a78a509e61710573bc61d3",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-viral": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "8459de3efe8f0c458994cfaf74c189ad1583fc4da8cd1e2d82fdf46cc43beb41",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-plan": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "cd501aacf81bc31b76a7e14002485214289e209cdbb3e63080afc2e7b948f995",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-retention": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "60dadfa1f9d6af60d068e544ee2b2d819862f40b2432ff55b7df30a8254c0822",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-audit": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "3c25375e929aab8c05c6ccaff854ee05e3145c1437f07a82053d843e6913daf9",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-edit": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "2cc944db26cb84286176c0bd61ed5fa9662eed686acc31a0e47af03c168b3701",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "yt-comment": {
+   "source": "jakeschincariol/youtube-agent-skill",
+   "commit": "a2feb21",
+   "licence": "MIT",
+   "computedHash": "f7de299a63298e34e07bb90e50f6b42ab3db40b1279f86770e0de261d11d6d9b",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  },
+  "humanizer": {
+   "source": "blader/humanizer",
+   "commit": "772ddef0",
+   "licence": "MIT",
+   "computedHash": "2f4f8395f4847cafb439b8ae5feb9ac4b30aa9a545c53abb4be433a54dd3ad8a",
+   "date": "2027-01-01",
+   "why": "first fingerprint, of our copy as it stands today"
+  }
+ }
+}

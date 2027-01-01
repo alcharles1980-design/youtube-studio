@@ -7,7 +7,7 @@
 | design | charts, dashboards, decks, screens | all | 1.0 | 2026-12-09 |
 | check | "check" / "run check" flaw hunt | all | 1.2.0 | 2026-12-09 |
 | handover | end of a session or a chat switch | all | 2.0.0 | 2026-12-09 |
-| skill-authoring | create or update a skill | all | 1.0 | 2026-12-09 |
+| skill-authoring | create or update a skill | all | 1.1.0 | 2027-01-01 |
 | integration-onboarding | add an API or MCP | all | 1.0 | 2026-12-09 |
 | data-feed-onboarding | add a data source or feed | all | 1.0 | 2026-12-09 |
 | retro | after EVERY task: feeds the learning loop | all | 1.0 | 2026-12-09 |
@@ -28,6 +28,8 @@
 | agent-team-protocol | working without hooks (claude.ai chat, other LLMs) | all | 1.1.1 | 2026-12-09 |
 
 In a cloud workspace the HOME copies (`~/.claude/skills/yt-*`, `~/.claude/youtube/voice.md`) can load instead of the copies here, without the 14 Dec banner: the channel pages win over any skill (setup review, 14 Dec 2026). Versions in this table are checked against each skill by `tests/test_agents_skills.py`.
+
+Skills from outside (what we read, what we took, how to take in more safely): `docs/SKILLS_REFERENCE.md`; fingerprints: `outside.lock.json`, `python3 scripts/skills_lock.py check`.
 
 The yt-* skills come from jakeschincariol/youtube-agent-skill (MIT, `.claude/skills/YT_SKILLS_LICENSE`). Keep the licence; record local changes in each skill's LEARNINGS.md.
 
