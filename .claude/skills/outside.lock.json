@@ -108,9 +108,9 @@
    "source": "iart-ai/motion-skills",
    "commit": "eaa7341",
    "licence": "MIT",
-   "computedHash": "f9d870b43a1839e038d15dd9a703f8cb7aa6029395c3d64a70d88cd743238f78",
+   "computedHash": "22bda8c674306db7111b666fdee7b45eac5484c18139a334e7a214978f9e8428",
    "date": "2027-01-01",
-   "why": "copied 1 Jan 2027 at Albert's request, our note added on top, helper scripts left out"
+   "why": "the name of one key reworded: it read as one of our rule numbers"
   }
  }
 }

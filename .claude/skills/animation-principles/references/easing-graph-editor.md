@@ -25,12 +25,12 @@ For shaping ease feel, the **Speed Graph** is the most intuitive: flatten the en
 
 ## Why Easy Ease is rarely enough
 
-`F9` (Easy Ease) applies a symmetric ease with ~33% influence on both sides. It's a starting point, not a finished move. Two reasons it falls flat:
+the Easy Ease key (Easy Ease) applies a symmetric ease with ~33% influence on both sides. It's a starting point, not a finished move. Two reasons it falls flat:
 
 1. **Symmetry.** Most compelling motion is asymmetric — e.g., snappy UI eases *out* hard (fast start, long glide to stop) far more than it eases in.
 2. **Low influence.** 33% is gentle. Strong, modern motion-design easing pushes influence to **80–90%** on the deceleration side, producing a sharp launch and a smooth settle.
 
-So: start with `F9`, then open the Graph Editor and **drag the bezier handles** to make it asymmetric and increase influence.
+So: start with the Easy Ease key, then open the Graph Editor and **drag the bezier handles** to make it asymmetric and increase influence.
 
 ## Handle techniques
 
@@ -69,7 +69,7 @@ Targets:
 | Action | How |
 |---|---|
 | Open Graph Editor | Curve icon in Timeline (or Shift+F3) |
-| Apply Easy Ease | `F9` (Ease In `Shift+F9`, Ease Out `Ctrl/Cmd+Shift+F9`) |
+| Apply Easy Ease | the Easy Ease key (Ease In `Shift+the Easy Ease key, Ease Out `Ctrl/Cmd+Shift+the Easy Ease key) |
 | Switch Value/Speed graph | Graph type menu (bottom of Graph Editor) |
 | Set exact velocity | Right-click keyframe → Keyframe Velocity |
 | Convert to bezier handles | Easy Ease, then drag handles |
@@ -79,7 +79,7 @@ Targets:
 
 ### Snappy UI ease (the workhorse)
 1. Set two Position (or Scale) keyframes for the move.
-2. Select both, press `F9` (Easy Ease).
+2. Select both, press the Easy Ease key (Easy Ease).
 3. Open Graph Editor → Speed Graph.
 4. Select the **first** keyframe; shorten its outgoing handle (low influence, ~15–25%) so it launches fast.
 5. Select the **last** keyframe; pull its incoming handle long and nearly flat to the time axis — influence **80–90%** — so it glides to a stop.
