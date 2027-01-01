@@ -1,0 +1,86 @@
+# Listen-back check: 27 of 170 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 4de7bd1edceb9768; model small.en; mode full; sound body.wav sha256 bf436e25a25e5b1ae05e69a1bee4598527b4001ce09f040fd74d11b2d17ce194
+11 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 10:34.7 (0.00)
+  - script: NUMBER? | At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.
+  - heard:  now.  At  the  end  of  May  1991,  with  Ellison  as  chief  executive,  Oracle  owed  $0 .19  for  every  dollar  it  sold  in  a  year.
+- 13:23.1 (0.00)
+  - script: NUMBER? | In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.
+  - heard:  In  September  2026,  about  36  of  every  hundred  of  his  Oracle  shares  were  pledged  as  security  for  his  personal  loans.
+- 15:18.4 (0.90)
+  - script: UNCLEAR? Onscreen, | Every figure here comes from a source named on screen, or is our own sum.
+  - heard:  Every  figure  here  comes  from  a  source  named  Onscreen,  or  is  our  own  sum.
+- 4:58.2 (0.91)
+  - script: UNCLEAR? markets | In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.
+  - heard:  In  1993,  Oracle  settled  with  the  SEC,  the  U .S.  markets  regulator,  without  admitting  any  wrongdoing.
+- 6:43.3 (0.92)
+  - script: UNCLEAR? chat RUSHED END? "machines." 0.40s | That's the kind of software behind ChatGPT, and the race, he said, was "fueling unlimited demand" for Oracle's machines.
+  - heard:  That's  the  kind  of  software  behind  chat  GPT,  and  the  race,  he  said,  was  fueling  unlimited  demand  for  Oracle's  machines.
+- 9:40.1 (0.93)
+  - script: UNCLEAR? 2026, | By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.
+  - heard:  By  the  30th  of  November  2026,  the  pile  stood  at  $638  billion  from  all  its  customers  and  not  just  OpenAI.
+- 9:54.4 (0.93)
+  - script: UNCLEAR? upfront. | In 1991, Ellison had said "you pay a price for growing too rapidly", and this time Oracle is paying up front.
+  - heard:  In  1991,  Ellison  had  said  you  pay  a  price  for  growing  too  rapidly,  and  this  time  Oracle  is  paying  upfront.
+- 12:58.7 (0.94)
+  - script: UNCLEAR? rule | And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.
+  - heard:  And  it  took  some  contracts  out,  because  a  U .S.  rule  of  November  2026  restricts  some  advanced  computing  services  for  customers  based  in  certain  places.
+- 4:44.0 (0.95)
+  - script: UNCLEAR? saved RUSHED END? "company." 0.34s | In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.
+  - heard:  In  December  1991,  a  Japanese  steelmaker,  Nippon  Steel,  lent  it  money.  And  in  1992  came  the  new  version  of  its  database  that  Jacobs  says  saved  the  company.
+- 2:36.8 (0.97)
+  - script: ENDS RISING? pitch +56% | "I never expected the company to grow beyond 50 people," Ellison told the graduates.
+  - heard:  I  never  expected  the  company  to  grow  beyond  50  people,  Ellison  told  the  graduates.  Yet
+- 1:11.8 (0.98)
+  - script: RUSHED END? "California." 0.48s | "So I decided to stop trying." He was 21 when he left college, packed everything he owned into his car and drove to California.
+  - heard:  it.  So  I  decided  to  stop  trying.  He  was  21  when  he  left  college,  packed  everything  he  owned  into  his  car,  and  drove  to  California.
+- 1:51.9 (1.00)
+  - script: RUSHED END? "useful." 0.38s ENDS RISING? pitch +12% | The experts said that such a database could be built, but that it would never be fast enough to be useful.
+  - heard:  The  experts  said  that  such  a  database  could  be  built,  but  that  it  would  never  be  fast  enough  to  be  useful.
+- 4:36.5 (1.00)
+  - script: ENDS RISING? pitch +23% | That year, Ellison gave Forbes his own verdict.
+  - heard:  That  year,  Ellison  gave  Forbes  his  own  verdict.
+- 8:50.5 (1.00)
+  - script: ENDS RISING? pitch +19% | But back in 1997, he did say what keeps him working.
+  - heard:  But  back  in  1997,  he  did  say  what  keeps  him  working.
+- 10:17.5 (1.00)
+  - script: ENDS RISING? pitch +56% | So Oracle turned to investors.
+  - heard:  So  Oracle  turned  to  investors.
+- 6:16.3 (1.00)
+  - script: UNCLEAR? year | From about 1 billion dollars in the year to May 1991, they had grown to 37.8 billion by the year to May 2017.
+  - heard:  From  about  $1  billion  in  the  year  to  May  1991,  they  had  grown  to  $37 .8  billion  by  the  year  to  May  2017,
+- 7:48.4 (1.00)
+  - script: UNCLEAR? round. | The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round.
+  - heard:  The  man  who  had  called  the  talk  of  the  cloud  gibberish  was  now  telling  investors  there  weren't  enough  computers  to  go  round.
+- 8:12.0 (1.00)
+  - script: UNCLEAR? more | The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.
+  - heard:  The  next  day,  OpenAI  made  public  its  own  number  for  July's  agreement,  more  than  $300  billion.
+- 9:12.1 (1.00)
+  - script: UNCLEAR? finance ENDS FLAT? pitch -1% | That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.
+  - heard:  That  month,  Oracle's  finance  chief  Hilary  Maxson  said  OpenAI  is  counted  in  the  orders,  but  gave  no  figure.
+- 9:32.9 (1.00)
+  - script: UNCLEAR? work | Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.
+  - heard:  Against  that  bill  stood  a  pile  of  signed  orders,  work  that  customers  have  agreed  to  buy,  and  Oracle  hasn't  delivered  yet.
+- 11:15.8 (1.00)
+  - script: UNCLEAR? over | It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.
+  - heard:  It  can  do  that  while  the  building  takes  all  that  cash  because  a  building's  cost  is  counted  against  profit  bit  by  bit  over  the  years  it's  in  use.
+- 12:10.9 (1.00)
+  - script: UNCLEAR? customers' | Oracle itself says its leases and customers' contracts typically don't line up.
+  - heard:  Oracle  itself  says  its  leases  and  customers'  contracts  typically  don't  line  up.
+- 13:55.1 (1.00)
+  - script: UNCLEAR? talking | Back in 2016, talking about his first big idea, Ellison gave those graduates a warning.
+  - heard:  Back  in  2016,  talking  about  his  first  big  idea,  Ellison  gave  those  graduates  a  warning.
+- 14:23.4 (1.00)
+  - script: UNCLEAR? back | Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back.
+  - heard:  Last  time,  sales  it  had  already  reported  came  back  out,  it  was  losing  money,  and  its  banks  were  pulling  back.
+- 2:21.3 (1.00)
+  - script: RUSHED END? "though." 0.06s | Being first didn't pay the bills, though.
+  - heard:  Being  first  didn't  pay  the  bills,  though.
+- 10:51.8 (1.00)
+  - script: RUSHED END? "leases." 0.20s | Now it wouldn't cover it once, and that leaves out today's leases.
+  - heard:  Now  it  wouldn't  cover  it  once,  and  that  leaves  out  today's  leases.
+- 10:58.5 (1.00)
+  - script: RUSHED END? "computers." 0.40s | It's the whole company's, and it was already well over half that size before OpenAI used its computers.
+  - heard:  It's  the  whole  company's,  and  it  was  already  well  over  half  that  size  before  OpenAI  used  its  computers.

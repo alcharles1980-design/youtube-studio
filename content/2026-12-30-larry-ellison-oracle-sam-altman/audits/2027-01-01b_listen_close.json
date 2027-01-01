@@ -1,0 +1,79 @@
+[
+ {
+  "t0": 44.97,
+  "sim": 0.857,
+  "flags": "",
+  "text": "Larry Ellison was born in New York City in 1944.",
+  "heard": "Larry Ellison was born in New York City in 1944.  His mother was 19..."
+ },
+ {
+  "t0": 143.75,
+  "sim": 0.824,
+  "flags": "",
+  "text": "The first customer, in 1979, was the CIA, the US spy agency.",
+  "heard": "bills though. The first customer in 1979 was the CIA, the US spy agency. The first copy sold"
+ },
+ {
+  "t0": 298.19,
+  "sim": 0.8,
+  "flags": "",
+  "text": "In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.",
+  "heard": "lasted longer. In 1993, Oracle settled with the SEC, the U.S.  Markets Regulator, without admitting any wrongdoing.  The SEC had."
+ },
+ {
+  "t0": 410.91,
+  "sim": 1.0,
+  "flags": "",
+  "text": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.",
+  "heard": "OpenAI turned to them that month, but only by a side door as extra room for Microsoft's."
+ },
+ {
+  "t0": 419.06,
+  "sim": 0.065,
+  "flags": "FORM? date: the 21st of January",
+  "text": "On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+  "heard": "the front door."
+ },
+ {
+  "t0": 474.52,
+  "sim": 0.914,
+  "flags": "",
+  "text": "On 22 September 2025, Oracle named two new chief executives, and Ellison stayed on.",
+  "heard": "On the 22nd of September 2025, Oracle named two new chief executives, and Ellison stayed on."
+ },
+ {
+  "t0": 580.09,
+  "sim": 0.833,
+  "flags": "",
+  "text": "By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.",
+  "heard": "hasn't delivered yet.  By the 30th of November, 2026, the pile stood at $638 billion  from all its customers and not just OpenAI.  Oracle itself."
+ },
+ {
+  "t0": 711.34,
+  "sim": 0.0,
+  "flags": "FORM? date: the 30th of November",
+  "text": "By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres.",
+  "heard": "O's the rent."
+ },
+ {
+  "t0": 747.09,
+  "sim": 0.842,
+  "flags": "",
+  "text": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned.",
+  "heard": "the years ahead. And when Microsoft gave back a group of chips, Oracle says it resold them  at a higher price before they had even been returned. That was one group of chips."
+ },
+ {
+  "t0": 778.74,
+  "sim": 0.929,
+  "flags": "",
+  "text": "And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.",
+  "heard": "every quarter. And it took some contracts out because a US rule of  November 2026 restricts some advanced computing services for customers based  in certain places. It's financed"
+ },
+ {
+  "t0": 894.38,
+  "sim": 0.909,
+  "flags": "",
+  "text": "Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.",
+  "heard": "takes. Its next results, expected on the 11th of March, 2027, could show whether orders  are leaving because customers can't pay."
+ }
+]

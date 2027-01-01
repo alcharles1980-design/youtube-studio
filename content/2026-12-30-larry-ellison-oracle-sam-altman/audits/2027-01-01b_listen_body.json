@@ -1,0 +1,191 @@
+[
+ {
+  "t0": 634.68,
+  "sim": 0.0,
+  "flags": "NUMBER?",
+  "text": "At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.",
+  "heard": "now.  At  the  end  of  May  1991,  with  Ellison  as  chief  executive,  Oracle  owed  $0 .19  for  every  dollar  it  sold  in  a  year."
+ },
+ {
+  "t0": 803.13,
+  "sim": 0.0,
+  "flags": "NUMBER?",
+  "text": "In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.",
+  "heard": "In  September  2026,  about  36  of  every  hundred  of  his  Oracle  shares  were  pledged  as  security  for  his  personal  loans."
+ },
+ {
+  "t0": 918.38,
+  "sim": 0.897,
+  "flags": "UNCLEAR? Onscreen,",
+  "text": "Every figure here comes from a source named on screen, or is our own sum.",
+  "heard": "Every  figure  here  comes  from  a  source  named  Onscreen,  or  is  our  own  sum."
+ },
+ {
+  "t0": 298.19,
+  "sim": 0.914,
+  "flags": "UNCLEAR? markets",
+  "text": "In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.",
+  "heard": "In  1993,  Oracle  settled  with  the  SEC,  the  U .S.  markets  regulator,  without  admitting  any  wrongdoing."
+ },
+ {
+  "t0": 403.27,
+  "sim": 0.923,
+  "flags": "UNCLEAR? chat RUSHED END? \"machines.\" 0.40s",
+  "text": "That's the kind of software behind ChatGPT, and the race, he said, was \"fueling unlimited demand\" for Oracle's machines.",
+  "heard": "That's  the  kind  of  software  behind  chat  GPT,  and  the  race,  he  said,  was  fueling  unlimited  demand  for  Oracle's  machines."
+ },
+ {
+  "t0": 580.09,
+  "sim": 0.93,
+  "flags": "UNCLEAR? 2026,",
+  "text": "By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.",
+  "heard": "By  the  30th  of  November  2026,  the  pile  stood  at  $638  billion  from  all  its  customers  and  not  just  OpenAI."
+ },
+ {
+  "t0": 594.39,
+  "sim": 0.933,
+  "flags": "UNCLEAR? upfront.",
+  "text": "In 1991, Ellison had said \"you pay a price for growing too rapidly\", and this time Oracle is paying up front.",
+  "heard": "In  1991,  Ellison  had  said  you  pay  a  price  for  growing  too  rapidly,  and  this  time  Oracle  is  paying  upfront."
+ },
+ {
+  "t0": 778.74,
+  "sim": 0.943,
+  "flags": "UNCLEAR? rule",
+  "text": "And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.",
+  "heard": "And  it  took  some  contracts  out,  because  a  U .S.  rule  of  November  2026  restricts  some  advanced  computing  services  for  customers  based  in  certain  places."
+ },
+ {
+  "t0": 283.96,
+  "sim": 0.952,
+  "flags": "UNCLEAR? saved RUSHED END? \"company.\" 0.34s",
+  "text": "In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.",
+  "heard": "In  December  1991,  a  Japanese  steelmaker,  Nippon  Steel,  lent  it  money.  And  in  1992  came  the  new  version  of  its  database  that  Jacobs  says  saved  the  company."
+ },
+ {
+  "t0": 156.75,
+  "sim": 0.966,
+  "flags": "ENDS RISING? pitch +56%",
+  "text": "\"I never expected the company to grow beyond 50 people,\" Ellison told the graduates.",
+  "heard": "I  never  expected  the  company  to  grow  beyond  50  people,  Ellison  told  the  graduates.  Yet"
+ },
+ {
+  "t0": 71.78,
+  "sim": 0.98,
+  "flags": "RUSHED END? \"California.\" 0.48s",
+  "text": "\"So I decided to stop trying.\" He was 21 when he left college, packed everything he owned into his car and drove to California.",
+  "heard": "it.  So  I  decided  to  stop  trying.  He  was  21  when  he  left  college,  packed  everything  he  owned  into  his  car,  and  drove  to  California."
+ },
+ {
+  "t0": 111.88,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"useful.\" 0.38s ENDS RISING? pitch +12%",
+  "text": "The experts said that such a database could be built, but that it would never be fast enough to be useful.",
+  "heard": "The  experts  said  that  such  a  database  could  be  built,  but  that  it  would  never  be  fast  enough  to  be  useful."
+ },
+ {
+  "t0": 276.47,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +23%",
+  "text": "That year, Ellison gave Forbes his own verdict.",
+  "heard": "That  year,  Ellison  gave  Forbes  his  own  verdict."
+ },
+ {
+  "t0": 530.46,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +19%",
+  "text": "But back in 1997, he did say what keeps him working.",
+  "heard": "But  back  in  1997,  he  did  say  what  keeps  him  working."
+ },
+ {
+  "t0": 617.48,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +56%",
+  "text": "So Oracle turned to investors.",
+  "heard": "So  Oracle  turned  to  investors."
+ },
+ {
+  "t0": 376.29,
+  "sim": 1.0,
+  "flags": "UNCLEAR? year",
+  "text": "From about 1 billion dollars in the year to May 1991, they had grown to 37.8 billion by the year to May 2017.",
+  "heard": "From  about  $1  billion  in  the  year  to  May  1991,  they  had  grown  to  $37 .8  billion  by  the  year  to  May  2017,"
+ },
+ {
+  "t0": 468.35,
+  "sim": 1.0,
+  "flags": "UNCLEAR? round.",
+  "text": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round.",
+  "heard": "The  man  who  had  called  the  talk  of  the  cloud  gibberish  was  now  telling  investors  there  weren't  enough  computers  to  go  round."
+ },
+ {
+  "t0": 492.01,
+  "sim": 1.0,
+  "flags": "UNCLEAR? more",
+  "text": "The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.",
+  "heard": "The  next  day,  OpenAI  made  public  its  own  number  for  July's  agreement,  more  than  $300  billion."
+ },
+ {
+  "t0": 552.11,
+  "sim": 1.0,
+  "flags": "UNCLEAR? finance ENDS FLAT? pitch -1%",
+  "text": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "heard": "That  month,  Oracle's  finance  chief  Hilary  Maxson  said  OpenAI  is  counted  in  the  orders,  but  gave  no  figure."
+ },
+ {
+  "t0": 572.88,
+  "sim": 1.0,
+  "flags": "UNCLEAR? work",
+  "text": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.",
+  "heard": "Against  that  bill  stood  a  pile  of  signed  orders,  work  that  customers  have  agreed  to  buy,  and  Oracle  hasn't  delivered  yet."
+ },
+ {
+  "t0": 675.79,
+  "sim": 1.0,
+  "flags": "UNCLEAR? over",
+  "text": "It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.",
+  "heard": "It  can  do  that  while  the  building  takes  all  that  cash  because  a  building's  cost  is  counted  against  profit  bit  by  bit  over  the  years  it's  in  use."
+ },
+ {
+  "t0": 730.9,
+  "sim": 1.0,
+  "flags": "UNCLEAR? customers'",
+  "text": "Oracle itself says its leases and customers' contracts typically don't line up.",
+  "heard": "Oracle  itself  says  its  leases  and  customers'  contracts  typically  don't  line  up."
+ },
+ {
+  "t0": 835.12,
+  "sim": 1.0,
+  "flags": "UNCLEAR? talking",
+  "text": "Back in 2016, talking about his first big idea, Ellison gave those graduates a warning.",
+  "heard": "Back  in  2016,  talking  about  his  first  big  idea,  Ellison  gave  those  graduates  a  warning."
+ },
+ {
+  "t0": 863.42,
+  "sim": 1.0,
+  "flags": "UNCLEAR? back",
+  "text": "Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back.",
+  "heard": "Last  time,  sales  it  had  already  reported  came  back  out,  it  was  losing  money,  and  its  banks  were  pulling  back."
+ },
+ {
+  "t0": 141.26,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"though.\" 0.06s",
+  "text": "Being first didn't pay the bills, though.",
+  "heard": "Being  first  didn't  pay  the  bills,  though."
+ },
+ {
+  "t0": 651.77,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"leases.\" 0.20s",
+  "text": "Now it wouldn't cover it once, and that leaves out today's leases.",
+  "heard": "Now  it  wouldn't  cover  it  once,  and  that  leaves  out  today's  leases."
+ },
+ {
+  "t0": 658.48,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"computers.\" 0.40s",
+  "text": "It's the whole company's, and it was already well over half that size before OpenAI used its computers.",
+  "heard": "It's  the  whole  company's,  and  it  was  already  well  over  half  that  size  before  OpenAI  used  its  computers."
+ }
+]
