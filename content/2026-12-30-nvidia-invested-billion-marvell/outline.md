@@ -2,7 +2,9 @@
 
 **Corrected 31 Dec 2026, after script draft 9 was frozen, so that this page matches the script** (late fresh read: `audits/2026-12-31_outline_fresh_read.md`; answers: `audits/2026-12-31_outline_read_answers.md`; `handoff/16`): the unnamed customer's right came after Amazon's; no "test" is promised; "a fantastic investment for us" is placed; Google's sum is per year, not 14 times; the jury card shows no sum. Other parts still show the plan for draft 4: where they differ from `script.md`, the script is right.
 
-Built only from `claims.yaml` (c01-c286, and c309 to c311 added 31 Dec 2026); a row id stands beside every number. A line marked REQUEST has no row yet and may not be spoken or shown until it has one. Company, angle and both titles approved by Albert, 30 Dec 2026.
+**Added 1 Jan 2027 (script draft 10, Albert: "Yes add"):** one spoken sentence in chapter 6, beat 3b, on Nvidia's own chief executive (c319, c320, c322).
+
+Built only from `claims.yaml` (c01-c286, c309 to c311 added 31 Dec 2026, and c319 to c322 added 1 Jan 2027); a row id stands beside every number. A line marked REQUEST has no row yet and may not be spoken or shown until it has one. Company, angle and both titles approved by Albert, 30 Dec 2026.
 **Spoken figures** = amounts, percentages, multiples and counts (not dates or ages), at most three a chapter; a pair counts as one.
 **Card** = shown with its source and period while the voice says something else. **OURS** = our arithmetic (`kind: own`), said as "our sum".
 Lines in quotation marks marked "voice" are directions for the scriptwriter, not final wording.
@@ -143,11 +145,12 @@ Bridge out: "It did not start with data centres. It started at a kitchen table."
 
 ### Chapter 6. The second bet · CLIMAX, OUR SUM
 **The turn, in one line:** it starts as Murphy's own bet, made again; it ends with the viewer seeing that the competitor from the opening is on the other side of the table too, and would gain more of him if he wins.
-**How it must sound (revision 2):** cause and effect, not a calendar. At most three full dates in the voice: 1 November (the deal), 28 October and 20 November (the two ends of the fall). Everything else is a relation ("a week before Google's paper", "less than two weeks later", "four weeks before it paid Marvell"), with the exact date on the card. Order of beats: his bet -> the market's doubt -> his answer -> the discovery -> our sum. Only the discovery goes back in time.
+**How it must sound (revision 2):** cause and effect, not a calendar. At most three full dates in the voice: 1 November (the deal), 28 October and 20 November (the two ends of the fall); and, since 1 Jan 2027, 22 November in the sentence Albert approved (beat 3b). Everything else is a relation ("a week before Google's paper", "less than two weeks later", "four weeks before it paid Marvell"), with the exact date on the card. Order of beats: his bet -> the market's doubt -> his answer -> the discovery -> our sum. Only the discovery goes back in time.
 1. **HIS BET. Scene, 11 August 2026 (card).** Dinner with Michael Hurlston of Lumentum, a laser maker (c210); the filing says they discussed a possible combination, no more. On 1 November they agree: 4.5 Marvell shares for each Lumentum share (c194, c48).
 2. **Then and now (the history parallel, card only).** Owners of the other side, share of the joined company: Cavium, 2017, about 25 percent (c262); Lumentum, 2026, **about a third** (c200, the only one spoken). Same measure, both as expected when announced or filed. c145's 85 percent is a different measure: never beside these.
    Card: 115 billion dollars at 28 October prices (c195) and 52.0 billion at 20 November prices (c196), each with its date and its own name (enterprise value; consideration). Neither is spoken.
 3. **THE DOUBT.** From 28 October, the last trading day before talk of the deal began (c35 note), to 20 November the share price fell by **about half** (c198, OURS; cards 251.65 and 122.28 dollars, c35, c197). Say the start day in the same sentence, or the ear starts the clock at the deal. The filing's price table gives no cause, and the analyst says the market was down too (c203: both halves). By 15 December it had won some back (c199, card).
+   **3b. The same weeks at Nvidia (added 1 Jan 2027, Albert's approved words, voice):** "In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026." (c319, c320, c322; he resigned on 11 November, c321). It comes after the price of Lumentum, so it does not read as the cause of the fall. No cause, no reason and no link to Marvell's price is said or drawn: nothing we hold shows one. Picture: documents, dates or a place; no face, no empty chair, no jacket.
 4. **HIS ANSWER. Scene, both men on a UBS stage** (2 December 2026, card). The analyst: "The market reacted fairly negatively to the deal." (c203). Murphy: "I don't think there's any sense in waiting." (c204). Stake said plainly: he is doing again what he did in 2017. REQUEST: his own "similar playbook" words from the same transcript would let him say it. Leave Hurlston's "in line with the market" (c259) out: the transcript does not settle whose shares he means.
 5. **THE DISCOVERY (the turn; one short sentence first, then the facts).** Voice: "One investor is on both sides of this deal." Four weeks before it paid Marvell (2 March, card), Nvidia had put the same 2 billion dollars into Lumentum (c37, c38), which is on the same list of competitors (c23). There a purchase promise did come with it, and a stated use for the money (c39, c260; Lumentum only). Murphy knew, and says so on that same stage: "there's mutual investment, right? They put into us and to them." (c51).
 6. **Both sides of the vote.** Nvidia may vote its stakes at both meetings (c42, c283; the day, c52, is kept for the ending). Card: about 2.4 percent at Marvell and 3.1 percent at Lumentum (c45, c47, OURS). Voice: small. Say it does not control either; never suggest a plan. How it will vote is not in our papers.
@@ -261,7 +264,7 @@ Order matters: Huang's answer, our reading, then Murphy. The story closes on Mur
 | Ending | 190 | 15:37-16:50 |
 | Total | 2,610 | 16:50 |
 
-Draft 3 ran to 2,846 words. If draft 4 needs room for Murphy's ending, cut dates and attributions in chapter 6 first.
+Draft 10 (1 Jan 2027) runs to 2,866 spoken words, 17 more than draft 9 (2,849), all in chapter 6. Draft 3 ran to 2,846 words. If draft 4 needs room for Murphy's ending, cut dates and attributions in chapter 6 first.
 
 ## What draft 4 is checked against (the scriptwriter ticks these before handing off)
 - [ ] No line says or suggests that Nvidia, or "neither company", gave no reason. "No reason" is about the announcement only.

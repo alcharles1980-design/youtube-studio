@@ -4825,10 +4825,12 @@ claims:
   saved: research/sources/cfa-institute-price-multiples-excerpt.txt
   note: "OUR PLAIN WORDS for the analyst's \"multiple\" (c258). He does not say which multiple he means."
 - id: c319
-  fact: "STATUS ONLY, not in the script: NVIDIA announced on 12 November 2026 that Jensen Huang had resigned as President, Chief Executive Officer and director."
-  says: []
+  fact: "NVIDIA announced on 12 November 2026 that Jensen Huang had resigned as President, Chief Executive Officer and director."
+  says:
+  - Nvidia's own chief executive resigned
   used_in:
   - outline
+  - script
   as_of: '2026-11-12'
   source: "NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 11 Nov 2026, filed 12 Nov 2026, accession 0001045810-26-000082 (Items 5.02 and 9.01), Exhibit 99.1, \"NVIDIA Announces CEO Transition\""
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm
@@ -4837,12 +4839,14 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2026-11-12-ceo-transition.htm
   sensitive: true
-  note: "Saved copy taken from video 2's sources (row c144 there); the same words read on NVIDIA's newsroom 1 Jan 2027. The release gives no reason: say none. From then until c320 Colette Kress was interim chief executive. Never call him chief executive for a date between the two."
+  note: "Saved copy taken from video 2's sources (row c144 there); the same words read on NVIDIA's newsroom 1 Jan 2027. The board accepted the resignation on 11 Nov 2026 (8-K cover; c321). The release gives no reason; NVIDIA's 8-K of 9 Dec 2026 does (c321). The film says none: if it is ever mentioned, use the filing's words and say who filed them. Nothing we hold shows that it moved Marvell's price: never say or draw it as a cause of the fall (c198). From then until c320 Colette Kress was interim chief executive. Never call him chief executive for a date between the two."
 - id: c320
-  fact: "STATUS ONLY, not in the script: NVIDIA announced on 23 November 2026 that Jensen Huang was reinstated as President, Chief Executive Officer and director."
-  says: []
+  fact: "NVIDIA announced on 23 November 2026 that Jensen Huang was reinstated as President, Chief Executive Officer and director."
+  says:
+  - he was reinstated on 22 November 2026
   used_in:
   - outline
+  - script
   as_of: '2026-11-23'
   source: "NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 22 Nov 2026, filed 23 Nov 2026, accession 0001045810-26-000090 (Items 5.02 and 9.01), Exhibit 99.1, \"NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director\""
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm
@@ -4851,4 +4855,33 @@ claims:
   retrieved: '2026-12-14'
   saved: research/sources/nvidia-8k-2026-11-23-reinstatement.htm
   sensitive: true
-  note: "Supports the present tense of \"who runs Nvidia\" (hook). The 10-Q of 9 Dec 2026 dates the board's act 22 Nov 2026. Check EDGAR again before upload; the 8-K filed 9 Dec 2026 (Item 5.02, accession 0001045810-26-000100) was not opened."
+  note: "Supports the present tense of \"who runs Nvidia\" (hook). The release is dated 23 Nov 2026; the board acted on 22 Nov 2026, the date the voice gives (8-K cover, c322; 10-Q of 9 Dec 2026). The 8-K filed 9 Dec 2026 (c321) has now been opened and saved: Item 5.02, pay changes; it calls him President and Chief Executive Officer after his reinstatement. Check EDGAR again before upload."
+- id: c321
+  fact: "STATUS ONLY, not in the script: NVIDIA's later filing dates Jensen Huang's resignation 11 November 2026 and gives its reason."
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-11'
+  source: "NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 7 Dec 2026, filed 9 Dec 2026, accession 0001045810-26-000100 (Item 5.02)"
+  url: https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/0ad2360f-2210-48b0-be27-c38b3268abbf.pdf
+  kind: primary
+  quote: "resigned on November 11, 2026 due to his violations of the Company’s Code of Conduct and Conflict of Interest Policy"
+  retrieved: '2027-01-01'
+  saved: research/sources/nvidia-8k-2026-12-09-compensation.txt
+  sensitive: true
+  note: "Holds the date inside \"those same weeks\" (28 Oct to 20 Nov 2026). The reason is NVIDIA's own statement and is NOT told in the film (Albert approved the line without it). Never word it otherwise, never link it to Marvell or Lumentum: the 10-Q of the same day names neither."
+- id: c322
+  fact: "NVIDIA's board reinstated Jensen Huang on 22 November 2026; the release followed on 23 November (c320)."
+  says:
+  - he was reinstated on 22 November 2026
+  used_in:
+  - script
+  as_of: '2026-11-22'
+  source: "NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 22 Nov 2026, filed 23 Nov 2026, accession 0001045810-26-000090 (Items 5.02 and 9.01), cover page"
+  url: https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/d56080ad-0d8b-401a-b284-e3308341659a.pdf
+  kind: primary
+  quote: "On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately."
+  retrieved: '2027-01-01'
+  saved: research/sources/nvidia-8k-2026-11-23-cover-and-exhibit.txt
+  sensitive: true
+  note: "The date row for the spoken 22 November; same filing as c320."

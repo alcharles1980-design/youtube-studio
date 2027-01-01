@@ -1,5 +1,8 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 10 (1 Jan 2027): draft 9 plus one sentence in chapter 6, approved by Albert word for word ("Yes add", 1 Jan 2027, memory/DECISIONS.md). No other spoken word changed. The paragraph's picture note gains two dated filings and their source.
+- "In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026." (c319, c320, c322) <- (research/sources/nvidia-8k-2026-11-23-cover-and-exhibit.txt): "On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately."
+
 Draft 9, note of 31 Dec 2026 (no new draft: no spoken word, card text or heading changed; `drafts/script_draft9.md` stays the text round 6 read). Two non-spoken places in `script.md` follow the corrected ledger row c111:
 - Line 21, picture note: "we hold no court record" is replaced; the court's own judgment on the verdict is saved with c111. The card still shows no sum.
 - Line 104, Sources: c111 now names the court's judgment on the jury verdict (14 Jan 2013) and its quote, not the 2016 joint release. The final judgment (c315) is not cited: the script does not speak of it.
