@@ -775,6 +775,14 @@
   "tone": "warm",
   "setting": "half deflated red balloon"
  },
+ "mv_p20_32": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "closed wallet on a desk"
+ },
  "mv_p21_01": {
   "framing": "wide",
   "place": "outside",

@@ -187,119 +187,93 @@ scenes:
   pics:
   - f: "Murphy later said"
     'on': "later said"
-    id: mv_p20_30
+    id: "mv_p20_30"
     t: "Later, his verdict on both deals"
-    k: key phrase
-    at: TR
+    k: "key phrase"
+    at: "TR"
     sh: m i g p w
     set: "two silver cups on a shelf"
     s: "two identical silver trophy cups side by side on a dark wooden shelf, warm spotlight, blank bases."
-    rows: [c288]
+    rows: ["c288"]
   - f: "\"both worked"
-    id: mv_p20_01
-    'on': homerun
-    t: '"both worked out as homerun combinations for us"'
-    k: quote
-    at: R
+    id: "mv_p20_01"
+    'on': "homerun"
+    t: "\"both worked out as homerun combinations for us\""
+    k: "quote"
+    at: "R"
     sh: c o g p w
-    set: baseball bat meeting a ball
-    s: extreme close view of a plain wooden baseball bat hitting a white baseball at the moment of contact on the left, dust flying, warm stadium floodlights out of focus filling the right half, no person.
-    rows: [c288]
-    q: {who: Matt Murphy, when: 2 December 2026, where: 'UBS conference, on Cavium and Inphi'}
+    set: "baseball bat meeting a ball"
+    s: "extreme close view of a plain wooden baseball bat hitting a white baseball at the moment of contact on the left, dust flying, warm stadium floodlights out of focus filling the right half, no person."
+    rows: ["c288"]
+    q: {"who": "Matt Murphy", "when": "2 December 2026", "where": "UBS conference, on Cavium and Inphi"}
 - p: 20
   id: c3g
   headline: Five losing years
   src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
   - f: "The accounts"
-    id: mv_p20_03
+    id: "mv_p20_03"
     'on': "slower story"
     t: "A slower story: we added it up"
-    k: key phrase
-    at: TR
+    k: "key phrase"
+    at: "TR"
     sh: m i g d w
     set: "stacks of reports and adding machine"
     s: "a wooden desk with five thick stacks of bound paper reports side by side and an old mechanical adding machine with a long curl of blank paper tape, warm desk lamp."
-    rows: [c163]
+    rows: ["c163"]
 - p: 20
   id: c3gb
   headline: We added up the losses
   src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
-  - f: It made a net loss
-    id: mv_p20_04
-    'on': five years
-    t: 'Losses, year by year'
-    k: sum
-    at: LB
+  - f: "It made a net loss"
+    id: "mv_p20_04"
+    'on': "five years"
+    t: "Losses, year by year"
+    k: "sum"
+    at: "LB"
     sh: w i g p c
-    set: dark work floor at night
-    s: a large mostly dark open office at night with a few desk lamps and city lights outside
-    rows: [c158, c159, c160, c161, c162]
-    g:
-      title: NET PROFIT OR LOSS
-      bars:
-      - {label: Year to Jan 2021, value: -277300000, shown: -$277.3m, claim: c158, 'on': net loss, colour: orange}
-      - {label: Jan 2022, value: -421000000, shown: -$421.0m, claim: c159, 'on': five years, colour: orange}
-      - {label: Jan 2023, value: -163500000, shown: -$163.5m, claim: c160, 'on': from the year, colour: orange}
-      - {label: Feb 2024, value: -933400000, shown: -$933.4m, claim: c161, 'on': through, colour: orange}
-      - {label: Feb 2025, value: -885000000, shown: -$885.0m, claim: c162, 'on': February 2025, colour: orange}
-  - f: 2.68 billion
-    id: mv_p20_05
-    'on': 2.68 billion
-    t: About $2.68bn of losses, our sum
-    k: figure
-    at: TR
+    set: "dark work floor at night"
+    s: "a large mostly dark open office at night with a few desk lamps and city lights outside"
+    rows: ["c158", "c159", "c160", "c161", "c162"]
+    g: {"title": "NET PROFIT OR LOSS", "bars": [{"label": "Year to Jan 2021", "value": -277300000, "shown": "-$277.3m", "claim": "c158", "on": "net loss", "colour": "orange"}, {"label": "Jan 2022", "value": -421000000, "shown": "-$421.0m", "claim": "c159", "on": "five years", "colour": "orange"}, {"label": "Jan 2023", "value": -163500000, "shown": "-$163.5m", "claim": "c160", "on": "from the year", "colour": "orange"}, {"label": "Feb 2024", "value": -933400000, "shown": "-$933.4m", "claim": "c161", "on": "through", "colour": "orange"}, {"label": "Feb 2025", "value": -885000000, "shown": "-$885.0m", "claim": "c162", "on": "February 2025", "colour": "orange"}]}
+  - f: "2.68 billion"
+    id: "mv_p20_05"
+    'on': "2.68 billion"
+    t: "About $2.68bn of losses, our sum"
+    k: "figure"
+    at: "TR"
     sh: m i g p c
-    set: coins draining through a funnel
-    s: gold coins pouring through a brass funnel into a dark bowl, side light
-    rows: [c163, c256]
-    g: {design: number, id: c256, label: net losses over five years (our sum), places: 2, about: true}
+    set: "coins draining through a funnel"
+    s: "gold coins pouring through a brass funnel into a dark bowl, side light"
+    rows: ["c163", "c256"]
+    g: {"design": "number", "id": "c256", "label": "net losses over five years (our sum)", "places": 2, "about": true}
 - p: 20
   id: c3h
   headline: Writing down bought companies
   src: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
   pics:
-  - f: last two of
-    id: mv_p20_06
-    'on': writing down
-    t: The write-down beat the net loss
-    k: sum
-    at: LB
+  - f: "last two of"
+    id: "mv_p20_06"
+    'on': "writing down"
+    t: "The write-down beat the net loss"
+    k: "sum"
+    at: "LB"
     sh: c i g p w
-    set: half deflated red balloon
-    s: one big red party balloon half deflated and wrinkled lying on a dark wooden table, cool side light, close
-    rows:
-    - c246
-    - c161
-    - c162
-    g:
-      title: YEARS TO FEBRUARY
-      bars:
-      - label: Charge, 2024
-        value: 1097900000
-        shown: $1,097.9m
-        claim: c246
-        'on': "writing down"
-        colour: yellow
-      - label: Net loss, 2024
-        value: 933400000
-        shown: $933.4m
-        claim: c161
-        'on': "the value"
-        colour: orange
-      - label: Charge, 2025
-        value: 1052600000
-        shown: $1,052.6m
-        claim: c246
-        'on': "what it"
-        colour: yellow
-      - label: Net loss, 2025
-        value: 885000000
-        shown: $885.0m
-        claim: c162
-        'on': "bought"
-        colour: orange
+    set: "half deflated red balloon"
+    s: "one big red party balloon half deflated and wrinkled lying on a dark wooden table, cool side light, close"
+    rows: ["c246", "c161", "c162"]
+    g: {"title": "YEARS TO FEBRUARY", "bars": [{"label": "Charge, 2024", "value": 1097900000, "shown": "$1,097.9m", "claim": "c246", "on": "writing down", "colour": "yellow"}, {"label": "Net loss, 2024", "value": 933400000, "shown": "$933.4m", "claim": "c161", "on": "the value", "colour": "orange"}, {"label": "Charge, 2025", "value": 1052600000, "shown": "$1,052.6m", "claim": "c246", "on": "what it", "colour": "yellow"}, {"label": "Net loss, 2025", "value": 885000000, "shown": "$885.0m", "claim": "c162", "on": "bought", "colour": "orange"}]}
+  - f: "That's a"
+    id: "mv_p20_32"
+    'on': "cash"
+    t: "A paper charge: no cash went out"
+    k: "key phrase"
+    at: "TR"
+    sh: c i g p w
+    set: "closed wallet on a desk"
+    s: "a closed brown leather wallet with its strap fastened lying untouched on a dark green desk blotter, soft window light, close."
+    rows: ["c246", "c161", "c162"]
 - p: 21
   id: c3i
   headline: Sales up, then a profit

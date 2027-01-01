@@ -2514,14 +2514,14 @@ scenes:
   pictures:
   - file: visuals/backgrounds/mv_p20_06.jpg
     from_words: last two of
-    words: last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a charge on paper, with no cash going out.
-    seconds: 11.11
+    words: last two of those years, writing down the value of what it had bought cost more than the whole loss.
+    seconds: 7.41
     text:
       type: sum
       words: The write-down beat the net loss
       arrives_on: writing down
       place: lower band, full width
-      at_about_s: 360.56
+      at_about_s: 360.53
       number_style: B
     layout: chart
     rows:
@@ -2561,6 +2561,28 @@ scenes:
       place: inside
       angle: ground
       kind: chart
+      tone: warm
+  - file: visuals/backgrounds/mv_p20_32.jpg
+    from_words: That's a
+    words: That's a charge on paper, with no cash going out.
+    seconds: 3.7
+    text:
+      type: key phrase
+      words: 'A paper charge: no cash went out'
+      arrives_on: cash
+      place: top right
+      at_about_s: 368.7
+    layout: photo
+    rows:
+    - c246
+    - c161
+    - c162
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
       tone: warm
   source_line: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
 - paragraph: 21

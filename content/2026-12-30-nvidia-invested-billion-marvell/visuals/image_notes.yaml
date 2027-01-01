@@ -605,6 +605,12 @@ images:
     w: 1920
     h: 1088
     setting: half deflated red balloon
+  mv_p20_32:
+    p: 20
+    note: a closed brown leather wallet with its strap fastened lying untouched on a dark green desk blotter, soft window light, close..
+    w: 1920
+    h: 1088
+    setting: closed wallet on a desk
   mv_p21_01:
     p: 21
     note: an aerial view of a chip campus with new buildings rising and tall cranes, bright morning.
