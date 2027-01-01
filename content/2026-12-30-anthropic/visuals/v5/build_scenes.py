@@ -440,6 +440,7 @@ for j, i in enumerate(use):
         side = 'left' if 'right' in pic['text']['place'] or 'left' not in pic['text']['place'] else 'right'
         shot['split'], shot['cw'] = side, 960
     if same_quote(i - 1, i): shot['tr'] = 'wipe'      # the card stays while the picture behind it changes, soft-edged (a plain dissolve under the dark wash read as no change)
+    shot['tr'] = GRAPH.get('cut_in', {}).get(stem, shot['tr'])      # a hard cut where a soft edge is too gradual to be seen as a change
     add = [shot]
     rf = GRAPH.get('reframe', {}).get(key)      # a second framing of the same picture on a word, soft-edged (no picture is added)
     if rf:

@@ -17,6 +17,7 @@ screens:
   an_p02_21: [{kind: word, box: [430, 44, 1060, 440], bg: transparent, t: ANTHROPIC, size: 190}]
   an_p03_11: [{kind: word, box: [180, 560, 760, 150], bg: transparent, t: ANTHROPIC, size: 110, col: '#14532d'}]
   an_p03_13: [{kind: word, box: [282, 304, 1370, 636], bg: transparent, t: DARIO AMODEI, size: 190, col: '#241a06'}]
+  an_p03_14: [{kind: word, box: [110, 110, 1120, 400], bg: transparent, t: ANTHROPIC, size: 180}]
 no_tag: [h00.0]
 layout:
   an_p00_13: {blur: 3}
@@ -30,6 +31,7 @@ layout:
 hold_tag: []
 # a number card comes with its picture, so it is read for the picture's whole 2.5 s (P27)
 with_picture: [h00.1, h00b.2, h06.1, h06.2, h03.1, h03b.0, h04.1, h04.2]
+cut_in: {an_p04_07: cut}
 source_all: [h06c]      # the quotation's source line stands under both of its pictures
 hook_test_tail_s: 0.75
 at_once: [h05.1, h00b.1]      # the three bars are up with their picture: no bare baseline

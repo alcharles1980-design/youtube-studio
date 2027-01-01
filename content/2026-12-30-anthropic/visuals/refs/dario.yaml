@@ -1,4 +1,5 @@
 name: Dario Amodei
+name: Dario Amodei
 seen:
 - url: https://en.wikipedia.org/wiki/Dario_Amodei
   caption: Amodei in 2023
@@ -9,22 +10,23 @@ seen:
   photo_date: '2026-07-01'
   looked: '2027-01-01'
 features:
-  hair: very dark brown, almost black, short tight curls, full on top, close at the sides, no long ringlets
+  hair: very dark brown, almost black, shorter flatter curls, close at the sides, no ringlets
   hairline: high open forehead with a few curls over it
-  face: oval to round, slim rather than heavy in 2026, light even skin, no red cheeks
+  face: broader and rounder, fuller cheeks, soft jaw, light even skin, no red cheeks
   glasses: thin-to-medium black frame, softly rounded lenses, not rectangular
   facial_hair: clean-shaven with a light shadow
-  age: early forties
+  age: forty-three, clearly in middle age
   brows: straight and dark
   eyes: dark
   nose: medium, straight, slightly rounded tip
   mouth: medium lips
   ears: ''
   build: slim to medium
-description: A man in his early forties with very dark brown, almost black hair in short tight curls, full on top and close at the sides, no long ringlets,
-  a few curls over a high open forehead, an oval to round face, slim rather than heavy, clean-shaven with a light shadow, straight dark brows, dark eyes,
-  glasses with a thin to medium black frame and softly rounded lenses, not rectangular, a medium straight nose with a slightly rounded tip, medium lips,
-  light even skin, no red cheeks, a slim to medium build, a dark navy suit jacket and a white shirt with no tie.
+description: A man of forty-three, clearly in middle age, with very dark brown, almost black hair in short tight curls, shorter and flatter curls, close
+  at the sides, no long ringlets, a few curls over a wide high forehead, a broader, rounder face with fuller cheeks and a soft jaw, clean-shaven with a
+  light shadow, fine lines at the eyes and across the forehead, slight shadows under the eyes, a small relaxed closed-mouth smile, straight dark brows,
+  dark eyes, glasses with a thin to medium black frame and softly rounded lenses, not rectangular, a medium straight nose with a slightly rounded tip, medium
+  lips, light even skin, no red cheeks, a slim to medium build, a dark navy suit jacket and a white shirt with no tie.
 looks:
   an_p03_04:
     round: 1
@@ -36,4 +38,17 @@ looks:
       facial_hair: unseen
       age: unseen
     sha256: cab3851e098c94772ec1c9459e740083820e24f721ab61080d4d2a85b9f4f963
+    result: REPAINT
+  dario_c3:
+    round: 2
+    features:
+      hair: match
+      glasses: match
+      brows: match
+      facial_hair: match
+      build: match
+      face: near
+      age: miss
+      hairline: unseen
+    sha256: a3753d99e3ec8c7d3fe59ce4333bfbef7ba3fb102331bbbfc3c838fed534377b
     result: REPAINT

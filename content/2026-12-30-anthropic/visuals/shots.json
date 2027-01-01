@@ -111,19 +111,19 @@
   "tone": "cool",
   "setting": "open bank vault door"
  },
- "an_p03_04": {
+ "an_p03_14": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
-  "tone": "warm",
-  "setting": "portrait in the data centre aisle"
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "chief from behind before a wall screen"
  },
  "an_p03_11": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
   "setting": "fountain pen on a certificate"
  },
