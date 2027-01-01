@@ -34,6 +34,20 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Cold review (`pipeline/qa/cold_review_prompt.md`) by a fresh agent: aim for **85+ with facts PASS in round 1**.
       After every rewrite run `fact_diff.py`: only the intended changes.
 
+## The opening: faults to avoid before the first film (31 Dec 2026, PILOT_LESSONS 234)
+Anthropic's opening took seven films; each fault below was found by a review or by Albert. Draw without them, then look at every frame for them.
+1. Anything that looks unfinished: an empty box, a "?", a blank coin or plate (P25).
+2. A picture that does not show the thing the words name (P29), or one picture or setting used twice (P28).
+3. A flat cartoon drawing in a realistic film.
+4. A seal, badge or object cut off in a straight line.
+5. Empty ground: a moment between two screens with no words or no picture.
+6. A headline repeated in the tag below it, or a headline that runs ahead of the voice.
+7. A quotation split over two cards, out of spoken order, missing one of its marks, or with a cut inside it.
+8. More than one message on a screen, or one fact worded two ways on two screens.
+9. A bar or figure without its unit or currency, or two forms side by side ("A TRILLION" beside "$800BN").
+10. A list or small print that is complete for less than its reading time.
+11. No pause after the last word: the last card must stay up after it is spoken.
+
 ## Lines and pictures (gates 5-7b): find picture problems on the page, not in the render
 - [ ] `prep_lines.py`, then `say.py --check`: every year, number and name reads right. A new name gets a one-line voice
       test first.

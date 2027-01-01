@@ -21,3 +21,4 @@ trendspy pipeline/research/prevideo.py imported inside trends_group(), which cat
 trendspy pipeline/research/ytr.py imported inside its trends command, which no test calls (30 Dec 2026)
 trendspy .claude/skills/yt-video-research/scripts/prevideo.py the skill's copy of pipeline/research/prevideo.py, same reason (30 Dec 2026)
 trendspy .claude/skills/yt-video-research/scripts/ytr.py the skill's copy of pipeline/research/ytr.py, same reason (30 Dec 2026)
+model2vec scripts/kb.py imported inside model(), which catches its absence and searches by words only; tests/test_kb.py puts a stand-in that is missing on purpose (31 Dec 2026)

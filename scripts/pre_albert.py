@@ -139,6 +139,13 @@ def judged(folder, mode):
     return [f'- input {k}: {v}' for k, v in sorted(files.items())] + [f'- stamp {l}: {x}' for l, x in stamps]
 
 
+def accepted(folder, key):
+    """The voice check's own PASS line when Albert's recorded yes accepts this review as it stands, else ''. One function reads his yes, here too (P140: this page asked for a round he had closed)."""
+    import contract_check
+    out = []; contract_check.check_cold_viewer(pathlib.Path(folder).resolve(), lambda l, m: out.append((l, m)), 'voice')
+    return next((m for l, m in out if l == 'PASS' and m.startswith(key.upper() + ':') and 'Albert accepted' in m), '')
+
+
 def save_record(folder, video, mode, text, passed, read=()):
     """audits/<date>_pre_albert_<opening|render>.md: the full output, the file's sha256, where it is stored, the contact sheet. A 'PASS' in status.md points here."""
     from clock import today, stamp
@@ -211,6 +218,7 @@ def main():
         r = versions.review_status(folder, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': bad.append(f'{label}: no {what} in audits/')
         elif r['state'] == 'unstamped': bad.append(f'{label}: {nm} has no "Script sha:" line: which script it read is not recorded (stamp at launch: versions.py stamp)')
+        elif (r['state'] == 'stale' or r['verdict'] is not True) and accepted(folder, key): notes.append(accepted(folder, key))      # P140
         elif r['state'] == 'stale': bad.append(f"{label}: {nm} read script {r['stamp']}, not the current {r['now']}: the final draft has no {what}")
         elif r['verdict'] is not True: bad.append(f"{label}: {nm} is not a pass ({r['verdict_note']})")
         if r['state'] in ('current', 'current-spoken', 'current-accepted'):

@@ -13,6 +13,7 @@ def ok(c, m):
     if not c: bad.append(m)
 
 WORDS = 'TEST ONLY not Albert: accept it'
+PRE = []
 BOX = 'Fresh agent with `pipeline/qa/cold_review_prompt.md`: at most 7 rounds, then Albert decides'
 MARK = {'yes': '', 'no': ', no', 'not-yet': ', not yet'}
 
@@ -50,6 +51,8 @@ def case(cold=5, viewer=5, word='yes', day=31, changed=False, fact='PASS', score
         out = []
         cc.check_cold_viewer(v, lambda l, m: out.append((l, m)), 'voice')
         cc.check_reviewed(v, lambda l, m: out.append((l, m)), 'voice')
+        import pre_albert      # the send-check reads his yes through the same function (P140)
+        for k in ('scorecard', 'value_review'): PRE.append((k, ('PASS' in [l for l, m in out if m.startswith(k.upper()) and 'Albert accepted' in m]) == bool(pre_albert.accepted(v, k)), bool(pre_albert.accepted(v, k))))
         return {k: [(l, m) for l, m in out if m.startswith(k)] for k in ('SCORECARD', 'VALUE_REVIEW', 'REVIEWED-VERSION')}
     finally:
         engine.ROOT, approve.LEDGER = keep; shutil.rmtree(tmp, ignore_errors=True)
@@ -212,5 +215,6 @@ def borrowed_no(v):      # the "No" on this box was recorded for the pictures bo
 case(cold=7, viewer=7, word=None, after=borrowed_no)
 ok(seen['d']['allowed'] == {'cold': 8, 'viewer': 8}, f'a "no" does not borrow higher counts: {seen["d"]["allowed"]}')
 
+ok(all(same for _, same, _ in PRE) and {True, False} <= {yes for _, _, yes in PRE}, f'the send-check and the voice check must agree in every case: {[p for p in PRE if not p[1]]}')
 if bad: print('accept-early test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('accept-early test: all good')

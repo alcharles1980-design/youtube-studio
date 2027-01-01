@@ -75,6 +75,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (24 Dec 2026 ET: the box above needs no new yes of his: R13 -> joined passages are the standard (RULES))
 - [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
 - [ ] `python pipeline/render/engine/render_video.py content/<folder> WORK --opening` made `WORK/opening-test.mp4`
+- [ ] **render-engineer** PILOT_LESSONS 234 -> frames looked at against the fault list in `channel/FIRST_CUT.md` and repaired, before the review below (opening_check)
 - [ ] Fresh opening review (`python3 scripts/review.py launch opening content/<folder>`, then `review.py save opening content/<folder>`): REAL findings fixed
 - [ ] `python3 scripts/pre_albert.py content/<folder> --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
@@ -99,10 +100,13 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
   (Dated line, 15 Dec 2026 ET: "25+ in the first 45 s" is a rate, 25 a minute over the opening, as `pace_check.py --opening` measures it.)
 - [ ] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight)
+- [ ] **art-director** Every painted portrait made from and compared with captioned photos, or no face: docs/PORTRAITS.md; nobody's approval is asked (portraits)
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `stills_prep.py`) of every scene and each chapter break; P20, P21 -> clean cuts (contract_check)
 - [ ] Captions, cards, chart labels and sources match the script sentence by sentence (rule R12); on-screen words still match after every script edit
+- [ ] **art-director** PILOT_LESSONS 236 -> `python3 pipeline/qa/legibility.py content/<folder> --plan`: crowded screens thinned before the audit below (legibility)
+- [ ] **source-researcher** PILOT_LESSONS 233 -> all screens planned, ONE audit of all of them saved in audits/, faults fixed; only then the first fact review of the screens (precheck)
 - [ ] `python3 pipeline/qa/contract_check.py content/<folder>` (on trial): 0 FAIL before the pictures review (one picture entry per paragraph; no step that is never shown; every number drawn is in the script or the ledger; a quote card's words are the source's; the TIMINGS line only warns until the voice exists)
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
   (PILOT_LESSONS 74 -> a render made while his rounds decision is open is written as that fact; the ask stays open (no check))
