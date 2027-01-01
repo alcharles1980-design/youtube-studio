@@ -1,0 +1,30 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.844,
+  "flags": "",
+  "text": "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude.",
+  "heard": "In the three months to September 2026, Anthropic sold $17 billion worth of its AI software, called Clod.  You type in a"
+ },
+ {
+  "t0": 23.84,
+  "sim": 0.846,
+  "flags": "",
+  "text": "So when money goes into Anthropic, who ends up with it?",
+  "heard": "So when money goes into Anthropic, who ends up with it?  By the end, you'll..."
+ },
+ {
+  "t0": 36.31,
+  "sim": 0.645,
+  "flags": "FORM? name: Anthropic",
+  "text": "In November 2026, Anthropic sold about 1.1 billion shares.",
+  "heard": "customers did. In November 2026, Anthropix sold about 1.1 billion shares, with a private  sale of $1 billion."
+ },
+ {
+  "t0": 54.05,
+  "sim": 1.0,
+  "flags": "",
+  "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
+  "heard": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers."
+ }
+]

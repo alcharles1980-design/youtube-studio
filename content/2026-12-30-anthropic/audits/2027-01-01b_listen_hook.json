@@ -1,0 +1,23 @@
+[
+ {
+  "t0": 61.7,
+  "sim": 0.905,
+  "flags": "UNCLEAR? Amode, Dworkesh ENDS RISING? pitch +33%",
+  "text": "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year.",
+  "heard": "Back  in  February  2026,  Amode  told  the  Dworkesh  podcast  why  he  wouldn't  order  a  trillion  dollars  of  computers  a  year."
+ },
+ {
+  "t0": 69.6,
+  "sim": 1.0,
+  "flags": "UNCLEAR? earth,",
+  "text": "If sales came to only 800 billion, \"there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+  "heard": "If  sales  came  to  only  $800  billion,  there's  no  force  on  earth,  there's  no  hedge  on  earth  that  could  stop  me  from  going  bankrupt  if  I  buy  that  much  compute."
+ },
+ {
+  "t0": 54.05,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"computers.\" 0.38s",
+  "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
+  "heard": "But  Anthropic  has  promised  to  spend  far  more  in  the  years  ahead,  about  $900  billion,  nearly  all  on  computers."
+ }
+]
