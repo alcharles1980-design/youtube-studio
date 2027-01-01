@@ -1,0 +1,62 @@
+[
+{
+"p": 0,
+"s": 0,
+"sec": "Hook",
+"vis": "Full-frame scene: bare Texas ground at first light, the steel frame of a huge data centre going up; headline MORE THAN $300 BILLION; card A PARTNERSHIP BETWEEN TWO COMPANIES, OVER FIVE YEARS; tag OPENAI'S OWN STATEMENT, 23 SEPTEMBER 2025. Then two bars to scale: THE PARTNERSHIP, SPREAD EVENLY: $60B A YEAR (OUR SUM: 300 / 5; AN AVERAGE, NOT A SCHEDULE; TERMS NOT PUBLIC) and EVERYTHING ORACLE SOLD, YEAR TO 31 MAY 2026: $67.4B. Source: OpenAI, 23 Sep 2025; NCSC, 14 Mar 2023; Oracle 10-K, 22 Jun 2026; our sum.",
+"text": "In September 2025, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years.",
+"say": "In September twenty twenty-five, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than three hundred billion dollars over five years.",
+"t0": 0.0,
+"dur": 11.265,
+"take": "000_03",
+"passage": 0
+},
+{
+"p": 0,
+"s": 1,
+"sec": "Hook",
+"vis": "Full-frame scene: bare Texas ground at first light, the steel frame of a huge data centre going up; headline MORE THAN $300 BILLION; card A PARTNERSHIP BETWEEN TWO COMPANIES, OVER FIVE YEARS; tag OPENAI'S OWN STATEMENT, 23 SEPTEMBER 2025. Then two bars to scale: THE PARTNERSHIP, SPREAD EVENLY: $60B A YEAR (OUR SUM: 300 / 5; AN AVERAGE, NOT A SCHEDULE; TERMS NOT PUBLIC) and EVERYTHING ORACLE SOLD, YEAR TO 31 MAY 2026: $67.4B. Source: OpenAI, 23 Sep 2025; NCSC, 14 Mar 2023; Oracle 10-K, 22 Jun 2026; our sum.",
+"text": "By our sum, an average year of it nearly matches Oracle's last full year of sales.",
+"say": "By our sum, an average year of it nearly matches Oracle's last full year of sales.",
+"t0": 11.265,
+"dur": 5.675,
+"take": "000_03",
+"passage": 0
+},
+{
+"p": 1,
+"s": 0,
+"sec": "Hook",
+"vis": "A long red-brick wall at the end of an empty road, seen through a windscreen at speed; his words across it, \"INTO A BRICK WALL AT 150 MILES PER HOUR\", LARRY ELLISON, ORACLE'S CONFERENCE, SAN FRANCISCO, NOVEMBER 2007, small print AS REPORTED BY NETWORK WORLD. Source: Network World and The New Zealand Herald, November 2007.",
+"text": "Ellison told a 2007 conference how he'd nearly lost Oracle, when he \"drove the company into a brick wall at 150 miles per hour\".",
+"say": "Ellison told a two thousand seven conference how he'd nearly lost Oracle, when he drove the company into a brick wall at a hundred and fifty miles per hour.",
+"t0": 16.94,
+"dur": 8.665,
+"take": "001_01",
+"passage": 1
+},
+{
+"p": 2,
+"s": 0,
+"sec": "Hook",
+"vis": "Split picture, a row of dark computers and the bare Texas ground, card OPENAI: THE CUSTOMER / ORACLE: BUILDS FIRST; then THE BOARD, empty, eight question marks, headline THE SAME WALL? Source: OpenAI, 23 Sep 2025; Oracle, 1 Feb 2026 and call of 14 Dec 2026, on OpenAI as its customer.",
+"text": "Now OpenAI is the customer, and Oracle builds first.",
+"say": "Now OpenAI is the customer, and Oracle builds first.",
+"t0": 25.605,
+"dur": 4.065,
+"take": "001_01",
+"passage": 1
+},
+{
+"p": 2,
+"s": 1,
+"sec": "Hook",
+"vis": "Split picture, a row of dark computers and the bare Texas ground, card OPENAI: THE CUSTOMER / ORACLE: BUILDS FIRST; then THE BOARD, empty, eight question marks, headline THE SAME WALL? Source: OpenAI, 23 Sep 2025; Oracle, 1 Feb 2026 and call of 14 Dec 2026, on OpenAI as its customer.",
+"text": "Is Ellison heading for the same wall?",
+"say": "Is Ellison heading for the same wall?",
+"t0": 29.67,
+"dur": 2.625,
+"take": "001_01",
+"passage": 1
+}
+]

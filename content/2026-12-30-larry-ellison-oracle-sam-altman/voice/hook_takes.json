@@ -1,0 +1,29 @@
+[
+ {
+  "passage": 0,
+  "take": "000_03",
+  "acc": 0.965,
+  "clarity": 8.81,
+  "breaths": [
+   [
+    4.36,
+    -25
+   ],
+   [
+    6.96,
+    -27
+   ]
+  ],
+  "level": -16.9,
+  "scraps": []
+ },
+ {
+  "passage": 1,
+  "take": "001_01",
+  "acc": 1.0,
+  "clarity": 9.2,
+  "breaths": [],
+  "level": -16.77,
+  "scraps": []
+ }
+]

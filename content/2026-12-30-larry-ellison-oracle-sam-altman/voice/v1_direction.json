@@ -1,0 +1,58 @@
+{
+ "note": "hook only; the body is directed at section 5",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In September 2025, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years.",
+     "tone": "land the figure",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "By our sum, an average year of it nearly matches Oracle's last full year of sales.",
+     "tone": "our own sum, lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Ellison told a 2007 conference how he'd nearly lost Oracle, when he \"drove the company into a brick wall at 150 miles per hour\".",
+     "tone": "a story; Ellison's words inside it",
+     "pace": 0.96,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Now OpenAI is the customer, and Oracle builds first.",
+     "tone": "the turn, plain",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Is Ellison heading for the same wall?",
+     "tone": "a real question",
+     "pace": 0.96,
+     "pause_after_s": 0.3
+    }
+   ]
+  }
+ ]
+}
