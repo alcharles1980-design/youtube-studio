@@ -2715,7 +2715,7 @@ scenes:
     seconds: 4.81
     text:
       type: figure
-      words: '$1.8bn pre-tax gain: car chips sold'
+      words: '$1.8bn pre-tax gain: car chip business sold'
       arrives_on: business in
       place: bottom left
       at_about_s: 384.53
