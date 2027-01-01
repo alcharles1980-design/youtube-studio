@@ -1,0 +1,24 @@
+{
+ "voice": "7ea47a04279b",
+ "result": "INSIDE",
+ "why": [],
+ "blocking": false,
+ "metrics": {
+  "clarity_db": 8.92,
+  "fade_ms": 65,
+  "breaths_before_words_per_min": 0.67,
+  "pitch_within_st": 9.03,
+  "pitch_level_sd_st": 0.932,
+  "pitch_step_median_st": 0.358,
+  "rate_cv": 0.085,
+  "loudness_sd_db": 0.603,
+  "long_pause_share": 0.0
+ },
+ "sentences": 17,
+ "seconds": 90.1,
+ "breaths_at_s": [
+  145.5
+ ],
+ "when": "2027-01-01T15:34Z",
+ "continued": null
+}

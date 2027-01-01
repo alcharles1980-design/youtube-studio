@@ -1,0 +1,634 @@
+{
+"passages": [
+{
+"passage": 4,
+"idx": [
+9,
+10,
+11
+],
+"say": "Marvell designs chips and has other companies make them. In the three months to the thirty-first of October twenty twenty-six it sold about three point one six billion dollars' worth. Out of every hundred dollars of that, eighty-four came from data centres, the huge halls of computers behind the internet and AI."
+},
+{
+"passage": 5,
+"idx": [
+12,
+13
+],
+"say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+},
+{
+"passage": 6,
+"idx": [
+14,
+15
+],
+"say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+},
+{
+"passage": 7,
+"idx": [
+16,
+17
+],
+"say": "Sehat Sutardja grew up in Indonesia, and by thirteen he was already a certified radio repair technician. In February nineteen ninety-five, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+},
+{
+"passage": 8,
+"idx": [
+18,
+19,
+20
+],
+"say": "By Christmas they had working chips but nobody to sell them to. So Dai rang directory information and got the number of every disk drive maker she could think of. Seagate became Marvell's first customer."
+},
+{
+"passage": 9,
+"idx": [
+21,
+22
+],
+"say": "Marvell grew to billions in yearly sales, but by early twenty sixteen trouble was arriving from two directions. A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University."
+},
+{
+"passage": 10,
+"idx": [
+23,
+24
+],
+"say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+},
+{
+"passage": 11,
+"idx": [
+25,
+26,
+27
+],
+"say": "Two weeks later, Marvell said a board committee had finished looking into how some sales had been recorded. The committee identified no fraudulent activity. But it did find some sales booked too early, and significant pressure on sales and finance personnel to meet revenue targets."
+},
+{
+"passage": 12,
+"idx": [
+28,
+29
+],
+"say": "In twenty nineteen, Marvell settled a charge by the U.S. markets regulator that it had misled investors about how it was meeting its sales forecasts. It neither admitted nor denied it."
+},
+{
+"passage": 13,
+"idx": [
+30,
+31,
+32
+],
+"say": "Back on the first of April twenty sixteen, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai. The filing gave no cause. So who would want to run the company next?"
+},
+{
+"passage": 14,
+"idx": [
+33,
+34
+],
+"say": "Matt Murphy said yes. When Marvell announced him as its next chief executive in June twenty sixteen, he was forty-three, and he'd spent the past twenty-two years at another chip maker, Maxim Integrated."
+},
+{
+"passage": 15,
+"idx": [
+35
+],
+"say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+},
+{
+"passage": 16,
+"idx": [
+36,
+37
+],
+"say": "In the year to January twenty seventeen, Marvell sold about two point three billion dollars' worth of chips, down from about three point six billion two years before that. More than a third of its sales had gone."
+},
+{
+"passage": 17,
+"idx": [
+38,
+39,
+40
+],
+"say": "In his first week, he says, the team briefed him on their big success, and it was a toy. Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse, he said in that Taipei talk, ten years later. That was our big design win."
+},
+{
+"passage": 18,
+"idx": [
+41,
+42
+],
+"say": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run. But by his count, data centres brought in less than ten percent of Marvell's sales when he started."
+},
+{
+"passage": 19,
+"idx": [
+43,
+44,
+45
+],
+"say": "In November twenty sixteen, four months in, Marvell announced a plan to cut about nine hundred jobs, roughly one in six. Murphy also chose where the company would go next, the data centre. So we decided to bet the whole future of Marvell on it, he said, looking back."
+},
+{
+"passage": 20,
+"idx": [
+46,
+47
+],
+"say": "To get there, he went shopping for companies. In December twenty sixteen, he says, he took a slide to his board with four names on it, and Marvell went on to buy three of them."
+},
+{
+"passage": 21,
+"idx": [
+48,
+49,
+50
+],
+"say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+},
+{
+"passage": 22,
+"idx": [
+51
+],
+"say": "He's called it a huge risk, and says nobody spends that much of their company on one thing."
+},
+{
+"passage": 23,
+"idx": [
+52,
+53,
+54
+],
+"say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+},
+{
+"passage": 24,
+"idx": [
+55
+],
+"say": "Murphy puts the price at ten billion dollars, paid partly in Marvell shares."
+},
+{
+"passage": 25,
+"idx": [
+56,
+57,
+58
+],
+"say": "Murphy later said Cavium and Inphi both worked out as homerun combinations for us. The accounts tell a slower story. We pulled Marvell's results from its filings and added them up."
+},
+{
+"passage": 26,
+"idx": [
+59,
+60
+],
+"say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+},
+{
+"passage": 27,
+"idx": [
+61
+],
+"say": "That's a charge on paper, with no cash going out."
+},
+{
+"passage": 28,
+"idx": [
+62,
+63,
+64
+],
+"say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+},
+{
+"passage": 29,
+"idx": [
+65,
+66
+],
+"say": "To us, that looks like a bet that had brought in far more sales, but hadn't yet shown a steady profit. So why would Nvidia want a part of it?"
+},
+{
+"passage": 30,
+"idx": [
+67,
+68,
+69
+],
+"say": "One part of Murphy's bet pointed straight at Nvidia's own customers. By twenty seventeen or twenty eighteen, he says, he and a colleague had concluded that AI was coming, and that the biggest cloud companies would build their own AI chips. So Marvell bet on custom, which means chips designed around a single customer's needs."
+},
+{
+"passage": 31,
+"idx": [
+70
+],
+"say": "In twenty nineteen it bought a company called Avera to build that business."
+},
+{
+"passage": 32,
+"idx": [
+71,
+72
+],
+"say": "In December twenty twenty-four, Marvell announced a five-year agreement with Amazon Web Services that includes custom AI products. And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs."
+},
+{
+"passage": 33,
+"idx": [
+73,
+74
+],
+"say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+},
+{
+"passage": 34,
+"idx": [
+75,
+76,
+77
+],
+"say": "For its two billion dollars, Nvidia got preferred shares, a special kind that can turn into at most about twenty-two million ordinary ones, or about two point four percent of Marvell's shares. It isn't a loan, because Nvidia can't ask for the money back. Nor does it bring control."
+},
+{
+"passage": 35,
+"idx": [
+78
+],
+"say": "These shares count in some votes, but not in the one that picks Marvell's board."
+},
+{
+"passage": 36,
+"idx": [
+79,
+80,
+81
+],
+"say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+},
+{
+"passage": 37,
+"idx": [
+82,
+83,
+84
+],
+"say": "They'll also work on sending data by light. Murphy worked on the partnership personally, Marvell's board later said. But the announcement gives no reason for the cash."
+},
+{
+"passage": 38,
+"idx": [
+85,
+86,
+87
+],
+"say": "Huang gave one himself, on CNBC, the morning of the deal. The interviewer asked why he kept investing alongside announcements like this one. Huang answered that each of them is an expansion of our ecosystem, the circle of companies building on Nvidia's technology."
+},
+{
+"passage": 39,
+"idx": [
+88,
+89,
+90
+],
+"say": "With Marvell, he said, it was about chips made to a customer's own needs. Asked about the two billion dollars of stock, he said Nvidia wanted to be an investor. We want to have a stake in that future. Murphy, on the same programme, called the money an infusion of capital that would help Marvell grow."
+},
+{
+"passage": 40,
+"idx": [
+91
+],
+"say": "Both men have an interest in how the deal looks."
+},
+{
+"passage": 41,
+"idx": [
+92,
+93,
+94
+],
+"say": "Two months later, Huang joined Murphy on stage in Taipei, and spoke about customers who want to design their own chips. You don't have to buy everything from us, he said. Just buy something from us. He wasn't explaining the investment there, but it fits his CNBC answer."
+},
+{
+"passage": 42,
+"idx": [
+95,
+96,
+97
+],
+"say": "Nvidia had paid for its stake. Google was offered a right to buy Marvell shares, earned mostly by ordering Marvell's chips. In July twenty twenty-six, Google and Marvell made a commercial agreement for custom chips."
+},
+{
+"passage": 43,
+"idx": [
+98,
+99,
+100
+],
+"say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+},
+{
+"passage": 44,
+"idx": [
+101,
+102,
+103
+],
+"say": "Some run AI, and others handle storage and memory. Marvell calls it an expanded partnership, so the two were already working together. By December twenty twenty-six, Murphy said, work like this reached all four of the biggest U.S. cloud companies."
+},
+{
+"passage": 45,
+"idx": [
+104,
+105
+],
+"say": "In August twenty twenty-six, Marvell gave Google a warrant, a right to buy up to about fifty-nine million Marvell shares, which would be about six percent of the company, at a fixed price. It works a bit like a loyalty card."
+},
+{
+"passage": 46,
+"idx": [
+106,
+107,
+108
+],
+"say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+},
+{
+"passage": 47,
+"idx": [
+109
+],
+"say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+},
+{
+"passage": 48,
+"idx": [
+110,
+111,
+112
+],
+"say": "That's a ceiling. The filing calls the purchases discretionary, so Google doesn't have to make them, and by the end of October twenty twenty-six none of the right had been earned. In mid-December twenty twenty-six, Google's fixed price was higher than the market price, so the right only pays off if Marvell's shares rise."
+},
+{
+"passage": 49,
+"idx": [
+113,
+114,
+115
+],
+"say": "Even so, to us it works as a discount, paid in rights to shares. The accounts valued the right at eight point one billion dollars the day it was given, and take that off sales as Google buys. Amazon got a right like this in twenty twenty-four, and later so did a customer Marvell doesn't name."
+},
+{
+"passage": 50,
+"idx": [
+116,
+117
+],
+"say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+},
+{
+"passage": 51,
+"idx": [
+118,
+119,
+120
+],
+"say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+},
+{
+"passage": 52,
+"idx": [
+121
+],
+"say": "Murphy was betting Marvell again, as he had on Cavium."
+},
+{
+"passage": 53,
+"idx": [
+122,
+123
+],
+"say": "But from the twenty-eighth of October twenty twenty-six, the last trading day before talk of the deal began, to the twentieth of November twenty twenty-six, Marvell's share price fell by about fifty-one percent. That put Lumentum's price at about fifty-two billion dollars."
+},
+{
+"passage": 54,
+"idx": [
+124,
+125,
+126
+],
+"say": "In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on the twenty-second of November twenty twenty-six. A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS. The market reacted fairly negatively to the deal, the analyst told him."
+},
+{
+"passage": 55,
+"idx": [
+127,
+128
+],
+"say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+},
+{
+"passage": 56,
+"idx": [
+129
+],
+"say": "I don't think there's any sense in waiting. By mid-December twenty twenty-six, the shares had won back some of the lost ground."
+},
+{
+"passage": 57,
+"idx": [
+130,
+131,
+132
+],
+"say": "But one investor was on both sides of this deal: Nvidia. Four weeks before it paid Marvell, it had put the same amount, two billion dollars in cash, into Lumentum, on that same list of networking competitors. That time, the announcement did say what the money was for, including research and future capacity."
+},
+{
+"passage": 58,
+"idx": [
+133,
+134,
+135
+],
+"say": "It also came with a promise by Nvidia to buy billions of dollars' worth. So Nvidia had paid two companies on its own list within a month, and now one wants to buy the other. There's mutual investment, right?, Murphy said on that UBS stage."
+},
+{
+"passage": 59,
+"idx": [
+136
+],
+"say": "They put into us and to them."
+},
+{
+"passage": 60,
+"idx": [
+137,
+138
+],
+"say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+},
+{
+"passage": 61,
+"idx": [
+139,
+140,
+141
+],
+"say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+},
+{
+"passage": 62,
+"idx": [
+142,
+143
+],
+"say": "If the deal closes, and if both stakes are turned into ordinary shares, Nvidia would hold up to about thirty-four point seven million Marvell shares, for the four billion dollars it has already paid. That'd be only about two point six percent of the joined company's ordinary shares."
+},
+{
+"passage": 63,
+"idx": [
+144
+],
+"say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+},
+{
+"passage": 64,
+"idx": [
+145,
+146
+],
+"say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+},
+{
+"passage": 65,
+"idx": [
+147,
+148
+],
+"say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+},
+{
+"passage": 66,
+"idx": [
+149,
+150,
+151
+],
+"say": "Marvell's report from that day shows how few names do that buying. In that same record quarter, one unnamed customer made up twenty-two percent of its sales, and one unnamed distributor, which sells on to others, made up another forty-six percent. Together, that's about two thirds of everything it sold."
+},
+{
+"passage": 67,
+"idx": [
+152
+],
+"say": "The report also warns that large customers may start making their own chips, and that many orders can be cancelled at relatively short notice."
+},
+{
+"passage": 68,
+"idx": [
+153,
+154
+],
+"say": "On that day's call, Murphy spoke to investors' worry that AI spending won't last. We think we've got it captured in terms of the risks, he said, but you never know."
+},
+{
+"passage": 69,
+"idx": [
+155,
+156
+],
+"say": "So why did Nvidia put two billion dollars into a competitor? Huang's own answer is that the partnership expands Nvidia's ecosystem, and that he wanted a stake in where it leads."
+},
+{
+"passage": 70,
+"idx": [
+157,
+158,
+159
+],
+"say": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip. It fits what the two companies agreed to build, and what Huang said about customers in Taipei. That still isn't proof."
+},
+{
+"passage": 71,
+"idx": [
+160,
+161,
+162
+],
+"say": "A second reading is about light. Nvidia and Marvell agreed to work on it together, and Nvidia bought its stake in a laser maker in the same month it paid Marvell. The third is the plain one, that Nvidia expects to make money on its Marvell stake."
+},
+{
+"passage": 72,
+"idx": [
+163,
+164
+],
+"say": "Huang himself called it a fantastic investment for us. Nothing we read rules any of them out."
+},
+{
+"passage": 73,
+"idx": [
+165,
+166,
+167
+],
+"say": "That's Nvidia's side. The other half of the answer is Murphy. He took over a company whose big win, by his account, was a toy, and he bet its future on the data centre."
+},
+{
+"passage": 74,
+"idx": [
+168,
+169,
+170
+],
+"say": "By twenty twenty-six, both Amazon and Google had custom chip agreements with his company. So whichever reading is right, we think his bet is what gave Nvidia something to buy into, and that to keep it going he's handed over one piece of Marvell after another. Cavium's and Inphi's owners were paid partly in its shares."
+},
+{
+"passage": 75,
+"idx": [
+171,
+172
+],
+"say": "Amazon and Google got rights to buy in, mostly earned by ordering chips. And a competitor got a stake."
+},
+{
+"passage": 76,
+"idx": [
+173,
+174,
+175
+],
+"say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+},
+{
+"passage": 77,
+"idx": [
+176
+],
+"say": "They'll show whether sales still run through so few names."
+},
+{
+"passage": 78,
+"idx": [
+177,
+178,
+179
+],
+"say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+},
+{
+"passage": 79,
+"idx": [
+180,
+181,
+182
+],
+"say": "This video is for education only, not investment advice. In Taipei, Murphy said, we work with everybody. Do you think Marvell can still be the Switzerland of its industry?"
+}
+]
+}

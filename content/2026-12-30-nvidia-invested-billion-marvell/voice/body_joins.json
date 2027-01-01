@@ -1,0 +1,872 @@
+[
+ {
+  "sentence": 1,
+  "boundary_t": 3.375,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 2,
+  "boundary_t": 10.5,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 3,
+  "boundary_t": 18.9,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 4,
+  "boundary_t": 27.1,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 5,
+  "boundary_t": 31.11,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 6,
+  "boundary_t": 38.11,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 7,
+  "boundary_t": 41.88,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 8,
+  "boundary_t": 48.78,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 9,
+  "boundary_t": 55.05,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 10,
+  "boundary_t": 58.93,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 11,
+  "boundary_t": 64.025,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 12,
+  "boundary_t": 66.52,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 13,
+  "boundary_t": 73.04,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 14,
+  "boundary_t": 79.255,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 15,
+  "boundary_t": 86.675,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 16,
+  "boundary_t": 91.06,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 17,
+  "boundary_t": 96.66,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 18,
+  "boundary_t": 100.28,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 19,
+  "boundary_t": 107.98,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 20,
+  "boundary_t": 116.26,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 21,
+  "boundary_t": 118.58,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 22,
+  "boundary_t": 127.5,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 23,
+  "boundary_t": 129.44,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 24,
+  "boundary_t": 131.99,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 25,
+  "boundary_t": 133.75,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 26,
+  "boundary_t": 144.12,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 27,
+  "boundary_t": 155.08,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 28,
+  "boundary_t": 166.06,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 29,
+  "boundary_t": 169.08,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 30,
+  "boundary_t": 174.725,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 31,
+  "boundary_t": 180.975,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 32,
+  "boundary_t": 183.125,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 33,
+  "boundary_t": 190.955,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 34,
+  "boundary_t": 196.91,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 35,
+  "boundary_t": 204.925,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 36,
+  "boundary_t": 208.815,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 37,
+  "boundary_t": 213.88,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 38,
+  "boundary_t": 216.235,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 39,
+  "boundary_t": 223.705,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 40,
+  "boundary_t": 230.76,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 41,
+  "boundary_t": 234.945,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 42,
+  "boundary_t": 239.05,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 43,
+  "boundary_t": 245.99,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 44,
+  "boundary_t": 251.23,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 45,
+  "boundary_t": 253.87,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 46,
+  "boundary_t": 260.305,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 47,
+  "boundary_t": 265.17,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 48,
+  "boundary_t": 270.05,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 49,
+  "boundary_t": 272.425,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 50,
+  "boundary_t": 275.475,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 51,
+  "boundary_t": 286.605,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 52,
+  "boundary_t": 293.14,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 53,
+  "boundary_t": 296.46,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 54,
+  "boundary_t": 305.5,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 55,
+  "boundary_t": 310.54,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 56,
+  "boundary_t": 314.665,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 57,
+  "boundary_t": 320.385,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 58,
+  "boundary_t": 323.06,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 59,
+  "boundary_t": 326.96,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 60,
+  "boundary_t": 336.14,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 61,
+  "boundary_t": 341.4,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 62,
+  "boundary_t": 345.66,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 63,
+  "boundary_t": 353.93,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 64,
+  "boundary_t": 364.355,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 65,
+  "boundary_t": 370.415,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 66,
+  "boundary_t": 379.315,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 67,
+  "boundary_t": 391.615,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 68,
+  "boundary_t": 395.655,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 69,
+  "boundary_t": 397.295,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 70,
+  "boundary_t": 402.195,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 71,
+  "boundary_t": 404.97,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 72,
+  "boundary_t": 414.06,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 73,
+  "boundary_t": 420.21,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 74,
+  "boundary_t": 422.97,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 75,
+  "boundary_t": 426.79,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 76,
+  "boundary_t": 429.645,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 77,
+  "boundary_t": 433.63,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 78,
+  "boundary_t": 437.91,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 79,
+  "boundary_t": 444.42,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 80,
+  "boundary_t": 448.865,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 81,
+  "boundary_t": 454.04,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 82,
+  "boundary_t": 461.34,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 83,
+  "boundary_t": 464.715,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 84,
+  "boundary_t": 471.435,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 85,
+  "boundary_t": 473.825,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 86,
+  "boundary_t": 480.12,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 87,
+  "boundary_t": 482.2,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 88,
+  "boundary_t": 487.585,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 89,
+  "boundary_t": 493.43,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 90,
+  "boundary_t": 496.855,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 91,
+  "boundary_t": 501.745,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 92,
+  "boundary_t": 505.32,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 93,
+  "boundary_t": 508.47,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 94,
+  "boundary_t": 513.465,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 95,
+  "boundary_t": 519.975,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 96,
+  "boundary_t": 531.46,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 97,
+  "boundary_t": 533.875,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 98,
+  "boundary_t": 543.855,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 99,
+  "boundary_t": 545.98,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 100,
+  "boundary_t": 553.35,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 101,
+  "boundary_t": 560.3,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 102,
+  "boundary_t": 561.7,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 103,
+  "boundary_t": 571.24,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 104,
+  "boundary_t": 579.645,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 105,
+  "boundary_t": 585.055,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 106,
+  "boundary_t": 592.035,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 107,
+  "boundary_t": 598.035,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 108,
+  "boundary_t": 603.995,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 109,
+  "boundary_t": 612.475,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 110,
+  "boundary_t": 619.455,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 111,
+  "boundary_t": 626.115,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 112,
+  "boundary_t": 631.045,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 113,
+  "boundary_t": 634.585,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 114,
+  "boundary_t": 646.69,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 115,
+  "boundary_t": 650.7,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 116,
+  "boundary_t": 658.46,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 117,
+  "boundary_t": 663.88,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 118,
+  "boundary_t": 667.815,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 119,
+  "boundary_t": 676.435,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 120,
+  "boundary_t": 681.895,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 121,
+  "boundary_t": 689.255,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 122,
+  "boundary_t": 692.56,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 123,
+  "boundary_t": 701.575,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 124,
+  "boundary_t": 707.365,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 125,
+  "boundary_t": 711.81,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 126,
+  "boundary_t": 717.885,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 127,
+  "boundary_t": 721.685,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 128,
+  "boundary_t": 724.28,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 129,
+  "boundary_t": 728.925,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 130,
+  "boundary_t": 733.695,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 131,
+  "boundary_t": 738.375,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 132,
+  "boundary_t": 747.395,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 133,
+  "boundary_t": 751.515,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 134,
+  "boundary_t": 763.135,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 135,
+  "boundary_t": 767.92,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 136,
+  "boundary_t": 772.88,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 137,
+  "boundary_t": 778.77,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 138,
+  "boundary_t": 788.675,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 139,
+  "boundary_t": 793.005,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 140,
+  "boundary_t": 796.64,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 141,
+  "boundary_t": 800.94,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 142,
+  "boundary_t": 812.995,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 143,
+  "boundary_t": 816.015,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 144,
+  "boundary_t": 823.895,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 145,
+  "boundary_t": 829.015,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 146,
+  "boundary_t": 833.76,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 147,
+  "boundary_t": 837.94,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 148,
+  "boundary_t": 844.42,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 149,
+  "boundary_t": 853.02,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 150,
+  "boundary_t": 857.855,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 151,
+  "boundary_t": 859.84,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 152,
+  "boundary_t": 861.62,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 153,
+  "boundary_t": 868.28,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 154,
+  "boundary_t": 873.005,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 155,
+  "boundary_t": 876.59,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 156,
+  "boundary_t": 879.26,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 157,
+  "boundary_t": 880.64,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 158,
+  "boundary_t": 882.64,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 159,
+  "boundary_t": 888.605,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 160,
+  "boundary_t": 893.385,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 161,
+  "boundary_t": 903.13,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 162,
+  "boundary_t": 906.795,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 163,
+  "boundary_t": 911.995,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 164,
+  "boundary_t": 914.195,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 165,
+  "boundary_t": 915.935,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 166,
+  "boundary_t": 922.655,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 167,
+  "boundary_t": 929.34,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 168,
+  "boundary_t": 932.945,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 169,
+  "boundary_t": 936.865,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 170,
+  "boundary_t": 940.085,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 171,
+  "boundary_t": 944.63,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 172,
+  "boundary_t": 948.42,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 173,
+  "boundary_t": 951.46,
+  "how": "raw takes joined"
+ },
+ {
+  "sentence": 174,
+  "boundary_t": 955.119,
+  "how": "raw takes joined"
+ }
+]
