@@ -351,6 +351,7 @@ def builder_setup(b):
     me = sh(wt, sys.executable, b.work / 'scripts/agents.py', 'whoami').stdout.strip()
     r = sh(wt, sys.executable, b.work / 'scripts/agents.py', 'register', 'builder-1', '--role', 'builder', '--parent', me, '--worktree', b.work, '--area', 'memory/MEMORY.md', 'evals/INBOX.md', env=clean_env(AGENT_ID=me))
     assert r.returncode == 0, r.stderr
+    r = sh(b.work, sys.executable, 'scripts/kb.py', 'before', 'builder', 'ship', 'save a review that passed', env=clean_env(AGENT_ID='builder-1')); assert r.returncode == 0, r.stderr
     return wt, me, sh(b.work, sys.executable, 'scripts/agents.py', 'whoami').stdout.strip()
 
 

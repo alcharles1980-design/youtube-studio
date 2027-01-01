@@ -116,6 +116,7 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2026-12-31 · a passed docs change waited nine hours behind the merge slot: ship small passed changes first _(ops/ledger-apply, unknown)_
 - 2026-12-31 · carry a small owner decision as its own change, never inside a risky one _(ops/wip-five, unknown)_
 - 2026-12-31 · Two readers of the same yes (voice check, review launcher) disagreed: a rule about Albert's word is read through one function, and its test records through the real approve.py _(ops/accept-early, unknown)_
+- 2027-01-01 · A fix for one case of a fault kept opening the next (rounds 3 to 5): give the data one reader before patching callers _(ops/kb-live, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.

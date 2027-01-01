@@ -45,6 +45,10 @@ Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist
 
 No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`). It contains all of the above in one file.
 
+## Look up before, save after (Albert, 31 Dec 2026; `docs/KB.md`)
+Before any task: `python3 scripts/kb.py before <agent> <stage> "<the task>"`; a question: `python3 scripts/kb.py find "<plain words>"` (rules, checklists, styles, faults, reviews, decisions, how-to; about a second).
+The moment something goes wrong: `python3 scripts/kb.py learn "<what>" --fix "<instead>" --agent <a>`; when a check, test or page holds it: `kb.py lock <id> --by "<it>"`.
+
 ## Non-negotiable rules (for every model)
 - **Research only. No live orders.** Alpaca use is paper or market data only. Never change the cycles bot's settings; the owner (Albert) applies them himself.
 - **Never paste or commit secrets.** Keys live in Supabase `app_config` or in env vars (`integrations/SECRETS.md`).
