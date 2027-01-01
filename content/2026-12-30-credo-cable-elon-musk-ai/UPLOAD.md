@@ -55,5 +55,8 @@ Run `python3 pipeline/publish/publish_prep.py content/<folder>` after the voice 
 block (captions, audience, the facts for YouTube's AI question, playlist, end screen, ad breaks, after-publishing checks).
 <!-- publish_prep:end -->
 
+## AI disclosure
+In YouTube Studio tick "altered or synthetic content": the pictures are realistic scenes made with AI.
+
 ## Pinned comment
 <optional>

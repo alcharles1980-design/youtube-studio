@@ -8,6 +8,7 @@ NUMBER_HOLDS = [
     (4.84, 8.947, 'More than all sales a year earlier'),
     (9.047, 11.647, 'About half'),
     (11.747, 14.392, 'The report gives no name'),
+    (20.13, 22.68, 'Largest customer cuts its forecast'),
     (22.78, 26.26, 'A weak economy also hurt'),
     (30.72, 33.37, 'How safe is Credo?'),
 ]

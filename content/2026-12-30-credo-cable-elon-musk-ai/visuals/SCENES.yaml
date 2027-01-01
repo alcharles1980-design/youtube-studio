@@ -97,7 +97,7 @@ scenes:
     from_words: In 2023
     words: In 2023 Credo's chief, Bill Brennan,
     seconds: 3.43
-    text: {number_style: O, type: name, words: 'Bill Brennan, chief executive of Credo', arrives_on: Bill Brennan, place: bottom left, at_about_s: 20.4}
+    text: {number_style: O, type: name, words: 'Bill Brennan, chief executive of Credo', arrives_on: In 2023, place: bottom left, at_about_s: 18.2}
     layout: photo
     rows: [c84]
     credit: ILLUSTRATION
@@ -106,11 +106,15 @@ scenes:
     from_words: saw his largest customer
     words: saw his largest customer cut its
     seconds: 1.68
-    text: {type: key phrase, words: 'Largest customer cuts its forecast', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
-    layout: photo
-    rows: [c101]
+    text: {number_style: U, type: key phrase, words: 'Largest customer cuts its forecast', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
+    layout: timeline
+    rows: [c101, c227]
+    graphic:
+      points:
+      - {when: 14 Feb 2023, what: Largest customer cuts its forecast, claim: c101, 'on': largest customer, state: 'on'}
+      - {when: 29 Apr 2023, what: That quarter ends, claim: c227, 'on': its}
     credit: ILLUSTRATION
-    shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
+    shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
   - file: visuals/backgrounds/cr_p02_desk.jpg
     from_words: forecast, and sales
     words: forecast, and sales fell by about two fifths in a quarter.
@@ -162,5 +166,5 @@ scenes:
       - {n: '1', text: 'Why copper?', 'on': and how}
       - {n: '2', text: 'How safe is Credo?', 'on': how safe}
     credit: ILLUSTRATION
-    shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
+    shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
   source_line: 'Credo earnings call, 1 December 2026 (a third party''s transcript).'

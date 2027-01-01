@@ -59,7 +59,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "half-empty loading bay"
  },
@@ -91,7 +91,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "one cable on the floor"
  }

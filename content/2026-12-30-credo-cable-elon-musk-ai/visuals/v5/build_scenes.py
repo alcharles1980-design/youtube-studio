@@ -434,7 +434,7 @@ for j, i in enumerate(use):
     if isfull:       # every graphic's background lands at the same middle level, whatever its picture
         from PIL import ImageStat
         lum = ImageStat.Stat(Image.open(picfile(pic['file'])).convert('L').resize((96, 54))).mean[0]
-        shot['soft'], shot['bright'] = 1, GRAPH.get('layout', {}).get(pathlib.Path(pic['file']).stem, {}).get('bright') or round(min(2.8, max(0.4, 78 / max(lum, 1))), 2)
+        if key not in GRAPH.get('sharp', []): shot['soft'], shot['bright'] = 1, GRAPH.get('layout', {}).get(pathlib.Path(pic['file']).stem, {}).get('bright') or round(min(2.8, max(0.4, 78 / max(lum, 1))), 2)      # `sharp:` keeps the photograph unblurred under its graphic (1 Jan 2027)
     elif iw / ih < 1.2:                                                         # an upright picture: half the frame, the words on the other half
         side = 'left' if 'right' in pic['text']['place'] or 'left' not in pic['text']['place'] else 'right'
         shot['split'], shot['cw'] = side, 960
@@ -509,6 +509,7 @@ for j, i in enumerate(use):
         if el['k'] == 'say': SAY = el
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
+        if GRAPH.get('gbox', {}).get(key): ge['box'] = GRAPH['gbox'][key]
         if ge.get('box') and ge['k'] == 'gshare' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 70]                    # the words beside the ring stay above the source line
         if ge['k'] == 'glist' and sc.get('source_line') and sc['scene'] in GRAPH.get('source_all', []):
