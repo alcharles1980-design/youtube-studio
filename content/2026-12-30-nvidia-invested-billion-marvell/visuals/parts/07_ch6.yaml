@@ -4,7 +4,7 @@ scenes:
 - p: 31
   id: c6a
   headline: Dinner with a laser maker
-  src: 'Facts: joint prospectus, 22 Dec 2026.'
+  src: 'Facts: joint prospectus, 22 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: Murphy, meanwhile
     'on': bigger piece
@@ -32,11 +32,11 @@ scenes:
     sh: m i g p c
     set: red laser on optics bench
     s: a precise laser assembly on a black optics table with a sharp red beam
-    rows: [c312]
+    rows: [c39]
 - p: 31
   id: c6ab
   headline: A deal to buy Lumentum
-  src: 'Facts: joint prospectus, 22 Dec 2026.'
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Less than three
     'on': buy the whole
@@ -58,8 +58,8 @@ scenes:
     rows: [c48]
 - p: 31
   id: c6b
-  headline: AI is moving to light
-  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell release, 2 Nov 2026; Form 8-K, 20 Nov 2017.'
+  headline: 'His case: AI is moving to light'
+  src: 'Facts: Marvell release, 2 Nov 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: Murphy's case
     'on': light
@@ -78,11 +78,11 @@ scenes:
     sh: c i g p w
     set: laser diodes in a tray
     s: rows of tiny laser components in a clean tray under a lamp, red points of light
-    rows: [c312]
+    rows: [c39]
 - p: 31
   id: c6bb
-  headline: A third of the company
-  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell release, 2 Nov 2026; Form 8-K, 20 Nov 2017.'
+  headline: About a third of the company
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell and Cavium joint release (Form 8-K), 20 Nov 2017.'
   pics:
   - f: If the deal closes
     'on': third
@@ -95,7 +95,7 @@ scenes:
     rows: [c200]
     g:
       rings:
-      - {share: 0.33, shown: 33%, label: 'of the joined company to Lumentum''s owners, if it closes', claim: c200, 'on': third, colour: yellow}
+      - {share: 0.33, shown: About 33%, label: 'of the joined company to Lumentum''s owners, if it closes', claim: c200, 'on': third, colour: yellow}
       title: WHO WOULD OWN IT
   - f: Murphy was betting
     'on': as he had on Cavium
@@ -109,8 +109,8 @@ scenes:
     g:
       title: SHARE OF THE JOINED FIRM TO THE OTHER SIDE
       bars:
-      - {label: 'Cavium, 2017', value: 0.25, shown: 25%, claim: c262, 'on': betting, colour: cyan}
-      - {label: 'Lumentum, 2026', value: 0.33, shown: 33%, claim: c200, 'on': Cavium, colour: yellow}
+      - {label: 'Cavium, 2017 (expected)', value: 0.25, shown: About 25%, claim: c262, 'on': betting, colour: cyan}
+      - {label: 'Lumentum, 2026', value: 0.33, shown: About 33%, claim: c200, 'on': Cavium, colour: yellow}
 - p: 32
   id: c6c
   headline: The shares halved
@@ -147,12 +147,12 @@ scenes:
     sh: c i g p c
     set: wrapped parcel on scales
     s: a plain wrapped parcel sitting on a brass weighing scale, cool light
-    rows: [c196, c195]
-    g: {design: number, id: c196, label: 'price tag at 20 November share prices, estimated', places: 0}
+    rows: [c196]
+    g: {design: number, id: c196, label: 'price tag at 20 November share prices, estimated', places: 0, about: true}
 - p: 32
   id: c6d
   headline: On stage with a UBS analyst
-  src: 'Facts: UBS conference transcript, 2 Dec 2026.'
+  src: 'Facts: UBS conference transcript, 2 Dec 2026; Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: A month after
     'on': agreeing the deal
@@ -162,7 +162,7 @@ scenes:
     sh: w o g p c
     set: grand hotel entrance
     s: the glass entrance of a grand conference hotel in cool rain
-    rows: [c203]
+    rows: [c203, c194]
   - f: facing an analyst
     'on': UBS
     t: Facing an analyst from the bank UBS
@@ -185,8 +185,8 @@ scenes:
     small: 'Lumentum''s chief: "we''re down in line with the market" (he names no company)'
 - p: 32
   id: c6e
-  headline: Why now?
-  src: 'Facts: UBS conference transcript, 2 Dec 2026; joint prospectus, 22 Dec 2026; our sum.'
+  headline: Down more than the market, he said
+  src: 'Facts: UBS conference transcript, 2 Dec 2026; CFA Institute, price multiples.'
   pics:
   - f: The whole market
     'on': market had been down
@@ -205,7 +205,7 @@ scenes:
     sh: c i g p w
     set: weighing coin against gear
     s: a small brass balance with a coin in one pan and a steel gear in the other
-    rows: [c258]
+    rows: [c258, c318]
   - f: had come down
     'on': twice as much
     t: Fell about twice as much, he said
@@ -248,7 +248,7 @@ scenes:
     sh: m i g p w
     set: seedling in cracked earth
     s: a small green shoot pushing through dry cracked earth, morning light
-    rows: [c32, c199]
+    rows: [c32, c197, c199]
     g:
       terms:
       - {big: $149.16, small: 'share price, 15 December 2026', claim: c32, 'on': won back, colour: yellow}
@@ -256,7 +256,7 @@ scenes:
 - p: 33
   id: c6f
   headline: Nvidia on both sides
-  src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
+  src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026.'
   pics:
   - f: But one investor
     'on': Nvidia
@@ -266,7 +266,7 @@ scenes:
     sh: m i g p c
     set: bridge between two banks
     s: a single steel footbridge joining two river banks at dusk, cool light
-    rows: [c37]
+    rows: [c42, c283]
   - f: Four weeks before
     'on': 2 billion
     t: 'Four weeks earlier: $2bn into Lumentum'
@@ -322,8 +322,8 @@ scenes:
     people: true
 - p: 33
   id: c6h
-  headline: “There’s mutual investment”
-  src: 'Facts: UBS conference transcript, 2 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  headline: Nvidia paid two on its own list
+  src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: So Nvidia had paid
     'on': within a month
@@ -333,7 +333,7 @@ scenes:
     sh: c i g p w
     set: two calendar sheets
     s: two torn off calendar sheets lying on a dark desk side by side
-    rows: [c37, c01]
+    rows: [c01, c37, c23]
   - f: and now one
     'on': buy the other
     t: Now one wants to buy the other
@@ -346,7 +346,7 @@ scenes:
 - p: 33
   id: c6hb
   headline: Murphy on the two stakes
-  src: 'Facts: UBS conference transcript, 2 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  src: 'Facts: UBS conference transcript, 2 Dec 2026.'
   pics:
   - f: There's mutual
     'on': mutual
@@ -400,11 +400,11 @@ scenes:
 - p: 35
   id: c6j
   headline: Adding the two stakes
-  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.'
+  src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
   - f: No filing
     'on': ourselves
-    t: No filing adds them, so we did
+    t: No filing we read adds them, so we did
     k: key phrase
     at: BL
     sh: m i g d c
@@ -430,11 +430,11 @@ scenes:
     set: coins heaped on ledger
     s: a medium heap of coins on a blank ledger page
     rows: [c49]
-    g: {design: number, id: c49, label: 'from Nvidia''s Lumentum stake, if converted (our sum)', places: 1}
+    g: {design: number, id: c49, label: 'from Nvidia''s Lumentum stake, if converted (our sum)', places: 1, about: true}
 - p: 35
   id: c6jb
   headline: The two stakes together
-  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.'
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
   - f: Then add
     'on': 22 million
@@ -455,7 +455,7 @@ scenes:
 - p: 35
   id: c6k
   headline: Only if both things happen
-  src: 'Facts: joint prospectus, 22 Dec 2026; our sum.'
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sums.'
   pics:
   - f: If the deal closes
     'on': closes
@@ -475,7 +475,7 @@ scenes:
     set: filled grain silo
     s: a tall grain silo with a pyramid of grain at its foot under a warm sky
     rows: [c50]
-    g: {design: number, id: c50, label: 'Marvell shares, at most (our sum)', places: 1}
+    g: {design: number, id: c50, label: 'Marvell shares, at most (our sum)', places: 1, about: true}
   - f: for the 4 billion
     'on': 4 billion
     t: For the $4bn already paid
@@ -488,11 +488,11 @@ scenes:
 - p: 35
   id: c6kb
   headline: Still a small slice
-  src: 'Facts: joint prospectus, 22 Dec 2026; our sum.'
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.'
   pics:
   - f: That'd be only
     'on': 2.6 percent
-    t: About 2.6% of the joined company
+    t: About 2.6% of the joined firm's shares
     k: figure
     at: LB
     sh: c i g p c
@@ -501,7 +501,7 @@ scenes:
     rows: [c296]
     g:
       rings:
-      - {share: 0.026, shown: 2.6%, label: of the joined company (our sum), claim: c296, 'on': 2.6 percent, colour: yellow}
+      - {share: 0.026, shown: 2.6%, label: of the joined company's ordinary shares (our sum), claim: c296, 'on': 2.6 percent, colour: yellow}
       title: NVIDIA’S SLICE
   - f: So Nvidia would
     'on': running it
