@@ -44,6 +44,9 @@ A wake inside the chat's own session uses that chat's id. Any other job takes `a
 - **"agents_live.json is damaged":** check no agent is running, then delete that file in `.git/agents/`.
 
 ## Restarts
+- **Commit and push after every step or chapter, not at the end** (31 Dec 2026): eight restarts that day; at 21:37 ET nothing was lost because each helper had pushed its last step. The chat puts this line in every brief.
+- At most three helpers at once, and never two long test runs at once (the machine ran out of memory).
+- "main-... is not registered" on a commit after a restart: run `python3 scripts/agents.py lead` from the main work copy.
 After a reboot every agent shows STALE. Resume it (its next commit or `heartbeat` brings it back, unless someone else took its place) or close it with `done`. `agents.py list` and `agents.py check` show the state.
 
 ## What this does NOT stop
@@ -53,3 +56,9 @@ After a reboot every agent shows STALE. Resume it (its next commit or `heartbeat
 - `git commit --no-verify`, `git merge`, `git cherry-pick`, `git rebase`, a wrong `AGENT_ID`, or a builder that registers a "reviewer" without giving any name get past. It catches mistakes, not intent.
 - The orchestrator may commit inside a builder's folder; wait for the builder to finish first.
 - Nothing here limits memory or how many heavy jobs run: that is the heavy-job lock (branch ops/quality-system).
+
+## Who signs a commit (30 Dec 2026, P124, P127)
+- A specialist's files (`script.md`, `claims.yaml`, `visuals/*.py`) carry `Agent: <owner>`. A general helper signs
+  `Agent: helper`, only on commits with none of those files. Nobody signs with another agent's name.
+- An agent without a shell (story-editor): `python3 scripts/commit_for.py <agent> <paths> -m "..."` commits its own files
+  under its name, with a `Committed-by:` line. Who owns which file is `ops/file_owners.tsv` (the hook's refusal reads it too).

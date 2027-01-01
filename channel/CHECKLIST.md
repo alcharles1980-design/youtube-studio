@@ -26,11 +26,11 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 ## Thumbnail
 - [ ] One big idea, readable on a phone at a glance
 - [ ] Five words or fewer (three is better), saying something the title doesn't
-- [ ] A face showing a clear emotion, drawn in our own style (no real photos of famous people)
+- [ ] A face showing a clear emotion (no real photos of famous people), in the film's own look since 30 Dec 2026
 - [ ] Or one simple chart, ideally past vs now ("2008" vs "2026") with "we are here"
 - [ ] One device at most: a split "vs", an arrow, or a big round number
 - [ ] Red for danger, yellow for the key word, white or dark background chosen on purpose
-- [ ] Same layout, font and character as our other thumbnails (during the A/B test, 13 Dec 2026: two thumbnails, A = layout 6 and B = drawn scene, both loaded into YouTube Studio A/B testing; channel/CONTENT_GUIDE.md section 4)
+- [ ] Two thumbnails, both in the film's own realistic look (since 30 Dec 2026, `channel/PACKAGING.md` section 2), both loaded into YouTube Studio A/B testing
 
 ## Structure
 - [ ] Every box in the structure checklist at the end of channel/STRUCTURE.md
@@ -56,7 +56,7 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 
 ## Packaging (gate 1 and gate 11, channel/PACKAGING.md)
 - [ ] Title A (Albert approved) and B from the research, both title.py 85+; thumbnail words 2-4 with the person's name on both, nothing else repeated from the paired title
-- [ ] Thumbnail A (layout 6) and B (drawn caricature of the real person, never a photo); phone-size check
+- [ ] Thumbnails A and B in the film's own realistic look, a real person as `channel/PACKAGING.md` section 2 says, never a photo; phone-size check
 - [ ] Description's first two lines carry the three searches; 8-15 tags; exactly 3 hashtags; valid chapters; pinned comment
 - [ ] package_check.py 0 FAIL; A/B test planned, then logged in packaging.md
 
@@ -77,6 +77,13 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Says why it matters to the viewer's own money
 - [ ] Says what the video will answer ("three reasons")
 - [ ] One line of credibility: who is talking or where the numbers come from
+
+- [ ] PILOT_LESSONS 234 -> opening checked against the fault list in FIRST_CUT.md, and repaired, before a review round is used (opening_check)
+
+## Before the first fact review of the screens (gate 6)
+- [ ] PILOT_LESSONS 233 -> one audit of ALL screens by the source-researcher, saved in audits/, every fault fixed (precheck)
+- [ ] PILOT_LESSONS 235 -> every label keeps the noun its figure measures (card_sources)
+- [ ] PILOT_LESSONS 236 -> reading time measured on the plan with `legibility.py --plan`, crowded screens thinned (legibility)
 
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at

@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ['README.md', 'AGENTS.md', 'continuity/BOOTSTRAP_PROMPT.md']
 # what a newcomer needs, as the text each page must contain (state, engine, project manager, rules, ship, session, this check)
 COMMANDS = ['state.py show', 'session.sh start', 'session.sh end', 'engine.py next', 'pm.py report', 'ship.sh', 'rules.py stage', 'handoff_check.py']
-ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'session', 'clean', 'pushed', 'bundle', 'docs']
+ALL = ['state', 'engine', 'pm', 'rules', 'kb', 'evals', 'learn', 'lessons', 'session', 'clean', 'pushed', 'bundle', 'docs']
 
 
 def sh(root, *cmd, timeout=300):
@@ -52,7 +52,21 @@ def check_engine(root):      # exit 3 = every STOP is listed by an open ask: fin
     return c_tool(root, 'scripts/engine.py', ['check'], (0, 3), 'no unlisted STOP', 'python3 scripts/engine.py check, then list it in ops/asks.yaml (approve.py raise) or fix it')
 
 
-def check_pm(root): return c_tool(root, 'scripts/pm.py', ['check'], (0,), 'pm.py check has 0 REAL', 'python3 scripts/pm.py check, then route each REAL finding (python3 scripts/pm.py report)')
+def check_pm(root, before_push=False):
+    """Before a push (ship.sh, after_pass), a stale branch on origin that is NOT the one being shipped is said as a warning with the command that
+    records why it waits, not a stop (30 Dec 2026, P128). Every other REAL finding stops, and pm.py check itself still counts it REAL."""
+    ok, msg = c_tool(root, 'scripts/pm.py', ['check'], (0,), 'pm.py check has 0 REAL', 'python3 scripts/pm.py check, then route each REAL finding (python3 scripts/pm.py report)')
+    if ok is not False or not before_push: return ok, msg
+    rc, out = sh(root, sys.executable, str(root / 'scripts/pm.py'), 'check')
+    real = re.findall(r'(?m)^REAL ([\w-]+): (.*)$', out); total = re.search(r'(?m)^pm check: (\d+) REAL', out)
+    own = f'origin/{branch_of(root)}'
+    stale = [re.match(r'(origin/[A-Za-z0-9._/-]+): ', text) for code, text in real if code == 'branch-stale']
+    if rc != 1 or not total or int(total.group(1)) != len(real) or not real or len(stale) != len(real) or not all(stale) or own == 'origin/' or any(m.group(1) == own for m in stale): return ok, msg
+    lines = []
+    for m in stale:
+        name = m.group(1); tip = sh(root, 'git', 'rev-parse', '--short=8', name)[1].strip()
+        lines.append(f'WARNING stale branch {name}, not the one being shipped (no stop). To keep it on purpose:  echo "{name} {tip} $(TZ=America/New_York date +%F) <why it waits>" >> ops/kept_branches.txt   (or merge or delete it)')
+    return True, f'pm.py check: {len(lines)} stale unrelated branch(es)\n' + '\n'.join(lines)
 
 
 def check_rules(root):
@@ -128,6 +142,15 @@ def check_learn(root):
     return True, 'every retro is processed; learn.py would change no tracked file'
 
 
+def check_lessons(root):
+    """Every lesson filed on this branch is held by a check, a test or a page, or is called a one-off with the reason (scripts/kb.py; Albert, 31 Dec 2026: "as we go along")."""
+    if not have(root, 'scripts/kb.py'): return None, 'scripts/kb.py is not in this copy (n/a)'
+    rc, out = sh(root, sys.executable, str(root / 'scripts/kb.py'), 'open', '--here')
+    if rc == 0: return True, 'no lesson of this branch is open'
+    if rc != 1: return False, f'kb.py open failed (exit {rc}): {tail(out)}'
+    return False, f'lessons nothing holds yet: {tail(out, 4)}. For each: python3 scripts/kb.py lock <id> --by "<check, test or page>", or --once "<why it cannot come back>"'
+
+
 def check_clean(root):
     rc, out = sh(root, 'git', 'status', '--porcelain', '--', '.', ':!sessions/ledger', ':!sessions/logs')
     if rc != 0: return False, f'git status failed: {tail(out)}'
@@ -178,7 +201,7 @@ def check_docs(root):
     return True, f'README.md, AGENTS.md and BOOTSTRAP_PROMPT.md name all {len(COMMANDS)} commands a newcomer needs'
 
 
-FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, kb=check_kb, evals=check_evals, learn=check_learn, session=check_session,
+FUNCS = dict(state=check_state, engine=check_engine, pm=check_pm, rules=check_rules, kb=check_kb, evals=check_evals, learn=check_learn, lessons=check_lessons, session=check_session,
              clean=check_clean, pushed=check_pushed, bundle=check_bundle, docs=check_docs)
 
 
@@ -187,7 +210,7 @@ def run(root, skip=(), before_push=False):
     for name in ALL:
         if name in skip or (name == 'pushed' and before_push):
             res.append((name, None, 'skipped' + (' (ship.sh pushes next)' if name == 'pushed' and before_push else ''))); continue
-        ok, msg = FUNCS[name](root); res.append((name, ok, msg))
+        ok, msg = check_pm(root, before_push) if name == 'pm' else FUNCS[name](root); res.append((name, ok, msg))
     return res
 
 

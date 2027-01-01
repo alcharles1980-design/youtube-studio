@@ -3,6 +3,9 @@
 
   python3 pipeline/qa/legibility.py content/<folder> --page WORK/page.html [--out DIR] [--quiet]     measure, write DIR/legibility.json + DIR/legibility.md, then judge
                                                (DIR defaults to WORK/pictures_legibility_<folder>/, where this check and contract_check read it; a DIR elsewhere is not read)
+  python3 pipeline/qa/legibility.py content/<folder> --plan       READING TIME BEFORE ANYTHING IS DRAWN (PILOT_LESSONS 236): the words of every picture of visuals/SCENES.yaml, opening and body,
+                                               against the seconds it stays up (the voice when there is one, else the plan's estimate). Run it before the first fact review of the screens:
+                                               thinning a screen later changes its words and costs another fact round. WARN only. join_scenes.py prints the same lines.
   python3 pipeline/qa/legibility.py content/<folder>                                               judge the newest pictures pack's legibility.json
 
 What is measured, from the built body page and the video's drawing code (the hook page is not read):
@@ -271,7 +274,59 @@ def check(video, work_dir=None):
     return judge(video, d)[0]
 
 
+COLOURS = {'red', 'lime', 'cyan', 'gold', 'white', 'amber', 'green', 'blue', 'grey', 'gray', 'yellow', 'orange'}      # a panel row's colour is not a word
+
+
+def plan_rushed(video):
+    """-> ([rushed], [rushed only when the scene's headline is counted too], number of pictures, real times?) of a scene plan, by the same sum and the same numbers as the built page (analyse)."""
+    import scene_plan
+    starts, end, _ = scene_plan.times(video); takeaway = scene_plan._takeaway(video); pics = scene_plan.pictures(video)
+    T = {**pc.targets()['legibility'], 'min_s': 0}      # only the words against the seconds: a short picture is another check's finding (14 false alarms on Marvell's thinned plan with it)
+    real = bool(starts) and starts[0] is not None; clock = 0.0; bare, full = [], []
+    for n, (sc, i, pic, extra) in enumerate(pics):
+        if real: t = starts[n]; dur = (starts[n + 1] if n + 1 < len(pics) else end) - t
+        else: t = clock; dur = float(pic.get('seconds') or 0); clock += dur
+        head = str(sc.get('headline') or ''); texts = scene_plan.shown_text(pic, extra)
+        if takeaway and pic.get('graphic') and pic.get('layout') not in (None, 'photo') and not takeaway(head, pic): texts = texts[1:]      # the builder leaves this line out
+        row = [{'t': x, 'px': 99, 'src': False} for x in texts if x.lower() not in COLOURS]
+        one = {'p': sc.get('paragraph'), 't': t + dur, 'dur': dur, 'where': f'{sc.get("scene")}.{i}'}
+        bare.append({**one, 'texts': row}); full.append({**one, 'texts': row + [{'t': head, 'px': 99, 'src': False}] * bool(head)})
+    def named(screens): return [{**r, 'where': s['where']} for r in analyse(screens, T)['rushed'] for s in screens if round(s['t'] - s['dur'], 1) == r['t']]
+    a = named(bare); seen = {r['where'] for r in a}
+    return a, [r for r in named(full) if r['where'] not in seen], len(pics), real
+
+
+def reworded(video, near=4):
+    """-> [(where, text, where, text)]: one fact said in different words on two screens close together ("A promise to spend", then "PROMISED TO SPEND"): the viewer reads it twice and
+    looks for the difference (PILOT_LESSONS 234). Two short lines (6 words or fewer) whose words of four letters or more are the same or sit inside each other."""
+    import scene_plan
+    lines = []; out = []
+    for n, (sc, i, pic, extra) in enumerate(scene_plan.pictures(video)):
+        for x in dict.fromkeys(scene_plan.shown_text(pic, extra) + [str(sc.get('headline') or '')] * (i == 0)):
+            stems = {w[:5] for w in re.findall(r'[a-z]{4,}', x.lower())} - {'from', 'with', 'that', 'this', 'then'}
+            if len(stems) >= 2 and len(x.split()) <= 6 and not re.search(r'\d', x): lines.append((n, f'{sc.get("scene")}.{i}', x, stems))
+    for k, (n, w, x, s) in enumerate(lines):
+        for m, w2, y, s2 in lines[k + 1:]:
+            a, b = re.sub(r'\W+', ' ', x.lower()).strip(), re.sub(r'\W+', ' ', y.lower()).strip()      # one line held inside the other word for word is a label, not a rewording
+            if 0 < m - n <= near and a not in b and b not in a and (s <= s2 or s2 <= s): out.append((w, x, w2, y))
+    return out
+
+
+def plan_lines(video):
+    """-> ['WARN ...' or 'PASS ...'] for join_scenes.py, the --plan command and the art-director."""
+    a, h, n, real = plan_rushed(video); rate = pc.targets()['legibility']['seconds_per_word']; what = 'the voice' if real else 'estimated times'
+    out = [f'WARN READING TIME {r["where"]}: {r["words"]} words up for {r["seconds"]:.1f} s need {r["need"]:.1f} s: fewer words, or hold it longer ("{" / ".join(r["texts"])[:90]}")' for r in a]
+    if h: out.append(f'WARN READING TIME: {len(h)} more are short only when the headline is counted as well: ' + ', '.join(r['where'] for r in h[:12]) + (' ...' if len(h) > 12 else ''))
+    out += [f'WARN SAME FACT, OTHER WORDS: {w} "{x}" and {w2} "{y}": say it once, or in the same words' for w, x, w2, y in reworded(video)]
+    return out + [f'{"WARN" if a else "PASS"} READING TIME: {len(a)} of {n} pictures hold more words than can be read at {rate} s a word ({what})']
+
+
 def main(argv):
+    if '--plan' in argv:
+        import scene_plan
+        v = pathlib.Path(next((x for x in argv if not x.startswith('--')), ''))
+        if not scene_plan.has(v): print(f'READING TIME: NOT MEASURED: {v} has no visuals/SCENES.yaml; a plan in spec.py or hook_page.py is measured only on its built page'); return 2
+        print('\n'.join(plan_lines(v))); return 0
     page = None
     if '--page' in argv: i = argv.index('--page'); page = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
     if not page: return pc.cli(None, check, argv)

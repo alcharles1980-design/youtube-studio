@@ -167,3 +167,27 @@ date,area,event,real,findings,source,sha
 2026-12-30,review-learning,review,0,,docs/reviews/sweep_review2.md,80fa378dbbf616f32060f44a55b1986851c98f164b8499fed29356e763caf4bb
 2026-12-30,review-learning,review,1,finding-1,docs/reviews/coach_dec30_review1.md,90e315feda03e666e26b3fccf46327be5aeaded91fd4c441f4cc20ad013c50d9
 2026-12-30,review-learning,review,0,,docs/reviews/coach_dec30_review2.md,26a413ec41a1e9ec00bf05cc944ed4611fc6ea36caf09ed169a8bd01c9032949
+2026-12-30,share-page,review,0,,docs/reviews/download_page_review2.md,cd7a8e21e8ffeab8632937aeeaba7f280cb428cfc908a1287be5c3622cdfdf03
+2026-12-31,share-page,review,0,,docs/reviews/share_limit_review2.md,a59e9d31d596a565d8700d30814a4ef84da825eb823b3033a7620cbf35dc82dc
+2026-12-31,share-page,review,0,,docs/reviews/share_index_review1.md,8c4d6d454c804f316bc52a64eaab1796c86f5c0de419c6d9d917f8c29f6bd2ba
+2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review4.md,688364bf34ac3beede3ef30beaec5f0bef7c5bee0525cbb15880a5e2f91e4bfe
+2026-12-31,review-gates,review,0,,docs/reviews/status_autotick_review5.md,558103b97356028825dab8a1babf0046f13d16257f23b1b863b6b47ae120961e
+2026-12-31,review-gates,review,0,,docs/reviews/style_v7_review7.md,cec443d94b9faf8dd162d4c3ecdfd013470d6594b9f61b737337e688767507c2
+2026-12-31,review-gates,review,0,,docs/reviews/style_v7_review8.md,19e9048c4a5386f8b8a221a8aac3ca355c0c39baf0ed50f751efdf11dc518619
+2026-12-31,ship-checks,review,0,,docs/reviews/ship_trips_review4.md,cdb22262448fe8d6139fbc2ab19b861a209de15058a206079ea5009c938487eb
+2026-12-31,ship-checks,review,0,,docs/reviews/ship_trips_review5.md,bd0d90b2da2a9a32f83a79e3af62decc7932bb2fb906d1aaae2ff7048d95e68e
+2026-12-31,ship-checks,review,0,,docs/reviews/ship_trips_review7.md,77c7c9cd44cce8e38cb9bf923c44c7b8ab6726d77a41e1671e210caa2e5cd418
+2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review2.md,015f26da140aaa251f126b5389f0d7070388d3bd458e179cc76990916e81f155
+2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review3.md,2ea99434313fdcf94d31c22631fd75d23f1685835a1a0e0b23c1b26b386e160f
+2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review4.md,45e77851839931dc456ef5b3fbab973ae259aea2bf9df1b183c288f859e28622
+2026-12-31,review-gates,review,0,,docs/reviews/wip_five_review2.md,6b62e8e2d54de04c07cd0377e7e5b1358ff0bf74f854f055419b3f639bfdd8c1
+2026-12-31,review-gates,review,3,finding-1;finding-2;finding-3,docs/reviews/accept_early_review1.md,dd7eeffb4c899232f25624650242a837513237bbb3137cbccd673ef2ca6b877c
+2026-12-31,review-gates,review,0,,docs/reviews/accept_early_review2.md,cfa5993485d97ee76d27c2d86c479ec65f3dcaa244252b120b7d8015d293be93
+2027-01-01,review-gates,review,7,finding-1;finding-2;finding-3;finding-4;finding-5;finding-6;finding-7,docs/reviews/kb_live_review1.md,949ed654d6f4bbf3d670111a23483cc943a60dce212c319e3eaac2d667857737
+2027-01-01,review-gates,review,2,r2-1;r2-2,docs/reviews/kb_live_review2.md,1c8453b126692cc91ac7b1b0e32e9bd06553479059d084a310679ff75f073091
+2027-01-01,review-gates,review,1,r3-1,docs/reviews/kb_live_review3.md,bfce277ab5d3b4045281a33262a6cf4235987555ba448819fea055c852f17e39
+2027-01-01,review-gates,review,1,r4-1,docs/reviews/kb_live_review4.md,67e35980b555f065c7d07e2ffda90d9252a3d2b20d43fa383d1c04586da9ef28
+2027-01-01,review-gates,review,1,r5-1,docs/reviews/kb_live_review5.md,647a164154edbc043fa00c2b9393251f680c12dd831e57de749a1dc7b0fe5560
+2027-01-01,review-gates,review,0,,docs/reviews/kb_live_review6.md,ee1b2b0e1fe9c6ad42e2640561109091a1d3b560148d7dc1c44887058d4e197d
+2027-01-01,review-gates,review,1,Placeholder next step,docs/reviews/kb_search_review1.md,5e308b95abb34b26f2486e315b339ce497efdb5ec6ecf5d1837444fec0dee8d0
+2027-01-01,review-gates,review,0,,docs/reviews/kb_search_review2.md,7cddd3958407b080b3d5a900ba32e2484df5e0bd67c07b16225146a08345f698

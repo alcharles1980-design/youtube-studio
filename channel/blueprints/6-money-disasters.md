@@ -37,6 +37,7 @@ R27 -> told through the lead person or the people it happened to: `channel/STORY
 Lint every title with `.claude/skills/yt-package/title.py`; never copy a competitor's exact title (RULES.md).
 
 ## Thumbnail (A/B test, channel/CONTENT_GUIDE.md section 4)
+(Since 30 Dec 2026: both take the film's own look, `channel/PACKAGING.md` section 2; how a person is shown: same section; both recipes below are history.)
 - B (drawn scene): the person drawn (R6 ink style) with one big emotion (tears, panic, a smug grin before the fall),
   a red crashing line or arrow, money symbols (a money bag, "$0", a burning stack), 2-4 Anton words
   ("50-0 -> $0", "IT WAS FAKE", "WHO KNEW?"), dark background, the Analyst small in a corner looking shocked.

@@ -1,0 +1,10 @@
+# Who owns which file (30 Dec 2026, P124, P127): ONE table for scripts/commit_for.py and for what .githooks/commit-msg says on a refusal.
+# <path pattern (regex, whole path)><TAB><agent names>. {branch} = this branch's session name; {reports} = the report names scripts/review.py gives that agent.
+content/[^/]+/script\.md	scriptwriter
+content/[^/]+/claims\.yaml	source-researcher fact-checker
+content/[^/]+/visuals/.+\.py	art-director
+content/[^/]+/outline\.md	story-editor
+content/[^/]+/metadata\.json	story-editor packager
+content/[^/]+/handoff/[^/]*-story-editor-to-[^/]+\.md	story-editor
+content/[^/]+/audits/\d{4}-\d\d-\d\d_{reports}_draft\d+[a-z]?(_r\d+)?\.md	cold-reviewer
+sessions/active/{branch}\.md	planner

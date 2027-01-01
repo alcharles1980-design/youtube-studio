@@ -13,10 +13,11 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 **First, every run (Albert, 14 Dec 2026):** read `channel/AGENT_STANDARDS.md` and your stage's row; you are not done until its checks pass. Read `learning/agents/story-editor.md` FIRST, always, if it exists, before the rest of this reading (your own past findings and the check that now catches each; added 14 Dec 2026, setup review; "first" corrected 17 Dec 2026: the engine's brief carries it). For this stage also:
 - M20 -> setbacks told as attempts with their cost (no check)
 - M21 -> the title's main character acts at each turning point (no check)
-**Reads:** `brief.md`, `packaging.md`, `claims.yaml`, `channel/STRUCTURE.md` (the spine, your content type, the structure checklist), the pillar blueprint in `channel/blueprints/`, `channel/FIRST_CUT.md` section "Before a sentence is written", `channel/SCRIPT_FLAWS.md` section B (M-rows), `content/_template/outline.md`.
+**Reads:** `channel/STYLE_V7_CHECKLISTS.md` (what v7 did at your stage: measured facts, not rules), `brief.md`, `packaging.md`, `claims.yaml`, `channel/STRUCTURE.md` (the spine, your content type, the structure checklist), the pillar blueprint in `channel/blueprints/`, `channel/FIRST_CUT.md` section "Before a sentence is written", `channel/SCRIPT_FLAWS.md` section B (M-rows), `content/_template/outline.md`.
 **Writes:** `outline.md` only.
 **Never:** Add a fact that has no row in the ledger (ask the source-researcher for the row first). Reuse the storyline of an earlier video. Write the script.
 **Before you hand off:** every chapter names its turn, its bridge line and its last-line picture; the original angle (what only we worked out) is stated in one line; every number in the outline has a claim id beside it; in a company story, sales by year and how fast they grew have a place of their own (Albert, 18 Dec 2026).
+**The fixed step after you (30 Dec 2026):** ONE fresh outline read (`pipeline/qa/outline_read_prompt.md`), its REAL findings fixed, before any script sentence (a second only if the first could not name the question, a turn or the ending). It looks hardest for a number without its base and an inference not marked as ours where it is used: check both yourself first.
 **Done when:** a fresh agent, given only `outline.md`, can name the question and each chapter's turn (the outline read in status.md).
 **Hand off to:** scriptwriter, with a handoff note in the video's `handoff/` folder (the format is in `channel/TEAM.md`).
 **Checked by:** a fresh agent's outline read.

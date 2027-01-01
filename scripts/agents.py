@@ -16,14 +16,14 @@ A SEPARATE CLONE (another machine, a fresh cloud session, a GitHub runner) does 
 
 Names come from the AGENT_ID environment variable; every chat has its own id (whoami). An agent is STALE after AGENTS_STALE_MIN minutes (30) without a
 heartbeat, or after a restart of the machine. A convention backed by hooks, not a lock against someone who sets the wrong name on purpose."""
-import collections, argparse, contextlib, fcntl, fnmatch, hashlib, json, os, re, subprocess, sys, time
+import collections, argparse, contextlib, fcntl, fnmatch, hashlib, json, os, pathlib, re, subprocess, sys, time
 
 STALE_MIN = float(os.environ.get('AGENTS_STALE_MIN', '30'))
 SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off ship with an open pull request keeps its turn this long
 HELD = ('pushed', 'green', 'merged')                              # ship phases that have a pull request open or merged
 # Pages every agent may write in its own worktree (the step and state tools rebuild them); never part of a lease.
 RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/STATE.md',
-           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
+           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'learning/live/*', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
 # ops/fix_rounds.csv (APPEND_ONLY_RECORDS below) is also never part of a lease, but only for a commit that adds lines at its end.
 # After a review, these may still change without a new one: record pages only, never a script.
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')
@@ -241,9 +241,26 @@ def cmd_register(a):
         why = clashes(reg, a.id, None if a.read_only else wt, paths)
         if why: raise Refused(why)
         row = {'role': a.role, 'parent': a.parent or '', 'by': by or whoami(), 'worktree': wt, 'branch': a.branch or git('branch', '--show-current', cwd=wt),
-               'paths': paths, 'read_only': a.read_only, 'started': time.time(), 'reports': old['reports'] if old else []}
+               'paths': paths, 'read_only': a.read_only, 'started': time.time(), 'reports': old['reports'] if old else [],
+               'look_first': not a.read_only}      # a writer looks up what we know before its first commit (Albert, 31 Dec 2026 22:12 ET; docs/KB.md)
         beat(row); reg['agents'][a.id] = row
     print(f'registered {a.id} ({a.role}) in {wt}' + (' read-only' if a.read_only else ''))
+    if not a.read_only: print('Put this first in its brief (its first commit is refused without it):  ' + look_command(a.id, a.role))
+
+
+def look_command(who, role='<agent>'):
+    return f'AGENT_ID={who} python3 {pathlib.Path(__file__).resolve().parent / "kb.py"} before {role} <stage> "<the task in plain words>"'
+
+
+def looked(who, since):
+    """Did this agent read its card (kb.py before) since it was registered? The log is .git/kb/log.jsonl; no kb.py in this copy: nothing to ask for."""
+    if not (pathlib.Path(__file__).resolve().parent / 'kb.py').is_file(): return True
+    f = pathlib.Path(git('rev-parse', '--path-format=absolute', '--git-common-dir')) / 'kb/log.jsonl'
+    for line in f.read_text(errors='replace').splitlines() if f.is_file() else []:
+        try: r = json.loads(line)
+        except ValueError: continue
+        if r.get('what') == 'before' and r.get('who') == who and r.get('t', 0) >= since: return True
+    return False
 
 
 def cmd_heartbeat(a):
@@ -472,6 +489,13 @@ def rows_kept(main, path):
     return blob(main, path) is not None and appended_only(main, path, '') and not rows_lost(path)
 
 
+def added_areas_only(old, base):
+    try:
+        import fix_rounds
+        return bool(fix_rounds.new_areas_only(old, base))
+    except Exception: return False      # it cannot be decided, so the review does not cover it
+
+
 def review_problem(branch):
     """-> '' when the recorded PASS review still covers the code at HEAD, else why not."""
     rec = read_json(reviews_path(), {}).get(branch)
@@ -490,6 +514,8 @@ def review_problem(branch):
         record = (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES)
         if not f or (record and not any(fnmatch.fnmatch(f, p) for p in NOT_RECORDS)): continue
         if f in APPEND_ONLY_RECORDS and appended_only(old, f): continue
+        # a new fix area for files new on this branch, and nothing else in that file (30 Dec 2026, P122): it changes no code the reviewer saw
+        if f == 'ops/fix_areas.yaml' and base and added_areas_only(old, base): continue
         # came in from main alone: the branch had not touched it when reviewed, and it now equals main's copy
         if base and merged and blob(old, f) == blob(base, f) and blob('HEAD', f) == blob(merged, f): continue
         newer.append(f)
@@ -639,6 +665,8 @@ def cmd_hook_commit(a):
             row = revive(reg, who)
             if row['read_only']: raise Refused(f'{who} is read-only and never commits')
             if row['worktree'] != top: raise Refused(f'stray commit: {who} works in {row["worktree"]}, not in {top}')
+            if row.get('look_first') and not looked(who, row['started']):
+                raise Refused(f'{who} has not looked up what we already know about this task (1 second). Run it, read it, then commit:  {look_command(who, row["role"])}')
         staged = names('diff', '--cached', '--name-only', '--no-renames')
         main = merged_main()
         if main:      # a merge of main: only the files whose merged version is not main's own, and a record that lost the branch's rows (even to main's copy)

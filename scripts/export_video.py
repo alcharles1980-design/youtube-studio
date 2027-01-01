@@ -246,7 +246,7 @@ def export_brand(out):
                                      'Both are free under the SIL Open Font License.\n')
     tpl = b / 'Templates'; tpl.mkdir(exist_ok=True)
     (tpl / 'README.txt').write_text(
-        'Thumbnail template: layout 6 (highlighter bar) is code: Scripts to rebuild the kit/brand.py thumb "LEAD" "KEY WORDS" <face 1-15> out.png\n'
+        'Thumbnail template: layout 6 (highlighter bar; the old look, see channel/PACKAGING.md section 2) is code: Scripts to rebuild the kit/brand.py thumb "LEAD" "KEY WORDS" <face 1-15> out.png\n'
         'Title slide: made for every video by scripts/export_video.py (01 Final/Title_Slide.png).\n'
         'Intros and outros: none on purpose. Every video opens straight on its hook (rule R2) and closes on the end-card scene\n'
         'drawn by the render engine (pipeline/render/engine, scene kind "endcard"), so there is no separate intro or outro file.\n'

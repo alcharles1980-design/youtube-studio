@@ -72,6 +72,17 @@ with tempfile.TemporaryDirectory() as td:
         (d / 'scripts/engine.py').write_text(f'import sys; sys.exit({code})\n'); ok(hc.check_engine(d)[0] is want, f'engine exit {code} -> {want}')
     (d / 'scripts/pm.py').write_text('import sys; sys.exit(1)\n'); ok(hc.check_pm(d)[0] is False, 'pm: exit 1 (a REAL finding) fails')
     (d / 'scripts/state.py').write_text('import sys; sys.exit(1)\n'); ok(hc.check_state(d)[0] is False, 'state: a stale state fails')
+    # P128 (30 Dec 2026): before a push, a stale branch that is not the one shipped warns with the command; anything else still stops
+    def pm(*lines, n=None):
+        (d / 'scripts/pm.py').write_text(f'import sys\nprint({chr(10).join(lines)!r}); print("pm check: {len(lines) if n is None else n} REAL, 0 WARN"); sys.exit(1)\n')
+    other = 'REAL branch-stale: origin/tmp/ci-image-build: not merged into main, last commit 9 days ago (merge it, or say why)'
+    res = lambda before: {n: (o, m) for n, o, m in hc.run(d, skip=[x for x in hc.ALL if x != 'pm'], before_push=before)}['pm']
+    pm(other); o, m = res(True)
+    ok(o is True and 'WARNING stale branch origin/tmp/ci-image-build' in m and '>> ops/kept_branches.txt' in m, f'pm: an unrelated stale branch warns before a push ({o} {m[:200]})')
+    ok(res(False)[0] is False, 'pm: outside a push the stale branch still fails')
+    pm(other.replace('tmp/ci-image-build', 'feat/x')); ok(res(True)[0] is False, 'pm: the branch being shipped, stale, still stops')
+    pm(other, 'REAL ask-answered: a1 is answered but open'); ok(res(True)[0] is False, 'pm: another REAL finding still stops')
+    pm(other, n=2); ok(res(True)[0] is False, 'pm: a REAL count that does not match the lines still stops')
     # skipping and before-push
     res = dict((n, o) for n, o, _ in hc.run(d, skip=('state', 'engine', 'pm', 'rules', 'evals', 'learn', 'session', 'clean', 'bundle', 'docs'), before_push=True)); ok(res['pushed'] is None, 'before-push skips pushed')
 

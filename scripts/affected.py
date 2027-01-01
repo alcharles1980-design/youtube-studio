@@ -24,7 +24,7 @@ WHOLE_TREE = ('test_agents_paths.py', 'test_agents_tools.py', 'test_agents_untru
               'test_fresh_clone.py', 'test_heavy_lock.py', 'test_heavy_wiring.py', 'test_machinery_deps.py', 'test_machinery_secrets.py',
               'test_no_bare_review_tags.py', 'test_no_external_fonts.py', 'test_one_record.py', 'test_pipeline_pilot.py', 'test_pipeline_spoken_dates.py',
               'test_pre_albert_evidence.py', 'test_render_fg.py', 'test_review_structure.py', 'test_rules_kb.py', 'test_rules_view.py', 'test_shellcheck.py',
-              'test_spend_one_source.py', 'test_spoken_text.py', 'test_state_slug.py', 'test_test_budget.py')
+              'test_spend_one_source.py', 'test_spoken_text.py', 'test_state_slug.py', 'test_style_v7.py', 'test_test_budget.py')
 # read the world outside the change (GitHub's branch list, origin/main, today's date, the real report): no changed file predicts their red,
 # so every change gets them and the output says which they are
 OUTSIDE = ('test_append_only.py', 'test_c9_clean_tree.py', 'test_cold_start_fixes.py', 'test_final_fixes_pages.py', 'test_fresh_clone.py', 'test_pm.py')
