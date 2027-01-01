@@ -398,6 +398,13 @@ def clip_setup(run, repo):
     net(run, 'model download', [sys.executable, '-c', PRELOAD, CLIP_REPO, CLIP_REV, *CLIP_FILES], 'fetch')
 
 
+def no_body_voice(video):
+    """True only when media.json lists files and none of them is a body narration. Anything unreadable is False: the fetch then says what is wrong."""
+    try: files = json.loads((video / 'media.json').read_text())['files']
+    except (OSError, ValueError, KeyError, TypeError): return False
+    return bool(files) and not any(re.fullmatch(r'voice/(v\d+/(final/)?)?body\.wav', k) for k in files)
+
+
 def run_pictures(run, repo, spec, token, work, missing, res=None):
     res = {} if res is None else res; res.setdefault('skipped', []); res.setdefault('timings', [])
     video = f"content/{spec['video']}"; scene = bool(spec.get('scene_film'))
@@ -406,7 +413,8 @@ def run_pictures(run, repo, spec, token, work, missing, res=None):
     clip_setup(run, repo)
     net(run, 'media fetch', ['python3', 'pipeline/imagery/media_sync.py', 'fetch', video], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
     # a scene film's page is built from the narration itself (word times, lengths): without it the pack has no page
-    if scene: net(run, 'narration fetch', ['python3', 'pipeline/imagery/media_sync.py', 'narration', video], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
+    hook_only = scene and no_body_voice(repo / video)      # the opening stage: no body narration yet, so no page and no pack; the picture readers still run
+    if scene and not hook_only: net(run, 'narration fetch', ['python3', 'pipeline/imagery/media_sync.py', 'narration', video], 'media', cwd=repo, env=dict(run.env, HF_TOKEN=token))
     lap('media fetch')
     # YS_RENDER_PYTHON: the job installs playwright into its own python; without this the engine looks for ~/.venvs/render and films nothing
     offline = dict(run.env, HF_HUB_OFFLINE='1', YS_RENDER_PYTHON=sys.executable, YS_OCR_WORKERS=str(cpus()), OMP_THREAD_LIMIT='1',      # everything the checks need is here now
@@ -416,12 +424,16 @@ def run_pictures(run, repo, spec, token, work, missing, res=None):
     warm_caches(run, repo, video, offline); lap('OCR and note match, side by side')
     # inside WORK/ under the gates' own name pattern, so the pack's checks find their built page as they do on the workstation (near copies, same scene, shot kinds)
     packdir = repo / 'WORK' / f"pictures_cloud_{spec['video']}"
-    run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(packdir), '--work', str(packdir) + '_work'], repo, env=offline); lap('pictures pack')
-    m = packdir / 'map.md'; text = m.read_text() if m.exists() else ''
-    bad = absent_lines(text) + map_failures(text); s = run.steps[-1]
-    if bad:
-        s.update(ok=False, failing=s['failing'] + bad)
-        if not s.get('none'): run.say(f'YS-RED {run.tag} ' + json.dumps([s['name'], s['rc'], bad[-5:]]))
+    if hook_only:
+        why = 'pictures_pack NOT RUN: media.json records no body narration (opening stage), so there is no page to build'
+        run.say(why); run.steps.append(dict(name='pictures_pack', rc=1, ok=False, seconds=0, failing=[], none=why))
+    else:
+        run.step('pictures_pack', ['python3', 'pipeline/qa/pictures_pack.py', video, str(packdir), '--work', str(packdir) + '_work'], repo, env=offline); lap('pictures pack')
+        m = packdir / 'map.md'; text = m.read_text() if m.exists() else ''
+        bad = absent_lines(text) + map_failures(text); s = run.steps[-1]
+        if bad:
+            s.update(ok=False, failing=s['failing'] + bad)
+            if not s.get('none'): run.say(f'YS-RED {run.tag} ' + json.dumps([s['name'], s['rc'], bad[-5:]]))
     def absent(tool):      # a named check that is missing: a step that did not pass, and no red
         missing.append(f'pipeline/qa/{tool}.py')
         run.steps.append(dict(name=tool, rc=1, ok=False, seconds=0, failing=[], none=f'pipeline/qa/{tool}.py is not in this commit'))

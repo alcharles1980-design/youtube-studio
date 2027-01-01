@@ -28,11 +28,12 @@ def pack_stub(lines, extra=''):
 def ALL(**change): return [change.get(n, f'{n} PASS (ok)') for n in LINES if change.get(n, '') is not None]
 
 
-def job(files, scene=False):
+def job(files, scene=False, media=None):
     """the runner's pictures mode on a stand-in commit -> (result, every command it ran or would have run)"""
     m = base.runner(); d = tmp(); src = d / 'src'; (src / 'pipeline/qa').mkdir(parents=True); (src / 'pipeline/imagery').mkdir()
     (src / 'pipeline/imagery/media_sync.py').write_text("import os, sys\nassert os.environ['HF_TOKEN']\n")
     for name, body in files.items(): (src / f'pipeline/qa/{name}.py').write_text(body)
+    if media is not None: (src / 'content/x').mkdir(parents=True); (src / 'content/x/media.json').write_text(json.dumps({'files': {k: {'sha256': 'a'} for k in media}}))
     base.git(src, 'init', '-q', '-b', 'main'); base.git(src, 'add', '-A'); base.git(src, 'commit', '-qm', 'x')
     real = m.Run.must; ran = []
     def must(self, cmd, **kv):
@@ -61,6 +62,16 @@ def test_a_scene_film_skips_note_screen_and_fetches_its_narration():
     res, ran, _ = job(dict(TOOLS, pictures_pack=pack_stub(ALL())))      # any other film: as before
     assert [s['name'] for s in res['steps']] == ['pictures_pack', 'note_screen', 'ocr_check', 'note_match'] and not res['skipped'], res
     assert not any('narration' in c for c in ran), ran
+
+
+def test_a_scene_film_at_the_opening_stage_still_has_its_pictures_read():
+    res, ran, _ = job(dict(TOOLS, pictures_pack='import sys\nsys.exit(1)\n'), scene=True, media=['voice/v3/final/hook_mix.wav'])
+    steps = {s['name']: s for s in res['steps']}
+    assert not any('narration' in c for c in ran), ran
+    assert steps['ocr_check']['ok'] and steps['note_match']['ok'], res
+    assert steps['pictures_pack']['none'] and not res['ok'], ('the pack did not run: no pass', res)
+    res, ran, _ = job(dict(TOOLS, pictures_pack=pack_stub(ALL())), scene=True, media=['voice/v3/final/hook_mix.wav', 'voice/v3/final/body.wav'])
+    assert any(c.endswith('media_sync.py narration content/x') for c in ran) and res['ok'], (ran, res)
 
 
 def test_the_job_can_film_and_puts_the_pack_where_the_checks_look():
