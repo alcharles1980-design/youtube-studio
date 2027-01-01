@@ -10,7 +10,7 @@ How to read it: a headline fault is charged to the scene's FIRST screen; a sourc
 - mv_p01_02 (h02.2) FAIL "Networking: gear that links computers" | SOURCE LINE: "Facts: Nvidia Form 10-K, 25 Feb 2026." -> Facts: Nvidia Form 10-K, 25 Feb 2026; NIST glossary. (the plain words on networking rest on c272 (NIST)) | rows c272 nist-glossary-network-excerpt.txt
 - mv_p02_01 (h03.1) PASS "Why pay a competitor?" | a question or our own words: no fact of its own
 - mv_p02_02 (h03.2) PASS "A company its own report calls a competitor" | c23 nvidia-2026-02-25-10k-excerpt.txt
-- mv_p02_03 (h03.3) FAIL "The announcement gives no reason" | TEXT: "The announcement gives no reason" -> The announcement gives no reason for it (it gives reasons for the partnership; only the cash has none (c11)) | SOURCE LINE: "Facts: joint release, 31 Mar 2026." -> Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026. (screen 2 (its own report) is Nvidia's 10-K, c23) | rows c11 nvidia-2026-03-31-press-release-marvell.txt
+- mv_p02_03 (h03.3) FAIL "The announcement gives no reason" | TEXT: "The announcement gives no reason" -> The announcement: no reason for the cash (it gives reasons for the partnership; only the cash has none (c11)) | SOURCE LINE: "Facts: joint release, 31 Mar 2026." -> Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026. (screen 2 (its own report) is Nvidia's 10-K, c23) | rows c11 nvidia-2026-03-31-press-release-marvell.txt
 - mv_p02_04 (h04.1) PASS "Jensen Huang, who runs Nvidia" | a question or our own words: no fact of its own
 - mv_p02_05 (h04.2) PASS "Asked on CNBC, 31 March 2026" | c273 cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
 - mv_p02_06 (h04.3) PASS "His answer, set against the filings" | a question or our own words: no fact of its own
@@ -102,9 +102,9 @@ Result: 19 screens, 17 PASS, 2 FAIL.
 - mv_p19_05 (c3e.1) PASS "$10bn, his figure: partly in shares" | c150 marvell-2026-06-02-computex-keynote-captions-excerpt.txt; c149 marvell-2020-10-29-8k-inphi-excerpt.txt [rows: c150 c298 -> c150 c149]
 - mv_p20_01 (c3f.1) FAIL "Both worked out as homerun combinations for us" | TEXT: ""Both worked out as homerun combinations for us"" -> "both worked out as homerun combinations for us" (a fragment of his sentence: the source has it in small letters, mid-sentence (c288)) | rows c288 marvell-2026-12-02-ubs-fireside-transcript-425.txt
 - mv_p20_02 (c3g.1) PASS "The accounts tell a slower story" | c158 edgar_MRVL.csv; c159 edgar_MRVL.csv; c160 edgar_MRVL.csv; c161 edgar_MRVL.csv; c162 edgar_MRVL.csv [rows: none -> c158 c159 c160 c161 c162]
-- mv_p20_03 (c3g.2) PASS "Our sum, from Marvell’s filings" | c163 our sum: c158 + c159 + c160 + c161 + c162 [rows: none -> c163]
+- mv_p20_03 (c3g.2) FAIL "Our sum, from Marvell’s filings" | SOURCE LINE: "Facts: Marvell Forms 10-K, 2023 to 2026; our sum." -> Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum. (a span of years names no document (c158 to c162)) | rows c163 our sum: c158 + c159 + c160 + c161 + c162 [rows: none -> c163]
 - mv_p20_04 (c3gb.1) PASS "A net loss five years running" | c158 edgar_MRVL.csv; c159 edgar_MRVL.csv; c160 edgar_MRVL.csv; c161 edgar_MRVL.csv; c162 edgar_MRVL.csv
-- mv_p20_05 (c3gb.2) FAIL "About $2.68bn of losses, our sum" | GRAPHIC: "of net losses over five years (our sum)" -> figure: About $2.68bn (exact sum $2.6802bn (c256)) | rows c163 our sum: c158 + c159 + c160 + c161 + c162; c256 our sum: 0 - c163
+- mv_p20_05 (c3gb.2) FAIL "About $2.68bn of losses, our sum" | GRAPHIC: "of net losses over five years (our sum)" -> figure: About $2.68bn (exact sum $2.6802bn (c256)) | SOURCE LINE: "Facts: Marvell Forms 10-K, 2023 to 2026; our sum." -> Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum. (a span of years names no document (c158 to c162)) | rows c163 our sum: c158 + c159 + c160 + c161 + c162; c256 our sum: 0 - c163
 - mv_p20_06 (c3h.1) PASS "The charge for bought firms beat the loss" | c246 marvell-2026-03-11-10k.txt; c161 edgar_MRVL.csv; c162 edgar_MRVL.csv
 - mv_p20_07 (c3h.2) PASS "A charge on paper: no cash goes out" | c246 marvell-2026-03-11-10k.txt
 - mv_p21_01 (c3i.1) PASS "About 3.5 times his first year’s sales" | c139 marvell-2017-03-28-10k-excerpt.txt; c140 marvell-2026-03-11-10k.txt; c141 our sum: c140 / c139
@@ -114,7 +114,7 @@ Result: 19 screens, 17 PASS, 2 FAIL.
 - mv_p21_05 (c3j.1) PASS "Our view: far more sales" | c141 our sum: c140 / c139 [rows: none -> c141]
 - mv_p21_06 (c3j.2) PASS "But not yet a steady profit" | c163 our sum: c158 + c159 + c160 + c161 + c162; c164 marvell-2026-03-11-10k.txt; c165 marvell-2026-03-11-10k.txt [rows: none -> c163 c164 c165]
 - mv_p21_07 (c3j.3) FAIL "So why would Nvidia want in?" | SOURCE LINE: "none" -> Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; Form 8-K, 31 Mar 2026; our view. (no source line) | rows c01 marvell-2026-03-31-8k-nvidia-preferred.txt
-Result: 29 screens, 17 PASS, 12 FAIL.
+Result: 29 screens, 16 PASS, 13 FAIL.
 
 ## Chapter 4 (p22 to p27)
 - mv_p22_01 (c4a.1) PASS "One part aimed at Nvidia’s customers" | c247 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
@@ -287,3 +287,37 @@ Result: 36 screens, 19 PASS, 17 FAIL.
 - mv_p43_05 (cz2c.1) PASS "We work with everybody" | c286 recordings-heard-2026-12-30-keynote-and-cnbc.txt
 - mv_p43_06 (cz2c.2) FAIL "Can Marvell stay the Switzerland of its industry?" | SOURCE LINE: "Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026." -> Facts: Marvell's keynote video, 2 Jun 2026. (the 8-Ks hold nothing on this scene) | rows c286 recordings-heard-2026-12-30-keynote-and-cnbc.txt
 Result: 10 screens, 4 PASS, 6 FAIL.
+
+## Total: 259 of 259 screens; 155 PASS, 104 FAIL
+- Opening (p0 to p6): 27 screens, 9 FAIL
+- Chapter 1 (p7 to p11): 27 screens, 8 FAIL
+- Chapter 2 (p12 to p16): 19 screens, 2 FAIL
+- Chapter 3 (p17 to p21): 29 screens, 13 FAIL
+- Chapter 4 (p22 to p27): 39 screens, 16 FAIL
+- Chapter 5 (p28 to p30): 31 screens, 12 FAIL
+- Chapter 6 (p31 to p35): 41 screens, 21 FAIL
+- Chapter 7 and payoff (p36 to p41): 36 screens, 17 FAIL
+- Close (p42 to p43): 10 screens, 6 FAIL
+
+Changes by kind: {'TEXT': 33, 'HEADLINE': 15, 'GRAPHIC': 17, 'SMALL LINE': 1, 'SOURCE LINE': 61, 'ROWS': 38}. Most FAILs are source lines and labels, not figures: no figure on screen differs from its source.
+
+## The 8 CARD-SOURCES FAILs: all 8 cleared (the tool now prints 0 FAIL)
+The tool matched by value to the wrong row; each scene now owns its row through `used_in: scene <id>`. Where the line itself was also wrong, the new line is given.
+1. h01 $8.19bn: row c140 (Form 10-K, 11 Mar 2026). The line is right: no change.
+2. c1e $2.65bn: row c285 (Form 10-K, 28 Mar 2017). The line is right: no change.
+3. c2c $2.65bn: row c285 (Form 10-K, 28 Mar 2017). The line is right: no change.
+4. c2eb under 10%: row c134 (keynote, 2 Jun 2026). The line is right: no change.
+5. c3c 85%: row c145 (podcast). Line gains the source of the explanation: "Facts: A Bit Personal podcast, 20 Feb 2026; BDC glossary, 17 Sep 2024."
+6. c3e $10bn: row c150 (keynote); paid partly in shares: row c149 (joint release). The line is right: no change.
+7. c5fb $8.19bn: row c140. New line: "Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-K, 11 Mar 2026; our sums."
+8. c7ab $8.19bn: row c140; the 10-K was missing. New line: "Facts: Marvell earnings call, 1 Dec 2026; Form 10-K, 11 Mar 2026; our sum."
+
+## Carried notes
+- Jury card (c1d.3, c1d.4): FAIL. The verdict of 26 Dec 2012 is in the judgment of 14 Jan 2013 (c111: $1,169,140,271); the line named only the final judgment of 7 May 2014 (c315: $1,535,889,387.60). New line names both. Neither sum is on screen; if one is ever added, the jury's is the first and never the second.
+- Lumentum $52bn (c6c.3): row c196 supports it ("estimated preliminary merger consideration of $52.0 billion", at $122.28 a share, 20 Nov 2026). FAIL only for the missing "About". c195 ($115 billion, enterprise value, 28 Oct prices) is a different measure and is taken off the screen's rows.
+- "AI inference accelerators" (c5bb.2): the filing (c61) names them and does not explain them. New row c316 (Nvidia's glossary) supports "run trained AI". Words stay; the source line gains the glossary.
+
+## Limits
+- Podcast rows (c129, c130, c138, c145, c146, c247, c248) are captions not checked against the sound: the screens report them as his account.
+- Murphy's and Huang's spoken lines rest on the captions and on speech recognition of the recordings, not on a human ear.
+- Pictures themselves do not exist yet: only words were audited.
