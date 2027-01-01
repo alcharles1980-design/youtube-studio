@@ -501,14 +501,14 @@ scenes:
     people: true
   - f: "Take Nvidia's shares"
     'on': "Lumentum, swap"
-    t: "Each Lumentum share becomes 4.5 Marvell"
+    t: "Each Lumentum share becomes four and a half Marvell"
     k: "figure"
     at: "TR"
     sh: c i g p w
     set: "molten gold poured into small moulds"
     s: "close side view of glowing molten gold being poured from one dark crucible into a row of small plain iron moulds on a workshop bench, bright orange glow, dark background, no person"
     rows: ["c48"]
-    g: {"title": "HOW THE SWAP WORKS", "list": [{"n": 1, "text": "Each Lumentum share becomes 4.5 Marvell shares", "on": "Take Nvidia's"}]}
+    g: {"title": "HOW THE SWAP WORKS", "list": [{"n": 1, "text": "Each Lumentum share becomes four and a half Marvell shares", "on": "Take Nvidia's"}]}
   - f: Marvell shares,
     'on': 12.9 million
     t: About 12.9m Marvell shares

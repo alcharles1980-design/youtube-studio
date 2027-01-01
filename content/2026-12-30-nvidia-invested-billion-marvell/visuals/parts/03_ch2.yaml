@@ -15,7 +15,6 @@ scenes:
     set: "appointment folder and fountain pen"
     s: "an open dark green leather document folder holding one blank cream sheet, a black fountain pen lying across it, on a polished walnut desk in morning window light, seen from above, nothing written or printed."
     rows: ["c125"]
-    g: {"title": "THE NEW BOSS", "list": [{"n": 1, "text": "Matt Murphy: next chief executive", "on": "Matt Murphy"}, {"n": 2, "text": "Announced June 2016", "on": "announced"}]}
   - f: "June 2016"
     'on': '43'
     t: At 43, after 22 years at Maxim

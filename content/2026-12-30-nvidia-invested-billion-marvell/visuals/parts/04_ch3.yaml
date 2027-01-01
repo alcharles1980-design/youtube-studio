@@ -19,14 +19,14 @@ scenes:
   - f: "In December 2016"
     id: "mv_p17_02"
     'on': "says, he"
-    t: "December 2016, he says: 4 names on a slide"
+    t: "He says: four names on a slide"
     k: "date"
     at: "TR"
     sh: m i g p w
     set: "four closed folders on a table"
     s: "exactly four closed coloured folders laid in a straight evenly spaced row on a polished dark boardroom table, leather chairs behind, warm light."
     rows: ["c138"]
-    g: {"title": "HIS SLIDE, DECEMBER 2016", "list": [{"n": 1, "text": "Four companies to consider", "on": "In December"}]}
+    g: {"title": "HIS SLIDE", "list": [{"n": 1, "text": "Four companies to consider", "on": "In December"}]}
   - f: "and Marvell went"
     id: "mv_p17_04"
     'on': "and Marvell"
@@ -296,17 +296,17 @@ scenes:
   - f: "yearly sales"
     id: "mv_p20_31"
     'on': "three and a half"
-    t: "About 3.5x his first year’s sales (our sum)"
+    t: "Yearly sales, about three and a half times (our sum)"
     k: "sum"
     at: "TR"
     sh: w i g p w
     set: "small sapling beside a tall young tree"
     s: "a small sapling in a clay pot standing beside a much taller young tree in a larger clay pot, against a plain blue wall in bright sunlight, no lettering."
     rows: ["c139", "c140", "c141"]
-    g: {"title": "YEARLY SALES (OUR SUM)", "list": [{"n": 1, "text": "About 3.5 times his first year", "on": "yearly sales"}]}
+    g: {"title": "YEARLY SALES (OUR SUM)", "list": [{"n": 1, "text": "About three and a half times his first year", "on": "yearly sales"}]}
   - f: "in his first year"
     'on': "in his first"
-    t: "Partly bought: Cavium added $487.1m of sales by Feb 2019"
+    t: "Partly bought: Cavium added sales"
     k: "label"
     at: "TR"
     sh: m i g p w

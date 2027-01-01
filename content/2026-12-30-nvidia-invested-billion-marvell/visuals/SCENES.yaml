@@ -563,11 +563,10 @@ scenes:
     seconds: 2.96
     text:
       type: date
-      words: August to October 2026
+      words: The latest quarter
       arrives_on: In the three
       place: bottom left
       at_about_s: 67.77
-      number_style: T
     layout: chart
     rows:
     - c170
@@ -576,7 +575,7 @@ scenes:
       title: THE QUARTER
       list:
       - n: 1
-        text: Three months to 31 October 2026
+        text: Its latest three months
         'on': In the
     shot:
       framing: wide
@@ -1491,25 +1490,16 @@ scenes:
       arrives_on: said yes
       place: bottom left
       at_about_s: 198.47
-      number_style: T
-    layout: chart
+      number_style: O
+    layout: photo
     rows:
     - c125
     credit: ILLUSTRATION
-    graphic:
-      title: THE NEW BOSS
-      list:
-      - n: 1
-        text: 'Matt Murphy: next chief executive'
-        'on': Matt Murphy
-      - n: 2
-        text: Announced June 2016
-        'on': announced
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: chart
+      kind: document
       tone: warm
   - file: visuals/backgrounds/mv_p12_02.jpg
     from_words: June 2016
@@ -2028,17 +2018,16 @@ scenes:
     seconds: 6.3
     text:
       type: date
-      words: 'December 2016, he says: 4 names on a slide'
+      words: 'He says: four names on a slide'
       arrives_on: says, he
       place: top right
       at_about_s: 286.07
-      number_style: T
     layout: chart
     rows:
     - c138
     credit: ILLUSTRATION
     graphic:
-      title: HIS SLIDE, DECEMBER 2016
+      title: HIS SLIDE
       list:
       - n: 1
         text: Four companies to consider
@@ -2681,11 +2670,10 @@ scenes:
     seconds: 5.19
     text:
       type: sum
-      words: About 3.5x his first year’s sales (our sum)
+      words: Yearly sales, about three and a half times (our sum)
       arrives_on: three and a half
       place: top right
       at_about_s: 374.46
-      number_style: T
     layout: chart
     rows:
     - c139
@@ -2696,7 +2684,7 @@ scenes:
       title: YEARLY SALES (OUR SUM)
       list:
       - n: 1
-        text: About 3.5 times his first year
+        text: About three and a half times his first year
         'on': yearly sales
     shot:
       framing: wide
@@ -2710,11 +2698,10 @@ scenes:
     seconds: 3.33
     text:
       type: label
-      words: 'Partly bought: Cavium added $487.1m of sales by Feb 2019'
+      words: 'Partly bought: Cavium added sales'
       arrives_on: in his first
       place: top right
       at_about_s: 377.24
-      number_style: T
     layout: chart
     rows:
     - c291
@@ -3593,21 +3580,15 @@ scenes:
       arrives_on: no reason
       place: bottom left
       at_about_s: 503.85
-    layout: chart
+    layout: photo
     rows:
     - c11
     credit: ILLUSTRATION
-    graphic:
-      title: THE ANNOUNCEMENT
-      list:
-      - n: 1
-        text: Gives no reason for the cash
-        'on': no reason
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: chart
+      kind: document
       tone: cool
   source_line: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
 - paragraph: 26
@@ -4216,13 +4197,12 @@ scenes:
       arrives_on: 2026, Marvell
       place: top right
       at_about_s: 603.0
-      number_style: T
     layout: chart
     rows:
     - c63
     credit: ILLUSTRATION
     graphic:
-      title: A WARRANT, AUGUST 2026
+      title: A WARRANT
       list:
       - n: 1
         text: A right to buy Marvell shares
@@ -5757,11 +5737,10 @@ scenes:
     seconds: 3.7
     text:
       type: figure
-      words: Each Lumentum share becomes 4.5 Marvell
+      words: Each Lumentum share becomes four and a half Marvell
       arrives_on: Lumentum, swap
       place: top right
       at_about_s: 830.96
-      number_style: T
     layout: chart
     rows:
     - c48
@@ -5770,7 +5749,7 @@ scenes:
       title: HOW THE SWAP WORKS
       list:
       - n: 1
-        text: Each Lumentum share becomes 4.5 Marvell shares
+        text: Each Lumentum share becomes four and a half Marvell shares
         'on': Take Nvidia's
     shot:
       framing: close
@@ -6423,11 +6402,10 @@ scenes:
     seconds: 4.07
     text:
       type: key phrase
-      words: So why pay a competitor $2bn?
+      words: So why pay a competitor?
       arrives_on: 2 billion
       place: lower band, full width
       at_about_s: 930.49
-      number_style: T
     layout: chart
     rows:
     - c02
@@ -6437,7 +6415,7 @@ scenes:
       title: THE PUZZLE
       list:
       - n: 1
-        text: Nvidia put $2bn into a competitor
+        text: Nvidia put money into a competitor
         'on': So why
     shot:
       framing: medium

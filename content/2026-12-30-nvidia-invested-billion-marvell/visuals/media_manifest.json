@@ -473,8 +473,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p12_01.jpg",
-   "sha256": "fc9b11397e4a4acb47622d9782a175c0dd689d9eb672232620dfd2899f0ae60c",
-   "size": 110119,
+   "sha256": "83972f1f4bd5df1650135660f41cc7f34efb883954a5c164f486364592e09acc",
+   "size": 434761,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p12_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1019,8 +1019,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p25_08.jpg",
-   "sha256": "6e00d6f5448503df53a36fd0b93eda319affaede2166a25d25ce139e771a8f99",
-   "size": 86736,
+   "sha256": "b3bf308b6c22a95b13a10d87946b815304c867df270a15664517848453185ea6",
+   "size": 385600,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1159,8 +1159,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p28_06.jpg",
-   "sha256": "d4c7ddb171991725372c37b4c3d9f689404630e7681709bda516ebc23ca3ce5e",
-   "size": 534139,
+   "sha256": "0aad46bebaa256d4d01ab5c20264ccdab00b026b1816616c0de0816eeb163eb1",
+   "size": 462938,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3147,8 +3147,8 @@
   },
   {
    "path": "visuals/depth/mv_p28_06.png",
-   "sha256": "00dad757d8ec1499c492534666e6d0b63cf398e8e74d36f1f7ce16472800de02",
-   "size": 162970,
+   "sha256": "6a358485057aed95b13b3ac87bb69433809800994d86182818e2f60bd960d058",
+   "size": 148340,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },

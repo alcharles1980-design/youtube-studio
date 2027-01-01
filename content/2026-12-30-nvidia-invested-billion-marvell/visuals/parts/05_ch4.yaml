@@ -355,7 +355,6 @@ scenes:
     set: "empty envelope on a desk"
     s: "an opened empty plain envelope on a dark desk, single cool lamp"
     rows: ["c11"]
-    g: {"title": "THE ANNOUNCEMENT", "list": [{"n": 1, "text": "Gives no reason for the cash", "on": "no reason"}]}
 - p: 26
   id: c4i
   headline: Huang gave a reason on CNBC

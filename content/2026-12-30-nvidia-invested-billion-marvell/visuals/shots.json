@@ -475,7 +475,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "warm",
   "setting": "appointment folder and fountain pen"
  },
@@ -1067,7 +1067,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "cool",
   "setting": "empty envelope on a desk"
  },

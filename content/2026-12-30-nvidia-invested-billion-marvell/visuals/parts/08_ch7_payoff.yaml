@@ -191,14 +191,14 @@ scenes:
   pics:
   - f: "So why"
     'on': "2 billion"
-    t: "So why pay a competitor $2bn?"
+    t: "So why pay a competitor?"
     k: "key phrase"
     at: "LB"
     sh: m i g d c
     set: "chess king handed across the board"
     s: "a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close"
     rows: ["c02", "c23"]
-    g: {"title": "THE PUZZLE", "list": [{"n": 1, "text": "Nvidia put $2bn into a competitor", "on": "So why"}]}
+    g: {"title": "THE PUZZLE", "list": [{"n": 1, "text": "Nvidia put money into a competitor", "on": "So why"}]}
   - f: "Huang's own"
     'on': "is that"
     t: "Huang's answer: it grows Nvidia's ecosystem"

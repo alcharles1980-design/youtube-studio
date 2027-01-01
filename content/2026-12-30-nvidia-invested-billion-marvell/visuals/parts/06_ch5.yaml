@@ -77,7 +77,7 @@ scenes:
     at: "TR"
     sh: c i g p w
     set: "two chips side by side on a board"
-    s: "macro of a green circuit board carrying two square chips side by side, one large and one smaller, joined by many fine copper traces, cool light, no lettering."
+    s: "top down flat view of one whole long server circuit board on a white bench, a big silver finned heatsink in the middle, two slim add-in cards beside it, black fans at one end, bright even daylight, wide, no lettering."
     rows: ["c61"]
   - f: "Some run AI"
     id: mv_p28_08
@@ -139,7 +139,7 @@ scenes:
     set: "sealed envelope on dark wood"
     s: "a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close"
     rows: ["c63"]
-    g: {"title": "A WARRANT, AUGUST 2026", "list": [{"n": 1, "text": "A right to buy Marvell shares", "on": "In August"}]}
+    g: {"title": "A WARRANT", "list": [{"n": 1, "text": "A right to buy Marvell shares", "on": "In August"}]}
   - f: a right to buy
     id: mv_p29_02
     'on': 59 million

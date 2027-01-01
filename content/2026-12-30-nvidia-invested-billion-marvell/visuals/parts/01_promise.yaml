@@ -20,14 +20,14 @@ scenes:
   - f: "In the three"
     id: "mv_p01_31"
     'on': "In the three"
-    t: "August to October 2026"
+    t: "The latest quarter"
     k: "date"
     at: "BL"
     sh: w o g p w
     set: "autumn leaves on a quiet road"
     s: "a quiet country road covered in orange autumn leaves between bare trees, low morning sun, nobody there."
     rows: ["c170"]
-    g: {"title": "THE QUARTER", "list": [{"n": 1, "text": "Three months to 31 October 2026", "on": "In the"}]}
+    g: {"title": "THE QUARTER", "list": [{"n": 1, "text": "Its latest three months", "on": "In the"}]}
   - f: "it sold"
     'on': "3.16 billion"
     t: "$3.16bn of sales, Aug to Oct 2026"

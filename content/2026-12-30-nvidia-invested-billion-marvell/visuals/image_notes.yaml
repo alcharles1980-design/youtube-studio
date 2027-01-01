@@ -945,7 +945,8 @@ images:
     people: true
   mv_p28_06:
     p: 28
-    note: macro of a green circuit board carrying two square chips side by side, one large and one smaller, joined by many fine copper traces, cool light, no lettering..
+    note: top down flat view of one whole long server circuit board on a white bench, a big silver finned heatsink in the middle, two slim add-in cards beside it, black fans at one end, bright even daylight,
+      wide, no lettering..
     w: 1920
     h: 1088
     setting: two chips side by side on a board
