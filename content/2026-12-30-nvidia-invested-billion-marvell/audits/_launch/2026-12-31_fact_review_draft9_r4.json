@@ -54,7 +54,12 @@
   },
   "ignored": {},
   "launched": "2026-12-31 22:01 ET",
-  "state": "launched",
+  "state": "saved",
   "albert_word": null,
-  "frames": []
+  "frames": [],
+  "saved": "2026-12-31 22:04 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "920ba2bd1359c52a253e2bdf2708efabb02fdf8300ba0dee4f20448a6abd77bd"
 }
