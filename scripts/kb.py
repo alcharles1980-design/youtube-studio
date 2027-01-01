@@ -31,7 +31,7 @@ def _root():
 ROOT = _root()
 sys.path.insert(0, str(HOME / 'scripts'))
 from clock import now      # Albert's day, never the machine's
-VERSION = '4'                        # change it when chunking changes: the index is rebuilt
+VERSION = '5'                        # change it when chunking changes: the index is rebuilt
 MODEL = 'minishlab/potion-base-8M'
 DAYS = 14                            # a branch with no commit for longer is left out (main holds what was merged)
 LIVE = 'learning/live'
@@ -78,7 +78,7 @@ def kind_of(rel):
 def squash(t): return ' '.join(t.split())
 
 
-def pieces(rel, kind, text):
+def pieces(rel, kind, text, least=5):
     """-> [(line, heading, words)]: one table row, bullet (with its continuation lines) or paragraph each, under the heading it stands in."""
     out = []
     if rel.endswith('.jsonl'):
@@ -106,7 +106,7 @@ def pieces(rel, kind, text):
         b = not fence and re.match(r'(?:[-*]|\d+\.)\s+(?:\[[ x~]\]\s+)?(.*)', raw)
         if b or last is None: last = [n, head, (b.group(1) if b else raw.strip())]; out.append(last)
         else: last[2] += ' ' + raw.strip()
-    return [(n, h, squash(t)) for n, h, t in out if len(t.split()) >= 5]
+    return [(n, h, squash(t)) for n, h, t in out if len(t.split()) >= least]
 
 
 def cut(rel, kind, text):
@@ -164,11 +164,13 @@ def sources(db):
             if not rel or not kind_of(rel): continue
             f = w / rel
             try: s = f.stat()
-            except OSError: continue
+            except OSError: continue      # deleted between the listing and the reading
             sig = f'{s.st_size}:{s.st_mtime_ns}'; had = stat.get(str(f))
             if had and had[0] == sig: cid = had[1]
             else:
-                data = f.read_bytes(); cid = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest(); fresh.append((str(f), sig, cid))
+                try: data = f.read_bytes()
+                except OSError: continue
+                cid = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest(); fresh.append((str(f), sig, cid))
             pages[rel] = cid
         changed(br, pages, base_of(git('rev-parse', 'HEAD', root=w).decode().strip()), lambda rel, cid, w=w: ('file', w / rel))
     db.executemany('insert or replace into disk values (?,?,?)', fresh)
@@ -199,14 +201,43 @@ def vectors(texts):
     v = model().encode(texts).astype('float32'); return v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9)
 
 
+def drop_index(old_only=False):
+    for f in home().glob('index-*'):
+        if not (old_only and f.name.startswith(f'index-v{VERSION}.')): f.unlink(missing_ok=True)
+
+
+def whole(job):
+    """Run a job on the index; a damaged index file is thrown away and built once more (it is only a cache). 'Locked' and the like are not damage."""
+    try: return job()
+    except sqlite3.DatabaseError as e:
+        if isinstance(e, sqlite3.OperationalError) and 'malformed' not in str(e): raise
+        print('kb: the index file was damaged: building it again', file=sys.stderr); drop_index(); return job()
+
+
+def withdrawn(db):
+    """-> {(content id, line)} of this work copy's rule pages that scripts/rules.py takes out (superseded, not in force, no longer true): one reader of that question. Kept until a page changes."""
+    files = sorted((ROOT / 'channel').glob('*.md')) + [ROOT / 'rules/meta.jsonl', ROOT / 'AGENTS.md']; h = lambda d: hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
+    ids = {f.relative_to(ROOT).as_posix(): h(f.read_bytes()) for f in files if f.is_file()}; key = hashlib.sha1(json.dumps(ids).encode()).hexdigest()
+    got = db.execute('select rows from withdrawn where key=?', (key,)).fetchone()
+    if got: return {tuple(x) for x in json.loads(got[0])}
+    try:
+        import rules; units = rules.read_units(ROOT); rules.mark_status(units, rules.read_meta(ROOT), rules.records(ROOT), ROOT)
+        rows = sorted({(ids.get(getattr(u, 'rel', None) or f'channel/{u.src}', ''), u.line) for u in units if u.out} - {('', 0)})
+    except (Exception, SystemExit) as e: print(f'kb: the withdrawn rules could not be read from rules.py ({type(e).__name__}): only the page marks are used', file=sys.stderr); return set()
+    with db: db.execute('insert or replace into withdrawn values (?,?)', (key, json.dumps(rows)))
+    return {tuple(x) for x in rows}
+
+
 def open_index():
     f = home() / f'index-v{VERSION}.sqlite'
+    if not f.exists(): drop_index(old_only=True)
     db = sqlite3.connect(f, timeout=60); db.execute('pragma journal_mode=wal')
     db.executescript('''create table if not exists disk(path text primary key, sig text, cid text);
         create table if not exists trees(sha text primary key, tree text);
         create table if not exists bases(a text, b text, base text, primary key(a, b));
         create table if not exists done(cid text, kind text, primary key(cid, kind));
         create table if not exists piece(id integer primary key, cid text, kind text, line int, head text, body text, hash text, dead int, vec blob);
+        create table if not exists withdrawn(key text primary key, rows text);
         create index if not exists piece_cid on piece(cid);
         create virtual table if not exists words using fts5(head, body, tokenize='porter unicode61');''')
     return db
@@ -214,6 +245,8 @@ def open_index():
 
 def refresh(db):
     """Bring the index up to date: only content never seen before is read. -> {content id: places}"""
+    try: from rules import dead_spans_in
+    except ImportError: dead_spans_in = lambda text: []      # a copy without rules.py: only the marks on the line itself
     with db:
         db.execute('begin immediate')
         where, read = sources(db)
@@ -228,9 +261,11 @@ def refresh(db):
                 e = raw.index(b'\n', p); h = raw[p:e].split(); size = int(h[2]); text[h[0].decode()] = raw[e + 1:e + 1 + size]; p = e + 2 + size
         new = []
         for cid, kind, rel in todo:
-            data = text.get(cid) if read[cid][0] == 'blob' else read[cid][1].read_bytes()
-            for n, h, t in cut(rel, kind, (data or b'').decode(errors='replace')):
-                new.append((cid, kind, n, h, t, hashlib.sha1((kind + t).encode()).hexdigest()[:16], int(bool(DEAD.search(h + ' ' + t)))))
+            try: data = text.get(cid) if read[cid][0] == 'blob' else read[cid][1].read_bytes()
+            except OSError: continue
+            body = (data or b'').decode(errors='replace'); dead = dead_spans_in(body) if rel.endswith('.md') else []
+            for n, h, t in cut(rel, kind, body):
+                new.append((cid, kind, n, h, t, hashlib.sha1((kind + t).encode()).hexdigest()[:16], int(bool(DEAD.search(h + ' ' + t) or any(a <= n <= b for a, b, _ in dead)))))
             db.execute('insert or ignore into done values (?,?)', (cid, kind))
         for r in new:
             i = db.execute('insert into piece(cid, kind, line, head, body, hash, dead) values (?,?,?,?,?,?,?)', r).lastrowid
@@ -248,26 +283,33 @@ def asked(q): return [w for w in re.findall(r"[a-z0-9_.$%-]+", q.lower()) if w.s
 
 class KB:
     def __init__(self):
-        import numpy as np
-        t = time.time(); self.db = open_index(); self.where = refresh(self.db); self.here = branch(); self.np = np
+        t = time.time(); self.db = open_index(); self.where = refresh(self.db); self.here = branch(); out = withdrawn(self.db)
+        try: import numpy as np
+        except ImportError: np = None      # words only
+        self.np = np
         main = {}
         rows = self.db.execute('select id, cid, kind, line, head, body, hash, dead, vec from piece').fetchall()
         self.rows, by = {}, {}
         for i, cid, kind, line, head, body, h, dead, vec in rows:
             places = [(b, r) for b, r in self.where.get(cid, ()) if kind_of(r) == kind]
             if not places: continue                   # an older text of a page: no branch holds it now
-            if h in by: self.rows[by[h]]['places'] |= {(b, r, line) for b, r in places}; continue
+            dead = int(bool(dead or (cid, line) in out))
+            if h in by:
+                old = self.rows[by[h]]; old['places'] |= {(b, r, line) for b, r in places}
+                if any(b != BASE for b, _ in places): old['dead'] = old['dead'] and dead      # in force somewhere = in force
+                continue
             by[h] = i; self.rows[i] = dict(id=i, kind=kind, head=head, body=body, hash=h, dead=dead, vec=vec, places={(b, r, line) for b, r in places})
         for i in [i for i, r in self.rows.items() if {b for b, _, _ in r['places']} & {BASE} and not any(b == 'main' for b, _, _ in r['places'])]: del self.rows[i]      # main has changed or dropped it
         for r in self.rows.values(): r['places'] = {x for x in r['places'] if x[0] != BASE}
         self.alias = {i: by[h] for i, _, _, _, _, _, h, _, _ in rows if by.get(h) in self.rows}
         self.vec_ids = [i for i, r in self.rows.items() if r['vec']]
-        self.mat = np.frombuffer(b''.join(self.rows[i]['vec'] for i in self.vec_ids), dtype='float32').reshape(len(self.vec_ids), -1) if self.vec_ids else None
+        self.mat = np.frombuffer(b''.join(self.rows[i]['vec'] for i in self.vec_ids), dtype='float32').reshape(len(self.vec_ids), -1) if self.vec_ids and np else None
         self.load_ms = int((time.time() - t) * 1000)
 
     def find(self, q, kinds=None, k=8, here=False, video=None, mode='both'):
         ok = lambda r: (not kinds or r['kind'] in kinds) and (not here or any(b == self.here for b, _, _ in r['places'])) and (not video or any(f'content/{video}/' in p for _, p, _ in r['places']))
         score = {}
+        if not asked(q): return []
         if mode != 'meaning':
             match = ' OR '.join('"%s"' % w.replace('"', '') for w in dict.fromkeys(asked(q))); n = 0
             for i, in self.db.execute('select rowid from words where words match ? order by bm25(words, 1.5, 1.0) limit 3000', (match,)):
@@ -323,7 +365,7 @@ def log(row):
 
 
 def before(agent, stage, task, video=None, who=''):
-    t = time.time(); kb = KB(); q = f'{task} {stage}' if stage not in ('every', 'ship', 'infra') else task
+    t = time.time(); kb = whole(KB); q = f'{task} {stage}' if stage not in ('every', 'ship', 'infra') else task
     print(f'BEFORE YOU START: {agent}, {stage}: {task}\n(what we already know that is nearest to this task. Full list for your stage: python3 scripts/rules.py for {agent} {stage}. More: python3 scripts/kb.py find "<words>")')
     ids, used = [], set()
     for title, kinds, k in CARD:
@@ -357,11 +399,12 @@ def all_lessons(here=False):
     for w in roots:
         for f in sorted((w / LIVE).glob('*.jsonl')):
             if here and f != live_file(): continue
-            for i, (_, r) in lessons_in(f.read_text()).items(): out[i] = (f, {**out.get(i, (f, {}))[1], **r})
+            for i, (_, r) in lessons_in(f.read_text(errors='replace')).items(): out[i] = (f, {**out.get(i, (f, {}))[1], **r})
     return out
 
 
 def append(f, row):
+    if secret(' '.join(str(v) for v in row.values())): die('that looks like a key or token: nothing is saved')      # the one place that writes, so nothing gets past it
     f.parent.mkdir(parents=True, exist_ok=True)
     with open(f, 'a') as h: h.write(json.dumps(row, ensure_ascii=False) + '\n')
 
@@ -376,10 +419,10 @@ def secret(text):
 def learn(what, fix='', agent='', stage='', cost='', source=''):
     what, fix = squash(what), squash(fix)
     if len(what.split()) < 4: die('say what went wrong in a full line (4 words or more)')
-    if secret(' '.join((what, fix, cost, source))): die('that looks like a key or token: nothing is saved')
     i = 'L' + hashlib.sha1(what.lower().encode()).hexdigest()[:7]; had = all_lessons().get(i)
+    if had and source and had[1].get('source') == source: print(f'{i}: filed from this report already'); return i
     if had:
-        n = int(had[1].get('seen', 1)) + 1; append(had[0] if had[0].is_relative_to(ROOT) else live_file(), dict(had[1], seen=n, **({'fix': fix} if fix else {}))); print(f'{i}: known already, seen {n} times now: its cause still stands. {("held by " + had[1]["by"]) if had[1].get("by") else "Nothing holds it: lock it"}'); return i
+        n = int(had[1].get('seen', 1)) + 1; was = had[1].get('by') or had[1].get('once') or had[1].get('was_held_by') or ''; append(had[0] if had[0].is_relative_to(ROOT) else live_file(), dict(had[1], seen=n, by='', once='', **({'was_held_by': was} if was else {}), **({'fix': fix} if fix else {}), **({'source': source} if source else {}))); print(f'{i}: known already, seen {n} times now: its cause still stands, so it is OPEN again. {("It was held by: " + was + ". That did not hold") if was else "Nothing holds it: lock it"}'); return i
     append(live_file(), {k: v for k, v in dict(id=i, date=now().date().isoformat(), what=what, fix=fix, agent=agent, stage=stage, cost=cost, source=source).items() if v})
     print(f'{i} saved: {live_file().relative_to(ROOT)}. Every helper finds it from now on. Next, make it impossible: a check or test, then  python3 scripts/kb.py lock {i} --by "<it>"'); return i
 
@@ -399,16 +442,33 @@ def lock(i, by='', once=''):
 def open_lessons(here=False): return {i: r for i, (_, r) in all_lessons(here).items() if not r.get('by') and not r.get('once')}
 
 
+HEADER = re.compile(r'(?i)^[*_ ]*(?:area|reviewers?|reviewed|base|verdict|result|score|fact integrity|real(?: findings?)?|(?:cosmetic|safe-but-noted)(?=[*_ ]*:[*_ ]*\d)|read|date|commit)\b[*_ ]*:')
+COUNT = re.compile(r'(?mi)^[*_ ]*REAL(?: findings?)?[*_ ]*:[*_ ]*(\d+)\b')
+
+
 def from_review(path, agent='', stage=''):
-    """Each REAL finding of a report -> one open lesson. Findings are numbered lines or table rows labelled REAL."""
-    p = pathlib.Path(path); text = p.read_text(errors='replace'); part = re.search(r'(?ms)^#+ *Findings\b.*?\n(.*?)(?=^#+ |\Z)', text); ids = []
-    for _, _, t in pieces('x.md', 'finding', part.group(1) if part else text):
-        cells = [c.strip(' *`') for c in t.split(' · ')]
+    """Each REAL finding of a report -> one open lesson: table rows and numbered lines labelled REAL, and the items under a lead-in such as "REAL, worst first:".
+    The report's own count is the judge: 0 files nothing, and a difference is said out loud with the way to file the rest by hand."""
+    p = pathlib.Path(path); text = p.read_text(errors='replace'); said = COUNT.search(text); said = int(said.group(1)) if said else None; ids = []
+    if said == 0: return ids
+    got = []
+    part = re.search(r'(?ms)^#+ *Findings\b.*?\n(.*?)(?=^# |^## |\Z)', text); lead = None; src = str(p.resolve().relative_to(ROOT)) if p.resolve().is_relative_to(ROOT) else p.name
+    body = '\n'.join('' if HEADER.match(l) else l for l in (part.group(1) if part else text).splitlines())
+    for n, h, t in pieces('x.md', 'finding', body, 1):
+        plain = re.sub(r'[*`]', '', t).strip(); cells = [c.strip(' *`') for c in t.split(' · ')]
+        if len(plain.split()) < 16 and plain.endswith(':') and len(cells) < 3: lead = bool(REAL.search(plain)) and not re.search(r'(?i)\b(?:no|not|zero)\b', plain); continue
+        labelled = re.search(r'(?<![:\w] )(?<!not )\*{0,2}REAL\b(?!:|S)', t) and not re.match(r'(?:REAL|Findings?)\b\s*(?:findings)?:?\s*(?:\d|none|$)', plain, re.I)
+        other = re.match(r'(?i)(?:\[|\()?(?:cosmetic|safe-but-noted|safe but noted)\b', plain)
+        if len(plain.split()) < 5 or other: continue
         if len(cells) >= 4 and cells[1] == 'REAL': what, fix = cells[3] + f' ({cells[2]})', cells[4] if len(cells) > 4 else ''
-        elif re.search(r'(?<![:\w] )(?<!not )\*{0,2}REAL\b(?!:|S)', t) and not re.match(r'(?:REAL|Findings?)\b\s*(?:findings)?:?', t):
+        elif labelled or lead or (lead is None and re.search(r'\bREAL\b', h) and not re.search(r'(?i)\bno\b', h)):
             b = re.split(r'\b(?:Fix|Rewrite|Exact fix):\s*', re.sub(r'\*\*', '', t), maxsplit=1); what, fix = b[0], b[1] if len(b) > 1 else ''
         else: continue
-        ids.append(learn(what[:600], fix[:400], agent, stage, source=str(p.resolve().relative_to(ROOT)) if p.resolve().is_relative_to(ROOT) else p.name))
+        if len(what.split()) >= 4: got.append((0 if len(cells) >= 4 and cells[1] == 'REAL' or re.match(r'(?:[\w-]+[.:)]? )?\W*REAL\b', plain) else 1, what[:600], fix[:400]))
+    found = len(got); got = sorted(got, key=lambda x: x[0])[:said]      # more found than the report counts: the clearest labels first, never more than it counts
+    for _, what, fix in got: ids.append(learn(what, fix, agent, stage, source=src))
+    ids = list(dict.fromkeys(ids))
+    if said is not None and not found == said == len(ids): print(f'NOTE: the report counts {said} REAL, {found} were read and {len(ids)} filed. Read it and file or close the difference: python3 scripts/kb.py learn "<what>" --fix "<fix>" --source {src}')
     return ids
 
 
@@ -444,7 +504,7 @@ def main(a):
     if cmd == 'find' and pos:
         q = ' '.join(pos); kinds = opt['kind'].split(',') if 'kind' in opt else None
         if kinds and set(kinds) - set(KINDS): die(f'kinds: {" ".join(KINDS)}')
-        t = time.time(); kb = KB(); got = kb.find(q, kinds, int(opt.get('k', 8)), 'here' in opt)
+        t = time.time(); kb, got = whole(lambda: (lambda kb: (kb, kb.find(q, kinds, int(opt.get('k', 8)), 'here' in opt)))(KB()))
         if 'json' in opt: print(json.dumps([dict(kind=r['kind'], text=r['body'], head=r['head'], at=kb.at(r), in_force=not r['dead']) for r in got], indent=1)); return 0
         for r in got: print(show(kb, r, q))
         print(f'({len(got)} of {len(kb.rows)} pieces, {int((time.time() - t) * 1000)} ms)'); log(dict(at=now().isoformat(timespec='seconds'), what='find', q=q, n=len(got))); return 0 if got else 1
@@ -457,7 +517,7 @@ def main(a):
         print(f'{len(rows)} open lesson(s)'); return 1 if rows else 0
     if cmd == 'eval': return evaluate(opt.get('mode', 'both'))
     if cmd == 'rebuild':
-        for f in home().glob('index-*'): f.unlink()
+        drop_index()
         cmd = 'stats'
     if cmd == 'stats':
         kb = KB(); n = {}
