@@ -71,13 +71,13 @@
   "tone": "warm",
   "setting": "open accelerator racks, close"
  },
- "dr_p02_inflow": {
+ "an_p02_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "money into the company slot"
+  "setting": "money into a brass letter slot"
  },
  "an_p02_02": {
   "framing": "wide",

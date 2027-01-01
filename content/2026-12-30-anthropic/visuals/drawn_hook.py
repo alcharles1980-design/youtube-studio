@@ -40,29 +40,7 @@ def years():       # a ruled ledger page, soft, behind the three earlier years' 
     glow = Image.new('L', (W, H), 0); ImageDraw.Draw(glow).ellipse((950, -350, 2300, 850), fill=120); glow = glow.filter(ImageFilter.GaussianBlur(240))
     im = Image.composite(Image.new('RGB', (W, H), (214, 160, 92)), im, glow)
     return im.filter(ImageFilter.GaussianBlur(6))
-def inflow():      # money going into the company: notes and dollar coins into a slot under the name, in our own lettering
-    from PIL import ImageFont
-    k = 2
-    font = lambda n: ImageFont.truetype(str(pathlib.Path(__file__).resolve().parents[3] / FONT), n * k)
-    im = Image.new('RGB', (W * k, H * k), (12, 70, 50)); d = ImageDraw.Draw(im)
-    for x in range(0, W * k, 150 * k): d.rectangle((x, 0, x + 6 * k, H * k), fill=(9, 56, 40))
-    def box(a, rad, fill, **kw): d.rounded_rectangle([v * k for v in a], rad * k, fill=fill, **kw)
-    box((430, 590, 1520, 1010), 40, (6, 34, 25)); box((410, 570, 1500, 990), 40, (196, 150, 70)); box((430, 590, 1480, 970), 30, (222, 180, 96))
-    for x, y in ((470, 630), (1440, 630), (470, 930), (1440, 930)): d.ellipse([v * k for v in (x - 16, y - 16, x + 16, y + 16)], fill=(140, 100, 44))
-    d.text((955 * k, 860 * k), 'ANTHROPIC', font=font(150), fill=(52, 34, 12), anchor='mm')
-    def note(cx, top, angle):
-        n = Image.new('RGBA', (300 * k, 520 * k), (0, 0, 0, 0)); e = ImageDraw.Draw(n)
-        e.rounded_rectangle((0, 0, 300 * k - 1, 520 * k - 1), 18 * k, fill=(208, 226, 184)); e.rounded_rectangle((22 * k, 22 * k, 278 * k, 498 * k), 12 * k, outline=(70, 122, 82), width=9 * k)
-        e.ellipse((65 * k, 150 * k, 235 * k, 320 * k), fill=(110, 158, 110)); e.text((150 * k, 235 * k), '$', font=font(130), fill=(240, 246, 220), anchor='mm')
-        n = n.rotate(angle, expand=True, resample=Image.BICUBIC); im.paste(n, (cx * k - n.width // 2, top * k), n)
-    note(760, 180, 10); note(1150, 210, -8); note(955, 250, 0)
-    box((600, 700, 1310, 756), 28, (40, 24, 8)); box((600, 694, 1310, 712), 9, (140, 100, 44))
-    def coin(x, y, s):
-        d.ellipse([v * k for v in (x - s + 12, y - s + 16, x + s + 12, y + s + 16)], fill=(8, 48, 34)); d.ellipse([v * k for v in (x - s, y - s, x + s, y + s)], fill=(232, 184, 78))
-        d.ellipse([v * k for v in (x - s + 12, y - s + 12, x + s - 12, y + s - 12)], outline=(156, 112, 36), width=7 * k); d.text((x * k, y * k), '$', font=font(int(s * 1.15)), fill=(132, 92, 28), anchor='mm')
-    for x, y, s in ((560, 500, 66), (300, 620, 54), (1490, 230, 70), (1390, 440, 80), (1640, 130, 56), (1660, 410, 50), (190, 520, 48)): coin(x, y, s)
-    return im.resize((W, H), Image.LANCZOS)
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     months().save(OUT / 'dr_p03_months.jpg', quality=92); till().save(OUT / 'dr_p03_till.jpg', quality=92); quarter().save(OUT / 'dr_p00_quarter.jpg', quality=92)
-    years().save(OUT / 'dr_p00_years.jpg', quality=92); inflow().save(OUT / 'dr_p02_inflow.jpg', quality=92)
+    years().save(OUT / 'dr_p00_years.jpg', quality=92)

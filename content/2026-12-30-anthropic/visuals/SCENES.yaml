@@ -137,12 +137,15 @@ scenes:
       title: SALES BY YEAR
       list:
       - n: '2023'
+        'on': more than
         text: $41m
         claim: c43
       - n: '2024'
+        'on': more than
         text: $386m
         claim: c44
       - n: '2025'
+        'on': more than
         text: $4.6bn
         claim: c45
     shot:
@@ -193,7 +196,7 @@ scenes:
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
 - paragraph: 1
   scene: h01
-  headline: A $900bn promise
+  headline: Now, the spending
   spoken: It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.
   t0: 14.08
   dur: 7.4
@@ -203,8 +206,8 @@ scenes:
     words: It has also promised to spend
     seconds: 2.22
     text:
-      type: label
-      words: A promise to spend
+      type: key phrase
+      words: Money going out
       arrives_on: promised to spend
       place: top right
       at_about_s: 15.0
@@ -232,10 +235,10 @@ scenes:
     - c81
     credit: ILLUSTRATION
     graphic:
-      title: PROMISED TO SPEND
+      title: ''
       terms:
       - big: About $900bn
-        small: committed spend
+        small: promised spending
         claim: c81
         'on': 900 billion
         colour: yellow
@@ -273,7 +276,7 @@ scenes:
   t0: 21.48
   dur: 4.07
   pictures:
-  - file: visuals/backgrounds/dr_p02_inflow.jpg
+  - file: visuals/backgrounds/an_p02_04.jpg
     from_words: So when money goes
     words: So when money goes into Anthropic,
     seconds: 2.22
@@ -289,7 +292,7 @@ scenes:
       framing: close
       place: inside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/an_p02_02.jpg
     from_words: who ends up

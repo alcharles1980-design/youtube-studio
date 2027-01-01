@@ -435,6 +435,27 @@ def no_red_sign(im): return crop(im, (212, 63, 1920, 1025))     # a small red si
 
 def plain_earcup(im): return marks(im, [(696, 686, 790, 752)], lambda p, g, m: (g - m) > 9, grow=7, radius=6)      # a garbled maker's name on the earcup
 
+def plain_top_note(im):                  # money into the brass slot (31 Dec 2026): the top note's portrait, "100" and garbled print become plain pale note paper, shaded as before
+    poly = np.array([(338, 468), (700, 466), (1000, 462), (1250, 443), (1482, 429), (1668, 500), (1500, 515), (1250, 538), (1060, 556), (800, 558), (405, 556), (372, 520)], np.int32)
+    m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [poly], 255)
+    xs = np.arange(W, dtype=np.float32)
+    tone = np.array([176, 205, 203], np.float32) + (np.array([190, 218, 214], np.float32) - np.array([176, 205, 203], np.float32)) * (xs / W)[:, None]      # BGR pale green paper
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    shade = 1 - 0.22 * np.clip((500 - yy) / 70, 0, 1)                                   # darker toward the back, inside the slot
+    lines = 1 - 0.05 * (np.sin((yy + 5 * np.sin(xx / 46)) * 0.9) > 0.55)                   # faint wavy engraving, no figures
+    border = 1 - 0.14 * ((cv2.erode(m, np.ones((15, 15), np.uint8)) > 0) & (cv2.erode(m, np.ones((27, 27), np.uint8)) == 0))
+    fill = tone[None, :, :] * (shade * lines * border)[..., None]
+    ink = np.zeros(im.shape[:2], np.uint8); a_ = np.linspace(0, 2 * np.pi, 900)
+    for cx, cy, rx, ry, petals in ((1008, 500, 150, 38, 24), (520, 512, 70, 24, 12), (1500, 484, 70, 24, 12)):      # guilloche rosettes, flattened as the note is: ornament only
+        for k in range(7):
+            r = 1 - 0.11 * k + 0.07 * np.sin(petals * a_ + 0.9 * k)
+            cv2.polylines(ink, [np.stack([cx + rx * r * np.cos(a_), cy + ry * r * np.sin(a_) - 0.04 * (cx + rx * r * np.cos(a_) - cx)], axis=1).astype(np.int32)], True, 255, 1, cv2.LINE_AA)
+    t_ = cv2.GaussianBlur(ink, (0, 0), 0.6).astype(np.float32)[..., None] / 255
+    fill = fill * (1 - 0.75 * t_) + np.array([88, 132, 96], np.float32) * 0.75 * t_
+    fill += cv2.GaussianBlur(RNG.normal(0, 9, (H, W)).astype(np.float32), (0, 0), 0.8)[..., None]
+    a = cv2.GaussianBlur(m, (0, 0), 1.1).astype(np.float32)[..., None] / 255
+    return np.clip(im * (1 - a) + fill * a, 0, 255).astype(np.uint8)
+
 EDITS2 = {
     'p33_01': ('1c668d5ddab3f67f', ticker_screens), 'p23_06': ('adca097a151e9dce', chalk_stacks), 'p24_09': ('2ae495538b396227', honest_dice),
     'p50_05': ('bb80fb008d2aed20', nozzle_no_bell), 'p28_04': ('c99eb21b9dabf1dc', pad_no_rocket), 'p28_06': ('9a230b40ad37172a', empty_table),
@@ -442,6 +463,7 @@ EDITS2 = {
     'p26_08': ('985fed5ec3844140', half_receipt), 'p49_03': ('fb39c35555f4d916', paid_column), 'p38_04': ('fc980b0bc6a22d86', three_days),
     'p39_11': ('47e1ef7d7fff1ef5', benches_close), 'p34_08': ('859074c07e1af863', envelopes_up), 'p48_06': ('f464905a91ead068', pouches_up),
     'p18_07': ('89ef976c1c231183', mirror), 'p24_04': ('6512ebbeb82a5780', mirror), 'p45_03': ('b0173a5cdabd7b99', racks_mirrored), 'p04_01': ('d49196f5e56a3fe9', one_lamp), 'p47_02': ('fab9248235cc5ca9', no_red_sign), 'p04_02': ('ddb032b611a374bb', plain_earcup), 'p05_03': ('41314d0892f8dfd3', plain_trailers),
+    'p02_04': ('e0f3d0c9d0a03b3a', plain_top_note),
 }
 
 def main(only):

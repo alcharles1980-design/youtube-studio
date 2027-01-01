@@ -113,3 +113,17 @@ jobs:
   est_usd: 0.15
   actual_usd: 0.1492
   note: 18 pictures, job 6b35d8d18ed4b5948f9f7112, COMPLETED
+- id: anthropic-image-20270101T024025-a41519
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.11
+  actual_usd: 0.1033
+  note: 10 pictures, job 6b37121b96fdc27e8a656c98, COMPLETED; art-anth-v9 candidates for the money-in picture (slot_a..r; slot_l used as an_p02_04, repaired by retouch.py)
+- id: anthropic-image-20270101T024334-bb89f8
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.1
+  actual_usd: 0.0979
+  note: 8 pictures, job 6b3712d896fdc27e8a656d4b, COMPLETED; art-anth-v9 candidates for the money-in picture (slot_a..r; slot_l used as an_p02_04, repaired by retouch.py)

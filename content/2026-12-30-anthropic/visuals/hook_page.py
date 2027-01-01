@@ -8,7 +8,7 @@ NUMBER_HOLDS = [
     (2.1, 5.18, '$17 billion of sales'),
     (5.28, 7.83, 'July to September 2026'),
     (9.93, 12.48, 'Against 2023 to 2025'),
-    (12.58, 15.18, 'More than 2023, 2024 and 2025 together'),
+    (12.48, 15.18, 'More than 2023, 2024 and 2025 together'),
     (17.28, 20.36, 'About $900bn'),
     (29.405, 32.225, 'January to September 2026'),
     (32.325, 36.055, 'Most did not serve paying customers'),

@@ -136,6 +136,13 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/an_p02_04.jpg",
+   "sha256": "06dde79fcc1580566dd0c2dbc686e0126a593e1cbcc4a3e67a582fb6acc5bf34",
+   "size": 459722,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p02_04.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/an_p03_01.jpg",
    "sha256": "a91ebed1bdaeeda4a72dd5c1d49a4ca845cc70415235bf1695a0026c2e56748d",
    "size": 414660,
@@ -2068,13 +2075,6 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
-   "path": "visuals/backgrounds/dr_p02_inflow.jpg",
-   "sha256": "8536578c3296c8d7d9600f1494ea1fbafbf3ac065f61c6ad5f55a3b28855208a",
-   "size": 172592,
-   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/dr_p02_inflow.jpg",
-   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
-  },
-  {
    "path": "visuals/backgrounds/dr_p03_months.jpg",
    "sha256": "a101e16993b338a5f7c4908677f18634a8d00d81e8a50c212a036e1c20770d00",
    "size": 148245,
@@ -2156,6 +2156,13 @@
    "sha256": "ada970aea0181a5810b676b99ac9e73528c95ea6823b700ea151c49bae33ef94",
    "size": 80387,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p02_02.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/an_p02_04.png",
+   "sha256": "c150a5776b9675fe2e031a9c00b8b5e4ea53d1078b8e370baad64fca23c94889",
+   "size": 136019,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p02_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {

@@ -248,10 +248,12 @@ for i, x in enumerate(shots):              # a quotation stands whole after its 
         for k, at_ in moved.items(): shots[k]['t'] = at_
 ends = lambda i: shots[i + 1]['t'] if i + 1 < len(shots) else END
 for i, x in enumerate(shots): x['end'] = ends(i)
+HOOK_TAIL = float(GRAPH.get('hook_test_tail_s') or 0) if HOOK_ONLY else 0.0      # the test cut of the hook alone: the picture stands on after the last word (the render pads the sound)
 
 LAST_P = max(s['p'] for s in shots)
 lo, hi, T0 = {'body': (HOOK_N, LAST_P, HOOK_END), 'hook': (0, HOOK_N - 1, 0.0), 'all': (0, LAST_P, 0.0)}[mode]
 TOTAL = (HOOK_END if mode == 'hook' else END) - T0
+if HOOK_TAIL: TOTAL += HOOK_TAIL; shots[-1]['end'] += HOOK_TAIL
 TAIL = 0.0 if mode == 'hook' else float(ENDING.get('tail_s') or 0)
 if TAIL < 0 or TAIL > 20: sys.exit(f'V5 BUILD FAIL: end.tail_s is {TAIL:g}; it must be 0 to 20 seconds')       # YouTube's end screen lasts at most 20 s
 VOICE_TOTAL = TOTAL
@@ -348,6 +350,7 @@ def full_el(shot, pic, key, t, end):
     if kind in FIGURES and ps:                                             # the first figure or line lights by 1.0 s; the others stay on their words
         first = min(ps, key=lambda x: delays[id(x)])
         delays[id(first)] = min(delays[id(first)], round(FIRST - (t0 - t), 3))
+    if key in GRAPH.get('at_once', []): t0, delays = t, {k_: -GROW[kind] for k_ in delays}          # already drawn as the graphic before it leaves
     whole = max(delays.values(), default=STEP) + GROW[kind]
     BUILDUP.append((key, kind, round(t0 - t, 2), round(t0 - t + min(delays.values(), default=STEP), 2)))
     B = 880 if takeaway(shot['sc']['headline'], pic) else 1008
@@ -508,6 +511,8 @@ for j, i in enumerate(use):
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
         if ge.get('box') and ge['k'] == 'gshare' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 70]                    # the words beside the ring stay above the source line
+        if ge['k'] == 'glist' and sc.get('source_line') and sc['scene'] in GRAPH.get('source_all', []):
+            ge['box'] = [*ge['box'][:3], ge['box'][3] - 70]                    # the rows stay clear of the source line
         if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline
         if ge['k'] == 'gchart' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 60]                    # a bar label on two lines stays above the source line
