@@ -31,7 +31,7 @@ def _root():
 ROOT = _root()
 sys.path.insert(0, str(HOME / 'scripts'))
 from clock import now      # Albert's day, never the machine's
-VERSION = '5'                        # change it when chunking changes: the index is rebuilt
+VERSION = '6'                        # change it when chunking changes: the index is rebuilt
 MODEL = 'minishlab/potion-base-8M'
 DAYS = 14                            # a branch with no commit for longer is left out (main holds what was merged)
 LIVE = 'learning/live'
@@ -104,7 +104,7 @@ def pieces(rel, kind, text, least=5):
             else: out.append([n, head, squash(raw.strip().strip('|').replace(' | ', ' · '))])
             continue
         b = not fence and re.match(r'(?:[-*]|\d+\.)\s+(?:\[[ x~]\]\s+)?(.*)', raw)
-        if b or last is None: last = [n, head, (b.group(1) if b else raw.strip())]; out.append(last)
+        if b or last is None or re.match(r'\s*\((?:Added|Dated line)\b', raw): last = [n, head, (b.group(1) if b else raw.strip())]; out.append(last)
         else: last[2] += ' ' + raw.strip()
     return [(n, h, squash(t)) for n, h, t in out if len(t.split()) >= least]
 
@@ -216,12 +216,12 @@ def whole(job):
 
 def withdrawn(db):
     """-> {(content id, line)} of this work copy's rule pages that scripts/rules.py takes out (superseded, not in force, no longer true): one reader of that question. Kept until a page changes."""
-    files = sorted((ROOT / 'channel').glob('*.md')) + [ROOT / 'rules/meta.jsonl', ROOT / 'AGENTS.md']; h = lambda d: hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
+    files = sorted((ROOT / 'channel').rglob('*.md')) + [ROOT / x for x in ('rules/meta.jsonl', 'AGENTS.md', '.claude/CLAUDE.md', 'scripts/rules.py', 'scripts/rules_kb.py')]; h = lambda d: hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
     ids = {f.relative_to(ROOT).as_posix(): h(f.read_bytes()) for f in files if f.is_file()}; key = hashlib.sha1(json.dumps(ids).encode()).hexdigest()
     got = db.execute('select rows from withdrawn where key=?', (key,)).fetchone()
     if got: return {tuple(x) for x in json.loads(got[0])}
     try:
-        import rules; units = rules.read_units(ROOT); rules.mark_status(units, rules.read_meta(ROOT), rules.records(ROOT), ROOT)
+        import rules_kb; units = rules_kb.all_units(ROOT)[0]      # the same units `rules.py find` judges
         rows = sorted({(ids.get(getattr(u, 'rel', None) or f'channel/{u.src}', ''), u.line) for u in units if u.out} - {('', 0)})
     except (Exception, SystemExit) as e: print(f'kb: the withdrawn rules could not be read from rules.py ({type(e).__name__}): only the page marks are used', file=sys.stderr); return set()
     with db: db.execute('insert or replace into withdrawn values (?,?)', (key, json.dumps(rows)))
@@ -293,14 +293,16 @@ class KB:
         for i, cid, kind, line, head, body, h, dead, vec in rows:
             places = [(b, r) for b, r in self.where.get(cid, ()) if kind_of(r) == kind]
             if not places: continue                   # an older text of a page: no branch holds it now
-            dead = int(bool(dead or (cid, line) in out))
             if h in by:
                 old = self.rows[by[h]]; old['places'] |= {(b, r, line) for b, r in places}
-                if any(b != BASE for b, _ in places): old['dead'] = old['dead'] and dead      # in force somewhere = in force
+                if any(b != BASE for b, _ in places): old['dead'] = old['dead'] and dead      # marked on one page, in force on another = in force
                 continue
             by[h] = i; self.rows[i] = dict(id=i, kind=kind, head=head, body=body, hash=h, dead=dead, vec=vec, places={(b, r, line) for b, r in places})
         for i in [i for i, r in self.rows.items() if {b for b, _, _ in r['places']} & {BASE} and not any(b == 'main' for b, _, _ in r['places'])]: del self.rows[i]      # main has changed or dropped it
         for r in self.rows.values(): r['places'] = {x for x in r['places'] if x[0] != BASE}
+        gone = {h for _, cid, _, line, _, _, h, _, _ in rows if (cid, line) in out}      # what rules.py takes out is out in every other branch's copy of the page too
+        for r in self.rows.values():
+            if r['hash'] in gone: r['dead'] = 1
         self.alias = {i: by[h] for i, _, _, _, _, _, h, _, _ in rows if by.get(h) in self.rows}
         self.vec_ids = [i for i, r in self.rows.items() if r['vec']]
         self.mat = np.frombuffer(b''.join(self.rows[i]['vec'] for i in self.vec_ids), dtype='float32').reshape(len(self.vec_ids), -1) if self.vec_ids and np else None
@@ -422,7 +424,7 @@ def learn(what, fix='', agent='', stage='', cost='', source=''):
     i = 'L' + hashlib.sha1(what.lower().encode()).hexdigest()[:7]; had = all_lessons().get(i)
     if had and source and had[1].get('source') == source: print(f'{i}: filed from this report already'); return i
     if had:
-        n = int(had[1].get('seen', 1)) + 1; was = had[1].get('by') or had[1].get('once') or had[1].get('was_held_by') or ''; append(had[0] if had[0].is_relative_to(ROOT) else live_file(), dict(had[1], seen=n, by='', once='', **({'was_held_by': was} if was else {}), **({'fix': fix} if fix else {}), **({'source': source} if source else {}))); print(f'{i}: known already, seen {n} times now: its cause still stands, so it is OPEN again. {("It was held by: " + was + ". That did not hold") if was else "Nothing holds it: lock it"}'); return i
+        n = int(had[1].get('seen', 1)) + 1; was = had[1].get('by') or had[1].get('once') or had[1].get('was_held_by') or ''; append(live_file(), dict(had[1], seen=n, by='', once='', **({'was_held_by': was} if was else {}), **({'fix': fix} if fix else {}), **({'source': source} if source else {}))); print(f'{i}: known already, seen {n} times now: its cause still stands, so it is OPEN again. {("It was held by: " + was + ". That did not hold") if was else "Nothing holds it: lock it"}'); return i
     append(live_file(), {k: v for k, v in dict(id=i, date=now().date().isoformat(), what=what, fix=fix, agent=agent, stage=stage, cost=cost, source=source).items() if v})
     print(f'{i} saved: {live_file().relative_to(ROOT)}. Every helper finds it from now on. Next, make it impossible: a check or test, then  python3 scripts/kb.py lock {i} --by "<it>"'); return i
 
@@ -468,13 +470,14 @@ def from_review(path, agent='', stage=''):
     found = len(got); got = sorted(got, key=lambda x: x[0])[:said]      # more found than the report counts: the clearest labels first, never more than it counts
     for _, what, fix in got: ids.append(learn(what, fix, agent, stage, source=src))
     ids = list(dict.fromkeys(ids))
+    if said is None and ids: print(f'NOTE: this report states no count of REAL findings: read the {len(ids)} filed here, and close what is none')
     if said is not None and not found == said == len(ids): print(f'NOTE: the report counts {said} REAL, {found} were read and {len(ids)} filed. Read it and file or close the difference: python3 scripts/kb.py learn "<what>" --fix "<fix>" --source {src}')
     return ids
 
 
 # ---------------------------------------------------------------- proof
 def evaluate(mode='both', k=8):
-    kb = KB(); bad = 0
+    kb = whole(KB); bad = 0
     for name in ('rules/kb_eval.json', 'rules/kb_unseen.json'):
         f = ROOT / name
         if not f.is_file(): print(f'{name}: not there'); continue
@@ -520,7 +523,7 @@ def main(a):
         drop_index()
         cmd = 'stats'
     if cmd == 'stats':
-        kb = KB(); n = {}
+        kb = whole(KB); n = {}
         for r in kb.rows.values(): n[r['kind']] = n.get(r['kind'], 0) + 1
         print(f'{len(kb.rows)} pieces from {len({p for r in kb.rows.values() for p in {(x[0]) for x in r["places"]}})} branches, ready in {kb.load_ms} ms; meaning search {"on" if kb.mat is not None else "OFF"}'); print('  '.join(f'{k} {v}' for k, v in sorted(n.items(), key=lambda x: -x[1]))); return 0
     die('usage: python3 scripts/kb.py --help')

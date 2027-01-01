@@ -40,7 +40,8 @@ if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in th
 TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
 def test_env(name):
     # git tidies up in the background after a commit or a fetch: a clone made by a test was then reported as "left processes running" (twice on 31 Dec 2026, test_review_1217_struct.py)
-    quiet = {'GIT_CONFIG_COUNT': '2', 'GIT_CONFIG_KEY_0': 'gc.auto', 'GIT_CONFIG_VALUE_0': '0', 'GIT_CONFIG_KEY_1': 'maintenance.auto', 'GIT_CONFIG_VALUE_1': 'false'}
+    n = int(os.environ.get('GIT_CONFIG_COUNT') or 0)      # added after what this machine sets itself
+    quiet = {'GIT_CONFIG_COUNT': str(n + 2), f'GIT_CONFIG_KEY_{n}': 'gc.auto', f'GIT_CONFIG_VALUE_{n}': '0', f'GIT_CONFIG_KEY_{n + 1}': 'maintenance.auto', f'GIT_CONFIG_VALUE_{n + 1}': 'false'}
     if name == 'test_cloud_states.py': return {**quiet, 'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
     return {**quiet, 'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
 HELD = {h for h in subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if h}
