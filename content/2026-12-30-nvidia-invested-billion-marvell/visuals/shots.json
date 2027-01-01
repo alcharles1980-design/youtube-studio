@@ -59,7 +59,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "warm",
   "setting": "single press sheet on a lectern"
  },
@@ -100,8 +100,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "conference hall stage spotlight"
+  "tone": "warm",
+  "setting": "wide empty stage spotlight"
  },
  "mv_p03_02": {
   "framing": "close",
@@ -131,9 +131,9 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
-  "setting": "engineer at a chip layout screen"
+  "setting": "printed chip layout plan"
  },
  "mv_p04_02": {
   "framing": "wide",
@@ -220,7 +220,7 @@
   "place": "outside",
   "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
+  "tone": "cool",
   "setting": "Jakarta rooftops morning"
  },
  "mv_p07_02": {
@@ -285,7 +285,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "office park aerial"
+  "setting": "technology park aerial"
  },
  "mv_p09_02": {
   "framing": "wide",
@@ -333,7 +333,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "closed file in a meeting room"
+  "setting": "closed file on a long table"
  },
  "mv_p10_02": {
   "framing": "close",
@@ -429,15 +429,15 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "open door into empty office"
+  "setting": "open door into empty corner room"
  },
  "mv_p12_01": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "desk with a welcome folder"
+  "kind": "document",
+  "tone": "cool",
+  "setting": "welcome folder on a desk"
  },
  "mv_p12_02": {
   "framing": "wide",
@@ -461,7 +461,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two office towers in dusk"
+  "setting": "two towers at dusk"
  },
  "mv_p12_05": {
   "framing": "close",
@@ -491,7 +491,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "pie with a slice missing"
  },
@@ -501,7 +501,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "meeting room with projector beam"
+  "setting": "projector beam over a table"
  },
  "mv_p14_02": {
   "framing": "close",
@@ -557,7 +557,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "grey autumn office park"
+  "setting": "grey autumn business park"
  },
  "mv_p16_02": {
   "framing": "wide",
@@ -565,7 +565,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "desk lamps switching off"
+  "setting": "engineering desk lamps off"
  },
  "mv_p16_03": {
   "framing": "close",
@@ -605,7 +605,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "winter board window snow"
+  "setting": "snow outside a tall window"
  },
  "mv_p17_04": {
   "framing": "wide",
@@ -709,7 +709,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "empty conference chairs on stage"
+  "setting": "empty armchairs on a stage"
  },
  "mv_p20_02": {
   "framing": "close",
@@ -733,7 +733,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "dark office floor at night"
+  "setting": "dark work floor at night"
  },
  "mv_p20_05": {
   "framing": "medium",
@@ -781,7 +781,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "bright office with confetti"
+  "setting": "bright sunlit workroom"
  },
  "mv_p21_04": {
   "framing": "medium",
@@ -1011,7 +1011,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "empty envelope on a desk"
  },
@@ -1131,8 +1131,8 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
+  "kind": "document",
+  "tone": "warm",
   "setting": "receipt on a counter"
  },
  "mv_p28_02": {
@@ -1195,7 +1195,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "warm",
   "setting": "contract pages with tabs"
  },
@@ -1235,7 +1235,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "stamped coffee card"
  },
@@ -1349,7 +1349,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "accountant office with ledgers"
+  "setting": "accountant study with ledgers"
  },
  "mv_p30_08": {
   "framing": "close",
@@ -1380,7 +1380,7 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
+  "tone": "warm",
   "setting": "restaurant table for two"
  },
  "mv_p31_02": {
@@ -1477,7 +1477,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "conference hotel entrance"
+  "setting": "grand hotel entrance"
  },
  "mv_p32_05": {
   "framing": "medium",
@@ -1571,7 +1571,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "cool",
   "setting": "new factory under construction"
  },
@@ -1635,7 +1635,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "hand with pencil on sheet"
  },
@@ -1709,7 +1709,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "sunrise over office tower"
+  "setting": "sunrise on a glass tower"
  },
  "mv_p36_02": {
   "framing": "medium",
@@ -1739,16 +1739,16 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "map",
   "tone": "cool",
-  "setting": "compass on chart table"
+  "setting": "compass on an old sea chart"
  },
  "mv_p37_01": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
+  "tone": "warm",
   "setting": "two large keys on ring"
  },
  "mv_p37_02": {
@@ -1787,7 +1787,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "cool",
   "setting": "torn order form"
  },
@@ -1805,13 +1805,13 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "conference speaker telephone"
+  "setting": "speaker telephone on dark table"
  },
  "mv_p39_01": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "magnifier over two reports"
  },
@@ -1851,7 +1851,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
   "setting": "hand sketching chip square"
  },
@@ -2003,7 +2003,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "circled calendar square"
  },
@@ -2028,7 +2028,7 @@
   "place": "outside",
   "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
+  "tone": "cool",
   "setting": "ships leaving harbour"
  },
  "mv_p43_02": {
@@ -2051,7 +2051,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
   "setting": "open notebook and pen"
  },

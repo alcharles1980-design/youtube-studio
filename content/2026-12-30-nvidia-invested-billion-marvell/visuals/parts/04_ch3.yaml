@@ -22,7 +22,7 @@ scenes:
     k: key phrase
     at: BL
     sh: m o g p c
-    set: winter board window snow
+    set: snow outside a tall window
     s: snow falling outside the tall window of a quiet meeting room at dusk
     rows: [c138]
   - f: and Marvell went
@@ -37,7 +37,7 @@ scenes:
 - p: 18
   id: c3b
   headline: Buying Cavium
-  src: 'Facts: Marvell and Cavium joint release, 20 Nov 2017.'
+  src: 'Facts: Marvell and Cavium joint release, Form 8-K, 20 Nov 2017.'
   pics:
   - f: In November 2017
     'on': Cavium
@@ -85,6 +85,11 @@ scenes:
     set: house with mortgage papers
     s: a small house model beside a loan folder and a bundle of cash on a kitchen table
     rows: [c145]
+- p: 18
+  id: c3cb
+  headline: Why he calls it a huge risk
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+  pics:
   - f: He's called it
     'on': huge risk
     t: He has called it a huge risk
@@ -127,6 +132,11 @@ scenes:
     set: wifi router on a shelf
     s: a plain home wifi router with two antennas on a wooden shelf, green lights, evening
     rows: [c151]
+- p: 19
+  id: c3db
+  headline: Next, a deal for light
+  src: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+  pics:
   - f: In October 2020
     'on': Inphi
     t: 'October 2020: agreement to buy Inphi'
@@ -159,7 +169,10 @@ scenes:
     set: ship loaded with crates
     s: a cargo ship loaded with containers at a dock in hazy light, seen from high up
     rows: [c150, c298]
-    g: {design: number, id: c150, label: 'for Inphi, Murphy''s figure; paid partly in Marvell shares', places: 0}
+    g:
+      terms:
+      - {big: $10bn, small: 'Murphy''s figure for Inphi, paid partly in Marvell shares', claim: c150, 'on': 10 billion, colour: yellow}
+      title: THE PRICE
 - p: 20
   id: c3f
   headline: 'His verdict: home runs'
@@ -171,7 +184,7 @@ scenes:
     k: quote
     at: R
     sh: m i g p w
-    set: empty conference chairs on stage
+    set: empty armchairs on a stage
     s: two empty armchairs on a small conference stage with a low table and water glasses, warm lights, the right half dark curtain
     rows: [c288]
     q: {who: Matt Murphy, when: 2 December 2026, where: 'UBS conference, on Cavium and Inphi'}
@@ -182,23 +195,28 @@ scenes:
   pics:
   - {f: The accounts tell, 'on': slower story, t: The accounts tell a slower story, k: key phrase, at: BL, sh: c i g d c, set: ledger book open at desk, s: 'an open accounting ledger with blank ruled columns and a pencil, cool window light'}
   - {f: We pulled, 'on': filings, t: 'Our sum, from Marvell’s filings', k: key phrase, at: TR, sh: m i g p w, set: laptop beside printed filings, s: 'a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light'}
+- p: 20
+  id: c3gb
+  headline: We added up the losses
+  src: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+  pics:
   - f: It made a net loss
     'on': five years
     t: A net loss five years running
     k: sum
     at: LB
     sh: w i g p c
-    set: dark office floor at night
+    set: dark work floor at night
     s: a large mostly dark open office at night with a few desk lamps and city lights outside
     rows: [c158, c159, c160, c161, c162]
     g:
       title: NET PROFIT OR LOSS, MARVELL
       bars:
-      - {label: Year to Jan 2021, value: -277300000, shown: -$277m, claim: c158, 'on': net loss, colour: orange}
-      - {label: Jan 2022, value: -421000000, shown: -$421m, claim: c159, 'on': five years, colour: orange}
-      - {label: Jan 2023, value: -163500000, shown: -$164m, claim: c160, 'on': from the year, colour: orange}
-      - {label: Feb 2024, value: -933400000, shown: -$933m, claim: c161, 'on': through, colour: orange}
-      - {label: Feb 2025, value: -885000000, shown: -$885m, claim: c162, 'on': February 2025, colour: orange}
+      - {label: Year to Jan 2021, value: -277300000, shown: -$277.3m, claim: c158, 'on': net loss, colour: orange}
+      - {label: Jan 2022, value: -421000000, shown: -$421.0m, claim: c159, 'on': five years, colour: orange}
+      - {label: Jan 2023, value: -163500000, shown: -$163.5m, claim: c160, 'on': from the year, colour: orange}
+      - {label: Feb 2024, value: -933400000, shown: -$933.4m, claim: c161, 'on': through, colour: orange}
+      - {label: Feb 2025, value: -885000000, shown: -$885.0m, claim: c162, 'on': February 2025, colour: orange}
   - f: about 2.68
     'on': 2.68 billion
     t: About $2.68bn of losses, our sum
@@ -226,10 +244,10 @@ scenes:
     g:
       title: WRITE-DOWN OF BOUGHT COMPANIES VS NET LOSS
       bars:
-      - {label: 'Write-down, Feb 2024', value: 1097900000, shown: $1.10bn, claim: c246, 'on': writing down, colour: yellow}
-      - {label: 'Net loss, Feb 2024', value: 933400000, shown: $933m, claim: c161, 'on': bought, colour: orange}
-      - {label: 'Write-down, Feb 2025', value: 1052600000, shown: $1.05bn, claim: c246, 'on': more than, colour: yellow}
-      - {label: 'Net loss, Feb 2025', value: 885000000, shown: $885m, claim: c162, 'on': whole loss, colour: orange}
+      - {label: 'Write-down, Feb 2024', value: 1097900000, shown: '$1,097.9m', claim: c246, 'on': writing down, colour: yellow}
+      - {label: 'Net loss, Feb 2024', value: 933400000, shown: $933.4m, claim: c161, 'on': bought, colour: orange}
+      - {label: 'Write-down, Feb 2025', value: 1052600000, shown: '$1,052.6m', claim: c246, 'on': more than, colour: yellow}
+      - {label: 'Net loss, Feb 2025', value: 885000000, shown: $885.0m, claim: c162, 'on': whole loss, colour: orange}
   - f: That's a charge
     'on': charge on paper
     t: 'A charge on paper: no cash goes out'
@@ -254,13 +272,12 @@ scenes:
     s: an aerial view of a chip campus with new buildings rising and tall cranes, bright morning
     rows: [c139, c140, c141]
     g:
-      title: YEARLY SALES
-      bars:
-      - {label: 'His first year, to Jan 2017', value: 2317674000, shown: $2.3bn, claim: c139, 'on': By the year, colour: cyan}
-      - {label: Year to Jan 2026, value: 8194600000, shown: $8.19bn, claim: c140, 'on': three and a half, colour: yellow}
+      terms:
+      - {big: 3.5x, small: 'his first year''s sales, by January 2026 (our sum)', claim: c141, 'on': three and a half, colour: yellow}
+      title: SALES GROWTH
   - f: helped by companies
     'on': he bought
-    t: 'Partly bought: Cavium brought $487m'
+    t: 'Partly bought: Cavium brought $487.1m'
     k: label
     at: TR
     sh: m i g p w
@@ -268,13 +285,18 @@ scenes:
     s: large wooden puzzle pieces being pushed together on a table by two hands, warm light
     rows: [c291]
     people: true
+- p: 21
+  id: c3ib
+  headline: A profit, with a one-off inside
+  src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+  pics:
   - f: That same year
     'on': 2.67 billion
     t: $2.67bn net profit that year
     k: figure
     at: TR
     sh: w i g p c
-    set: bright office with confetti
+    set: bright sunlit workroom
     s: a bright sunlit open office with coffee cups and a single green plant on the desks, morning
     rows: [c164]
     g: {design: number, id: c164, label: 'net profit, year to January 2026', places: 2}

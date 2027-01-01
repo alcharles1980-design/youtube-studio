@@ -11,7 +11,7 @@ scenes:
     t: Nvidia paid for its stake
     k: key phrase
     at: BL
-    sh: m i g p c
+    sh: m i g d w
     set: receipt on a counter
     s: a long plain paper receipt on a shop counter beside a stack of banknotes
     rows: [c02]
@@ -56,6 +56,11 @@ scenes:
     set: fabrication plant exterior
     s: a large chip fabrication plant with pipes and towers under a grey sky
     rows: [c62]
+- p: 28
+  id: c5bb
+  headline: What Marvell’s chips do
+  src: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
+  pics:
   - f: Marvell's chips work
     'on': alongside
     t: Marvell’s chips work beside it
@@ -98,11 +103,6 @@ scenes:
     set: contract pages with tabs
     s: stacked contract pages with coloured tab markers and a pen, warm light
     rows: [c61]
-    g:
-      title: MARVELL'S FILING, AUGUST 2026
-      note: Form 8-K, 19 August 2026
-      lines:
-      - {text: The expanded partnership, 'on': expanded partnership}
   - f: By December
     'on': all four
     t: All four of the biggest US cloud firms
@@ -135,7 +135,10 @@ scenes:
     set: warehouse of stacked crates
     s: a very tall warehouse full of uniform crates receding into the distance, warm light
     rows: [c63, c64]
-    g: {design: number, id: c63, label: 'Marvell shares, at most, at $206.58 each', places: 1}
+    g:
+      terms:
+      - {big: Up to 59m, small: 'Marvell shares, at a fixed price', claim: c63, 'on': 59 million, colour: yellow}
+      title: GOOGLE'S WARRANT
   - f: which would be
     'on': 6 percent
     t: About 6% of the company
@@ -159,7 +162,7 @@ scenes:
     t: It works like a loyalty card
     k: key phrase
     at: TR
-    sh: c i g p c
+    sh: c i g d c
     set: stamped coffee card
     s: a plain paper loyalty card with rows of round empty boxes on a café counter beside a hole punch
     rows: [c65]
@@ -220,6 +223,11 @@ scenes:
     set: calendar wall of years
     s: a wall covered in many blank calendar pages in cool light, one page curling
     rows: [c309]
+- p: 29
+  id: c5fb
+  headline: More each year than all its sales
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.'
+  pics:
   - f: Spread evenly
     'on': 18 billion
     t: About $18bn a year, our sum
@@ -229,7 +237,10 @@ scenes:
     set: clock and coins in rows
     s: a large round wall clock above neat rows of coin stacks on a shelf, warm light
     rows: [c310]
-    g: {design: number, id: c310, label: 'a year, spread over 6.5 years (our sum)', places: 0}
+    g:
+      terms:
+      - {big: About $18bn, small: 'a year, spread evenly (our sum)', claim: c310, 'on': 18 billion, colour: yellow}
+      title: PER YEAR
   - f: more than twice
     'on': more than twice
     t: More than twice all sales last year
@@ -325,7 +336,7 @@ scenes:
     k: figure
     at: TR
     sh: w i g p w
-    set: accountant office with ledgers
+    set: accountant study with ledgers
     s: a warm accountant’s study with stacked ledgers and a brass lamp
     rows: [c70]
     g: {design: number, id: c70, label: 'Marvell''s own value for the right, 18 August 2026', places: 1}

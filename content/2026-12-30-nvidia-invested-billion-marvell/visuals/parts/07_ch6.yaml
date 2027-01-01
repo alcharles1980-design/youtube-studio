@@ -11,7 +11,7 @@ scenes:
     t: 'Meanwhile: talks on a far bigger piece'
     k: key phrase
     at: BL
-    sh: m i g p c
+    sh: m i g p w
     set: restaurant table for two
     s: a small restaurant table for two at night with two closed menus and a candle
     rows: [c210]
@@ -33,6 +33,11 @@ scenes:
     set: red laser on optics bench
     s: a precise laser assembly on a black optics table with a sharp red beam
     rows: [c312]
+- p: 31
+  id: c6ab
+  headline: A deal to buy Lumentum
+  src: 'Facts: joint prospectus, 22 Dec 2026.'
+  pics:
   - f: Less than three
     'on': buy the whole
     t: '1 November 2026: agrees to buy Lumentum'
@@ -74,6 +79,11 @@ scenes:
     set: laser diodes in a tray
     s: rows of tiny laser components in a clean tray under a lamp, red points of light
     rows: [c312]
+- p: 31
+  id: c6bb
+  headline: A third of the company
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell release, 2 Nov 2026; Form 8-K, 20 Nov 2017.'
+  pics:
   - f: If the deal closes
     'on': third
     t: 'Lumentum''s owners: about a third'
@@ -150,7 +160,7 @@ scenes:
     k: date
     at: TR
     sh: w o g p c
-    set: conference hotel entrance
+    set: grand hotel entrance
     s: the glass entrance of a grand conference hotel in cool rain
     rows: [c203]
   - f: facing an analyst
@@ -172,11 +182,11 @@ scenes:
     s: a single empty stage chair with a water glass on a side table, the right half dark curtain
     rows: [c203, c259]
     q: {who: UBS analyst, when: 2 December 2026, where: UBS conference}
-    small: 'Lumentum''s chief answered: "we''re down in line with the market"'
+    small: 'Lumentum''s chief: "we''re down in line with the market" (he names no company)'
 - p: 32
   id: c6e
   headline: Why now?
-  src: 'Facts: UBS conference transcript, 2 Dec 2026; our sum.'
+  src: 'Facts: UBS conference transcript, 2 Dec 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
   - f: The whole market
     'on': market had been down
@@ -205,6 +215,11 @@ scenes:
     set: two anchors one deeper
     s: two iron anchors lying on a harbour floor seen through clear water, one much deeper
     rows: [c258]
+- p: 32
+  id: c6eb
+  headline: 'Murphy: no sense waiting'
+  src: 'Facts: UBS conference transcript, 2 Dec 2026; joint prospectus, 22 Dec 2026; our sum.'
+  pics:
   - f: Asked why now
     'on': customers
     t: Why now? Customers are deciding
@@ -215,7 +230,7 @@ scenes:
     s: engineers seen from behind looking at two boards on a table in a lab, cool light
     rows: [c204, c302]
     people: true
-  - f: '"I don'
+  - f: I don't think
     'on': sense in waiting
     t: '"I don''t think there''s any sense in waiting."'
     k: quote
@@ -234,7 +249,10 @@ scenes:
     set: seedling in cracked earth
     s: a small green shoot pushing through dry cracked earth, morning light
     rows: [c32, c199]
-    g: {design: number, id: c32, label: 'share price, 15 December 2026', places: 2}
+    g:
+      terms:
+      - {big: $149.16, small: 'share price, 15 December 2026', claim: c32, 'on': won back, colour: yellow}
+      title: MARVELL SHARE
 - p: 33
   id: c6f
   headline: Nvidia on both sides
@@ -292,11 +310,6 @@ scenes:
     set: new factory under construction
     s: steel frame of a new factory rising with cranes under a clear sky
     rows: [c260]
-    g:
-      title: THE LUMENTUM ANNOUNCEMENT
-      note: 2 March 2026
-      lines:
-      - {text: 'support R&D, future capacity and operations', 'on': research}
   - f: It also came
     'on': promise
     t: Plus a multi-billion promise to buy
@@ -330,7 +343,12 @@ scenes:
     set: big fish and small fish sculpture
     s: two carved wooden fish on a shelf, the larger one facing the smaller
     rows: [c194]
-  - f: '"There'
+- p: 33
+  id: c6hb
+  headline: Murphy on the two stakes
+  src: 'Facts: UBS conference transcript, 2 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  pics:
+  - f: There's mutual
     'on': mutual
     t: '"There''s mutual investment, right?"'
     k: quote
@@ -389,7 +407,7 @@ scenes:
     t: No filing adds them, so we did
     k: key phrase
     at: BL
-    sh: m i g p c
+    sh: m i g d c
     set: hand with pencil on sheet
     s: a hand with a pencil working figures on squared paper on a desk
     rows: [c49]
@@ -413,6 +431,11 @@ scenes:
     s: a medium heap of coins on a blank ledger page
     rows: [c49]
     g: {design: number, id: c49, label: 'from Nvidia''s Lumentum stake, if converted (our sum)', places: 1}
+- p: 35
+  id: c6jb
+  headline: The two stakes together
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.'
+  pics:
   - f: Then add
     'on': 22 million
     t: 'Add the Marvell stake: up to 21.8m'
@@ -462,6 +485,11 @@ scenes:
     set: banknotes in two bags
     s: two canvas bank bags full of banknotes on a table
     rows: [c257]
+- p: 35
+  id: c6kb
+  headline: Still a small slice
+  src: 'Facts: joint prospectus, 22 Dec 2026; our sum.'
+  pics:
   - f: That'd be only
     'on': 2.6 percent
     t: About 2.6% of the joined company

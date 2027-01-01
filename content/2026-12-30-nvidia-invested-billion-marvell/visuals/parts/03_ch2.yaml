@@ -11,8 +11,8 @@ scenes:
     t: Named chief executive in June 2016
     k: date
     at: BL
-    sh: m i g p w
-    set: desk with a welcome folder
+    sh: m i g d c
+    set: welcome folder on a desk
     s: a plain closed welcome folder and a new lanyard on an empty office desk, bright morning light
     rows: [c125]
   - f: he was 43
@@ -44,13 +44,13 @@ scenes:
     set: podcast microphones and coffee
     s: two podcast microphones and two mugs on a small round table in a warm studio, nobody there
     rows: [c129]
-  - f: he said he
+  - f: he said
     'on': needed him
     t: Marvell needed him more, by his account
     k: label
     at: TR
     sh: w o g p c
-    set: two office towers in dusk
+    set: two towers at dusk
     s: two office buildings at dusk, one brightly lit and one with many dark windows
     rows: [c129]
   - f: and that he
@@ -101,10 +101,6 @@ scenes:
     set: pie with a slice missing
     s: a round pie on a white table with one large wedge removed, seen from above, warm light
     rows: [c270]
-    g:
-      rings:
-      - {share: 0.36, shown: 36%, label: of yearly sales gone in two years (our sum), claim: c270, 'on': third, colour: yellow}
-      title: SALES, JAN 2015 TO JAN 2017
 - p: 14
   id: c2d
   headline: The big success was a toy
@@ -116,18 +112,23 @@ scenes:
     k: date
     at: BL
     sh: m i g p c
-    set: meeting room with projector beam
+    set: projector beam over a table
     s: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back
     rows: [c133]
   - f: the team briefed
     'on': toy
-    t: '"Their big success was a toy"'
+    t: 'Their big success: a toy'
     k: key phrase
     at: TR
     sh: c i g p w
     set: pink doll house on a table
     s: a pink plastic toy dollhouse standing alone on a boardroom table under a warm projector beam
     rows: [c133]
+- p: 14
+  id: c2db
+  headline: A dollhouse design win
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
   - f: '"Marvell was designed'
     'on': Barbie Dreamhouse
     t: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse."'
@@ -163,6 +164,11 @@ scenes:
     set: long data hall aisle
     s: a very long empty aisle of server racks with blue and white status lights running to a vanishing point
     rows: [c137]
+- p: 15
+  id: c2eb
+  headline: Where data centres stood
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
   - f: But by his count
     'on': 10 percent
     t: 'Data centres: under 10% of sales'
@@ -187,7 +193,7 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: grey autumn office park
+    set: grey autumn business park
     s: a grey autumn morning over an office park, bare trees and empty car park
     rows: [c143]
   - f: Marvell announced a plan
@@ -196,10 +202,10 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: desk lamps switching off
+    set: engineering desk lamps off
     s: rows of desk lamps in an engineering office, many switched off, a few still lit, evening
     rows: [c143, c307, c308]
-    g: {design: number, id: c143, label: 'jobs, roughly one in six of 5,437 (our sum)'}
+    g: {design: number, id: c143, label: 'jobs announced, roughly one in six (our sum)'}
 - p: 16
   id: c2g
   headline: 'His bet: the data centre'

@@ -4,16 +4,16 @@ scenes:
 - p: 4
   id: pr1
   headline: Marvell designs, others make
-  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  src: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Marvell designs
     'on': designs chips
     t: Marvell designs chips, others make them
     k: key phrase
     at: BL
-    sh: m i g p c
-    set: engineer at a chip layout screen
-    s: an engineer seen from behind before a wide monitor showing an abstract colourful chip layout in a dim room
+    sh: m i g d c
+    set: printed chip layout plan
+    s: a large printed chip layout plan with coloured blocks and no lettering spread on a drafting table, an engineer’s hands holding a pencil over it
     rows: [c182]
     people: true
   - f: In the three
@@ -68,6 +68,10 @@ scenes:
     s: a freshly dug trench along a country road with bundles of orange cable conduit, workers in high visibility vests far away
     rows: [c180]
     people: true
+- p: 5
+  id: pr3b
+  headline: Mostly connections, he says
+  pics:
   - f: '"the vast'
     'on': connectivity
     t: '"The vast majority of our revenue actually comes from connectivity"'

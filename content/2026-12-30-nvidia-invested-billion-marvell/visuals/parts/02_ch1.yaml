@@ -11,7 +11,7 @@ scenes:
     t: Sehat Sutardja, born in Indonesia
     k: name
     at: BL
-    sh: w o a p w
+    sh: w o a p c
     set: Jakarta rooftops morning
     s: red tiled rooftops of a 1970s Indonesian neighbourhood in hazy morning light seen from above, palm trees
     rows: [c90]
@@ -95,7 +95,7 @@ scenes:
   headline: Trouble from two directions
   src: 'Facts: US District Court, W.D. Pennsylvania, judgment of 7 May 2014; Marvell Form 8-K, 17 Feb 2016.'
   pics:
-  - {f: Marvell grew, 'on': billions, t: Sales grew into the billions, k: key phrase, at: BL, sh: w o a p c, set: office park aerial, s: aerial view of a large modern technology office park with car parks in clear midday light}
+  - {f: Marvell grew, 'on': billions, t: Sales grew into the billions, k: key phrase, at: BL, sh: w o a p c, set: technology park aerial, s: aerial view of a large modern technology office park with car parks in clear midday light}
   - {f: but by early, 'on': two directions, t: 'Early 2016: trouble from two sides', k: date, at: TR, sh: w o g p c, set: storm clouds over two roads, s: 'a road forking in open country under two heavy dark storm fronts, dramatic light'}
   - f: A jury
     'on': jury
@@ -156,7 +156,7 @@ scenes:
     k: date
     at: BL
     sh: w i g p w
-    set: closed file in a meeting room
+    set: closed file on a long table
     s: a single closed grey file on a long polished meeting table in an empty meeting room, morning light
     rows: [c113]
   - f: how some sales
@@ -168,6 +168,11 @@ scenes:
     set: stacked invoices with clips
     s: a tall stack of plain invoices held with metal clips on a finance desk
     rows: [c113]
+- p: 10
+  id: c1fb
+  headline: What the committee found
+  src: 'Facts: Marvell release, 1 Mar 2016.'
+  pics:
   - f: The committee
     'on': identified no fraudulent
     t: '"Identified no fraudulent activity"'
@@ -272,4 +277,4 @@ scenes:
     set: blank filed form
     s: a plain blank official form in a grey folder on a desk, shallow focus, cool light
     rows: [c115]
-  - {f: So who, 'on': who would, t: 'Who would take the job now?', k: key phrase, at: TR, sh: m i g p w, set: open door into empty office, s: 'an open door into an empty corner office, warm evening light falling across the floor'}
+  - {f: So who, 'on': who would, t: 'Who would take the job now?', k: key phrase, at: TR, sh: m i g p w, set: open door into empty corner room, s: 'an open door into an empty corner office, warm evening light falling across the floor'}

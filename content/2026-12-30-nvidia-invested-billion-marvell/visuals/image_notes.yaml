@@ -79,7 +79,7 @@ images:
     note: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats.
     w: 1920
     h: 1088
-    setting: conference hall stage spotlight
+    setting: wide empty stage spotlight
   mv_p03_02:
     p: 3
     note: the city of Taipei with its tall tower and green hills in clear morning light seen from above.
@@ -100,10 +100,10 @@ images:
     setting: brass balance scale level
   mv_p04_01:
     p: 4
-    note: an engineer seen from behind before a wide monitor showing an abstract colourful chip layout in a dim room.
+    note: a large printed chip layout plan with coloured blocks and no lettering spread on a drafting table, an engineer’s hands holding a pencil over it.
     w: 1920
     h: 1088
-    setting: engineer at a chip layout screen
+    setting: printed chip layout plan
     people: true
   mv_p04_02:
     p: 4
@@ -222,7 +222,7 @@ images:
     note: aerial view of a large modern technology office park with car parks in clear midday light.
     w: 1920
     h: 1088
-    setting: office park aerial
+    setting: technology park aerial
   mv_p09_02:
     p: 9
     note: a road forking in open country under two heavy dark storm fronts, dramatic light.
@@ -258,7 +258,7 @@ images:
     note: a single closed grey file on a long polished meeting table in an empty meeting room, morning light.
     w: 1920
     h: 1088
-    setting: closed file in a meeting room
+    setting: closed file on a long table
   mv_p10_02:
     p: 10
     note: a tall stack of plain invoices held with metal clips on a finance desk.
@@ -331,13 +331,13 @@ images:
     note: an open door into an empty corner office, warm evening light falling across the floor.
     w: 1920
     h: 1088
-    setting: open door into empty office
+    setting: open door into empty corner room
   mv_p12_01:
     p: 12
     note: a plain closed welcome folder and a new lanyard on an empty office desk, bright morning light.
     w: 1920
     h: 1088
-    setting: desk with a welcome folder
+    setting: welcome folder on a desk
   mv_p12_02:
     p: 12
     note: a long low 1990s chip company building with a palm lined car park at golden hour.
@@ -355,7 +355,7 @@ images:
     note: two office buildings at dusk, one brightly lit and one with many dark windows.
     w: 1920
     h: 1088
-    setting: two office towers in dusk
+    setting: two towers at dusk
   mv_p12_05:
     p: 12
     note: a single plain gaming chip placed alone on green felt, dramatic side light, close.
@@ -386,7 +386,7 @@ images:
     note: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back.
     w: 1920
     h: 1088
-    setting: meeting room with projector beam
+    setting: projector beam over a table
   mv_p14_02:
     p: 14
     note: a pink plastic toy dollhouse standing alone on a boardroom table under a warm projector beam.
@@ -428,13 +428,13 @@ images:
     note: a grey autumn morning over an office park, bare trees and empty car park.
     w: 1920
     h: 1088
-    setting: grey autumn office park
+    setting: grey autumn business park
   mv_p16_02:
     p: 16
     note: rows of desk lamps in an engineering office, many switched off, a few still lit, evening.
     w: 1920
     h: 1088
-    setting: desk lamps switching off
+    setting: engineering desk lamps off
   mv_p16_03:
     p: 16
     note: a small key turning in the lock of a tall black server cabinet door, warm light.
@@ -464,7 +464,7 @@ images:
     note: snow falling outside the tall window of a quiet meeting room at dusk.
     w: 1920
     h: 1088
-    setting: winter board window snow
+    setting: snow outside a tall window
   mv_p17_04:
     p: 17
     note: three plain wrapped cartons side by side on a long table and a fourth outline of dust beside them.
@@ -543,7 +543,7 @@ images:
     note: two empty armchairs on a small conference stage with a low table and water glasses, warm lights, the right half dark curtain.
     w: 1920
     h: 1088
-    setting: empty conference chairs on stage
+    setting: empty armchairs on a stage
   mv_p20_02:
     p: 20
     note: an open accounting ledger with blank ruled columns and a pencil, cool window light.
@@ -561,7 +561,7 @@ images:
     note: a large mostly dark open office at night with a few desk lamps and city lights outside.
     w: 1920
     h: 1088
-    setting: dark office floor at night
+    setting: dark work floor at night
   mv_p20_05:
     p: 20
     note: gold coins pouring through a brass funnel into a dark bowl, side light.
@@ -598,7 +598,7 @@ images:
     note: a bright sunlit open office with coffee cups and a single green plant on the desks, morning.
     w: 1920
     h: 1088
-    setting: bright office with confetti
+    setting: bright sunlit workroom
   mv_p21_04:
     p: 21
     note: a cutaway car dashboard showing green circuit boards behind it in a workshop.
@@ -1035,7 +1035,7 @@ images:
     note: a warm accountant’s study with stacked ledgers and a brass lamp.
     w: 1920
     h: 1088
-    setting: accountant office with ledgers
+    setting: accountant study with ledgers
   mv_p30_08:
     p: 30
     note: scissors cutting the end off a long strip of paper, close.
@@ -1131,7 +1131,7 @@ images:
     note: the glass entrance of a grand conference hotel in cool rain.
     w: 1920
     h: 1088
-    setting: conference hotel entrance
+    setting: grand hotel entrance
   mv_p32_05:
     p: 32
     note: two stage chairs angled toward each other with a small table, warm spotlights.
@@ -1309,7 +1309,7 @@ images:
     note: sunrise gleaming on a modern glass office tower seen from below.
     w: 1920
     h: 1088
-    setting: sunrise over office tower
+    setting: sunrise on a glass tower
   mv_p36_02:
     p: 36
     note: a plain silver cup on a wooden shelf lit from above.
@@ -1330,10 +1330,10 @@ images:
     setting: short and tall glass
   mv_p36_05:
     p: 36
-    note: a brass compass on a blank chart table, soft light.
+    note: a brass compass on an old sea chart with coastlines and no lettering, soft light.
     w: 1920
     h: 1088
-    setting: compass on chart table
+    setting: compass on an old sea chart
   mv_p37_01:
     p: 37
     note: two large old keys on a thin ring, on dark slate.
@@ -1381,7 +1381,7 @@ images:
     note: a conference speaker telephone on a dark table, one lamp, the right half plain dark.
     w: 1920
     h: 1088
-    setting: conference speaker telephone
+    setting: speaker telephone on dark table
   mv_p39_01:
     p: 39
     note: a brass magnifying glass lying across two bound reports on a dark desk.

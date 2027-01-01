@@ -20,10 +20,15 @@ scenes:
     t: '9 February 2027: votes on Lumentum'
     k: date
     at: TR
-    sh: c i g p c
+    sh: c i g d c
     set: circled calendar square
     s: a close view of a blank calendar page with one square circled in red
     rows: [c52]
+- p: 42
+  id: cz1b
+  headline: What to look for
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.'
+  pics:
   - f: The other
     'on': next set of results
     t: 'Next results: no date yet'
@@ -52,7 +57,7 @@ scenes:
     t: Nvidia's stake hasn't stopped other work
     k: key phrase
     at: BL
-    sh: w o a p w
+    sh: w o a p c
     set: ships leaving harbour
     s: a busy harbour with ships leaving in many directions seen from above at morning
     rows: [c60]
@@ -66,6 +71,11 @@ scenes:
     s: two people seen from behind shaking hands in a bright modern lobby
     rows: [c60]
     people: true
+- p: 43
+  id: cz2b
+  headline: Owner, partner, rival
+  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  pics:
   - f: But Nvidia is now
     'on': all at once
     t: Part-owner, partner and competitor
@@ -81,7 +91,12 @@ scenes:
       - {n: 2, text: 'Partner: NVLink Fusion', 'on': partner}
       - {n: 3, text: 'Competitor: its annual report', 'on': competitor}
       title: NVIDIA, ALL AT ONCE
-  - {f: This video is, 'on': not investment advice, t: Education only. Not investment advice., k: label, at: BL, sh: c i g p c, set: open notebook and pen, s: 'an open blank notebook with a pen on a quiet desk, soft lamp'}
+  - {f: This video is, 'on': not investment advice, t: Education only. Not investment advice., k: label, at: BL, sh: c i g d c, set: open notebook and pen, s: 'an open blank notebook with a pen on a quiet desk, soft lamp'}
+- p: 43
+  id: cz2c
+  headline: His words, our question
+  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  pics:
   - f: In Taipei
     'on': everybody
     t: '"We work with everybody"'

@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
   pics:
   - f: One part
-    'on': Nvidia
+    'on': Nvidia's own
     t: One part aimed at Nvidia’s customers
     k: key phrase
     at: TR
@@ -33,6 +33,11 @@ scenes:
     set: huge cloud data halls at dawn
     s: aerial view of several enormous data centre halls along a river at dawn, mist
     rows: [c247]
+- p: 22
+  id: c4ab
+  headline: Custom, and a company to build it
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
+  pics:
   - f: So Marvell bet
     'on': custom
     t: 'Custom: chips made for one customer'
@@ -95,6 +100,11 @@ scenes:
     set: three cloud campuses
     s: three separate large white data centre campuses seen from high up across green farmland
     rows: [c27]
+- p: 23
+  id: c4cb
+  headline: Less reliance on Nvidia
+  src: 'Facts: Tom''s Hardware, April 2026.'
+  pics:
   - f: It's "to reduce
     'on': dependence
     t: '"To reduce their dependence on Nvidia GPUs"'
@@ -109,6 +119,7 @@ scenes:
 - p: 23
   id: c4d
   headline: So Nvidia helps its buyers?
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, April 2026.'
   pics:
   - f: So on that reading
     'on': 2 billion
@@ -151,7 +162,10 @@ scenes:
     set: vault shelves of documents
     s: an open bank vault with shelves of plain document boxes, warm light
     rows: [c03]
-    g: {design: number, id: c03, label: 'ordinary shares, at most, if converted', places: 1}
+    g:
+      terms:
+      - {big: Up to 21.8m, small: 'ordinary shares, if converted', claim: c03, 'on': 22 million, colour: yellow}
+      title: WHAT $2BN CAN BECOME
   - f: or about 2.4
     'on': 2.4 percent
     t: About 2.4% of Marvell’s shares
@@ -268,6 +282,11 @@ scenes:
     set: laser beam across bench
     s: a thin red laser beam crossing an optics bench past small lenses and mounts
     rows: [c13]
+- p: 25
+  id: c4hb
+  headline: What the board said, and did not
+  src: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
+  pics:
   - f: Murphy worked
     'on': personally
     t: '"Personally working" on it, his board says'
@@ -287,7 +306,7 @@ scenes:
     t: Still no reason given for the cash
     k: key phrase
     at: BL
-    sh: m i g p c
+    sh: m i g d c
     set: empty envelope on a desk
     s: an opened empty plain envelope on a dark desk, single cool lamp
     rows: [c11]
@@ -315,6 +334,11 @@ scenes:
     s: a hand holding blank cue cards and a pen beside a studio microphone
     rows: [c273]
     people: true
+- p: 26
+  id: c4ib
+  headline: An ecosystem, Huang said
+  src: 'Facts: CNBC, 31 Mar 2026.'
+  pics:
   - f: Huang answered
     'on': expansion
     t: '"Is an expansion of our ecosystem"'
@@ -346,8 +370,8 @@ scenes:
     rows: [c275]
 - p: 26
   id: c4j
-  headline: “We want a stake”
-  src: 'Facts: CNBC, 31 Mar 2026.'
+  headline: A stake in that future
+  src: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: Asked about
     'on': investor
@@ -368,6 +392,11 @@ scenes:
     s: a straight empty road running to a bright orange horizon, the right half open sky
     rows: [c276]
     q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
+- p: 26
+  id: c4jb
+  headline: 'Murphy: fuel for growth'
+  src: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
+  pics:
   - f: Murphy, on the
     'on': infusion
     t: '"An infusion of capital"'
@@ -390,7 +419,7 @@ scenes:
 - p: 27
   id: c4k
   headline: Huang walks on in Taipei
-  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: Two months later
     'on': Taipei
@@ -410,7 +439,12 @@ scenes:
     set: rack of many maker boxes
     s: a tall server rack filled with differently shaped grey boxes, one box lit green
     rows: [c16]
-  - f: '"You don'
+- p: 27
+  id: c4kb
+  headline: “Just buy something from us”
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.'
+  pics:
+  - f: You don't have
     'on': everything
     t: '"You don''t have to buy everything from us."'
     k: quote

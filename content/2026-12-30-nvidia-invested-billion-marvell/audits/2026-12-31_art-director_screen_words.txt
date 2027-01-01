@@ -1,0 +1,371 @@
+Screen words of the Marvell picture plan (art-director, 31 Dec 2026), from visuals/SCENES.yaml. One line a picture: id | words on screen | claims rows ("-" = none named).
+
+p0 h00 HEADLINE: Nvidia paid Marvell $2 billion | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026.
+  mv_p00_01 | $2 billion, in cash | c02
+  mv_p00_02 | A stake in Marvell, 31 March 2026 | c01
+p0 h01 HEADLINE: A quarter of a year of sales | SOURCE LINE: Facts: Marvell Form 10-K, 11 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our sum.
+  mv_p00_03 | About a quarter: our sum | GRAPHIC: ONE CASH PAYMENT, ONE YEAR OF SALES / Nvidia paid, 31 Mar 2026 / $2bn / Marvell's sales, year to Jan 2026 / $8.19bn | c02 c140 c290
+p1 h02 HEADLINE: On Nvidia's own competitor list | SOURCE LINE: Facts: Nvidia Form 10-K, 25 Feb 2026.
+  mv_p01_01 | Nvidia annual report, 25 February 2026 | GRAPHIC: NVIDIA'S ANNUAL REPORT / 25 February 2026: networking competitors / Our current competitors include: / Marvell Technology, Inc | c23
+  mv_p01_02 | Networking: gear that links computers | c272
+p2 h03 HEADLINE: Why pay a competitor? | SOURCE LINE: Facts: joint release, 31 Mar 2026.
+  mv_p02_01 | Why pay a competitor? | -
+  mv_p02_02 | A company its own report calls a competitor | c23
+  mv_p02_03 | The announcement gives no reason | c11
+p2 h04 HEADLINE: Huang was asked that morning | SOURCE LINE: Facts: CNBC, 31 Mar 2026.
+  mv_p02_04 | Jensen Huang, who runs Nvidia | -
+  mv_p02_05 | Asked on CNBC, 31 March 2026 | c273
+  mv_p02_06 | His answer, set against the filings | -
+  mv_p02_07 | The man who runs Marvell | -
+p3 h05 HEADLINE: His name is Matt Murphy | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p03_01 | Matt Murphy, chief executive, Marvell | c286
+  mv_p03_02 | 2 June 2026, on a stage in Taipei | c286
+p3 h05b HEADLINE: A neutral supplier, he says | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p03_03 | "We are the Switzerland of the industry, and we work with everybody." | Matt Murphy, 2 June 2026, Taipei, on stage | c286
+  mv_p03_04 | How neutral can Marvell be now? | -
+p4 pr1 HEADLINE: Marvell designs, others make | SOURCE LINE: Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026.
+  mv_p04_01 | Marvell designs chips, others make them | c182
+  mv_p04_02 | $3.16bn of sales, Aug to Oct 2026 | GRAPHIC: $3.16bn / of sales, three months to 31 October 2026 | c170
+p4 pr2 HEADLINE: Mostly from data centres | SOURCE LINE: Facts: Marvell Form 10-Q, 1 Dec 2026.
+  mv_p04_03 | $84 of every $100: data centres | GRAPHIC: 84% / of sales came from data centres / EVERY $100 OF SALES, AUG TO OCT 2026 | c175
+  mv_p04_04 | Data centres: huge halls of computers | c280
+p5 pr3 HEADLINE: Not mainly the AI chips | SOURCE LINE: none
+  mv_p05_01 | You might guess AI chips | -
+  mv_p05_02 | Data centre business, by Murphy | c180
+p5 pr3b HEADLINE: Mostly connections, he says | SOURCE LINE: none
+  mv_p05_03 | "The vast majority of our revenue actually comes from connectivity" | Matt Murphy, 2 June 2026, Taipei; speaking of the data centre business | c180
+  mv_p05_04 | Connectivity: parts that carry data | c272
+p6 pr4 HEADLINE: What he bet, what he gave up | SOURCE LINE: none
+  mv_p06_01 | What did Murphy bet on? | -
+  mv_p06_02 | And what did he hand over? | -
+  mv_p06_03 | It began at a kitchen table | -
+p7 c1a HEADLINE: A radio repairer at 13 | SOURCE LINE: Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.
+  mv_p07_01 | Sehat Sutardja, born in Indonesia | c90
+  mv_p07_02 | A certified radio repairer by 13 | c91
+p7 c1b HEADLINE: February 1995: Marvell begins | SOURCE LINE: Facts: IEEE Spectrum, 29 Oct 2010; Marvell, 18 Sep 2024.
+  mv_p07_03 | February 1995 | c93 c94
+  mv_p07_04 | With Weili Dai and Pantas Sutardja | c93
+p8 c1c HEADLINE: Chips, but no customers | SOURCE LINE: Facts: IEEE Spectrum, 29 Oct 2010.
+  mv_p08_01 | Working chips by Christmas 1995 | c97
+  mv_p08_02 | Dai phoned directory information | c98
+  mv_p08_03 | Every disk drive maker she could name | c98
+  mv_p08_04 | First customer: Seagate | c99
+p9 c1d HEADLINE: Trouble from two directions | SOURCE LINE: Facts: US District Court, W.D. Pennsylvania, judgment of 7 May 2014; Marvell Form 8-K, 17 Feb 2016.
+  mv_p09_01 | Sales grew into the billions | -
+  mv_p09_02 | Early 2016: trouble from two sides | -
+  mv_p09_03 | A jury had already found against it | c111 c315
+  mv_p09_04 | A patent case: Carnegie Mellon University | c111
+p9 c1e HEADLINE: $750 million to settle | SOURCE LINE: Facts: Marvell Form 8-K, 17 Feb 2016; Form 10-K, 28 Mar 2017; our sum.
+  mv_p09_05 | $750m to settle, February 2016 | GRAPHIC: $750m / paid to settle, agreed February 2016 | c112
+  mv_p09_06 | More than a quarter of a year’s sales | GRAPHIC: THE BILL AGAINST YEARLY SALES (OUR SUM) / Settlement / $750m / Sales, year to Jan 2015 / $3.6bn / Sales, year to Jan 2016 / $2.65bn | c112 c269 c285 c306
+p10 c1f HEADLINE: The sales inquiry ends | SOURCE LINE: Facts: Marvell release, 1 Mar 2016.
+  mv_p10_01 | 1 March 2016: board committee reports | c113
+  mv_p10_02 | The question: how sales were recorded | c113
+p10 c1fb HEADLINE: What the committee found | SOURCE LINE: Facts: Marvell release, 1 Mar 2016.
+  mv_p10_03 | "Identified no fraudulent activity" | Marvell board committee, 1 March 2016, company statement | c113
+  mv_p10_04 | But: some sales booked too early | c114
+  mv_p10_05 | "Significant pressure on sales and finance personnel to meet revenue targets" | Marvell board committee, 1 March 2016, company statement | c114
+p10 c1g HEADLINE: The regulator’s charge | SOURCE LINE: Facts: SEC press release 2019-175, 16 Sep 2019.
+  mv_p10_06 | 2019: $5.5m settlement with the SEC | GRAPHIC: $5.5m / paid to settle the SEC charge, September 2019 | c118
+  mv_p10_07 | The charge: investors were misled | c119
+  mv_p10_08 | Neither admitted nor denied | c118
+p11 c1h HEADLINE: Both founders are out | SOURCE LINE: Facts: Marvell Form 8-K, 5 Apr 2016.
+  mv_p11_01 | 1 April 2016: the board ends their jobs | c115
+  mv_p11_02 | The two founders who ran it | c115
+  mv_p11_03 | Sehat Sutardja and Weili Dai | c115
+  mv_p11_04 | The filing gave no cause | c115
+  mv_p11_05 | Who would take the job now? | -
+p12 c2a HEADLINE: Matt Murphy said yes | SOURCE LINE: Facts: Marvell Form 8-K, 20 Jun 2016.
+  mv_p12_01 | Named chief executive in June 2016 | c125
+  mv_p12_02 | At 43, after 22 years at Maxim | GRAPHIC: 43 / his age / 22 years / at Maxim Integrated / WHO THEY HIRED | c126 c127
+p12 c2b HEADLINE: By his account, a bet on himself | SOURCE LINE: Facts: A Bit Personal podcast, 20 Feb 2026.
+  mv_p12_03 | A Bit Personal podcast, February 2026 | c129
+  mv_p12_04 | Marvell needed him more, by his account | c129
+  mv_p12_05 | His account: a bet on himself | c130
+p13 c2c HEADLINE: Sales had been falling | SOURCE LINE: Facts: Marvell Form 10-K, 28 Mar 2017; our sum.
+  mv_p13_01 | $2.3bn of chips, year to January 2017 | c139
+  mv_p13_02 | Down from $3.6bn two years before | GRAPHIC: YEARLY SALES / Year to Jan 2015 / $3.6bn / Year to Jan 2016 / $2.65bn / Year to Jan 2017 / $2.3bn | c139 c269 c285
+  mv_p13_03 | More than a third had gone | c270
+p14 c2d HEADLINE: The big success was a toy | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p14_01 | His first week, by his account | c133
+  mv_p14_02 | Their big success: a toy | c133
+p14 c2db HEADLINE: A dollhouse design win | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p14_03 | "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse." | Matt Murphy, 2 June 2026, looking back, Taipei | c131
+  mv_p14_04 | "That was our big design win." | Matt Murphy, 2 June 2026, Taipei | c131
+p15 c2e HEADLINE: Where he wanted to go | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p15_01 | Goal: chips for big data centres | -
+  mv_p15_02 | As named: Google, Amazon, Microsoft, Meta | c137
+p15 c2eb HEADLINE: Where data centres stood | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p15_03 | Data centres: under 10% of sales | GRAPHIC: under 10% / of sales from data centres, by his count / WHEN HE STARTED | c134
+p16 c2f HEADLINE: About 900 jobs cut | SOURCE LINE: Facts: Marvell Form 8-K, 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.
+  mv_p16_01 | November 2016, four months in | c143
+  mv_p16_02 | About 900 jobs, roughly one in six | GRAPHIC: 900 jobs / jobs announced, roughly one in six (our sum) | c143 c307 c308
+p16 c2g HEADLINE: His bet: the data centre | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026.
+  mv_p16_03 | His chosen target: the data centre | c136
+  mv_p16_04 | "So we decided to bet the whole future of Marvell on it." | Matt Murphy, 2 June 2026, looking back, Taipei | c136
+p17 c3a HEADLINE: He went shopping | SOURCE LINE: Facts: A Bit Personal podcast, 20 Feb 2026.
+  mv_p17_01 | To get there, he bought companies | -
+  mv_p17_02 | December 2016: a slide with 4 names | c138
+  mv_p17_03 | Four companies on one slide | c138
+  mv_p17_04 | Marvell went on to buy 3 | c138
+p18 c3b HEADLINE: Buying Cavium | SOURCE LINE: Facts: Marvell and Cavium joint release, Form 8-K, 20 Nov 2017.
+  mv_p18_01 | November 2017: Marvell to buy Cavium | c144 c261
+  mv_p18_02 | About $6bn, cash and shares | GRAPHIC: $6bn / for Cavium, announced November 2017 | c144
+p18 c3c HEADLINE: 85% of the company, he says | SOURCE LINE: Facts: A Bit Personal podcast, 20 Feb 2026.
+  mv_p18_03 | 85% of enterprise value, his figure | GRAPHIC: 85% / of Marvell's enterprise value, by his account / THE SIZE OF THE BET | c145
+  mv_p18_04 | Enterprise value: debts added, cash off | c145
+p18 c3cb HEADLINE: Why he calls it a huge risk | SOURCE LINE: Facts: A Bit Personal podcast, 20 Feb 2026.
+  mv_p18_05 | He has called it a huge risk | c146
+  mv_p18_06 | Most of the company on one deal | c146
+p19 c3d HEADLINE: Reshaping the company | SOURCE LINE: Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.
+  mv_p19_01 | July 2018: the Cavium deal closes | c148
+  mv_p19_02 | 2019: the Wi-Fi business is sold | c151
+p19 c3db HEADLINE: Next, a deal for light | SOURCE LINE: Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.
+  mv_p19_03 | October 2020: agreement to buy Inphi | c149 c298
+  mv_p19_04 | Parts that carry data as light | c284
+p19 c3e HEADLINE: The price of Inphi | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026; joint release, 29 Oct 2020.
+  mv_p19_05 | $10bn, his figure: partly in shares | GRAPHIC: $10bn / Murphy's figure for Inphi, paid partly in Marvell shares / THE PRICE | c150 c298
+p20 c3f HEADLINE: His verdict: home runs | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026.
+  mv_p20_01 | "Both worked out as homerun combinations for us" | Matt Murphy, 2 December 2026, UBS conference, on Cavium and Inphi | c288
+p20 c3g HEADLINE: The accounts: five losing years | SOURCE LINE: Facts: Marvell Forms 10-K, 2023 to 2026; our sum.
+  mv_p20_02 | The accounts tell a slower story | -
+  mv_p20_03 | Our sum, from Marvell’s filings | -
+p20 c3gb HEADLINE: We added up the losses | SOURCE LINE: Facts: Marvell Forms 10-K, 2023 to 2026; our sum.
+  mv_p20_04 | A net loss five years running | GRAPHIC: NET PROFIT OR LOSS, MARVELL / Year to Jan 2021 / -$277.3m / Jan 2022 / -$421.0m / Jan 2023 / -$163.5m / Feb 2024 / -$933.4m / Feb 2025 / -$885.0m | c158 c159 c160 c161 c162
+  mv_p20_05 | About $2.68bn of losses, our sum | GRAPHIC: $2.68bn / of net losses over five years (our sum) | c163 c256
+p20 c3h HEADLINE: The write-down | SOURCE LINE: Facts: Marvell Form 10-K, 11 Mar 2026; our sum.
+  mv_p20_06 | The charge for bought firms beat the loss | GRAPHIC: WRITE-DOWN OF BOUGHT COMPANIES VS NET LOSS / Write-down, Feb 2024 / $1,097.9m / Net loss, Feb 2024 / $933.4m / Write-down, Feb 2025 / $1,052.6m / Net loss, Feb 2025 / $885.0m | c161 c162 c246
+  mv_p20_07 | A charge on paper: no cash goes out | c246
+p21 c3i HEADLINE: Sales up, then a profit | SOURCE LINE: Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.
+  mv_p21_01 | About 3.5 times his first year’s sales | GRAPHIC: 3.5x / his first year's sales, by January 2026 (our sum) / SALES GROWTH | c139 c140 c141
+  mv_p21_02 | Partly bought: Cavium brought $487.1m | c291
+p21 c3ib HEADLINE: A profit, with a one-off inside | SOURCE LINE: Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.
+  mv_p21_03 | $2.67bn net profit that year | GRAPHIC: $2.67bn / net profit, year to January 2026 | c164
+  mv_p21_04 | $1.8bn pre-tax gain: car chips sold | c152 c165
+p21 c3j HEADLINE: Our view: profit not yet steady | SOURCE LINE: none
+  mv_p21_05 | Our view: far more sales | -
+  mv_p21_06 | But not yet a steady profit | -
+  mv_p21_07 | So why would Nvidia want in? | c01
+p22 c4a HEADLINE: The bet on custom chips | SOURCE LINE: Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.
+  mv_p22_01 | One part aimed at Nvidia’s customers | c247
+  mv_p22_02 | 2017 or 2018, by his account: AI coming | c247
+  mv_p22_03 | Cloud giants would build their own | c247
+p22 c4ab HEADLINE: Custom, and a company to build it | SOURCE LINE: Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.
+  mv_p22_04 | Custom: chips made for one customer | c181 c248
+  mv_p22_05 | 2019: Marvell buys Avera | c301 c305
+p23 c4b HEADLINE: Amazon signs for five years | SOURCE LINE: Facts: Marvell Form 8-K, 2 Dec 2024.
+  mv_p23_01 | A 5-year deal with Amazon Web Services | GRAPHIC: December 2024 / Five-year agreement with AWS, custom AI products / AMAZON | c81 c83
+p23 c4c HEADLINE: One outside view | SOURCE LINE: Facts: Tom's Hardware, April 2026.
+  mv_p23_02 | The news site Tom's Hardware, April 2026 | c27
+  mv_p23_03 | Why cloud firms use Marvell’s designs | c27
+p23 c4cb HEADLINE: Less reliance on Nvidia | SOURCE LINE: Facts: Tom's Hardware, April 2026.
+  mv_p23_04 | "To reduce their dependence on Nvidia GPUs" | Tom's Hardware, April 2026, news site, its view | SMALL: GPUs: Nvidia’s main AI chips | c27 c282
+p23 c4d HEADLINE: So Nvidia helps its buyers? | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026; Tom's Hardware, April 2026.
+  mv_p23_05 | On that reading: $2bn to a rival’s helper | c02
+  mv_p23_06 | It helps Nvidia’s buyers buy less | c27
+p24 c4e HEADLINE: What Nvidia got for $2 billion | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026; our sum.
+  mv_p24_01 | $2bn bought preferred shares | c01 c02
+  mv_p24_02 | Up to 21.8 million ordinary shares | GRAPHIC: Up to 21.8m / ordinary shares, if converted / WHAT $2BN CAN BECOME | c03
+  mv_p24_03 | About 2.4% of Marvell’s shares | GRAPHIC: 2.4% / of Marvell's votes, counted 15 December 2026 (our sum) / NVIDIA’S STAKE IF CONVERTED | c43 c45
+p24 c4f HEADLINE: Not a loan, not control | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026.
+  mv_p24_04 | Not a loan: no money back | c08
+  mv_p24_05 | Votes on some matters, not control | c06 c42
+  mv_p24_06 | No vote for Marvell’s board of directors | c06
+p25 c4g HEADLINE: The partnership: who brings what | SOURCE LINE: Facts: joint release, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.
+  mv_p25_01 | 31 March 2026: a partnership too | c10 c12
+  mv_p25_02 | Marvell: custom chips. Nvidia: the rest | GRAPHIC: 1 / Marvell: custom chips and networking / 2 / Nvidia: processors, network cards, switches / ONE AI SYSTEM | c12
+  mv_p25_03 | NVLink Fusion links the two | c10 c304
+p25 c4h HEADLINE: A customer’s own chip, Nvidia parts | SOURCE LINE: Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.
+  mv_p25_04 | A customer’s own chip, made with Marvell | c304
+  mv_p25_05 | And still with Nvidia parts around it | c304
+  mv_p25_06 | They will also send data by light | c13
+p25 c4hb HEADLINE: What the board said, and did not | SOURCE LINE: Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.
+  mv_p25_07 | "Personally working" on it, his board says | GRAPHIC: MARVELL'S 2026 PROXY STATEMENT / 13 May 2026 / personally working with his counterpart at Nvidia | c25
+  mv_p25_08 | Still no reason given for the cash | c11
+p26 c4i HEADLINE: Huang gave a reason on CNBC | SOURCE LINE: Facts: CNBC, 31 Mar 2026.
+  mv_p26_01 | CNBC, the morning of the deal | c273
+  mv_p26_02 | The question: why keep investing? | c273
+p26 c4ib HEADLINE: An ecosystem, Huang said | SOURCE LINE: Facts: CNBC, 31 Mar 2026.
+  mv_p26_03 | "Is an expansion of our ecosystem" | Jensen Huang, 31 March 2026, CNBC | c274
+  mv_p26_04 | Ecosystem: firms building on Nvidia tech | c314
+  mv_p26_05 | With Marvell: made to customers’ needs | c275
+p26 c4j HEADLINE: A stake in that future | SOURCE LINE: Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.
+  mv_p26_06 | Asked about the $2bn of stock | c02 c276
+  mv_p26_07 | "We want to have a stake in that future." | Jensen Huang, 31 March 2026, CNBC | c276
+p26 c4jb HEADLINE: Murphy: fuel for growth | SOURCE LINE: Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.
+  mv_p26_08 | "An infusion of capital" | Matt Murphy, 31 March 2026, CNBC | c277
+  mv_p26_09 | Both men have an interest in the story | c273
+p27 c4k HEADLINE: Huang walks on in Taipei | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.
+  mv_p27_01 | 2 June 2026: Huang joins Murphy on stage | c16 c21
+  mv_p27_02 | Customers who design their own chips | c16
+p27 c4kb HEADLINE: “Just buy something from us” | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.
+  mv_p27_03 | "You don't have to buy everything from us." | Jensen Huang, 2 June 2026, Taipei, on Marvell's stage | c16
+  mv_p27_04 | "Just buy something from us." | Jensen Huang, 2 June 2026, Taipei | c16
+  mv_p27_05 | Not about the $2bn, but it fits | c02 c16
+p28 c5a HEADLINE: Google gets a right to buy | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026.
+  mv_p28_01 | Nvidia paid for its stake | c02
+  mv_p28_02 | Google: a right to buy Marvell shares | c63
+  mv_p28_03 | July 2026: a deal for custom chips | c60
+p28 c5b HEADLINE: Chips that attach to Google’s TPU | SOURCE LINE: Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.
+  mv_p28_04 | Not the TPU, Google’s own AI chip | c61
+  mv_p28_05 | Broadcom: to develop and supply the TPU | c62
+p28 c5bb HEADLINE: What Marvell’s chips do | SOURCE LINE: Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.
+  mv_p28_06 | Marvell’s chips work beside it | c61
+  mv_p28_07 | “AI inference accelerators”: run trained AI | c61
+  mv_p28_08 | Others handle storage and memory | c61
+p28 c5c HEADLINE: Already working together | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026; earnings call, 1 Dec 2026.
+  mv_p28_09 | An “expanded partnership” | c61
+  mv_p28_10 | All four of the biggest US cloud firms | c80
+p29 c5d HEADLINE: A warrant for 59 million shares | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our sum.
+  mv_p29_01 | A warrant: a right to buy shares | c63
+  mv_p29_02 | Up to 59 million Marvell shares | GRAPHIC: Up to 59m / Marvell shares, at a fixed price / GOOGLE'S WARRANT | c63 c64
+  mv_p29_03 | About 6% of the company | GRAPHIC: 6.3% / of ordinary shares once issued (our sum) / GOOGLE'S SHARE IF FULLY USED | c77 c78
+p29 c5e HEADLINE: A loyalty card with 240 steps | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026.
+  mv_p29_04 | It works like a loyalty card | c65
+  mv_p29_05 | Each step: $500m of these chips | c66
+  mv_p29_06 | 240 steps, one batch of shares each | c65
+p29 c5f HEADLINE: Filling the whole card | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.
+  mv_p29_07 | We multiplied that out | c73
+  mv_p29_08 | $120bn of chips to fill the card | GRAPHIC: 240 / steps / $500m / each / $120bn / by January 2033 / OUR SUM | c309 c65 c66 c73
+  mv_p29_09 | By 29 January 2033 | c309
+p29 c5fb HEADLINE: More each year than all its sales | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.
+  mv_p29_10 | About $18bn a year, our sum | GRAPHIC: About $18bn / a year, spread evenly (our sum) / PER YEAR | c310
+  mv_p29_11 | More than twice all sales last year | GRAPHIC: A YEAR OF GOOGLE STEPS VS ALL SALES / Needed a year (our sum) / $18bn / All Marvell's sales, year to Jan 2026 / $8.19bn | c140 c310 c311
+p30 c5g HEADLINE: A ceiling, not a promise | SOURCE LINE: Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026.
+  mv_p30_01 | The purchases are “discretionary” | c67
+  mv_p30_02 | Google does not have to buy | c67
+  mv_p30_03 | None earned by 31 October 2026 | c72
+p30 c5h HEADLINE: Below Google’s price | SOURCE LINE: Facts: Marvell joint prospectus, 22 Dec 2026; our sum.
+  mv_p30_04 | Mid-December 2026: price below $206.58 | GRAPHIC: PRICE OF A MARVELL SHARE / Google's fixed price / $206.58 / Market, 15 Dec 2026 / $149.16 | c313 c32 c64
+  mv_p30_05 | It pays only if the shares rise | c76
+  mv_p30_06 | Our view: a discount, paid in rights | c75
+p30 c5i HEADLINE: What the accounts say it’s worth | SOURCE LINE: Facts: Marvell Form 10-Q, 1 Dec 2026.
+  mv_p30_07 | Booked at $8.1bn on the day | GRAPHIC: $8.1bn / Marvell's own value for the right, 18 August 2026 | c70
+  mv_p30_08 | Taken off sales as Google buys | c71
+p30 c5j HEADLINE: Others got rights too | SOURCE LINE: Facts: Marvell Form 8-K, 2 Dec 2024; Form 10-Q, 1 Dec 2026.
+  mv_p30_09 | Amazon got one in 2024 | c81
+  mv_p30_10 | Later, one Marvell does not name | c84
+p31 c6a HEADLINE: Dinner with a laser maker | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026.
+  mv_p31_01 | Meanwhile: talks on a far bigger piece | c210
+  mv_p31_02 | 11 August 2026: dinner with Michael Hurlston | c210
+  mv_p31_03 | Lumentum: a laser maker | c312
+p31 c6ab HEADLINE: A deal to buy Lumentum | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026.
+  mv_p31_04 | 1 November 2026: agrees to buy Lumentum | c194
+  mv_p31_05 | Each Lumentum share: 4.5 Marvell shares | c48
+p31 c6b HEADLINE: AI is moving to light | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; Marvell release, 2 Nov 2026; Form 8-K, 20 Nov 2017.
+  mv_p31_06 | His case: AI is moving to light | c312
+  mv_p31_07 | Lumentum makes the lasers | c312
+p31 c6bb HEADLINE: A third of the company | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; Marvell release, 2 Nov 2026; Form 8-K, 20 Nov 2017.
+  mv_p31_08 | Lumentum's owners: about a third | GRAPHIC: 33% / of the joined company to Lumentum's owners, if it closes / WHO WOULD OWN IT | c200
+  mv_p31_09 | Betting Marvell again, as with Cavium | GRAPHIC: SHARE OF THE JOINED FIRM TO THE OTHER SIDE / Cavium, 2017 / 25% / Lumentum, 2026 / 33% | c200 c262
+p32 c6c HEADLINE: The shares halved | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; our sum.
+  mv_p32_01 | 28 October 2026: last day before the talk | c35
+  mv_p32_02 | Down 51% by 20 November 2026 | GRAPHIC: MARVELL'S SHARE PRICE / 28 October 2026 / $251.65 / 20 November 2026 / $122.28 | c197 c198 c35
+  mv_p32_03 | Lumentum's price: about $52bn | GRAPHIC: $52bn / price tag at 20 November share prices, estimated | c195 c196
+p32 c6d HEADLINE: On stage with a UBS analyst | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026.
+  mv_p32_04 | 2 December 2026, a month after the deal | c203
+  mv_p32_05 | Facing an analyst from the bank UBS | c203
+  mv_p32_06 | "The market reacted fairly negatively to the deal" | UBS analyst, 2 December 2026, UBS conference | SMALL: Lumentum's chief: "we're down in line with the market" (he names no company) | c203 c259
+p32 c6e HEADLINE: Why now? | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026; joint prospectus, 22 Dec 2026; our sum.
+  mv_p32_07 | Market down; Marvell's valuation too | c258
+  mv_p32_08 | Valuation: share price against the business | c258
+  mv_p32_09 | Fell about twice as much, he said | c258
+p32 c6eb HEADLINE: Murphy: no sense waiting | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026; joint prospectus, 22 Dec 2026; our sum.
+  mv_p32_10 | Why now? Customers are deciding | c204 c302
+  mv_p32_11 | "I don't think there's any sense in waiting." | Matt Murphy, 2 December 2026, UBS conference | c204
+  mv_p32_12 | Mid-December: $149.16, some ground won back | GRAPHIC: $149.16 / share price, 15 December 2026 / MARVELL SHARE | c199 c32
+p33 c6f HEADLINE: Nvidia on both sides | SOURCE LINE: Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.
+  mv_p33_01 | One investor on both sides: Nvidia | c37
+  mv_p33_02 | Four weeks earlier: $2bn into Lumentum | GRAPHIC: SAME AMOUNT, ONE MONTH APART / Lumentum, 2 March 2026 / $2bn / Marvell, 31 March 2026 / $2bn | c02 c37 c38
+p33 c6g HEADLINE: What Lumentum’s money was for | SOURCE LINE: Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.
+  mv_p33_03 | Lumentum was on the same competitor list | GRAPHIC: NVIDIA'S ANNUAL REPORT / 25 February 2026 / Lumentum Holdings Inc / Marvell Technology, Inc | c23
+  mv_p33_04 | This time the announcement gave a purpose | c260
+  mv_p33_05 | Plus a multi-billion promise to buy | c39
+p33 c6h HEADLINE: “There’s mutual investment” | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.
+  mv_p33_06 | Two companies on its list, within a month | c01 c37
+  mv_p33_07 | Now one wants to buy the other | c194
+p33 c6hb HEADLINE: Murphy on the two stakes | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.
+  mv_p33_08 | "There's mutual investment, right?" | Matt Murphy, 2 December 2026, UBS conference | c51
+  mv_p33_09 | "They put into us and to them." | Matt Murphy, 2 December 2026, UBS conference | c51
+p34 c6i HEADLINE: A vote on both sides | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; our sum.
+  mv_p34_01 | Nvidia gets a vote on both sides | c283 c42
+  mv_p34_02 | About 2.4% and 3.1%: control of neither | GRAPHIC: 2.4% / of Marvell's votes (our sum) / 3.1% / of Lumentum's votes (our sum) / NVIDIA'S VOTES, 15 DECEMBER 2026 | c45 c47
+p35 c6j HEADLINE: Adding the two stakes | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.
+  mv_p35_01 | No filing adds them, so we did | c49
+  mv_p35_02 | Each Lumentum share becomes 4.5 Marvell | c48
+  mv_p35_03 | About 12.9m Marvell shares | GRAPHIC: 12.9m shares / from Nvidia's Lumentum stake, if converted (our sum) | c49
+p35 c6jb HEADLINE: The two stakes together | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.
+  mv_p35_04 | Add the Marvell stake: up to 21.8m | GRAPHIC: 12.9m / from Lumentum / 21.8m / from Marvell, at most / 34.7m / Marvell shares, at most / OUR SUM | c03 c49 c50
+p35 c6k HEADLINE: Only if both things happen | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; our sum.
+  mv_p35_05 | Only if the deal closes and both convert | c296
+  mv_p35_06 | Up to about 34.7m Marvell shares | GRAPHIC: 34.7m shares / Marvell shares, at most (our sum) | c50
+  mv_p35_07 | For the $4bn already paid | c257
+p35 c6kb HEADLINE: Still a small slice | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; our sum.
+  mv_p35_08 | About 2.6% of the joined company | GRAPHIC: 2.6% / of the joined company (our sum) / NVIDIA’S SLICE | c296
+  mv_p35_09 | More of Marvell, far from running it | c296
+p36 c7a HEADLINE: Better news the day before | SOURCE LINE: Facts: Marvell results and earnings call, 1 Dec 2026; our sum.
+  mv_p36_01 | The day before: better business news | c170
+  mv_p36_02 | A record quarter for sales | c170
+p36 c7ab HEADLINE: A much bigger forecast | SOURCE LINE: Facts: Marvell results and earnings call, 1 Dec 2026; our sum.
+  mv_p36_03 | Forecast to January 2028: over $22bn | GRAPHIC: Over $22bn / sales forecast, year to January 2028 / MURPHY'S FORECAST | c185
+  mv_p36_04 | Over two and a half times, if it happens | GRAPHIC: SALES: REAL AND FORECAST / Sold, year to Jan 2026 / $8.19bn / Forecast, year to Jan 2028 / over $22bn | c140 c185 c299
+  mv_p36_05 | A forecast; buyers still have to come | c185
+p37 c7b HEADLINE: A few names do the buying | SOURCE LINE: Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.
+  mv_p37_01 | Few names do the buying | c230 c231
+  mv_p37_02 | One unnamed customer: 22% of sales | GRAPHIC: 22% / one customer, not named, Aug to Oct 2026 / SALES BY BUYER | c230
+p37 c7bb HEADLINE: A distributor is nearly half | SOURCE LINE: Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.
+  mv_p37_03 | One unnamed distributor: 46% | GRAPHIC: 46% / of sales: one distributor, not named / SALES THROUGH A DISTRIBUTOR | c231
+  mv_p37_04 | Together: 68%, about two thirds | GRAPHIC: 68% / from those two names (our sum) / TWO NAMES | c232
+p37 c7c HEADLINE: What the report warns | SOURCE LINE: Facts: Marvell Form 10-Q, 1 Dec 2026.
+  mv_p37_05 | Big customers may make their own chips | GRAPHIC: MARVELL'S OWN WARNING / Form 10-Q, 1 December 2026 / some large customers may begin developing and making their own semiconductor solutions | c234
+  mv_p37_06 | Orders can be cancelled at short notice | c235
+p38 c7d HEADLINE: “But you never know” | SOURCE LINE: Facts: Marvell earnings call transcript, 1 Dec 2026.
+  mv_p38_01 | The worry: will AI spending last? | c238
+  mv_p38_02 | "We think we've got it captured in terms of the risks, but you never know" | Matt Murphy, 1 December 2026, earnings call | c239
+p39 c7e HEADLINE: So why did Nvidia pay? | SOURCE LINE: Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.
+  mv_p39_01 | So why pay a competitor $2bn? | c02
+  mv_p39_02 | Huang's answer: it grows Nvidia's ecosystem | c274
+  mv_p39_03 | And he wanted a stake | c276
+p39 c7eb HEADLINE: Our reading | SOURCE LINE: Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.
+  mv_p39_04 | Our reading, shared by Tom's Hardware | c27
+  mv_p39_05 | Our reading: stay in the data centre | c27 c28
+  mv_p39_06 | Even when the customer designs the chip | c28
+p39 c7ec HEADLINE: What fits is not proof | SOURCE LINE: Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.
+  mv_p39_07 | It fits the deal and Taipei | c10 c16
+  mv_p39_08 | It fits, but that is not proof | -
+p40 c7f HEADLINE: Two more readings | SOURCE LINE: Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.
+  mv_p40_01 | Reading two: light | c13
+  mv_p40_02 | They agreed to work on light together | c13
+  mv_p40_03 | And bought into a laser maker in March | c01 c37
+p40 c7fb HEADLINE: The plainest reading | SOURCE LINE: Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.
+  mv_p40_04 | Reading three: plain money-making | c276
+  mv_p40_05 | "A fantastic investment for us" | Jensen Huang, 31 March 2026, CNBC | c276
+  mv_p40_06 | Nothing we read rules any out | c27
+p41 c7g HEADLINE: The other half: Murphy | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026; Forms 8-K, 2 Dec 2024 and 19 Aug 2026.
+  mv_p41_01 | The other half of the answer: Murphy | -
+  mv_p41_02 | Big win at the start: a toy | c131
+p41 c7gb HEADLINE: Data centres, then two giants | SOURCE LINE: Facts: Marvell's keynote video, 2 Jun 2026; Forms 8-K, 2 Dec 2024 and 19 Aug 2026.
+  mv_p41_03 | He bet its future on data centres | c136
+  mv_p41_04 | By 2026: Amazon and Google deals | c60 c83
+p41 c7h HEADLINE: Pieces of Marvell | SOURCE LINE: Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.
+  mv_p41_05 | Our view: the bet gave something to buy | -
+  mv_p41_06 | He keeps handing over pieces of Marvell | c85
+p41 c7hb HEADLINE: Shares and rights, deal by deal | SOURCE LINE: Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.
+  mv_p41_07 | Cavium's and Inphi's owners: paid in shares | c261 c298
+  mv_p41_08 | Amazon and Google: rights to buy in | c63 c81
+  mv_p41_09 | And a competitor got a stake | c01
+p42 cz1 HEADLINE: Two dates to watch | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.
+  mv_p42_01 | Two moments will tell us more | c52
+  mv_p42_02 | 9 February 2027: votes on Lumentum | c52
+p42 cz1b HEADLINE: What to look for | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.
+  mv_p42_03 | Next results: no date yet | c245
+  mv_p42_04 | Do sales still run through a few names? | c232
+p43 cz2 HEADLINE: Still the Switzerland? | SOURCE LINE: Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026.
+  mv_p43_01 | Nvidia's stake hasn't stopped other work | c60
+  mv_p43_02 | Four months later: the Google deal | c60
+p43 cz2b HEADLINE: Owner, partner, rival | SOURCE LINE: Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026.
+  mv_p43_03 | Part-owner, partner and competitor | GRAPHIC: 1 / Part-owner: preferred shares / 2 / Partner: NVLink Fusion / 3 / Competitor: its annual report / NVIDIA, ALL AT ONCE | c01 c10 c23
+  mv_p43_04 | Education only. Not investment advice. | -
+p43 cz2c HEADLINE: His words, our question | SOURCE LINE: Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026.
+  mv_p43_05 | "We work with everybody" | Matt Murphy, 2 June 2026, Taipei | c286
+  mv_p43_06 | Can Marvell stay the Switzerland of its industry? | c286

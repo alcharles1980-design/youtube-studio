@@ -96,11 +96,6 @@ scenes:
     set: single press sheet on a lectern
     s: a single plain white sheet on a wooden lectern in an empty press room, soft light
     rows: [c11]
-    g:
-      title: THE ANNOUNCEMENT, 31 MARCH 2026
-      note: Its one line on the money
-      lines:
-      - {text: NVIDIA has invested $2 billion in Marvell., 'on': The announcement}
 - p: 2
   id: h04
   headline: Huang was asked that morning
@@ -128,8 +123,8 @@ scenes:
     t: Matt Murphy, chief executive, Marvell
     k: name
     at: BL
-    sh: w i g p c
-    set: conference hall stage spotlight
+    sh: w i g p w
+    set: wide empty stage spotlight
     s: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats
     rows: [c286]
   - f: On 2 June
@@ -141,6 +136,11 @@ scenes:
     set: Taipei skyline morning
     s: the city of Taipei with its tall tower and green hills in clear morning light seen from above
     rows: [c286]
+- p: 3
+  id: h05b
+  headline: A neutral supplier, he says
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
   - f: in many ways
     'on': Switzerland
     t: '"We are the Switzerland of the industry, and we work with everybody."'
