@@ -1,0 +1,433 @@
+chapter: "Chapter 4: The customers who build their own"
+paragraphs: [22, 27]
+scenes:
+- p: 22
+  id: c4a
+  headline: The bet on custom chips
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
+  pics:
+  - f: One part
+    'on': Nvidia
+    t: One part aimed at Nvidia’s customers
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: archery target with arrow
+    s: a single arrow near the centre of a straw archery target, cool morning light
+    rows: [c247]
+  - f: By 2017
+    'on': AI was coming
+    t: '2017 or 2018, by his account: AI coming'
+    k: date
+    at: BL
+    sh: c i g p c
+    set: whiteboard with cloud drawing
+    s: a whiteboard with a large simple drawn cloud shape around a plain square, marker on the tray
+    rows: [c247]
+  - f: and that the biggest
+    'on': their own
+    t: Cloud giants would build their own
+    k: key phrase
+    at: TR
+    sh: w o a p w
+    set: huge cloud data halls at dawn
+    s: aerial view of several enormous data centre halls along a river at dawn, mist
+    rows: [c247]
+  - f: So Marvell bet
+    'on': custom
+    t: 'Custom: chips made for one customer'
+    k: label
+    at: BL
+    sh: m i g p w
+    set: tailor measuring cloth
+    s: a tailor’s hands chalking a fine cloth next to a square chip on the cutting table, warm light
+    rows: [c181, c248]
+    people: true
+  - f: In 2019
+    'on': Avera
+    t: '2019: Marvell buys Avera'
+    k: date
+    at: TR
+    sh: c i g p c
+    set: design lab bench with wafer
+    s: a silicon wafer on a lab bench under a magnifying lamp with colourful reflections
+    rows: [c305, c301]
+- p: 23
+  id: c4b
+  headline: Amazon signs for five years
+  src: 'Facts: Marvell Form 8-K, 2 Dec 2024.'
+  pics:
+  - f: In December 2024
+    'on': 5-year agreement
+    t: A 5-year deal with Amazon Web Services
+    k: date
+    at: BL
+    sh: w i g p c
+    set: bright server rack row
+    s: a clean bright server hall row with orange cable bundles and a single technician far away
+    rows: [c83, c81]
+    people: true
+    g:
+      points:
+      - {when: December 2024, what: 'Five-year agreement with AWS, custom AI products', claim: c83, state: 'on', 'on': 5-year agreement}
+      title: AMAZON
+- p: 23
+  id: c4c
+  headline: One outside view
+  src: 'Facts: Tom''s Hardware, April 2026.'
+  pics:
+  - f: And just after
+    'on': Hardware
+    t: The news site Tom's Hardware, April 2026
+    k: name
+    at: TR
+    sh: m i g p w
+    set: reporter at a laptop
+    s: a journalist seen from behind typing at a laptop in a bright café
+    rows: [c27]
+    people: true
+  - f: of why companies
+    'on': use the AI chips
+    t: Why cloud firms use Marvell’s designs
+    k: key phrase
+    at: BL
+    sh: w o a p w
+    set: three cloud campuses
+    s: three separate large white data centre campuses seen from high up across green farmland
+    rows: [c27]
+  - f: It's "to reduce
+    'on': dependence
+    t: '"To reduce their dependence on Nvidia GPUs"'
+    k: quote
+    at: R
+    sh: c i g p c
+    set: green graphics chip board
+    s: a large graphics processor card with a green lit fan on a dark bench, the right half dark
+    rows: [c27, c282]
+    q: {who: Tom's Hardware, when: April 2026, where: 'news site, its view'}
+    small: 'GPUs: Nvidia’s main AI chips'
+- p: 23
+  id: c4d
+  headline: So Nvidia helps its buyers?
+  pics:
+  - f: So on that reading
+    'on': 2 billion
+    t: 'On that reading: $2bn to a rival’s helper'
+    k: figure
+    at: TR
+    sh: w i g p w
+    set: seesaw with weights
+    s: a wooden playground seesaw at sunset with a small box on one end and a heavy box on the other
+    rows: [c02]
+  - f: that helps
+    'on': buy less
+    t: It helps Nvidia’s buyers buy less
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: half filled shopping trolley
+    s: a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light
+    rows: [c27]
+- p: 24
+  id: c4e
+  headline: What Nvidia got for $2 billion
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
+  pics:
+  - f: For its 2 billion
+    'on': preferred shares
+    t: $2bn bought preferred shares
+    k: figure
+    at: TR
+    sh: c i g p c
+    set: embossed share certificate
+    s: a plain cream share certificate with an embossed seal and no lettering beside a fountain pen
+    rows: [c01, c02]
+  - f: a special kind
+    'on': 22 million
+    t: Up to 21.8 million ordinary shares
+    k: figure
+    at: LB
+    sh: w i g p w
+    set: vault shelves of documents
+    s: an open bank vault with shelves of plain document boxes, warm light
+    rows: [c03]
+    g: {design: number, id: c03, label: 'ordinary shares, at most, if converted', places: 1}
+  - f: or about 2.4
+    'on': 2.4 percent
+    t: About 2.4% of Marvell’s shares
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: tiny slice of a cake
+    s: a large round cake with one very thin slice pulled out, seen from above
+    rows: [c45, c43]
+    g:
+      rings:
+      - {share: 0.024, shown: 2.4%, label: 'of Marvell''s votes, counted 15 December 2026 (our sum)', claim: c45, 'on': 2.4 percent, colour: yellow}
+      title: NVIDIA’S STAKE IF CONVERTED
+- p: 24
+  id: c4f
+  headline: Not a loan, not control
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
+  pics:
+  - f: It isn't a loan
+    'on': money back
+    t: 'Not a loan: no money back'
+    k: label
+    at: BL
+    sh: m i g p c
+    set: bank teller window closed
+    s: a closed bank teller window with brass bars and a plain shutter, cool light
+    rows: [c08]
+  - f: Nor does it
+    'on': votes
+    t: Votes on some matters, not control
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: ballot slip over a box
+    s: a hand dropping a plain folded paper into a wooden ballot box, soft light
+    rows: [c42, c06]
+    people: true
+  - f: but not in the one
+    'on': board
+    t: No vote for Marvell’s board of directors
+    k: label
+    at: BL
+    sh: w i g p c
+    set: locked board room door
+    s: a closed heavy wooden door with a brass lock in a quiet corridor, cool light
+    rows: [c06]
+- p: 25
+  id: c4g
+  headline: 'The partnership: who brings what'
+  src: 'Facts: joint release, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
+  pics:
+  - f: The two also
+    'on': partnership
+    t: '31 March 2026: a partnership too'
+    k: date
+    at: BL
+    sh: w i g p w
+    set: two engineers fitting parts
+    s: two engineers seen from behind connecting two hardware modules on a bright lab bench
+    rows: [c10, c12]
+    people: true
+  - f: Marvell brings custom chips
+    'on': the system
+    t: 'Marvell: custom chips. Nvidia: the rest'
+    k: sum
+    at: LB
+    sh: c i g p c
+    set: modules laid on a bench
+    s: several separate computer modules and cables laid out neatly on a clean lab bench
+    rows: [c12]
+    g:
+      list:
+      - {n: 1, text: 'Marvell: custom chips and networking', 'on': Marvell brings}
+      - {n: 2, text: 'Nvidia: processors, network cards, switches', 'on': Nvidia brings}
+      title: ONE AI SYSTEM
+  - f: and an Nvidia technology
+    'on': NVLink Fusion
+    t: NVLink Fusion links the two
+    k: name
+    at: TR
+    sh: c i g p c
+    set: golden connector between boards
+    s: macro of a gold plated high speed connector bridging two circuit boards, cool light
+    rows: [c304, c10]
+- p: 25
+  id: c4h
+  headline: A customer’s own chip, Nvidia parts
+  src: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
+  pics:
+  - f: So a customer
+    'on': parts all around
+    t: Own chip inside, Nvidia parts around
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: chip socket surrounded by parts
+    s: a single empty square socket on a large board ringed by many small components, overhead view
+    rows: [c304]
+  - f: They'll also work
+    'on': light
+    t: They will also send data by light
+    k: label
+    at: TR
+    sh: c i g p w
+    set: laser beam across bench
+    s: a thin red laser beam crossing an optics bench past small lenses and mounts
+    rows: [c13]
+  - f: Murphy worked
+    'on': personally
+    t: '"Personally working" on it, his board says'
+    k: label
+    at: LB
+    sh: c i g d c
+    set: filed proxy statement page
+    s: a thick plain printed booklet open flat under a reading lamp
+    rows: [c25]
+    g:
+      title: MARVELL'S 2026 PROXY STATEMENT
+      note: 13 May 2026
+      lines:
+      - {text: personally working with his counterpart at Nvidia, 'on': personally}
+  - f: But the announcement
+    'on': no reason
+    t: Still no reason given for the cash
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: empty envelope on a desk
+    s: an opened empty plain envelope on a dark desk, single cool lamp
+    rows: [c11]
+- p: 26
+  id: c4i
+  headline: Huang gave a reason on CNBC
+  src: 'Facts: CNBC, 31 Mar 2026.'
+  pics:
+  - f: Huang gave one
+    'on': CNBC
+    t: CNBC, the morning of the deal
+    k: date
+    at: BL
+    sh: w i g p w
+    set: bright morning studio desk
+    s: a television studio desk bathed in morning light with two empty chairs facing a third, big windows
+    rows: [c273]
+  - f: The interviewer
+    'on': investing
+    t: 'The question: why keep investing?'
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: interviewer notes and pen
+    s: a hand holding blank cue cards and a pen beside a studio microphone
+    rows: [c273]
+    people: true
+  - f: Huang answered
+    'on': expansion
+    t: '"Is an expansion of our ecosystem"'
+    k: quote
+    at: R
+    sh: w o a p w
+    set: town growing from above
+    s: a fast growing new town with roads branching out seen from above, golden light, the right half open fields
+    rows: [c274]
+    q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
+  - f: the circle of
+    'on': building on
+    t: 'Ecosystem: firms building on Nvidia tech'
+    k: label
+    at: BL
+    sh: m i g p c
+    set: scaffolding around a tower
+    s: several construction crews on scaffolding around one tall glass tower, cool morning
+    rows: [c314]
+    people: true
+  - f: With Marvell
+    'on': needs
+    t: 'With Marvell: made to customers’ needs'
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: key being cut
+    s: a key cutting machine shaping one brass key, sparks, warm light
+    rows: [c275]
+- p: 26
+  id: c4j
+  headline: “We want a stake”
+  src: 'Facts: CNBC, 31 Mar 2026.'
+  pics:
+  - f: Asked about
+    'on': investor
+    t: Asked about the $2bn of stock
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: microphone and coffee mug
+    s: a studio microphone beside a plain coffee mug on a dark desk
+    rows: [c276, c02]
+  - f: '"We want'
+    'on': stake
+    t: '"We want to have a stake in that future."'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: road to a bright horizon
+    s: a straight empty road running to a bright orange horizon, the right half open sky
+    rows: [c276]
+    q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
+  - f: Murphy, on the
+    'on': infusion
+    t: '"An infusion of capital"'
+    k: quote
+    at: R
+    sh: c i g p w
+    set: water poured on a sapling
+    s: water pouring from a can onto a young green sapling, sun behind, the right half soft
+    rows: [c277]
+    q: {who: Matt Murphy, when: 31 March 2026, where: CNBC}
+  - f: Both men
+    'on': interest
+    t: Both men have an interest in the story
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: two chairs facing mirrors
+    s: two empty chairs opposite a large mirror in a studio dressing room, cool light
+    rows: [c273]
+- p: 27
+  id: c4k
+  headline: Huang walks on in Taipei
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
+  - f: Two months later
+    'on': Taipei
+    t: '2 June 2026: Huang joins Murphy on stage'
+    k: date
+    at: BL
+    sh: w i g p w
+    set: second spotlight on stage
+    s: a large conference stage with two bright spotlights and a packed dim audience seen from behind
+    rows: [c21, c16]
+  - f: and spoke about
+    'on': their own chips
+    t: Customers who design their own chips
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: rack of many maker boxes
+    s: a tall server rack filled with differently shaped grey boxes, one box lit green
+    rows: [c16]
+  - f: '"You don'
+    'on': everything
+    t: '"You don''t have to buy everything from us."'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: market stall with goods
+    s: a colourful market stall stacked with many goods, one basket set apart, the right half soft
+    rows: [c16]
+    q: {who: Jensen Huang, when: 2 June 2026, where: 'Taipei, on Marvell''s stage'}
+  - f: '"Just buy'
+    'on': something
+    t: '"Just buy something from us."'
+    k: quote
+    at: R
+    sh: c i g p w
+    set: one apple from a crate
+    s: a hand picking one red apple from a full wooden crate, sunlight, the right half soft
+    rows: [c16]
+    q: {who: Jensen Huang, when: 2 June 2026, where: Taipei}
+    people: true
+  - f: He wasn't
+    'on': CNBC answer
+    t: Not about the $2bn, but it fits
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: two puzzle pieces matching
+    s: two large plain puzzle pieces about to click together on a dark table
+    rows: [c16, c02]

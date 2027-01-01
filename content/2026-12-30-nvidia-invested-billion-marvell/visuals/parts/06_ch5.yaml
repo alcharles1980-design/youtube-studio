@@ -1,0 +1,363 @@
+chapter: "Chapter 5: Google's paper"
+paragraphs: [28, 30]
+scenes:
+- p: 28
+  id: c5a
+  headline: Google gets a right to buy
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
+  pics:
+  - f: Nvidia had paid
+    'on': paid
+    t: Nvidia paid for its stake
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: receipt on a counter
+    s: a long plain paper receipt on a shop counter beside a stack of banknotes
+    rows: [c02]
+  - f: Google was offered
+    'on': Marvell shares
+    t: 'Google: a right to buy Marvell shares'
+    k: figure
+    at: TR
+    sh: w i g p w
+    set: ticket booth at night
+    s: a lit vintage ticket booth with a roll of plain tickets at night
+    rows: [c63]
+  - f: In July 2026
+    'on': custom chips
+    t: 'July 2026: a deal for custom chips'
+    k: date
+    at: BL
+    sh: w o a p c
+    set: tech campus with trees
+    s: aerial view of a modern glass technology campus surrounded by trees, overcast
+    rows: [c60]
+- p: 28
+  id: c5b
+  headline: Chips that attach to Google’s TPU
+  src: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
+  pics:
+  - f: Those chips aren't
+    'on': TPU
+    t: Not the TPU, Google’s own AI chip
+    k: label
+    at: TR
+    sh: c i g p c
+    set: one large processor on a board
+    s: one very large square processor chip in the middle of a dark circuit board, cool light
+    rows: [c61]
+  - f: Broadcom says
+    'on': develop and supply
+    t: 'Broadcom: to develop and supply the TPU'
+    k: name
+    at: BL
+    sh: m i g p c
+    set: fabrication plant exterior
+    s: a large chip fabrication plant with pipes and towers under a grey sky
+    rows: [c62]
+  - f: Marvell's chips work
+    'on': alongside
+    t: Marvell’s chips work beside it
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: small chips ringing a big one
+    s: one large chip surrounded by a ring of small chips on a board, warm light
+    rows: [c61]
+  - f: Some run AI
+    'on': AI
+    t: '“AI inference accelerators”: run trained AI'
+    k: label
+    at: BL
+    sh: m i g p w
+    set: chat screen on a phone
+    s: a person’s hands holding a phone with a plain glowing chat bubble screen on a bus
+    rows: [c61]
+    people: true
+  - f: and others handle
+    'on': storage
+    t: Others handle storage and memory
+    k: label
+    at: TR
+    sh: c i g p c
+    set: memory sticks in a tray
+    s: several computer memory modules and small storage drives in a clean antistatic tray
+    rows: [c61]
+- p: 28
+  id: c5c
+  headline: Already working together
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; earnings call, 1 Dec 2026.'
+  pics:
+  - f: Marvell calls
+    'on': expanded partnership
+    t: An “expanded partnership”
+    k: label
+    at: LB
+    sh: m i g d w
+    set: contract pages with tabs
+    s: stacked contract pages with coloured tab markers and a pen, warm light
+    rows: [c61]
+    g:
+      title: MARVELL'S FILING, AUGUST 2026
+      note: Form 8-K, 19 August 2026
+      lines:
+      - {text: The expanded partnership, 'on': expanded partnership}
+  - f: By December
+    'on': all four
+    t: All four of the biggest US cloud firms
+    k: figure
+    at: BL
+    sh: w o a p w
+    set: four halls in a row
+    s: four huge identical data halls in a row from above with bright rooftop lights at twilight
+    rows: [c80]
+- p: 29
+  id: c5d
+  headline: A warrant for 59 million shares
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our sum.'
+  pics:
+  - f: In August 2026
+    'on': warrant
+    t: 'A warrant: a right to buy shares'
+    k: date
+    at: TR
+    sh: c i g p c
+    set: gilded ticket with stub
+    s: a single plain gilded ticket with a torn stub on dark wood, close
+    rows: [c63]
+  - f: a right to buy
+    'on': 59 million
+    t: Up to 59 million Marvell shares
+    k: figure
+    at: LB
+    sh: w i g p w
+    set: warehouse of stacked crates
+    s: a very tall warehouse full of uniform crates receding into the distance, warm light
+    rows: [c63, c64]
+    g: {design: number, id: c63, label: 'Marvell shares, at most, at $206.58 each', places: 1}
+  - f: which would be
+    'on': 6 percent
+    t: About 6% of the company
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: one slice of a loaf
+    s: a round loaf of bread with one thick slice cut away on a board, warm light
+    rows: [c77, c78]
+    g:
+      rings:
+      - {share: 0.063, shown: 6.3%, label: of ordinary shares once issued (our sum), claim: c77, 'on': 6 percent, colour: yellow}
+      title: GOOGLE'S SHARE IF FULLY USED
+- p: 29
+  id: c5e
+  headline: A loyalty card with 240 steps
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
+  pics:
+  - f: It works a bit
+    'on': loyalty card
+    t: It works like a loyalty card
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: stamped coffee card
+    s: a plain paper loyalty card with rows of round empty boxes on a café counter beside a hole punch
+    rows: [c65]
+  - f: For each 500
+    'on': 500 million
+    t: 'Each step: $500m of these chips'
+    k: figure
+    at: BL
+    sh: m i g p w
+    set: pallet of sealed boxes
+    s: one shrink wrapped pallet of sealed plain boxes on a factory floor, warm light
+    rows: [c66]
+  - f: Google earns
+    'on': '240'
+    t: 240 steps, one batch of shares each
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: long staircase of steps
+    s: a very long straight flight of stone steps climbing into cool morning fog
+    rows: [c65]
+- p: 29
+  id: c5f
+  headline: Filling the whole card
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.'
+  pics:
+  - f: We multiplied
+    'on': multiplied
+    t: We multiplied that out
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: calculator on a desk
+    s: a desktop adding machine with a long paper tape and a pencil, lamp light
+    rows: [c73]
+  - f: To fill
+    'on': 120 billion
+    t: $120bn of chips to fill the card
+    k: sum
+    at: LB
+    sh: w i g p c
+    set: endless production line
+    s: a very long factory conveyor with small boxes stretching far away
+    rows: [c65, c66, c73, c309]
+    g:
+      terms:
+      - {big: '240', small: steps, claim: c65, 'on': To fill, colour: cyan}
+      - {big: $500m, small: each, claim: c66, 'on': whole card, colour: cyan}
+      - {big: $120bn, small: by January 2033, claim: c73, 'on': 120 billion, colour: yellow}
+      ops: ['', ×, '=']
+      title: OUR SUM
+  - f: by the end of January
+    'on': January 2033
+    t: By 29 January 2033
+    k: date
+    at: TR
+    sh: c o g p c
+    set: calendar wall of years
+    s: a wall covered in many blank calendar pages in cool light, one page curling
+    rows: [c309]
+  - f: Spread evenly
+    'on': 18 billion
+    t: About $18bn a year, our sum
+    k: figure
+    at: TR
+    sh: m i g p w
+    set: clock and coins in rows
+    s: a large round wall clock above neat rows of coin stacks on a shelf, warm light
+    rows: [c310]
+    g: {design: number, id: c310, label: 'a year, spread over 6.5 years (our sum)', places: 0}
+  - f: more than twice
+    'on': more than twice
+    t: More than twice all sales last year
+    k: sum
+    at: LB
+    sh: c i g p c
+    set: two containers different size
+    s: a large shipping container beside a much smaller one on a dock, morning
+    rows: [c310, c140, c311]
+    g:
+      title: A YEAR OF GOOGLE STEPS VS ALL SALES
+      bars:
+      - {label: Needed a year (our sum), value: 18461538462, shown: $18bn, claim: c310, 'on': more than twice, colour: yellow}
+      - {label: 'All Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': everyone, colour: cyan}
+- p: 30
+  id: c5g
+  headline: A ceiling, not a promise
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026.'
+  pics:
+  - f: That's a ceiling
+    'on': discretionary
+    t: The purchases are “discretionary”
+    k: label
+    at: TR
+    sh: m i g p c
+    set: open hand over boxes
+    s: an open empty hand held over a stack of sealed boxes, cool light
+    rows: [c67]
+    people: true
+  - f: so Google
+    'on': have to make
+    t: Google does not have to buy
+    k: key phrase
+    at: BL
+    sh: w o g p w
+    set: open gate into a field
+    s: an open wooden farm gate leading to an empty sunlit field
+    rows: [c67]
+  - f: and by the end
+    'on': none
+    t: None earned by 31 October 2026
+    k: date
+    at: TR
+    sh: c i g p c
+    set: blank card empty boxes
+    s: a plain card of empty round boxes lying untouched on a dusty counter, cool light
+    rows: [c72]
+- p: 30
+  id: c5h
+  headline: Below Google’s price
+  src: 'Facts: Marvell joint prospectus, 22 Dec 2026; our sum.'
+  pics:
+  - f: In mid-December
+    'on': market price
+    t: 'Mid-December 2026: price below $206.58'
+    k: sum
+    at: LB
+    sh: m i g p w
+    set: ladder against a wall
+    s: a tall wooden ladder leaning against a brick wall with its upper rungs bright
+    rows: [c313, c32, c64]
+    g:
+      title: PRICE OF A MARVELL SHARE
+      bars:
+      - {label: Google's fixed price, value: 206.58, shown: $206.58, claim: c64, 'on': Google's fixed, colour: yellow}
+      - {label: 'Market, 15 Dec 2026', value: 149.16, shown: $149.16, claim: c32, 'on': market price, colour: cyan}
+  - f: so the right
+    'on': rise
+    t: It pays only if the shares rise
+    k: key phrase
+    at: TR
+    sh: w o g p c
+    set: kite just off ground
+    s: a red kite barely lifting off a windy grassy hill under a grey sky
+    rows: [c76]
+  - f: Even so
+    'on': discount
+    t: 'Our view: a discount, paid in rights'
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: price tag on a shelf
+    s: a blank price tag with a string tied around a plain box on a shop shelf
+    rows: [c75]
+- p: 30
+  id: c5i
+  headline: What the accounts say it’s worth
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  pics:
+  - f: The accounts valued
+    'on': 8.1 billion
+    t: Booked at $8.1bn on the day
+    k: figure
+    at: TR
+    sh: w i g p w
+    set: accountant office with ledgers
+    s: a warm accountant’s study with stacked ledgers and a brass lamp
+    rows: [c70]
+    g: {design: number, id: c70, label: 'Marvell''s own value for the right, 18 August 2026', places: 1}
+  - f: and take that off
+    'on': off sales
+    t: Taken off sales as Google buys
+    k: label
+    at: BL
+    sh: c i g p c
+    set: scissors cutting a paper strip
+    s: scissors cutting the end off a long strip of paper, close
+    rows: [c71]
+- p: 30
+  id: c5j
+  headline: Others got rights too
+  src: 'Facts: Marvell Form 8-K, 2 Dec 2024; Form 10-Q, 1 Dec 2026.'
+  pics:
+  - f: Amazon got
+    'on': '2024'
+    t: Amazon got one in 2024
+    k: date
+    at: TR
+    sh: w o g p c
+    set: delivery vans at a depot
+    s: a row of plain delivery vans at a large depot in morning light
+    rows: [c81]
+  - f: and later
+    'on': doesn't name
+    t: Later, one Marvell does not name
+    k: label
+    at: BL
+    sh: m i g p c
+    set: covered shape under cloth
+    s: an object hidden under a dark cloth on a plinth, single cool spotlight
+    rows: [c84]
