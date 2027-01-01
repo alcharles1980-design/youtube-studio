@@ -357,10 +357,11 @@ images:
     setting: blank filed form
   mv_p12_01:
     p: 12
-    note: an open glass office door with a brass handle leading into a bright empty corner office with a clean desk and one chair, golden morning sun..
+    note: an open dark green leather document folder holding one blank cream sheet, a black fountain pen lying across it, on a polished walnut desk in morning window light, seen from above, nothing written
+      or printed..
     w: 1920
     h: 1088
-    setting: open door to a corner office
+    setting: appointment folder and fountain pen
   mv_p12_02:
     p: 12
     note: a long low 1990s chip company building with a palm lined car park at golden hour.
@@ -644,10 +645,11 @@ images:
     setting: server hall starting to light up
   mv_p22_30:
     p: 22
-    note: a brilliant orange sunrise just breaking over a wide dark horizon of hills, long rays of light across the land, clear sky..
+    note: two empty work chairs pulled up side by side to a wooden desk covered in hand drawn circuit diagrams and small microchips under one desk lamp at night, seen from above at an angle, no lettering
+      anywhere..
     w: 1920
     h: 1088
-    setting: sunrise over dark hills
+    setting: two chairs at a desk of circuit drawings
   mv_p22_03:
     p: 22
     note: aerial view of several enormous data centre halls along a river at dawn, mist.
@@ -914,10 +916,10 @@ images:
     people: true
   mv_p28_06:
     p: 28
-    note: one large chip surrounded by a ring of small chips on a board, warm light.
+    note: an empty vintage motorcycle with a sidecar parked on a cobbled street in warm evening light, seen from the side, no lettering and no badges..
     w: 1920
     h: 1088
-    setting: small chips ringing a big one
+    setting: motorcycle with a sidecar
   mv_p28_08:
     p: 28
     note: close view inside an open server, a neat row of identical green memory modules standing in their slots beside silver storage drives, cool light.
@@ -975,10 +977,10 @@ images:
     setting: pallet of sealed boxes
   mv_p29_06:
     p: 29
-    note: a very long straight flight of stone steps climbing into cool morning fog.
+    note: a long spiral staircase seen from directly above, many wooden steps and a dark iron railing winding down, warm side light and deep shadows..
     w: 1920
     h: 1088
-    setting: long staircase of steps
+    setting: spiral staircase from above
   mv_p29_08:
     p: 29
     note: a very long factory conveyor with small boxes stretching far away.
@@ -1151,7 +1153,7 @@ images:
     note: close view of a single brass key turning in the lock of a plain wooden office door, warm morning light..
     w: 1920
     h: 1088
-    setting: office door key in a lock
+    setting: wooden door key in a lock
   mv_p32_04:
     p: 32
     note: open double wooden doors of a hotel conference hall seen from the corridor, rows of empty chairs inside and a softly lit bare stage with a lectern at the far end..

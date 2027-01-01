@@ -76,8 +76,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: small chips ringing a big one
-    s: one large chip surrounded by a ring of small chips on a board, warm light
+    set: "motorcycle with a sidecar"
+    s: "an empty vintage motorcycle with a sidecar parked on a cobbled street in warm evening light, seen from the side, no lettering and no badges."
     rows: [c61]
   - f: "Some run AI"
     id: mv_p28_08
@@ -199,8 +199,8 @@ scenes:
     k: figure
     at: TR
     sh: m i g p c
-    set: long staircase of steps
-    s: a very long straight flight of stone steps climbing into cool morning fog
+    set: "spiral staircase from above"
+    s: "a long spiral staircase seen from directly above, many wooden steps and a dark iron railing winding down, warm side light and deep shadows."
     rows: [c65]
 - p: 29
   id: c5f

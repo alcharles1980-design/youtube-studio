@@ -218,7 +218,7 @@ scenes:
     k: date
     at: TR
     sh: c i g p w
-    set: "office door key in a lock"
+    set: "wooden door key in a lock"
     s: "close view of a single brass key turning in the lock of a plain wooden office door, warm morning light."
     rows: [c319, c320, c321, c322]
 - p: 32

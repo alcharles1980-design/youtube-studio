@@ -1431,7 +1431,7 @@ scenes:
       framing: wide
       place: inside
       angle: ground
-      kind: photo
+      kind: document
       tone: warm
   - file: visuals/backgrounds/mv_p12_02.jpg
     from_words: June 2016
@@ -2351,7 +2351,7 @@ scenes:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: document
       tone: warm
   source_line: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
 - paragraph: 20
@@ -2475,7 +2475,7 @@ scenes:
     graphic:
       title: YEARS TO FEBRUARY
       bars:
-      - label: Write-down, 2024
+      - label: Charge, 2024
         value: 1097900000
         shown: $1,097.9m
         claim: c246
@@ -2487,7 +2487,7 @@ scenes:
         claim: c161
         'on': the value
         colour: orange
-      - label: Write-down, 2025
+      - label: Charge, 2025
         value: 1052600000
         shown: $1,052.6m
         claim: c246
@@ -6219,7 +6219,7 @@ scenes:
     layout: photo
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: photo

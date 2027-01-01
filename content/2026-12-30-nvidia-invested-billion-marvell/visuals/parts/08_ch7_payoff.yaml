@@ -265,7 +265,7 @@ scenes:
     set: bridge halves nearly meeting
     s: a bridge under construction with both halves nearly meeting, warm light
     rows: [c10, c16]
-  - {f: That still, 'on': That still, t: Still not proof, k: key phrase, at: BL, sh: m i g p c, set: jigsaw with one gap, s: 'a nearly finished plain jigsaw with one piece missing, cool light'}
+  - {f: That still, 'on': That still, t: Still not proof, k: key phrase, at: BL, sh: c i g p c, set: jigsaw with one gap, s: 'a nearly finished plain jigsaw with one piece missing, cool light'}
 - p: 40
   id: c7f
   headline: Two more readings

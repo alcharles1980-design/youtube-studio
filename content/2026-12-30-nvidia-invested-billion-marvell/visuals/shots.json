@@ -451,9 +451,9 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "open door to a corner office"
+  "setting": "appointment folder and fountain pen"
  },
  "mv_p12_02": {
   "framing": "wide",
@@ -723,7 +723,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
   "setting": "stacks of reports and adding machine"
  },
@@ -829,7 +829,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "sunrise over dark hills"
+  "setting": "two chairs at a desk of circuit drawings"
  },
  "mv_p22_03": {
   "framing": "wide",
@@ -1173,7 +1173,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "small chips ringing a big one"
+  "setting": "motorcycle with a sidecar"
  },
  "mv_p28_08": {
   "framing": "close",
@@ -1253,7 +1253,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "long staircase of steps"
+  "setting": "spiral staircase from above"
  },
  "mv_p29_08": {
   "framing": "wide",
@@ -1477,7 +1477,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "office door key in a lock"
+  "setting": "wooden door key in a lock"
  },
  "mv_p32_04": {
   "framing": "wide",
@@ -1856,7 +1856,7 @@
   "setting": "bridge halves nearly meeting"
  },
  "mv_p39_08": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",

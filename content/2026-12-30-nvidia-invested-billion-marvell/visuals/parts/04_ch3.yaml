@@ -217,7 +217,7 @@ scenes:
     t: "A slower story: we added it up"
     k: key phrase
     at: TR
-    sh: m i g p w
+    sh: m i g d w
     set: "stacks of reports and adding machine"
     s: "a wooden desk with five thick stacks of bound paper reports side by side and an old mechanical adding machine with a long curl of blank paper tape, warm desk lamp."
     rows: [c163]
@@ -276,7 +276,7 @@ scenes:
     g:
       title: YEARS TO FEBRUARY
       bars:
-      - label: Write-down, 2024
+      - label: Charge, 2024
         value: 1097900000
         shown: $1,097.9m
         claim: c246
@@ -288,7 +288,7 @@ scenes:
         claim: c161
         'on': "the value"
         colour: orange
-      - label: Write-down, 2025
+      - label: Charge, 2025
         value: 1052600000
         shown: $1,052.6m
         claim: c246
