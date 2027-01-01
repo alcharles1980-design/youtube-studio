@@ -394,7 +394,16 @@ def load_asks():
     ids = [a['id'] for a in out]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup: sys.exit('engine: ops/asks.yaml has a repeated id: ' + ', '.join(dup))
+    done = chief_answers()
+    for a in out:      # answered by the chief of staff under Albert's mandate, and not taken back: it no longer waits on him (docs/CHIEF_OF_STAFF.md). His own words replace it at any time.
+        if a['status'] == 'open' and not a.get('stop') and a['id'] in done: a['status'] = 'delegated'; a['decision'] = done[a['id']]
     return out
+
+
+def chief_answers():
+    if not (ROOT / 'ops/mandate.yaml').is_file(): return {}
+    import chief
+    return chief.delegated_asks() if chief.ROOT == ROOT else {}
 
 
 def load_settings(path=None):

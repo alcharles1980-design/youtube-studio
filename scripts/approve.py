@@ -225,7 +225,7 @@ def ask_problem(e, ask_id, folder, box_text):
     and ops/asks.yaml has the status line close_ask will rewrite. Nothing has been written when this dies (17 Dec 2026 review: `record --ask` could overwrite his answer to another question)."""
     ask = next((x for x in e.load_asks() if x['id'] == ask_id), None)
     if ask is None: die(f'--ask {ask_id}: no such id in ops/asks.yaml; nothing was changed.')
-    if ask['status'] != 'open': die(f"--ask {ask_id}: that ask is already {ask['status']}; nothing was changed.")
+    if ask['status'] not in ('open', 'delegated'): die(f"--ask {ask_id}: that ask is already {ask['status']}; nothing was changed.")
     if ask.get('video') != folder.name or not ask.get('covers'): die(f"--ask {ask_id}: that ask does not name {folder.name} and a covers phrase, so this box cannot stand for it; nothing was changed.")
     if ask['covers'] not in box_text: die(f"--ask {ask_id}: its covers phrase \"{ask['covers'][:50]}\" is not in this box, so his word on it does not answer that question; nothing was changed.")
     inside = False; found = False
@@ -362,7 +362,7 @@ def close(a):
     e = eng(); folder = folder_of(pos[0])
     ask = next((x for x in e.load_asks() if x['id'] == opt['ask']), None)
     if ask is None: die(f"--ask {opt['ask']}: no such id in ops/asks.yaml; nothing was changed.")
-    if ask['status'] != 'open': die(f"ask {ask['id']} is already {ask['status']}; nothing was changed.")
+    if ask['status'] not in ('open', 'delegated'): die(f"ask {ask['id']} is already {ask['status']}; nothing was changed.")
     if ask.get('video') != folder.name or not ask.get('covers'): die(f"ask {ask['id']} does not name {folder.name} and a covers phrase, so no box can stand for it; nothing was changed.")
     _, bx = e.parse_status(folder / 'status.md')
     for b in bx:
