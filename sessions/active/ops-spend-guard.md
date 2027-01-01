@@ -6,7 +6,7 @@ Branch: ops/spend-guard
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- python3 scripts/ready_for_review.py && fresh review of ops/spend-guard, then python3 scripts/agents.py reviewed ops/spend-guard
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: close the holes in the money guard
 Current task: ops/spend-guard: P132, P133, P134, P136 fixed; awaiting review
 Status: building
-Next step: <the exact next command>
+Next step: python3 scripts/ready_for_review.py && fresh review of ops/spend-guard, then python3 scripts/agents.py reviewed ops/spend-guard
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
