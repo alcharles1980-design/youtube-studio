@@ -1,0 +1,226 @@
+chapter: "Chapter 2: The job, and the doll's house"
+paragraphs: [12, 16]
+scenes:
+- p: 12
+  id: c2a
+  headline: Matt Murphy said yes
+  src: 'Facts: Marvell Form 8-K, 20 Jun 2016.'
+  pics:
+  - f: Matt Murphy said
+    'on': said yes
+    t: Named chief executive in June 2016
+    k: date
+    at: BL
+    sh: m i g p w
+    set: desk with a welcome folder
+    s: a plain closed welcome folder and a new lanyard on an empty office desk, bright morning light
+    rows: [c125]
+  - f: he was 43
+    'on': '43'
+    t: At 43, after 22 years at Maxim
+    k: figure
+    at: TR
+    sh: w o g p c
+    set: Silicon Valley low buildings
+    s: a long low 1990s chip company building with a palm lined car park at golden hour
+    rows: [c126, c127]
+    g:
+      terms:
+      - {big: '43', small: his age, claim: c126, 'on': '43', colour: yellow}
+      - {big: 22 years, small: at Maxim Integrated, claim: c127, 'on': 22 years, colour: cyan}
+      ops: ['', ·]
+      title: WHO THEY HIRED
+- p: 12
+  id: c2b
+  headline: By his account, a bet on himself
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+  pics:
+  - f: On the podcast
+    'on': A Bit Personal
+    t: A Bit Personal podcast, February 2026
+    k: date
+    at: BL
+    sh: c i g p w
+    set: podcast microphones and coffee
+    s: two podcast microphones and two mugs on a small round table in a warm studio, nobody there
+    rows: [c129]
+  - f: he said he
+    'on': needed him
+    t: Marvell needed him more, by his account
+    k: label
+    at: TR
+    sh: w o g p c
+    set: two office towers in dusk
+    s: two office buildings at dusk, one brightly lit and one with many dark windows
+    rows: [c129]
+  - f: and that he
+    'on': betting on himself
+    t: 'His account: a bet on himself'
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: single chip on a roulette table
+    s: a single plain gaming chip placed alone on green felt, dramatic side light, close
+    rows: [c130]
+- p: 13
+  id: c2c
+  headline: Sales had been falling
+  src: 'Facts: Marvell Form 10-K, 28 Mar 2017; our sum.'
+  pics:
+  - f: In the year to January 2017
+    'on': 2.3 billion
+    t: $2.3bn of chips, year to January 2017
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: boxes of chips on a trolley
+    s: a warehouse worker seen from behind pushing a trolley of small cardboard boxes, cool light
+    rows: [c139]
+    people: true
+  - f: down from about
+    'on': 3.6 billion
+    t: Down from $3.6bn two years before
+    k: sum
+    at: LB
+    sh: w i g p c
+    set: dim assembly hall
+    s: a quiet electronics assembly hall with half the benches unused and dim lamps
+    rows: [c269, c285, c139]
+    g:
+      title: YEARLY SALES
+      bars:
+      - {label: Year to Jan 2015, value: 3637206000, shown: $3.6bn, claim: c269, 'on': down from, colour: cyan}
+      - {label: Year to Jan 2016, value: 2649216000, shown: $2.65bn, claim: c285, 'on': 3.6 billion, colour: cyan}
+      - {label: Year to Jan 2017, value: 2317674000, shown: $2.3bn, claim: c139, 'on': two years, colour: yellow}
+  - f: More than a third
+    'on': third
+    t: More than a third had gone
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: pie with a slice missing
+    s: a round pie on a white table with one large wedge removed, seen from above, warm light
+    rows: [c270]
+    g:
+      rings:
+      - {share: 0.36, shown: 36%, label: of yearly sales gone in two years (our sum), claim: c270, 'on': third, colour: yellow}
+      title: SALES, JAN 2015 TO JAN 2017
+- p: 14
+  id: c2d
+  headline: The big success was a toy
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
+  - f: In his first
+    'on': first week
+    t: His first week, by his account
+    k: date
+    at: BL
+    sh: m i g p c
+    set: meeting room with projector beam
+    s: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back
+    rows: [c133]
+  - f: the team briefed
+    'on': toy
+    t: '"Their big success was a toy"'
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: pink doll house on a table
+    s: a pink plastic toy dollhouse standing alone on a boardroom table under a warm projector beam
+    rows: [c133]
+  - f: '"Marvell was designed'
+    'on': Barbie Dreamhouse
+    t: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse."'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: dollhouse window glowing
+    s: close view through a small lit window of a pink toy house with tiny furniture, warm glow, the right half plain dark
+    rows: [c131]
+    q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}
+  - f: '"That was our'
+    'on': design win
+    t: '"That was our big design win."'
+    k: quote
+    at: R
+    sh: c i g p w
+    set: tiny circuit board in toy
+    s: a very small green circuit board with an antenna lying beside a pink toy wall, macro, the right half soft
+    rows: [c131]
+    q: {who: Matt Murphy, when: 2 June 2026, where: Taipei}
+- p: 15
+  id: c2e
+  headline: Where he wanted to go
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
+  - {f: What he wanted, 'on': data centres, t: 'Goal: chips for big data centres', k: key phrase, at: BL, sh: w o a p w, set: data hall campus at golden hour, s: aerial golden hour view of a huge data centre campus with long white halls and substations}
+  - f: that companies like
+    'on': Google
+    t: 'As named: Google, Amazon, Microsoft, Meta'
+    k: name
+    at: TR
+    sh: w i g p c
+    set: long data hall aisle
+    s: a very long empty aisle of server racks with blue and white status lights running to a vanishing point
+    rows: [c137]
+  - f: But by his count
+    'on': 10 percent
+    t: 'Data centres: under 10% of sales'
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: single gold coin among silver
+    s: one small gold coin alone beside a long row of silver coins on dark slate
+    rows: [c134]
+    g:
+      rings:
+      - {share: 0.1, shown: under 10%, label: 'of sales from data centres, by his count', claim: c134, 'on': 10 percent, colour: yellow}
+      title: WHEN HE STARTED
+- p: 16
+  id: c2f
+  headline: About 900 jobs cut
+  src: 'Facts: Marvell Form 8-K, 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
+  pics:
+  - f: In November 2016
+    'on': November 2016
+    t: November 2016, four months in
+    k: date
+    at: BL
+    sh: w o g p c
+    set: grey autumn office park
+    s: a grey autumn morning over an office park, bare trees and empty car park
+    rows: [c143]
+  - f: Marvell announced a plan
+    'on': '900'
+    t: About 900 jobs, roughly one in six
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: desk lamps switching off
+    s: rows of desk lamps in an engineering office, many switched off, a few still lit, evening
+    rows: [c143, c307, c308]
+    g: {design: number, id: c143, label: 'jobs, roughly one in six of 5,437 (our sum)'}
+- p: 16
+  id: c2g
+  headline: 'His bet: the data centre'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
+  - f: Murphy also chose
+    'on': the data centre
+    t: 'His chosen target: the data centre'
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: server rack key in lock
+    s: a small key turning in the lock of a tall black server cabinet door, warm light
+    rows: [c136]
+  - f: '"So we decided'
+    'on': bet
+    t: '"So we decided to bet the whole future of Marvell on it."'
+    k: quote
+    at: R
+    sh: m i g p c
+    set: server hall with one light
+    s: a dark server hall with one aisle lit bright blue, the right half falling into soft shadow
+    rows: [c136]
+    q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}

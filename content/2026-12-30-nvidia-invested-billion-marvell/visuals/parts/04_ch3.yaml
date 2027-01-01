@@ -1,0 +1,296 @@
+chapter: "Chapter 3: Eighty-five percent"
+paragraphs: [17, 21]
+scenes:
+- p: 17
+  id: c3a
+  headline: He went shopping
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+  pics:
+  - {f: To get there, 'on': shopping, t: 'To get there, he bought companies', k: key phrase, at: BL, sh: m i g p w, set: shop window of circuit boards, s: 'a lit shop window at night displaying assorted circuit boards on stands, no signs'}
+  - f: In December 2016
+    'on': 4 names
+    t: 'December 2016: a slide with 4 names'
+    k: date
+    at: TR
+    sh: c i g d c
+    set: blank slide on a screen
+    s: a projected slide of four blank pale boxes glowing on a dark meeting room wall, winter window
+    rows: [c138]
+  - f: and Marvell went
+    'on': 3 of them
+    t: Marvell went on to buy 3
+    k: figure
+    at: BL
+    sh: w i g p c
+    set: three boxes on a table
+    s: three plain wrapped cartons side by side on a long table and a fourth outline of dust beside them
+    rows: [c138]
+- p: 18
+  id: c3b
+  headline: Buying Cavium
+  src: 'Facts: Marvell and Cavium joint release, 20 Nov 2017.'
+  pics:
+  - f: In November 2017
+    'on': Cavium
+    t: 'November 2017: Marvell to buy Cavium'
+    k: date
+    at: BL
+    sh: w o g p w
+    set: two chip buildings side by side
+    s: two modern technology company buildings side by side linked by a glass bridge, clear morning
+    rows: [c144, c261]
+  - f: another chip maker
+    'on': 6 billion
+    t: About $6bn, cash and shares
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: two stacks of share papers
+    s: a stack of plain share certificates next to stacked banknotes on a steel desk
+    rows: [c144]
+    g: {design: number, id: c144, label: 'for Cavium, announced November 2017', places: 0}
+- p: 18
+  id: c3c
+  headline: 85% of the company, he says
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+  pics:
+  - f: Murphy puts that
+    'on': 85 percent
+    t: 85% of enterprise value, his figure
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: coins almost all moved
+    s: a long table where most coins have been pushed into one big pile at the far side leaving a thin row behind
+    rows: [c145]
+    g:
+      rings:
+      - {share: 0.85, shown: 85%, label: 'of Marvell''s enterprise value, by his account', claim: c145, 'on': '85', colour: yellow}
+      title: THE SIZE OF THE BET
+  - f: That's what a whole
+    'on': whole company
+    t: 'Enterprise value: debts added, cash off'
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: house with mortgage papers
+    s: a small house model beside a loan folder and a bundle of cash on a kitchen table
+    rows: [c145]
+  - f: He's called it
+    'on': huge risk
+    t: He has called it a huge risk
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: tightrope between two rooftops
+    s: a thin steel cable stretched between two rooftops above a night city street, no person
+    rows: [c146]
+  - f: and says nobody
+    'on': nobody spends
+    t: Most of the company on one deal
+    k: key phrase
+    at: BL
+    sh: c o g p c
+    set: all eggs one basket
+    s: a wicker basket holding all of many eggs on a narrow ledge, cool light
+    rows: [c146]
+- p: 19
+  id: c3d
+  headline: Reshaping the company
+  src: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+  pics:
+  - f: Once that deal
+    'on': July 2018
+    t: 'July 2018: the Cavium deal closes'
+    k: date
+    at: BL
+    sh: m i g p w
+    set: signed papers and handshake
+    s: two hands shaking over signed blank contracts on a glass table, morning light
+    rows: [c148]
+    people: true
+  - f: The next year
+    'on': Wi-Fi
+    t: '2019: the Wi-Fi business is sold'
+    k: label
+    at: TR
+    sh: c i g p c
+    set: wifi router on a shelf
+    s: a plain home wifi router with two antennas on a wooden shelf, green lights, evening
+    rows: [c151]
+  - f: In October 2020
+    'on': Inphi
+    t: 'October 2020: agreement to buy Inphi'
+    k: date
+    at: BL
+    sh: w o g p c
+    set: lab building at dusk
+    s: a small research lab building with glowing windows at blue hour
+    rows: [c149, c298]
+  - f: whose parts help
+    'on': light
+    t: Parts that carry data as light
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: glass fibre carrying light
+    s: extreme macro of thin glass optical fibres with bright points of coloured light at their tips
+    rows: [c284]
+- p: 19
+  id: c3e
+  headline: The price of Inphi
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; joint release, 29 Oct 2020.'
+  pics:
+  - f: Murphy puts the price
+    'on': 10 billion
+    t: '$10bn, his figure: partly in shares'
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: ship loaded with crates
+    s: a cargo ship loaded with containers at a dock in hazy light, seen from high up
+    rows: [c150, c298]
+    g: {design: number, id: c150, label: 'for Inphi, Murphy''s figure; paid partly in Marvell shares', places: 0}
+- p: 20
+  id: c3f
+  headline: 'His verdict: home runs'
+  src: 'Facts: UBS conference transcript, 2 Dec 2026.'
+  pics:
+  - f: Murphy later said
+    'on': homerun
+    t: '"Both worked out as homerun combinations for us"'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: empty conference chairs on stage
+    s: two empty armchairs on a small conference stage with a low table and water glasses, warm lights, the right half dark curtain
+    rows: [c288]
+    q: {who: Matt Murphy, when: 2 December 2026, where: 'UBS conference, on Cavium and Inphi'}
+- p: 20
+  id: c3g
+  headline: 'The accounts: five losing years'
+  src: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+  pics:
+  - {f: The accounts tell, 'on': slower story, t: The accounts tell a slower story, k: key phrase, at: BL, sh: c i g d c, set: ledger book open at desk, s: 'an open accounting ledger with blank ruled columns and a pencil, cool window light'}
+  - {f: We pulled, 'on': filings, t: 'Our sum, from Marvell’s filings', k: key phrase, at: TR, sh: m i g p w, set: laptop beside printed filings, s: 'a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light'}
+  - f: It made a net loss
+    'on': five years
+    t: A net loss five years running
+    k: sum
+    at: LB
+    sh: w i g p c
+    set: dark office floor at night
+    s: a large mostly dark open office at night with a few desk lamps and city lights outside
+    rows: [c158, c159, c160, c161, c162]
+    g:
+      title: NET PROFIT OR LOSS, MARVELL
+      bars:
+      - {label: Year to Jan 2021, value: -277300000, shown: -$277m, claim: c158, 'on': net loss, colour: orange}
+      - {label: Jan 2022, value: -421000000, shown: -$421m, claim: c159, 'on': five years, colour: orange}
+      - {label: Jan 2023, value: -163500000, shown: -$164m, claim: c160, 'on': from the year, colour: orange}
+      - {label: Feb 2024, value: -933400000, shown: -$933m, claim: c161, 'on': through, colour: orange}
+      - {label: Feb 2025, value: -885000000, shown: -$885m, claim: c162, 'on': February 2025, colour: orange}
+  - f: about 2.68
+    'on': 2.68 billion
+    t: About $2.68bn of losses, our sum
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: coins draining through a funnel
+    s: gold coins pouring through a brass funnel into a dark bowl, side light
+    rows: [c163, c256]
+    g: {design: number, id: c256, label: of net losses over five years (our sum), places: 2}
+- p: 20
+  id: c3h
+  headline: The write-down
+  src: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
+  pics:
+  - f: In each of the last
+    'on': writing down
+    t: The charge for bought firms beat the loss
+    k: sum
+    at: LB
+    sh: c i g p w
+    set: fading old blueprint
+    s: a yellowing paper blueprint with faded ink lines under glass on a wooden table
+    rows: [c246, c161, c162]
+    g:
+      title: WRITE-DOWN OF BOUGHT COMPANIES VS NET LOSS
+      bars:
+      - {label: 'Write-down, Feb 2024', value: 1097900000, shown: $1.10bn, claim: c246, 'on': writing down, colour: yellow}
+      - {label: 'Net loss, Feb 2024', value: 933400000, shown: $933m, claim: c161, 'on': bought, colour: orange}
+      - {label: 'Write-down, Feb 2025', value: 1052600000, shown: $1.05bn, claim: c246, 'on': more than, colour: yellow}
+      - {label: 'Net loss, Feb 2025', value: 885000000, shown: $885m, claim: c162, 'on': whole loss, colour: orange}
+  - f: That's a charge
+    'on': charge on paper
+    t: 'A charge on paper: no cash goes out'
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: paper crumpled beside full wallet
+    s: a crumpled sheet of paper beside a neatly closed full leather wallet on a desk
+    rows: [c246]
+- p: 21
+  id: c3i
+  headline: Sales up, then a profit
+  src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+  pics:
+  - f: By the year to January 2026
+    'on': three and a half
+    t: About 3.5 times his first year’s sales
+    k: sum
+    at: LB
+    sh: w o a p w
+    set: expanding factory with cranes
+    s: an aerial view of a chip campus with new buildings rising and tall cranes, bright morning
+    rows: [c139, c140, c141]
+    g:
+      title: YEARLY SALES
+      bars:
+      - {label: 'His first year, to Jan 2017', value: 2317674000, shown: $2.3bn, claim: c139, 'on': By the year, colour: cyan}
+      - {label: Year to Jan 2026, value: 8194600000, shown: $8.19bn, claim: c140, 'on': three and a half, colour: yellow}
+  - f: helped by companies
+    'on': he bought
+    t: 'Partly bought: Cavium brought $487m'
+    k: label
+    at: TR
+    sh: m i g p w
+    set: puzzle pieces joining
+    s: large wooden puzzle pieces being pushed together on a table by two hands, warm light
+    rows: [c291]
+    people: true
+  - f: That same year
+    'on': 2.67 billion
+    t: $2.67bn net profit that year
+    k: figure
+    at: TR
+    sh: w i g p c
+    set: bright office with confetti
+    s: a bright sunlit open office with coffee cups and a single green plant on the desks, morning
+    rows: [c164]
+    g: {design: number, id: c164, label: 'net profit, year to January 2026', places: 2}
+  - f: But much of that
+    'on': car networks
+    t: '$1.8bn pre-tax gain: car chips sold'
+    k: figure
+    at: BL
+    sh: m i g p c
+    set: car dashboard electronics
+    s: a cutaway car dashboard showing green circuit boards behind it in a workshop
+    rows: [c165, c152]
+- p: 21
+  id: c3j
+  headline: 'Our view: profit not yet steady'
+  pics:
+  - {f: To us, 'on': far more sales, t: 'Our view: far more sales', k: key phrase, at: TR, sh: w o g p w, set: tall stacks of boxes at a dock, s: 'tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind'}
+  - {f: but hadn't yet, 'on': steady profit, t: But not yet a steady profit, k: key phrase, at: BL, sh: c i g p c, set: wobbling stack of coins, s: 'a tall slightly leaning stack of coins on a windowsill about to tip, cool light'}
+  - f: So why would
+    'on': part of it
+    t: So why would Nvidia want in?
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: key card at a door
+    s: a hand holding a plain key card up to a closed glass office door, dusk
+    rows: [c01]
+    people: true

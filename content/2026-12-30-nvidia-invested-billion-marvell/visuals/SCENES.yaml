@@ -1240,3 +1240,1294 @@ scenes:
       kind: photo
       tone: warm
   source_line: 'Facts: Marvell Form 8-K, 5 Apr 2016.'
+- paragraph: 12
+  scene: c2a
+  headline: Matt Murphy said yes
+  spoken: Matt Murphy said yes. When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated.
+  t0: 193.99
+  dur: 11.86
+  pictures:
+  - file: visuals/backgrounds/mv_p12_01.jpg
+    from_words: Matt Murphy said
+    words: Matt Murphy said yes. When Marvell announced him as its next chief executive in June 2016,
+    seconds: 5.93
+    text:
+      type: date
+      words: Named chief executive in June 2016
+      arrives_on: said yes
+      place: bottom left
+      at_about_s: 194.8
+      number_style: O
+    layout: photo
+    rows:
+    - c125
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p12_02.jpg
+    from_words: he was 43
+    words: he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated.
+    seconds: 5.93
+    text:
+      type: figure
+      words: At 43, after 22 years at Maxim
+      arrives_on: '43'
+      place: top right
+      at_about_s: 200.44
+      number_style: B
+    layout: sum
+    rows:
+    - c126
+    - c127
+    credit: ILLUSTRATION
+    graphic:
+      terms:
+      - big: '43'
+        small: his age
+        claim: c126
+        'on': '43'
+        colour: yellow
+      - big: 22 years
+        small: at Maxim Integrated
+        claim: c127
+        'on': 22 years
+        colour: cyan
+      ops:
+      - ''
+      - ·
+      title: WHO THEY HIRED
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: chart
+      tone: cool
+  source_line: 'Facts: Marvell Form 8-K, 20 Jun 2016.'
+- paragraph: 12
+  scene: c2b
+  headline: By his account, a bet on himself
+  spoken: On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.
+  t0: 205.85
+  dur: 11.47
+  pictures:
+  - file: visuals/backgrounds/mv_p12_03.jpg
+    from_words: On the podcast
+    words: On the podcast A Bit Personal, in an episode from February 2026,
+    seconds: 4.44
+    text:
+      type: date
+      words: A Bit Personal podcast, February 2026
+      arrives_on: A Bit Personal
+      place: bottom left
+      at_about_s: 206.92
+      number_style: L
+    layout: photo
+    rows:
+    - c129
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p12_04.jpg
+    from_words: he said he
+    words: he said he'd felt that Marvell needed him more than Maxim did,
+    seconds: 4.44
+    text:
+      type: label
+      words: Marvell needed him more, by his account
+      arrives_on: needed him
+      place: top right
+      at_about_s: 212.51
+    layout: photo
+    rows:
+    - c129
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p12_05.jpg
+    from_words: and that he
+    words: and that he was betting on himself.
+    seconds: 2.59
+    text:
+      type: key phrase
+      words: 'His account: a bet on himself'
+      arrives_on: betting on himself
+      place: bottom left
+      at_about_s: 215.95
+    layout: photo
+    rows:
+    - c130
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+- paragraph: 13
+  scene: c2c
+  headline: Sales had been falling
+  spoken: In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that. More than a third of its sales had gone.
+  t0: 217.32
+  dur: 12.22
+  pictures:
+  - file: visuals/backgrounds/mv_p13_01.jpg
+    from_words: In the year to January 2017
+    words: In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips,
+    seconds: 5.56
+    text:
+      type: figure
+      words: $2.3bn of chips, year to January 2017
+      arrives_on: 2.3 billion
+      place: top right
+      at_about_s: 220.59
+      number_style: C
+    layout: photo
+    rows:
+    - c139
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p13_02.jpg
+    from_words: down from about
+    words: down from about 3.6 billion two years before that.
+    seconds: 3.33
+    text:
+      type: sum
+      words: Down from $3.6bn two years before
+      arrives_on: 3.6 billion
+      place: lower band, full width
+      at_about_s: 223.99
+      number_style: B
+    layout: chart
+    rows:
+    - c269
+    - c285
+    - c139
+    credit: ILLUSTRATION
+    graphic:
+      title: YEARLY SALES
+      bars:
+      - label: Year to Jan 2015
+        value: 3637206000
+        shown: $3.6bn
+        claim: c269
+        'on': down from
+        colour: cyan
+      - label: Year to Jan 2016
+        value: 2649216000
+        shown: $2.65bn
+        claim: c285
+        'on': 3.6 billion
+        colour: cyan
+      - label: Year to Jan 2017
+        value: 2317674000
+        shown: $2.3bn
+        claim: c139
+        'on': two years
+        colour: yellow
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  - file: visuals/backgrounds/mv_p13_03.jpg
+    from_words: More than a third
+    words: More than a third of its sales had gone.
+    seconds: 3.33
+    text:
+      type: figure
+      words: More than a third had gone
+      arrives_on: third
+      place: lower band, full width
+      at_about_s: 227.23
+      number_style: G
+    layout: chart
+    rows:
+    - c270
+    credit: ILLUSTRATION
+    graphic:
+      rings:
+      - share: 0.36
+        shown: 36%
+        label: of yearly sales gone in two years (our sum)
+        claim: c270
+        'on': third
+        colour: yellow
+      title: SALES, JAN 2015 TO JAN 2017
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: chart
+      tone: warm
+  source_line: 'Facts: Marvell Form 10-K, 28 Mar 2017; our sum.'
+- paragraph: 14
+  scene: c2d
+  headline: The big success was a toy
+  spoken: In his first week, he says, the team briefed him on their big success, and it was a toy. "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that Taipei talk, ten
+    years later. "That was our big design win."
+  t0: 229.54
+  dur: 15.92
+  pictures:
+  - file: visuals/backgrounds/mv_p14_01.jpg
+    from_words: In his first
+    words: In his first week, he says,
+    seconds: 2.22
+    text:
+      type: date
+      words: His first week, by his account
+      arrives_on: first week
+      place: bottom left
+      at_about_s: 230.16
+    layout: photo
+    rows:
+    - c133
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p14_02.jpg
+    from_words: the team briefed
+    words: the team briefed him on their big success, and it was a toy.
+    seconds: 4.81
+    text:
+      type: key phrase
+      words: '"Their big success was a toy"'
+      arrives_on: toy
+      place: top right
+      at_about_s: 236.32
+    layout: photo
+    rows:
+    - c133
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p14_03.jpg
+    from_words: '"Marvell was designed'
+    words: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that Taipei talk, ten years later.'
+    seconds: 6.67
+    text:
+      type: quote
+      words: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse."'
+      arrives_on: Barbie Dreamhouse
+      place: right third
+      at_about_s: 239.64
+      who: Matt Murphy
+      when: 2 June 2026, looking back
+      where: Taipei
+      design: side
+    layout: photo
+    rows:
+    - c131
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p14_04.jpg
+    from_words: '"That was our'
+    words: '"That was our big design win."'
+    seconds: 2.22
+    text:
+      type: quote
+      words: '"That was our big design win."'
+      arrives_on: design win
+      place: right third
+      at_about_s: 244.64
+      who: Matt Murphy
+      when: 2 June 2026
+      where: Taipei
+      design: side
+    layout: photo
+    rows:
+    - c131
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+- paragraph: 15
+  scene: c2e
+  headline: Where he wanted to go
+  spoken: What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run. But by his count, data centres brought in less than 10 percent of
+    Marvell's sales when he started.
+  t0: 245.46
+  dur: 14.81
+  pictures:
+  - file: visuals/backgrounds/mv_p15_01.jpg
+    from_words: What he wanted
+    words: What he wanted to sell instead was chips for the big data centres
+    seconds: 4.81
+    text:
+      type: key phrase
+      words: 'Goal: chips for big data centres'
+      arrives_on: data centres
+      place: bottom left
+      at_about_s: 249.38
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: aerial
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p15_02.jpg
+    from_words: that companies like
+    words: that companies like Google, Amazon, Microsoft and Meta run.
+    seconds: 3.33
+    text:
+      type: name
+      words: 'As named: Google, Amazon, Microsoft, Meta'
+      arrives_on: Google
+      place: top right
+      at_about_s: 251.46
+    layout: photo
+    rows:
+    - c137
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p15_03.jpg
+    from_words: But by his count
+    words: But by his count, data centres brought in less than 10 percent of Marvell's sales when he started.
+    seconds: 6.67
+    text:
+      type: figure
+      words: 'Data centres: under 10% of sales'
+      arrives_on: 10 percent
+      place: lower band, full width
+      at_about_s: 257.18
+      number_style: G
+    layout: chart
+    rows:
+    - c134
+    credit: ILLUSTRATION
+    graphic:
+      rings:
+      - share: 0.1
+        shown: under 10%
+        label: of sales from data centres, by his count
+        claim: c134
+        'on': 10 percent
+        colour: yellow
+      title: WHEN HE STARTED
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: chart
+      tone: warm
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+- paragraph: 16
+  scene: c2f
+  headline: About 900 jobs cut
+  spoken: In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six.
+  t0: 260.27
+  dur: 7.03
+  pictures:
+  - file: visuals/backgrounds/mv_p16_01.jpg
+    from_words: In November 2016
+    words: In November 2016, four months in,
+    seconds: 2.22
+    text:
+      type: date
+      words: November 2016, four months in
+      arrives_on: November 2016
+      place: bottom left
+      at_about_s: 260.48
+      number_style: L
+    layout: photo
+    rows:
+    - c143
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p16_02.jpg
+    from_words: Marvell announced a plan
+    words: Marvell announced a plan to cut about 900 jobs, roughly one in six.
+    seconds: 4.81
+    text:
+      type: figure
+      words: About 900 jobs, roughly one in six
+      arrives_on: '900'
+      place: lower band, full width
+      at_about_s: 265.3
+      number_style: T
+    layout: photo
+    rows:
+    - c143
+    - c307
+    - c308
+    credit: ILLUSTRATION
+    graphic:
+      design: number
+      id: c143
+      label: jobs, roughly one in six of 5,437 (our sum)
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  source_line: 'Facts: Marvell Form 8-K, 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
+- paragraph: 16
+  scene: c2g
+  headline: 'His bet: the data centre'
+  spoken: Murphy also chose where the company would go next, the data centre. "So we decided to bet the whole future of Marvell on it", he said, looking back.
+  t0: 267.3
+  dur: 10.37
+  pictures:
+  - file: visuals/backgrounds/mv_p16_03.jpg
+    from_words: Murphy also chose
+    words: Murphy also chose where the company would go next, the data centre.
+    seconds: 4.44
+    text:
+      type: key phrase
+      words: 'His chosen target: the data centre'
+      arrives_on: the data centre
+      place: bottom left
+      at_about_s: 270.72
+    layout: photo
+    rows:
+    - c136
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p16_04.jpg
+    from_words: '"So we decided'
+    words: '"So we decided to bet the whole future of Marvell on it", he said, looking back.'
+    seconds: 5.93
+    text:
+      type: quote
+      words: '"So we decided to bet the whole future of Marvell on it."'
+      arrives_on: bet
+      place: right third
+      at_about_s: 273.08
+      who: Matt Murphy
+      when: 2 June 2026, looking back
+      where: Taipei
+      design: side
+    layout: photo
+    rows:
+    - c136
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+- paragraph: 17
+  scene: c3a
+  headline: He went shopping
+  spoken: To get there, he went shopping for companies. In December 2016, he says, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them.
+  t0: 277.67
+  dur: 12.59
+  pictures:
+  - file: visuals/backgrounds/mv_p17_01.jpg
+    from_words: To get there
+    words: To get there, he went shopping for companies.
+    seconds: 2.96
+    text:
+      type: key phrase
+      words: To get there, he bought companies
+      arrives_on: shopping
+      place: bottom left
+      at_about_s: 279.12
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p17_02.jpg
+    from_words: In December 2016
+    words: In December 2016, he says, he took a slide to his board with 4 names on it,
+    seconds: 6.3
+    text:
+      type: date
+      words: 'December 2016: a slide with 4 names'
+      arrives_on: 4 names
+      place: top right
+      at_about_s: 285.79
+      number_style: L
+    layout: photo
+    rows:
+    - c138
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: document
+      tone: cool
+  - file: visuals/backgrounds/mv_p17_03.jpg
+    from_words: and Marvell went
+    words: and Marvell went on to buy 3 of them.
+    seconds: 3.33
+    text:
+      type: figure
+      words: Marvell went on to buy 3
+      arrives_on: 3 of them
+      place: bottom left
+      at_about_s: 289.43
+      number_style: C
+    layout: photo
+    rows:
+    - c138
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+- paragraph: 18
+  scene: c3b
+  headline: Buying Cavium
+  spoken: In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars.
+  t0: 290.26
+  dur: 6.66
+  pictures:
+  - file: visuals/backgrounds/mv_p18_01.jpg
+    from_words: In November 2017
+    words: In November 2017, Marvell announced that it was buying Cavium,
+    seconds: 3.7
+    text:
+      type: date
+      words: 'November 2017: Marvell to buy Cavium'
+      arrives_on: Cavium
+      place: bottom left
+      at_about_s: 293.59
+      number_style: L
+    layout: photo
+    rows:
+    - c144
+    - c261
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p18_02.jpg
+    from_words: another chip maker
+    words: another chip maker, for about 6 billion dollars.
+    seconds: 2.96
+    text:
+      type: figure
+      words: About $6bn, cash and shares
+      arrives_on: 6 billion
+      place: top right
+      at_about_s: 295.83
+      number_style: T
+    layout: photo
+    rows:
+    - c144
+    credit: ILLUSTRATION
+    graphic:
+      design: number
+      id: c144
+      label: for Cavium, announced November 2017
+      places: 0
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  source_line: 'Facts: Marvell and Cavium joint release, 20 Nov 2017.'
+- paragraph: 18
+  scene: c3c
+  headline: 85% of the company, he says
+  spoken: Murphy puts that at 85 percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash. He's called it a huge risk, and says nobody spends
+    that much of their company on one thing.
+  t0: 296.92
+  dur: 15.92
+  pictures:
+  - file: visuals/backgrounds/mv_p18_03.jpg
+    from_words: Murphy puts that
+    words: Murphy puts that at 85 percent of Marvell's enterprise value.
+    seconds: 3.7
+    text:
+      type: figure
+      words: 85% of enterprise value, his figure
+      arrives_on: 85 percent
+      place: lower band, full width
+      at_about_s: 298.17
+      number_style: G
+    layout: chart
+    rows:
+    - c145
+    credit: ILLUSTRATION
+    graphic:
+      rings:
+      - share: 0.85
+        shown: 85%
+        label: of Marvell's enterprise value, by his account
+        claim: c145
+        'on': '85'
+        colour: yellow
+      title: THE SIZE OF THE BET
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: chart
+      tone: warm
+  - file: visuals/backgrounds/mv_p18_04.jpg
+    from_words: That's what a whole
+    words: That's what a whole company is worth, counting its debts and taking off its cash.
+    seconds: 5.56
+    text:
+      type: key phrase
+      words: 'Enterprise value: debts added, cash off'
+      arrives_on: whole company
+      place: bottom left
+      at_about_s: 301.55
+    layout: photo
+    rows:
+    - c145
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p18_05.jpg
+    from_words: He's called it
+    words: He's called it a huge risk,
+    seconds: 2.22
+    text:
+      type: key phrase
+      words: He has called it a huge risk
+      arrives_on: huge risk
+      place: top right
+      at_about_s: 307.6
+    layout: photo
+    rows:
+    - c146
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p18_06.jpg
+    from_words: and says nobody
+    words: and says nobody spends that much of their company on one thing.
+    seconds: 4.44
+    text:
+      type: key phrase
+      words: Most of the company on one deal
+      arrives_on: nobody spends
+      place: bottom left
+      at_about_s: 309.04
+    layout: photo
+    rows:
+    - c146
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: outside
+      angle: ground
+      kind: photo
+      tone: cool
+  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
+- paragraph: 19
+  scene: c3d
+  headline: Reshaping the company
+  spoken: Once that deal had closed, in July 2018, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October 2020 it agreed to buy Inphi, whose parts help carry data as light
+    between computers.
+  t0: 312.84
+  dur: 14.06
+  pictures:
+  - file: visuals/backgrounds/mv_p19_01.jpg
+    from_words: Once that deal
+    words: Once that deal had closed, in July 2018, he kept reshaping the company.
+    seconds: 4.81
+    text:
+      type: date
+      words: 'July 2018: the Cavium deal closes'
+      arrives_on: July 2018
+      place: bottom left
+      at_about_s: 314.89
+      number_style: L
+    layout: photo
+    rows:
+    - c148
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p19_02.jpg
+    from_words: The next year
+    words: The next year Marvell sold its Wi-Fi business.
+    seconds: 2.96
+    text:
+      type: label
+      words: '2019: the Wi-Fi business is sold'
+      arrives_on: Wi-Fi
+      place: top right
+      at_about_s: 319.69
+      number_style: O
+    layout: photo
+    rows:
+    - c151
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p19_03.jpg
+    from_words: In October 2020
+    words: In October 2020 it agreed to buy Inphi,
+    seconds: 2.96
+    text:
+      type: date
+      words: 'October 2020: agreement to buy Inphi'
+      arrives_on: Inphi
+      place: bottom left
+      at_about_s: 323.18
+      number_style: L
+    layout: photo
+    rows:
+    - c149
+    - c298
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p19_04.jpg
+    from_words: whose parts help
+    words: whose parts help carry data as light between computers.
+    seconds: 3.33
+    text:
+      type: key phrase
+      words: Parts that carry data as light
+      arrives_on: light
+      place: top right
+      at_about_s: 325.48
+    layout: photo
+    rows:
+    - c284
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  source_line: 'Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026.'
+- paragraph: 19
+  scene: c3e
+  headline: The price of Inphi
+  spoken: Murphy puts the price at 10 billion dollars, paid partly in Marvell shares.
+  t0: 326.9
+  dur: 4.81
+  pictures:
+  - file: visuals/backgrounds/mv_p19_05.jpg
+    from_words: Murphy puts the price
+    words: Murphy puts the price at 10 billion dollars, paid partly in Marvell shares.
+    seconds: 4.81
+    text:
+      type: figure
+      words: '$10bn, his figure: partly in shares'
+      arrives_on: 10 billion
+      place: top right
+      at_about_s: 328.55
+      number_style: T
+    layout: photo
+    rows:
+    - c150
+    - c298
+    credit: ILLUSTRATION
+    graphic:
+      design: number
+      id: c150
+      label: for Inphi, Murphy's figure; paid partly in Marvell shares
+      places: 0
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; joint release, 29 Oct 2020.'
+- paragraph: 20
+  scene: c3f
+  headline: 'His verdict: home runs'
+  spoken: Murphy later said Cavium and Inphi "both worked out as homerun combinations for us".
+  t0: 331.71
+  dur: 5.19
+  pictures:
+  - file: visuals/backgrounds/mv_p20_01.jpg
+    from_words: Murphy later said
+    words: Murphy later said Cavium and Inphi "both worked out as homerun combinations for us".
+    seconds: 5.19
+    text:
+      type: quote
+      words: '"Both worked out as homerun combinations for us"'
+      arrives_on: homerun
+      place: right third
+      at_about_s: 335.17
+      who: Matt Murphy
+      when: 2 December 2026
+      where: UBS conference, on Cavium and Inphi
+      design: side
+    layout: photo
+    rows:
+    - c288
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  source_line: 'Facts: UBS conference transcript, 2 Dec 2026.'
+- paragraph: 20
+  scene: c3g
+  headline: 'The accounts: five losing years'
+  spoken: The accounts tell a slower story. We pulled Marvell's results from its filings and added them up. It made a net loss five years in a row, from the year to January 2021 through the year to February
+    2025, about 2.68 billion dollars in all.
+  t0: 336.9
+  dur: 16.66
+  pictures:
+  - file: visuals/backgrounds/mv_p20_02.jpg
+    from_words: The accounts tell
+    words: The accounts tell a slower story.
+    seconds: 2.22
+    text:
+      type: key phrase
+      words: The accounts tell a slower story
+      arrives_on: slower story
+      place: bottom left
+      at_about_s: 338.29
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: document
+      tone: cool
+  - file: visuals/backgrounds/mv_p20_03.jpg
+    from_words: We pulled
+    words: We pulled Marvell's results from its filings and added them up.
+    seconds: 4.07
+    text:
+      type: key phrase
+      words: Our sum, from Marvell’s filings
+      arrives_on: filings
+      place: top right
+      at_about_s: 341.52
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p20_04.jpg
+    from_words: It made a net loss
+    words: It made a net loss five years in a row, from the year to January 2021 through the year to February 2025,
+    seconds: 8.15
+    text:
+      type: sum
+      words: A net loss five years running
+      arrives_on: five years
+      place: lower band, full width
+      at_about_s: 344.71
+      number_style: B
+    layout: chart
+    rows:
+    - c158
+    - c159
+    - c160
+    - c161
+    - c162
+    credit: ILLUSTRATION
+    graphic:
+      title: NET PROFIT OR LOSS, MARVELL
+      bars:
+      - label: Year to Jan 2021
+        value: -277300000
+        shown: -$277m
+        claim: c158
+        'on': net loss
+        colour: orange
+      - label: Jan 2022
+        value: -421000000
+        shown: -$421m
+        claim: c159
+        'on': five years
+        colour: orange
+      - label: Jan 2023
+        value: -163500000
+        shown: -$164m
+        claim: c160
+        'on': from the year
+        colour: orange
+      - label: Feb 2024
+        value: -933400000
+        shown: -$933m
+        claim: c161
+        'on': through
+        colour: orange
+      - label: Feb 2025
+        value: -885000000
+        shown: -$885m
+        claim: c162
+        'on': February 2025
+        colour: orange
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  - file: visuals/backgrounds/mv_p20_05.jpg
+    from_words: about 2.68
+    words: about 2.68 billion dollars in all.
+    seconds: 2.22
+    text:
+      type: figure
+      words: About $2.68bn of losses, our sum
+      arrives_on: 2.68 billion
+      place: top right
+      at_about_s: 351.76
+      number_style: T
+    layout: photo
+    rows:
+    - c163
+    - c256
+    credit: ILLUSTRATION
+    graphic:
+      design: number
+      id: c256
+      label: of net losses over five years (our sum)
+      places: 2
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  source_line: 'Facts: Marvell Forms 10-K, 2023 to 2026; our sum.'
+- paragraph: 20
+  scene: c3h
+  headline: The write-down
+  spoken: In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a charge on paper, with no cash going out.
+  t0: 353.56
+  dur: 12.59
+  pictures:
+  - file: visuals/backgrounds/mv_p20_06.jpg
+    from_words: In each of the last
+    words: In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss.
+    seconds: 8.89
+    text:
+      type: sum
+      words: The charge for bought firms beat the loss
+      arrives_on: writing down
+      place: lower band, full width
+      at_about_s: 356.63
+      number_style: B
+    layout: chart
+    rows:
+    - c246
+    - c161
+    - c162
+    credit: ILLUSTRATION
+    graphic:
+      title: WRITE-DOWN OF BOUGHT COMPANIES VS NET LOSS
+      bars:
+      - label: Write-down, Feb 2024
+        value: 1097900000
+        shown: $1.10bn
+        claim: c246
+        'on': writing down
+        colour: yellow
+      - label: Net loss, Feb 2024
+        value: 933400000
+        shown: $933m
+        claim: c161
+        'on': bought
+        colour: orange
+      - label: Write-down, Feb 2025
+        value: 1052600000
+        shown: $1.05bn
+        claim: c246
+        'on': more than
+        colour: yellow
+      - label: Net loss, Feb 2025
+        value: 885000000
+        shown: $885m
+        claim: c162
+        'on': whole loss
+        colour: orange
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: chart
+      tone: warm
+  - file: visuals/backgrounds/mv_p20_07.jpg
+    from_words: That's a charge
+    words: That's a charge on paper, with no cash going out.
+    seconds: 3.7
+    text:
+      type: key phrase
+      words: 'A charge on paper: no cash goes out'
+      arrives_on: charge on paper
+      place: bottom left
+      at_about_s: 363.09
+    layout: photo
+    rows:
+    - c246
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  source_line: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
+- paragraph: 21
+  scene: c3i
+  headline: Sales up, then a profit
+  spoken: By the year to January 2026, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of
+    about 2.67 billion dollars. But much of that came from selling its business in chips for car networks.
+  t0: 366.15
+  dur: 20.74
+  pictures:
+  - file: visuals/backgrounds/mv_p21_01.jpg
+    from_words: By the year to January 2026
+    words: By the year to January 2026, yearly sales had grown to about three and a half times what they were in his first year,
+    seconds: 8.89
+    text:
+      type: sum
+      words: About 3.5 times his first year’s sales
+      arrives_on: three and a half
+      place: lower band, full width
+      at_about_s: 370.79
+      number_style: B
+    layout: chart
+    rows:
+    - c139
+    - c140
+    - c141
+    credit: ILLUSTRATION
+    graphic:
+      title: YEARLY SALES
+      bars:
+      - label: His first year, to Jan 2017
+        value: 2317674000
+        shown: $2.3bn
+        claim: c139
+        'on': By the year
+        colour: cyan
+      - label: Year to Jan 2026
+        value: 8194600000
+        shown: $8.19bn
+        claim: c140
+        'on': three and a half
+        colour: yellow
+    shot:
+      framing: wide
+      place: outside
+      angle: aerial
+      kind: chart
+      tone: warm
+  - file: visuals/backgrounds/mv_p21_02.jpg
+    from_words: helped by companies
+    words: helped by companies he bought.
+    seconds: 1.85
+    text:
+      type: label
+      words: 'Partly bought: Cavium brought $487m'
+      arrives_on: he bought
+      place: top right
+      at_about_s: 376.32
+      number_style: O
+    layout: photo
+    rows:
+    - c291
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p21_03.jpg
+    from_words: That same year
+    words: That same year Marvell made a net profit of about 2.67 billion dollars.
+    seconds: 4.81
+    text:
+      type: figure
+      words: $2.67bn net profit that year
+      arrives_on: 2.67 billion
+      place: top right
+      at_about_s: 380.38
+      number_style: T
+    layout: photo
+    rows:
+    - c164
+    credit: ILLUSTRATION
+    graphic:
+      design: number
+      id: c164
+      label: net profit, year to January 2026
+      places: 2
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: chart
+      tone: cool
+  - file: visuals/backgrounds/mv_p21_04.jpg
+    from_words: But much of that
+    words: But much of that came from selling its business in chips for car networks.
+    seconds: 5.19
+    text:
+      type: figure
+      words: '$1.8bn pre-tax gain: car chips sold'
+      arrives_on: car networks
+      place: bottom left
+      at_about_s: 386.04
+      number_style: C
+    layout: photo
+    rows:
+    - c165
+    - c152
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  source_line: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum.'
+- paragraph: 21
+  scene: c3j
+  headline: 'Our view: profit not yet steady'
+  spoken: To us, that looks like a bet that had brought in far more sales, but hadn't yet shown a steady profit. So why would Nvidia want a part of it?
+  t0: 386.89
+  dur: 11.11
+  pictures:
+  - file: visuals/backgrounds/mv_p21_05.jpg
+    from_words: To us
+    words: To us, that looks like a bet that had brought in far more sales,
+    seconds: 5.19
+    text:
+      type: key phrase
+      words: 'Our view: far more sales'
+      arrives_on: far more sales
+      place: top right
+      at_about_s: 390.91
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/mv_p21_06.jpg
+    from_words: but hadn't yet
+    words: but hadn't yet shown a steady profit.
+    seconds: 2.59
+    text:
+      type: key phrase
+      words: But not yet a steady profit
+      arrives_on: steady profit
+      place: bottom left
+      at_about_s: 393.71
+    layout: photo
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/mv_p21_07.jpg
+    from_words: So why would
+    words: So why would Nvidia want a part of it?
+    seconds: 3.33
+    text:
+      type: key phrase
+      words: So why would Nvidia want in?
+      arrives_on: part of it
+      place: top right
+      at_about_s: 397.1
+    layout: photo
+    rows:
+    - c01
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm

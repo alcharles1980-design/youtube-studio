@@ -308,3 +308,289 @@ images:
     w: 1920
     h: 1088
     setting: open door into empty office
+  mv_p12_01:
+    p: 12
+    note: a plain closed welcome folder and a new lanyard on an empty office desk, bright morning light.
+    w: 1920
+    h: 1088
+    setting: desk with a welcome folder
+  mv_p12_02:
+    p: 12
+    note: a long low 1990s chip company building with a palm lined car park at golden hour.
+    w: 1920
+    h: 1088
+    setting: Silicon Valley low buildings
+  mv_p12_03:
+    p: 12
+    note: two podcast microphones and two mugs on a small round table in a warm studio, nobody there.
+    w: 1920
+    h: 1088
+    setting: podcast microphones and coffee
+  mv_p12_04:
+    p: 12
+    note: two office buildings at dusk, one brightly lit and one with many dark windows.
+    w: 1920
+    h: 1088
+    setting: two office towers in dusk
+  mv_p12_05:
+    p: 12
+    note: a single plain gaming chip placed alone on green felt, dramatic side light, close.
+    w: 1920
+    h: 1088
+    setting: single chip on a roulette table
+  mv_p13_01:
+    p: 13
+    note: a warehouse worker seen from behind pushing a trolley of small cardboard boxes, cool light.
+    w: 1920
+    h: 1088
+    setting: boxes of chips on a trolley
+    people: true
+  mv_p13_02:
+    p: 13
+    note: a quiet electronics assembly hall with half the benches unused and dim lamps.
+    w: 1920
+    h: 1088
+    setting: dim assembly hall
+  mv_p13_03:
+    p: 13
+    note: a round pie on a white table with one large wedge removed, seen from above, warm light.
+    w: 1920
+    h: 1088
+    setting: pie with a slice missing
+  mv_p14_01:
+    p: 14
+    note: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back.
+    w: 1920
+    h: 1088
+    setting: meeting room with projector beam
+  mv_p14_02:
+    p: 14
+    note: a pink plastic toy dollhouse standing alone on a boardroom table under a warm projector beam.
+    w: 1920
+    h: 1088
+    setting: pink doll house on a table
+  mv_p14_03:
+    p: 14
+    note: close view through a small lit window of a pink toy house with tiny furniture, warm glow, the right half plain dark.
+    w: 1920
+    h: 1088
+    setting: dollhouse window glowing
+  mv_p14_04:
+    p: 14
+    note: a very small green circuit board with an antenna lying beside a pink toy wall, macro, the right half soft.
+    w: 1920
+    h: 1088
+    setting: tiny circuit board in toy
+  mv_p15_01:
+    p: 15
+    note: aerial golden hour view of a huge data centre campus with long white halls and substations.
+    w: 1920
+    h: 1088
+    setting: data hall campus at golden hour
+  mv_p15_02:
+    p: 15
+    note: a very long empty aisle of server racks with blue and white status lights running to a vanishing point.
+    w: 1920
+    h: 1088
+    setting: long data hall aisle
+  mv_p15_03:
+    p: 15
+    note: one small gold coin alone beside a long row of silver coins on dark slate.
+    w: 1920
+    h: 1088
+    setting: single gold coin among silver
+  mv_p16_01:
+    p: 16
+    note: a grey autumn morning over an office park, bare trees and empty car park.
+    w: 1920
+    h: 1088
+    setting: grey autumn office park
+  mv_p16_02:
+    p: 16
+    note: rows of desk lamps in an engineering office, many switched off, a few still lit, evening.
+    w: 1920
+    h: 1088
+    setting: desk lamps switching off
+  mv_p16_03:
+    p: 16
+    note: a small key turning in the lock of a tall black server cabinet door, warm light.
+    w: 1920
+    h: 1088
+    setting: server rack key in lock
+  mv_p16_04:
+    p: 16
+    note: a dark server hall with one aisle lit bright blue, the right half falling into soft shadow.
+    w: 1920
+    h: 1088
+    setting: server hall with one light
+  mv_p17_01:
+    p: 17
+    note: a lit shop window at night displaying assorted circuit boards on stands, no signs.
+    w: 1920
+    h: 1088
+    setting: shop window of circuit boards
+  mv_p17_02:
+    p: 17
+    note: a projected slide of four blank pale boxes glowing on a dark meeting room wall, winter window.
+    w: 1920
+    h: 1088
+    setting: blank slide on a screen
+  mv_p17_03:
+    p: 17
+    note: three plain wrapped cartons side by side on a long table and a fourth outline of dust beside them.
+    w: 1920
+    h: 1088
+    setting: three boxes on a table
+  mv_p18_01:
+    p: 18
+    note: two modern technology company buildings side by side linked by a glass bridge, clear morning.
+    w: 1920
+    h: 1088
+    setting: two chip buildings side by side
+  mv_p18_02:
+    p: 18
+    note: a stack of plain share certificates next to stacked banknotes on a steel desk.
+    w: 1920
+    h: 1088
+    setting: two stacks of share papers
+  mv_p18_03:
+    p: 18
+    note: a long table where most coins have been pushed into one big pile at the far side leaving a thin row behind.
+    w: 1920
+    h: 1088
+    setting: coins almost all moved
+  mv_p18_04:
+    p: 18
+    note: a small house model beside a loan folder and a bundle of cash on a kitchen table.
+    w: 1920
+    h: 1088
+    setting: house with mortgage papers
+  mv_p18_05:
+    p: 18
+    note: a thin steel cable stretched between two rooftops above a night city street, no person.
+    w: 1920
+    h: 1088
+    setting: tightrope between two rooftops
+  mv_p18_06:
+    p: 18
+    note: a wicker basket holding all of many eggs on a narrow ledge, cool light.
+    w: 1920
+    h: 1088
+    setting: all eggs one basket
+  mv_p19_01:
+    p: 19
+    note: two hands shaking over signed blank contracts on a glass table, morning light.
+    w: 1920
+    h: 1088
+    setting: signed papers and handshake
+    people: true
+  mv_p19_02:
+    p: 19
+    note: a plain home wifi router with two antennas on a wooden shelf, green lights, evening.
+    w: 1920
+    h: 1088
+    setting: wifi router on a shelf
+  mv_p19_03:
+    p: 19
+    note: a small research lab building with glowing windows at blue hour.
+    w: 1920
+    h: 1088
+    setting: lab building at dusk
+  mv_p19_04:
+    p: 19
+    note: extreme macro of thin glass optical fibres with bright points of coloured light at their tips.
+    w: 1920
+    h: 1088
+    setting: glass fibre carrying light
+  mv_p19_05:
+    p: 19
+    note: a cargo ship loaded with containers at a dock in hazy light, seen from high up.
+    w: 1920
+    h: 1088
+    setting: ship loaded with crates
+  mv_p20_01:
+    p: 20
+    note: two empty armchairs on a small conference stage with a low table and water glasses, warm lights, the right half dark curtain.
+    w: 1920
+    h: 1088
+    setting: empty conference chairs on stage
+  mv_p20_02:
+    p: 20
+    note: an open accounting ledger with blank ruled columns and a pencil, cool window light.
+    w: 1920
+    h: 1088
+    setting: ledger book open at desk
+  mv_p20_03:
+    p: 20
+    note: a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light.
+    w: 1920
+    h: 1088
+    setting: laptop beside printed filings
+  mv_p20_04:
+    p: 20
+    note: a large mostly dark open office at night with a few desk lamps and city lights outside.
+    w: 1920
+    h: 1088
+    setting: dark office floor at night
+  mv_p20_05:
+    p: 20
+    note: gold coins pouring through a brass funnel into a dark bowl, side light.
+    w: 1920
+    h: 1088
+    setting: coins draining through a funnel
+  mv_p20_06:
+    p: 20
+    note: a yellowing paper blueprint with faded ink lines under glass on a wooden table.
+    w: 1920
+    h: 1088
+    setting: fading old blueprint
+  mv_p20_07:
+    p: 20
+    note: a crumpled sheet of paper beside a neatly closed full leather wallet on a desk.
+    w: 1920
+    h: 1088
+    setting: paper crumpled beside full wallet
+  mv_p21_01:
+    p: 21
+    note: an aerial view of a chip campus with new buildings rising and tall cranes, bright morning.
+    w: 1920
+    h: 1088
+    setting: expanding factory with cranes
+  mv_p21_02:
+    p: 21
+    note: large wooden puzzle pieces being pushed together on a table by two hands, warm light.
+    w: 1920
+    h: 1088
+    setting: puzzle pieces joining
+    people: true
+  mv_p21_03:
+    p: 21
+    note: a bright sunlit open office with coffee cups and a single green plant on the desks, morning.
+    w: 1920
+    h: 1088
+    setting: bright office with confetti
+  mv_p21_04:
+    p: 21
+    note: a cutaway car dashboard showing green circuit boards behind it in a workshop.
+    w: 1920
+    h: 1088
+    setting: car dashboard electronics
+  mv_p21_05:
+    p: 21
+    note: tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind.
+    w: 1920
+    h: 1088
+    setting: tall stacks of boxes at a dock
+  mv_p21_06:
+    p: 21
+    note: a tall slightly leaning stack of coins on a windowsill about to tip, cool light.
+    w: 1920
+    h: 1088
+    setting: wobbling stack of coins
+  mv_p21_07:
+    p: 21
+    note: a hand holding a plain key card up to a closed glass office door, dusk.
+    w: 1920
+    h: 1088
+    setting: key card at a door
+    people: true
