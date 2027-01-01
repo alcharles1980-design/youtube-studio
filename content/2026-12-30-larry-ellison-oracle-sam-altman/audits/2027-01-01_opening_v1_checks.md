@@ -16,5 +16,6 @@ Film WORK/oracle/opening-test.mp4, sha256 6a90d4f08978ba4f60a2f58ee44ce0c9fd445d
 | scene_similarity | FAIL 2: 10 scene types, 12 needed; one type 25%, 15% allowed (the three wall pictures, a deliberate callback) |
 | contract_check (stage render) | 22 FAIL, 65 WARN. Body not built yet or no pictures pack: PICTURES, SCENE-PAGE, VARIETY, CHART-COMPLETE, GRAPHIC-EMPTY, CARD-OVERLAP, SCENE-UNMEASURED, UNIQUE, TEXTFIT, PACE, SCRAPS, PICTURES-REVIEW. Hook items: the card_sources, shot_kind and scene_similarity FAILs above; DISCLOSURE (metadata.json has no ai_disclosure; his recorded words: "the AI disclosure keep no"); SCREEN-CHANGED (no fact review has read the screen words). The OCR-PICTURES and PICTURE-NOTE FAILs in that run were cleared afterwards by running those two checks |
 | chart_complete | not measured (needs a pictures pack); bar heights 60 and 67.4 compared by eye only |
+| pre_albert --opening | PASS (13:31) after `state.py write`; it did not require the missing opening review |
 | fresh opening review | not done |
 | listened to | by nobody |

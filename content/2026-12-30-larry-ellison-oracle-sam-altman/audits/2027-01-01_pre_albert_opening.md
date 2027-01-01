@@ -1,4 +1,4 @@
-# pre_albert opening: FAIL (2027-01-01 13:26 ET)
+# pre_albert opening: PASS (2027-01-01 13:31 ET)
 
 - video: /home/claude/wt/oracle/WORK/oracle/opening-test.mp4
 - sha256: 6a90d4f08978ba4f60a2f58ee44ce0c9fd445df927b4c1c6d8ba53fcb2916200
@@ -113,7 +113,7 @@
 - input visuals/jobs.yaml: 41d3fab40e1bf8e37bcdb3ab4aa28b4a86b0810421c71c1a706736cb38f084c3
 - input visuals/media_manifest.json: 9c0601fc33494d0ba599b26924331b493c9c6a22ad9ae03caa005afed7e14866
 - input visuals/picks.yaml: 8f23e99e9236009ec25a1af5fb83cc348d8be42007a1eac909d23efe386ab8dd
-- input visuals/shots.json: 8b692e6738d2d154d50af2901450978e07cafb1ac60ce17f4eca09118a9f30c6
+- input visuals/shots.json: cda8f38d8ae31eb71360809dfbc7c8406f6994fdae5c92419a3ae86d7f3d4dbc
 - input visuals/spec.py: 8f4e02fcae44c4686536fbfd60c3d753ebc0b4b1682da62f70150d45a22b78f2
 - input visuals/v5/build_scenes.py: ba916315c5c4742f9b38a437b0fdd3fb1037caccc45fa76b959c1724fe3d4ff1
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
@@ -159,9 +159,8 @@ NOTE NUMBER HOLDS: 2 declared, all hold 2.5 s+ with no undeclared scene change i
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
 NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-larry-ellison-oracle-sam-altman/previews/opening-v1-hook.mp4 with the same sha256
-FAIL STATE: state files are stale: run python3 scripts/state.py write
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
-PRE-ALBERT: FAIL - do not send
+PRE-ALBERT: PASS
 
 ```
