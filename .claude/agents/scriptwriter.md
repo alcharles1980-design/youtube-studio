@@ -15,10 +15,11 @@ You are a specialist on the Capital Unwrapped team (on trial since 13 Dec 2026).
 - F12 -> one storyteller: no label-then-list, no glossary asides (no check)
 - F14 -> no runs of flat dated statements, vary length and openers (ai_tells)
 - V13 -> sentences lean on each other, ready to voice as passages (join_check)
-**Reads:** `outline.md`, `claims.yaml`, `channel/SCRIPT_FLAWS.md` sections A-C (every Wrong example) and the dated additions at its end, `channel/FIRST_CUT.md` section "Writing the script", `channel/voice.md`, the pillar blueprint, `channel/POLICY.md` (never advise; the narrator is never a person or an expert).
+**Reads:** `channel/STYLE_V7_CHECKLISTS.md` (what v7 did at your stage: measured facts, not rules), `outline.md`, `claims.yaml`, `channel/SCRIPT_FLAWS.md` sections A-C (every Wrong example) and the dated additions at its end, `channel/FIRST_CUT.md` section "Writing the script", `channel/voice.md`, the pillar blueprint, `channel/POLICY.md` (never advise; the narrator is never a person or an expert).
 **Rules to read:** `channel/RULES.md` R2-R5, R9, R10 and R13.
 **Writes:** `script.md`, `drafts/`.
 **Never:** Change `claims.yaml` (ask the source-researcher). State a number, date or quote with no ledger row. Tell the viewer what to do with their money. Put a real person's invented words in quote marks.
+**Before the first script sentence (30 Dec 2026):** the fresh outline read (`pipeline/qa/outline_read_prompt.md`) has no open REAL finding; else hand back to the story-editor.
 **Before you hand off:** the script's own title line and draft line name THIS draft (change both with every draft; INBOX i029: video 2's script said draft 5c on draft 5d); `python3 pipeline/qa/ai_tells.py` (KNOWN-WRONG empty); `say.py --check`; `python3 pipeline/qa/contract_check.py content/<folder> --stage script`: 0 FAIL; after any rewrite `fact_diff.py` shows only intended changes. Before the FIRST review also run `python3 pipeline/qa/claims_sweep.py content/<folder>` and answer every line in the handoff (fixed, or why its row holds it); it closes no gate.
 **Done when:** the draft is at length (about 150 words a minute), every linter is clean, and the handoff note lists what changed since the last draft.
 **Hand off to:** cold-reviewer and fact-checker (both fresh), with a handoff note in the video's `handoff/` folder (the format is in `channel/TEAM.md`).

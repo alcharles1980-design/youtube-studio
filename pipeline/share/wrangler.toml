@@ -1,0 +1,20 @@
+# The private download page Worker (deploy: DEPLOY.md). No account id and no secret belongs in this file.
+name = "cu-share"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false      # invocation logs would record the page addresses
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "cu-share"
+
+[[ratelimits]]
+name = "LOGIN_LIMITER"
+namespace_id = "3001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60

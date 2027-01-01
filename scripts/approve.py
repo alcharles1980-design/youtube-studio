@@ -103,10 +103,18 @@ def ledger_rows():
 def ledger_add(date, video, box, words, source, yn='yes', again=False):
     """Append one row (never edits an old one). -> False when the same date, video, words, answer and source are already there (one row per approval;
     with again=True (record --again, 19 Dec 2026) the source also has to match, so a same-day repeat of a short answer gets its own row).
-    A no or a not-yet is a repeat only on the SAME box ("1. No 2. No" is two refusals): dropped, it would leave that box's yes in force."""
+    A no or a not-yet is a repeat only on the SAME box ("1. No 2. No" is two refusals): dropped, it would leave that box's yes in force.
+    Any answer on a ROUNDS box is a repeat only of a row on the same box that had counted at least as many rounds: the engine and the voice check read
+    the counts off the row, so a dropped one would leave his word short of the rounds he saw (31 Dec 2026)."""
     # a row taken from his topic message belongs to its own box: it never swallows a later `record` of the same words
     had = ledger_rows(); new = dict(video=video, box=cell(box)[:140])
-    if any((again or not r['source'].startswith("Albert's topic message, ")) and r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and (yn not in ('no', 'not-yet') or same_box(r, new)) and (not again or norm(r.get('source', source)) == norm(source))
+    counts = lambda b: dict((k, int(n)) for k, _, n in (x.partition('=') for m in eng().COUNTS_LABEL.findall(b) for x in m.split()) if n.isdigit())
+    seen = counts(new['box']) if '[rounds when recorded' in new['box'] else None
+    def covers(r):
+        if seen is None: return yn not in ('no', 'not-yet') or same_box(r, new)
+        old = counts(r['box'])
+        return same_box(r, new) and bool(old) and all(old.get(k, -1) >= n for k, n in seen.items())
+    if any((again or not r['source'].startswith("Albert's topic message, ")) and r['date'] == date and r['video'] == video and norm(r['words']) == norm(words) and r['yn'] == yn and covers(r) and (not again or norm(r.get('source', source)) == norm(source))
            and not any(x['yn'] != yn and same_box(x, new) for x in had[i + 1:]) for i, r in enumerate(had)): return False      # another answer since: the same words are a new one
     t = LEDGER.read_text() if LEDGER.exists() else HEAD
     LEDGER.parent.mkdir(parents=True, exist_ok=True)

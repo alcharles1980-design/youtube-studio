@@ -7,6 +7,7 @@ usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|ren
            pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
                     contract_check --stage render (the PICTURES-REVIEW / ROUNDS-PICTURES / LISTEN-BODY lines are what the later reviews and voice produce, so they are shown but do not count here)
            render   the pictures checks + the whole of contract_check --stage render (nothing set aside)
+  The script stage also FAILs on template placeholders or empty required fields in brief.md, outline.md and metadata.json (line numbers named).
   Checks run two at a time and take about 2 minutes or less. Exit 0 = every row PASS (or SKIP: not applicable, said why); 1 = any FAIL.
 Every run over committed files also keeps its result, PASS or FAIL, in <video>.<stage>.last.json there (P118).
 On PASS it writes a small UNTRACKED stamp (WORK/precheck/<video>.<stage>.json, git-ignored; contract C9: no tracked file is written): the stage, the commit and a hash of the video's tracked
@@ -162,12 +163,125 @@ def shots(v):
 def has(v, rel): return (pathlib.Path(v) / rel).exists()
 
 
+# ---------- template placeholders (30 Dec 2026: a viewer test stopped on a brief.md that still held "<...>") ----------
+TOKEN = re.compile(r'<[^<>\n`]{1,200}>')
+STRUCTURE_FIELDS = ('type', 'blueprint', 'blueprint_version', 'hook_type', 'order', 'chapters', 'ending_type', 'title_formula', 'minutes', 'planned_change')      # twist_pct: the codebook says blank if none
+COMPLETE_FROM = '2026-12-29'      # videos from here are held to the template's sections and fields; older ones were written before them
+MARKS = re.compile(r'<TODO[^<>\n]*>?|\bTODO\b|\bTBC\b|\bTBD\b')
+# (file, the start of a heading or bold label that must be there, with text under it); matched without numbering and case
+NEEDED = {'brief.md': ('type and blueprint', 'format', 'the one question', 'the person the story is told through', 'viewer', 'after watching', 'why now', 'original angle', 'our own data',
+                       'our own analysis', 'two ', 'realistic ai footage', 'budget'),
+          'outline.md': ('type and structure', 'promise', 'opening', 'chapter', 'the person the story', 'money, plans', 'ending')}
+
+
+def _hintless(text):
+    """A field's text without bracketed hints, "<...>" and spare spaces."""
+    text = TOKEN.sub(' ', text)
+    while True:
+        cut = re.sub(r'\([^()]*\)', ' ', text)
+        if cut == text: return ' '.join(text.split())
+        text = cut
+
+
+def missing(name, lines, tpl=()):
+    """-> the needed headings (outline) or bold labels (brief) that are absent or hold nothing of the writer's: the template's own lines and hints, a
+    bracketed note, a sub-heading, list numbers and punctuation are not an answer."""
+    head = re.compile(r'##\s+(?:\d+[a-z]?\.\s*)?(.*)') if name == 'outline.md' else re.compile(r'(?:- )?\*\*(.+?)\*\*(.*)')
+    stop = re.compile(r'##\s') if name == 'outline.md' else re.compile(r'##\s|(?:- )?\*\*')
+    boiler = {l.strip() for l in tpl if l.strip()}
+    hints = {m.group(1).strip().lower(): _hintless(m.group(2)) for m in map(head.match, tpl) if m and name == 'brief.md'}
+    held = {}
+    for i, line in enumerate(lines):
+        m = head.match(line)
+        if not m: continue
+        label = m.group(1).strip().lower()
+        body = [m.group(2)] if name == 'brief.md' else []
+        for nxt in lines[i + 1:]:
+            if stop.match(nxt): break
+            if nxt.strip() not in boiler and not nxt.lstrip().startswith('#'): body.append(nxt)
+        text = _hintless(' '.join(body))
+        text = ''.join(re.sub(r'(?<!\S)\d+[.)](?!\S)', ' ', text).split())
+        hint = ''.join(next((h for l, h in hints.items() if l[:12] == label[:12]), '').split())
+        if hint: text = text.replace(hint, '')
+        held.setdefault(label, []).append(bool(re.search(r'[^\W_]', text)))
+    has = lambda k, w: k.startswith(w) or (name == 'outline.md' and re.search(r'\b' + re.escape(w), k))      # "6. Payoff and ending" holds the ending
+    return [w for w in NEEDED[name] if not any(has(k, w) and any(v) for k, v in held.items())]
+
+
+def no_questions(folder):
+    """-> why brief.md lacks the viewer's three questions, or None: contract_check's own reading of them (three different lines of 20 letters or more)."""
+    if str(QA) not in sys.path: sys.path.insert(0, str(QA))
+    said = []
+    try:
+        import contract_check
+        contract_check.check_value(pathlib.Path(folder), lambda level, msg: said.append((level, msg)), 'render')
+    except Exception as e:
+        if not said: return f'the viewer questions could not be read ({type(e).__name__})'
+    return next((m for level, m in said if level != 'PASS' and m.startswith('VALUE: brief.md needs')), None)
+
+
+DOCS = ('brief.md', 'outline.md', 'metadata.json')
+
+
+def _fill_line(line):
+    """A template line that the writer has to change: a brief field, a label with nothing after it, a table row with an empty cell, a blank "_"."""
+    if re.match(r'\s*- \[', line): return False
+    return bool(line.startswith('- **') or re.search(r':\**$', line) or (line.startswith('|') and re.search(r'\|\s*\|', line)) or 'chapter _' in line or TOKEN.search(line))
+
+
+def unfilled(folder, name):
+    """-> ["<name> line N: why"] for one of DOCS; [] when the file is missing (the reviews name their own required inputs)."""
+    f = pathlib.Path(folder) / name
+    if not f.is_file(): return []
+    text = f.read_text(errors='replace'); lines = text.split('\n')
+    if name == 'metadata.json':
+        try: m = json.loads(text); s = m.get('structure') or {}
+        except (ValueError, AttributeError): return [f'{name}: it is not valid JSON']
+        blank = lambda x: x is None or not str(x).strip()
+        empty = [k for k in ('title',) if blank(m.get(k))] + [f'structure.{k}' for k in STRUCTURE_FIELDS if blank(s.get(k))]
+        def where(k): return next((i for i, l in enumerate(lines, 1) if f'"{k.split(".")[-1]}"' in l), 1)
+        out = [f'{name} line {where(k)}: "{k}" is empty' for k in empty]
+        for i, l in enumerate(lines, 1):      # only the template's "<...>" or a whole value "<words>": a description may say "from <10 to >5" or link <https://...>
+            whole = [t for t in re.findall(r'"(<[^<>"]*>)"', l) if '://' not in t]
+            out += [f'{name} line {i}: template placeholder {t}' for t in whole or (['<...>'] if '<...>' in l else []) + MARKS.findall(l)]
+        return out
+    try: tpl = (ROOT / 'content/_template' / name).read_text().split('\n')
+    except OSError: return [f'{name}: content/_template/{name} is missing, so nothing can tell what is unfilled']
+    tokens = {t for l in tpl for t in TOKEN.findall(l)} | {'<...>'}
+    same = {l.rstrip() for l in tpl if _fill_line(l.rstrip())}
+    out = []
+    for i, line in enumerate(lines, 1):
+        held = [t for t in TOKEN.findall(line) if t in tokens] + MARKS.findall(line)
+        nxt = lines[i] if i < len(lines) else ''
+        if held: out.append(f'{name} line {i}: template placeholder {held[0][:40]}')
+        elif line.rstrip() in same and not nxt.startswith((' ', '\t')) and not (line.rstrip().endswith((':', ':**')) and nxt.strip() and nxt.rstrip() not in same and not nxt.startswith(('#', '- **'))):
+            out.append(f'{name} line {i}: still the template\'s line, not filled in ("{line.strip()[:50]}")')
+        elif name == 'brief.md' and re.match(r'- \*\*[^*]+:\*\*\s*$', line) and not nxt.strip(): out.append(f'{name} line {i}: empty field {line.strip()[:50]}')
+    if not text.strip(): return [f'{name} line 1: the file is empty']
+    out += [f'{name} line {i}: the title is empty' for i, l in enumerate(lines, 1) if name == 'brief.md' and re.match(r'#\s*Brief:?\s*$', l)]
+    day = re.match(r'\d{4}-\d{2}-\d{2}', pathlib.Path(folder).resolve().name)
+    if not day or day.group(0) >= COMPLETE_FROM:
+        out += [f'{name} line -: missing or empty "{w.strip()}"' for w in missing(name, lines, tpl)]
+        why = no_questions(folder) if name == 'brief.md' else None
+        if why: out.append(f'{name} line {next((i for i, l in enumerate(lines, 1) if "After watching" in l), "-")}: the three viewer questions are not filled in')
+    return out
+
+
+def placeholders(v, ctx):
+    bad = [x for n in DOCS for x in unfilled(v, n)]
+    if not bad: return 'PASS', 'brief.md, outline.md, metadata.json: nothing left from the templates'
+    nums = {}
+    for x in bad: m = re.search(r'line (\d+)', x.split(': ')[0]); nums.setdefault(x.split()[0].rstrip(':'), []).append(m.group(1) if m else '-')
+    return 'FAIL', f'{len(bad)} unfilled; ' + '; '.join(f'{n} line(s) {", ".join(l)}' for n, l in nums.items()) + f' (first: {bad[0]})'
+
+
 def checks(v, stage):
     """-> [(name, fn, applicable?, why not)] for the stage."""
     spec, claims = has(v, 'visuals/spec.py'), has(v, 'claims.yaml')
     scene = has(v, 'visuals/SCENES.yaml')      # the film is built from it: a check that reads only spec.py would judge another film
     drawn, note = spec and not scene, 'reads spec.py; this film is built from visuals/SCENES.yaml (contract render says SCENE-UNMEASURED)' if scene else 'no visuals/spec.py yet'
-    rows = [('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
+    rows = [('placeholders', placeholders, any(has(v, n) for n in DOCS), 'no brief.md, outline.md or metadata.json'),
+            ('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
             ('fix_quotes', tool('fix_quotes', 'fix_quotes.py', lambda v_, c: [v_]), True, ''),
             ('contract script', contract('script'), True, ''),
             *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')]]      # PILOT_LESSONS 217-219

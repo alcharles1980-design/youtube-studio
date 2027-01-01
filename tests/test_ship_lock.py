@@ -80,6 +80,16 @@ def test_no_review_no_ship(b):
     refused(b, b.ship(), 'no fresh review')
     b.reviewed(); passed_gate(b, b.ship())
 
+
+def test_no_review_is_refused_before_the_ship_queue(b):
+    """30 Dec 2026, P123: it is said at once, even while another ship holds the queue, and the queue is never taken"""
+    hold(b, 'feat/other', os.getpid())
+    was = b.lockfile().read_text()
+    r = b.ship()
+    refused(b, r, 'no fresh review')
+    assert b.lockfile().read_text() == was and 'ship queue' not in r.stderr, r.stderr
+
+
 def test_code_after_the_review_needs_a_new_one_but_records_do_not(b):
     b.reviewed()
     (b.work / 'learning/retros').mkdir(parents=True); (b.work / 'learning/retros/feat-x.jsonl').write_text('{}\n')
@@ -90,6 +100,25 @@ def test_code_after_the_review_needs_a_new_one_but_records_do_not(b):
     was = b.g('rev-parse', 'HEAD'); b.g('merge', '-q', '--no-edit', 'feat/y'); refused(b, b.ship(), 'joined.py'); b.g('reset', '-q', '--hard', was)
     (b.work / 'code.py').write_text('a = 3\n'); b.save('more code')
     refused(b, b.ship(), 'code.py')
+
+def test_only_a_pure_new_area_is_covered_by_an_old_review(b):
+    """review 1, finding-6 and finding-7: the refusing side of the one change that needs no new review"""
+    for f in ('fix_rounds.py', 'clock.py'): shutil.copy(ROOT / 'scripts' / f, b.work / 'scripts' / f)
+    b.g('switch', '-q', 'main'); (b.work / 'ops').mkdir(); areas = b.work / 'ops/fix_areas.yaml'
+    areas.write_text('# never narrow a frozen area\nold: [code.py]\n'); b.save('areas'); b.g('push', '-q', 'origin', 'main')
+    b.g('switch', '-q', 'feat/x'); b.g('merge', '-q', '--no-edit', 'main'); (b.work / 'new.py').write_text('n\n'); b.save('a new file')
+    b.reviewed(); was = b.g('rev-parse', 'HEAD'); base = areas.read_text()
+    ask = lambda: b.agents('ship-review', 'feat/x')
+    def edit(text, **files):
+        b.g('reset', '-q', '--hard', was); areas.write_text(text)
+        for name, body in files.items(): (b.work / f'{name}.py').write_text(body)
+        b.save('edit'); return ask()
+    r = edit(base + 'extra: [new.py]\n'); assert r.returncode == 0, r.stdout + r.stderr
+    for why, args in (('code too', dict(text=base + 'extra: [new.py]\n', code='a = 9\n')), ('older file', dict(text=base + 'extra: [other.py]\n')),
+                      ('redefined', dict(text=base + 'old: [new.py]\n')), ('comment dropped', dict(text='old: [code.py]\nextra: [new.py]\n')),
+                      ('narrowed', dict(text='# never narrow a frozen area\nold: []\nextra: [new.py]\n'))):
+        r = edit(**args); assert r.returncode != 0 and 'no fresh review' in r.stdout + r.stderr, (why, r.stdout + r.stderr)
+
 
 def test_merging_main_alone_does_not_void_the_review(b):
     b.reviewed()

@@ -214,7 +214,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] **art-director** R17 -> full frame of documentary imagery, varied layouts and motion, no bare background (frame_fill)
 
 ## 10. Package (gate 11, channel/PACKAGING.md)
-- [ ] Thumbnail A (`thumbnail/make_thumbnail.py`, layout 6) and B (`thumbnail/make_thumbnail_b.py`, drawn caricature, never a photo, R6); 1280x720 under 2 MB; checked at phone size; no fake lettering
+- [ ] Thumbnails A and B in the film's own realistic look (`channel/PACKAGING.md` section 2); never a photo of a person; 1280x720 under 2 MB; checked at phone size; no fake lettering
 - [ ] Title A and B in metadata.json and UPLOAD.md (title.py 85+); every number in them in script.md Sources
 - [ ] Description: first two lines carry the three searches; chapters, Sources, education-only and synthetic-voice lines
 - [ ] Tags 8-15 under 500 characters; exactly 3 hashtags on the description's last line (person, company or event, subject)

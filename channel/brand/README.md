@@ -10,7 +10,7 @@ Ready-to-upload files in `kit/`:
 | logo-transparent.png, logo-on-white.png, logo-on-black.png | Label logo for end cards, intros, socials | any |
 | thumb-sample-*.png | Sample thumbnails (sample words only) | 1280 x 720 |
 
-Make a thumbnail (layout 6, highlighter bar):
+Make a thumbnail in the old look (layout 6, highlighter bar; videos since 30 Dec 2026 use `channel/PACKAGING.md` section 2):
 
     python channel/brand/brand.py thumb "LEAD LINE" "KEY WORDS" FACE out.png
 

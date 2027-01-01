@@ -15,3 +15,10 @@ feeds:
     url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=1"
     timestamp_path: data.0.record_date
     max_age_hours: 240
+  - id: share_page
+    source: our download-page Worker (integrations/share-page.md)
+    kind: http
+    what: the private download page per video is up and configured (skipped where SHARE_PAGE_URL is not set)
+    url: $SHARE_PAGE_URL/health
+    headers: {User-Agent: "capital-unwrapped-share/1.0"}
+    max_age_hours: 100000

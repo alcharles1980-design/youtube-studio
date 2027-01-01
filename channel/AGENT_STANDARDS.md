@@ -15,6 +15,7 @@ template and the agent files it touches.
 - Benchmark: `channel/BENCHMARK.md` (pilot v6 for numbers; SpaceX v6 for story, quotes, and, ours, pictures and screen text). Meet or beat: 85+ script score with facts PASS on the final draft; 15+
   visible picture changes a minute, 25+ in the opening; 0 holds into a chapter; -16 LUFS; 0 number misreads; 0 known-wrong
   wordings; Albert's notes on the first cut: aim for none.
+- The style to copy since 31 Dec 2026 (Albert): SpaceX v7. What it did at your stage: `channel/STYLE_V7_CHECKLISTS.md` (measured facts, not checks).
 - How to match it first time: `channel/FIRST_CUT.md`; every past mistake: `channel/PILOT_LESSONS.md`.
 - R27 -> tell it through the person; SpaceX v6 is the model (contract_check)
 
