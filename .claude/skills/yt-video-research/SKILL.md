@@ -1,6 +1,6 @@
 ---
 name: yt-video-research
-description: The research gate before any new Capital Unwrapped YouTube video: pick the topic from YouTube search activity and proven demand, study the titles, thumbnails and structure of the highest-viewed videos on it, then write our own version with our angle. Use for "research the next video", "is this a good topic", "what should we make next", or "best title or thumbnail for X".
+description: "The research gate before any new Capital Unwrapped YouTube video: pick the topic from YouTube search activity and proven demand, study the titles, thumbnails and structure of the highest-viewed videos on it, then write our own version with our angle. Use for \"research the next video\", \"is this a good topic\", \"what should we make next\", or \"best title or thumbnail for X\"."
 version: 1.3
 last_verified: 2026-12-14
 ---

@@ -231,3 +231,6 @@
 
 ## Albert, 31 Dec 2026 22:04 ET: lessons filed as we go along
 - Albert (source: chat): "Are we filing our learnings and updating our checklist rules and standards as we go along, so we stop making the same mistakes again and again, etc., and save time also? We need to do this as we go along." What we do (ours, to carry out his words): a lesson is filed and locked in the same working session as the failure, not at the weekly pass: a check or test where one can hold it, else one checklist line and a pointer on the card that needs it. PILOT_LESSONS 233 to 236; the searchable store and the save step after a failed review are built on branch ops/kb-live (his words of 22:12 ET are recorded there).
+
+## Albert, 1 Jan 2027 01:53 ET: outside skills as a reference
+- Albert (source: chat), on github.com/vercel-labs/skills: "Add this to our repo as a skills reference and go ahead and review and take what will help us give me a report on your findings". Done: `docs/SKILLS_REFERENCE.md` (read as text, nothing installed). Ours: the header test, the fingerprints, the additions to skill-authoring. To try before any rule: the motion ideas, a map, shorter cards.
