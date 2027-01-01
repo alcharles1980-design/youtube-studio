@@ -64,6 +64,13 @@
      "tone": "a real question",
      "pace": 0.97,
      "pause_after_s": 0.6
+    },
+    {
+     "s": 1,
+     "text": "By the end, you'll know both, and what could send AI builders back to light.",
+     "tone": "a promise, steady",
+     "pace": 0.97,
+     "pause_after_s": 0.6
     }
    ]
   }

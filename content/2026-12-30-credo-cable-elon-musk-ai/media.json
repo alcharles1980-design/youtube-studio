@@ -87,6 +87,31 @@
       "what": "opening test v3, hook only, 33.4 s (phone-720p), filmed on Hugging Face; not sent",
       "sha256": "bc43b618e99251c14e616643361ef214b4894a625b82ccbb5ec964319ef1f2b1",
       "size": 2364926
+    },
+    "voice/v4/final/hook.wav": {
+      "what": "hook narration v4 (current: takes 001_02r2 + 003_01r3; draft 15 sentence)",
+      "sha256": "b47babe995168446660ae8367c87368f0b398b5eb83e07d71cdbb2b66cb7b0ad",
+      "size": 3667278
+    },
+    "voice/v4/final/hook_mix.wav": {
+      "what": "hook narration v4 (current: takes 001_02r2 + 003_01r3; draft 15 sentence)",
+      "sha256": "b47babe995168446660ae8367c87368f0b398b5eb83e07d71cdbb2b66cb7b0ad",
+      "size": 3667278
+    },
+    "voice/v4/final/hook_sentences.json": {
+      "what": "hook narration v4 (current: takes 001_02r2 + 003_01r3; draft 15 sentence)",
+      "sha256": "ca93bf65c351ba3461867dd7b5f8bf5489e49b6de80c123d1e2a58d558196cff",
+      "size": 4250
+    },
+    "voice/v4/final/hook_durs.json": {
+      "what": "hook narration v4 (current: takes 001_02r2 + 003_01r3; draft 15 sentence)",
+      "sha256": "52f8e7d1f58b913a49c532f7c545771af3c42be2dd8cfcb5dfeadc6503b5208f",
+      "size": 697
+    },
+    "voice/v4/takes/hook_takes.tar": {
+      "what": "hook takes v4: kept and new takes, rows, word times, analysis (pick: voice/hook_takes.json)",
+      "sha256": "14d3341cb58c9a334cdd8ae468723086a34bd44a741cfc7b7cbcd7c716b7e8b5",
+      "size": 57712640
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
