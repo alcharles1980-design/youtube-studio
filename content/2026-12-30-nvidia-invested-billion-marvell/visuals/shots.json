@@ -285,7 +285,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "three empty chairs at a table"
+  "setting": "family table with circuit board"
  },
  "mv_p08_01": {
   "framing": "close",
@@ -301,7 +301,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "desk telephone and directory"
+  "setting": "telephone handset off its cradle"
  },
  "mv_p08_03": {
   "framing": "medium",
@@ -781,7 +781,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "instrument cluster on a workbench"
+  "setting": "car wiring harness and side mirror"
  },
  "mv_p21_05": {
   "framing": "wide",
@@ -885,7 +885,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "tray of finished processors"
+  "setting": "silicon wafer in a stand"
  },
  "mv_p23_04": {
   "framing": "close",
@@ -1205,7 +1205,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "four chips in a row"
+  "setting": "four server cabinets in a row"
  },
  "mv_p29_01": {
   "framing": "close",
@@ -1605,7 +1605,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "two interlinked rings"
+  "setting": "balance scale with coins in both pans"
  },
  "mv_p33_09": {
   "framing": "close",
@@ -2013,7 +2013,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "blank desk calendar"
+  "setting": "open blank diary with ribbon"
  },
  "mv_p42_04": {
   "framing": "wide",

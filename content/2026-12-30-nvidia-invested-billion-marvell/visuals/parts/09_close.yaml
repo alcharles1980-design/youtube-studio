@@ -57,8 +57,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p w
-    set: "blank desk calendar"
-    s: "a desk calendar with completely blank white pages on a wooden desk beside a red pencil, warm morning light."
+    set: "open blank diary with ribbon"
+    s: "an open diary with completely blank cream pages and a red ribbon bookmark lying on a wooden desk beside a capped pen, warm lamp light, nothing written or printed."
     rows: [c245]
   - f: They'll show
     id: mv_p42_04

@@ -446,8 +446,8 @@ scenes:
     k: quote
     at: R
     sh: c i g p w
-    set: "two interlinked rings"
-    s: "two large polished brass rings linked through each other resting on a dark slate table, one warm light from the side."
+    set: "balance scale with coins in both pans"
+    s: "a brass two-pan balance scale, perfectly level, with a small stack of plain gold coins in each pan, on a dark wooden table, warm side light."
     rows: [c51]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
   - f: '"They put'

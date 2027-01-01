@@ -227,10 +227,11 @@ images:
     setting: three mugs and a pencil circuit
   mv_p07_04:
     p: 7
-    note: three empty wooden kitchen chairs drawn up side by side to a wooden kitchen table covered in green circuit boards, 1990s kitchen at night, warm lamp light, seen from behind the chairs..
+    note: a round wooden kitchen table in a small 1990s family kitchen at night, one large green circuit board, a teapot and a soldering iron lying on it under a hanging lamp, warm light, seen from above
+      at an angle..
     w: 1920
     h: 1088
-    setting: three empty chairs at a table
+    setting: family table with circuit board
   mv_p08_01:
     p: 8
     note: one small black microchip on a wooden table beside a tiny lit Christmas tree, warm bokeh.
@@ -239,10 +240,10 @@ images:
     setting: chip beside a small tree
   mv_p08_02:
     p: 8
-    note: a cream coloured 1990s desk telephone with a coiled cord beside a very thick closed phone directory on a wooden desk, afternoon light through blinds..
+    note: one old beige telephone handset lying on a wooden desk beside its coiled cord, extreme close up, no dial and no buttons visible, soft morning window light..
     w: 1920
     h: 1088
-    setting: desk telephone and directory
+    setting: telephone handset off its cradle
   mv_p08_03:
     p: 8
     note: several opened 1990s hard disk drives with shiny platters and arms laid out on a bench.
@@ -606,10 +607,10 @@ images:
     setting: gold coins filling a glass vase
   mv_p21_04:
     p: 21
-    note: a car dashboard instrument cluster removed from the car, lying on a clean white workbench beside one small green circuit board with a black chip and a screwdriver, seen from above, cool light..
+    note: a bundled car wiring harness with white plastic connectors laid out on a white workbench beside one detached car side mirror, seen from above, cool daylight, no lettering anywhere..
     w: 1920
     h: 1088
-    setting: instrument cluster on a workbench
+    setting: car wiring harness and side mirror
   mv_p21_05:
     p: 21
     note: tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind.
@@ -688,10 +689,10 @@ images:
     setting: three cloud campuses
   mv_p23_30:
     p: 23
-    note: close view of a black tray holding neat rows of identical large square processors with shining metal lids, cool factory light..
+    note: one round silicon wafer held upright in a clear stand in a clean room, its surface a shimmering grid of tiny squares reflecting blue and violet light, no lettering anywhere..
     w: 1920
     h: 1088
-    setting: tray of finished processors
+    setting: silicon wafer in a stand
   mv_p23_04:
     p: 23
     note: a large graphics processor card with a green lit fan on a dark bench, the right half dark.
@@ -937,10 +938,10 @@ images:
     setting: four data halls from above at twilight
   mv_p28_30:
     p: 28
-    note: exactly four identical square computer processors in a straight evenly spaced row on a warm wooden workbench, soft side light..
+    note: exactly four tall black server cabinets with mesh doors standing well apart in a straight row on a pale wooden floor in a bright empty hall, small green lights, no lettering anywhere..
     w: 1920
     h: 1088
-    setting: four chips in a row
+    setting: four server cabinets in a row
   mv_p29_01:
     p: 29
     note: a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close.
@@ -1244,10 +1245,10 @@ images:
     setting: big fish and small fish sculpture
   mv_p33_08:
     p: 33
-    note: two large polished brass rings linked through each other resting on a dark slate table, one warm light from the side..
+    note: a brass two-pan balance scale, perfectly level, with a small stack of plain gold coins in each pan, on a dark wooden table, warm side light..
     w: 1920
     h: 1088
-    setting: two interlinked rings
+    setting: balance scale with coins in both pans
   mv_p33_09:
     p: 33
     note: two glass jars each receiving a coin, cool light, the right half soft.
@@ -1556,10 +1557,10 @@ images:
     setting: empty speaker podium
   mv_p42_31:
     p: 42
-    note: a desk calendar with completely blank white pages on a wooden desk beside a red pencil, warm morning light..
+    note: an open diary with completely blank cream pages and a red ribbon bookmark lying on a wooden desk beside a capped pen, warm lamp light, nothing written or printed..
     w: 1920
     h: 1088
-    setting: blank desk calendar
+    setting: open blank diary with ribbon
   mv_p42_04:
     p: 42
     note: a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light.

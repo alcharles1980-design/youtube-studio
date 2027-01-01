@@ -44,8 +44,8 @@ scenes:
     k: name
     at: TR
     sh: w i g p w
-    set: "three empty chairs at a table"
-    s: "three empty wooden kitchen chairs drawn up side by side to a wooden kitchen table covered in green circuit boards, 1990s kitchen at night, warm lamp light, seen from behind the chairs."
+    set: "family table with circuit board"
+    s: "a round wooden kitchen table in a small 1990s family kitchen at night, one large green circuit board, a teapot and a soldering iron lying on it under a hanging lamp, warm light, seen from above at an angle."
     rows: [c93]
 - p: 8
   id: c1c
@@ -67,8 +67,8 @@ scenes:
     k: label
     at: TR
     sh: c i g p w
-    set: "desk telephone and directory"
-    s: "a cream coloured 1990s desk telephone with a coiled cord beside a very thick closed phone directory on a wooden desk, afternoon light through blinds."
+    set: "telephone handset off its cradle"
+    s: "one old beige telephone handset lying on a wooden desk beside its coiled cord, extreme close up, no dial and no buttons visible, soft morning window light."
     rows: [c98]
   - f: and got the
     'on': disk drive maker

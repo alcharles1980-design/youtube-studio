@@ -149,3 +149,10 @@ jobs:
   est_usd: 0.21
   actual_usd: 0.2563
   note: 34 pictures, job 6b37fca096fdc27e8a66ea86, COMPLETED
+- id: nvidiainvest-image-20270101T194534-6f1420
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.1
+  actual_usd: 0.0896
+  note: 7 pictures, job 6b38027e8ed4b5948fa43fb1, COMPLETED

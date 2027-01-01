@@ -121,8 +121,8 @@ scenes:
     k: label
     at: TR
     sh: c i g p c
-    set: "tray of finished processors"
-    s: "close view of a black tray holding neat rows of identical large square processors with shining metal lids, cool factory light."
+    set: "silicon wafer in a stand"
+    s: "one round silicon wafer held upright in a clear stand in a clean room, its surface a shimmering grid of tiny squares reflecting blue and violet light, no lettering anywhere."
     rows: [c27]
 - p: 23
   id: c4cb

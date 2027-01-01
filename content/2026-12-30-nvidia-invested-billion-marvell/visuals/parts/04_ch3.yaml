@@ -355,8 +355,8 @@ scenes:
     k: figure
     at: BL
     sh: c i a p c
-    set: "instrument cluster on a workbench"
-    s: "a car dashboard instrument cluster removed from the car, lying on a clean white workbench beside one small green circuit board with a black chip and a screwdriver, seen from above, cool light."
+    set: "car wiring harness and side mirror"
+    s: "a bundled car wiring harness with white plastic connectors laid out on a white workbench beside one detached car side mirror, seen from above, cool daylight, no lettering anywhere."
     rows: [c165, c152]
 - p: 21
   id: c3j

@@ -121,8 +121,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: "four chips in a row"
-    s: "exactly four identical square computer processors in a straight evenly spaced row on a warm wooden workbench, soft side light."
+    set: "four server cabinets in a row"
+    s: "exactly four tall black server cabinets with mesh doors standing well apart in a straight row on a pale wooden floor in a bright empty hall, small green lights, no lettering anywhere."
     rows: [c80]
 - p: 29
   id: c5d
