@@ -21,31 +21,35 @@ images:
     w: 1920
     h: 1088
     setting: laptop on a kitchen table
-  an_p00_14:
+  an_p00_16:
     p: 0
-    note: long rows of large industrial cooling fans on the flat roof of a data centre at a golden sunset, seen from above at an angle.
+    note: a technician seen from behind standing beside a rolling cart in a narrow aisle between tall server racks with blue lights, on the cart one large monitor facing the camera exactly, its screen completely
+      blank flat dark navy, the monitor large in the frame.
     w: 1920
     h: 1088
-    setting: rooftop cooling fans at sunset
+    setting: technician with a monitor cart in a server aisle
+    people: true
   dr_p00_quarter:
     p: 0
     note: three drawn calendar pages side by side, one for each month of the quarter, plain day squares.
     w: 1920
     h: 1088
     setting: drawn month pages
-  an_p00_15:
+  an_p00_17:
     p: 0
-    note: an open brown leather wallet, completely empty, lying flat on a dark wooden table under one warm lamp, seen from above.
+    note: a finance office desk at night with one large monitor in the left half of the frame facing the camera exactly, its screen completely blank flat dark navy, a calculator and loose blank papers,
+      a warm desk lamp, a dark city window behind.
     w: 1920
     h: 1088
-    setting: empty wallet on a dark table
-  an_p02_04:
+    setting: finance desk at night with a monitor
+  an_p02_19:
     p: 1
-    note: extreme close view at exactly slot height of a thick stack of old green paper money going into a horizontal brass slot, seen perfectly edge on so that only hundreds of thin layered paper edges
-      in soft green and cream are visible, the top note plain with fine ornamental rosettes and no lettering, deep bottle green painted door, warm golden light.
+    note: a hand holding a large smartphone upright in the middle of the frame, facing the camera exactly, the screen completely blank flat dark navy glass, held above a small blank card payment terminal
+      on a cool grey cafe counter, soft blurred cafe behind.
     w: 1920
     h: 1088
-    setting: money into a brass letter slot
+    setting: phone paying at a cafe counter
+    people: true
   an_p02_11:
     p: 1
     note: a person in a plain sweater seen from behind sitting on a sofa using a laptop with a blank glowing screen in a cosy living room in the evening.
@@ -73,18 +77,22 @@ images:
     h: 1088
     setting: stock exchange floor
     people: true
-  an_p02_16:
+  an_p02_20:
     p: 2
-    note: very close view of a large polished completely smooth plain brass hand bell with a wooden handle standing on a dark wooden ledge, plain deep blue wall behind, warm side light, no engraving.
+    note: a stock exchange ceremony hall with one giant wide blank flat dark navy screen filling the upper wall facing the camera exactly, below it a small podium with a plain brass bell, people seen from
+      behind clapping.
     w: 1920
     h: 1088
-    setting: plain brass bell on a blue wall
-  an_p02_17:
+    setting: listing hall with a giant screen and a bell
+    people: true
+  an_p02_21:
     p: 2
-    note: a closed tall double door of dark walnut wood with brass handles, a line of warm light under it, a quiet panelled corridor with soft neutral lamp light.
+    note: a private meeting room with a long walnut table, a few investors in suits seen from behind, at the far end one very large blank flat dark navy wall screen facing the camera exactly, warm lamp
+      light.
     w: 1920
     h: 1088
-    setting: closed walnut double door
+    setting: private investor meeting room with a wall screen
+    people: true
   an_p02_18:
     p: 2
     note: a huge round steel bank vault door standing open, cool light from inside, polished stone floor.
@@ -109,12 +117,13 @@ images:
     w: 1920
     h: 1088
     setting: fountain pen on a certificate
-  an_p03_12:
+  an_p03_13:
     p: 3
-    note: a plump full dark green velvet drawstring bag tied with a gold cord sitting on a dark walnut desk, one warm lamp, plain dark wall behind.
+    note: very close view of a wide completely blank smooth brass name plate standing on a polished dark desk, exactly facing the camera in the middle of the frame, an empty leather office chair and a window
+      softly blurred behind.
     w: 1920
     h: 1088
-    setting: full velvet money bag on a desk
+    setting: desk with a blank name plate
   an_p04_11:
     p: 4
     note: aerial drone view of a vast data centre campus under construction at golden dusk, long flat white halls, tall cranes, dirt roads, hills behind.

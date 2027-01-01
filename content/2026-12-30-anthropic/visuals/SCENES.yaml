@@ -46,7 +46,7 @@ scenes:
     graphic:
       design: number
       id: c48
-      label: of sales, July to September 2026
+      label: of sales of Claude, July to September 2026
       places: 0
     shot:
       framing: wide
@@ -70,7 +70,7 @@ scenes:
     - c50
     credit: ILLUSTRATION
     graphic:
-      title: HOW CUSTOMERS PAID
+      title: HOW CLAUDE CUSTOMERS PAID
       list:
       - n: ''
         'on': subscriptions
@@ -94,13 +94,13 @@ scenes:
   t0: 8.91
   dur: 6.31
   pictures:
-  - file: visuals/backgrounds/an_p00_14.jpg
+  - file: visuals/backgrounds/an_p00_16.jpg
     from_words: But running the business
     words: But running the business day to day
     seconds: 2.59
     text:
       type: key phrase
-      words: Running the business, day to day
+      words: Running Claude, day to day
       arrives_on: running the business
       place: bottom left
       at_about_s: 9.21
@@ -108,10 +108,10 @@ scenes:
     credit: ILLUSTRATION
     shot:
       framing: wide
-      place: outside
-      angle: aerial
-      kind: chart
-      tone: warm
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
   - file: visuals/backgrounds/dr_p00_quarter.jpg
     from_words: cost about
     words: cost about 17.5 billion,
@@ -147,7 +147,7 @@ scenes:
       angle: ground
       kind: chart
       tone: warm
-  - file: visuals/backgrounds/an_p00_15.jpg
+  - file: visuals/backgrounds/an_p00_17.jpg
     from_words: so it still made
     words: so it still made a loss.
     seconds: 2.22
@@ -155,7 +155,7 @@ scenes:
       type: figure
       words: 'Day-to-day loss: $567 million'
       arrives_on: a loss
-      place: top right
+      place: bottom left
       at_about_s: 14.64
       small: Before the re-valuing of notes
       number_style: C
@@ -164,9 +164,9 @@ scenes:
     - c66
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
-      angle: aerial
+      angle: ground
       kind: photo
       tone: warm
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
@@ -177,7 +177,7 @@ scenes:
   t0: 15.22
   dur: 4.07
   pictures:
-  - file: visuals/backgrounds/an_p02_04.jpg
+  - file: visuals/backgrounds/an_p02_19.jpg
     from_words: So when money goes
     words: So when money goes into Anthropic, who ends up with it?
     seconds: 4.07
@@ -282,7 +282,7 @@ scenes:
       tone: warm
 - paragraph: 2
   scene: h03
-  headline: The listing
+  headline: Anthropic's listing
   spoken: Investors put in even more than customers did. In November 2026, Anthropic sold about 1.1 billion shares. With a
   t0: 27.45
   dur: 7.03
@@ -305,7 +305,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/an_p02_16.jpg
+  - file: visuals/backgrounds/an_p02_20.jpg
     from_words: sold about 1.1
     words: sold about 1.1 billion shares. With a
     seconds: 2.59
@@ -313,7 +313,7 @@ scenes:
       type: figure
       words: About 1.1 billion shares x $83
       arrives_on: 1.1 billion
-      place: top right
+      place: bottom left
       at_about_s: 32.7
       small: 'November 2026. $83: the listing price'
       number_style: T
@@ -323,20 +323,20 @@ scenes:
     - c107
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: wide
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
 - paragraph: 2
   scene: h03b
-  headline: What was raised
+  headline: What Anthropic raised
   spoken: private sale and the founders' shares, that raised almost 120 billion.
   t0: 34.48
   dur: 4.07
   pictures:
-  - file: visuals/backgrounds/an_p02_17.jpg
+  - file: visuals/backgrounds/an_p02_21.jpg
     from_words: private sale
     words: private sale and the founders' shares,
     seconds: 2.22
@@ -439,7 +439,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/an_p03_12.jpg
+  - file: visuals/backgrounds/an_p03_13.jpg
     from_words: for 280 million
     words: for 280 million dollars.
     seconds: 1.5
@@ -455,11 +455,11 @@ scenes:
     - c184
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   source_line: 'Facts: Anthropic 424B4, 18 Nov 2026. $280m: our sum.'
 - paragraph: 4
   scene: h05
@@ -474,7 +474,7 @@ scenes:
     seconds: 4.44
     text:
       type: key phrase
-      words: A promise to spend far more
+      words: Anthropic's promise to spend far more
       arrives_on: promised
       place: bottom left
       at_about_s: 45.76

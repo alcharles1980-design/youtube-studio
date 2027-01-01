@@ -35,7 +35,7 @@ scenes:
     g:
       design: number
       id: c48
-      label: of sales, July to September 2026
+      label: of sales of Claude, July to September 2026
       places: 0
   - id: an_p00_13
     f: in subscriptions
@@ -50,7 +50,7 @@ scenes:
     - c49
     - c50
     g:
-      title: HOW CUSTOMERS PAID
+      title: HOW CLAUDE CUSTOMERS PAID
       list:
       - n: ''
         'on': subscriptions
@@ -65,15 +65,16 @@ scenes:
   headline: Sales, not profit
   src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
   pics:
-  - id: an_p00_14
+  - id: an_p00_16
     f: But running the business
     'on': running the business
-    t: Running the business, day to day
+    t: "Running Claude, day to day"
     k: key phrase
     at: BL
-    sh: w o a c w
-    set: rooftop cooling fans at sunset
-    s: long rows of large industrial cooling fans on the flat roof of a data centre at a golden sunset, seen from above at an angle
+    sh: w i g p c
+    set: technician with a monitor cart in a server aisle
+    s: a technician seen from behind standing beside a rolling cart in a narrow aisle between tall server racks with blue lights, on the cart one large monitor facing the camera exactly, its screen completely blank flat dark navy, the monitor large in the frame
+    people: true
   - id: dr_p00_quarter
     f: cost about
     'on': cost about
@@ -100,15 +101,15 @@ scenes:
         places: 1
         about: true
         'on': 17.5 billion
-  - id: an_p00_15
+  - id: an_p00_17
     f: so it still made
     'on': a loss
     t: 'Day-to-day loss: $567 million'
     k: figure
-    at: TR
-    sh: c i a p w
-    set: empty wallet on a dark table
-    s: an open brown leather wallet, completely empty, lying flat on a dark wooden table under one warm lamp, seen from above
+    at: BL
+    sh: m i g p w
+    set: finance desk at night with a monitor
+    s: a finance office desk at night with one large monitor in the left half of the frame facing the camera exactly, its screen completely blank flat dark navy, a calculator and loose blank papers, a warm desk lamp, a dark city window behind
     rows:
     - c66
     small: Before the re-valuing of notes
@@ -116,16 +117,16 @@ scenes:
   id: h01
   headline: Who ends up with the money?
   pics:
-  - id: an_p02_04
+  - id: an_p02_19
     f: So when money goes
     t: Money goes into Anthropic
     k: key phrase
     at: TL
     sh: c i g p c
-    set: money into a brass letter slot
-    s: extreme close view at exactly slot height of a thick stack of old green paper money going into a horizontal brass slot, seen perfectly edge on so that only hundreds of thin layered paper edges in soft green and cream are visible, the top note plain
-      with fine ornamental rosettes and no lettering, deep bottle green painted door, warm golden light
+    set: phone paying at a cafe counter
+    s: a hand holding a large smartphone upright in the middle of the frame, facing the camera exactly, the screen completely blank flat dark navy glass, held above a small blank card payment terminal on a cool grey cafe counter, soft blurred cafe behind
     'on': into Anthropic
+    people: true
 - p: 1
   id: h02
   headline: By the end, you'll know
@@ -185,7 +186,7 @@ scenes:
         text: Who could be left with the bill
 - p: 2
   id: h03
-  headline: The listing
+  headline: Anthropic's listing
   src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
   pics:
   - id: an_p02_14
@@ -198,36 +199,38 @@ scenes:
     set: stock exchange floor
     s: a wide view from a balcony of a stock exchange trading floor on a busy morning, many traders seen from above and behind, banks of screens showing only plain glowing coloured blocks, no writing
     people: true
-  - id: an_p02_16
+  - id: an_p02_20
     f: sold about 1.1
     'on': 1.1 billion
     t: About 1.1 billion shares x $83
     k: figure
-    at: TR
-    sh: c i g p w
-    set: plain brass bell on a blue wall
-    s: very close view of a large polished completely smooth plain brass hand bell with a wooden handle standing on a dark wooden ledge, plain deep blue wall behind, warm side light, no engraving
+    at: BL
+    sh: w i g p c
+    set: listing hall with a giant screen and a bell
+    s: a stock exchange ceremony hall with one giant wide blank flat dark navy screen filling the upper wall facing the camera exactly, below it a small podium with a plain brass bell, people seen from behind clapping
     rows:
     - c110
     - c107
     small: 'November 2026. $83: the listing price'
+    people: true
 - p: 2
   id: h03b
-  headline: What was raised
+  headline: What Anthropic raised
   src: 'Facts: 424B4 and 8-K, Nov 2026.'
   pics:
-  - id: an_p02_17
+  - id: an_p02_21
     f: private sale
     'on': private sale
     t: Private sale $26bn; founders' shares about $2bn
     k: sum
     at: LB
     sh: m i g p w
-    set: closed walnut double door
-    s: a closed tall double door of dark walnut wood with brass handles, a line of warm light under it, a quiet panelled corridor with soft neutral lamp light
+    set: private investor meeting room with a wall screen
+    s: a private meeting room with a long walnut table, a few investors in suits seen from behind, at the far end one very large blank flat dark navy wall screen facing the camera exactly, warm lamp light
     rows:
     - c115
     - c182
+    people: true
   - id: an_p02_18
     f: that raised almost
     'on': 120 billion
@@ -281,15 +284,15 @@ scenes:
     s: very close view from above of a black and gold fountain pen lying across a blank cream paper with an ornate green engraved border and no writing at all, on a dark wooden desk
     rows:
     - c112
-  - id: an_p03_12
+  - id: an_p03_13
     f: for 280 million
     'on': 280 million
     t: About $280m, before fee and tax
     k: figure
     at: TR
-    sh: m i g p c
-    set: full velvet money bag on a desk
-    s: a plump full dark green velvet drawstring bag tied with a gold cord sitting on a dark walnut desk, one warm lamp, plain dark wall behind
+    sh: c i g p w
+    set: desk with a blank name plate
+    s: very close view of a wide completely blank smooth brass name plate standing on a polished dark desk, exactly facing the camera in the middle of the frame, an empty leather office chair and a window softly blurred behind
     rows:
     - c184
 - p: 4
@@ -300,7 +303,7 @@ scenes:
   - id: an_p04_11
     f: But Anthropic has
     'on': promised
-    t: A promise to spend far more
+    t: "Anthropic's promise to spend far more"
     k: key phrase
     at: BL
     sh: w o a p w

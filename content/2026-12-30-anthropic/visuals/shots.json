@@ -23,13 +23,13 @@
   "tone": "warm",
   "setting": "laptop on a kitchen table"
  },
- "an_p00_14": {
+ "an_p00_16": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "rooftop cooling fans at sunset"
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "technician with a monitor cart in a server aisle"
  },
  "dr_p00_quarter": {
   "framing": "medium",
@@ -39,21 +39,21 @@
   "tone": "warm",
   "setting": "drawn month pages"
  },
- "an_p00_15": {
-  "framing": "close",
+ "an_p00_17": {
+  "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "empty wallet on a dark table"
+  "setting": "finance desk at night with a monitor"
  },
- "an_p02_04": {
+ "an_p02_19": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "money into a brass letter slot"
+  "setting": "phone paying at a cafe counter"
  },
  "an_p02_11": {
   "framing": "medium",
@@ -87,21 +87,21 @@
   "tone": "cool",
   "setting": "stock exchange floor"
  },
- "an_p02_16": {
-  "framing": "close",
+ "an_p02_20": {
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "plain brass bell on a blue wall"
+  "tone": "cool",
+  "setting": "listing hall with a giant screen and a bell"
  },
- "an_p02_17": {
+ "an_p02_21": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "closed walnut double door"
+  "setting": "private investor meeting room with a wall screen"
  },
  "an_p02_18": {
   "framing": "wide",
@@ -127,13 +127,13 @@
   "tone": "warm",
   "setting": "fountain pen on a certificate"
  },
- "an_p03_12": {
-  "framing": "medium",
+ "an_p03_13": {
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "full velvet money bag on a desk"
+  "tone": "warm",
+  "setting": "desk with a blank name plate"
  },
  "an_p04_11": {
   "framing": "wide",

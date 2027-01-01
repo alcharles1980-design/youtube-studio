@@ -9,9 +9,16 @@ ops:
 # the first picture: the words are on the phone itself, set by the page in our own type; no card over it
 screens:
   an_p00_11: [{kind: claude, box: [769, 124, 414, 862], r: 52, t: CLAUDE, s: MADE BY ANTHROPIC}]
+  an_p00_16: [{kind: word, box: [456, 180, 958, 556], bg: transparent, t: CLAUDE, size: 190}]
+  an_p00_17: [{kind: word, box: [392, 140, 1144, 596], bg: transparent, t: ANTHROPIC, size: 190}]
+  an_p02_19: [{kind: claude, box: [871, 118, 355, 780], r: 42, t: CLAUDE, s: SUBSCRIPTION}]
+  an_p02_14: [{kind: word, box: [560, 110, 1000, 200], r: 10, bg: '#0b1330', t: ANTHROPIC, size: 150}]
+  an_p02_20: [{kind: word, box: [100, 50, 1714, 650], bg: transparent, t: ANTHROPIC, size: 260}]
+  an_p02_21: [{kind: word, box: [430, 44, 1060, 440], bg: transparent, t: ANTHROPIC, size: 190}]
+  an_p03_11: [{kind: word, box: [180, 560, 760, 150], bg: transparent, t: ANTHROPIC, size: 110, col: '#14532d'}]
+  an_p03_13: [{kind: word, box: [282, 304, 1370, 636], bg: transparent, t: DARIO AMODEI, size: 190, col: '#241a06'}]
 no_tag: [h00.0]
-layout:
-  an_p02_16: {z: 1.85, fx: 4, fy: 70}      # one bell of the two in the made picture
+layout: {}
 hold_tag: []
 # a number card comes with its picture, so it is read for the picture's whole 2.5 s (P27)
 with_picture: [h00b.2, h06.2, h03.1, h03b.0, h04.1, h04.2]
