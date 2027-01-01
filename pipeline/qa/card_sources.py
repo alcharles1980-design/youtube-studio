@@ -17,6 +17,9 @@ contract_check NUMBERS reads digits in ids as numbers drawn on screen.
 ROW CHOICE (PILOT_LESSONS 111; r35: $7.6B matched Q3 AI sales 7,560 by equal value instead of Starlink's 2024 7,599): of the rows a figure matches, the ones the card owns are preferred: a row whose
 `used_in` names the chart or panel ('chart starlink_sales', 'panel x'), or whose id is in the card's own comment (a chart function's def-line comment, '# c68: ...'; a panel's add(...) line comment).
 Only when none of those fits does it fall back to matching by value, and it prints WARN CARD-SOURCES (value-only match) naming the row it used.
+NOUN (PILOT_LESSONS 235, 31 Dec 2026; "Partly bought: Cavium, $487.1m" was Cavium's SALES and read as its price): a dollar figure in one line with a buying word, or set straight after or
+before a name ("Cavium, $487.1m"), whose every row measures sales, profit, a loss or a gain, while nothing drawn with it says which: FAIL. Cure: put the row's own noun on the label. A headline does not count
+(that screen's headline said "Sales up"). Not judged: costs, debts, orders and values, where the noun left out does not turn into a price; other wordings; spec.py overlays.
 Exit 1 on any FAIL. Limits: a figure with no owned row is matched by value, so a coincidence can give a card a row it does not use (then the check passes on any of the candidates, with the WARN);
 a source named in a src overlay that is not drawn on the card's own frames is still counted."""
 import ast, pathlib, re, runpy, sys
@@ -131,6 +134,25 @@ def rows_for(fig, rows):
         if ok: hit.append(r)
     return hit
 
+MEASURES = {'sales': r'sales|revenues?|takings', 'profit or loss': r'profits?|loss(?:es)?|lost|earnings|income', 'gain': r'gains?|gained'}
+DRAWN_AS = {'sales': MEASURES['sales'] + r'|sold|sells?|earn(?:s|ed)|brings? in|brought in', 'profit or loss': MEASURES['profit or loss'] + r'|los(?:es|ing)|operations', 'gain': MEASURES['gain'] + r'|profits?'}
+BUYING = re.compile(r'\b(bought|buys?|buying|paid|pays|price[ds]?|acquir\w+|takeovers?|purchase[ds]?)\b', re.I)
+NAMED = re.compile(r"(?:^|[\s:(])(?!(?:%s)[a-z]*\b)[A-Z][\w'’&.-]+[,:]\s*(?:about |over |up to )?\$\d|\$[\d.,]+\s?(?:bn|m|billion|million|B|M)?\s*[,:]\s*[A-Z][a-z]" % MONTHS.strip('()').title())
+
+def lost_noun(text, drawn, rows):
+    """-> message or None. text: one line on screen; drawn: everything drawn on that picture or card; rows: the claims rows it may use."""
+    if '$' not in text or not (BUYING.search(text) or NAMED.search(text)): return None
+    for fig in figures(text):
+        if '$' not in fig[0]: continue
+        cand = rows_for(fig, rows); kinds = []
+        for r in cand:
+            words = f"{r.get('fact') or ''} {r.get('quote') or ''}"
+            kinds.append([k for k, rx in MEASURES.items() if re.search(rf'\b(?:{rx})\b', words, re.I)])
+        if not cand or not all(kinds): continue
+        if any(re.search(rf'\b(?:{DRAWN_AS[k]})\b', drawn, re.I) for ks in kinds for k in ks): continue
+        return f'"{text[:80]}": {fig[0]} is {kinds[0][0]} in row {cand[0].get("id")}, and nothing on the screen says so, so it reads as a price: put the noun on the label (PILOT_LESSONS 235)'
+    return None
+
 def doc_tags(source):
     """-> list of tag tuples (one per document the row's source names); [] when it names none we know."""
     tags = [t for rx, t in DOCS if re.search(rx, source or '', re.I)]
@@ -166,7 +188,12 @@ def run_scenes(v):
     if not cf.exists(): return ['CARD-SOURCES: no claims.yaml, so no figure on screen has a row'], []
     rows = (yaml.safe_load(cf.read_text()) or {}).get('claims') or []
     fails, warns = [], []; judged = 0; on = {}
-    for sc_, i, p, extra in scene_plan.pictures(v): on.setdefault(str(sc_.get('scene')), []).extend(scene_plan.shown_text(p, extra))
+    for sc_, i, p, extra in scene_plan.pictures(v):
+        shown = scene_plan.shown_text(p, extra); on.setdefault(str(sc_.get('scene')), []).extend(shown)
+        named = [r for r in rows if r.get('id') in {str(x) for x in p.get('rows') or []}]
+        for x in shown:
+            m = lost_noun(x, ' '.join(shown), named if any(rows_for(g, named) for g in figures(x)) else rows)
+            if m: fails.append(f'{sc_.get("scene")}.{i}: {m}')
     for sc in scene_plan.scenes(v):
         sid = str(sc.get('scene')); line = str(sc.get('source_line') or '')
         texts = [str(sc.get('headline') or '')] + on.get(sid, [])
@@ -216,6 +243,7 @@ def run(video, quiet=False):
         if not figs: continue
         if name not in use: continue                      # drawn but shown by no picture-plan entry: nothing the viewer sees
         views = use[name]; judged += 1
+        fails += [f'{name} ({what}): {m}' for m in (lost_noun(x, ' '.join(texts) + ' ' + own_src, [r for r in rows if r.get('id') in mine] or rows) for x in texts) if m]
         for fig in figs:
             cand = rows_for(fig, rows)
             if not cand: fails.append(f'{name} ({what}): the figure {fig[0]} has no claims.yaml row'); continue

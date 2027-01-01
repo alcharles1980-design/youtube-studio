@@ -41,6 +41,10 @@ PL29, PL82 -> no drawn frame at a scene start or on a cover (border_check)
 
 **Picture notes (added 19 Dec 2026):** after every pictures fix batch run `python3 pipeline/qa/note_screen.py content/<folder>`:
 PL83 -> picture notes match what is drawn, never "not drawn" wrongly (note_screen)
+PL233 -> all screens planned, then ONE audit of all, then the first fact review (precheck)
+PL234 -> before drawing an opening, read the fault list in `channel/FIRST_CUT.md` (opening_check)
+PL235 -> a short label keeps the noun its figure measures: "added $487.1m of sales" (card_sources)
+PL236 -> `python3 pipeline/qa/legibility.py content/<folder> --plan` before that audit: thin crowded screens first (legibility)
 
 **Information check (added 19 Dec 2026):** run `python3 pipeline/qa/info_check.py content/<folder>` before every pictures round:
 PL89 -> something to read on every screen, no blank pages (info_check)

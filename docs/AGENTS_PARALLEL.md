@@ -44,6 +44,9 @@ A wake inside the chat's own session uses that chat's id. Any other job takes `a
 - **"agents_live.json is damaged":** check no agent is running, then delete that file in `.git/agents/`.
 
 ## Restarts
+- **Commit and push after every step or chapter, not at the end** (31 Dec 2026): eight restarts that day; at 21:37 ET nothing was lost because each helper had pushed its last step. The chat puts this line in every brief.
+- At most three helpers at once, and never two long test runs at once (the machine ran out of memory).
+- "main-... is not registered" on a commit after a restart: run `python3 scripts/agents.py lead` from the main work copy.
 After a reboot every agent shows STALE. Resume it (its next commit or `heartbeat` brings it back, unless someone else took its place) or close it with `done`. `agents.py list` and `agents.py check` show the state.
 
 ## What this does NOT stop
