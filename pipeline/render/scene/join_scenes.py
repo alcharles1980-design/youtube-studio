@@ -138,5 +138,6 @@ def main(a):
         (HERE / 'SCENES.yaml').write_text(dump(dict(end=dict(SET['end']), scenes=scenes)))
         (HERE / 'image_notes.yaml').write_text(dump(dict(images=notes)))
         (HERE / 'shots.json').write_text(json.dumps(shots, indent=1))      # flat: shot_kind.labels_of reads {picture: labels}
+        import legibility; print('\n'.join(legibility.plan_lines(VIDEO)))      # words against seconds, before the first fact review of the screens (PILOT_LESSONS 236)
     return 0
 if __name__ == '__main__': sys.exit(main(sys.argv[1:]))

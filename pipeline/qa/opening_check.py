@@ -104,6 +104,19 @@ def check_holds(video, video_dir):
     return (not probs), ([f'NUMBER HOLDS: {len(holds)} declared, ' + ('all hold 2.5 s+ with no undeclared scene change inside: PASS' if not probs else f'{len(probs)} problem(s): FAIL')] + [f'  {x}' for x in probs] + [f'  NOTE {x}' for x in nts])
 
 
+TAIL_S = 1.0      # what the last card needs after the last word; ours, 31 Dec 2026 (reviews of Anthropic's opening asked for 1.2 to 1.5 s, its art-director built 1 s), so it advises only
+
+
+def tail_line(video, video_dir):
+    """The time between the last spoken word and the end of the opening (PILOT_LESSONS 234: the last words of a quotation were cut off twice). -> one line; WARN when short, never a FAIL."""
+    f = pathlib.Path(video_dir) / 'voice/hook_words.json'
+    if not f.is_file(): return 'TAIL: NOT MEASURED (no voice/hook_words.json)'
+    words = json.loads(f.read_text()); words = words['words'] if isinstance(words, dict) else words
+    length = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(video)], capture_output=True, text=True, timeout=120).stdout)
+    left = length - float(words[-1][2])
+    return f'TAIL: {left:.2f} s after the last word "{words[-1][0]}": ' + ('PASS' if left >= TAIL_S - 1e-6 else f'WARN, under {TAIL_S:g} s: hold the last card longer')
+
+
 def main(video, sheet=None, video_dir=None, holds_only=False):
     if holds_only:
         ok, lines = check_holds(video, video_dir); print('\n'.join(lines)); return 0 if ok else 1
@@ -117,7 +130,7 @@ def main(video, sheet=None, video_dir=None, holds_only=False):
     print(f'CONTACT SHEET (a still every second; look at every one): {sheet}')
     holds_ok = True
     if video_dir:
-        holds_ok, lines = check_holds(video, video_dir); print('\n'.join(lines))
+        holds_ok, lines = check_holds(video, video_dir); print('\n'.join(lines)); print(tail_line(video, video_dir))
     if p.returncode == 3 and loud_ok and holds_ok: print('OPENING CHECK: not run (the pace check was refused: heavy lock or disk floor)'); return 3
     ok = p.returncode == 0 and loud_ok and holds_ok
     print('OPENING CHECK: ' + ('PASS' if ok else 'FAIL'))

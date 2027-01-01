@@ -9,3 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i427 PL217 -> check: test:tests/test_quote_ground.py
 - i428 PL218 -> check: test:tests/test_xbrl_match.py
 - i429 PL219 -> check: test:tests/test_evidence_check.py
+- i798 PL233 -> check: test:tests/test_screen_plan_words.py

@@ -613,7 +613,15 @@ def save(kind, folder, args=None):
     if standing == 'NEEDS ALBERT':
         print(f'STANDING: NEEDS ALBERT. {rnd} scored rounds counted and no clear pass: the next step is his word, not another round. Ask him; record it with scripts/approve.py record; then review.py launch.')
     else: print(f'STANDING: {standing}' + (f' (round {rnd} of {lim} before Albert decides)' if standing == 'FIX FIRST' and k['scored'] else ''))
+    if real: file_lessons(rpath, kind)
     return 0
+
+
+def file_lessons(report, stage):
+    """Each REAL finding becomes a lesson every helper finds from now on, before any merge (scripts/kb.py; Albert, 31 Dec 2026: "immediately learning and saving"). Never stops a save."""
+    if not (ROOT / 'scripts/kb.py').is_file(): return
+    r = subprocess.run([sys.executable, str(ROOT / 'scripts/kb.py'), 'from-review', str(report), '--stage', stage], cwd=ROOT, capture_output=True, text=True)
+    print(r.stdout.strip() if r.returncode == 0 else f'NOTE: the lessons of this review were not filed ({(r.stderr or r.stdout).strip()[-200:]}). By hand: python3 scripts/kb.py learn ...')
 
 
 def status(folder):
@@ -643,7 +651,7 @@ def main(a):
         if len(a) not in (3, 5) or (len(a) == 5 and a[3] != '--area'): die('usage: review.py save code REPORT.md [--area <area>]')
         try: kept = fix_rounds.record_review(a[2], a[4] if len(a) == 5 else '')
         except fix_rounds.Bad as e: die(str(e), 1)
-        print(f'saved: {kept.relative_to(ROOT)} (commit it with ops/fix_rounds.csv)'); return 0
+        print(f'saved: {kept.relative_to(ROOT)} (commit it with ops/fix_rounds.csv)'); file_lessons(kept, 'code'); return 0
     if cmd in ('launch', 'save'):
         args, pos = parse_flags(a[1:])
         if len(pos) != 2 or pos[0] not in KINDS: die(f'usage: review.py {cmd} {"|".join(KINDS)} content/<folder>' + (' --draft 5d' if cmd == 'launch' else ''))
