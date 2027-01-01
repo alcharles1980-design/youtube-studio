@@ -87,6 +87,16 @@
       "what": "Marvell phone_copy_v1 (hook only, 58.8 s)",
       "sha256": "69de7f6446207001c7571185fddbc14d611d4f7288899c199fddf490bc8dde5f",
       "size": 5615812
+    },
+    "previews/opening-v2-hook.mp4": {
+      "what": "Marvell opening test v2, film (hook only, 58.8 s)",
+      "sha256": "4358c4fd2a19904170339013f0eae5038a336baebd398103c60facea88eb1a3c",
+      "size": 59717918
+    },
+    "previews/opening-v2-phone.mp4": {
+      "what": "Marvell opening test v2, phone (hook only, 58.8 s)",
+      "sha256": "c181c4af697411ff2b0cbb750004d4eb9b0480392c714e17e68b3c4835a6a30e",
+      "size": 5264837
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

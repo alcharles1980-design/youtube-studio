@@ -1,8 +1,8 @@
-# pre_albert opening: PASS (2027-01-01 07:26 ET)
+# pre_albert opening: PASS (2027-01-01 08:03 ET)
 
-- video: /home/claude/wt/marvell/WORK/mv/opening-test.mp4
-- sha256: 172009b8adb082e66c1464fa83740e67cfb53fefbd563aa1eb2df684e563cfd0
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-nvidia-invested-billion-marvell/previews/opening-v1-hook.mp4
+- video: /home/claude/wt/marvell/WORK/mv/opening-test-phone.mp4
+- sha256: c181c4af697411ff2b0cbb750004d4eb9b0480392c714e17e68b3c4835a6a30e
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-nvidia-invested-billion-marvell/previews/opening-v2-phone.mp4
 - contact sheet: /home/claude/wt/marvell/WORK/mv/opening-test-contact.jpg
 - input README.md: 7e559ce85558689c0bf4bac881d1c18c6705ee1d5d62554323ac6f39999c16c6
 - input UPLOAD.md: e972fc748b5a88d141e22cca818193c809c1ca0d319e7554e625072108d93e98
@@ -37,7 +37,7 @@
 - input metadata.json: e042ecc30b09166bfa77c868654089a43fd5c5ded1a25e60512d9d71646b482d
 - input outline.md: 37ad9575ba825f4fcc880c9c853f54ddc9a564ee574f62e966290eb23797ca51
 - input packaging.md: 222944ad5f17720f8d3f55733db369871d599907358fc3734b470996c6b9aa91
-- input pictures: bb2edf7109e2099d61927545da2e6c3592b2e1829b948e8a76b16f87117a80d7
+- input pictures: 98cb8a56b5ef85b9ee2d9e93b510d1ecdb7d2e7bd51e0b4d1b1861e579706625
 - input research/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input research/2026-12-31_searches.md: 633ba7505c3f74376aae014c4a6e6a471167e7b0bb73a38c91098a1bcb6f61af
 - input research/data/edgar_MRVL.csv: c80a6926a25cfa0b492d049c410260b3d6ea62ac90abbe3f1f6ca42d1494f070
@@ -119,15 +119,15 @@
 - input script.md: 78562c87e9584a86f255a945282f069773605f96d303b8970b171c55647e5881
 - input thumbnail/make_thumbnail.py: 3a55b847e689b8d283ad2893f64ec524458ce66b5f9035d24ec933844248f7d1
 - input thumbnail/make_thumbnail_b.py: 6f9a778936636e61049e9995d74c61762395c5a1c8ce1bd55d647ca477bf3acd
-- input visuals/SCENES.yaml: 1e6d23119f2cf89d5d19899e3c2e8f37e04e8bdd7337daf8faae4c63a9230f31
+- input visuals/SCENES.yaml: 8dc8b61d8d63c1f008cfbe9b03fc2e6f48f05e6e9dce49fd66f1e03830b8b841
 - input visuals/background_prompts.py: a3ae60fe7fad290499d13cf27029a124b78f4fda4c7d553f3fcccfa5ab06bfc1
 - input visuals/backgrounds/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input visuals/hook_page.py: 583cdfb18a481c8e47aa291257fe70250c68573852f45e30e7217252a7e7aacf
-- input visuals/image_notes.yaml: 8e4d0bc4c08c199c29bbeaa8a700ae46f774df53bda5c57783113cba77333d91
+- input visuals/image_notes.yaml: ab4ade3d0108ac44cdc3beb29bf79351b2312d8cc03c2d2f70f90379f0ce1723
 - input visuals/imagery.json: 9a118ac270c36f3df6a04f9032bdcabd8dd4d1899fcc5668252fa08b89456a03
-- input visuals/jobs.yaml: 1dcd41c51f87dc76895e9f0036faa7cd1eaa372b176ce6cedfb9f2aac288a9f1
-- input visuals/media_manifest.json: 71bc675736b383bb0db177f7fc7c5a951bbf22748d1124ba09e20376c56fc8b7
-- input visuals/parts/00_hook.yaml: c22eac74f57f67566d304ab0154700143a22600231feae61c9e8ebd6ba28ee97
+- input visuals/jobs.yaml: 37454e42b80b94fecc815b5348ba9b60aeb24c069951ee6051e3bda485f9420d
+- input visuals/media_manifest.json: 8ee25f6fe8161b3a2b7bd44d14dc7919cb4900da64ad8ee98bd532e5709cad3c
+- input visuals/parts/00_hook.yaml: c60c0e168b8ea5d10ba52b6382b71b386aa17903bde63f9cb2b5d89d9ed52553
 - input visuals/parts/01_promise.yaml: 84391c28144574d4371949f106b4513456f49ac65da4220eaffdb55537de7b01
 - input visuals/parts/02_ch1.yaml: 9fe418b2db6a590738806918318df1f5e6ac4e67fdc01e9542ebb7a8f469bcf3
 - input visuals/parts/03_ch2.yaml: b99036cc7f3b7d63702954ee55616ebfe2ff06585def8aa5f86838ea3f97df73
@@ -143,7 +143,7 @@
 - input visuals/refs/sehat_sutardja.yaml: 9e8e01dee2e94a12f26307d332342198ca8888568191138ac503b68f2d7a64c4
 - input visuals/refs/weili_dai.yaml: fc45a039b23100125de61643f8f4ba5b18691c07cfc15ec14a68cd97ca4cf2ed
 - input visuals/scene.yaml: 6705efb05ecb0bb2c019b2ad8ea2054b7a4280948b43c72b7f5547ccadc8382a
-- input visuals/shots.json: fc19595dd4feff921b7ef52f757b3630e87777db0515b23422103ffe274a9b51
+- input visuals/shots.json: 16917d4e98319db176463f3ec061cfe0446df89f5ce87168e2baa0262be8785a
 - input visuals/spec.py: 4b1820be80f1531c2759bfba4c357176706017a98dc6d93c31d182148eaa4d72
 - input visuals/v5/build_scenes.py: 1deb5faf07bf86a07b51ecd0b06a215f6ead2553efef05c3df552024aeee95ad
 - input visuals/v5/graphics.yaml: d855811032f453dc27659489e25bc2e8f6862e9d97a212d7e47666d433e5254e
@@ -170,18 +170,18 @@
 - stamp Script sha: 78562c87e958
 - stamp Claims sha: f92225b48d96
 - stamp Spoken sha: 46395da02bfb
-- stamp Screen sha: 5af4ab64fae7
+- stamp Screen sha: ee53c221cd94
 - stamp Brief sha: 9fefe2351888
 
 ```
-42 visible changes in 58.8 s = 42.9 a minute (target 25+; a change counts when 25%+ of the pixels move)
+40 visible changes in 58.8 s = 40.8 a minute (target 25+; a change counts when 25%+ of the pixels move)
 longest stretch without a change: 3.2 s (target <= 4 s)
 PACE: PASS
-loudness -16.2 LUFS (-0.2 from -16)
+loudness -16.3 LUFS (-0.3 from -16)
 
 NOTE hook voice compared with the 9 hook lines by content and spoken form: same
 NOTE narration used for the hook: hook_mix.wav (sha256 5b5b7646a86c), from the video folder (voice/)
-NOTE opening-test.mp4 was made from exactly the current 13 input files (by sha256, opening-test.mp4.inputs.json)
+NOTE opening-test-phone.mp4 was made from exactly the current 13 input files (by sha256, opening-test-phone.mp4.inputs.json)
 NOTE SCORECARD: 2026-12-31_scorecard_draft9.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "2. Yes"); the draft may have changed since
 NOTE VALUE_REVIEW: 2026-12-31_value_review_draft9_r2.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "2. Yes"); the draft may have changed since
 NOTE PASS hook voice matches the current script (9 lines, by text and by spoken form where the voiced rows record it)
@@ -190,7 +190,7 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 58.77 s, timings end 
 NOTE NUMBER HOLDS: 3 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-nvidia-invested-billion-marvell/previews/opening-v1-hook.mp4 with the same sha256
+NOTE opening-test-phone.mp4 is on Hugging Face as videos/2026-12-30-nvidia-invested-billion-marvell/previews/opening-v2-phone.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: PASS
