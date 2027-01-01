@@ -106,12 +106,12 @@ scenes:
     from_words: saw his largest customer
     words: saw his largest customer cut its
     seconds: 1.68
-    text: {number_style: U, type: key phrase, words: 'Credo reports forecast cut', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
+    text: {number_style: U, type: key phrase, words: 'Credo reports customer''s cut', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
     layout: timeline
     rows: [c101]
     graphic:
       points:
-      - {when: 14 Feb, what: Credo reports forecast cut, claim: c101, 'on': largest customer, state: 'on'}
+      - {when: 14 Feb, what: Credo reports customer's cut, claim: c101, 'on': largest customer, state: 'on'}
     credit: ILLUSTRATION
     shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
   - file: visuals/backgrounds/cr_p02_desk.jpg

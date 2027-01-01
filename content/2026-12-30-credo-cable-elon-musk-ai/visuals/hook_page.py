@@ -8,7 +8,7 @@ NUMBER_HOLDS = [
     (4.62, 9.63, 'More than all year-earlier sales'),
     (9.63, 12.18, 'About half'),
     (12.28, 14.925, 'No name'),
-    (20.16, 22.68, 'Credo reports forecast cut'),
+    (20.16, 22.68, "Credo reports customer's cut"),
     (22.78, 26.26, 'Credo blamed economy too'),
     (30.72, 33.37, 'How safe is Credo?'),
 ]
