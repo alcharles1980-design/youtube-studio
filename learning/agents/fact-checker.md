@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i773 NEW -> have contract_check list every ledger row with an empty `says` beside any "we found... -> no check yet
 - i777 NEW -> have contract_check compare the figures in each row's quotation with its `says` and flag... -> no check yet
 - i778 N19 -> have contract_check compare each ledger quote with its saved sentence and warn when the... -> no check yet
-- ... and 24 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 25 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
