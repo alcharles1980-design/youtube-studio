@@ -221,3 +221,9 @@ Every spoken sentence that is new or changed since draft 12, with the source lin
 - "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars." <- c112, c184 (our sum); c111 (research/sources/anthropic-2026-11-25-8k-closing.txt): "23,648,646 shares sold by certain selling stockholders"
 - "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers." <- c81 (research/sources/anthropic-2026-11-19-424b4.txt): "are approximately $900.9 billion, substantially all of which is related to compute and infrastructure"
 - "If sales came to only 800 billion, "there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."" <- c28 (research/sources/dwarkesh-2026-02-13-amodei-excerpt.txt): "If my revenue is not $1 trillion dollars, if it’s even $800 billion, there’s no force on earth"
+
+## Draft 14, 1 Jan 2027
+One cut in the hook, on the showrunner's word: "at 83 dollars each" is no longer spoken; the card keeps $83, THE LISTING PRICE (c107). Amodei's own sale is now its own paragraph (same words), so the hook has six paragraphs again and every body paragraph keeps the number the picture plan uses. Nothing else changed.
+
+The spoken sentence that is new since draft 13, with the source line it rests on (PILOT_LESSONS 100):
+- "In November 2026, Anthropic sold about 1.1 billion shares." <- c110 (research/sources/anthropic-2026-11-25-8k-closing.txt): "1,103,351,354 shares sold by the Company and 23,648,646 shares sold by certain selling stockholders"

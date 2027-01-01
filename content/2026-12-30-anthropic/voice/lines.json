@@ -3,105 +3,89 @@
 "p": 0,
 "s": 0,
 "sec": "Hook",
-"vis": "A dollar lands on a shop counter and a counter climbs to $17 BILLION; tag SALES, JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); stamp ONE QUARTER'S SALES, NOT PROFIT; beside it, to scale, the bars 2023 $41M, 2024 $386M, 2025 $4.6B (c43, c44, c45); MEANS line: \"MEANS: MORE IN ONE QUARTER THAN IN 2023, 2024 AND 2025 TOGETHER\". Source: Anthropic 424B4, 18 Nov 2026.",
-"text": "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.",
-"say": "Anthropic, the company behind the AI called Claude, sold seventeen billion dollars of it in the three months to September twenty twenty-six."
+"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $1.00 and COSTS ABOUT $1.03 (c172), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.",
+"say": "Anthropic sold seventeen billion dollars' worth of its AI, Claude, in the three months to September twenty twenty-six, in subscriptions and usage fees."
 },
 {
 "p": 0,
 "s": 1,
 "sec": "Hook",
-"vis": "A dollar lands on a shop counter and a counter climbs to $17 BILLION; tag SALES, JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); stamp ONE QUARTER'S SALES, NOT PROFIT; beside it, to scale, the bars 2023 $41M, 2024 $386M, 2025 $4.6B (c43, c44, c45); MEANS line: \"MEANS: MORE IN ONE QUARTER THAN IN 2023, 2024 AND 2025 TOGETHER\". Source: Anthropic 424B4, 18 Nov 2026.",
-"text": "That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.",
-"say": "That's sales, not profit, and it's more than it sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put together."
+"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $1.00 and COSTS ABOUT $1.03 (c172), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "It still made a loss on day-to-day running, because by our sum every dollar of sales cost about 103 cents.",
+"say": "It still made a loss on day-to-day running, because by our sum every dollar of sales cost about a hundred and three cents."
 },
 {
 "p": 1,
 "s": 0,
 "sec": "Hook",
-"vis": "A paper receipt starts to unroll off the counter, across the floor and out of the frame; tag PROMISED SPENDING: ABOUT $900 BILLION (exact: $900.9B, c81); small print \"COMMITTED SPEND\", THE PROSPECTUS CALLS IT; MEANS line: \"MEANS: MOST OF THE BILL IS STILL TO COME\". Source: Anthropic 424B4, 18 Nov 2026.",
-"text": "It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.",
-"say": "It has also promised to spend about nine hundred billion, nearly all of it on the computers that run its AI."
+"vis": "Question card, full screen: WHO ENDS UP WITH THE MONEY?; then three short lines arrive one by one as they are spoken, and stay together: 1 A CUSTOMER'S DOLLAR, 2 AN INVESTOR'S DOLLAR, 3 WHO COULD BE LEFT WITH THE BILL.",
+"text": "So when money goes into Anthropic, who ends up with it?",
+"say": "So when money goes into Anthropic, who ends up with it?"
+},
+{
+"p": 1,
+"s": 1,
+"sec": "Hook",
+"vis": "Question card, full screen: WHO ENDS UP WITH THE MONEY?; then three short lines arrive one by one as they are spoken, and stay together: 1 A CUSTOMER'S DOLLAR, 2 AN INVESTOR'S DOLLAR, 3 WHO COULD BE LEFT WITH THE BILL.",
+"text": "By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
+"say": "By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
 },
 {
 "p": 2,
 "s": 0,
 "sec": "Hook",
-"vis": "Question card over the counter: WHO ENDS UP WITH THE MONEY?; three doors light up behind it, FRONT, SIDE, BACK; the Analyst, skeptical.",
-"text": "So when money goes into Anthropic, who ends up with it?",
-"say": "So when money goes into Anthropic, who ends up with it?"
+"vis": "A stock exchange floor on a listing morning, no later share price anywhere; tag NOVEMBER 2026; card ABOUT 1.1 BILLION SHARES x $83, THE LISTING PRICE (exact: 1,103,351,354 sold by the company, 23,648,646 by holders; c110, c111, c107); then two bars to scale, RAISED, THE FOUNDERS' SHARES INCLUDED: ABOUT $119.5B, and the earlier picture's SALES IN THREE MONTHS: $17B (c109, c48), small print OF IT: PRIVATE SALE $26B, FOUNDERS' OWN SHARES ABOUT $2B (c115, c182). Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026; our sum.",
+"text": "Investors put in even more than customers did.",
+"say": "Investors put in even more than customers did."
+},
+{
+"p": 2,
+"s": 1,
+"sec": "Hook",
+"vis": "A stock exchange floor on a listing morning, no later share price anywhere; tag NOVEMBER 2026; card ABOUT 1.1 BILLION SHARES x $83, THE LISTING PRICE (exact: 1,103,351,354 sold by the company, 23,648,646 by holders; c110, c111, c107); then two bars to scale, RAISED, THE FOUNDERS' SHARES INCLUDED: ABOUT $119.5B, and the earlier picture's SALES IN THREE MONTHS: $17B (c109, c48), small print OF IT: PRIVATE SALE $26B, FOUNDERS' OWN SHARES ABOUT $2B (c115, c182). Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026; our sum.",
+"text": "In November 2026, Anthropic sold about 1.1 billion shares.",
+"say": "In November twenty twenty-six, Anthropic sold about one point one billion shares."
+},
+{
+"p": 2,
+"s": 2,
+"sec": "Hook",
+"vis": "A stock exchange floor on a listing morning, no later share price anywhere; tag NOVEMBER 2026; card ABOUT 1.1 BILLION SHARES x $83, THE LISTING PRICE (exact: 1,103,351,354 sold by the company, 23,648,646 by holders; c110, c111, c107); then two bars to scale, RAISED, THE FOUNDERS' SHARES INCLUDED: ABOUT $119.5B, and the earlier picture's SALES IN THREE MONTHS: $17B (c109, c48), small print OF IT: PRIVATE SALE $26B, FOUNDERS' OWN SHARES ABOUT $2B (c115, c182). Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026; our sum.",
+"text": "With a private sale and the founders' shares, that raised almost 120 billion.",
+"say": "With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
 },
 {
 "p": 3,
 "s": 0,
 "sec": "Hook",
-"vis": "Two cards slam down in turn: card 1, THE COMPUTER BILL, JANUARY TO SEPTEMBER 2026: MOST OF IT DID NOT SERVE PAYING CUSTOMERS, stamp OUR SUM (c256); card 2, DARIO AMODEI, CHIEF EXECUTIVE: SOLD SHARES IN JUNE 2025, APRIL 2026, NOVEMBER 2026 (c227, c265, c112). Source: Anthropic 424B4; our sum.",
-"text": "Following the money turns up two awkward facts.",
-"say": "Following the money turns up two awkward facts."
-},
-{
-"p": 3,
-"s": 1,
-"sec": "Hook",
-"vis": "Two cards slam down in turn: card 1, THE COMPUTER BILL, JANUARY TO SEPTEMBER 2026: MOST OF IT DID NOT SERVE PAYING CUSTOMERS, stamp OUR SUM (c256); card 2, DARIO AMODEI, CHIEF EXECUTIVE: SOLD SHARES IN JUNE 2025, APRIL 2026, NOVEMBER 2026 (c227, c265, c112). Source: Anthropic 424B4; our sum.",
-"text": "In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay.",
-"say": "In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay."
-},
-{
-"p": 3,
-"s": 2,
-"sec": "Hook",
-"vis": "Two cards slam down in turn: card 1, THE COMPUTER BILL, JANUARY TO SEPTEMBER 2026: MOST OF IT DID NOT SERVE PAYING CUSTOMERS, stamp OUR SUM (c256); card 2, DARIO AMODEI, CHIEF EXECUTIVE: SOLD SHARES IN JUNE 2025, APRIL 2026, NOVEMBER 2026 (c227, c265, c112). Source: Anthropic 424B4; our sum.",
-"text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
-"say": "And its chief executive, Dario Amodei, has sold shares of his own three times."
+"vis": "The painted portrait, name card DARIO AMODEI, CHIEF EXECUTIVE (c219), card SOLD 3,378,378 OF HIS OWN SHARES, ABOUT $280M (c112, c184), small print BEFORE FEE AND TAX. Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.",
+"say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
 },
 {
 "p": 4,
 "s": 0,
 "sec": "Hook",
-"vis": "A podcast studio at night, two microphones, no drawn person; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG; then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.",
-"say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six."
-},
-{
-"p": 4,
-"s": 1,
-"sec": "Hook",
-"vis": "A podcast studio at night, two microphones, no drawn person; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG; then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
-"say": "Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion."
-},
-{
-"p": 4,
-"s": 2,
-"sec": "Hook",
-"vis": "A podcast studio at night, two microphones, no drawn person; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG; then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI, DWARKESH PODCAST, 13 FEBRUARY 2026 (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
-"say": "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
+"vis": "Rows of open server racks, close, running away into the dark; tag PROMISED SPENDING: ABOUT $900 BILLION (exact: $900.9B, c81); three bars to scale, SALES IN THREE MONTHS $17B, RAISED $119.5B, PROMISED $900.9B (c48, c109, c81), small print PROMISED OVER MANY YEARS; small print \"COMMITTED SPEND\", THE PROSPECTUS CALLS IT. Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026.",
+"text": "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers.",
+"say": "But Anthropic has promised to spend far more, about nine hundred billion, nearly all on computers."
 },
 {
 "p": 5,
 "s": 0,
 "sec": "Hook",
-"vis": "The same studio, closer; then \"WE'RE BUYING A LOT. WE'RE BUYING A HELL OF A LOT.\", DARIO AMODEI, SAME INTERVIEW (c30); the receipt behind the words unrolls another metre. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "That was why he wouldn't buy that much.",
-"say": "That was why he wouldn't buy that much."
+"vis": "A podcast studio at night, two microphones, no drawn person; tag DWARKESH PODCAST, 13 FEBRUARY 2026; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG (c350); small print HE WAS SAYING WHY HE WOULDN'T BUY THAT MUCH (c335); then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
+"text": "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year.",
+"say": "Back in February twenty twenty-six, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year."
 },
 {
 "p": 5,
 "s": 1,
 "sec": "Hook",
-"vis": "The same studio, closer; then \"WE'RE BUYING A LOT. WE'RE BUYING A HELL OF A LOT.\", DARIO AMODEI, SAME INTERVIEW (c30); the receipt behind the words unrolls another metre. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "But in the same interview he said, \"We're buying a lot.",
-"say": "But in the same interview he said, We're buying a lot."
-},
-{
-"p": 5,
-"s": 2,
-"sec": "Hook",
-"vis": "The same studio, closer; then \"WE'RE BUYING A LOT. WE'RE BUYING A HELL OF A LOT.\", DARIO AMODEI, SAME INTERVIEW (c30); the receipt behind the words unrolls another metre. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
-"text": "We're buying a hell of a lot.\"",
-"say": "We're buying a hell of a lot."
+"vis": "A podcast studio at night, two microphones, no drawn person; tag DWARKESH PODCAST, 13 FEBRUARY 2026; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG (c350); small print HE WAS SAYING WHY HE WOULDN'T BUY THAT MUCH (c335); then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
+"text": "If sales came to only 800 billion, \"there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+"say": "If sales came to only eight hundred billion, there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
 },
 {
 "p": 6,

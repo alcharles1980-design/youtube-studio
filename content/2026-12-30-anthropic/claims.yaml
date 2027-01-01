@@ -1697,10 +1697,9 @@ claims:
   stale_after: '2027-01-20'
 - id: c107
   fact: Priced on 18 November 2026 at 83 dollars a share.
-  says:
-  - at 83 dollars each
+  says: []
   used_in:
-  - script
+  - outline
   value: 83
   unit: USD a share
   as_of: '2026-11-18'
