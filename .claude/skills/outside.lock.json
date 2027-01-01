@@ -95,6 +95,22 @@
    "computedHash": "2f4f8395f4847cafb439b8ae5feb9ac4b30aa9a545c53abb4be433a54dd3ad8a",
    "date": "2027-01-01",
    "why": "first fingerprint, of our copy as it stands today"
+  },
+  "chart-animation": {
+   "source": "iart-ai/motion-skills",
+   "commit": "eaa7341",
+   "licence": "MIT",
+   "computedHash": "858f84f388e6d6ed317929d8290f8ea327d8423bd8e07b65b3d260bda6ddb53d",
+   "date": "2027-01-01",
+   "why": "copied 1 Jan 2027 at Albert's request, our note added on top, helper scripts left out"
+  },
+  "animation-principles": {
+   "source": "iart-ai/motion-skills",
+   "commit": "eaa7341",
+   "licence": "MIT",
+   "computedHash": "f9d870b43a1839e038d15dd9a703f8cb7aa6029395c3d64a70d88cd743238f78",
+   "date": "2027-01-01",
+   "why": "copied 1 Jan 2027 at Albert's request, our note added on top, helper scripts left out"
   }
  }
 }
