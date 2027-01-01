@@ -92,8 +92,8 @@ scenes:
     k: key phrase
     at: LB
     sh: w i g p c
-    set: an empty order tray
-    s: an empty order tray on a wooden counter with one slip of blank paper, a busy warehouse soft behind
+    set: one single carton waiting
+    s: one single carton waiting at the end of a long empty roller conveyor in a busy warehouse
     small: our reading
     rows:
     - c26
@@ -104,8 +104,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p c
-    set: three giant cargo ships
-    s: three giant cargo ships docked side by side dwarfing a small pier
+    set: three enormous data centre
+    s: three enormous data centre buildings filling the horizon at blue dusk, seen across flat fields
     rows:
     - c169
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo Form 10-K, 15 Jun 2026.'
@@ -165,8 +165,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a d c
-    set: a blank paper order
-    s: a blank paper order slip torn cleanly in two on a steel desk seen from above, cool light
+    set: a length of parcel
+    s: a length of parcel string cut cleanly in two beside open scissors on a steel desk, seen from above, cool light
     rows:
     - c168
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo release, 13 Apr 2026; our sum.'
@@ -191,8 +191,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m o g p c
-    set: closed shop shutters along
-    s: closed shop shutters along a quiet rainy high street, no signs
+    set: closed corrugated steel roller
+    s: closed corrugated steel roller shutters below plain painted walls along a quiet rainy high street
     rows:
     - c227
   - f: sales fell by
@@ -288,8 +288,8 @@ scenes:
     k: date
     at: BL
     sh: m o g p c
-    set: a delivery truck at
-    s: a delivery truck at a loading dock on a frosty winter morning, plain sides
+    set: new plain cartons stacked
+    s: new plain cartons stacked at an open loading dock on a frosty winter morning
     rows:
     - c128
   - f: and that should

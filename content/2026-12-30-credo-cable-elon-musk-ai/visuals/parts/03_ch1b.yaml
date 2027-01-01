@@ -73,8 +73,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i a p w
-    set: a yellow tape measure
-    s: a yellow tape measure stretched along the metal cable tray on top of a few server racks, seen from above, no numbers readable
+    set: a bright yellow cord
+    s: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above
     rows:
     - c13
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Credo website, 10 Dec 2025.'
@@ -237,8 +237,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a bright signal of
-    s: a bright signal of light running along a bare copper wire and fading into darkness before the far end, dark background
+    set: a long bare copper
+    s: a long bare copper wire with a bright spark of light at the near end, the light fading to darkness toward the far end, black background
     small: Brennan's point, September 2025
     rows:
     - c75
@@ -263,8 +263,8 @@ scenes:
     k: date
     at: BL
     sh: m i a d w
-    set: a stapled plain white
-    s: a stapled plain white paper press release with faint unreadable grey lines on a wooden desk, a coiled purple cable beside it, seen from above
+    set: a new coiled thin
+    s: a new coiled thin purple cable with a small metal plug tied with a red ribbon on a wooden desk, seen from above
     rows:
     - c01
     - c236
@@ -359,8 +359,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i a d c
-    set: an empty open paper
-    s: an empty open paper folder on a dark desk seen from above, a desk lamp, blank pages
+    set: an empty wooden card
+    s: an empty wooden card file drawer pulled open on a dark desk under a desk lamp
     g:
       list:
       - n: '1'
@@ -425,8 +425,8 @@ scenes:
     k: label
     at: TR
     sh: c i g p w
-    set: a single blank white
-    s: a single blank white index card standing on a wooden workbench in warm light
+    set: a glass of water
+    s: a glass of water and a pair of reading glasses on a wooden speaker lectern in warm light
     rows:
     - c02
   - f: '"offer the stable'

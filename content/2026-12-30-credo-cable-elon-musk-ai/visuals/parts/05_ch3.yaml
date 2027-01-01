@@ -116,8 +116,8 @@ scenes:
     k: date
     at: TR
     sh: c i a d w
-    set: a single plain stapled
-    s: a single plain stapled sheet of white paper with faint unreadable grey lines on a dark desk seen from above, warm lamp
+    set: a sealed plain white
+    s: a sealed plain white envelope on a dark desk under a warm lamp, seen from above
     rows:
     - c101
   - f: a short filing
@@ -136,8 +136,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i a d c
-    set: a single white paper
-    s: a single white paper sheet on a blue desk under cool light, seen from above
+    set: a long factory conveyor
+    s: a long factory conveyor belt carrying only a few cartons spaced far apart under cool light
     g:
       note: Credo Form 8-K, 14 February 2023
       lines:
@@ -155,8 +155,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a plain grey corded
-    s: a plain grey corded telephone handset off its hook on a dim table
+    set: one smooth grey telephone
+    s: one smooth grey telephone handset with a coiled cord lying alone on a dim table
     rows:
     - c101
   src: 'Facts: Credo Form 8-K, 14 Feb 2023.'
@@ -241,8 +241,8 @@ scenes:
     k: label
     at: BL
     sh: c i a p w
-    set: an open plain accounts
-    s: an open plain accounts ledger with faint ruled lines, a pen and a desk calculator with a blank screen, seen from above
+    set: an open ledger with
+    s: an open ledger with faint ruled lines, a fountain pen and a small wooden abacus, seen from above
     rows:
     - c105
   - f: Sales had gone
@@ -354,8 +354,8 @@ scenes:
     k: date
     at: TR
     sh: w i g p c
-    set: rows of empty chairs
-    s: rows of empty chairs facing a plain dark screen in a dim hall
+    set: rows of empty red
+    s: rows of empty red chairs facing a single wooden stool under a spotlight in a dim hall
     rows:
     - c113
   src: 'Facts: Credo Form 8-K, 31 May 2023.'

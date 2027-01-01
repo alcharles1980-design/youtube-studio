@@ -103,7 +103,7 @@ scenes:
     at: BL
     sh: w o g p w
     set: a very long row
-    s: a very long row of stacked plain shipping containers glowing in late sun
+    s: a very long row of tall cargo stacks under plain bright tarpaulins glowing in late sun
     rows:
     - c44
   - f: That's nearly seven
@@ -140,7 +140,7 @@ scenes:
     at: BL
     sh: m o g p c
     set: a loading yard in
-    s: a loading yard in autumn with fallen orange leaves and several trucks being loaded
+    s: a loading yard in autumn with fallen orange leaves, stacked pallets and a hand pallet truck in warm light
     rows:
     - c37
   - f: when Credo's sales
@@ -198,7 +198,7 @@ scenes:
     k: key phrase
     at: BL
     sh: m i a d c
-    set: a stapled plain white 2
+    set: a stapled plain white
     s: a stapled plain white filing with faint unreadable grey lines beside one long coiled purple cable, seen from above, cool light
     rows:
     - c239
@@ -213,8 +213,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p c
-    set: one enormous container ship
-    s: one enormous container ship beside several tiny boats in a harbour on a grey morning
+    set: one very large data
+    s: one very large data hall building beside several tiny sheds, seen from above on a grey morning
     rows:
     - c26
   - f: On the December
@@ -223,8 +223,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p w
-    set: an old black desk
-    s: an old black desk telephone with a small red light lit on a dark table, warm light
+    set: an old black telephone
+    s: an old black telephone handset lying on a dark table beside one small glowing red lamp, warm light
     rows:
     - c05
   - f: about half of
@@ -243,8 +243,8 @@ scenes:
     k: key phrase
     at: LB
     sh: c i a d w
-    set: a plain white printed
-    s: a plain white printed page with faint unreadable grey table lines and one blank row, seen from above, warm lamp
+    set: a closed plain brown
+    s: a closed plain brown cardboard folder tied with string on a desk, seen from above, warm lamp
     g:
       note: Credo Form 10-Q, filed 2 December 2026
       lines:
@@ -310,8 +310,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i a p w
-    set: two matching halves of
-    s: two matching halves of a torn blank paper card being fitted together on a wooden table, seen from above
+    set: two matching wooden puzzle
+    s: two matching wooden puzzle pieces being pushed together on a wooden table, seen from above
     rows:
     - c04
     - c26

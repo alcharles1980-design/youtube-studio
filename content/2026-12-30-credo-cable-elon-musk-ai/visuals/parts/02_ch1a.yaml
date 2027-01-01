@@ -116,8 +116,8 @@ scenes:
     k: date
     at: TR
     sh: c i a d c
-    set: a plain laptop on
-    s: a plain laptop on a white desk seen from above, its screen a soft blank blue glow
+    set: a laptop on a
+    s: a laptop on a white desk seen from above, its screen showing soft blurred blocks of colour like a web page
     small: dated December 2025
     rows:
     - c22
@@ -320,7 +320,7 @@ scenes:
     at: BL
     sh: c i g p w
     set: extreme close view of 5
-    s: extreme close view of a tiny laser chip inside an opened metal optical module glowing warm orange with heat haze
+    s: extreme close view of a tiny glowing orange laser chip inside an opened smooth metal optical module, heat haze rising
     small: Credo's page
     rows:
     - c240

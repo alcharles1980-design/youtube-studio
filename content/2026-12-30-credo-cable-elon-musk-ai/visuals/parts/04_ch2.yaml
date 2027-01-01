@@ -49,8 +49,8 @@ scenes:
     k: date
     at: BL
     sh: c i a d w
-    set: two small stapled plain
-    s: two small stapled plain documents with faint unreadable lines side by side on a desk, seen from above, golden evening light
+    set: two identical cardboard moving
+    s: two identical cardboard moving boxes with a potted plant and a mug on two neighbouring desks, golden evening light
     rows:
     - c80
     - c81
@@ -61,7 +61,7 @@ scenes:
     at: TR
     sh: m i g d c
     set: a small bare workshop
-    s: a small bare workshop with two plain desks, an old computer monitor turned away and a whiteboard wiped clean, morning light
+    s: a small bare workshop with two plain wooden desks, a desk lamp, a soldering iron and coils of wire, morning light
     g:
       note: Credo Form 10-K, filed 15 June 2026
       lines:
@@ -178,8 +178,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: an empty pedestal display
-    s: an empty pedestal display stand under a single cool spotlight in a dark room with one loose purple cable end hanging beside it
+    set: a single thin purple
+    s: a single thin purple cable with a metal plug resting on a dark velvet stand under a bright cool spotlight
     rows:
     - c91
   - f: People laughed
@@ -283,7 +283,7 @@ scenes:
     at: TR
     sh: w o g p c
     set: a busy city street
-    s: a busy city street with tall glass towers on a clear cold January morning, blank screens, no signs
+    s: a busy city street between tall glass towers on a clear cold January morning
     rows:
     - c96
   - f: its shares started
@@ -292,8 +292,8 @@ scenes:
     k: figure
     at: BL
     sh: m i a p w
-    set: a trading desk with
-    s: a trading desk with several monitors seen from behind and a cup of coffee, warm light, screens turned away
+    set: a black headset and
+    s: a black headset and a cup of coffee on a wooden desk by a tall window above city towers, warm light
     small: the price at listing, 27 January 2022
     rows:
     - c97
@@ -366,8 +366,8 @@ scenes:
     k: date
     at: BL
     sh: w i g p c
-    set: a calendarfree window ledge
-    s: a calendar-free window ledge with a pair of reading glasses and a folded newspaper turned blank side up at winter dawn
+    set: a pair of reading
+    s: a pair of reading glasses and a steaming mug on a wide window ledge, snowy winter dawn outside
     rows:
     - c99
   src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 10 Dec 2025; our sum.'

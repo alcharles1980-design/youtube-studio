@@ -13,8 +13,8 @@ scenes:
     k: label
     at: BL
     sh: m i a p w
-    set: a desk calculator with
-    s: a desk calculator with a blank screen, a pencil and blank graph paper on a wooden desk seen from above, warm lamp
+    set: a wooden abacus with
+    s: a wooden abacus with coloured beads, a pencil and squared graph paper on a wooden desk seen from above, warm lamp
     rows:
     - c202
   - f: how much of
@@ -23,8 +23,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p c
-    set: a glass measuring jug
-    s: a glass measuring jug nearly full of blue water on a steel bench, cool light
+    set: a smooth clear glass
+    s: a smooth clear glass jug nearly full of blue water on a steel bench, cool light
     rows:
     - c202
   - f: Credo's sales for
@@ -86,8 +86,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p w
-    set: a crowd of many
-    s: a crowd of many small sailing boats heading out together on bright water
+    set: many small wooden rowing
+    s: many small wooden rowing boats heading out together on bright water, seen from above
     small: our sum
     rows:
     - c201
@@ -329,8 +329,8 @@ scenes:
     k: figure
     at: TR
     sh: w o a p c
-    set: five separate delivery trucks
-    s: five separate delivery trucks parked at five loading doors, seen from above
+    set: five large wooden crates
+    s: five large wooden crates set down in front of five closed warehouse doors, seen from above
     small: the finance chief's forecast
     rows:
     - c124
@@ -355,8 +355,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m o g p w
-    set: a lorry driving fast
-    s: a lorry driving fast on an open road with blurred verges, bright day
+    set: a fast blue passenger
+    s: a fast blue passenger train blurred with speed crossing open green fields on a bright day
     rows:
     - c123
   - f: and in February

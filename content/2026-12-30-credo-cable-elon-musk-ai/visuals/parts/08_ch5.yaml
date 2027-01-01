@@ -38,8 +38,8 @@ scenes:
     k: figure
     at: LB
     sh: m i a p c
-    set: a yellow tape measure 2
-    s: a yellow tape measure and a coiled purple cable on a grey bench seen from above, no numbers readable
+    set: a coiled thin purple
+    s: a coiled thin purple cable and a length of white string pulled straight on a grey bench, seen from above
     g:
       bars:
       - label: Maximum, his view
@@ -75,7 +75,7 @@ scenes:
     at: BL
     sh: c i g p w
     set: a short coil of
-    s: a short coil of thin purple cable beside a steel ruler on a pale wooden workbench
+    s: a short coil of thin purple cable beside a smooth plain wooden rod on a pale wooden workbench
     rows:
     - c149
     - c151

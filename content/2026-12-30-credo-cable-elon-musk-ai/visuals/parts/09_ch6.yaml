@@ -93,8 +93,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: a server rack with
-    s: a server rack with neat cables and a plain electricity meter dial with no numbers beside it, steady green lights
+    set: extreme close view of 10
+    s: extreme close view of neat blue and yellow cables plugged into a server rack with a row of steady green lights
     rows:
     - c258
   src: 'Facts: Credo release, 13 Apr 2026.'
@@ -424,8 +424,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: a handsized signpostlike junction
-    s: a hand-sized signpost-like junction on a cable tray where yellow fibre ends and purple copper cable takes over
+    set: a fork in an
+    s: a fork in an overhead cable tray where a bundle of thin yellow fibres turns left and one thin purple cable turns right
     rows:
     - c06
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'
@@ -439,8 +439,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i a p c
-    set: an architects drawing board
-    s: an architect's drawing board seen from above with faint unlabelled floor plan lines of rows of racks, pencil and eraser
+    set: a drawing table seen
+    s: a drawing table seen from above with small wooden blocks arranged in rows like server racks, a pencil and an eraser
     rows:
     - c121
   - f: and connections
