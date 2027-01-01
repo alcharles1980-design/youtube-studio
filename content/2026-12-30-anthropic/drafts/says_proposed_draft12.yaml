@@ -1,0 +1,22 @@
+# Proposed "says", script draft 12 (1 Jan 2027), from the scriptwriter: only the rows whose spoken words changed (the hook). NOT applied.
+# No fact, value or quote changes. c30 and c288's hook line are no longer spoken; c256 and c112 keep the lines spoken later.
+# apply_says.py resets used_in to [script]: keep the "screen ..." entries by hand where the old opening screens stay.
+says:
+  c48: ["sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026", "Here's how that 17 billion splits up", "Suppose Anthropic sells the 17 billion we started with every quarter for a year"]
+  c49: ["paying by use", "usage fees"]
+  c50: ["or by subscription", "through subscriptions"]
+  c172: ["it had costs of about 103 cents", "every dollar of sales cost about 103 cents"]
+  c66: ["The next quarter, it slipped back into a loss", "It still made a loss"]
+  c107: ["at 83 dollars each"]
+  c110: ["In November 2026, Anthropic sold about 1.1 billion shares to the public"]
+  c109: ["the sale raised about 119.5 billion dollars", "the listing raised almost 120 billion in all"]
+  c112: ["sold about 3.4 million of his own", "Three times, founders have sold shares of their own"]
+  c184: ["worth about 280 million dollars"]
+  c115: ["about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them", "some of the new money came from companies that Anthropic pays", "With a private sale, the listing"]
+  c81: ["Anthropic has promised to spend far more, about 900 billion, nearly all on computers to run its AI", "About half of the 900 billion isn't expected"]
+  c28: ["Back in February 2026, Amodei told the Dwarkesh Podcast", "a trillion dollars of computers a year", "sales came to only 800 billion", "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."]
+  c335: ["why he wouldn't order a trillion dollars"]
+  c30: []
+  c256: ["most of that computing wasn't for serving customers"]
+  c289: ["over the first nine months of 2026", "in the first nine months of 2026, roughly double the year before", "in the second quarter of 2026", "In 2026, those decisions turned into contracts. Sales were climbing every quarter", "So that's where a customer's dollar goes in 2026", "about a quarter of all sales in the first nine months of 2026", "For every dollar of sales in the first nine months of 2026, the biggest cost was computers"]
+  c288: ["running the business in 2025"]

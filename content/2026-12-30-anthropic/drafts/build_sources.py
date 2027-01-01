@@ -20,8 +20,8 @@ SRC = 'research/sources/'
 # start of the spoken sentence -> rows to add, (saved file, excerpt) to add, or the whole note in our words
 EXTRA = {
     'On his view, the shop could close': {'rows': ['c153'], 'also': ('techcrunch-2026-11-19-circular-financing-excerpt.txt', 'still going to come from a data center managed by Amazon, Google, and Microsoft')},
-    'Suppose he ordered a trillion': {'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "If my revenue is not $1 trillion dollars, if it's even $800 billion")},
-    "That was why he wouldn't buy that much": {'rows': ['c28'], 'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "if you're off by only a year, you destroy yourselves. That's the balance.")},
+    'Suppose sales came to only': {'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "If my revenue is not $1 trillion dollars, if it's even $800 billion")},
+    "Back in February 2026, Amodei told": {'rows': ['c28'], 'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "if you're off by only a year, you destroy yourselves. That's the balance.")},
     'He had left the AI company': {'rows': ['c219', 'c266', 'c229']},
     'He leaned towards the other': {'rows': ['c243']},
     "Anthropic doesn't publish the stores' fee": {'rows': ['c76', 'c55', 'c212', 'c215']},
@@ -47,7 +47,9 @@ EXTRA = {
     'Not all the money from share sales': {'rows': ['c182']},
     'Amodei had named the downside': {'rows': ['c23', 'c250', 'c251']},
     'The ones who bring money in': {'rows': ['c89', 'c88', 'c87']},
-    'But in the same interview he said': {'rows': ['c30']},
+    'Investors put in even more': {'rows': ['c109', 'c240', 'c48']},
+    'With a private sale, the listing': {'rows': ['c111', 'c182'], 'also': ('anthropic-2026-11-25-8k-closing.txt', 'at a price per share equal to the IPO Price')},
+    'By the end, you': {'note': 'what the film answers, no figure: the customer\'s dollar (c168, c256), the investor\'s dollar (c259), who could be left with the bill (c149, one critic\'s view; c153)'},
     'One very powerful user': {'rows': ['c264']},
     'One big funding round': {'rows': ['c199']},
     'MGX, which WIRED': {'rows': ['c251']},
