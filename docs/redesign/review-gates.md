@@ -54,3 +54,6 @@ The exam result (27 of 31) stays in `docs/CHIEF_OF_STAFF.md` as history, marked 
 
 ## Tests
 One test per invariant and per failure case, and each guard of invariant 1 broken once in a copy to show the test turns red.
+
+## Paused, 1 Jan 2027
+The spec above was rejected by its review (6 REAL, `docs/redesign/review-gates.review.md`). What would be left answers six small questions that hold up no work, so building goes on only if Albert wants it after being told so.
