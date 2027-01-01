@@ -201,7 +201,7 @@ def balance():
 def off_their_words():
     """Pictures whose label's noun is no longer said while they show."""
     return [i for i, x in enumerate(shots) if not full(x['pic']) and x['pic']['text']['type'] in ('label', 'name')
-            and not label_spoken(x['pic']['text']['words'], W, x['t'], shots[i + 1]['t'] if i + 1 < len(shots) else END)]
+            and not (mode == 'body' and x['p'] < HOOK_N) and not label_spoken(x['pic']['text']['words'], W, x['t'], shots[i + 1]['t'] if i + 1 < len(shots) else END)]
 extra = lambda i: M[i] - shots[i].get('base', M[i])
 for _ in range(900):                       # wait for every word, then take back only what a label or the hook's length needs
     try: balance()
@@ -219,7 +219,7 @@ for _ in range(900):                       # wait for every word, then take back
     if not cut: break
 for i, x in enumerate(shots):              # a quotation stands whole after its last word: the next picture (and any it crowds) starts later
     times = quote_times(x) if x['pic']['text'].get('who') else []
-    if not times or i + 1 >= len(shots): continue
+    if not times or i + 1 >= len(shots) or (mode == 'body' and x['p'] < HOOK_N): continue      # a hook quotation never pushes the body's first pictures
     t_, j, moved = times[-1] + QUOTE_AFTER, i + 1, {}
     while j < len(shots) and shots[j]['t'] < t_ - 0.001:        # each crowded picture keeps the length it needs (M: a chart stays whole)
         moved[j] = t_; t_, j = t_ + M[j], j + 1
