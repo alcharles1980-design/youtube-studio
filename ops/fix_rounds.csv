@@ -182,3 +182,4 @@ date,area,event,real,findings,source,sha
 2026-12-31,review-gates,review,0,,docs/reviews/ledger_apply_review4.md,45e77851839931dc456ef5b3fbab973ae259aea2bf9df1b183c288f859e28622
 2026-12-31,review-gates,review,0,,docs/reviews/wip_five_review2.md,6b62e8e2d54de04c07cd0377e7e5b1358ff0bf74f854f055419b3f639bfdd8c1
 2026-12-31,review-gates,review,3,finding-1;finding-2;finding-3,docs/reviews/accept_early_review1.md,dd7eeffb4c899232f25624650242a837513237bbb3137cbccd673ef2ca6b877c
+2026-12-31,review-gates,review,0,,docs/reviews/accept_early_review2.md,cfa5993485d97ee76d27c2d86c479ec65f3dcaa244252b120b7d8015d293be93
