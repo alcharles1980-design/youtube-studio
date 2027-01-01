@@ -83,7 +83,7 @@ scenes:
     rows:
     - c48
     - c351
-    small: 'Booked costs. $17.5bn: our sum'
+    small: 'Costs as booked. Facts: 424B4'
     g:
       design: compare
       title: JULY TO SEPTEMBER 2026
@@ -183,7 +183,7 @@ scenes:
 - p: 2
   id: h03
   headline: Anthropic's listing
-  src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
+  src: 'Facts: 424B4 and 8-K, Nov 2026.'
   pics:
   - id: an_p02_14
     f: Investors put in

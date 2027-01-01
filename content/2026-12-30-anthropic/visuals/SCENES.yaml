@@ -118,7 +118,7 @@ scenes:
       arrives_on: cost about
       place: lower band, full width
       at_about_s: 11.5
-      small: 'Booked costs. $17.5bn: our sum'
+      small: 'Costs as booked. Facts: 424B4'
     layout: photo
     rows:
     - c48
@@ -324,7 +324,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
+  source_line: 'Facts: 424B4 and 8-K, Nov 2026.'
 - paragraph: 2
   scene: h03b
   headline: What the sale raised

@@ -1,9 +1,9 @@
-# pre_albert opening: PASS (2027-01-01 09:47 ET)
+# pre_albert opening: PASS (2027-01-01 10:34 ET)
 
-- video: /home/claude/wt/anthropic-art/WORK/anthropic-hook/opening-test.mp4
-- sha256: d6b19adbe4cd426947439bfd5e367a81300daddc6a12d077df1b59fecff14f06
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-anthropic/previews/opening-v11-hook.mp4
-- contact sheet: /home/claude/wt/anthropic-art/WORK/anthropic-hook/opening-test-contact.jpg
+- video: /home/claude/wt/anthropic/WORK/anthropic-hook/opening-test.mp4
+- sha256: 409315bf81087238a7bda97c2e27c229ebde799bf9f65d8a8a5fa0f02311b802
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-anthropic/previews/opening-v12-hook.mp4
+- contact sheet: /home/claude/wt/anthropic/WORK/anthropic-hook/opening-test-contact.jpg
 - input .gitignore: f9de85676b2a3ff4bf89176a932c8c5528afe48f151b67617927374150762d9a
 - input README.md: 441d4d82eefb07c372232539a4090155ff4dca837da30d58c1e2ece211a5fb22
 - input UPLOAD.md: bec8e37490400ae1b0a3b8a98f1257b21679cd2d338d08848ed77771f0f790f6
@@ -159,7 +159,7 @@
 - input thumbnail/thumb_common.py: 7b16c833c42d60d907efc5af739889bc41077c3e96e76f616be32f6d8fed2b03
 - input thumbnail/thumbnail-b.png: 23a7c85534c026ce8e45b86dab5080c5550dc20bbf64fd32bbf7cd109181a2d6
 - input thumbnail/thumbnail.png: ea652968e1d4b92f9d60f787bb656c757c03773fdbcb54aa0ae1320971440aa6
-- input visuals/SCENES.yaml: b31e45445b97c5473b6be180a5f812ecaf351ddeadfff422463d342e5d2c37c3
+- input visuals/SCENES.yaml: 08c28fcf991b73d83f38ea96f33ab7f063098ce459fd7a4c3842bf06c9664544
 - input visuals/STYLE_SHEET.md: f551cac774de7226019572b76c1ae0541c993b8bcd5eef5f156a485ab0193379
 - input visuals/backgrounds/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input visuals/card_sweep.py: d6eadaf0670d7d652c353a8f61112b0d265313efaa396c0372cace68b8231ee2
@@ -173,7 +173,7 @@
 - input visuals/media_manifest.json: 63e4bd15c8e4f040df4b1bf6715803bd31182bfaa7eddbd0dc462d7eb6321519
 - input visuals/nasa.py: 6acae60b335f0813c3d80689ab2d64c7e7391c135f0e321eea0efb7bc1f031cb
 - input visuals/noface.py: a9dbf45683da1e90275d6f0f12a22cfcb99d28c98bfb0f0aa810c602b48f942a
-- input visuals/parts/00_hook.yaml: 6792e055b410fc4b247eb4a72559a1c92260aa41ceea44648e4b39133de43a72
+- input visuals/parts/00_hook.yaml: b5a1c9cce8013b7277d72e9d42c878c05cf9d20e9e6c2e676a75c313c8262339
 - input visuals/parts/01_ch1.yaml: 18e8190fdc64fb2ceccd75e9eaf402fec9841857f429d6f8d92367a57ca6f1b9
 - input visuals/parts/02_ch2.yaml: 1ef0a58d8a9fdb4fe3a66c3bedd1355b848cf9e22ee25c16460c3593c5402bb4
 - input visuals/parts/03_ch3.yaml: 52287d4ac23982b0977fb61bb68461d8ab5a8f67729f51f72605e5091d6a2498
@@ -230,7 +230,7 @@
 - stamp Script sha: bd53116035d5
 - stamp Claims sha: 2cc8de10591b
 - stamp Spoken sha: 3070d3955f61
-- stamp Screen sha: 7e1b21e094d8
+- stamp Screen sha: 08f83cfdb59e
 - stamp Brief sha: 55cd0d375ca7
 
 ```
@@ -250,7 +250,7 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 69.60 s, timings end 
 NOTE NUMBER HOLDS: 11 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: pasted-like (flaw V13: a sentence-by-sentence read; voice whole passages in one generation, pipeline/voice/assemble_joined.py). A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v11-hook.mp4 with the same sha256
+NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v12-hook.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: PASS

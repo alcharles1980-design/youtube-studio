@@ -92,6 +92,16 @@
       "what": "opening v11: no-face scene, five review fixes",
       "sha256": "d6b19adbe4cd426947439bfd5e367a81300daddc6a12d077df1b59fecff14f06",
       "size": 68396038
+    },
+    "previews/opening-v12-phone.mp4": {
+      "what": "opening v12: two source notes fixed (0:11, 0:29); phone copy 720p",
+      "sha256": "81637265e3ffc4a065e9ef1b915e53544da49a351af08926e4878f2789176528",
+      "size": 5580747
+    },
+    "previews/opening-v12-hook.mp4": {
+      "what": "opening v12: two source notes fixed (0:11, 0:29); 1080p",
+      "sha256": "409315bf81087238a7bda97c2e27c229ebde799bf9f65d8a8a5fa0f02311b802",
+      "size": 68400463
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
