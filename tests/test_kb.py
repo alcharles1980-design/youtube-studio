@@ -63,12 +63,17 @@ try:
     # a lesson that comes back is open again
     w = 'the tapir came back through the closed door'; i = kb(b, 'learn', w).stdout.split()[0]; kb(b, 'lock', i, '--once', 'it was a one time power cut')
     ok(i not in kb(b, 'open', '--here').stdout, 'closed'); r = kb(b, 'learn', w); ok('OPEN again' in r.stdout and i in kb(b, 'open', '--here').stdout, f'back means open: {r.stdout}')
+    c = T / 'c'; git('add', '-A', 'learning/live', cwd=b); git('commit', '-qm', 'lessons', '--no-verify', cwd=b); git('worktree', 'add', '-q', '-b', 'work/c', str(c), 'work/b', cwd=a); kb(c, 'lock', i, '--once', 'it was a one time power cut'); (c / 'learning/live/work-c.jsonl').unlink()
+    r = kb(c, 'learn', w); ok((c / 'learning/live/work-c.jsonl').is_file() and i in kb(c, 'open', '--here').stdout, f'back on a later branch: open there, so its ship gate sees it: {r.stdout}')
+    os.rename(c / 'learning/live/work-c.jsonl', c / 'learning/live/a-first.jsonl'); ok(i in kb(c, 'open').stdout, 'joined by time, not by file name'); os.rename(c / 'learning/live/a-first.jsonl', c / 'learning/live/work-c.jsonl')
     key = 'hf' + '_' + 'AbCdEfGhIjKlMnOpQrStUvWxYz01234567'; n = (b / 'learning/live/work-b.jsonl').read_text()
     ok(kb(b, 'lock', i, '--once', f'the key was {key} that day').returncode == 2 and kb(b, 'learn', 'a full line of what went wrong', '--agent', key).returncode == 2 and (b / 'learning/live/work-b.jsonl').read_text() == n, 'no value may carry a key')
 
     # withdrawn sections, a damaged index, an empty question
     put(b, 'channel/STYLE.md', '# Style\n\n## Old look: SUPERSEDED\n\n### Palette\n- The wombat palette is dark purple with a green edge.\n\n## Look now\n- The palette is bright sunlight, with a bilby in the corner.\n')
     r = kb(b, 'find', 'wombat palette'); ok('NOT IN FORCE' in next((l for l in r.stdout.splitlines() if 'wombat' in l), ''), f'a section under a withdrawn heading is marked: {r.stdout}')
+    git('add', '-A', 'channel', cwd=b); git('commit', '-qm', 'style', '--no-verify', cwd=b); put(c, 'channel/STYLE.md', '# Style\n\n## Look\n- The wombat palette is dark purple with a green edge.\n\n- The numbat line is here as well for company.\n')
+    r = kb(b, 'find', 'wombat palette'); ok('NOT IN FORCE' in next((l for l in r.stdout.splitlines() if 'wombat' in l), ''), f'another branch with its own copy of the page does not lift the mark: {r.stdout}')
     r = kb(b, 'before', 'x', 'every', 'the palette of the look'); ok('bilby' in r.stdout and 'wombat' not in r.stdout, f'the card leaves it out: {r.stdout}')
     ix = next((a / '.git/kb').glob('index-v*.sqlite')); [x.unlink() for x in (a / '.git/kb').glob('index-*-*')]; ix.write_bytes(b'not a database at all ' * 400)
     r = kb(a, 'find', 'wombat palette'); ok('wombat' in r.stdout and 'building it again' in r.stderr, f'a damaged index is built again: {r.stdout}{r.stderr[-300:]}')

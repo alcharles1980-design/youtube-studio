@@ -19,7 +19,7 @@ Albert, 31 Dec 2026 22:12 ET: "We need to be able to RAG easily all of these rul
 - **Lessons** are in `learning/live/<branch>.jsonl`, which only grows; the same words again count as a recurrence.
 
 ## How far it is proven (31 Dec 2026)
-`python3 scripts/kb.py eval`, 24 plain questions written before the tool was tuned, a right answer in the first 8: words 20, meaning 21, both 22; `rules.py find` on the same questions 15. The builder wrote the questions, and a pattern decides what counts as right, so this does not prove new questions: someone else writes `rules/kb_unseen.json` (same shape) and it is scored apart. Time: about 1 second a search against 6 to 9 for `rules.py find`.
+`python3 scripts/kb.py eval`, 24 plain questions written before the tool was tuned, a right answer in the first 8: words 20, meaning 21, both 21 (22 until 1 Jan 2027: one old "right answer" was a withdrawn rule); `rules.py find` on the same questions 15. The builder wrote the questions, and a pattern decides what counts as right, so this does not prove new questions: someone else writes `rules/kb_unseen.json` (same shape) and it is scored apart. Time: about 1 second a search against 6 to 9 for `rules.py find`.
 
 ## What the first fresh review changed (1 Jan 2027)
 - Its own 20 unseen questions: 15 in the first 8 (words alone 16). Ask with the page's likely words when a plain question finds nothing.
