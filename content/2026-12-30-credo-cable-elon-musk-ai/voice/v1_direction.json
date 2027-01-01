@@ -17,7 +17,7 @@
      "text": "That's about half its total.",
      "tone": "the turn: one customer is half",
      "pace": 0.95,
-     "pause_after_s": 0.6
+     "pause_after_s": 0.45
     }
    ]
   },
@@ -37,7 +37,7 @@
      "text": "We think it's xAI, Elon Musk's AI company.",
      "tone": "the narrator's own view, lean in",
      "pace": 0.98,
-     "pause_after_s": 0.8
+     "pause_after_s": 0.65
     }
    ]
   },
@@ -50,7 +50,7 @@
      "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
      "tone": "a story: the scare; 'In twenty twenty-three' set apart",
      "pace": 0.96,
-     "pause_after_s": 0.8
+     "pause_after_s": 0.45
     }
    ]
   },

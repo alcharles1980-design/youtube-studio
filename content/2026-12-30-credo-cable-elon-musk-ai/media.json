@@ -2,6 +2,27 @@
   "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
   "repo_id": "Greattests/youtube-studio-media",
   "folder": "videos/2026-12-30-credo-cable-elon-musk-ai/",
-  "files": {},
+  "files": {
+    "voice/v1/final/hook_mix.wav": {
+      "what": "hook narration",
+      "sha256": "88bae125c9772f2da6eb09b8db5f40aac957b7d72f3765345010fd76c728f305",
+      "size": 3121038
+    },
+    "voice/v1/final/hook_sentences.json": {
+      "what": "hook narration",
+      "sha256": "8ec15330a476ea8c2e4b0353aea2fabf64a93b8d3d20aa4e721ebbb8792fec92",
+      "size": 3587
+    },
+    "voice/v1/final/hook_durs.json": {
+      "what": "hook narration",
+      "sha256": "dde0e2fe3f2e86e2285b064f29bb6373bd17485a3bc5206018bdb3f44121be94",
+      "size": 572
+    },
+    "voice/v1/takes/hook_takes.tar": {
+      "what": "hook takes: 4 passages x 4, rows, word times, analysis (the pick: voice/hook_takes.json)",
+      "sha256": "35640f5c2f3e88eda42131bca90cb35414406308b7f16f32286fb0080ca190e1",
+      "size": 11909120
+    }
+  },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
 }

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""The HOOK alone from its takes (opening, gate 9), with directed.py's own functions: the same pick and the same raw join as the film.
+  python3 content/2026-12-30-credo-cable-elon-musk-ai/voice/hook_assemble.py TAKES_DIR [--force passage=take,...]
+TAKES_DIR/j1/{rows.json, words.json, wav/PPP_TT.wav} = the hook-only job (hook_joined_lines.json).
+Writes hook.wav, hook_mix.wav (the same raw take: no punches or effects yet), hook_sentences.json, hook_durs.json, hook_gaps.json
+(silence measured after each sentence) and hook_takes.json and hook_words.json
+([word as heard, start s, end s, passage], for the scene builder) into this folder."""
+import json, pathlib, shutil, sys
+
+V = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(V.parents[2] / 'pipeline/voice'))
+import directed as d
+import numpy as np, soundfile as sf
+
+td = pathlib.Path(sys.argv[1])
+force = dict(x.split('=') for x in sys.argv[sys.argv.index('--force') + 1].split(',')) if '--force' in sys.argv else {}
+class HookDirection(d.Direction):      # the body is not directed yet: only the hook's lines are read
+    def __init__(self, v, name):
+        whole = d.load
+        d.load = lambda p: [r for r in whole(p) if r['sec'] == 'Hook'] if pathlib.Path(p).name == 'lines.json' else whole(p)
+        try: super().__init__(v, name)
+        finally: d.load = whole
+
+
+sys.path.insert(0, str(V.parents[2] / 'pipeline/render/engine')); import heavylock; heavylock.acquire('credo hook assemble')
+D = HookDirection(V, 'v1')
+J = [r for r in d.load(V / 'hook_joined_lines.json') if r['para'] < D.hook]
+def to_pauses(jd):
+    """The job's word times run late (about 0.3 s) at a sentence break, so a sentence was measured from the wrong moment
+    (takes 0 and 1 of passage 0 stay out: "That's about half its total" is creaky there, 6 and 12 pitched frames). Each break moves to the real pause (0.1 s or more, within 0.5 s) before anything is measured."""
+    f = jd / 'words.json'; keep = jd / 'words_as_heard.json'
+    if not keep.exists(): shutil.copyfile(f, keep)
+    W = d.load(keep); rows = d.load(jd / 'rows.json')
+    for stem, w in W.items():
+        idx = rows[int(stem.split('_')[0])]['idx']
+        if len(idx) < 2: continue
+        a, sr = sf.read(jd / 'wav' / f'{stem}.wav', dtype='float32'); e, _ = d.envelope(a, sr); q = e < -35; runs, i = [], 0
+        while i < len(q):
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if j - i >= 20: runs.append((i * .005, j * .005))
+            i = j + 1
+        for k in range(len(w) - 1):
+            if not w[k][0].rstrip().endswith('.'): continue
+            near = [r for r in runs if min(abs(r[0] - w[k][2]), abs(r[1] - w[k + 1][1])) <= .5 and r[0] > w[k][1]]
+            if near:
+                r = min(near, key=lambda r: abs(r[1] - w[k + 1][1])); print(f'{stem}: break {w[k][2]:.2f} -> {r[0]:.2f}-{r[1]:.2f}')
+                w[k][2] = round(r[0] + .05, 3); w[k + 1][1] = round(r[1], 3)
+    f.write_text(json.dumps(W))
+
+
+for jd in sorted(td.glob('j*')): to_pauses(jd); (jd / 'analysis.json').unlink(missing_ok=True)
+res = d.by_words(d.analyse(td, J, D.lines), J)
+chosen = d.pick(res, J, D, 'A', {int(k): t for k, t in force.items()})
+cut_off = []
+W = []
+audio, sr, rows = d.join_raw(chosen, J, D, words=W, cut=cut_off)
+(V / 'hook_words.json').write_text(json.dumps({'words': W}, ensure_ascii=False))
+g, over = d.one_gain(audio, sr, V / 'hook.wav')
+if abs(-16 - d.lufs(V / 'hook.wav')) > .2:      # the limiter takes a little off: the same one gain, raised by the difference
+    g, over = d.one_gain(audio, sr, V / 'hook.wav', g - 16 - d.lufs(V / 'hook.wav'))
+shutil.copyfile(V / 'hook.wav', V / 'hook_mix.wav')
+# the job's word times can be late: a sentence boundary that is not in a pause moves to a pause of 0.12 s or more within 0.45 s of it (the sound is not touched)
+a, sr2 = sf.read(V / 'hook.wav', dtype='float32')
+e, _ = d.envelope(a, sr2)
+quiet, runs, i = e < -38, [], 0
+while i < len(e):
+    j = i
+    while j < len(e) and quiet[j]: j += 1
+    if j - i >= 24: runs.append((i * .005, j * .005))
+    i = j + 1
+for p, q in zip(rows, rows[1:]):
+    t = q['t0']
+    if any(x <= t <= y for x, y in runs): continue
+    near = [(x + y) / 2 for x, y in runs if abs((x + y) / 2 - t) <= .45]
+    if not near: continue
+    m = round(min(near, key=lambda c: abs(c - t)), 3); end = q['t0'] + q['dur']
+    print(f'boundary {t} -> {m} (a pause)'); p['dur'] = round(m - p['t0'], 3); q['t0'], q['dur'] = m, round(end - m, 3)
+(V / 'hook_sentences.json').write_text(json.dumps(rows, indent=0, ensure_ascii=False))
+pd = {}
+for r in rows: pd[r['p']] = pd.get(r['p'], 0) + r['dur']
+(V / 'hook_durs.json').write_text(json.dumps({'lines': [r['text'] for r in rows], 'durs': [r['dur'] for r in rows], 'pdurs': [pd[p] for p in sorted(pd)]}))
+gaps = []
+for r in rows:     # quiet run around the sentence's end
+    mid = min(len(e) - 1, int((r['t0'] + r['dur']) * 200))
+    quiet = e < -38
+    near = [i for i in range(max(0, mid - 100), min(len(e), mid + 100)) if quiet[i]]
+    if not near: gaps.append(0.0); continue
+    i = min(near, key=lambda k: abs(k - mid)); lo = hi = i
+    while lo > 0 and quiet[lo - 1]: lo -= 1
+    while hi + 1 < len(e) and quiet[hi + 1]: hi += 1
+    gaps.append(round((hi - lo + 1) * .005, 2))
+(V / 'hook_gaps.json').write_text(json.dumps(gaps))
+(V / 'hook_takes.json').write_text(json.dumps([dict(passage=t['row'], take=k, acc=t['acc'], clarity=t['clarity'], breaths=t['loud_breaths'], level=t['level'],
+                                                   scraps=t.get('scraps', [])) for k, t in chosen], indent=1))
+print(f'{len(rows)} sentences, {len(audio) / sr:.1f} s, gain {g:+.2f} dB, limiter {over:.5%}, -> {d.lufs(V / "hook.wav")} LUFS')
+print('gaps', gaps)
+print('scraps cut', cut_off)
+for k, t in chosen: print(t['row'], k, t['acc'], t['minp'], t['clarity'], t.get('scraps'))
