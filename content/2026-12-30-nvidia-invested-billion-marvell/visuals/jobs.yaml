@@ -1,0 +1,36 @@
+jobs:
+- id: nvidiainvest-image-20270101T031254-235836
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.14
+  actual_usd: 0.1375
+  note: 16 pictures, job 6b3719b88ed4b5948fa296cc, COMPLETED
+- id: nvidiainvest-image-20270101T031720-ad5e38
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3225
+  actual_usd: 0.38
+  note: 61 pictures, job 6b371ac296fdc27e8a657632, COMPLETED
+- id: nvidiainvest-image-20270101T031723-5efb58
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3225
+  actual_usd: 0.3825
+  note: 61 pictures, job 6b371ac596fdc27e8a657636, COMPLETED
+- id: nvidiainvest-image-20270101T031726-5a5577
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3225
+  actual_usd: 0.3717
+  note: 60 pictures, job 6b371ac896fdc27e8a657639, COMPLETED
+- id: nvidiainvest-image-20270101T031728-cbcddf
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.3225
+  actual_usd: 0.3779
+  note: 60 pictures, job 6b371aca8ed4b5948fa29854, COMPLETED

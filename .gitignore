@@ -48,3 +48,6 @@ sessions/ledger/*.txt
 /content/2026-12-17-spacex-filings-story/visuals/backgrounds/*.jpg
 # candidate versions of the hard pictures (pipeline/imagery/picks.py): only the confirmed one reaches visuals/backgrounds
 /content/*/visuals/versions/
+# Marvell video (1 Jan 2027): pictures live on Hugging Face, listed in visuals/media_manifest.json; fetch with pipeline/imagery/media_sync.py
+/content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/*.jpg
+/content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/
