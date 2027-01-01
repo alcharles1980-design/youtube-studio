@@ -1,0 +1,199 @@
+[
+ {
+  "p": 0,
+  "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+  "idx": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "text": "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about 17.5 billion, so it still made a loss.",
+  "sec": "Hook",
+  "para": 0,
+  "full_row": 0,
+  "name": "anth1",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.65,
+    "cfg": 0.36,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16000
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16100
+   },
+   {
+    "ver": "A",
+    "exag": 0.65,
+    "cfg": 0.36,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16200
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16300
+   },
+   {
+    "ver": "A",
+    "exag": 0.65,
+    "cfg": 0.36,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16400
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16500
+   },
+   {
+    "ver": "A",
+    "exag": 0.65,
+    "cfg": 0.36,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16600
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and companies pay for it through subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
+    "seed": 16700
+   }
+  ]
+ },
+ {
+  "p": 1,
+  "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
+  "idx": [
+   4,
+   5
+  ],
+  "text": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 1,
+  "name": "anth1",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
+    "seed": 16001
+   }
+  ]
+ },
+ {
+  "p": 2,
+  "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion.",
+  "idx": [
+   6,
+   7,
+   8
+  ],
+  "text": "Investors put in even more than customers did. In November 2026, Anthropic sold about 1.1 billion shares. With a private sale and the founders' shares, that raised almost 120 billion.",
+  "sec": "Hook",
+  "para": 2,
+  "full_row": 2,
+  "name": "anth1",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion.",
+    "seed": 16002
+   }
+  ]
+ },
+ {
+  "p": 3,
+  "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars.",
+  "idx": [
+   9
+  ],
+  "text": "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.",
+  "sec": "Hook",
+  "para": 3,
+  "full_row": 3,
+  "name": "anth1",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars.",
+    "seed": 16003
+   }
+  ]
+ },
+ {
+  "p": 4,
+  "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers.",
+  "idx": [
+   10
+  ],
+  "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
+  "sec": "Hook",
+  "para": 4,
+  "full_row": 4,
+  "name": "anth1",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers.",
+    "seed": 16004
+   }
+  ]
+ },
+ {
+  "p": 5,
+  "say": "Back in February twenty twenty-six, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year. If sales came to only eight hundred billion, there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
+  "idx": [
+   11,
+   12
+  ],
+  "text": "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year. If sales came to only 800 billion, \"there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+  "sec": "Hook",
+  "para": 5,
+  "full_row": 5,
+  "name": "anth1",
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back in February twenty twenty-six, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year. If sales came to only eight hundred billion, there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
+    "seed": 16005
+   }
+  ]
+ },
+ {
+  "p": 6,
+  "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "idx": [
+   13,
+   14,
+   15
+  ],
+  "text": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 6,
+  "full_row": 6,
+  "name": "anth1",
+  "takes": []
+ }
+]

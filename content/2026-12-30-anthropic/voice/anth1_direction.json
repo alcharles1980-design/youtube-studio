@@ -8,13 +8,27 @@
    "sentences": [
     {
      "s": 0,
-     "text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.",
+     "text": "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude.",
      "tone": "land the figure",
      "pace": 0.99,
-     "pause_after_s": 0.4
+     "pause_after_s": 0.35
     },
     {
      "s": 1,
+     "text": "You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code.",
+     "tone": "plain: what Claude does",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "People and companies pay for it through subscriptions and usage fees.",
+     "tone": "plain: how they pay",
+     "pace": 1.0,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 3,
      "text": "But running the business day to day cost about 17.5 billion, so it still made a loss.",
      "tone": "the catch: still a loss",
      "pace": 0.98,
@@ -183,7 +197,7 @@
     },
     {
      "s": 2,
-     "text": "In its prospectus, the company says it disputes any wrongdoing.",
+     "text": "The company says it disputes any wrongdoing.",
      "tone": "neutral",
      "pace": 1.02,
      "pause_after_s": 0.5
@@ -312,7 +326,7 @@
     },
     {
      "s": 2,
-     "text": "Most of the rest went on building models, on research and on the company's own use.",
+     "text": "Most of the rest went on building models, the engines behind Claude, on research and on the company's own use.",
      "tone": "plain",
      "pace": 1.0,
      "pause_after_s": 0.6
@@ -457,7 +471,7 @@
     },
     {
      "s": 1,
-     "text": "He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
+     "text": "He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
      "tone": "storytelling",
      "pace": 1.0,
      "pause_after_s": 0.45
@@ -486,7 +500,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX.",
+     "text": "One big funding round, 580 million dollars of new money in April 2022, came from investors led by Sam Bankman-Fried of the crypto exchange FTX.",
      "tone": "storytelling",
      "pace": 1.0,
      "pause_after_s": 0.45
@@ -500,7 +514,7 @@
     },
     {
      "s": 2,
-     "text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
+     "text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, the news site The Block reported.",
      "tone": "plain",
      "pace": 1.0,
      "pause_after_s": 0.7
@@ -802,7 +816,7 @@
     },
     {
      "s": 1,
-     "text": "On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\".",
+     "text": "On stage at the DealBook Summit, a New York Times event, in December 2025, he said some players in AI \"pull the risk dial too far\".",
      "tone": "scene, then the phrase",
      "pace": 1.0,
      "pause_after_s": 0.45
@@ -960,7 +974,7 @@
     },
     {
      "s": 2,
-     "text": "Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
+     "text": "The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
      "tone": "item, a little odd",
      "pace": 0.99,
      "pause_after_s": 0.35
@@ -974,7 +988,7 @@
     },
     {
      "s": 4,
-     "text": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
+     "text": "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
      "tone": "the critic, fairly, not as our verdict",
      "pace": 0.97,
      "pause_after_s": 0.7
@@ -1047,7 +1061,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "The company said in November 2026 that its cash, its sales and its credit line together were enough for at least the next 12 months.",
+     "text": "The company said in November 2026 that its cash, its sales and its credit line, a loan it can draw on when it needs to, together were enough for at least the next 12 months.",
      "tone": "their case, fairly",
      "pace": 1.02,
      "pause_after_s": 0.35
@@ -1083,7 +1097,7 @@
     },
     {
      "s": 1,
-     "text": "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now.",
+     "text": "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now.",
      "tone": "scene: the question put to him",
      "pace": 1.0,
      "pause_after_s": 0.45
@@ -1105,7 +1119,7 @@
    "sentences": [
     {
      "s": 0,
-     "text": "Six days later, its shares began trading on the Nasdaq.",
+     "text": "Six days later, its shares began trading on the Nasdaq stock exchange.",
      "tone": "listing day, lift",
      "pace": 1.0,
      "pause_after_s": 0.5
@@ -1133,7 +1147,7 @@
     },
     {
      "s": 4,
-     "text": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.",
+     "text": "Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.",
      "tone": "explain simply",
      "pace": 1.02,
      "pause_after_s": 0.45
@@ -1176,7 +1190,7 @@
     },
     {
      "s": 3,
-     "text": "It paid each of them over a million dollars more than their shares' fair value.",
+     "text": "It paid each of them over a million dollars more than their shares' fair value, an estimate of what they were worth.",
      "tone": "fact",
      "pace": 1.0,
      "pause_after_s": 0.45
@@ -1377,7 +1391,7 @@
     },
     {
      "s": 2,
-     "text": "Hegseth directed it in February 2026 to name Anthropic a supply-chain risk.",
+     "text": "Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security.",
      "tone": "the decision, level",
      "pace": 0.96,
      "pause_after_s": 0.45
@@ -1499,7 +1513,7 @@
     },
     {
      "s": 3,
-     "text": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states.",
+     "text": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states.",
      "tone": "list",
      "pace": 1.03,
      "pause_after_s": 0.3
