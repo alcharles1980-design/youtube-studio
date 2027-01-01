@@ -1,8 +1,8 @@
-# pre_albert opening: FAIL (2027-01-01 02:12 ET)
+# pre_albert opening: FAIL (2027-01-01 03:20 ET)
 
 - video: /home/claude/wt/credo/WORK/credo/opening-test.mp4
-- sha256: 4a342b7622ce084cb968c4c935dac819864a992302ad55be14a34e98f92d922a
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v1-hook.mp4
+- sha256: 9e2faec09e50031d281588ea10642d947a02fe28b0fed1259cb7d804520fb8f7
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v2-hook.mp4
 - contact sheet: /home/claude/wt/credo/WORK/credo/opening-test-contact.jpg
 - input README.md: c63aee3dea97c7443fc310d1bb42663286cd055802e09a9c7bdf6f4660151490
 - input UPLOAD.md: e2db2e22f7eb6c1f8690ff3d446550f2e7182ae624625007ae4ae1df25b2d448
@@ -43,9 +43,9 @@
 - input drafts/script_draft8.md: 29f079390003e9e65b100073a1fe790d94d31aac3a8922bd03efc43dc422be6a
 - input drafts/script_draft9.md: 9a5df05b2c833e18cefc879bfd281ccee783fca5054c1f4dbc4dd157efedd8a5
 - input metadata.json: b113d57bddb84befb78c20bf571e53cffbe2bd1ac5bf2d753a9b7fd0ab6c74bd
-- input outline.md: 6ab86ecccb016137194a2a49390c1b490c724c5836698919c74e219e52d327dc
+- input outline.md: ba5f6e77a53b721b29ea6dc6bb53db25edf1f86ecf80b378c9bd6ccd2c036896
 - input packaging.md: 5a13904881cff4028609bcac3d75eaee0fa7e3a6e51eb796498c1d1ccee58c4b
-- input pictures: 2acaad79c274714b2efdd3b13da052f1f5e905e36a9e157e46b2578d0750a9ce
+- input pictures: f1574208e9999d6356e1ddf7703f55349fc164a428dc60e45200fdeab9c0d210
 - input research/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input research/data/edgar_CRDO.csv: 95ad1fa1f90eed8593d945720937690bf456a026c73bf4614bcf320c781388ab
 - input research/data/edgar_CRDO.manifest.json: 9af3a254155cd8ee55e653bddcea236ffbb47fc0743844d491cdcb9763a5cf3d
@@ -122,21 +122,21 @@
 - input thumbnail/make_thumbnail.py: 3a55b847e689b8d283ad2893f64ec524458ce66b5f9035d24ec933844248f7d1
 - input thumbnail/make_thumbnail_b.py: 6f9a778936636e61049e9995d74c61762395c5a1c8ce1bd55d647ca477bf3acd
 - input visuals/.gitignore: 1e2b184719a5883376500fc48dc6316f880015c82b5f1e5fba70f350ff59b800
-- input visuals/SCENES.yaml: 8b4b37095dc0286d4621fbd8d5dc52d68529448c36f83036d0caf0278969bcee
+- input visuals/SCENES.yaml: 3439eaf06c8ce125343ba169532ff367c08322b2a5fee1e767bdd2c71186980c
 - input visuals/background_prompts.py: a3ae60fe7fad290499d13cf27029a124b78f4fda4c7d553f3fcccfa5ab06bfc1
 - input visuals/backgrounds/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-- input visuals/hook_page.py: 8cf1ff51ad9824222f987d34bf0b5ff49b147d5f22c55af6ef8b4cfaff114f64
-- input visuals/image_notes.yaml: 6edacb89654d0baf6b4efa3de59affd5b5cf7f107ba6587e89751a68d716314f
+- input visuals/hook_page.py: cb5678426a9fdacb1ec7c4cb2def96cb20c19554a9ef42f3e04ab7454043eb92
+- input visuals/image_notes.yaml: 2e243bc7ab1ae973400c2b105907525f572e10a7be3f312883b096bbd5ebff85
 - input visuals/imagery.json: fb41aa54e0bf6e030cacda992140a924728c6858a164b39d9fc016644dcdc158
-- input visuals/jobs.yaml: 1a3a76032aa1a8a858b5dbae59356091400fc04ce8134fc8550ad6154fc71aef
-- input visuals/media_manifest.json: 15c51d99707e5ff03ffffdcdb2c25a68963beb927522fc8252aa4125c6e9bd8a
-- input visuals/shots.json: ba1c4a07a1168518451c5d07054fcd70c5a87af136c75cbb79ff674e4d93c0a2
+- input visuals/jobs.yaml: 44bc4ad7851ca9d0af087369896e78e01589796705d7912066ac1781423deb65
+- input visuals/media_manifest.json: d60d7cd91115dbc5b63db0d41a339337a7ae5475a12927402f4c86701db67cb4
+- input visuals/shots.json: 86bdb3dc2a3ec9c9e695c42f550edcb43c3f465d6c5e10b88467541947f13383
 - input visuals/spec.py: a44276be306facb7c51462f71aa24b649e41aa058ea5fa1e7ab65fb490c3d3c6
-- input visuals/v5/build_scenes.py: fe9f254e86c9d6f06fbb2a788f2885796664eb8fd1c37dc21d788408c7919947
+- input visuals/v5/build_scenes.py: 45aad1d7a6128f9390e07cfe457a719dd7cc4638aacac2e6d8c8c05be5bb6beb
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
-- input visuals/v5/graphics.yaml: 00fca1962cf073c9a84dc4370c9878f002d165e985124b7747079c1ec09ad2aa
+- input visuals/v5/graphics.yaml: 2756e12f07e94c6f6ee43f7408fea5140be9f9571c5e202a9ed1b9282cd2ca05
 - input visuals/v5/holds.py: 7a4dfe1e547939959aa664b3379158d064b7eea56b7faed1165e15a462599121
-- input visuals/v5/page2.html: 224b4c84d4e3f8fe8e6f4147a709aa709938615ef4cfec241390336c0dcc077a
+- input visuals/v5/page2.html: e42a45e000378efdbc5636f645485623a3b52ac8f1e55f132b6b6cdd10931e76
 - input visuals/v5/stops.py: f3ddb96bff6c5c3c38db9408c00998e005b79354ac12ef1e9603de2c3dc2301b
 - input voice/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input voice/hook.wav: cd981b6d4dff955f526876282eb51bdb371b43e40ccb45226f46f542b680c2b3
@@ -158,13 +158,14 @@
 - stamp Script sha: d1334e1da33d
 - stamp Claims sha: 369c825ee570
 - stamp Spoken sha: c3d6e5237d68
-- stamp Screen sha: 48c27a607f07
+- stamp Screen sha: a41489645418
 - stamp Brief sha: 2ac61b26ac15
 
 ```
-22 visible changes in 33.4 s = 39.6 a minute (target 25+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 3.8 s (target <= 4 s)
-PACE: PASS
+21 visible changes in 33.4 s = 37.8 a minute (target 25+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 4.6 s (target <= 4 s)
+  SLOW: 4.6 s from 5.0 s
+PACE: FAIL
 loudness -16.2 LUFS (-0.2 from -16)
 
 NOTE hook voice compared with the 6 hook lines by content and spoken form: same
@@ -178,8 +179,9 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 33.37 s, timings end 
 NOTE NUMBER HOLDS: 6 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v1-hook.mp4 with the same sha256
+NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v2-hook.mp4 with the same sha256
 FAIL SCORECARD: 2026-12-31_scorecard_draft14.md is not a pass (score 83, fact integrity PASS)
+FAIL PACE: FAIL (see above)
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: FAIL - do not send
