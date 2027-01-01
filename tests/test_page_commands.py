@@ -67,7 +67,9 @@ try:
         argv = shlex.split(c.replace('content/<folder>', 'content/none-such').replace('topic|opening', 'topic').replace('<D Mon YYYY he sent it>', '24 Dec 2026'))[1:]
         r = run(argv); return r.returncode != 0 and 'none-such' in r.stdout + r.stderr and 'usage' not in (r.stdout + r.stderr).lower()
 
-    RUNNERS = [('python3 scripts/approve.py topic-message ', topic), ('python3 scripts/approve.py record-topic ', topic), ('python3 scripts/approve.py raise ', raise_ask), ('python3 scripts/fix_rounds.py redesign ', redesign),
+    def chief(c): r = run(shlex.split(c)[1:]); return r.returncode == 0 and 'THE CHIEF MAY DECIDE' in r.stdout      # lists only, writes nothing
+
+    RUNNERS = [('python3 scripts/chief.py queue', chief), ('python3 scripts/approve.py topic-message ', topic), ('python3 scripts/approve.py record-topic ', topic), ('python3 scripts/approve.py raise ', raise_ask), ('python3 scripts/fix_rounds.py redesign ', redesign),
                ('bash scripts/slot.sh', slot), ('python3 pipeline/cloud_checks.py tests ', cloud), ('python3 pipeline/cloud_checks.py suite ', cloud)]
     for prefix, _ in RUNNERS:
         ok(any(c.startswith(prefix) for c in printed), f'still printed on a page: {prefix.strip()}')
