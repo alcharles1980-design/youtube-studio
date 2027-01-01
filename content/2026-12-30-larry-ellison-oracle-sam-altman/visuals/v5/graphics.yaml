@@ -15,4 +15,4 @@ reframe:
   h00.2: {'on': Larry, z: 1.45, fx: 65, fy: 55, tr: dis}
   h01.0: {'on': nearly matches, z: 1.7, fx: 80, fy: 40, tr: dis}
   h02.0: {'on': conference, z: 1.4, fx: 60, fy: 25, tr: dis}
-  h04.0: {'on': same wall, z: 1.35, fx: 45, fy: 95, tr: dis}
+  h04.0: {'on': same wall, z: 1.35, fx: 45, fy: 95, tr: cut}
