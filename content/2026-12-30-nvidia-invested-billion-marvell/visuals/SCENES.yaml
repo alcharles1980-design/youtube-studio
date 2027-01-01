@@ -729,7 +729,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'
+  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024; IEEE Spectrum, 29 Oct 2010.'
 - paragraph: 7
   scene: c1b
   headline: 'February 1995: Marvell begins'
@@ -889,6 +889,8 @@ scenes:
       place: bottom left
       at_about_s: 130.22
     layout: photo
+    rows:
+    - c269
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -908,6 +910,8 @@ scenes:
       at_about_s: 134.58
       number_style: L
     layout: photo
+    rows:
+    - c112
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -956,7 +960,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: US District Court, W.D. Pennsylvania, judgment of 7 May 2014; Marvell Form 8-K, 17 Feb 2016.'
+  source_line: 'Facts: US District Court judgments, 14 Jan 2013 (jury verdict, 26 Dec 2012) and 7 May 2014; Marvell 8-K, 17 Feb 2016; 10-K, 28 Mar 2017.'
 - paragraph: 9
   scene: c1e
   headline: $750 million to settle
@@ -1038,7 +1042,7 @@ scenes:
   source_line: 'Facts: Marvell Form 8-K, 17 Feb 2016; Form 10-K, 28 Mar 2017; our sum.'
 - paragraph: 10
   scene: c1f
-  headline: The sales inquiry ends
+  headline: The inquiry into some sales ends
   spoken: Two weeks later, Marvell said a board committee had finished looking into how some sales had been recorded.
   t0: 152.88
   dur: 6.66
@@ -1070,7 +1074,7 @@ scenes:
     seconds: 2.22
     text:
       type: key phrase
-      words: 'The question: how sales were recorded'
+      words: 'The question: how some sales were recorded'
       arrives_on: recorded
       place: top right
       at_about_s: 158.98
@@ -1098,7 +1102,7 @@ scenes:
     seconds: 2.22
     text:
       type: quote
-      words: '"Identified no fraudulent activity"'
+      words: '"identified no fraudulent activity"'
       arrives_on: identified no fraudulent
       place: right third
       at_about_s: 160.2
@@ -1142,7 +1146,7 @@ scenes:
     seconds: 4.44
     text:
       type: quote
-      words: '"Significant pressure on sales and finance personnel to meet revenue targets"'
+      words: '"significant pressure on sales and finance personnel to meet revenue targets"'
       arrives_on: significant pressure
       place: right third
       at_about_s: 165.31
@@ -1186,7 +1190,7 @@ scenes:
     graphic:
       design: number
       id: c118
-      label: paid to settle the SEC charge, September 2019
+      label: penalty Marvell agreed to pay the SEC, September 2019
       places: 1
     shot:
       framing: wide
@@ -1237,7 +1241,7 @@ scenes:
   source_line: 'Facts: SEC press release 2019-175, 16 Sep 2019.'
 - paragraph: 11
   scene: c1h
-  headline: Both founders are out
+  headline: Two founders lose their jobs
   spoken: Back on 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai. The filing gave no cause. So who would want to run the company next?
   t0: 180.63
   dur: 13.34

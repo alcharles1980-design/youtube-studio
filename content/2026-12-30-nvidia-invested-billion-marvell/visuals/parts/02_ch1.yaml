@@ -4,7 +4,7 @@ scenes:
 - p: 7
   id: c1a
   headline: A radio repairer at 13
-  src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'
+  src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024; IEEE Spectrum, 29 Oct 2010.'
   pics:
   - f: Sehat Sutardja
     'on': Indonesia
@@ -93,10 +93,26 @@ scenes:
 - p: 9
   id: c1d
   headline: Trouble from two directions
-  src: 'Facts: US District Court, W.D. Pennsylvania, judgment of 7 May 2014; Marvell Form 8-K, 17 Feb 2016.'
+  src: 'Facts: US District Court judgments, 14 Jan 2013 (jury verdict, 26 Dec 2012) and 7 May 2014; Marvell 8-K, 17 Feb 2016; 10-K, 28 Mar 2017.'
   pics:
-  - {f: Marvell grew, 'on': billions, t: Sales grew into the billions, k: key phrase, at: BL, sh: w o a p c, set: technology park aerial, s: aerial view of a large modern technology office park with car parks in clear midday light}
-  - {f: but by early, 'on': two directions, t: 'Early 2016: trouble from two sides', k: date, at: TR, sh: w o g p c, set: storm clouds over two roads, s: 'a road forking in open country under two heavy dark storm fronts, dramatic light'}
+  - f: Marvell grew
+    'on': billions
+    t: Sales grew into the billions
+    k: key phrase
+    at: BL
+    sh: w o a p c
+    set: technology park aerial
+    s: aerial view of a large modern technology office park with car parks in clear midday light
+    rows: [c269]
+  - f: but by early
+    'on': two directions
+    t: 'Early 2016: trouble from two sides'
+    k: date
+    at: TR
+    sh: w o g p c
+    set: storm clouds over two roads
+    s: a road forking in open country under two heavy dark storm fronts, dramatic light
+    rows: [c112]
   - f: A jury
     'on': jury
     t: A jury had already found against it
@@ -147,7 +163,7 @@ scenes:
       - {label: 'Sales, year to Jan 2016', value: 2649216000, shown: $2.65bn, claim: c285, 'on': shrinking, colour: yellow}
 - p: 10
   id: c1f
-  headline: The sales inquiry ends
+  headline: The inquiry into some sales ends
   src: 'Facts: Marvell release, 1 Mar 2016.'
   pics:
   - f: Two weeks
@@ -161,7 +177,7 @@ scenes:
     rows: [c113]
   - f: how some sales
     'on': recorded
-    t: 'The question: how sales were recorded'
+    t: 'The question: how some sales were recorded'
     k: key phrase
     at: TR
     sh: c i g p c
@@ -175,7 +191,7 @@ scenes:
   pics:
   - f: The committee
     'on': identified no fraudulent
-    t: '"Identified no fraudulent activity"'
+    t: '"identified no fraudulent activity"'
     k: quote
     at: R
     sh: m i g d c
@@ -194,7 +210,7 @@ scenes:
     rows: [c114]
   - f: and "significant
     'on': significant pressure
-    t: '"Significant pressure on sales and finance personnel to meet revenue targets"'
+    t: '"significant pressure on sales and finance personnel to meet revenue targets"'
     k: quote
     at: R
     sh: m i g p c
@@ -216,7 +232,7 @@ scenes:
     set: Washington agency building
     s: a large modern government office building in Washington with flags, overcast sky
     rows: [c118]
-    g: {design: number, id: c118, label: 'paid to settle the SEC charge, September 2019', places: 1}
+    g: {design: number, id: c118, label: 'penalty Marvell agreed to pay the SEC, September 2019', places: 1}
   - f: that it had
     'on': misled
     t: 'The charge: investors were misled'
@@ -238,7 +254,7 @@ scenes:
     rows: [c118]
 - p: 11
   id: c1h
-  headline: Both founders are out
+  headline: Two founders lose their jobs
   src: 'Facts: Marvell Form 8-K, 5 Apr 2016.'
   pics:
   - f: Back on
