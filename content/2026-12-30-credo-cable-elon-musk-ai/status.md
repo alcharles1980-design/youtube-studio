@@ -110,7 +110,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
   (Dated line, 15 Dec 2026 ET: "25+ in the first 45 s" is a rate, 25 a minute over the opening, as `pace_check.py --opening` measures it.)
-- [ ] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight)
+- [x] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight) (1 Jan 2027, art-director: body words and figures are in visuals/parts/ and SCENES.yaml; no engine scene kind changed)
 - [ ] Every named person drawn, labelled beside the right figure, right era and age (P3, P8; rule R6)
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
 - [ ] Check stills (`render_video.py --stills`, `stills_prep.py`) of every scene and each chapter break; P20, P21 -> clean cuts (contract_check)
@@ -119,7 +119,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] Pictures cold review by a fresh agent (`pipeline/qa/visual_review_prompt.md`) saved in audits/; REAL findings fixed and re-shot
   (PILOT_LESSONS 74 -> a render made while his rounds decision is open is written as that fact; the ask stays open (no check))
   (Held by a check: `render_video.py` and `contract_check --stage render` (PICTURES-REVIEW, ROUNDS); `scripts/deliver.py` prints the dated line; the showrunner writes it here.)
-- [ ] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at
+- [x] Seam and hold check (gate 7b, `python pipeline/qa/seam_stills.py WORK`): hold map 0 HIGH, every MEDIUM answered below, seam sheets looked at (1 Jan 2027, art-director: WORK/pictures_credo_b4/seams/seams.md 0 HIGH, 0 MEDIUM, 1 LOW; 13 seam sheets looked at)
   (PILOT_LESSONS 71 -> plan_holds.py on the plan before any filming: 0 FAIL, each WARN answered (contract_check))
   (Held by a check: `plan_holds.py` in `contract_check --stage render` (HOLDS); numbers: `channel/AGENT_STANDARDS.md` section 3a.)
   (Added 20 Dec 2026, Albert 16:10 ET; numbers: channel/imagery_targets.json)

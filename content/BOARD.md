@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [The 7-Meter Cable Behind Elon Musk's AI](2026-12-30-credo-cable-elon-musk-ai/) | 6. Pictures (gates 6-7b) | P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind) | art-director | 53 / 105 / 2 |
+| [The 7-Meter Cable Behind Elon Musk's AI](2026-12-30-credo-cable-elon-musk-ai/) | 6. Pictures (gates 6-7b) | P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind) | art-director | 55 / 103 / 2 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -133,6 +133,6 @@ To prepare and send to him next (not asked yet):
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **3** of 5 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2027-01: **$4.81** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2027-01: **$4.83** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).
