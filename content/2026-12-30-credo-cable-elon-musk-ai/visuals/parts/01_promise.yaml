@@ -24,8 +24,9 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: a closed glass meeting
-    s: a closed glass meeting room door seen from a dim corridor, warm light inside, an empty chair visible, nobody there
+    set: a tired network engineer
+    s: a tired network engineer seen from behind, both hands on the back of the head, facing a server rack full of yellow glass fibre cables with many amber warning lights
+    people: true
     rows:
     - c12
   src: 'Facts: Barclays conference transcript, 10 Dec 2025.'

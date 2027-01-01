@@ -44,9 +44,9 @@ scenes:
     t: One engineer praised it; xAI hasn't
     k: key phrase
     at: BL
-    sh: w i g p c
-    set: an empty speakers podium
-    s: an empty speaker's podium in a dark hall with one narrow spotlight beside it falling on nothing
+    sh: c i g p w
+    set: extreme close view of 14
+    s: extreme close view of a hand plugging the small flat silver metal plug of a thin flexible purple cable about as thick as a finger into a server port with a steady green light
     rows:
     - c02
     - c09
@@ -55,9 +55,9 @@ scenes:
     t: 'xAI itself: no telling found'
     k: key phrase
     at: TR
-    sh: m i g p c
-    set: a dark closed door
-    s: a dark closed door with no handle plate in a dim corridor, thin light under it
+    sh: c i g p c
+    set: an unplugged microphone lying
+    s: an unplugged microphone lying on its side on an empty press table, its cord coiled up, nobody speaking
     rows:
     - c09
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Barclays conference transcript, 10 Dec 2025; Credo website, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; Credo release, 10 Oct 2024; Credo call, 1 Jun 2026 (third-party transcript).'
@@ -70,9 +70,10 @@ scenes:
     t: How safe is Credo?
     k: key phrase
     at: BL
-    sh: w o g p c
-    set: a lighthouse on a
-    s: a lighthouse on a rock with a dark sea around it under a changing sky
+    sh: m i g p c
+    set: a quality inspector in
+    s: a quality inspector in gloves, seen from behind at a bright work bench, checking a thin flexible purple cable about as thick as a finger under a magnifier lamp, test racks beyond
+    people: true
     rows:
     - c26
   - f: it's growing fast
@@ -83,9 +84,22 @@ scenes:
     sh: m o g p w
     set: a thriving factory with
     s: a thriving factory with full loading docks and warm lit windows at golden hour
+    g:
+      terms:
+      - big: +101.5%
+        small: sales, Aug-Oct 2026
+        claim: c39
+        'on': growing
+        colour: yellow
+      - big: $472.3M
+        small: profit, year to May 2026
+        claim: c134
+        'on': profit
+        colour: cyan
     rows:
     - c132
     - c39
+    - c134
   - f: but our reading
     'on': next orders
     t: As safe as its next orders
@@ -122,22 +136,16 @@ scenes:
     set: coins on a dark
     s: coins on a dark table split into two halves, one half gathered into one pile
     g:
-      rings:
-      - share: 0.51
-        shown: 51%
-        label: one customer, Aug-Oct 2026
-        claim: c26
-        'on': about half
+      terms:
+      - big: about half
+        small: of sales, August to October 2026
+        claim: c05
+        'on': half of
         colour: yellow
-      - share: 0.9
-        shown: 90%
-        label: top ten, year to May 2026
-        claim: c169
-        'on': about 90
-        colour: lime
     rows:
     - c26
     - c169
+    - c05
   - f: and ten made
     'on': 90 percent
     t: 'Ten customers: about 90%'
@@ -146,17 +154,26 @@ scenes:
     sh: c i a p w
     set: ten white porcelain cups
     s: ten white porcelain cups in a row on a dark table seen from above, nine filled with coffee and one empty
+    g:
+      rings:
+      - share: 0.9
+        shown: 90%
+        label: top ten customers, year to May 2026
+        claim: c169
+        'on': ten made
+        colour: yellow
     rows:
     - c46
     - c206
+    - c169
   - f: Credo says its
     'on': no long-term
     t: Generally no long-term commitments
     k: key phrase
     at: BL
-    sh: m o g p c
-    set: an open warehouse gate
-    s: an open warehouse gate with a wide empty yard in grey light
+    sh: c i a d c
+    set: a blank unsigned long
+    s: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above
     rows:
     - c166
   - f: and in some
@@ -167,9 +184,15 @@ scenes:
     sh: c i a d c
     set: a length of parcel
     s: a length of parcel string cut cleanly in two beside open scissors on a steel desk, seen from above, cool light
+    g:
+      note: Bill Brennan
+      lines:
+      - text: on relatively short notice to us and without penalty
+        claim: c168
+        'on': cancel
     rows:
     - c168
-  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo release, 13 Apr 2026; our sum.'
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); Credo release, 13 Apr 2026; our sum.'
 - p: 45
   id: po4
   headline: 2023 showed the risk
@@ -182,6 +205,13 @@ scenes:
     sh: w o g p c
     set: a lorry park almost
     s: a lorry park almost empty in rain with one lorry leaving
+    g:
+      points:
+      - when: February 2023
+        what: The largest customer cut its forecast
+        claim: c101
+        'on': When
+        state: 'on'
     rows:
     - c101
     - c227
@@ -190,9 +220,10 @@ scenes:
     t: A weaker economy too, Credo said
     k: key phrase
     at: TR
-    sh: m o g p c
-    set: closed corrugated steel roller
-    s: closed corrugated steel roller shutters below plain painted walls along a quiet rainy high street
+    sh: w i g p c
+    set: a quiet cable factory
+    s: a quiet cable factory with covered machines and a supervisor seen from behind looking at a short order sheet
+    people: true
     rows:
     - c227
   - f: sales fell by
@@ -201,7 +232,7 @@ scenes:
     k: figure
     at: TR
     sh: w i g p c
-    set: a tall stack of
+    set: a tall stack of 2
     s: a tall stack of boxes beside a much shorter one in a dim warehouse
     g:
       bars:
@@ -232,9 +263,9 @@ scenes:
     t: 'More large buyers: safer'
     k: key phrase
     at: BL
-    sh: w o a p w
-    set: aerial view of many 2
-    s: aerial view of many lorries arriving at a warehouse from several roads, sunny
+    sh: w o g p w
+    set: three separate large lorries
+    s: three separate large lorries of different colours being loaded at three loading docks with small boxes, sunny day
     rows:
     - c125
   - f: and links growing
@@ -280,6 +311,12 @@ scenes:
     sh: w o g p w
     set: two separate paths leading
     s: two separate paths leading over green hills toward a bright morning sky
+    g:
+      list:
+      - n: •
+        text: Two things to watch
+        claim: c128
+        'on': Two things
     rows:
     - c128
   - f: Marvell expects
@@ -290,6 +327,13 @@ scenes:
     sh: m o g p c
     set: new plain cartons stacked
     s: new plain cartons stacked at an open loading dock on a frosty winter morning
+    g:
+      points:
+      - when: January to March 2027
+        what: Marvell cable due on general sale
+        claim: c128
+        'on': first three
+        state: 'on'
     rows:
     - c128
   - f: and that should
@@ -311,6 +355,12 @@ scenes:
     sh: c i g p w
     set: a glass hourglass with
     s: a glass hourglass with sand still running on an empty wooden desk, warm evening light
+    g:
+      list:
+      - n: •
+        text: 'Credo''s next results: no date yet'
+        claim: c238
+        'on': no date
     small: as of 30 December 2026
     rows:
     - c238
@@ -322,7 +372,16 @@ scenes:
     sh: w i g p c
     set: an old balance beam
     s: an old balance beam seesaw in an empty playground under a grey blue sky, wide view
+    g:
+      rings:
+      - share: 0.5
+        shown: half?
+        label: one buyer, quarter to October 2026
+        claim: c05
+        'on': one buyer
+        colour: yellow
     rows:
     - c26
     - c136
-  src: 'Facts: Marvell release, 8 Dec 2026; Credo release, 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026.'
+    - c05
+  src: 'Facts: Marvell release, 8 Dec 2026; Credo release, 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'

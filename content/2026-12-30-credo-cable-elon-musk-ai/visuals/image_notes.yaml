@@ -104,10 +104,11 @@ images:
     setting: a large plain grey
   cr_p04_02:
     p: 4
-    note: a closed glass meeting room door seen from a dim corridor, warm light inside, an empty chair visible, nobody there.
+    note: a tired network engineer seen from behind, both hands on the back of the head, facing a server rack full of yellow glass fibre cables with many amber warning lights.
     w: 1920
     h: 1088
-    setting: a closed glass meeting
+    setting: a tired network engineer
+    people: true
   cr_p04_03:
     p: 4
     note: one thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end, laid in a long straight line across a wide polished concrete floor, seen from above at
@@ -227,10 +228,10 @@ images:
     setting: a laptop on a
   cr_p07_07:
     p: 7
-    note: a closed plain paper folder with a completely blank white label on a wooden desk seen from above, warm lamp.
+    note: a printed web page on a desk with one line covered by a solid black bar, a magnifying glass resting beside the bar, no readable words, seen from above.
     w: 1920
     h: 1088
-    setting: a closed plain paper
+    setting: a printed web page
   cr_p07_08:
     p: 7
     note: an empty conference stage with two plain armchairs and two microphones under warm stage lights, dark seating in front, no banners.
@@ -281,23 +282,33 @@ images:
     setting: a row of server
   cr_p08_07:
     p: 8
-    note: a long straight path of round floor lights in a dark corridor, one bright orange light far back behind, the rest ahead dark.
+    note: two hands pressing the restart button on a server in a tall rack with a row of amber lights, close view from the side, no face.
     w: 1920
     h: 1088
-    setting: a long straight path
+    setting: two hands pressing the
+    people: true
   cr_p09_01:
     p: 9
-    note: an empty wooden lectern with one microphone in a warm-lit hall, shallow depth of field.
+    note: three engineers seen from behind looking up at a tall server rack whose lights are green on one half and dark on the other.
     w: 1920
     h: 1088
-    setting: an empty wooden lectern
+    setting: three engineers seen from
+    people: true
   cr_p09_02:
     p: 9
-    note: a row of domino tiles toppling one after another across a dark table, wide view, cool light.
+    note: a long aisle of idle servers with dark front panels and a few blinking amber lights, one technician in the distance sitting on the floor with a laptop, seen from far off.
     w: 1920
     h: 1088
-    setting: a row of domino
+    setting: a long aisle of
+    people: true
   cr_p09_03:
+    p: 9
+    note: a network engineer seen from behind kneeling at a low server tray, unplugging a fibre cable, amber lights.
+    w: 1920
+    h: 1088
+    setting: a network engineer seen
+    people: true
+  cr_p09_04:
     p: 9
     note: a large industrial hall with rows of still machines half in orange sunset light and half in shadow.
     w: 1920
@@ -389,10 +400,11 @@ images:
     setting: six tightly packed server
   cr_p11_05:
     p: 11
-    note: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above.
+    note: a technician seen from behind stretching a yellow measuring tape along a thin flexible purple cable about as thick as a finger that runs across the tops of several server racks.
     w: 1920
     h: 1088
-    setting: a bright yellow cord
+    setting: a technician seen from
+    people: true
   cr_p11_06:
     p: 11
     note: a sprawling older data hall seen from above with widely spaced racks joined by long overhead cable runs.
@@ -407,10 +419,10 @@ images:
     setting: a long aisle with
   cr_p11_08:
     p: 11
-    note: a single red pushpin standing in a plain paper map of open countryside, close view, warm light.
+    note: extreme close view of yellow tape marking an empty floor bay beside the end of a short row of server racks, where more racks used to stand.
     w: 1920
     h: 1088
-    setting: a single red pushpin
+    setting: extreme close view of 8
   cr_p11_09:
     p: 11
     note: a thin flexible purple cable about as thick as a finger with its small flat silver metal plug lying on the floor just short of an empty port on a server rack, a visible gap, seen from above.
@@ -467,10 +479,12 @@ images:
     setting: a long bare copper
   cr_p12_06:
     p: 12
-    note: a long straight motorway running to the horizon at sunset with streaks of fast car lights.
+    note: a long thin flexible purple cable about as thick as a finger laid in wide loops on an electronics test bench, connected at one end to an oscilloscope showing a bright clean wave, gloved hands
+      adjusting a probe, no text.
     w: 1920
     h: 1088
-    setting: a long straight motorway
+    setting: a long thin flexible
+    people: true
   cr_p13_01:
     p: 13
     note: a red curtain opening on a small lit stage with a white pedestal holding a coiled thin purple cable, warm light.
@@ -539,16 +553,16 @@ images:
     setting: a plain stapled press
   cr_p14_05:
     p: 14
-    note: a row of plain glass-fronted buildings reflecting an orange dusk sky on a city street, no signs.
+    note: an open laptop on a wheeled cart in a server aisle beside racks joined by neat thin flexible purple cable about as thick as a fingers, the screen showing soft green graphs, nobody there.
     w: 1920
     h: 1088
-    setting: a row of plain
+    setting: an open laptop on
   cr_p14_06:
     p: 14
-    note: a glass of water and a pair of reading glasses on a wooden speaker lectern in warm light.
+    note: a thick neat bundle of thin flexible purple cable about as thick as a fingers running along an overhead tray and dropping into rows of server racks, seen from below.
     w: 1920
     h: 1088
-    setting: a glass of water
+    setting: a thick neat bundle
   cr_p14_07:
     p: 14
     note: a huge new data hall seen from above at a slant, racks on the left glowing blue, the right side fading into clear darkness.
@@ -575,10 +589,11 @@ images:
     setting: aerial view of a
   cr_p15_04:
     p: 15
-    note: two identical cardboard moving boxes with a potted plant and a mug on two neighbouring desks, golden evening light.
+    note: two engineers seen from behind walking out of a modern chip company lab with a cardboard box each, warm evening light through glass doors.
     w: 1920
     h: 1088
-    setting: two identical cardboard moving
+    setting: two engineers seen from
+    people: true
   cr_p15_05:
     p: 15
     note: a small bare workshop with two plain wooden desks, a desk lamp, a soldering iron and coils of wire, morning light.
@@ -611,10 +626,11 @@ images:
     setting: separate loose cable parts
   cr_p16_01:
     p: 16
-    note: a wooden kitchen table at night with a few coffee cups and a coil of cable under one hanging lamp.
+    note: two hands drawing a long cable with a plug at each end on a whiteboard with a marker, a real thin flexible purple cable about as thick as a finger lying on the ledge below, no words.
     w: 1920
     h: 1088
-    setting: a wooden kitchen table
+    setting: two hands drawing a
+    people: true
   cr_p16_02:
     p: 16
     note: extreme close view from above of one small black computer chip on a blue surface, cool light.
@@ -632,7 +648,7 @@ images:
     note: extreme close view of a tiny chip held in fine tweezers above an open cable plug shell.
     w: 1920
     h: 1088
-    setting: extreme close view of 8
+    setting: extreme close view of 9
   cr_p16_05:
     p: 16
     note: a single thin purple cable with a metal plug resting on a dark velvet stand under a bright cool spotlight.
@@ -641,16 +657,18 @@ images:
     setting: a single thin purple
   cr_p16_06:
     p: 16
-    note: an empty bar table after an industry dinner, several chairs pushed back, half full glasses, warm light.
+    note: four people seen from behind at a meeting table, one leaning back and shrugging, a single thin flexible purple cable about as thick as a finger lying in the middle of the table.
     w: 1920
     h: 1088
-    setting: an empty bar table
+    setting: four people seen from
+    people: true
   cr_p16_07:
     p: 16
-    note: two plain glass towers facing each other across a wet street on a grey day.
+    note: two engineers seen from behind at a plain trade show stand, one holding up a thick cable and the other shaking a head.
     w: 1920
     h: 1088
-    setting: two plain glass towers
+    setting: two engineers seen from 2
+    people: true
   cr_p16_08:
     p: 16
     note: a long calm wake of a boat stretching back across a grey sea toward the shore at evening.
@@ -665,10 +683,10 @@ images:
     setting: a finished coil of
   cr_p17_01:
     p: 17
-    note: a tiny green seedling sprouting from dark soil beside a small metal plug, cool morning light.
+    note: an early hand-built prototype of a purple cable with a bulky bare circuit board plug at one end on an electronics lab bench beside a soldering iron.
     w: 1920
     h: 1088
-    setting: a tiny green seedling
+    setting: an early handbuilt prototype
   cr_p17_02:
     p: 17
     note: a young green tree and beside it a tall full grown tree in the same field at golden hour.
@@ -683,10 +701,11 @@ images:
     setting: a busy city street
   cr_p17_04:
     p: 17
-    note: a black headset and a cup of coffee on a wooden desk by a tall window above city towers, warm light.
+    note: a large stock exchange trading floor with walls of bright screens showing rising coloured line charts, no words or numbers, people seen from behind.
     w: 1920
     h: 1088
-    setting: a black headset and
+    setting: a large stock exchange
+    people: true
   cr_p17_05:
     p: 17
     note: an old brass cash register with its empty drawer open on a shop counter, wide view, cool light.
@@ -707,10 +726,10 @@ images:
     setting: a dark data hall
   cr_p17_08:
     p: 17
-    note: an empty podium with a plain brass bell beside it in a bright hall, no signs.
+    note: a thick printed company prospectus open on a desk under a magnifying glass, faint unreadable lines of text, a small purple cable plug beside it.
     w: 1920
     h: 1088
-    setting: an empty podium with
+    setting: a thick printed company
   cr_p17_09:
     p: 17
     note: a pair of reading glasses and a steaming mug on a wide window ledge, snowy winter dawn outside.
@@ -719,16 +738,16 @@ images:
     setting: a pair of reading
   cr_p18_01:
     p: 18
-    note: a bright tall warehouse aisle stacked with plain unmarked cardboard boxes, warm light.
+    note: rows of open cardboard boxes on warehouse shelves each holding a neatly coiled thin flexible purple cable about as thick as a finger, seen at a slant.
     w: 1920
     h: 1088
-    setting: a bright tall warehouse
+    setting: rows of open cardboard
   cr_p18_02:
     p: 18
-    note: a forklift carrying a tall stack of plain cardboard boxes seen from a gantry above.
+    note: a forklift lifting a tall pallet of identical small boxes beside a packing table with coiled thin flexible purple cable about as thick as a fingers, bright warehouse.
     w: 1920
     h: 1088
-    setting: a forklift carrying a
+    setting: a forklift lifting a
   cr_p18_03:
     p: 18
     note: high stacks of plain boxes seen through a rain-streaked warehouse window at dusk.
@@ -737,10 +756,11 @@ images:
     setting: high stacks of plain
   cr_p18_04:
     p: 18
-    note: a long loading dock with stacked plain boxes on the left half under cool morning light, the right side open and dark.
+    note: a long packing line where workers seen from behind place coiled thin flexible purple cable about as thick as a fingers into boxes, the right side softer and darker.
     w: 1920
     h: 1088
-    setting: a long loading dock
+    setting: a long packing line
+    people: true
   cr_p18_05:
     p: 18
     note: one huge wooden crate balanced on a single narrow steel post in an empty warehouse, dramatic light.
@@ -749,11 +769,17 @@ images:
     setting: one huge wooden crate
   cr_p18_06:
     p: 18
+    note: one enormous pallet stack of boxed cables beside many tiny stacks on a dark warehouse floor, high view.
+    w: 1920
+    h: 1088
+    setting: one enormous pallet stack
+  cr_p18_07:
+    p: 18
     note: a warehouse floor with half of it filled by one big block of plain boxes and half empty.
     w: 1920
     h: 1088
     setting: a warehouse floor with
-  cr_p18_07:
+  cr_p18_08:
     p: 18
     note: an unmarked plain white lorry waiting at a closed warehouse gate in grey fog.
     w: 1920
@@ -773,10 +799,11 @@ images:
     setting: a sealed plain white
   cr_p19_03:
     p: 19
-    note: a pale blue plain envelope on a dark mail tray in a quiet office corridor, cool light.
+    note: hands holding a short stapled official filing with faint unreadable lines above a desk with a laptop.
     w: 1920
     h: 1088
-    setting: a pale blue plain
+    setting: hands holding a short
+    people: true
   cr_p19_04:
     p: 19
     note: a long factory conveyor belt carrying only a few cartons spaced far apart under cool light.
@@ -785,22 +812,23 @@ images:
     setting: a long factory conveyor
   cr_p19_05:
     p: 19
-    note: one smooth grey telephone handset with a coiled cord lying alone on a dim table.
+    note: a sound thin flexible purple cable about as thick as a finger plugged in and glowing with steady green lights on a server, working normally, extreme close view.
     w: 1920
     h: 1088
-    setting: one smooth grey telephone
+    setting: a sound thin flexible
   cr_p19_06:
     p: 19
-    note: a quiet industrial street with closed roller doors under a heavy grey winter sky.
+    note: a cable factory assembly line standing half empty with a few thin flexible purple cable about as thick as a fingers on it and unused work stations, cool light.
     w: 1920
     h: 1088
-    setting: a quiet industrial street
+    setting: a cable factory assembly
   cr_p19_07:
     p: 19
-    note: a warehouse worker's empty hand trolley beside a half empty pallet of plain boxes, cold light.
+    note: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light.
     w: 1920
     h: 1088
-    setting: a warehouse workers empty
+    setting: hands removing boxes of
+    people: true
   cr_p20_01:
     p: 20
     note: a black round speakerphone on a dark wooden table, one warm lamp, nobody there.
@@ -809,16 +837,17 @@ images:
     setting: a black round speakerphone
   cr_p20_02:
     p: 20
-    note: an empty chair at the head of a long meeting table, rain running down the window behind, cool light.
+    note: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers.
     w: 1920
     h: 1088
-    setting: an empty chair at
+    setting: a black speakerphone with
   cr_p20_03:
     p: 20
-    note: a road forking in open country under a changing sky, half sun and half dark cloud.
+    note: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light.
     w: 1920
     h: 1088
-    setting: a road forking in
+    setting: two hands holding a
+    people: true
   cr_p20_04:
     p: 20
     note: a metal weather vane swinging against a dark stormy sky.
@@ -839,10 +868,10 @@ images:
     setting: a warehouse with a
   cr_p21_03:
     p: 21
-    note: a wooden staircase seen from the side stepping down toward a dim floor, cool light.
+    note: a warehouse packing station at the end of a quiet shift with only three small boxes on a long empty belt.
     w: 1920
     h: 1088
-    setting: a wooden staircase seen
+    setting: a warehouse packing station
   cr_p21_04:
     p: 21
     note: a high jump bar in an empty stadium with the crossbar lying below its stand, late light.
@@ -875,22 +904,28 @@ images:
     setting: a wide calm sea
   cr_p22_04:
     p: 22
+    note: a bright data hall full of new AI servers with glowing blue lights and open front panels, deep perspective.
+    w: 1920
+    h: 1088
+    setting: a bright data hall
+  cr_p22_05:
+    p: 22
     note: rows of empty red chairs facing a single wooden stool under a spotlight in a dim hall.
     w: 1920
     h: 1088
     setting: rows of empty red
   cr_p23_01:
     p: 23
-    note: one single large door closed at the end of a dim corridor, cool light.
+    note: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above.
     w: 1920
     h: 1088
-    setting: one single large door
+    setting: one enormous stack of
   cr_p23_02:
     p: 23
-    note: a bright corridor with many small doors standing open, warm light spilling from each.
+    note: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above.
     w: 1920
     h: 1088
-    setting: a bright corridor with
+    setting: many separate shipping cartons
   cr_p23_03:
     p: 23
     note: aerial view of many different lorries leaving one depot along several roads, golden light.
@@ -911,10 +946,10 @@ images:
     setting: a few coins left
   cr_p25_01:
     p: 25
-    note: a fast freight train crossing open land at sunrise, motion in the wheels.
+    note: a fast busy cable factory line with hundreds of thin flexible purple cable about as thick as a fingers moving past with motion blur, bright light.
     w: 1920
     h: 1088
-    setting: a fast freight train
+    setting: a fast busy cable
   cr_p25_02:
     p: 25
     note: a sharp bend in a mountain road opening onto a bright sunny valley.
@@ -923,10 +958,11 @@ images:
     setting: a sharp bend in
   cr_p25_03:
     p: 25
-    note: a busy bright warehouse with forklifts and high stacks of plain boxes on the left, the right side darker and clear.
+    note: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above.
     w: 1920
     h: 1088
-    setting: a busy bright warehouse
+    setting: many technicians in plain
+    people: true
   cr_p25_04:
     p: 25
     note: a huge data hall with rows of racks lit bright blue, technicians far away rolling in a new rack.
@@ -942,10 +978,10 @@ images:
     setting: aerial view of a 2
   cr_p25_06:
     p: 25
-    note: a very long row of tall cargo stacks under plain bright tarpaulins glowing in late sun.
+    note: tall racks of boxed cables filling a large distribution warehouse to the roof, many forklifts busy.
     w: 1920
     h: 1088
-    setting: a very long row
+    setting: tall racks of boxed
   cr_p25_07:
     p: 25
     note: seven tall identical pallets of plain boxes standing in a row beside one small pallet.
@@ -960,10 +996,10 @@ images:
     setting: a glass jar full
   cr_p26_01:
     p: 26
-    note: a loading yard in autumn with fallen orange leaves, stacked pallets and a hand pallet truck in warm light.
+    note: boxes of coiled thin flexible purple cable about as thick as a fingers being loaded into a lorry at a loading dock on an autumn evening, orange leaves on the ground.
     w: 1920
     h: 1088
-    setting: a loading yard in
+    setting: boxes of coiled thin
   cr_p26_02:
     p: 26
     note: two stacks of plain boxes in a warehouse, the right one twice as tall as the left.
@@ -990,10 +1026,10 @@ images:
     setting: one very large data
   cr_p27_02:
     p: 27
-    note: an old black telephone handset lying on a dark table beside one small glowing red lamp, warm light.
+    note: a laptop on a desk showing a live conference call with a sound wave and no words, a notepad and pen beside it, a headset.
     w: 1920
     h: 1088
-    setting: an old black telephone
+    setting: a laptop on a 2
   cr_p27_03:
     p: 27
     note: an orange cut exactly in half on a dark wooden table, one half pushed forward, seen from above.
@@ -1026,22 +1062,23 @@ images:
     setting: two matching wooden puzzle
   cr_p27_08:
     p: 27
-    note: a closed steel filing cabinet drawer slightly open in a quiet records room, cool light.
+    note: a tall stack of printed company filings with coloured page markers and a magnifying glass on top, cool light.
     w: 1920
     h: 1088
-    setting: a closed steel filing
+    setting: a tall stack of
   cr_p28_01:
     p: 28
-    note: a wooden abacus with coloured beads, a pencil and squared graph paper on a wooden desk seen from above, warm lamp.
+    note: two hands working a calculator over printed filing tables with faint unreadable figures, a pencil and notepad, seen from above.
     w: 1920
     h: 1088
-    setting: a wooden abacus with
+    setting: two hands working a
+    people: true
   cr_p28_02:
     p: 28
-    note: a smooth clear glass jug nearly full of blue water on a steel bench, cool light.
+    note: one very large crate of boxed purple cables standing out among several small crates on a warehouse floor.
     w: 1920
     h: 1088
-    setting: a smooth clear glass
+    setting: one very large crate
   cr_p28_03:
     p: 28
     note: aerial view of a freight yard with many more containers on one side than the other, golden light.
@@ -1050,10 +1087,10 @@ images:
     setting: aerial view of a 3
   cr_p28_04:
     p: 28
-    note: a lone tree half in autumn colours and half in summer green in an open field.
+    note: a desk calendar with its pages flipping through a whole year in motion blur, no readable words or numbers.
     w: 1920
     h: 1088
-    setting: a lone tree half
+    setting: a desk calendar with
   cr_p28_05:
     p: 28
     note: one very tall glass cylinder almost full of golden sand beside a few nearly empty small ones on a dark shelf, cool light.
@@ -1080,10 +1117,11 @@ images:
     setting: six plain paper folders
   cr_p29_03:
     p: 29
-    note: plain blank coloured index cards shuffled on a dark table seen from above, cool light.
+    note: printed filing pages with rows of a table, two hands drawing a highlighter line linking one row to another on the next page, no readable words.
     w: 1920
     h: 1088
-    setting: plain blank coloured index
+    setting: printed filing pages with
+    people: true
   cr_p29_04:
     p: 29
     note: a row of six grain silos of clearly different heights against a pale sky.
@@ -1098,10 +1136,10 @@ images:
     setting: a playground swing high
   cr_p29_06:
     p: 29
-    note: a stack of boxes in a warehouse being doubled by a forklift setting a second equal stack on top.
+    note: a forklift setting a second pallet of boxed purple cables on top of a first equal one, doubling the stack.
     w: 1920
     h: 1088
-    setting: a stack of boxes
+    setting: a forklift setting a
   cr_p29_07:
     p: 29
     note: a large brass pendulum at the top of its swing in a dim tall hall.
@@ -1110,10 +1148,10 @@ images:
     setting: a large brass pendulum
   cr_p30_01:
     p: 30
-    note: a heavy ladder leaning at a steep angle against one single tall post, warm light.
+    note: one huge single order of boxed cables filling a loading bay while one small lorry waits beside it.
     w: 1920
     h: 1088
-    setting: a heavy ladder leaning
+    setting: one huge single order
   cr_p30_02:
     p: 30
     note: one large orange beach ball beside a few tiny marbles on a blue painted floor, wide view, warm light.
@@ -1170,10 +1208,11 @@ images:
     setting: ten equal blue blocks
   cr_p32_01:
     p: 32
-    note: a fast blue passenger train blurred with speed crossing open green fields on a bright day.
+    note: technicians seen from behind rolling many new server racks at once into a bright data hall.
     w: 1920
     h: 1088
-    setting: a fast blue passenger
+    setting: technicians seen from behind
+    people: true
   cr_p32_02:
     p: 32
     note: a lorry standing still on an empty road in fog with its hazard lights on.
@@ -1194,10 +1233,10 @@ images:
     setting: a thick plain bound
   cr_p32_05:
     p: 32
-    note: an open loading bay with no lorry at it, cool daylight, the right side dark and clear.
+    note: a blank purchase order form on a clipboard with an unsigned line and a pen lying beside it on a loading dock desk.
     w: 1920
     h: 1088
-    setting: an open loading bay
+    setting: a blank purchase order
   cr_p33_01:
     p: 33
     note: a long server hall where a purple cable run stops at a pillar while more racks continue far beyond it.
@@ -1218,10 +1257,11 @@ images:
     setting: a coiled thin purple
   cr_p33_04:
     p: 33
-    note: a bare stool under blue light in front of a plain dark curtain.
+    note: a technician seen from behind measuring out a thin flexible purple cable about as thick as a finger against a long steel rule on a workshop floor.
     w: 1920
     h: 1088
-    setting: a bare stool under
+    setting: a technician seen from 2
+    people: true
   cr_p33_05:
     p: 33
     note: a short coil of thin purple cable beside a smooth plain wooden rod on a pale wooden workbench.
@@ -1263,7 +1303,7 @@ images:
     note: extreme close view of two clean glass fibre tips glowing with steady blue light.
     w: 1920
     h: 1088
-    setting: extreme close view of 9
+    setting: extreme close view of 10
   cr_p35_01:
     p: 35
     note: a server hall where thin bright beams of blue fibre light cross between two distant rows of racks.
@@ -1278,10 +1318,10 @@ images:
     setting: a plain tall glass
   cr_p35_03:
     p: 35
-    note: an empty investor meeting room with a long table and a black speakerphone, warm light.
+    note: printed transcript pages fanned out with one line highlighted in yellow, faint unreadable lines, a pen beside them, seen from above.
     w: 1920
     h: 1088
-    setting: an empty investor meeting
+    setting: printed transcript pages fanned
   cr_p35_04:
     p: 35
     note: two racks a few steps apart with glowing yellow glass fibres running between them overhead, cool light.
@@ -1387,10 +1427,10 @@ images:
     people: true
   cr_p38_04:
     p: 38
-    note: a low modern technology building with blue glass under a clear sky, no signs.
+    note: extreme close view of gloved fingers holding a round silicon wafer covered in tiny chips, yellow laboratory light.
     w: 1920
     h: 1088
-    setting: a low modern technology
+    setting: extreme close view of 11
   cr_p38_05:
     p: 38
     note: a scientist bench with a round silicon wafer shining with rainbow colours held in black tweezers, close view, cool light.
@@ -1411,17 +1451,23 @@ images:
     setting: a row of electricity
   cr_p38_08:
     p: 38
+    note: extreme close view of a power meter on a server rack with a low green bar beside lit cable plugs.
+    w: 1920
+    h: 1088
+    setting: extreme close view of 12
+  cr_p38_09:
+    p: 38
     note: extreme close view of neat blue and yellow cables plugged into a server rack with a row of steady green lights.
     w: 1920
     h: 1088
-    setting: extreme close view of 10
-  cr_p38_09:
+    setting: extreme close view of 13
+  cr_p38_10:
     p: 38
     note: several small silver optical parts laid out in a tray on a blue mat seen from above.
     w: 1920
     h: 1088
     setting: several small silver optical
-  cr_p38_10:
+  cr_p38_11:
     p: 38
     note: a small plain laboratory building with lit windows at dusk seen through its front glass, benches and microscopes inside.
     w: 1920
@@ -1429,10 +1475,11 @@ images:
     setting: a small plain laboratory
   cr_p39_01:
     p: 39
-    note: a brass key resting on a closed plain leather document case on a wooden desk, warm light.
+    note: two hands shaking across a desk beside a small tray of tiny glass chips, shirt sleeves only, no faces.
     w: 1920
     h: 1088
-    setting: a brass key resting
+    setting: two hands shaking across
+    people: true
   cr_p39_02:
     p: 39
     note: two equally tall stacks of plain boxes side by side in a warehouse, warm light.
@@ -1441,10 +1488,10 @@ images:
     setting: two equally tall stacks
   cr_p39_03:
     p: 39
-    note: a big heap of coins split into two nearly equal piles on a dark table seen from above.
+    note: a small tray of tiny glass chips on one end of a long table and a huge stack of boxed purple cables on the other, wide view.
     w: 1920
     h: 1088
-    setting: a big heap of
+    setting: a small tray of
   cr_p39_04:
     p: 39
     note: a very long warehouse floor filled with neat stacks of plain boxes seen from a high balcony in warm light.
@@ -1462,13 +1509,14 @@ images:
     note: a long straight path through summer fields toward a distant plain factory, bright June light.
     w: 1920
     h: 1088
-    setting: a long straight path 2
+    setting: a long straight path
   cr_p40_02:
     p: 40
-    note: a wide river with two banks, a modern plain building on the far bank at blue hour.
+    note: a technician seen from behind sliding a small glowing optical module into a server in a rack.
     w: 1920
     h: 1088
-    setting: a wide river with
+    setting: a technician seen from 3
+    people: true
   cr_p40_03:
     p: 40
     note: a tall plain white rocket standing on a launch pad far away at dawn, smooth body, no markings.
@@ -1501,10 +1549,10 @@ images:
     setting: a crate of small
   cr_p41_01:
     p: 41
-    note: a long bridge running from close up to a distant city in clear late summer light.
+    note: a long workbench laid out from a tiny chip at the near end to coils of glass fibre at the far end, a thin flexible purple cable about as thick as a finger between them.
     w: 1920
     h: 1088
-    setting: a long bridge running
+    setting: a long workbench laid
   cr_p41_02:
     p: 41
     note: aerial view of a single glowing line of light crossing dark countryside from one building toward a far city, the right side clear night sky.
@@ -1567,10 +1615,11 @@ images:
     setting: one thin purple cable
   cr_p42_05:
     p: 42
-    note: a drawing table seen from above with small wooden blocks arranged in rows like server racks, a pencil and an eraser.
+    note: two hands moving small blocks that stand for server racks on a large floor plan of a data hall, pencil cable routes between them, no words.
     w: 1920
     h: 1088
-    setting: a drawing table seen
+    setting: two hands moving small
+    people: true
   cr_p42_06:
     p: 42
     note: a data hall seen from above where cable runs of very different lengths fan out across the floor, some purple, some glowing fibre.
@@ -1603,22 +1652,23 @@ images:
     setting: six compact racks under
   cr_p43_04:
     p: 43
-    note: an empty speaker's podium in a dark hall with one narrow spotlight beside it falling on nothing.
+    note: extreme close view of a hand plugging the small flat silver metal plug of a thin flexible purple cable about as thick as a finger into a server port with a steady green light.
     w: 1920
     h: 1088
-    setting: an empty speakers podium
+    setting: extreme close view of 14
   cr_p43_05:
     p: 43
-    note: a dark closed door with no handle plate in a dim corridor, thin light under it.
+    note: an unplugged microphone lying on its side on an empty press table, its cord coiled up, nobody speaking.
     w: 1920
     h: 1088
-    setting: a dark closed door
+    setting: an unplugged microphone lying
   cr_p44_01:
     p: 44
-    note: a lighthouse on a rock with a dark sea around it under a changing sky.
+    note: a quality inspector in gloves, seen from behind at a bright work bench, checking a thin flexible purple cable about as thick as a finger under a magnifier lamp, test racks beyond.
     w: 1920
     h: 1088
-    setting: a lighthouse on a
+    setting: a quality inspector in
+    people: true
   cr_p44_02:
     p: 44
     note: a thriving factory with full loading docks and warm lit windows at golden hour.
@@ -1651,10 +1701,10 @@ images:
     setting: ten white porcelain cups
   cr_p44_07:
     p: 44
-    note: an open warehouse gate with a wide empty yard in grey light.
+    note: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above.
     w: 1920
     h: 1088
-    setting: an open warehouse gate
+    setting: a blank unsigned long
   cr_p44_08:
     p: 44
     note: a length of parcel string cut cleanly in two beside open scissors on a steel desk, seen from above, cool light.
@@ -1669,22 +1719,23 @@ images:
     setting: a lorry park almost
   cr_p45_02:
     p: 45
-    note: closed corrugated steel roller shutters below plain painted walls along a quiet rainy high street.
+    note: a quiet cable factory with covered machines and a supervisor seen from behind looking at a short order sheet.
     w: 1920
     h: 1088
-    setting: closed corrugated steel roller
+    setting: a quiet cable factory
+    people: true
   cr_p45_03:
     p: 45
     note: a tall stack of boxes beside a much shorter one in a dim warehouse.
     w: 1920
     h: 1088
-    setting: a tall stack of
+    setting: a tall stack of 2
   cr_p45_04:
     p: 45
-    note: aerial view of many lorries arriving at a warehouse from several roads, sunny.
+    note: three separate large lorries of different colours being loaded at three loading docks with small boxes, sunny day.
     w: 1920
     h: 1088
-    setting: aerial view of many 2
+    setting: three separate large lorries
   cr_p45_05:
     p: 45
     note: a very large hall with a purple cable ending short while glowing fibres carry on to far racks.
@@ -1753,10 +1804,10 @@ images:
     setting: a neat stack of
   cr_p47_04:
     p: 47
-    note: several plain printed pages with faint grey lines and a pair of reading glasses, cool light, seen from above.
+    note: over-ear headphones beside a laptop showing an audio waveform and a printed transcript with highlighted unreadable lines.
     w: 1920
     h: 1088
-    setting: several plain printed pages
+    setting: overear headphones beside a
   cr_p47_05:
     p: 47
     note: a quiet harbour at blue hour with calm water and distant lights.
@@ -1765,7 +1816,7 @@ images:
     setting: a quiet harbour at
   cr_p47_06:
     p: 47
-    note: two identical wooden doors side by side in a warm terracotta wall, wide view, late sun.
+    note: one long thin flexible purple cable about as thick as a finger stretched beside a wooden metre rule on the left and one large single order crate on the right.
     w: 1920
     h: 1088
-    setting: two identical wooden doors
+    setting: one long thin flexible 2

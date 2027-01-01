@@ -21,3 +21,12 @@ reframe: {c1h.1: {'on': flaps, z: 1.25, fx: 50, fy: 40, soft: 0, bright: 0.95, t
 # the name card is gone before the timeline's words come up
 early_out: [h02.0]
 gbox: {h03.2: [120, 160, 1680, 315], h03.3: [120, 165, 1680, 480], po3.0: [160, 232, 1600, 580]}
+
+ops:
+  'May 2000': ['', '']
+  '27 Jan 2022': ['', '']
+  'May 2022': ['', '']
+  '14 Feb 2023': ['', '']
+  '-$28.4M': ['', '']
+  '2': ['', '']
+  '+101.5%': ['', '']

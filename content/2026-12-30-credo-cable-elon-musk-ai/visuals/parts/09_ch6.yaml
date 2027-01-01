@@ -43,9 +43,9 @@ scenes:
     t: 'Credo: buying a chip developer'
     k: key phrase
     at: BL
-    sh: w o g p c
-    set: a low modern technology
-    s: a low modern technology building with blue glass under a clear sky, no signs
+    sh: c i a p w
+    set: extreme close view of 11
+    s: extreme close view of gloved fingers holding a round silicon wafer covered in tiny chips, yellow laboratory light
     rows:
     - c142
   - f: which develops chips
@@ -81,10 +81,21 @@ scenes:
     sh: w o g p c
     set: a row of electricity
     s: a row of electricity pylons and power lines against a deep blue dusk sky, clear space on the right
-    q:
+    q: &id001
       who: Bill Brennan
       when: 13 April 2026
       where: Credo's release
+    rows:
+    - c258
+  - f: reliability and power
+    'on': reliability and power
+    t: '"The two constraints that matter most at scale: reliability and power efficiency"'
+    k: quote
+    at: R
+    sh: c i g p c
+    set: extreme close view of 12
+    s: extreme close view of a power meter on a server rack with a low green bar beside lit cable plugs
+    q: *id001
     rows:
     - c258
   - f: In plain words
@@ -93,7 +104,7 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: extreme close view of 10
+    set: extreme close view of 13
     s: extreme close view of neat blue and yellow cables plugged into a server rack with a row of steady green lights
     rows:
     - c258
@@ -133,8 +144,9 @@ scenes:
     k: date
     at: BL
     sh: c i g p w
-    set: a brass key resting
-    s: a brass key resting on a closed plain leather document case on a wooden desk, warm light
+    set: two hands shaking across
+    s: two hands shaking across a desk beside a small tray of tiny glass chips, shirt sleeves only, no faces
+    people: true
     rows:
     - c142
   - f: and it was
@@ -168,9 +180,9 @@ scenes:
     t: About 97% of a year's sales
     k: figure
     at: TR
-    sh: c i a p w
-    set: a big heap of
-    s: a big heap of coins split into two nearly equal piles on a dark table seen from above
+    sh: w i g p c
+    set: a small tray of
+    s: a small tray of tiny glass chips on one end of a long table and a huge stack of boxed purple cables on the other, wide view
     rows:
     - c143
   - f: everything Credo had
@@ -185,12 +197,18 @@ scenes:
     - c44
   - f: which had ended
     'on': that same month
-    t: The year ended May 2026
+    t: The financial year ends
     k: date
     at: BL
     sh: w o g p w
     set: green late spring trees
     s: green late spring trees along a road leading to a plain office park at evening
+    g:
+      list:
+      - n: •
+        text: The financial year ended that same month
+        claim: c44
+        'on': ended
     rows:
     - c142
     - c44
@@ -205,8 +223,14 @@ scenes:
     k: date
     at: BL
     sh: m o g p w
-    set: a long straight path 2
+    set: a long straight path
     s: a long straight path through summer fields toward a distant plain factory, bright June light
+    g:
+      list:
+      - n: •
+        text: Less than six weeks after the deal closed
+        claim: c233
+        'on': Less than
     rows:
     - c233
   - f: the other side
@@ -214,9 +238,10 @@ scenes:
     t: The other side of this story
     k: key phrase
     at: BL
-    sh: m o g p c
-    set: a wide river with
-    s: a wide river with two banks, a modern plain building on the far bank at blue hour
+    sh: m i g p c
+    set: a technician seen from 3
+    s: a technician seen from behind sliding a small glowing optical module into a server in a rack
+    people: true
     rows:
     - c131
   - f: SpaceX already owned
@@ -291,9 +316,9 @@ scenes:
     t: 1 September 2026, in writing
     k: date
     at: BL
-    sh: w o g p w
-    set: a long bridge running
-    s: a long bridge running from close up to a distant city in clear late summer light
+    sh: w i a p c
+    set: a long workbench laid
+    s: a long workbench laid out from a tiny chip at the near end to coils of glass fibre at the far end, a thin flexible purple cable about as thick as a finger between them
     rows:
     - c205
   - f: '"Our portfolio now'
@@ -358,6 +383,13 @@ scenes:
     sh: w i g p c
     set: a wide open loading
     s: a wide open loading bay with a single small forklift and one pallet in a large empty warehouse, cool light
+    g:
+      terms:
+      - big: $436.8M
+        small: all sales, year to May 2025
+        claim: c214
+        'on': whole company
+        colour: yellow
     rows:
     - c214
   - f: He expects his
@@ -403,6 +435,12 @@ scenes:
     sh: w o g p w
     set: a calm flat lake
     s: a calm flat lake at sunrise with one small jetty
+    g:
+      list:
+      - n: •
+        text: 'Brennan: not concerned'
+        claim: c121
+        'on': concerned
     rows:
     - c121
   - f: and he pointed
@@ -437,9 +475,10 @@ scenes:
     t: Designs can change, he added
     k: key phrase
     at: TR
-    sh: m i a p c
-    set: a drawing table seen
-    s: a drawing table seen from above with small wooden blocks arranged in rows like server racks, a pencil and an eraser
+    sh: c i a d w
+    set: two hands moving small
+    s: two hands moving small blocks that stand for server racks on a large floor plan of a data hall, pencil cable routes between them, no words
+    people: true
     rows:
     - c121
   - f: and connections

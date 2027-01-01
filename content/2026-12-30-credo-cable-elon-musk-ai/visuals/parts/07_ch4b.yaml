@@ -12,9 +12,10 @@ scenes:
     t: Our sum, from the filing's shares
     k: label
     at: BL
-    sh: m i a p w
-    set: a wooden abacus with
-    s: a wooden abacus with coloured beads, a pencil and squared graph paper on a wooden desk seen from above, warm lamp
+    sh: c i a d w
+    set: two hands working a
+    s: two hands working a calculator over printed filing tables with faint unreadable figures, a pencil and notepad, seen from above
+    people: true
     rows:
     - c202
   - f: how much of
@@ -22,9 +23,9 @@ scenes:
     t: How much came from one buyer?
     k: key phrase
     at: TR
-    sh: c i g p c
-    set: a smooth clear glass
-    s: a smooth clear glass jug nearly full of blue water on a steel bench, cool light
+    sh: w i g p c
+    set: one very large crate
+    s: one very large crate of boxed purple cables standing out among several small crates on a warehouse floor
     rows:
     - c202
   - f: Credo's sales for
@@ -35,6 +36,13 @@ scenes:
     sh: w o a p w
     set: aerial view of a 3
     s: aerial view of a freight yard with many more containers on one side than the other, golden light
+    g:
+      terms:
+      - big: +$272M
+        small: more in sales than a year before, our sum
+        claim: c198
+        'on': 272 million
+        colour: yellow
     rows:
     - c198
   - f: in a year
@@ -42,9 +50,9 @@ scenes:
     t: One year apart
     k: label
     at: BL
-    sh: w o g p c
-    set: a lone tree half
-    s: a lone tree half in autumn colours and half in summer green in an open field
+    sh: c i g p w
+    set: a desk calendar with
+    s: a desk calendar with its pages flipping through a whole year in motion blur, no readable words or numbers
     rows:
     - c198
   - f: About 85 percent
@@ -56,25 +64,13 @@ scenes:
     set: one very tall glass
     s: one very tall glass cylinder almost full of golden sand beside a few nearly empty small ones on a dark shelf, cool light
     g:
-      bars:
-      - label: xAI, we think
-        value: 232.6
-        shown: +$233M
-        colour: cyan
-        claim: c199
+      rings:
+      - share: 0.85
+        shown: 85%
+        label: of the rise came from one buyer, our sum
+        claim: c202
         'on': 85 percent
-      - label: Everyone else
-        value: 87.3
-        shown: +$87M
         colour: yellow
-        claim: c201
-        'on': One other
-      - label: Customer D
-        value: -47.7
-        shown: -$48M
-        colour: lime
-        claim: c200
-        'on': shrank
     rows:
     - c199
     - c200
@@ -88,9 +84,31 @@ scenes:
     sh: w o g p w
     set: many small wooden rowing
     s: many small wooden rowing boats heading out together on bright water, seen from above
+    g:
+      bars:
+      - label: Customer A
+        value: 233
+        shown: +$233M
+        colour: cyan
+        claim: c199
+        'on': everyone else
+      - label: Customer D
+        value: 48
+        shown: -$48M
+        colour: yellow
+        claim: c200
+        'on': taken together
+      - label: Everyone else
+        value: 87
+        shown: +$87M
+        colour: lime
+        claim: c201
+        'on': grew
     small: our sum
     rows:
     - c201
+    - c199
+    - c200
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; our sum.'
 - p: 29
   id: c4h
@@ -114,19 +132,57 @@ scenes:
     sh: c i a d w
     set: six plain paper folders
     s: six plain paper folders in a neat row on a long wooden table seen from above, warm light
+    g:
+      points:
+      - when: Aug 2025
+        what: about $78M
+        claim: c54
+        'on': followed
+        state: 'on'
+      - when: Nov 2025
+        what: about $43M
+        claim: c55
+        'on': back through
+        state: 'on'
+      - when: Jan 2026
+        what: about $159M
+        claim: c56
+        'on': six quarters
+        state: 'on'
+      - when: May 2026
+        what: about $148M
+        claim: c57
+        'on': quarters of
+        state: 'on'
+      - when: Aug 2026
+        what: about $134M
+        claim: c58
+        'on': of filings
+        state: 'on'
+      - when: Oct 2026
+        what: about $275M
+        claim: c45
+        'on': filings
+        state: 'on'
     rows:
     - c54
+    - c55
+    - c56
+    - c57
+    - c58
+    - c45
   - f: Credo doesn't always
     'on': same letter
     t: 'Letters change: the matching is ours'
     k: key phrase
     at: BL
-    sh: c i a p c
-    set: plain blank coloured index
-    s: plain blank coloured index cards shuffled on a dark table seen from above, cool light
+    sh: c i a d c
+    set: printed filing pages with
+    s: printed filing pages with rows of a table, two hands drawing a highlighter line linking one row to another on the next page, no readable words
+    people: true
     rows:
     - c244
-  src: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Forms 10-K and 10-Q; our sum.'
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; Credo Forms 10-K and 10-Q; our sum.'
 - p: 29
   id: c4i
   headline: Six quarters
@@ -192,6 +248,18 @@ scenes:
     sh: m o g p w
     set: a playground swing high
     s: a playground swing high in the air against an orange evening sky, empty seat
+    g:
+      points:
+      - when: Quarter to Aug 2025
+        what: about $78M
+        claim: c54
+        'on': Sales to
+        state: 'on'
+      - when: Quarter to Nov 2025
+        what: about $43M
+        claim: c55
+        'on': nearly halved
+        state: 'on'
     rows:
     - c54
     - c55
@@ -201,8 +269,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p w
-    set: a stack of boxes
-    s: a stack of boxes in a warehouse being doubled by a forklift setting a second equal stack on top
+    set: a forklift setting a
+    s: a forklift setting a second pallet of boxed purple cables on top of a first equal one, doubling the stack
     rows:
     - c59
     - c45
@@ -229,9 +297,9 @@ scenes:
     t: Credo has leaned harder before
     k: key phrase
     at: BL
-    sh: c i g p w
-    set: a heavy ladder leaning
-    s: a heavy ladder leaning at a steep angle against one single tall post, warm light
+    sh: w i g p w
+    set: one huge single order
+    s: one huge single order of boxed cables filling a loading bay while one small lorry waits beside it
     rows:
     - c231
   - f: In the year
@@ -260,6 +328,18 @@ scenes:
     sh: c i a p w
     set: three equal stacks of
     s: three equal stacks of coins on a dark table, two of them moved to one side, seen from above
+    g:
+      terms:
+      - big: '2'
+        small: dollars from one buyer
+        claim: c231
+        'on': nearly two
+        colour: yellow
+      - big: in 3
+        small: year to May 2025
+        claim: c231
+        'on': every three
+        colour: cyan
     rows:
     - c231
   - f: It's the big
@@ -286,6 +366,12 @@ scenes:
     sh: w i g p w
     set: a single empty wooden
     s: a single empty wooden chair in a pool of warm light in a dark theatre, seen from far back
+    g:
+      list:
+      - n: •
+        text: Swings are nothing new, he says
+        claim: c123
+        'on': Brennan has
     rows:
     - c123
   - f: On the December
@@ -296,6 +382,12 @@ scenes:
     sh: m o g p w
     set: ocean waves rolling regularly
     s: ocean waves rolling regularly onto a beach at golden hour, seen from a pier
+    g:
+      note: Bill Brennan
+      lines:
+      - text: this is not something that's new
+        claim: c123
+        'on': nothing new
     rows:
     - c123
   - f: and that they
@@ -331,6 +423,13 @@ scenes:
     sh: w o a p c
     set: five large wooden crates
     s: five large wooden crates set down in front of five closed warehouse doors, seen from above
+    g:
+      terms:
+      - big: 3 to 5
+        small: customers each above a tenth of sales, he expects
+        claim: c124
+        'on': three to five
+        colour: yellow
     small: the finance chief's forecast
     rows:
     - c124
@@ -342,6 +441,14 @@ scenes:
     sh: c i a p c
     set: ten equal blue blocks
     s: ten equal blue blocks in a row on a dark table with one block pulled forward, seen from above
+    g:
+      rings:
+      - share: 0.1
+        shown: a tenth+
+        label: of sales, each of those customers
+        claim: c124
+        'on': a tenth
+        colour: yellow
     rows:
     - c124
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'
@@ -354,19 +461,26 @@ scenes:
     t: He spoke of customers speeding up
     k: key phrase
     at: BL
-    sh: m o g p w
-    set: a fast blue passenger
-    s: a fast blue passenger train blurred with speed crossing open green fields on a bright day
+    sh: w i g p w
+    set: technicians seen from behind
+    s: technicians seen from behind rolling many new server racks at once into a bright data hall
+    people: true
     rows:
     - c123
   - f: and in February
     'on': slowed down
-    t: 'February 2023: one slowed down'
+    t: One had slowed down
     k: date
     at: TR
     sh: w o g p c
     set: a lorry standing still
     s: a lorry standing still on an empty road in fog with its hazard lights on
+    g:
+      list:
+      - n: •
+        text: One buyer had already slowed down
+        claim: c101
+        'on': February 2023
     rows:
     - c101
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Credo Form 8-K, 14 Feb 2023.'
@@ -386,12 +500,18 @@ scenes:
     - c166
   - f: Credo's annual report
     'on': June 2026
-    t: Annual report, June 2026
+    t: The annual report
     k: date
     at: TR
     sh: c i a d w
     set: a thick plain bound
     s: a thick plain bound annual report with a blank dark blue cover on a wooden desk seen from above, warm light
+    g:
+      list:
+      - n: •
+        text: Credo's annual report, filed in June
+        claim: c166
+        'on': June 2026
     rows:
     - c166
   - f: '"We generally do'
@@ -399,9 +519,9 @@ scenes:
     t: '"We generally do not obtain long-term commitments with our customers"'
     k: quote
     at: R
-    sh: w i g p c
-    set: an open loading bay
-    s: an open loading bay with no lorry at it, cool daylight, the right side dark and clear
+    sh: c i a p c
+    set: a blank purchase order
+    s: a blank purchase order form on a clipboard with an unsigned line and a pen lying beside it on a loading dock desk
     q:
       who: Credo's annual report
       when: 15 June 2026

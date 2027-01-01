@@ -48,8 +48,8 @@ scenes:
     k: label
     at: TR
     sh: c i a d c
-    set: several plain printed pages
-    s: several plain printed pages with faint grey lines and a pair of reading glasses, cool light, seen from above
+    set: overear headphones beside a
+    s: over-ear headphones beside a laptop showing an audio waveform and a printed transcript with highlighted unreadable lines
     rows:
     - c06
   - f: This video is
@@ -60,15 +60,25 @@ scenes:
     sh: w o g p c
     set: a quiet harbour at
     s: a quiet harbour at blue hour with calm water and distant lights
+    g:
+      list:
+      - n: '1'
+        text: For education only
+        claim: ''
+        'on': education
+      - n: '2'
+        text: Not investment advice
+        claim: ''
+        'on': investment
     rows: []
   - f: If you ran
     'on': worry you more
     t: One buyer, or one more metre?
     k: key phrase
     at: LB
-    sh: w o g p w
-    set: two identical wooden doors
-    s: two identical wooden doors side by side in a warm terracotta wall, wide view, late sun
+    sh: m i a p w
+    set: one long thin flexible 2
+    s: one long thin flexible purple cable about as thick as a finger stretched beside a wooden metre rule on the left and one large single order crate on the right
     rows:
     - c26
     - c127

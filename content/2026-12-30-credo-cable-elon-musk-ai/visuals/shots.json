@@ -117,7 +117,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a closed glass meeting"
+  "setting": "a tired network engineer"
  },
  "cr_p04_03": {
   "framing": "wide",
@@ -267,7 +267,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a laptop on a"
  },
@@ -277,7 +277,7 @@
   "angle": "aerial",
   "kind": "document",
   "tone": "warm",
-  "setting": "a closed plain paper"
+  "setting": "a printed web page"
  },
  "cr_p07_08": {
   "framing": "wide",
@@ -291,7 +291,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a single stage microphone"
  },
@@ -344,20 +344,20 @@
   "setting": "a row of server"
  },
  "cr_p08_07": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a long straight path"
+  "setting": "two hands pressing the"
  },
  "cr_p09_01": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "an empty wooden lectern"
+  "setting": "three engineers seen from"
  },
  "cr_p09_02": {
   "framing": "wide",
@@ -365,9 +365,17 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a row of domino"
+  "setting": "a long aisle of"
  },
  "cr_p09_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a network engineer seen"
+ },
+ "cr_p09_04": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
@@ -490,10 +498,10 @@
  "cr_p11_05": {
   "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a bright yellow cord"
+  "setting": "a technician seen from"
  },
  "cr_p11_06": {
   "framing": "wide",
@@ -512,12 +520,12 @@
   "setting": "a long aisle with"
  },
  "cr_p11_08": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a single red pushpin"
+  "tone": "cool",
+  "setting": "extreme close view of 8"
  },
  "cr_p11_09": {
   "framing": "close",
@@ -592,12 +600,12 @@
   "setting": "a long bare copper"
  },
  "cr_p12_06": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a long straight motorway"
+  "tone": "cool",
+  "setting": "a long thin flexible"
  },
  "cr_p13_01": {
   "framing": "medium",
@@ -619,7 +627,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a single glass of"
  },
@@ -627,7 +635,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a blank paper note"
  },
@@ -688,20 +696,20 @@
   "setting": "a plain stapled press"
  },
  "cr_p14_05": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "medium",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a row of plain"
+  "tone": "cool",
+  "setting": "an open laptop on"
  },
  "cr_p14_06": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a glass of water"
+  "setting": "a thick neat bundle"
  },
  "cr_p14_07": {
   "framing": "wide",
@@ -731,17 +739,17 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "aerial view of a"
  },
  "cr_p15_04": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
-  "kind": "document",
+  "angle": "ground",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "two identical cardboard moving"
+  "setting": "two engineers seen from"
  },
  "cr_p15_05": {
   "framing": "medium",
@@ -755,7 +763,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a large plain corporate"
  },
@@ -763,7 +771,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a snowy winter town"
  },
@@ -784,12 +792,12 @@
   "setting": "separate loose cable parts"
  },
  "cr_p16_01": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a wooden kitchen table"
+  "setting": "two hands drawing a"
  },
  "cr_p16_02": {
   "framing": "close",
@@ -813,7 +821,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "extreme close view of 8"
+  "setting": "extreme close view of 9"
  },
  "cr_p16_05": {
   "framing": "medium",
@@ -829,21 +837,21 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an empty bar table"
+  "setting": "four people seen from"
  },
  "cr_p16_07": {
   "framing": "medium",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two plain glass towers"
+  "setting": "two engineers seen from 2"
  },
  "cr_p16_08": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a long calm wake"
  },
@@ -856,12 +864,12 @@
   "setting": "a finished coil of"
  },
  "cr_p17_01": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a tiny green seedling"
+  "tone": "warm",
+  "setting": "an early handbuilt prototype"
  },
  "cr_p17_02": {
   "framing": "wide",
@@ -875,17 +883,17 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a busy city street"
  },
  "cr_p17_04": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a black headset and"
+  "tone": "cool",
+  "setting": "a large stock exchange"
  },
  "cr_p17_05": {
   "framing": "wide",
@@ -899,7 +907,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a round pie on"
  },
@@ -912,42 +920,42 @@
   "setting": "a dark data hall"
  },
  "cr_p17_08": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
+  "angle": "aerial",
+  "kind": "document",
   "tone": "warm",
-  "setting": "an empty podium with"
+  "setting": "a thick printed company"
  },
  "cr_p17_09": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a pair of reading"
  },
  "cr_p18_01": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "a bright tall warehouse"
- },
- "cr_p18_02": {
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a forklift carrying a"
+  "setting": "rows of open cardboard"
+ },
+ "cr_p18_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a forklift lifting a"
  },
  "cr_p18_03": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "high stacks of plain"
  },
@@ -957,7 +965,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a long loading dock"
+  "setting": "a long packing line"
  },
  "cr_p18_05": {
   "framing": "close",
@@ -970,16 +978,24 @@
  "cr_p18_06": {
   "framing": "wide",
   "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one enormous pallet stack"
+ },
+ "cr_p18_07": {
+  "framing": "wide",
+  "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
   "setting": "a warehouse floor with"
  },
- "cr_p18_07": {
+ "cr_p18_08": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "an unmarked plain white"
  },
@@ -995,17 +1011,17 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a sealed plain white"
  },
  "cr_p19_03": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
+  "angle": "aerial",
+  "kind": "document",
   "tone": "cool",
-  "setting": "a pale blue plain"
+  "setting": "hands holding a short"
  },
  "cr_p19_04": {
   "framing": "medium",
@@ -1021,53 +1037,53 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "one smooth grey telephone"
+  "setting": "a sound thin flexible"
  },
  "cr_p19_06": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a quiet industrial street"
+  "setting": "a cable factory assembly"
  },
  "cr_p19_07": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a warehouse workers empty"
+  "setting": "hands removing boxes of"
  },
  "cr_p20_01": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a black round speakerphone"
  },
  "cr_p20_02": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "an empty chair at"
+  "setting": "a black speakerphone with"
  },
  "cr_p20_03": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a road forking in"
+  "setting": "two hands holding a"
  },
  "cr_p20_04": {
   "framing": "close",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a metal weather vane"
  },
@@ -1090,10 +1106,10 @@
  "cr_p21_03": {
   "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a wooden staircase seen"
+  "setting": "a warehouse packing station"
  },
  "cr_p21_04": {
   "framing": "wide",
@@ -1107,7 +1123,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a nearly empty storeroom"
  },
@@ -1115,7 +1131,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a sunrise over a"
  },
@@ -1141,23 +1157,31 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "rows of empty red"
+  "setting": "a bright data hall"
  },
- "cr_p23_01": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "one single large door"
- },
- "cr_p23_02": {
+ "cr_p22_05": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "rows of empty red"
+ },
+ "cr_p23_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a bright corridor with"
+  "setting": "one enormous stack of"
+ },
+ "cr_p23_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "many separate shipping cartons"
  },
  "cr_p23_03": {
   "framing": "wide",
@@ -1179,33 +1203,33 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a few coins left"
  },
  "cr_p25_01": {
   "framing": "wide",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a fast freight train"
+  "setting": "a fast busy cable"
  },
  "cr_p25_02": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a sharp bend in"
  },
  "cr_p25_03": {
   "framing": "wide",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a busy bright warehouse"
+  "setting": "many technicians in plain"
  },
  "cr_p25_04": {
   "framing": "wide",
@@ -1225,17 +1249,17 @@
  },
  "cr_p25_06": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a very long row"
+  "setting": "tall racks of boxed"
  },
  "cr_p25_07": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "seven tall identical pallets"
  },
@@ -1243,7 +1267,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a glass jar full"
  },
@@ -1252,8 +1276,8 @@
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a loading yard in"
+  "tone": "warm",
+  "setting": "boxes of coiled thin"
  },
  "cr_p26_02": {
   "framing": "wide",
@@ -1288,18 +1312,18 @@
   "setting": "one very large data"
  },
  "cr_p27_02": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an old black telephone"
+  "setting": "a laptop on a 2"
  },
  "cr_p27_03": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "an orange cut exactly"
  },
@@ -1331,7 +1355,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two matching wooden puzzle"
  },
@@ -1339,41 +1363,41 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
-  "setting": "a closed steel filing"
+  "setting": "a tall stack of"
  },
  "cr_p28_01": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "document",
   "tone": "warm",
-  "setting": "a wooden abacus with"
+  "setting": "two hands working a"
  },
  "cr_p28_02": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a smooth clear glass"
+  "setting": "one very large crate"
  },
  "cr_p28_03": {
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "aerial view of a 3"
  },
  "cr_p28_04": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "close",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a lone tree half"
+  "tone": "warm",
+  "setting": "a desk calendar with"
  },
  "cr_p28_05": {
   "framing": "wide",
@@ -1387,7 +1411,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "many small wooden rowing"
  },
@@ -1403,7 +1427,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "warm",
   "setting": "six plain paper folders"
  },
@@ -1411,9 +1435,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
-  "setting": "plain blank coloured index"
+  "setting": "printed filing pages with"
  },
  "cr_p29_04": {
   "framing": "wide",
@@ -1427,7 +1451,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a playground swing high"
  },
@@ -1437,7 +1461,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a stack of boxes"
+  "setting": "a forklift setting a"
  },
  "cr_p29_07": {
   "framing": "wide",
@@ -1448,12 +1472,12 @@
   "setting": "a large brass pendulum"
  },
  "cr_p30_01": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a heavy ladder leaning"
+  "setting": "one huge single order"
  },
  "cr_p30_02": {
   "framing": "wide",
@@ -1467,7 +1491,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "three equal stacks of"
  },
@@ -1483,7 +1507,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a single empty wooden"
  },
@@ -1491,7 +1515,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "ocean waves rolling regularly"
  },
@@ -1515,7 +1539,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "five large wooden crates"
  },
@@ -1523,23 +1547,23 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "ten equal blue blocks"
  },
  "cr_p32_01": {
-  "framing": "medium",
-  "place": "outside",
+  "framing": "wide",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a fast blue passenger"
+  "setting": "technicians seen from behind"
  },
  "cr_p32_02": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a lorry standing still"
  },
@@ -1555,17 +1579,17 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a thick plain bound"
  },
  "cr_p32_05": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "an open loading bay"
+  "setting": "a blank purchase order"
  },
  "cr_p33_01": {
   "framing": "wide",
@@ -1592,12 +1616,12 @@
   "setting": "a coiled thin purple"
  },
  "cr_p33_04": {
-  "framing": "wide",
+  "framing": "medium",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a bare stool under"
+  "setting": "a technician seen from 2"
  },
  "cr_p33_05": {
   "framing": "close",
@@ -1611,7 +1635,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a wooden jetty that"
  },
@@ -1653,7 +1677,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "extreme close view of 9"
+  "setting": "extreme close view of 10"
  },
  "cr_p35_01": {
   "framing": "wide",
@@ -1667,17 +1691,17 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a plain tall glass"
  },
  "cr_p35_03": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
+  "angle": "aerial",
+  "kind": "document",
   "tone": "warm",
-  "setting": "an empty investor meeting"
+  "setting": "printed transcript pages fanned"
  },
  "cr_p35_04": {
   "framing": "medium",
@@ -1755,7 +1779,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a stapled plain document"
  },
@@ -1779,7 +1803,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "old telephone poles with"
  },
@@ -1816,12 +1840,12 @@
   "setting": "a clean room with"
  },
  "cr_p38_04": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a low modern technology"
+  "tone": "warm",
+  "setting": "extreme close view of 11"
  },
  "cr_p38_05": {
   "framing": "close",
@@ -1852,10 +1876,18 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "extreme close view of 10"
+  "tone": "cool",
+  "setting": "extreme close view of 12"
  },
  "cr_p38_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view of 13"
+ },
+ "cr_p38_10": {
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
@@ -1863,7 +1895,7 @@
   "tone": "cool",
   "setting": "several small silver optical"
  },
- "cr_p38_10": {
+ "cr_p38_11": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -1877,7 +1909,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a brass key resting"
+  "setting": "two hands shaking across"
  },
  "cr_p39_02": {
   "framing": "wide",
@@ -1888,12 +1920,12 @@
   "setting": "two equally tall stacks"
  },
  "cr_p39_03": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a big heap of"
+  "tone": "cool",
+  "setting": "a small tray of"
  },
  "cr_p39_04": {
   "framing": "wide",
@@ -1907,7 +1939,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "green late spring trees"
  },
@@ -1915,17 +1947,17 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
-  "setting": "a long straight path 2"
+  "setting": "a long straight path"
  },
  "cr_p40_02": {
   "framing": "medium",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a wide river with"
+  "setting": "a technician seen from 3"
  },
  "cr_p40_03": {
   "framing": "wide",
@@ -1969,11 +2001,11 @@
  },
  "cr_p41_01": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a long bridge running"
+  "tone": "cool",
+  "setting": "a long workbench laid"
  },
  "cr_p41_02": {
   "framing": "wide",
@@ -2003,7 +2035,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a wide open loading"
  },
@@ -2035,7 +2067,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a calm flat lake"
  },
@@ -2056,12 +2088,12 @@
   "setting": "one thin purple cable"
  },
  "cr_p42_05": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "a drawing table seen"
+  "kind": "document",
+  "tone": "warm",
+  "setting": "two hands moving small"
  },
  "cr_p42_06": {
   "framing": "wide",
@@ -2104,34 +2136,34 @@
   "setting": "six compact racks under"
  },
  "cr_p43_04": {
-  "framing": "wide",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view of 14"
+ },
+ "cr_p43_05": {
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "an empty speakers podium"
+  "setting": "an unplugged microphone lying"
  },
- "cr_p43_05": {
+ "cr_p44_01": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a dark closed door"
- },
- "cr_p44_01": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "a lighthouse on a"
+  "setting": "a quality inspector in"
  },
  "cr_p44_02": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a thriving factory with"
  },
@@ -2163,23 +2195,23 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "ten white porcelain cups"
  },
  "cr_p44_07": {
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
   "tone": "cool",
-  "setting": "an open warehouse gate"
+  "setting": "a blank unsigned long"
  },
  "cr_p44_08": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a length of parcel"
  },
@@ -2187,17 +2219,17 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a lorry park almost"
  },
  "cr_p45_02": {
-  "framing": "medium",
-  "place": "outside",
+  "framing": "wide",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "closed corrugated steel roller"
+  "setting": "a quiet cable factory"
  },
  "cr_p45_03": {
   "framing": "wide",
@@ -2205,15 +2237,15 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "a tall stack of"
+  "setting": "a tall stack of 2"
  },
  "cr_p45_04": {
   "framing": "wide",
   "place": "outside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "aerial view of many 2"
+  "setting": "three separate large lorries"
  },
  "cr_p45_05": {
   "framing": "wide",
@@ -2243,7 +2275,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two separate paths leading"
  },
@@ -2251,7 +2283,7 @@
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "new plain cartons stacked"
  },
@@ -2267,7 +2299,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "a glass hourglass with"
  },
@@ -2275,7 +2307,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "an old balance beam"
  },
@@ -2309,22 +2341,22 @@
   "angle": "aerial",
   "kind": "document",
   "tone": "cool",
-  "setting": "several plain printed pages"
+  "setting": "overear headphones beside a"
  },
  "cr_p47_05": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a quiet harbour at"
  },
  "cr_p47_06": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "two identical wooden doors"
+  "setting": "one long thin flexible 2"
  }
 }

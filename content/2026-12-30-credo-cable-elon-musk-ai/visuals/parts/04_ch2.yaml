@@ -40,6 +40,16 @@ scenes:
     sh: w o a p w
     set: aerial view of a
     s: aerial view of a technology office park with low plain buildings and car parks in late summer light
+    g:
+      list:
+      - n: '1'
+        text: 'Job Lam: Marvell, 1997 to 2008'
+        claim: c80
+        'on': Job Lam
+      - n: '2'
+        text: 'Lawrence Cheng: Marvell, 1997 to 2008'
+        claim: c81
+        'on': Lawrence Cheng
     rows:
     - c80
     - c81
@@ -48,9 +58,10 @@ scenes:
     t: 'August 2008: they leave Marvell'
     k: date
     at: BL
-    sh: c i a d w
-    set: two identical cardboard moving
-    s: two identical cardboard moving boxes with a potted plant and a mug on two neighbouring desks, golden evening light
+    sh: m i g p w
+    set: two engineers seen from
+    s: two engineers seen from behind walking out of a modern chip company lab with a cardboard box each, warm evening light through glass doors
+    people: true
     rows:
     - c80
     - c81
@@ -83,6 +94,18 @@ scenes:
     sh: w o g p c
     set: a large plain corporate
     s: a large plain corporate campus building behind trees on an overcast day, no signs
+    g:
+      terms:
+      - big: May 2000
+        small: Brennan joins Marvell
+        claim: c84
+        'on': Brennan was
+        colour: yellow
+      - big: Aug 2011
+        small: he leaves, 11 years on
+        claim: c84
+        'on': 11 years
+        colour: cyan
     rows:
     - c84
   - f: and he took over
@@ -93,6 +116,13 @@ scenes:
     sh: m i g p w
     set: a snowy winter town
     s: a snowy winter town seen at sunset from a hilltop, warm lights coming on
+    g:
+      points:
+      - when: December 2013
+        what: Brennan takes over at Credo
+        claim: c83
+        'on': took over
+        state: 'on'
     rows:
     - c83
   src: 'Facts: Credo proxy statement, 25 Aug 2026.'
@@ -131,9 +161,10 @@ scenes:
     t: 'About 2017 or 2018: a bet'
     k: date
     at: BL
-    sh: w i g p w
-    set: a wooden kitchen table
-    s: a wooden kitchen table at night with a few coffee cups and a coil of cable under one hanging lamp
+    sh: c i g p w
+    set: two hands drawing a
+    s: two hands drawing a long cable with a plug at each end on a whiteboard with a marker, a real thin flexible purple cable about as thick as a finger lying on the ledge below, no words
+    people: true
     rows:
     - c91
   - f: Credo was a
@@ -163,7 +194,7 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: extreme close view of 8
+    set: extreme close view of 9
     s: extreme close view of a tiny chip held in fine tweezers above an open cable plug shell
     rows:
     - c91
@@ -188,8 +219,9 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: an empty bar table
-    s: an empty bar table after an industry dinner, several chairs pushed back, half full glasses, warm light
+    set: four people seen from
+    s: four people seen from behind at a meeting table, one leaning back and shrugging, a single thin flexible purple cable about as thick as a finger lying in the middle of the table
+    people: true
     rows:
     - c92
   - f: and even friendly
@@ -197,9 +229,10 @@ scenes:
     t: Even friendly rivals doubted it
     k: key phrase
     at: TR
-    sh: m o g p c
-    set: two plain glass towers
-    s: two plain glass towers facing each other across a wet street on a grey day
+    sh: m i g p c
+    set: two engineers seen from 2
+    s: two engineers seen from behind at a plain trade show stand, one holding up a thick cable and the other shaking a head
+    people: true
     rows:
     - c234
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'
@@ -215,6 +248,13 @@ scenes:
     sh: w i g p c
     set: a long calm wake
     s: a long calm wake of a boat stretching back across a grey sea toward the shore at evening
+    g:
+      points:
+      - when: December 2026
+        what: Brennan looks back on the bet
+        claim: c93
+        'on': December 2026
+        state: 'on'
     rows:
     - c93
   - f: Brennan said it
@@ -241,9 +281,9 @@ scenes:
     t: 'First cables: 2018'
     k: date
     at: BL
-    sh: m i a p c
-    set: a tiny green seedling
-    s: a tiny green seedling sprouting from dark soil beside a small metal plug, cool morning light
+    sh: c i a p w
+    set: an early handbuilt prototype
+    s: an early hand-built prototype of a purple cable with a bulky bare circuit board plug at one end on an electronics lab bench beside a soldering iron
     rows:
     - c237
     - c220
@@ -284,16 +324,30 @@ scenes:
     sh: w o g p c
     set: a busy city street
     s: a busy city street between tall glass towers on a clear cold January morning
+    g:
+      terms:
+      - big: 27 Jan 2022
+        small: first day of trading
+        claim: c96
+        'on': In between
+        colour: yellow
+      - big: $10
+        small: a share at the start
+        claim: c97
+        'on': January 2022
+        colour: cyan
     rows:
     - c96
+    - c97
   - f: its shares started
     'on': shares started
     t: 'Opening price: $10 a share'
     k: figure
     at: TR
-    sh: m i a p w
-    set: a black headset and
-    s: a black headset and a cup of coffee on a wooden desk by a tall window above city towers, warm light
+    sh: w i g p c
+    set: a large stock exchange
+    s: a large stock exchange trading floor with walls of bright screens showing rising coloured line charts, no words or numbers, people seen from behind
+    people: true
     small: the price at listing, 27 January 2022
     rows:
     - c97
@@ -336,6 +390,14 @@ scenes:
     sh: c i a p w
     set: a round pie on
     s: a round pie on a wooden table seen from above with one slice of five lifted slightly out
+    g:
+      rings:
+      - share: 0.2
+        shown: about 1/5
+        label: 'year to April 2022, $106.5M, against Aug-Oct 2026, $540.2M: our sum'
+        claim: c98
+        'on': about a fifth
+        colour: yellow
     rows:
     - c44
     - c98
@@ -354,9 +416,9 @@ scenes:
     t: 'AI: hardly talked about at listing'
     k: key phrase
     at: TR
-    sh: m i g p w
-    set: an empty podium with
-    s: an empty podium with a plain brass bell beside it in a bright hall, no signs
+    sh: c i a d w
+    set: a thick printed company
+    s: a thick printed company prospectus open on a desk under a magnifying glass, faint unreadable lines of text, a small purple cable plug beside it
     small: Brennan, 11 December 2024
     rows:
     - c99
@@ -368,6 +430,12 @@ scenes:
     sh: w i g p c
     set: a pair of reading
     s: a pair of reading glasses and a steaming mug on a wide window ledge, snowy winter dawn outside
+    g:
+      note: Bill Brennan
+      lines:
+      - text: we weren't really talking about AI at the IPO
+        claim: c99
+        'on': December 2024
     rows:
     - c99
   src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 10 Dec 2025; our sum.'

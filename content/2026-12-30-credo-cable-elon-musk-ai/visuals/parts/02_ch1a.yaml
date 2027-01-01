@@ -118,6 +118,13 @@ scenes:
     sh: c i a d c
     set: a laptop on a
     s: a laptop on a white desk seen from above, its screen showing soft blurred blocks of colour like a web page
+    g:
+      points:
+      - when: December 2025
+        what: Credo's web page quotes Brennan
+        claim: c22
+        'on': on a page
+        state: 'on'
     small: dated December 2025
     rows:
     - c22
@@ -132,8 +139,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a d w
-    set: a closed plain paper
-    s: a closed plain paper folder with a completely blank white label on a wooden desk seen from above, warm lamp
+    set: a printed web page
+    s: a printed web page on a desk with one line covered by a solid black bar, a magnifying glass resting beside the bar, no readable words, seen from above
     rows:
     - c22
   - f: but on stage
@@ -155,6 +162,12 @@ scenes:
     sh: c i g p w
     set: a single stage microphone
     s: a single stage microphone in close up under warm light with empty dark seats behind
+    g:
+      list:
+      - n: •
+        text: xAI, as Brennan told it on stage
+        claim: c12
+        'on': there it
     rows:
     - c12
   src: 'Facts: Credo website, 10 Dec 2025; Barclays conference transcript, 10 Dec 2025.'
@@ -232,9 +245,10 @@ scenes:
     t: Back to the last saved point
     k: key phrase
     at: BL
-    sh: m i g p w
-    set: a long straight path
-    s: a long straight path of round floor lights in a dark corridor, one bright orange light far back behind, the rest ahead dark
+    sh: c i g p w
+    set: two hands pressing the
+    s: two hands pressing the restart button on a server in a tall rack with a row of amber lights, close view from the side, no face
+    people: true
     rows:
     - c70
   src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
@@ -247,23 +261,37 @@ scenes:
     t: Brennan's figure
     k: label
     at: BL
-    sh: m i g p c
-    set: an empty wooden lectern
-    s: an empty wooden lectern with one microphone in a warm-lit hall, shallow depth of field
+    sh: w i g p c
+    set: three engineers seen from
+    s: three engineers seen from behind looking up at a tall server rack whose lights are green on one half and dark on the other
+    people: true
     rows:
     - c21
   - f: His customer was
-    'on': fighting link flaps
+    'on': losing
     t: '"Fighting link flaps constantly"'
     k: quote
     at: R
     sh: w i g p c
-    set: a row of domino
-    s: a row of domino tiles toppling one after another across a dark table, wide view, cool light
-    q:
+    set: a long aisle of
+    s: a long aisle of idle servers with dark front panels and a few blinking amber lights, one technician in the distance sitting on the floor with a laptop, seen from far off
+    q: &id001
       who: Bill Brennan
       when: page dated 10 December 2025
       where: Credo's website
+    people: true
+    rows:
+    - c21
+  - f: because it was
+    'on': fighting link flaps
+    t: '"Fighting link flaps constantly"'
+    k: quote
+    at: R
+    sh: m i g p c
+    set: a network engineer seen
+    s: a network engineer seen from behind kneeling at a low server tray, unplugging a fibre cable, amber lights
+    q: *id001
+    people: true
     rows:
     - c21
   - f: At worst, that's

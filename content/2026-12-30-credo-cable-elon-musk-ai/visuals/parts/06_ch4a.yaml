@@ -12,19 +12,25 @@ scenes:
     t: Then growth came fast
     k: key phrase
     at: BL
-    sh: w o g p w
-    set: a fast freight train
-    s: a fast freight train crossing open land at sunrise, motion in the wheels
+    sh: w i g p w
+    set: a fast busy cable
+    s: a fast busy cable factory line with hundreds of thin flexible purple cable about as thick as a fingers moving past with motion blur, bright light
     rows:
     - c210
   - f: Brennan wrote in
     'on': December 2024
-    t: 'December 2024: the turning point'
+    t: The turning point arrives
     k: date
     at: TR
     sh: m i g p w
     set: a sharp bend in
     s: a sharp bend in a mountain road opening onto a bright sunny valley
+    g:
+      note: Bill Brennan, written
+      lines:
+      - text: this turning point has arrived
+        claim: c210
+        'on': Brennan wrote
     rows:
     - c210
   - f: In his words
@@ -32,13 +38,14 @@ scenes:
     t: '"We are experiencing even greater demand than initially projected"'
     k: quote
     at: R
-    sh: w i g p w
-    set: a busy bright warehouse
-    s: a busy bright warehouse with forklifts and high stacks of plain boxes on the left, the right side darker and clear
+    sh: w i a p w
+    set: many technicians in plain
+    s: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above
     q:
       who: Bill Brennan
       when: 2 December 2024
       where: Credo's results release
+    people: true
     rows:
     - c210
   - f: He put that
@@ -101,9 +108,9 @@ scenes:
     t: Then the year to May 2026
     k: figure
     at: BL
-    sh: w o g p w
-    set: a very long row
-    s: a very long row of tall cargo stacks under plain bright tarpaulins glowing in late sun
+    sh: w i a p w
+    set: tall racks of boxed
+    s: tall racks of boxed cables filling a large distribution warehouse to the roof, many forklifts busy
     rows:
     - c44
   - f: That's nearly seven
@@ -114,6 +121,13 @@ scenes:
     sh: w i g p w
     set: seven tall identical pallets
     s: seven tall identical pallets of plain boxes standing in a row beside one small pallet
+    g:
+      terms:
+      - big: 6.9x
+        small: sales in two years, our sum
+        claim: c215
+        'on': seven times
+        colour: yellow
     small: our sum
     rows:
     - c215
@@ -125,6 +139,18 @@ scenes:
     sh: c i a p w
     set: a glass jar full
     s: a glass jar full of coins overflowing onto a wooden table seen from above, warm light
+    g:
+      terms:
+      - big: -$28.4M
+        small: loss, year to April 2024
+        claim: c249
+        'on': along the way
+        colour: yellow
+      - big: $472.3M
+        small: profit, year to May 2026
+        claim: c134
+        'on': profit
+        colour: cyan
     rows:
     - c134
     - c249
@@ -138,9 +164,9 @@ scenes:
     t: 'Quarter: August-October 2026'
     k: date
     at: BL
-    sh: m o g p c
-    set: a loading yard in
-    s: a loading yard in autumn with fallen orange leaves, stacked pallets and a hand pallet truck in warm light
+    sh: m o g p w
+    set: boxes of coiled thin
+    s: boxes of coiled thin flexible purple cable about as thick as a fingers being loaded into a lorry at a loading dock on an autumn evening, orange leaves on the ground
     rows:
     - c37
   - f: when Credo's sales
@@ -222,9 +248,9 @@ scenes:
     t: '1 December 2026 call: about half'
     k: date
     at: TR
-    sh: c i g p w
-    set: an old black telephone
-    s: an old black telephone handset lying on a dark table beside one small glowing red lamp, warm light
+    sh: m i a p w
+    set: a laptop on a 2
+    s: a laptop on a desk showing a live conference call with a sound wave and no words, a notepad and pen beside it, a headset
     rows:
     - c05
   - f: about half of
@@ -235,6 +261,14 @@ scenes:
     sh: c i a p w
     set: an orange cut exactly
     s: an orange cut exactly in half on a dark wooden table, one half pushed forward, seen from above
+    g:
+      rings:
+      - share: 0.5
+        shown: about half
+        label: of the quarter's sales, Aug-Oct 2026
+        claim: c05
+        'on': about half
+        colour: yellow
     rows:
     - c05
   - f: He didn't name
@@ -312,6 +346,12 @@ scenes:
     sh: m i a p w
     set: two matching wooden puzzle
     s: two matching wooden puzzle pieces being pushed together on a wooden table, seen from above
+    g:
+      list:
+      - n: •
+        text: 'Customer A is xAI: our reading'
+        claim: c04
+        'on': we take
     rows:
     - c04
     - c26
@@ -320,9 +360,9 @@ scenes:
     t: Another name in a filing? We're wrong
     k: key phrase
     at: TR
-    sh: c i g p c
-    set: a closed steel filing
-    s: a closed steel filing cabinet drawer slightly open in a quiet records room, cool light
+    sh: c i g d c
+    set: a tall stack of
+    s: a tall stack of printed company filings with coloured page markers and a magnifying glass on top, cool light
     rows:
     - c26
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Credo Form 10-Q, 2 Dec 2026.'

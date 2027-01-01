@@ -72,9 +72,10 @@ scenes:
     t: 'So: how far must links run?'
     k: key phrase
     at: BL
-    sh: m i a p w
-    set: a bright yellow cord
-    s: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above
+    sh: m i g p w
+    set: a technician seen from
+    s: a technician seen from behind stretching a yellow measuring tape along a thin flexible purple cable about as thick as a finger that runs across the tops of several server racks
+    people: true
     rows:
     - c13
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Credo website, 10 Dec 2025.'
@@ -107,9 +108,9 @@ scenes:
     t: 'Our reading: xAI was one'
     k: key phrase
     at: BL
-    sh: m i g p w
-    set: a single red pushpin
-    s: a single red pushpin standing in a plain paper map of open countryside, close view, warm light
+    sh: c i a p c
+    set: extreme close view of 8
+    s: extreme close view of yellow tape marking an empty floor bay beside the end of a short row of server racks, where more racks used to stand
     rows:
     - c259
   - f: His copper couldn't
@@ -247,9 +248,10 @@ scenes:
     t: Fast and long at once
     k: key phrase
     at: TR
-    sh: w o g p w
-    set: a long straight motorway
-    s: a long straight motorway running to the horizon at sunset with streaks of fast car lights
+    sh: m i a p c
+    set: a long thin flexible
+    s: a long thin flexible purple cable about as thick as a finger laid in wide loops on an electronics test bench, connected at one end to an oscilloscope showing a bright clean wave, gloved hands adjusting a probe, no text
+    people: true
     rows:
     - c75
   src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo release, 10 Oct 2024; Goldman Sachs conference transcript, 10 Sep 2025; our sum.'
@@ -292,6 +294,13 @@ scenes:
     sh: m i g p c
     set: a single glass of
     s: a single glass of water and a small black microphone on a dark lacquered table under cool blue light
+    g:
+      points:
+      - when: September 2026
+        what: Brennan passes on a number from xAI
+        claim: c20
+        'on': in September
+        state: 'on'
     rows:
     - c20
   - f: that he said
@@ -302,8 +311,15 @@ scenes:
     sh: c i g p w
     set: a blank paper note
     s: a blank paper note being passed from one hand to another over a dim table
+    g:
+      list:
+      - n: •
+        text: A number, he said, that came from xAI
+        claim: c20
+        'on': that he said
     rows:
     - c13
+    - c20
   - f: 99.9 percent
     'on': '99.9'
     t: 99.9% uptime, he says
@@ -363,16 +379,13 @@ scenes:
     s: an empty wooden card file drawer pulled open on a dark desk under a desk lamp
     g:
       list:
-      - n: '1'
-        text: Order size
-        claim: c09
-        'on': no figure
-      - n: '2'
-        text: Share of xAI
-        claim: c09
-        'on': xAI runs
+      - n: •
+        text: No figure found for xAI on these cables
+        claim: c12
+        'on': We found
     rows:
     - c09
+    - c12
   - f: and no words
     'on': Musk
     t: Nothing from Musk
@@ -383,7 +396,7 @@ scenes:
     s: an empty microphone on a stand alone in a dark press room with rows of empty chairs
     rows:
     - c09
-  src: 'Facts: Credo call, 1 Jun 2026 (third-party transcript).'
+  src: 'Facts: Credo call, 1 Jun 2026 (third-party transcript); Barclays conference transcript, 10 Dec 2025.'
 - p: 14
   id: c1v
   headline: One voice from xAI's side
@@ -413,9 +426,9 @@ scenes:
     t: Massine Merzouk, assisting xAI from X
     k: name
     at: BL
-    sh: w o g p w
-    set: a row of plain
-    s: a row of plain glass-fronted buildings reflecting an orange dusk sky on a city street, no signs
+    sh: m i g p c
+    set: an open laptop on
+    s: an open laptop on a wheeled cart in a server aisle beside racks joined by neat thin flexible purple cable about as thick as a fingers, the screen showing soft green graphs, nobody there
     rows:
     - c02
     - c262
@@ -424,9 +437,9 @@ scenes:
     t: In his words
     k: key phrase
     at: TR
-    sh: c i g p w
-    set: a glass of water
-    s: a glass of water and a pair of reading glasses on a wooden speaker lectern in warm light
+    sh: m i g p w
+    set: a thick neat bundle
+    s: a thick neat bundle of thin flexible purple cable about as thick as a fingers running along an overhead tray and dropping into rows of server racks, seen from below
     rows:
     - c02
   - f: '"offer the stable'

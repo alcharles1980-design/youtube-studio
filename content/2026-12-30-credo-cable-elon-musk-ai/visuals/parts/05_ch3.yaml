@@ -12,9 +12,9 @@ scenes:
     t: First year on the stock market
     k: label
     at: BL
-    sh: w i g p w
-    set: a bright tall warehouse
-    s: a bright tall warehouse aisle stacked with plain unmarked cardboard boxes, warm light
+    sh: m i a p w
+    set: rows of open cardboard
+    s: rows of open cardboard boxes on warehouse shelves each holding a neatly coiled thin flexible purple cable about as thick as a finger, seen at a slant
     rows:
     - c96
   - f: was a big number
@@ -22,9 +22,9 @@ scenes:
     t: He had a big number
     k: key phrase
     at: TR
-    sh: m i a p w
-    set: a forklift carrying a
-    s: a forklift carrying a tall stack of plain cardboard boxes seen from a gantry above
+    sh: w i g p w
+    set: a forklift lifting a
+    s: a forklift lifting a tall pallet of identical small boxes beside a packing table with coiled thin flexible purple cable about as thick as a fingers, bright warehouse
     rows:
     - c208
   - f: for the full
@@ -35,6 +35,18 @@ scenes:
     sh: m i g p c
     set: high stacks of plain
     s: high stacks of plain boxes seen through a rain-streaked warehouse window at dusk
+    g:
+      terms:
+      - big: May 2022
+        small: the financial year starts
+        claim: c208
+        'on': for the
+        colour: yellow
+      - big: April 2023
+        small: and ends
+        claim: c208
+        'on': full financial
+        colour: cyan
     rows:
     - c208
   - f: '"we continue to'
@@ -43,12 +55,13 @@ scenes:
     k: quote
     at: R
     sh: w i g p c
-    set: a long loading dock
-    s: a long loading dock with stacked plain boxes on the left half under cool morning light, the right side open and dark
+    set: a long packing line
+    s: a long packing line where workers seen from behind place coiled thin flexible purple cable about as thick as a fingers into boxes, the right side softer and darker
     q:
       who: Bill Brennan
       when: 30 November 2022, year to April 2023
       where: Credo's results release
+    people: true
     rows:
     - c208
   src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 8-K, 30 Nov 2022.'
@@ -67,6 +80,16 @@ scenes:
     rows:
     - c104
   - f: because in the
+    'on': because
+    t: 'One customer: 52% of sales'
+    k: figure
+    at: LB
+    sh: w i a p c
+    set: one enormous pallet stack
+    s: one enormous pallet stack of boxed cables beside many tiny stacks on a dark warehouse floor, high view
+    rows:
+    - c104
+  - f: a single customer
     'on': 52 percent
     t: 'One customer: 52% of sales'
     k: figure
@@ -92,6 +115,12 @@ scenes:
     sh: m o g p c
     set: an unmarked plain white
     s: an unmarked plain white lorry waiting at a closed warehouse gate in grey fog
+    g:
+      list:
+      - n: •
+        text: 'The buyer: Credo did not say who'
+        claim: c104
+        'on': say who
     small: so we won't guess
     rows:
     - c104
@@ -118,6 +147,18 @@ scenes:
     sh: c i a d w
     set: a sealed plain white
     s: a sealed plain white envelope on a dark desk under a warm lamp, seen from above
+    g:
+      terms:
+      - big: 14 Feb 2023
+        small: Credo files
+        claim: c101
+        'on': 14 February
+        colour: yellow
+      - big: 8-K
+        small: a short official notice
+        claim: c101
+        'on': Credo put
+        colour: cyan
     rows:
     - c101
   - f: a short filing
@@ -125,9 +166,10 @@ scenes:
     t: An official notice to investors
     k: label
     at: BL
-    sh: m i g p c
-    set: a pale blue plain
-    s: a pale blue plain envelope on a dark mail tray in a quiet office corridor, cool light
+    sh: c i a d c
+    set: hands holding a short
+    s: hands holding a short stapled official filing with faint unreadable lines above a desk with a laptop
+    people: true
     rows:
     - c101
   - f: Its largest customer
@@ -155,8 +197,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: one smooth grey telephone
-    s: one smooth grey telephone handset with a coiled cord lying alone on a dim table
+    set: a sound thin flexible
+    s: a sound thin flexible purple cable about as thick as a finger plugged in and glowing with steady green lights on a server, working normally, extreme close view
     rows:
     - c101
   src: 'Facts: Credo Form 8-K, 14 Feb 2023.'
@@ -169,9 +211,9 @@ scenes:
     t: The cut, and a weaker economy
     k: key phrase
     at: BL
-    sh: w o g p c
-    set: a quiet industrial street
-    s: a quiet industrial street with closed roller doors under a heavy grey winter sky
+    sh: w i a p c
+    set: a cable factory assembly
+    s: a cable factory assembly line standing half empty with a few thin flexible purple cable about as thick as a fingers on it and unused work stations, cool light
     rows:
     - c227
   - f: made Credo lower
@@ -179,9 +221,10 @@ scenes:
     t: Credo lowered its own forecast
     k: key phrase
     at: TR
-    sh: m i g p c
-    set: a warehouse workers empty
-    s: a warehouse worker's empty hand trolley beside a half empty pallet of plain boxes, cold light
+    sh: c i a p c
+    set: hands removing boxes of
+    s: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light
+    people: true
     rows:
     - c102
     - c227
@@ -192,12 +235,18 @@ scenes:
   pics:
   - f: About two weeks
     'on': two weeks later
-    t: '1 March 2023: the call'
+    t: The call with analysts
     k: date
     at: BL
     sh: c i g p w
     set: a black round speakerphone
     s: a black round speakerphone on a dark wooden table, one warm lamp, nobody there
+    g:
+      list:
+      - n: •
+        text: The call with analysts, about two weeks later
+        claim: c109
+        'on': About two
     rows:
     - c109
   - f: he told them
@@ -205,9 +254,9 @@ scenes:
     t: He told analysts he was disappointed
     k: key phrase
     at: TR
-    sh: m i g p c
-    set: an empty chair at
-    s: an empty chair at the head of a long meeting table, rain running down the window behind, cool light
+    sh: c i a p c
+    set: a black speakerphone with
+    s: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers
     rows:
     - c111
   - f: The orders and
@@ -215,9 +264,10 @@ scenes:
     t: Things can change
     k: key phrase
     at: BL
-    sh: w o g p w
-    set: a road forking in
-    s: a road forking in open country under a changing sky, half sun and half dark cloud
+    sh: c i a p w
+    set: two hands holding a
+    s: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light
+    people: true
     rows:
     - c110
   - f: and now they
@@ -228,8 +278,15 @@ scenes:
     sh: c o g p c
     set: a metal weather vane
     s: a metal weather vane swinging against a dark stormy sky
+    g:
+      note: Bill Brennan
+      lines:
+      - text: Clearly, we're learning that things can change.
+        claim: c109
+        'on': now they
     rows:
     - c110
+    - c109
   src: 'Facts: Credo call, 1 Mar 2023 (third-party transcript).'
 - p: 21
   id: c3f
@@ -276,9 +333,9 @@ scenes:
     t: 'One quarter later: down'
     k: key phrase
     at: TR
-    sh: m i a p c
-    set: a wooden staircase seen
-    s: a wooden staircase seen from the side stepping down toward a dim floor, cool light
+    sh: m i g p c
+    set: a warehouse packing station
+    s: a warehouse packing station at the end of a quiet shift with only three small boxes on a long empty belt
     rows:
     - c75
   - f: The year Brennan
@@ -307,8 +364,24 @@ scenes:
     sh: m i g p c
     set: a nearly empty storeroom
     s: a nearly empty storeroom with one small stack of boxes and long shadows
+    g:
+      bars:
+      - label: Quarter to Jan 2023
+        value: 54.3
+        shown: $54.3M
+        colour: cyan
+        claim: c105
+        'on': ended at
+      - label: Quarter to Apr 2023
+        value: 32.1
+        shown: $32.1M
+        colour: yellow
+        claim: c106
+        'on': 184 million
     rows:
     - c108
+    - c105
+    - c106
   src: 'Facts: Credo Form 8-K, 31 May 2023; Goldman Sachs conference transcript, 10 Sep 2025; Credo Form 8-K, 30 Nov 2022; SEC EDGAR company facts (XBRL) for Credo; our sum.'
 - p: 22
   id: c3g
@@ -316,12 +389,18 @@ scenes:
   pics:
   - f: On the day
     'on': May 2023
-    t: 31 May 2023, the same day
+    t: The day he had to report it
     k: date
     at: BL
     sh: w o g p w
     set: a sunrise over a
     s: a sunrise over a dark industrial park with one building window lit
+    g:
+      list:
+      - n: •
+        text: The day he had to report it
+        claim: c113
+        'on': On the day
     rows:
     - c113
   - f: Brennan was already
@@ -342,10 +421,21 @@ scenes:
     sh: w o g p w
     set: a wide calm sea
     s: a wide calm sea horizon at dawn with a glowing sky, open water on both sides
-    q:
+    q: &id001
       who: Bill Brennan
       when: 31 May 2023
       where: Credo's results release
+    rows:
+    - c113
+  - f: generative AI
+    'on': generative AI
+    t: '"Compute is now facing a new horizon – generative AI"'
+    k: quote
+    at: R
+    sh: w i g p c
+    set: a bright data hall
+    s: a bright data hall full of new AI servers with glowing blue lights and open front panels, deep perspective
+    q: *id001
     rows:
     - c113
   - f: he told investors
@@ -356,6 +446,13 @@ scenes:
     sh: w i g p c
     set: rows of empty red
     s: rows of empty red chairs facing a single wooden stool under a spotlight in a dim hall
+    g:
+      points:
+      - when: 31 May 2023
+        what: Told to investors with the results
+        claim: c113
+        'on': investors
+        state: 'on'
     rows:
     - c113
   src: 'Facts: Credo Form 8-K, 31 May 2023.'
@@ -368,9 +465,9 @@ scenes:
     t: After a year leaning on one buyer
     k: key phrase
     at: BL
-    sh: m i g p c
-    set: one single large door
-    s: one single large door closed at the end of a dim corridor, cool light
+    sh: w i a p w
+    set: one enormous stack of
+    s: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above
     rows:
     - c104
   - f: he described a
@@ -378,9 +475,9 @@ scenes:
     t: A different kind of growth
     k: key phrase
     at: TR
-    sh: w i g p w
-    set: a bright corridor with
-    s: a bright corridor with many small doors standing open, warm light spilling from each
+    sh: m i a p c
+    set: many separate shipping cartons
+    s: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above
     rows:
     - c209
   - f: '"We believe our'
@@ -435,6 +532,13 @@ scenes:
     sh: c i g p w
     set: a few coins left
     s: a few coins left at the bottom of an empty glass jar on a dark table, warm side light
+    g:
+      terms:
+      - big: -$28.4M
+        small: net loss, year to April 2024
+        claim: c249
+        'on': lost money
+        colour: yellow
     small: year to April 2024
     rows:
     - c249
