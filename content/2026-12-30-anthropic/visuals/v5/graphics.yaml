@@ -23,12 +23,12 @@ hold_tag: []
 # a number card comes with its picture, so it is read for the picture's whole 2.5 s (P27)
 with_picture: [h00b.2, h06.2, h03.1, h03b.0, h04.1, h04.2]
 source_all: [h06c]      # the quotation's source line stands under both of its pictures
-hook_test_tail_s: 0.55
+hook_test_tail_s: 0.75
 at_once: [h05.1]      # the three bars are up with their picture: no bare baseline
 # a second framing of one picture on a word, so that nothing stands still for long (1 Jan 2027: no still over 3.5 s in the opening)
 reframe:
   h03.0: {"on": customers, z: 1.45, fx: 70, fy: 70}
-  h06c.1: {"on": going bankrupt, z: 1.5, fx: 5, fy: 75}
+  h06c.1: {"on": compute, z: 1.8, fx: 30, fy: 60}
 
 min_s: {h06.2: 2.66, h00b.2: 2.66, h03.1: 2.66, h03b.0: 2.66, h04.1: 2.66, h04.2: 2.66}      # a number card that comes with its picture: 2.5 s after the dissolve (P27)
 # lists of plain words, read at a glance (no figure: P27 does not apply)

@@ -673,14 +673,14 @@ scenes:
   pictures:
   - file: visuals/backgrounds/an_p04_06.jpg
     from_words: there's no force
-    words: there's no force on earth, there's no hedge on earth that could stop me
-    seconds: 5.19
+    words: there's no force on earth, there's no hedge on earth that could stop me from going bankrupt
+    seconds: 6.3
     text:
       type: quote
       words: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
       arrives_on: no force on earth
       place: right third
-      at_about_s: 62.84
+      at_about_s: 62.81
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
@@ -697,15 +697,15 @@ scenes:
       kind: photo
       tone: cool
   - file: visuals/backgrounds/an_p04_07.jpg
-    from_words: from going bankrupt
-    words: from going bankrupt if I buy that much compute."
-    seconds: 3.33
+    from_words: if I buy
+    words: if I buy that much compute."
+    seconds: 2.22
     text:
       type: quote
       words: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
-      arrives_on: going bankrupt
+      arrives_on: if I buy
       place: right third
-      at_about_s: 67.86
+      at_about_s: 68.61
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast

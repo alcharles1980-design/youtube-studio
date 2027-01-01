@@ -445,7 +445,7 @@ scenes:
     s: a dim podcast studio at night, one empty chair and one microphone on a boom arm on the left lit by a single cool lamp, the whole right half a wall of soft deep blue acoustic foam in gentle shadow
     'on': no force on earth
   - id: an_p04_07
-    f: from going bankrupt
+    f: if I buy
     t: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
     k: quote
     at: R
@@ -459,4 +459,4 @@ scenes:
     sh: c i g p c
     set: empty chair by the night window
     s: an empty leather chair with headphones left on its arm beside a rain-wet night window, city lights blurred
-    'on': going bankrupt
+    'on': if I buy
