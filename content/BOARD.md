@@ -8,7 +8,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 | [How Warren Buffett Turned Insurance Into $176 Billion](2026-12-12-buffett-real-engine/) | 10. Package (gate 11) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-12-buffett-real-engine: approval t... | HELD by a STOP: nobody works on it | 47 / 13 / 2 |
 | [Jensen Huang's Three Bets: How NVIDIA Grew 31 Times](2026-12-14-nvidia-jensen-huang/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-14-nvidia-jensen-huang: status beh... | HELD by a STOP: nobody works on it | 50 / 35 / 5 |
 | [How SpaceX Makes Money in 2026](2026-12-17-spacex-filings-story/) | 6. Pictures (gates 6-7b) | HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status be... | HELD by a STOP: nobody works on it | 73 / 42 / 5 |
-| [The 7-Meter Cable Behind Elon Musk's AI](2026-12-30-credo-cable-elon-musk-ai/) | 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md) | His topic message covers this box, so do not ask him for it, but it cannot be recorded yet: 1 box(es) the temp... | showrunner | 40 / 119 / 0 |
+| [The 7-Meter Cable Behind Elon Musk's AI](2026-12-30-credo-cable-elon-musk-ai/) | 5. Lines (gate 5) | `python pipeline/voice/prep_lines.py content/2026-12-30-credo-cable-elon-musk-ai/script.md content/2026-12-30-... | voice-producer | 42 / 118 / 0 |
 
 ## Waiting on Albert now (what blocks work now first)
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
@@ -105,6 +105,7 @@ Read from each video's `status.md`, the topics list and the launch order. How ag
 
 ## Ticked from your topic messages (tell us if one is not yours)
 - 2026-12-30-credo-cable-elon-musk-ai: "Albert said yes to the topic, title A and the angle" ticked 30 Dec 2026 from your topic message "Yes, okay, go ahead and link to Elon Musk AI company, etc. So angle 1." (chat, 30 Dec 2026 22:00 and 22:47 ET; 22:47 answers the angle ask (angle 1 = Musk's xAI and a 7-metre cable; title A The 7-Meter Cable Behind Elon Musk's AI, title B One Customer, 50% of Credo: Elon Musk's AI). He named the company at 22:00 ET: 'And the other video that we will do is Credo, C-R-D-O')
+- 2026-12-30-credo-cable-elon-musk-ai: "Albert approved the opening" ticked 30 Dec 2026 from your topic message "Yes, okay, go ahead and link to Elon Musk AI company, etc. So angle 1." (chat, 30 Dec 2026 22:00 and 22:47 ET; 22:47 answers the angle ask (angle 1 = Musk's xAI and a 7-metre cable; title A The 7-Meter Cable Behind Elon Musk's AI, title B One Customer, 50% of Credo: Elon Musk's AI). He named the company at 22:00 ET: 'And the other video that we will do is Credo, C-R-D-O')
 
 ## STOP brakes on now (`python3 scripts/engine.py check`)
 - 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face " (only Albert's own words tick an approval)
