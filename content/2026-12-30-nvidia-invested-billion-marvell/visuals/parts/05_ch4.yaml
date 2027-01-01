@@ -7,6 +7,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
   - f: One part
+    id: mv_p22_01
     'on': pointed straight
     t: One part aimed at Nvidia’s customers
     k: key phrase
@@ -16,15 +17,27 @@ scenes:
     s: one straight wooden arrow with red feathers stuck firmly in the exact centre of a round straw archery target, side view, the whole arrow shaft visible, cool morning light
     rows: [c247]
   - f: By 2017
-    'on': colleague had
-    t: '2017 or 2018, by his account: AI coming'
+    id: mv_p22_02
+    'on': "2017 or 2018"
+    t: "2017 or 2018, by his account"
     k: date
     at: BL
-    sh: c i g p c
-    set: whiteboard with cloud drawing
-    s: a whiteboard with a large simple drawn cloud shape around a plain square, marker on the tray
+    sh: m i g p c
+    set: "server hall starting to light up"
+    s: "a dark server hall seen down its length, only the nearest row of tall cabinets has just lit up with bright blue lights while all the rows behind are still dark."
+    rows: [c247]
+  - f: "and a colleague"
+    'on': "AI was coming"
+    id: mv_p22_30
+    t: "Their conclusion: AI was coming"
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: "sunrise over dark hills"
+    s: "a brilliant orange sunrise just breaking over a wide dark horizon of hills, long rays of light across the land, clear sky."
     rows: [c247]
   - f: and that the biggest
+    id: mv_p22_03
     'on': companies would
     t: Cloud giants would build their own, he says
     k: key phrase
@@ -39,6 +52,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Forms 10-K, 23 Mar 2020 and 11 Mar 2026.'
   pics:
   - f: So Marvell bet
+    id: mv_p22_04
     'on': custom
     t: 'Custom: chips made for one customer'
     k: label
@@ -49,6 +63,7 @@ scenes:
     rows: [c181, c248]
     people: true
   - f: In 2019
+    id: mv_p22_05
     'on': called Avera
     t: '2019: Marvell buys Avera'
     k: date
@@ -99,12 +114,23 @@ scenes:
     set: three cloud campuses
     s: three separate large white data centre campuses seen from high up across green farmland
     rows: [c27]
+  - f: "use the AI chips"
+    'on': "AI chips"
+    id: mv_p23_30
+    t: "The AI chips Marvell designs"
+    k: label
+    at: TR
+    sh: c i g p c
+    set: "tray of finished processors"
+    s: "close view of a black tray holding neat rows of identical large square processors with shining metal lids, cool factory light."
+    rows: [c27]
 - p: 23
   id: c4cb
   headline: Less reliance on Nvidia
   src: 'Facts: Tom''s Hardware, 2 Apr 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: It's "to reduce
+    id: mv_p23_04
     'on': dependence
     t: '"to reduce their dependence on Nvidia GPUs"'
     k: quote
@@ -121,6 +147,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
   pics:
   - f: So on that reading
+    id: mv_p23_05
     'on': put 2
     t: 'On that reading: $2bn to its buyers'' helper'
     k: figure
@@ -131,6 +158,7 @@ scenes:
     rows: [c02, c27]
     people: true
   - f: that helps
+    id: mv_p23_06
     'on': helps Nvidia's
     t: On that view, it helps buyers buy less
     k: key phrase
@@ -333,10 +361,9 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p c
-    set: interviewer notes and pen
-    s: a hand holding blank cue cards and a pen beside a studio microphone
+    set: "studio microphone and glass"
+    s: "one large black broadcast microphone on a boom arm above an empty curved studio desk with a single glass of water, blue studio lights out of focus."
     rows: [c273]
-    people: true
 - p: 26
   id: c4ib
   headline: An ecosystem, Huang said
@@ -415,26 +442,27 @@ scenes:
     t: Both men have an interest in the story
     k: key phrase
     at: TR
-    sh: m i g p c
-    set: two hands at a chess board
-    s: only the hands and dark suit sleeves of two people on opposite sides of a chess board, each holding one piece, no heads, cool light, close
+    sh: m i g p w
+    set: "two microphones face to face"
+    s: "two black broadcast microphones on short stands facing each other across a small round wooden table, warm studio light, plain dark background."
     rows: [c02, c273]
-    people: true
 - p: 27
   id: c4k
   headline: Huang walks on in Taipei
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Two months later
+    id: mv_p27_01
     'on': Huang joined
     t: '2 June 2026: joining Murphy on stage'
     k: date
     at: BL
-    sh: w i g p w
-    set: second spotlight on stage
-    s: a large conference stage with two bright spotlights and a packed dim audience seen from behind
+    sh: w i g p c
+    set: "two stools on an empty stage"
+    s: "a conference stage with two tall empty stools and two microphone stands each in its own spotlight, rows of empty seats in the foreground, deep blue light."
     rows: [c21, c16]
   - f: and spoke about
+    id: mv_p27_02
     'on': want to
     t: Customers who design their own chips
     k: key phrase
@@ -449,6 +477,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026; CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our reading.'
   pics:
   - f: You don't have
+    id: mv_p27_03
     'on': everything
     t: '"You don''t have to buy everything from us."'
     k: quote
@@ -459,6 +488,7 @@ scenes:
     rows: [c16]
     q: {who: Jensen Huang, when: 2 June 2026, where: 'Taipei, on Marvell''s stage'}
   - f: '"Just buy'
+    id: mv_p27_04
     'on': something
     t: '"Just buy something from us."'
     k: quote
@@ -469,12 +499,3 @@ scenes:
     rows: [c16]
     q: {who: Jensen Huang, when: 2 June 2026, where: Taipei}
     people: true
-  - f: He wasn't
-    'on': investment there
-    t: 'Our reading: not about the $2bn, but it fits'
-    k: key phrase
-    at: BL
-    sh: m i g p c
-    set: round peg fitting a round hole
-    s: a wooden board with one round hole and a round wooden peg sliding exactly into it, close, warm light
-    rows: [c16, c274, c02]

@@ -11,11 +11,11 @@ scenes:
     t: Named chief executive in June 2016
     k: date
     at: BL
-    sh: m i g d c
-    set: welcome folder on a desk
-    s: a plain closed welcome folder and a new lanyard on an empty office desk, bright morning light
+    sh: w i g p w
+    set: "open door to a corner office"
+    s: "an open glass office door with a brass handle leading into a bright empty corner office with a clean desk and one chair, golden morning sun."
     rows: [c125]
-  - f: he was 43
+  - f: "June 2016"
     'on': '43'
     t: At 43, after 22 years at Maxim
     k: figure
@@ -96,9 +96,9 @@ scenes:
     t: More than a third had gone
     k: figure
     at: LB
-    sh: c i g p w
-    set: pie with a slice missing
-    s: a round pie on a white table with one large wedge removed, seen from above, warm light
+    sh: m i g p w
+    set: "two full jars and one empty"
+    s: "three identical large glass jars in a straight row on a wooden shelf, the left and middle jars full of coins, the right jar completely empty, warm side light."
     rows: [c270]
 - p: 14
   id: c2d
@@ -106,23 +106,14 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: In his first
+    id: mv_p14_01
     'on': In his
     t: His first week, by his account
     k: date
     at: BL
-    sh: m i g p c
-    set: team briefing in a dim meeting room
-    s: a small team seen from behind sitting round a table in a dim meeting room, looking at a large blank glowing white screen, one person standing beside it
-    rows: [c133]
-    people: true
-  - f: the team briefed
-    'on': success, and
-    t: 'Their big success: a toy'
-    k: key phrase
-    at: TR
-    sh: c i g p w
-    set: pink doll house on a table
-    s: a pink plastic toy dollhouse standing alone on a boardroom table under a warm projector beam
+    sh: w i g p w
+    set: "briefing table set for a meeting"
+    s: "a long meeting room table set for a briefing with closed notebooks, glasses of water and a coffee pot, empty chairs pushed back, morning light through tall windows."
     rows: [c133]
 - p: 14
   id: c2db
@@ -130,6 +121,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: '"Marvell was designed'
+    id: mv_p14_03
     'on': Barbie Dreamhouse
     t: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse."'
     k: quote
@@ -139,7 +131,8 @@ scenes:
     s: close view through a small lit window of a pink toy house with tiny furniture, warm glow, the right half plain dark
     rows: [c131]
     q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}
-  - f: '"That was our'
+  - f: "in that Taipei"
+    id: mv_p14_04
     'on': design win
     t: '"That was our big design win."'
     k: quote
@@ -186,10 +179,6 @@ scenes:
     set: single gold coin among silver
     s: one small gold coin alone beside a long row of silver coins on dark slate
     rows: [c134]
-    g:
-      rings:
-      - {share: 0.1, shown: under 10%, label: 'of sales from data centres, by his count', claim: c134, 'on': 10 percent, colour: yellow}
-      title: WHEN HE STARTED
 - p: 16
   id: c2f
   headline: A plan to cut about 900 jobs
@@ -233,9 +222,8 @@ scenes:
     t: '"So we decided to bet the whole future of Marvell on it."'
     k: quote
     at: R
-    sh: m i g p c
-    set: bare feet at the edge of a high diving board
-    s: close view from behind of two bare feet standing with the toes over the very edge of a high white diving board on the left, a bright blue pool far below filling the right half.
+    sh: w o g p c
+    set: "empty high diving board"
+    s: "an empty high white diving board jutting out over a bright blue swimming pool far below, seen from the side against a clear sky, nobody there."
     rows: [c136]
     q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}
-    people: true

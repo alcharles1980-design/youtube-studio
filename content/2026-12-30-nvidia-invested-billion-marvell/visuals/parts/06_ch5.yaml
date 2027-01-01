@@ -7,6 +7,7 @@ scenes:
   src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026.'
   pics:
   - f: Nvidia had paid
+    id: mv_p28_01
     'on': Nvidia had
     t: Nvidia paid for its stake
     k: key phrase
@@ -17,6 +18,7 @@ scenes:
     rows: [c02]
     people: true
   - f: Google was offered
+    id: mv_p28_02
     'on': Marvell shares
     t: 'Google: a right to buy Marvell shares'
     k: figure
@@ -27,6 +29,7 @@ scenes:
     rows: [c63]
     people: true
   - f: In July 2026
+    id: mv_p28_03
     'on': a commercial
     t: 'July 2026: a deal for custom chips'
     k: date
@@ -41,6 +44,7 @@ scenes:
   src: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
   pics:
   - f: Those chips aren't
+    id: mv_p28_04
     'on': aren't Google's
     t: Not Google’s own AI chip
     k: label
@@ -50,6 +54,7 @@ scenes:
     s: one very large square processor chip in the middle of a dark circuit board, cool light
     rows: [c61]
   - f: Broadcom says
+    id: mv_p28_05
     'on': develop and supply
     t: 'Broadcom: to develop and supply future TPUs'
     k: name
@@ -65,6 +70,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Nvidia glossary, read 31 Dec 2026.'
   pics:
   - f: Marvell's chips work
+    id: mv_p28_06
     'on': Marvell's chips
     t: Marvell’s chips work beside it
     k: key phrase
@@ -73,19 +79,10 @@ scenes:
     set: small chips ringing a big one
     s: one large chip surrounded by a ring of small chips on a board, warm light
     rows: [c61]
-  - f: Some run AI
-    'on': Some run
-    t: '“AI inference accelerators”: run trained AI'
-    k: label
-    at: BL
-    sh: m i g p w
-    set: chat screen on a phone
-    s: a person’s hands holding a phone with a plain glowing chat bubble screen on a bus
-    rows: [c61, c316]
-    people: true
-  - f: handle storage
-    'on': handle storage
-    t: Others handle storage and memory
+  - f: "Some run AI"
+    id: mv_p28_08
+    'on': "memory"
+    t: "Some run AI; others storage and memory"
     k: label
     at: TR
     sh: c i g p c
@@ -98,6 +95,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; earnings call, 1 Dec 2026.'
   pics:
   - f: Marvell calls
+    id: mv_p28_09
     'on': expanded partnership
     t: An “expanded partnership”
     k: label
@@ -107,13 +105,24 @@ scenes:
     s: stacked contract pages with coloured tab markers and a pen, warm light
     rows: [c61]
   - f: By December
-    'on': all four
-    t: All four big US cloud firms, Murphy says
+    id: mv_p28_10
+    'on': "Murphy said"
+    t: "December 2026, by his account"
     k: figure
     at: BL
     sh: w o a p w
     set: four data halls from above at twilight
     s: aerial view of exactly four enormous identical white data centre buildings side by side in a row at twilight, bright lights on their roofs, dark fields around
+    rows: [c80]
+  - f: "work like this"
+    'on': "all four"
+    id: mv_p28_30
+    t: "All four big US cloud firms"
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: "four chips in a row"
+    s: "exactly four identical square computer processors in a straight evenly spaced row on a warm wooden workbench, soft side light."
     rows: [c80]
 - p: 29
   id: c5d
@@ -121,6 +130,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our sum.'
   pics:
   - f: In August 2026
+    id: mv_p29_01
     'on': 2026, Marvell
     t: 'A warrant: a right to buy shares'
     k: date
@@ -131,6 +141,7 @@ scenes:
     rows: [c63]
     people: true
   - f: a right to buy
+    id: mv_p29_02
     'on': 59 million
     t: Up to 59 million Marvell shares
     k: figure
@@ -143,6 +154,7 @@ scenes:
       terms:
       - {big: Up to about 59m, small: 'Marvell shares, at a fixed price', claim: c63, 'on': 59 million, colour: yellow}
   - f: shares, which
+    id: mv_p29_03
     'on': 6 percent
     t: 'About 6.3% of ordinary shares, our sum'
     k: figure
@@ -161,6 +173,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
   pics:
   - f: It works a bit
+    id: mv_p29_04
     'on': a bit
     t: Works like one
     k: key phrase
@@ -170,6 +183,7 @@ scenes:
     s: a small cream card with two rows of round coffee brown ink dots, half the circles still empty, beside a cup of coffee and a wooden stamp on a café counter, close
     rows: [c65]
   - f: For each 500
+    id: mv_p29_05
     'on': 500 million
     t: 'Each step: $500m of these chips'
     k: figure
@@ -179,6 +193,7 @@ scenes:
     s: one shrink wrapped pallet of sealed plain boxes on a factory floor, warm light
     rows: [c66]
   - f: Google earns
+    id: mv_p29_06
     'on': shares, and
     t: 240 steps, one batch of shares each
     k: figure
@@ -192,17 +207,8 @@ scenes:
   headline: Filling the whole card
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; our sum.'
   pics:
-  - f: We multiplied
-    'on': We multiplied
-    t: We multiplied that out
-    k: key phrase
-    at: BL
-    sh: c i g p w
-    set: hand on an abacus
-    s: a hand moving the beads of a large wooden abacus on a desk, lamp light, close
-    rows: [c73]
-    people: true
-  - f: To fill
+  - f: "We multiplied"
+    id: mv_p29_08
     'on': 120 billion
     t: $120bn of chips to fill the card
     k: sum
@@ -219,6 +225,7 @@ scenes:
       ops: ['', ×, '=']
       title: OUR SUM
   - f: by the end of January
+    id: mv_p29_09
     'on': by the
     t: By 29 January 2033
     k: date
@@ -233,6 +240,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-K, 11 Mar 2026; our sums.'
   pics:
   - f: Spread evenly
+    id: mv_p29_10
     'on': more than twice
     t: If spread evenly
     k: sum

@@ -21,10 +21,9 @@ scenes:
     k: figure
     at: TR
     sh: c i g p w
-    set: radio on a repair bench
-    s: a boy’s hands soldering inside an opened vintage wooden radio on a workbench, glowing valves, warm lamp
+    set: "open radio with soldering iron"
+    s: "an opened vintage wooden radio on a workbench, glowing glass valves and coloured wires visible, a soldering iron resting on its stand with a thin wisp of smoke, small screwdrivers, warm lamp light."
     rows: [c91]
-    people: true
 - p: 7
   id: c1b
   headline: 'February 1995: Marvell begins'
@@ -45,10 +44,9 @@ scenes:
     k: name
     at: TR
     sh: w i g p w
-    set: three founders from behind at a table
-    s: view from directly behind three people sitting side by side on kitchen chairs, only the backs of their heads and shoulders visible, a woman with long black hair in the middle and a man with short black hair on each side, facing a table covered in circuit boards, 1990s kitchen, warm lamp light
+    set: "three empty chairs at a table"
+    s: "three empty wooden kitchen chairs drawn up side by side to a wooden kitchen table covered in green circuit boards, 1990s kitchen at night, warm lamp light, seen from behind the chairs."
     rows: [c93]
-    people: true
 - p: 8
   id: c1c
   headline: Chips, but no customers
@@ -68,11 +66,10 @@ scenes:
     t: Dai phoned directory information
     k: label
     at: TR
-    sh: c i g p c
-    set: hand holding an old beige handset
-    s: extreme close view of one hand holding a plain beige telephone handset by its middle, a long coiled cord hanging down in the foreground, a dark blue evening kitchen window out of focus behind, only the handset and cord in the picture.
+    sh: c i g p w
+    set: "desk telephone and directory"
+    s: "a cream coloured 1990s desk telephone with a coiled cord beside a very thick closed phone directory on a wooden desk, afternoon light through blinds."
     rows: [c98]
-    people: true
   - f: and got the
     'on': disk drive maker
     t: Every disk drive maker she could name
@@ -172,6 +169,7 @@ scenes:
   src: 'Facts: Marvell release, 1 Mar 2016.'
   pics:
   - f: Two weeks
+    id: mv_p10_01
     'on': board committee
     t: '1 March 2016: board committee reports'
     k: date
@@ -181,6 +179,7 @@ scenes:
     s: a single closed grey file on a long polished meeting table in an empty meeting room, morning light
     rows: [c113]
   - f: how some sales
+    id: mv_p10_02
     'on': how some
     t: 'The question: how some sales were recorded'
     k: key phrase
@@ -195,6 +194,7 @@ scenes:
   src: 'Facts: Marvell release, 1 Mar 2016.'
   pics:
   - f: The committee
+    id: mv_p10_03
     'on': identified no fraudulent
     t: '"identified no fraudulent activity"'
     k: quote
@@ -205,6 +205,7 @@ scenes:
     rows: [c113]
     q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
   - f: But it did
+    id: mv_p10_04
     'on': find some
     t: 'But: some sales booked too early'
     k: label
@@ -215,6 +216,7 @@ scenes:
     rows: [c114]
     people: true
   - f: and "significant
+    id: mv_p10_05
     'on': significant pressure
     t: '"significant pressure on sales and finance personnel to meet revenue targets"'
     k: quote
@@ -231,6 +233,7 @@ scenes:
   src: 'Facts: SEC press release 2019-175, 16 Sep 2019.'
   pics:
   - f: In 2019
+    id: mv_p10_06
     'on': regulator
     t: '2019: $5.5m settlement with the SEC'
     k: figure
@@ -245,17 +248,8 @@ scenes:
       id: c118
       label: penalty Marvell agreed to pay the SEC, September 2019
       places: 1
-  - f: misled investors
-    'on': misled
-    t: 'The charge: investors were misled'
-    k: label
-    at: BL
-    sh: m i g p w
-    set: older investor at a window
-    s: an older investor in a suit seen from behind at a tall office window, holding a thin plain folder at his side, looking out at a city under grey cloud
-    rows: [c119]
-    people: true
   - f: It neither
+    id: mv_p10_08
     'on': It neither
     t: Neither admitted nor denied
     k: key phrase
@@ -270,6 +264,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 5 Apr 2016.'
   pics:
   - f: Back on
+    id: mv_p11_01
     'on': board ended
     t: '1 April 2016: the board ends their jobs'
     k: date
@@ -278,25 +273,18 @@ scenes:
     set: two empty head chairs
     s: two empty leather chairs at the head of a long table in evening light, turned away
     rows: [c115]
-  - f: who ran the company
-    'on': who ran
-    t: Both ran the company
-    k: key phrase
-    at: TR
-    sh: w o g p w
-    set: founders parking spaces empty
-    s: two empty reserved parking spaces outside a low office building at sunset, no lettering
-    rows: [c115]
   - f: Sehat Sutardja and
+    id: mv_p11_03
     'on': Sehat Sutardja
     t: Sehat Sutardja and Weili Dai
     k: name
     at: TR
-    sh: m i g p w
-    set: box of desk belongings
-    s: a cardboard box with a desk lamp, framed picture turned away and a plant on an office desk, late sun
+    sh: m i g p c
+    set: "two empty chairs and a box"
+    s: "two identical empty black office chairs pushed back side by side behind one cleared desk, a single closed cardboard box on the desk, bare white walls, grey morning light."
     rows: [c115]
   - f: The filing
+    id: mv_p11_04
     'on': The filing
     t: The filing gave no cause
     k: key phrase
@@ -305,4 +293,3 @@ scenes:
     set: blank filed form
     s: a plain blank official form in a grey folder on a desk, shallow focus, cool light
     rows: [c115]
-  - {f: So who, 'on': who would, t: 'Who would take the job now?', k: key phrase, at: TR, sh: m i g p w, set: open door into empty corner room, s: 'an open door into an empty corner office, warm evening light falling across the floor'}

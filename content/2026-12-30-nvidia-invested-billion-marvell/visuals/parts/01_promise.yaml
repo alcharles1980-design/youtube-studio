@@ -70,11 +70,10 @@ scenes:
     t: Data centre business, by Murphy
     k: name
     at: TR
-    sh: m o g p w
-    set: data centre hall with a walking engineer
-    s: a bright modern data centre hall with long rows of tall server cabinets, one engineer with a laptop walking away down the aisle, warm light
+    sh: c i g p w
+    set: "yellow network cables in a switch"
+    s: "extreme close view of a thick bundle of yellow network cables plugged into a long row of ports on a switch inside a server cabinet, warm light, shallow focus."
     rows: [c180]
-    people: true
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - p: 5
   id: pr3b

@@ -25,12 +25,23 @@ scenes:
     s: a large hall of seated shareholders seen from behind, many people raising one hand to vote, bright light
     rows: [c52]
     people: true
+  - f: "when shareholders"
+    'on': "shareholders"
+    id: mv_p42_30
+    t: "Shareholders on both sides vote"
+    k: label
+    at: TR
+    sh: c i g p c
+    set: "voting paper into a ballot box"
+    s: "close view of two clear ballot boxes side by side on a table, folded plain white papers inside, cool daylight, blank walls."
+    rows: [c52]
 - p: 42
   id: cz1b
   headline: What to look for
   src: 'Facts: Marvell investor calendar, read 30 Dec 2026; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: The other
+    id: mv_p42_03
     'on': next set of results
     t: 'Next results: no date yet'
     k: date
@@ -39,7 +50,18 @@ scenes:
     set: empty speaker podium
     s: an empty speaker podium with a microphone in a bright hall
     rows: [c245]
+  - f: "which had no date"
+    'on': "no date"
+    id: mv_p42_31
+    t: "As of 30 December 2026"
+    k: date
+    at: TR
+    sh: c i g p w
+    set: "blank desk calendar"
+    s: "a desk calendar with completely blank white pages on a wooden desk beside a red pencil, warm morning light."
+    rows: [c245]
   - f: They'll show
+    id: mv_p42_04
     'on': sales still
     t: Do sales still run through a few names?
     k: key phrase

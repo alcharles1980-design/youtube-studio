@@ -7,25 +7,36 @@ scenes:
   src: 'Facts: joint prospectus, 22 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: Murphy, meanwhile
-    'on': him offering
-    t: 'Meanwhile: talks on a far bigger piece'
+    'on': "in talks"
+    t: "Meanwhile: Murphy was already in talks"
     k: key phrase
     at: BL
     sh: m i g p w
     set: candle lit dinner table for two
     s: a small restaurant table for two at night, white tablecloth, two wine glasses, two empty plates and one candle, rain on the window
     rows: [c210]
+  - f: "that would end"
+    'on': "far bigger"
+    id: mv_p31_30
+    t: "A far bigger piece, in the end"
+    k: key phrase
+    at: TR
+    sh: c i a p w
+    set: "blank envelope and pen on leather"
+    s: "a large closed cream envelope with a red wax seal and a black fountain pen lying on a brown leather desk mat, seen from above, warm lamp."
+    rows: [c210]
   - f: A week before
+    id: mv_p31_02
     'on': he'd had
     t: '11 August 2026: dinner with Michael Hurlston'
     k: date
     at: TR
-    sh: w o g p w
-    set: restaurant window from the street at night
-    s: a dark wet street at night with one large warm glowing restaurant window, inside it exactly two men in dark suits sitting across from each other at one small table, seen small and from far away, faces not visible, no sign.
+    sh: c i g p w
+    set: "two coffee cups by a rainy window"
+    s: "two small espresso cups on saucers and two folded napkins on a round cafe table beside a rain streaked window at night, two empty chairs pulled out, warm amber lamp."
     rows: [c210]
-    people: true
   - f: who runs a laser maker
+    id: mv_p31_03
     'on': Lumentum
     t: 'Lumentum: a laser maker'
     k: name
@@ -40,6 +51,7 @@ scenes:
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Less than three
+    id: mv_p31_04
     'on': Less than
     t: '1 November 2026: agrees to buy Lumentum'
     k: date
@@ -49,6 +61,7 @@ scenes:
     s: a modern optics factory with tall windows under a clear evening sky
     rows: [c194]
   - f: and pay for it
+    id: mv_p31_05
     'on': pay for
     t: 'Each Lumentum share: 4.5 Marvell shares'
     k: figure
@@ -64,6 +77,7 @@ scenes:
   src: 'Facts: Marvell release, 2 Nov 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: Murphy's case
+    id: mv_p31_06
     'on': that AI
     t: To connect its computers
     k: key phrase
@@ -73,6 +87,7 @@ scenes:
     s: a thick bundle of optical fibre glowing bright white blue in a dark server rack
     rows: [c312]
   - f: to connect its computers
+    id: mv_p31_07
     'on': computers, and
     t: Lumentum makes the lasers
     k: label
@@ -87,6 +102,7 @@ scenes:
   src: 'Facts: joint prospectus, 22 Dec 2026; Marvell and Cavium joint release (Form 8-K), 20 Nov 2017.'
   pics:
   - f: If the deal closes
+    id: mv_p31_08
     'on': third
     t: 'Lumentum''s owners: about a third'
     k: figure
@@ -99,6 +115,7 @@ scenes:
       rings:
       - {share: 0.33, shown: About 33%, label: 'of the joined company to Lumentum''s owners, if it closes', claim: c200, 'on': third, colour: yellow}
   - f: joined company
+    id: mv_p31_09
     'on': as he had on Cavium
     t: Betting Marvell again, as with Cavium
     k: sum
@@ -131,6 +148,7 @@ scenes:
   src: 'Facts: joint prospectus, 22 Dec 2026; our sum.'
   pics:
   - f: But from 28
+    id: mv_p32_01
     'on': 28 October 2026
     t: '28 October 2026: last trading day before market talk of the deal'
     k: date
@@ -140,6 +158,7 @@ scenes:
     s: an empty trading floor at dawn with dark screens and rows of chairs
     rows: [c35]
   - f: to 20 November
+    id: mv_p32_02
     'on': 51 percent
     t: Down 51% by 20 November 2026
     k: figure
@@ -167,6 +186,7 @@ scenes:
         'on': 51 percent
         colour: orange
   - f: That put
+    id: mv_p32_03
     'on': 52 billion
     t: 'Lumentum''s price: about $52bn'
     k: figure
@@ -184,12 +204,22 @@ scenes:
   - id: mv_p32_20
     f: In those same
     'on': resigned
-    t: '11 November 2026: resigns. 22 November 2026: reinstated'
+    t: "11 November 2026: resigns"
     k: date
     at: BL
     sh: w o g p c
     set: plain headquarters building at dawn
     s: a wide low modern glass and white steel company headquarters building seen from across an empty paved forecourt with young trees, early morning light, clear sky, no sign, no people, blank walls
+    rows: [c319, c320, c321, c322]
+  - f: "and he was reinstated"
+    'on': "reinstated"
+    id: mv_p32_30
+    t: "22 November 2026: back in the job"
+    k: date
+    at: TR
+    sh: c i g p w
+    set: "office door key in a lock"
+    s: "close view of a single brass key turning in the lock of a plain wooden office door, warm morning light."
     rows: [c319, c320, c321, c322]
 - p: 32
   id: c6d
@@ -202,21 +232,10 @@ scenes:
     t: 2 December 2026
     k: date
     at: TR
-    sh: w o g p c
-    set: large event hall filling up
-    s: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide
+    sh: w i g p w
+    set: "open doors to an empty hall"
+    s: "open double wooden doors of a hotel conference hall seen from the corridor, rows of empty chairs inside and a softly lit bare stage with a lectern at the far end."
     rows: [c203, c194]
-    people: true
-  - id: mv_p32_05
-    f: on a stage
-    'on': an analyst
-    t: Facing an analyst from UBS
-    k: name
-    at: BL
-    sh: m i g p w
-    set: stage with two chairs angled
-    s: two stage chairs angled toward each other with a small table, warm spotlights
-    rows: [c203]
   - id: mv_p32_06
     f: from the bank
     'on': fairly negatively
@@ -276,26 +295,24 @@ scenes:
     t: Why now? Customers are deciding
     k: key phrase
     at: BL
-    sh: m i g p c
-    set: group choosing at a table of circuit boards
-    s: three business people seen from behind standing at a table and pointing at two different circuit boards, bright office
+    sh: m i a p c
+    set: "two circuit boards and a notepad"
+    s: "two different green circuit boards side by side on a white table with a pencil lying across an open blank notepad between them, seen from above."
     rows: [c204, c302]
-    people: true
   - id: mv_p32_11
     f: I don't think
     'on': sense in waiting
     t: '"I don''t think there''s any sense in waiting."'
     k: quote
     at: R
-    sh: c o g p w
-    set: sprinter leaving the starting blocks
-    s: close low view of bare human heels and plain all white running shoes without any marks pushing off metal starting blocks on a red running track on the left, dust in low sunlight, the right half empty track.
+    sh: w o g p w
+    set: "empty starting blocks"
+    s: "an empty pair of metal starting blocks on a red running track on the left, white lane lines running into the distance, bright sun, low camera."
     rows: [c204]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
-    people: true
   - id: mv_p32_12
     f: By mid-December
-    'on': won back
+    'on': mid-December
     t: Some ground won back
     k: key phrase
     at: TR
@@ -311,7 +328,7 @@ scenes:
       - big: $149.16
         small: Marvell share price, 15 December 2026
         claim: c32
-        'on': won back
+        'on': mid-December
         colour: yellow
 - p: 33
   id: c6f
@@ -428,12 +445,11 @@ scenes:
     t: '"There''s mutual investment, right?"'
     k: quote
     at: R
-    sh: m i g p w
-    set: handshake over a small table
-    s: two people shaking hands across a small round table, one clear handshake of two right hands, warm light, the right half dark
+    sh: c i g p w
+    set: "two interlinked rings"
+    s: "two large polished brass rings linked through each other resting on a dark slate table, one warm light from the side."
     rows: [c51]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
-    people: true
   - f: '"They put'
     'on': to them
     t: '"They put into us and to them."'
@@ -449,16 +465,8 @@ scenes:
   headline: A vote on both sides
   src: 'Facts: joint prospectus, 22 Dec 2026; our sum.'
   pics:
-  - f: That gives
-    'on': vote on both sides
-    t: Nvidia gets a vote on both sides
-    k: key phrase
-    at: BL
-    sh: m i g p w
-    set: two ballot boxes side
-    s: two identical wooden ballot boxes side by side on a table, soft light
-    rows: [c42, c283]
-  - f: on the deal
+  - f: "That gives"
+    id: mv_p34_02
     'on': control of neither
     t: 'Approximate: our sums. Control of neither'
     k: figure

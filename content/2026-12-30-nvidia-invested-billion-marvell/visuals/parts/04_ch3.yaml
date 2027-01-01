@@ -7,6 +7,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
   - f: To get there
+    id: mv_p17_01
     'on': there, he
     t: To get there, he bought companies
     k: key phrase
@@ -16,24 +17,17 @@ scenes:
     s: a lit shop window at night displaying assorted circuit boards on stands, no signs
     rows: [c138]
   - f: In December 2016
+    id: mv_p17_02
     'on': says, he
     t: 'December 2016, he says: 4 names on a slide'
     k: date
     at: TR
-    sh: c i g d c
-    set: four white cards on a dark wall
-    s: exactly four large blank white cards pinned in one single row on a dark blue meeting room wall, each lit by its own small spotlight, wide view
-    rows: [c138]
-  - f: with 4 names
-    'on': with 4
-    t: Four companies on one slide
-    k: key phrase
-    at: BL
-    sh: m o g p c
-    set: four identical small boxes in a row
-    s: exactly four identical small wooden boxes standing in one row on a dark boardroom table, snow falling outside the window behind, evening
+    sh: m i g p w
+    set: "four closed folders on a table"
+    s: "exactly four closed coloured folders laid in a straight evenly spaced row on a polished dark boardroom table, leather chairs behind, warm light."
     rows: [c138]
   - f: and Marvell went
+    id: mv_p17_04
     'on': and Marvell
     t: Marvell went on to buy 3, he says
     k: figure
@@ -108,11 +102,10 @@ scenes:
     t: He has called it a huge risk
     k: key phrase
     at: TR
-    sh: w o g p w
-    set: tightrope walker on a cable
-    s: close side view of the feet of a tightrope walker in soft shoes standing on one thick steel cable high above a blurred city street far below, dusk
+    sh: w o a p w
+    set: "empty tightrope above a street"
+    s: "a single empty thick steel cable stretched tight high above a city street at dusk, running from the near foreground far into the distance to another rooftop, long drop below, car lights blurred."
     rows: [c146]
-    people: true
   - f: and says nobody
     'on': nobody spends
     t: Most of the company on one deal
@@ -192,7 +185,18 @@ scenes:
   headline: 'His verdict: home runs'
   src: 'Facts: UBS conference transcript, 2 Dec 2026.'
   pics:
-  - f: Murphy later said
+  - f: "Murphy later said"
+    'on': "later said"
+    id: mv_p20_30
+    t: "Later, his verdict on both deals"
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: "two silver cups on a shelf"
+    s: "two identical silver trophy cups side by side on a dark wooden shelf, warm spotlight, blank bases."
+    rows: [c288]
+  - f: "\"both worked"
+    id: mv_p20_01
     'on': homerun
     t: '"both worked out as homerun combinations for us"'
     k: quote
@@ -207,23 +211,15 @@ scenes:
   headline: Five losing years
   src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
-  - f: The accounts tell
-    'on': The accounts
-    t: A slower story
-    k: key phrase
-    at: BL
-    sh: c i g d c
-    set: hourglass with slow sand
-    s: a large wooden hourglass with red sand running slowly on a dark office desk, cool window light, close
-    rows: [c158, c159, c160, c161, c162]
-  - f: We pulled
-    'on': We pulled
-    t: Our sum, from Marvell’s filings
+  - f: "The accounts"
+    id: mv_p20_03
+    'on': "slower story"
+    t: "A slower story: we added it up"
     k: key phrase
     at: TR
     sh: m i g p w
-    set: laptop beside printed filings
-    s: a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light
+    set: "stacks of reports and adding machine"
+    s: "a wooden desk with five thick stacks of bound paper reports side by side and an old mechanical adding machine with a long curl of blank paper tape, warm desk lamp."
     rows: [c163]
 - p: 20
   id: c3gb
@@ -231,6 +227,7 @@ scenes:
   src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
   - f: It made a net loss
+    id: mv_p20_04
     'on': five years
     t: 'Losses, year by year'
     k: sum
@@ -248,6 +245,7 @@ scenes:
       - {label: Feb 2024, value: -933400000, shown: -$933.4m, claim: c161, 'on': through, colour: orange}
       - {label: Feb 2025, value: -885000000, shown: -$885.0m, claim: c162, 'on': February 2025, colour: orange}
   - f: 2.68 billion
+    id: mv_p20_05
     'on': 2.68 billion
     t: About $2.68bn of losses, our sum
     k: figure
@@ -263,6 +261,7 @@ scenes:
   src: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
   pics:
   - f: last two of
+    id: mv_p20_06
     'on': writing down
     t: The write-down beat the net loss
     k: sum
@@ -281,35 +280,26 @@ scenes:
         value: 1097900000
         shown: $1,097.9m
         claim: c246
-        'on': writing down
+        'on': "writing down"
         colour: yellow
       - label: Net loss, 2024
         value: 933400000
         shown: $933.4m
         claim: c161
-        'on': bought
+        'on': "the value"
         colour: orange
       - label: Write-down, 2025
         value: 1052600000
         shown: $1,052.6m
         claim: c246
-        'on': more than
+        'on': "what it"
         colour: yellow
       - label: Net loss, 2025
         value: 885000000
         shown: $885.0m
         claim: c162
-        'on': whole loss
+        'on': "bought"
         colour: orange
-  - f: charge on
-    'on': charge on paper
-    t: 'A charge on paper: no cash goes out'
-    k: key phrase
-    at: BL
-    sh: m i g p c
-    set: paper crumpled beside full wallet
-    s: a crumpled sheet of paper beside a neatly closed full leather wallet on a desk
-    rows: [c246]
 - p: 21
   id: c3i
   headline: Sales up, then a profit
@@ -364,9 +354,9 @@ scenes:
     t: '$1.8bn pre-tax gain: car chip business sold'
     k: figure
     at: BL
-    sh: m i g p c
-    set: car dashboard electronics
-    s: a cutaway car dashboard showing green circuit boards behind it in a workshop
+    sh: c i a p c
+    set: "instrument cluster on a workbench"
+    s: "a car dashboard instrument cluster removed from the car, lying on a clean white workbench beside one small green circuit board with a black chip and a screwdriver, seen from above, cool light."
     rows: [c165, c152]
 - p: 21
   id: c3j
@@ -395,9 +385,8 @@ scenes:
     t: So why would Nvidia want in?
     k: key phrase
     at: TR
-    sh: m i g p w
-    set: key card at a door
-    s: a hand holding a plain key card up to a closed glass office door, dusk
+    sh: c i g p c
+    set: "graphics card facing a small chip"
+    s: "a large black graphics processor card with two fans and a glowing green edge lying on the left of a dark table, facing one small silver computer chip standing alone on the right, a gap between them, spotlight."
     rows: [c01]
-    people: true
   src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; Form 8-K, 31 Mar 2026; our view.'

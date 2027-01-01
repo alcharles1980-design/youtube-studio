@@ -72,7 +72,7 @@ scenes:
   pics:
   - f: Marvell's report from
     'on': Marvell's report
-    t: Few names do the buying
+    t: "Its report that day"
     k: label
     at: TR
     sh: m i g p w
@@ -271,26 +271,18 @@ scenes:
   headline: Two more readings
   src: 'Facts: joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
-  - f: A second reading
-    'on': A second
-    t: 'Reading two: light'
-    k: key phrase
-    at: TR
-    sh: c i g p c
-    set: prism splitting light
-    s: a glass prism splitting a white beam into colours on a dark table
-    rows: [c13]
-  - f: Nvidia and Marvell agreed
-    'on': Nvidia and
-    t: They agreed to work on light together
+  - f: "A second reading"
+    id: mv_p40_02
+    'on': "agreed"
+    t: "Reading two: they agreed to work on light"
     k: label
     at: BL
     sh: m i g p c
-    set: two researchers with a laser
-    s: two researchers in white coats and safety goggles seen from the side leaning over a green laser beam on an optics table, dark room
+    set: "two laser modules beam to beam"
+    s: "two small black laser modules bolted to a metal optical bench facing each other from opposite sides, their two thin green beams meeting in the middle, dark laboratory."
     rows: [c13]
-    people: true
   - f: and Nvidia bought
+    id: mv_p40_03
     'on': laser maker
     t: Nvidia bought into a laser maker in March
     k: date
@@ -305,6 +297,7 @@ scenes:
   src: 'Facts: CNBC, 31 Mar 2026; our reading.'
   pics:
   - f: The third
+    id: mv_p40_04
     'on': make money
     t: 'Reading three: plain money-making'
     k: key phrase
@@ -314,6 +307,7 @@ scenes:
     s: a glass jar nearly full of coins with a little green plant growing from it
     rows: [c276]
   - f: Huang himself
+    id: mv_p40_05
     'on': fantastic
     t: '"a fantastic investment for us"'
     k: quote
@@ -324,6 +318,7 @@ scenes:
     rows: [c276]
     q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
   - f: Nothing we read
+    id: mv_p40_06
     'on': read rules
     t: Nothing we read rules any out
     k: key phrase
@@ -337,7 +332,14 @@ scenes:
   headline: 'The other half: Murphy'
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - {f: That's Nvidia's side, 'on': That's Nvidia's, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: executive at the window seen from behind, s: 'one man in a dark suit seen from behind standing at the head of an empty boardroom table, looking out of a sunlit window', people: true}
+  - f: "That's Nvidia's side"
+    'on': "That's Nvidia's"
+    t: "The other half of the answer: Murphy"
+    k: "name"
+    at: "BL"
+    sh: w i g p w
+    set: "empty chair at the head of the table"
+    s: "one empty black executive chair at the head of a long polished boardroom table, turned toward a bright wide window, seen from the far end of the table."
   - f: He took over
     'on': big win
     t: 'Big win at the start, he says: a toy'
