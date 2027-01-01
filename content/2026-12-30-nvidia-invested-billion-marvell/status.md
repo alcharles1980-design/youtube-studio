@@ -142,6 +142,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (17 Dec 2026, agent audit: no box for this line: it is a proposal until Albert says yes.)
   (PILOT_LESSONS 73 -> joined body: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
 - [x] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box (1 Jan 2027, voice-producer: voice/body_sentences.json, 174 sentences, by voice/body_assemble.py)
+  (1 Jan 2027, voice-producer, second pass, v6: body 952.7 s, film 16:52; two takes changed (passages 30, 41), longer breaks after 21 passages; cloud listen PASS on d2436207; audits/2027-01-01c_monotony_body.md, 2027-01-01b_listen_body.md, 2027-01-01c_listen_close.md, 2027-01-01_v6_scrap_check.md.)
   (V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check))
   (Held by a check: DATES in `contract_check.py --stage voice`; `launch_job.py` refuses on it.)
   (PILOT_LESSONS 77 -> body listen-back saved in audits/; flagged names, product names and dates listened to in full (listen_check))
