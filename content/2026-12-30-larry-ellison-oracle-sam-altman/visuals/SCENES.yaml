@@ -62,28 +62,28 @@ scenes:
     from_words: By our sum
     words: By our sum, an average year of it nearly matches Oracle's last full year of sales.
     seconds: 5.7
-    text: {number_style: O, type: sum, words: 'An average, not a schedule of payments', arrives_on: By our, place: 'lower band, full width', at_about_s: 11.5}
+    text: {number_style: O, type: sum, words: '$300bn ÷ 5: an average, not a schedule', arrives_on: By our, place: 'lower band, full width', at_about_s: 11.5}
     layout: bars
     rows: [c129, c130]
     credit: ILLUSTRATION
     graphic:
       bars:
-      - {claim: c129, label: 'Average year: $300bn ÷ 5', value: 60000000000, shown: '$60bn', colour: yellow, 'on': By our}
-      - {claim: c130, label: 'Oracle sales, year to May 2026', value: 67357000000, shown: '$67.4bn', colour: cyan, 'on': Oracle's last}
+      - {claim: c129, label: 'Partnership, average year', value: 60000000000, shown: '$60bn', colour: yellow, 'on': average year}
+      - {claim: c130, label: 'Oracle sales, year to May 2026', value: 67357000000, shown: '$67.4bn', colour: cyan, 'on': Oracle's}
     shot: {framing: medium, place: inside, angle: ground, kind: chart, tone: cool}
   source_line: 'OpenAI, 23 September 2025; Oracle 10-K, 22 June 2026; our sum.'
 - paragraph: 1
   scene: h02
-  headline: 'Looking back, 2007'
+  headline: 'Looking back'
   spoken: Ellison told a 2007 conference how he'd nearly lost Oracle, when he "drove the company into a brick wall at 150 miles per hour".
   t0: 17.0
   dur: 8.6
   pictures:
-  - file: visuals/backgrounds/or_p01_stage.jpg
+  - file: visuals/backgrounds/or_p01_lectern.jpg
     from_words: Ellison told
     words: Ellison told a 2007 conference
     seconds: 2.6
-    text: {type: name, words: 'Larry Ellison', arrives_on: Ellison told, place: bottom left, at_about_s: 17.2}
+    text: {type: name, words: 'Larry Ellison, 2007', arrives_on: Ellison told, place: bottom left, at_about_s: 17.2}
     layout: photo
     rows: [c253]
     credit: ILLUSTRATION
@@ -92,9 +92,9 @@ scenes:
     from_words: how he'd nearly
     words: how he'd nearly lost Oracle,
     seconds: 2.0
-    text: {type: key phrase, words: 'How he nearly lost Oracle', arrives_on: nearly lost, place: bottom left, at_about_s: 19.9}
+    text: {type: key phrase, words: 'Nearly losing Oracle, 1991', arrives_on: nearly lost, place: bottom left, at_about_s: 19.9}
     layout: photo
-    rows: [c253]
+    rows: [c253, c254]
     credit: ILLUSTRATION
     shot: {framing: medium, place: inside, angle: aerial, kind: photo, tone: warm}
   - file: visuals/backgrounds/or_p01_wall.jpg
@@ -114,7 +114,7 @@ scenes:
     layout: photo
     rows: [c253]
     credit: ILLUSTRATION
-    shot: {framing: medium, place: outside, angle: ground, kind: document, tone: cool}
+    shot: {framing: medium, place: outside, angle: ground, kind: document, tone: warm}
   source_line: 'Network World, November 2007.'
 - paragraph: 2
   scene: h03
@@ -136,7 +136,7 @@ scenes:
     from_words: and Oracle builds
     words: and Oracle builds first.
     seconds: 2.05
-    text: {type: label, words: 'Oracle builds first', arrives_on: Oracle builds, place: bottom left, at_about_s: 27.6}
+    text: {type: label, words: 'Oracle builds first', arrives_on: Oracle builds, place: bottom left, at_about_s: 28.2}
     layout: photo
     rows: [c123, c292]
     credit: ILLUSTRATION
@@ -144,12 +144,12 @@ scenes:
   source_line: 'Oracle release, 1 February 2026; OpenAI, 23 September 2025.'
 - paragraph: 2
   scene: h04
-  headline: 'Larry Ellison'
+  headline: 'The open question'
   spoken: Is Ellison heading for the same wall?
   t0: 29.7
   dur: 2.6
   pictures:
-  - file: visuals/backgrounds/or_p02_man.jpg
+  - file: visuals/backgrounds/or_p02_wall.jpg
     from_words: Is Ellison
     words: Is Ellison heading for the same wall?
     seconds: 2.6

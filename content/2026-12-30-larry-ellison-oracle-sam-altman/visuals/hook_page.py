@@ -5,8 +5,8 @@ import pathlib, subprocess, sys
 # The stretches of the hook that show a figure, in seconds of the film (pipeline/qa/opening_check.py, flaw P27: each stays 2.5 s or longer).
 # Filled from the built page by `python3 visuals/v5/holds.py WORK/<dir>`.
 NUMBER_HOLDS = [
-    (6.67, 10.396, "OpenAI's figure, not a filing"),
-    (10.496, 16.701, 'An average, not a schedule of payments'),
+    (7.17, 10.988, "OpenAI's figure, not a filing"),
+    (11.088, 16.988, '$300bn ÷ 5: an average, not a schedule'),
 ]
 
 if __name__ == '__main__':

@@ -7,12 +7,16 @@ hook_test_tail_s: 1.2
 layout:
   or_p00_campus: {box: [460, 850, 1000]}
   or_p01_hall: {box: [260, 862, 1400]}
-  or_p02_man: {box: [90, 780, 640]}
+  or_p02_wall: {box: [90, 780, 640]}
 # a punch-in on the spoken word keeps every stretch short (pace_check: 40+ a minute, none over 4 s); no picture is added
 reframe:
   h00.0: {'on': '2025', z: 1.5, fx: 30, fy: 40, tr: dis}
   h00.1: {'on': OpenAI, z: 1.3, fx: 65, fy: 8, tr: dis}
   h00.2: {'on': Larry, z: 1.45, fx: 65, fy: 55, tr: dis}
-  h01.0: {'on': nearly matches, z: 1.7, fx: 80, fy: 40, tr: dis}
-  h02.0: {'on': conference, z: 1.4, fx: 60, fy: 25, tr: dis}
-  h04.0: {'on': same wall, z: 1.35, fx: 45, fy: 95, tr: cut}
+  h01.0: {'on': nearly, z: 1.9, fx: 80, fy: 40, tr: cut}
+  h04.0: {'on': same wall, z: 1.35, fx: 50, fy: 50, tr: dis}
+# opening review 1 (1 Jan 2027): the card stays through 'five years', the chart runs 11.2 to 17.2 s, the second bar waits for its words
+hold: {h01.0: 2.0}
+min_s: {h00.2: 2.55, h01.0: 6.0}
+# the pictures after the chart give way, so the chart can hold to "Ellison"
+max_s: {h02.0: 1.5, h02.1: 2.1, h02.2: 2.2, h02.3: 2.5, h03.0: 2.0, h03.1: 2.0}

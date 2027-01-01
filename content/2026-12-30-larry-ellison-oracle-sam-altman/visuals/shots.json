@@ -39,14 +39,6 @@
   "tone": "cool",
   "setting": "long server aisle"
  },
- "or_p01_stage": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "conference hall seen from behind the speaker"
- },
  "or_p01_office": {
   "framing": "medium",
   "place": "inside",
@@ -79,14 +71,6 @@
   "tone": "warm",
   "setting": "concrete foundation being poured at dawn"
  },
- "or_p02_man": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "man facing a long brick wall at dusk"
- },
  "or_p01_impact": {
   "framing": "medium",
   "place": "outside",
@@ -94,5 +78,21 @@
   "kind": "document",
   "tone": "warm",
   "setting": "red brick wall filling a windscreen"
+ },
+ "or_p01_lectern": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty lectern facing a conference audience"
+ },
+ "or_p02_wall": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "towering red brick wall from its foot"
  }
 }

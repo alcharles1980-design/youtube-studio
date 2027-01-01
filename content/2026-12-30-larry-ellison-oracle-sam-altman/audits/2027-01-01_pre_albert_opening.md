@@ -1,8 +1,8 @@
-# pre_albert opening: PASS (2027-01-01 13:31 ET)
+# pre_albert opening: PASS (2027-01-01 14:03 ET)
 
 - video: /home/claude/wt/oracle/WORK/oracle/opening-test.mp4
-- sha256: 6a90d4f08978ba4f60a2f58ee44ce0c9fd445df927b4c1c6d8ba53fcb2916200
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-larry-ellison-oracle-sam-altman/previews/opening-v1-hook.mp4
+- sha256: 8e0c29c2ca5b5db465e3645314fa059cdf3aeaacd5fd7efe7a81b86834370e76
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-larry-ellison-oracle-sam-altman/previews/opening-v2-hook.mp4
 - contact sheet: /home/claude/wt/oracle/WORK/oracle/opening-test-contact.jpg
 - input README.md: b926ba4b3eb18f8c61193d9cbab631ee84ee6e20d6556f4b0dc67689498bd6a7
 - input UPLOAD.md: d0aa91398bbbf92e47a26959aca3f90ac1e42a80d645dd21988bc2ccd981748d
@@ -41,7 +41,7 @@
 - input metadata.json: d928563d1bdcc23c3a3e862ad06112411ba9d0ec9af9ee0c8737ae633cf965f0
 - input outline.md: 2aa2d551037abd6a148ec9bd0bd1b7d36a78bff568da729448eee89b44b80498
 - input packaging.md: 27cae9bb2c6990be5ad51e915401e46b3115eb7d3d5d52f8d264e12b6a9da684
-- input pictures: 930d8c783147770373d32560c94f0814e640c0614488401e564a034f34f9b22e
+- input pictures: 2b0ca1a1dadaa1b88f230f9811ebbce2015d3aa5de6ee279495281ef116be079
 - input research/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input research/data/edgar_ORCL.csv: 58504b1dfcd145514956150728b020baf7e372a689ec10dcc3ba11934ff40cdd
 - input research/data/edgar_ORCL.manifest.json: cc98b1bf55857b37834c69d785883aca8fb962daf38385fd304b9a16733e3855
@@ -106,18 +106,18 @@
 - input thumbnail/make_thumbnail.py: 3a55b847e689b8d283ad2893f64ec524458ce66b5f9035d24ec933844248f7d1
 - input thumbnail/make_thumbnail_b.py: 6f9a778936636e61049e9995d74c61762395c5a1c8ce1bd55d647ca477bf3acd
 - input visuals/.gitignore: 1e2b184719a5883376500fc48dc6316f880015c82b5f1e5fba70f350ff59b800
-- input visuals/SCENES.yaml: e46b4198e9a28321f3952d6fad8f597761b290d297cf42fe98afabce33175449
-- input visuals/hook_page.py: 12d10986389bdff03e6d3f57d5ad459a53f7e048fd19beec8f397013bded669f
-- input visuals/image_notes.yaml: 9c9f24541f3ded23e8b627af05e801c4b30cfc31121eefcb7a9b7808c5e3bcd9
+- input visuals/SCENES.yaml: 6b7af9b804a99d99246b5031e4991497b935e31491a153c5ee4806ccfe6f3130
+- input visuals/hook_page.py: e1ab549cd8997c069875437e83890c5e6a8be752899888379dd483ee309c4abd
+- input visuals/image_notes.yaml: 89bee9c94ece992183ecdb83cad198f167aef7e52dc4e37dda64e766f3388640
 - input visuals/imagery.json: fb41aa54e0bf6e030cacda992140a924728c6858a164b39d9fc016644dcdc158
-- input visuals/jobs.yaml: 41d3fab40e1bf8e37bcdb3ab4aa28b4a86b0810421c71c1a706736cb38f084c3
-- input visuals/media_manifest.json: 9c0601fc33494d0ba599b26924331b493c9c6a22ad9ae03caa005afed7e14866
+- input visuals/jobs.yaml: 73faf27038ad3fefb28da12889d5c912cb6195cbe2d2cabef690597dea3f8c0b
+- input visuals/media_manifest.json: 217498d385cfc3b8f9f0847f70bc48146464438483015f90a4e98d37e12d41d4
 - input visuals/picks.yaml: 8f23e99e9236009ec25a1af5fb83cc348d8be42007a1eac909d23efe386ab8dd
-- input visuals/shots.json: cda8f38d8ae31eb71360809dfbc7c8406f6994fdae5c92419a3ae86d7f3d4dbc
+- input visuals/shots.json: 7d5b082008cd7a3938092e4f0fd32b4b25a7f4045c520161dfaa7041870e5d3f
 - input visuals/spec.py: 8f4e02fcae44c4686536fbfd60c3d753ebc0b4b1682da62f70150d45a22b78f2
 - input visuals/v5/build_scenes.py: ba916315c5c4742f9b38a437b0fdd3fb1037caccc45fa76b959c1724fe3d4ff1
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
-- input visuals/v5/graphics.yaml: 3c4648ae83022f3da76afea229761dad477cca0947b950348747dd714cb3480b
+- input visuals/v5/graphics.yaml: 8b06f6a24626c309f475567b7e403876005944d4874e379343401142f09521ff
 - input visuals/v5/holds.py: 7a4dfe1e547939959aa664b3379158d064b7eea56b7faed1165e15a462599121
 - input visuals/v5/page2.html: d5e59d31e5d08ede93010fe96bb24709a09450d6c79bdb3a9a67d0984a5be848
 - input visuals/v5/stops.py: f3ddb96bff6c5c3c38db9408c00998e005b79354ac12ef1e9603de2c3dc2301b
@@ -138,12 +138,12 @@
 - stamp Script sha: 5bb7cc6befa1
 - stamp Claims sha: 6b34cdae5de5
 - stamp Spoken sha: f993eba79e01
-- stamp Screen sha: 72ef47dce0ee
+- stamp Screen sha: 84a4bfbd631f
 - stamp Brief sha: 41ded197d2ab
 
 ```
-28 visible changes in 33.5 s = 50.2 a minute (target 25+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 3.4 s (target <= 4 s)
+25 visible changes in 33.5 s = 44.8 a minute (target 25+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 3.6 s (target <= 4 s)
 PACE: PASS
 loudness -16.2 LUFS (-0.2 from -16)
 
@@ -158,7 +158,7 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 32.29 s, timings end 
 NOTE NUMBER HOLDS: 2 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-larry-ellison-oracle-sam-altman/previews/opening-v1-hook.mp4 with the same sha256
+NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-larry-ellison-oracle-sam-altman/previews/opening-v2-hook.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: PASS

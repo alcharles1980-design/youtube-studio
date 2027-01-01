@@ -37,6 +37,16 @@
    "what": "Oracle opening v1, 1280x720 phone copy",
    "sha256": "0236a0c3436aacc537d654f4774375856afbba1bcd086113bf919864b388157d",
    "size": 3266569
+  },
+  "previews/opening-v2-hook.mp4": {
+   "what": "Oracle opening v2, full",
+   "sha256": "8e0c29c2ca5b5db465e3645314fa059cdf3aeaacd5fd7efe7a81b86834370e76",
+   "size": 35360722
+  },
+  "previews/opening-v2-phone.mp4": {
+   "what": "Oracle opening v2, 1280x720 phone copy",
+   "sha256": "48cd4c7a7e463103ef8b87699f8954d42722100e197b23c47a76c618c1b42306",
+   "size": 3337846
   }
  },
  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

@@ -30,13 +30,13 @@ images:
     h: 1088
     setting: long server aisle
     note: a long aisle inside a new data hall, tall black server racks on both sides with many small blue and green lights, orange and yellow cable bundles overhead, deep perspective, polished floor, nobody there.
-  or_p01_stage:
+  or_p01_lectern:
     p: 1
     w: 1920
     h: 1088
-    setting: conference hall seen from behind the speaker
-    note: a man with short grey-brown hair in a dark suit seen only from behind, standing at the front of a big stage under bright stage lights, facing a very large dim audience in a convention hall in 2007, completely plain dark backdrop, no screens with text, no banners, no signs, no lettering.
+    setting: empty lectern facing a conference audience
     people: true
+    note: view from the back of a stage looking out at a packed conference audience, hundreds of small seated people filling every seat, warm dim house lights; in the foreground on the left third a slim dark wooden lectern with one black microphone, seen from behind, its top dark, and nobody standing at it, nobody on the stage; no screens, no banners, no signs, no lettering, no logos.
   or_p01_office:
     p: 1
     w: 1920
@@ -65,13 +65,12 @@ images:
     setting: concrete foundation being poured at dawn
     note: construction workers in orange high visibility vests and white hard hats seen from behind pouring wet concrete from a large concrete pump hose into a huge new foundation with steel reinforcing bars on bare earth at dawn, empty hall not yet built, no signs, no lettering.
     people: true
-  or_p02_man:
+  or_p02_wall:
     p: 2
     w: 1920
     h: 1088
-    setting: man facing a long brick wall at dusk
-    note: a man with short grey hair in a dark suit seen only from behind, standing alone on a narrow cobbled lane and facing a very high deep dark red brick wall that closes the end of the lane, the same deep red brickwork on both sides of the lane, soft flat overcast evening light with no shadows on the wall, no doors, no windows, no other people, no signs, no lettering.
-    people: true
+    setting: towering red brick wall from its foot
+    note: a very high deep dark red brick wall seen at a sharp slant from its foot, running diagonally from a tall near end on the left into the far distance on the right, wet grey cobblestone lane along its foot, a wide pale grey evening sky above the receding top of the wall, soft flat light, no people, no cars, no doors, no windows, no signs, no lettering.
   or_p01_impact:
     p: 1
     w: 1920
