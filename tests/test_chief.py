@@ -19,7 +19,7 @@ try:
     for k in his: ok(chief('may', k)[0] == 3, f'{k} is always his')
     ok(chief('may', 'pictures')[0] == 0 and chief('may', 'something-new')[0] == 3, 'what is not in the mandate is his')
     rc, out = chief('decide', *full()); ok(rc == 0 and 'D-001' in out, f'a good decision: {out}')
-    row = json.loads(log.read_text()); ok(row['by'].startswith('chief of staff, mandate M1') and row['sure'] == 'medium', f'signed as the chief, and shown first while the kind is hardly tested: {row}')
+    row = json.loads(log.read_text()); ok(row['by'].startswith('chief of staff, mandate CS1') and row['sure'] == 'medium', f'signed as the chief, and shown first while the kind is hardly tested: {row}')
     before = log.read_text()
     no('no way back', undo='cannot be undone once it is done'); no('no reason', why='better'); no('no evidence', evidence='')
     no('speaks for him', why='Albert approved this look last week in the chat'); no('his form', choice='**Albert (1 Jan 2027):** "yes" on the look')

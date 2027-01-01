@@ -13,7 +13,7 @@
   python3 scripts/chief.py check                                   the mandate, the log and the sorting are sound
 
 Three things it can never do, whatever the mandate says: write or tick in Albert's name; anything public, past a limit, legal, about keys, or not undoable; change its own mandate.
-ops/chief_log.jsonl only grows. Each row says "decided under mandate M1", the reason, the evidence and the way back."""
+ops/chief_log.jsonl only grows. Each row says "decided under mandate CS1", the reason, the evidence and the way back."""
 import json, pathlib, re, subprocess, sys
 import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent

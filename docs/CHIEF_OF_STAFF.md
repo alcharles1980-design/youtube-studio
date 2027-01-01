@@ -13,7 +13,7 @@ What is not in the mandate is his. The eight kinds that are always his are writt
 
 ## What makes a decision count
 - It names its reason, the evidence and the way back. No way back: his. Not sure: his.
-- It is signed "chief of staff, mandate M1". It is never written in the form of his word, and `memory/APPROVALS.md` is never touched.
+- It is signed "chief of staff, mandate CS1". It is never written in the form of his word, and `memory/APPROVALS.md` is never touched.
 - **An open question** it answers stops waiting on him (`engine.load_asks` reads it as `delegated`); the question stays in the file as it was.
 - **A review round** (`--review ... --answer accept|another-round`): the engine, the voice guard and the review launcher go by it, under the chief's name. Hard conditions: a script needs 83 or more, this draft's facts PASS and the viewer test PASS; pictures or an opening at most 2 REAL in the last review, all fixed; one round past the limit at most. His own word of the same day wins.
 - **Money:** the tool adds it up from `sessions/costs.csv` against the run, video and month limits in `ops/engine.json`.

@@ -1,6 +1,6 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/chief-of-staff)",
-  "objective": "a chief of staff agent that decides routine matters for Albert (mandate M1)",
+  "objective": "a chief of staff agent that decides routine matters for Albert (mandate CS1)",
   "current_task": "build, review and ship option 2",
   "project": "youtube-studio",
   "branch": "ops/chief-of-staff",

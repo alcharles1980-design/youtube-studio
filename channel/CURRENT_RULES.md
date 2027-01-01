@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 383. Left out on purpose: 11. Could not place: 8.
+Rules: 384. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -67,7 +67,7 @@ Rules: 383. Left out on purpose: 11. Could not place: 8.
 - **F28** The climax number left ... -> Speak the story's ... [no check] -> SF:F28
 - **F29** The same fact said ... -> One date per ... [ai_tells] -> SF:F29 +2
 - **F30** Sales said as money ... -> Say "sales"; use ... [no check] -> SF:F30
-- **M1** Says the opposite of ... -> "borrowing more cheaply ... [chief] -> SF:M1 +2
+- **M1** Says the opposite of ... -> "borrowing more cheaply ... [known_wrong.tsv] -> SF:M1 +1
 - **M2** Unclear "it", "he", "his" -> "asked Buffett what ... [test_agents_merge_lease] -> SF:M2
 - **M3** Wrong object -> "copy him" / ... [no check] -> SF:M3
 - **M4** Reasoning that doesn't prove ... -> "It didn't shrink... ... [no check] -> SF:M4
@@ -380,7 +380,7 @@ Rules: 383. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 51 rules)
+(key `every`; 52 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -412,6 +412,7 @@ Rules: 383. Left out on purpose: 11. Could not place: 8.
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
 - 30 ET ("yes, you can work on that ... -> EN:[Albert's five approvals]
+- "Build out option 2") Before any question goes ... -> EN:[Albert's five approvals]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]

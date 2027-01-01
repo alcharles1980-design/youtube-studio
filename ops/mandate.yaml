@@ -1,5 +1,5 @@
 # The chief of staff's authority (docs/CHIEF_OF_STAFF.md). Read by scripts/chief.py at every decision; what is not written here is Albert's.
-id: M1
+id: CS1
 status: 'on'        # off = every decision goes to Albert again; anyone may switch it off, only Albert's words switch it on
 given: '2026-12-31'
 words: "Build out option 2"
