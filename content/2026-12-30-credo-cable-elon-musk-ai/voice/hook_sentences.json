@@ -7,8 +7,8 @@
 "text": "In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer.",
 "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer.",
 "t0": 0.0,
-"dur": 8.64,
-"take": "000_02",
+"dur": 9.48,
+"take": "001_02r2",
 "passage": 0
 },
 {
@@ -18,9 +18,9 @@
 "vis": "Number scene: a counter climbs to $275 MILLION, tag ONE CUSTOMER, THREE MONTHS TO 31 OCTOBER 2026, stamp OUR SUM: 51% OF $540.2M, small print ALL ITS PURCHASES, NOT ONLY CABLES (c239); tag CREDO: SELLS COPPER CABLES FOR DATA CENTRES; beside the counter, to the same scale, a slightly smaller bar, ALL OF CREDO, SAME THREE MONTHS OF 2025: $268.0M, card MORE THAN ALL OF CREDO SOLD IN THE SAME MONTHS OF 2025 (c46). Source: Credo Form 10-Q, 2 Dec 2026; our sum.",
 "text": "That's about half its total.",
 "say": "That's about half its total.",
-"t0": 8.64,
-"dur": 2.17,
-"take": "000_02",
+"t0": 9.48,
+"dur": 2.12,
+"take": "001_02r2",
 "passage": 0
 },
 {
@@ -30,10 +30,10 @@
 "vis": "The filing's customer table, the line CUSTOMER A 51% lit, the name space blank; the name XAI? slides in beside it, stamp OUR READING, small print ARGUED IN CHAPTER 4. No drawn person (R6). Source: Credo Form 10-Q, 2 Dec 2026.",
 "text": "Its official report gives no name.",
 "say": "Its official report gives no name.",
-"t0": 10.81,
-"dur": 2.035,
-"take": "001_01",
-"passage": 1
+"t0": 11.6,
+"dur": 2.56,
+"take": "001_02r2",
+"passage": 0
 },
 {
 "p": 1,
@@ -42,10 +42,10 @@
 "vis": "The filing's customer table, the line CUSTOMER A 51% lit, the name space blank; the name XAI? slides in beside it, stamp OUR READING, small print ARGUED IN CHAPTER 4. No drawn person (R6). Source: Credo Form 10-Q, 2 Dec 2026.",
 "text": "We think it's xAI, Elon Musk's AI company.",
 "say": "We think it's xAI, Elon Musk's AI company.",
-"t0": 12.845,
-"dur": 4.26,
-"take": "001_01",
-"passage": 1
+"t0": 14.16,
+"dur": 3.675,
+"take": "001_02r2",
+"passage": 0
 },
 {
 "p": 2,
@@ -54,10 +54,10 @@
 "vis": "A desk telephone in an emptying office at dusk; tag BILL BRENNAN, CHIEF EXECUTIVE OF CREDO; then two bars to scale, $54.3M, QUARTER TO JANUARY 2023 and $32.1M, QUARTER TO APRIL 2023, tag DOWN 41%, OUR SUM (c107), small print A WEAKER ECONOMY PLAYED A PART TOO, CREDO SAID (c227). No drawn person (R6). Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Form 10-Q, 2 Mar 2023.",
 "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
 "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
-"t0": 17.105,
-"dur": 8.775,
-"take": "002_00",
-"passage": 2
+"t0": 17.835,
+"dur": 8.925,
+"take": "003_01r2",
+"passage": 1
 },
 {
 "p": 3,
@@ -66,9 +66,9 @@
 "vis": "The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?",
 "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
 "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
-"t0": 25.88,
-"dur": 6.63,
-"take": "003_03",
-"passage": 3
+"t0": 26.76,
+"dur": 6.44,
+"take": "003_01r2",
+"passage": 1
 }
 ]

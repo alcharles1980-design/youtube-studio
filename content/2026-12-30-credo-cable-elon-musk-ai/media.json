@@ -22,6 +22,26 @@
       "what": "hook takes: 4 passages x 4, rows, word times, analysis (the pick: voice/hook_takes.json)",
       "sha256": "35640f5c2f3e88eda42131bca90cb35414406308b7f16f32286fb0080ca190e1",
       "size": 11909120
+    },
+    "voice/v2/final/hook_mix.wav": {
+      "what": "hook narration v2 (two long generations, joined-like)",
+      "sha256": "3059008c9e89b5f100158cde2638277365d06d0435b7b4f8fec3c61715b5c965",
+      "size": 3187278
+    },
+    "voice/v2/final/hook_sentences.json": {
+      "what": "hook narration v2 (two long generations, joined-like)",
+      "sha256": "98b5feba680471530ec19803879aeee2b0bbb7aeb4b60299754d1a89685d9aaf",
+      "size": 3597
+    },
+    "voice/v2/final/hook_durs.json": {
+      "what": "hook narration v2 (two long generations, joined-like)",
+      "sha256": "f2bb6d13bb0a74619ee826a7a3f6bbae69a2199407064ae386708a588163ea21",
+      "size": 597
+    },
+    "voice/v2/takes/hook_takes.tar": {
+      "what": "hook takes v2: 2 long passages x 8, rows, word times, analysis",
+      "sha256": "70d9b8e4d9f9a97957f8721704cd2f5319fbab2eb0e0a6447bdf6de25fa83730",
+      "size": 24299520
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

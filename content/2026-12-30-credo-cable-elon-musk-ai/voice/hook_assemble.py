@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The HOOK alone from its takes (opening, gate 9), with directed.py's own functions: the same pick and the same raw join as the film.
   python3 content/2026-12-30-credo-cable-elon-musk-ai/voice/hook_assemble.py TAKES_DIR [--force passage=take,...]
-TAKES_DIR/j1/{rows.json, words.json, wav/PPP_TT.wav} = the hook-only job (hook_joined_lines.json).
+TAKES_DIR/j2/{rows.json, words.json, wav/PPP_TT.wav} = the hook-only job (hook_joined2_lines.json).
 Writes hook.wav, hook_mix.wav (the same raw take: no punches or effects yet), hook_sentences.json, hook_durs.json, hook_gaps.json
 (silence measured after each sentence) and hook_takes.json and hook_words.json
 ([word as heard, start s, end s, passage], for the scene builder) into this folder."""
@@ -24,7 +24,9 @@ class HookDirection(d.Direction):      # the body is not directed yet: only the 
 
 sys.path.insert(0, str(V.parents[2] / 'pipeline/render/engine')); import heavylock; heavylock.acquire('credo hook assemble')
 D = HookDirection(V, 'v1')
-J = [r for r in d.load(V / 'hook_joined_lines.json') if r['para'] < D.hook]
+J = []      # v2: two long passages (sentences 1-4, 5-6), each one generation; the job file lists each twice, once a delivery setting
+for r in d.load(V / 'hook_joined2_lines.json'):
+    if r['para'] < D.hook and r['idx'] not in [x['idx'] for x in J]: J.append(r)
 def to_pauses(jd):
     """The job's word times run late (about 0.3 s) at a sentence break, so a sentence was measured from the wrong moment
     (takes 0 and 1 of passage 0 stay out: "That's about half its total" is creaky there, 6 and 12 pitched frames). Each break moves to the real pause (0.1 s or more, within 0.5 s) before anything is measured."""
@@ -55,6 +57,34 @@ chosen = d.pick(res, J, D, 'A', {int(k): t for k, t in force.items()})
 cut_off = []
 W = []
 audio, sr, rows = d.join_raw(chosen, J, D, words=W, cut=cut_off)
+TURN = 0.44      # s: the one pause between the two generations ("In 2023": the story turns); the longest in the hook. The takes' own silence made it 0.57 s
+
+
+def tighten(audio, sr, rows, W, want=TURN):
+    """Cut the excess out of the MIDDLE of the silence where the two generations meet. Only samples in that silence go; no voice is touched."""
+    q = next(r for a, r in zip(rows, rows[1:]) if r['passage'] != a['passage']); e, _ = d.envelope(audio, sr)
+    i = min(range(max(0, int((q['t0'] - .4) * 200)), int((q['t0'] + .4) * 200)), key=lambda k: e[k]); lo = hi = i
+    while e[lo - 1] < -38: lo -= 1
+    while e[hi + 1] < -38: hi += 1
+    extra = (hi - lo + 1) * .005 - want
+    if extra <= 0: return audio, rows
+    m = (lo + hi + 1) * .0025; a0, a1 = int((m - extra / 2) * sr), int((m + extra / 2) * sr); f = int(.008 * sr); r = np.linspace(0, 1, f, dtype='float32')
+    left, right = audio[:a0 + f].copy(), audio[a1:].copy(); left[-f:] = left[-f:] * (1 - r) + right[:f] * r
+    cut = (a1 - a0) / sr; out, seen = np.concatenate([left, right[f:]]), False; prev = None
+    for x in rows:
+        if x is q: seen = True; end = x['t0'] + x['dur']; x['t0'] = round(m - extra / 2 + .02, 3); x['dur'] = round(end - cut - x['t0'], 3); prev['dur'] = round(x['t0'] - prev['t0'], 3)
+        elif seen: x['t0'] = round(x['t0'] - cut, 3)
+        prev = x
+    for w in W:
+        if w[1] >= m - .1 and w[3] == q['passage']: w[1], w[2] = round(w[1] - cut, 3), round(w[2] - cut, 3)
+    quiet0, quiet1 = m - extra / 2 - want / 2, m - extra / 2 + want / 2      # where the silence now starts and ends
+    for w in W:      # the job's word times run late: no word lies in the silence
+        if w[3] != q['passage'] and w[2] > quiet0: w[2] = round(quiet0, 3)
+        elif w[3] == q['passage'] and w[1] < quiet1: w[1] = round(quiet1, 3)
+    print(f'turn: {cut:.3f} s of silence taken out at {m:.2f} s'); return out, rows
+
+
+audio, rows = tighten(audio, sr, rows, W)
 (V / 'hook_words.json').write_text(json.dumps({'words': W}, ensure_ascii=False))
 g, over = d.one_gain(audio, sr, V / 'hook.wav')
 if abs(-16 - d.lufs(V / 'hook.wav')) > .2:      # the limiter takes a little off: the same one gain, raised by the difference
