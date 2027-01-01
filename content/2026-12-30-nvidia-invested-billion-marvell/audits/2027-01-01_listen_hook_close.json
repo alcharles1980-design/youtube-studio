@@ -1,0 +1,23 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.76,
+  "flags": "",
+  "text": "Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.",
+  "heard": "Nvidia paid $2 billion in cash for a stake in another chip company, Marvel, on the 31st  of March, 2026.  That's about a quarter of a billion dollars."
+ },
+ {
+  "t0": 31.06,
+  "sim": 0.833,
+  "flags": "",
+  "text": "But Jensen Huang, who runs Nvidia, was asked about it on television that same morning.",
+  "heard": "for the cash. But Jensen Huang, who runs NVIDIA, was asked about it on television that same morning.  By the end,"
+ },
+ {
+  "t0": 45.23,
+  "sim": 0.923,
+  "flags": "",
+  "text": "On 2 June 2026, on a stage in Taipei, he said that in many ways, \"we are the Switzerland of the industry, and we work with everybody.\" But how neutral can Marvell be, once a competitor holds a piece of it?",
+  "heard": "Matt Murphy. On the 2nd of June, 2026, on a stage in Taipei, he said that in many ways,  we are the Switzerland of the industry and we work with everybody. But how neutral can  Marvel be once a competitor holds a piece of it?"
+ }
+]
