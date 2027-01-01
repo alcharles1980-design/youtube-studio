@@ -1,0 +1,8 @@
+# confirmed picks of the hard pictures (pipeline/imagery/picks.py)
+picks:
+  cr_p00_link:
+    sha256: 853c580dfbe4af417dafba0b68dd0774df75417f5db51670c4e3e72be4e9d7a6
+    version: 3
+  cr_p02_boxed:
+    sha256: ad81f8cd6beecb4ccb822e7978a2138e807a13bafa7fe025fd8fc24d31a230f4
+    version: 1

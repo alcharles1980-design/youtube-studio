@@ -41,7 +41,9 @@ images:
     w: 1920
     h: 1088
     setting: two server racks joined by one cable
-    note: 'two open server racks in a bright data centre side by side, and in the foreground one single a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack at both of its ends: one plug seated in a server of the left rack, the other plug seated in the switch of the right rack, the thin cable sagging in one clean loop between them, no labels.'
+    note: 'two flat silver network switches in two dark server racks, one on the left and one on the right, every port empty except one port on each switch, a single thin purple cable hangs in one smooth U-shaped loop from the left switch to the right switch, one slim rectangular silver metal plug at each end of the cable pushed into its port, only this one cable in the whole picture, sharp close front view, cool light, no labels, no lettering.'
+    hard: true
+    hard_why: one plug and one cable must be built right
   cr_p00_ports:
     p: 0
     w: 1920
@@ -59,7 +61,9 @@ images:
     w: 1920
     h: 1088
     setting: cables left boxed in a warehouse
-    note: open brown cardboard boxes full of coiled thin purple cables, each coil with slim silver metal plugs, stacked and left waiting on a warehouse shelf, dim evening light, close medium view, completely blank boxes, no labels.
+    note: 'close view into one open plain brown cardboard box on a warehouse floor, inside it lies one neat round coil of a single thin purple cable, the free end of the cable rests across the front of the coil and finishes in one slim rectangular silver metal plug, sharp focus on the plug, one cable and one plug only, stacks of closed plain boxes softly behind, warm light, no labels, no lettering.'
+    hard: true
+    hard_why: one plug and one cable must be built right
   cr_p03_plugin:
     p: 3
     w: 1920

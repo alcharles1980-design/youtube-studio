@@ -32,8 +32,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p00_link.jpg",
-   "sha256": "eaacee4a4bc80032c439b6a7276d591d499c00f66d6f987e96ea45db24ecab24",
-   "size": 504760,
+   "sha256": "853c580dfbe4af417dafba0b68dd0774df75417f5db51670c4e3e72be4e9d7a6",
+   "size": 471626,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p00_link.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -88,8 +88,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p02_boxed.jpg",
-   "sha256": "abaaefced997719e94eebb0b9925e967530b71a016fa8ebb3e1c7ac4acb5727a",
-   "size": 512231,
+   "sha256": "ad81f8cd6beecb4ccb822e7978a2138e807a13bafa7fe025fd8fc24d31a230f4",
+   "size": 373735,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p02_boxed.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -186,8 +186,8 @@
   },
   {
    "path": "visuals/depth/cr_p00_link.png",
-   "sha256": "cd30eba59e726d153cc4bdc7f8231c234af1dce8916196189d28a4c8bc193b99",
-   "size": 205794,
+   "sha256": "a91487a05dd60170426a6657b109a229cb8c51d9e4ce3c0b1794bbae335db36c",
+   "size": 240630,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p00_link.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -242,8 +242,8 @@
   },
   {
    "path": "visuals/depth/cr_p02_boxed.png",
-   "sha256": "06e02f45065a771d91f6708e1e63fafeaca3491fdd7a5a17763d27cdf397597b",
-   "size": 173530,
+   "sha256": "456232081b1ae8741284a90167e8b0dacfa9cd7b1aa4079557228ed3d81fb716",
+   "size": 200041,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p02_boxed.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },

@@ -157,6 +157,16 @@
       "what": "Credo opening v5, phone: right product pictures, clearer cards",
       "sha256": "4d70e6b93f55db150d4552a2aa69b4be731e07491ab4f794deab2b334a951073",
       "size": 2920345
+    },
+    "previews/opening-v6-hook.mp4": {
+      "what": "Credo opening v6, full: boxed coil and rack cable remade whole",
+      "sha256": "9c9a1456f105b617ce20e705c447ed23d62b5e002c3d15ef8fa38f82e9a7cac5",
+      "size": 37157292
+    },
+    "previews/opening-v6-phone.mp4": {
+      "what": "Credo opening v6, phone: boxed coil and rack cable remade whole",
+      "sha256": "00266a78e0f58efaf0b8da3ff922980daaa8cad729e8e66c06c171aee5292c37",
+      "size": 2874972
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

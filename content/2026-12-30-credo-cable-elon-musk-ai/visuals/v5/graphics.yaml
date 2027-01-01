@@ -5,6 +5,7 @@ hold: {h00.3: 0.9, h01.0: 1.0, h02.1: 1.2}
 min_s: {h00.3: 2.55, h02.1: 2.5, h03.2: 2.75, h03.3: 2.75}
 # the takeaway under a full-frame graphic stands above the source line
 layout:
+  cr_p00_link: {box: [1150, 790, 640]}
   cr_p00_ports: {box: [760, 872, 420]}
   cr_p00_hall: {box: [500, 904, 480]}
   cr_p02_desk: {box: [560, 872, 800]}

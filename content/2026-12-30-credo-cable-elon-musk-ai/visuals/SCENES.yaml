@@ -24,7 +24,7 @@ scenes:
     from_words: the cable company
     words: the cable company Credo made
     seconds: 1.81
-    text: {type: label, words: Credo sells cables that link servers, arrives_on: cable company, place: top right, at_about_s: 3.3}
+    text: {type: label, words: Credo sells cables that link servers, arrives_on: cable company, place: bottom left, at_about_s: 3.3}
     layout: photo
     rows: [c60, c62]
     credit: ILLUSTRATION
