@@ -69,9 +69,10 @@ PASS  CLAIMS: 91 of 91 spoken numbers are in the ledger (scope: all); 299 rows, 
 WARN  QUOTE-GROUND: 4 finding(s), first: c04 value 91.8355 is not written in its own quote: "will convert into shares of Common Stock at an initial conversion pr (python3 pipeline/qa/quote_ground.py content/2026-12-30-nvidia-invested-billion-marvell)
 PASS  XBRL-MATCH: 11 row(s) equal to the saved XBRL facts; 111 filing or source number(s) with no XBRL behind them (not checked here); 1 XBRL file(s) saved
 PASS  EVIDENCE: 264 claim row(s) have their evidence file on disk with the recorded sha256
-WARN  CLAIM-WORDS: 7 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN  CLAIM-WORDS: 8 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
 WARN     PEOPLE: c2g (row c136) "His bet: the data centre": mv_p16_04.jpg shows one made-up person beside a named speaker
 WARN     PEOPLE: c3f (row c288) "His verdict: home runs": mv_p20_01.jpg shows one made-up person beside a named speaker
+WARN     SCREEN: c4f (row c06, c08) "Votes on other matters, not control": the voice says "some" ("ontrol. These shares count in some votes, but not in the one that picks Ma"), the screen does not
 WARN     PEOPLE: c4j (row c276) "A stake in that future": mv_p26_07.jpg shows one made-up person beside a named speaker
 WARN     PEOPLE: c4kb (row c16) "“Just buy something from us”": mv_p27_03.jpg shows one made-up person beside a named speaker
 WARN     PEOPLE: c6eb (row c199, c204, c302) "Murphy: no sense waiting": mv_p32_11.jpg shows one made-up person beside a named speaker
@@ -169,8 +170,8 @@ WARN     Weili: "In February 1995, he started Marvell with his wife, Weili Dai, 
 WARN     Wi-Fi: "The next year Marvell sold its Wi-Fi business."
 PASS  FIX-QUOTES: reviewed script = commit eac5d31d; no changed sentence
 PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
-FAIL  REVIEWED-VERSION: 2026-12-31_fact_review_draft9_r2.md read claims.yaml 3a62296da134, but the ledger now is 2d6424793317: rows were edited after the review (the fact-checker opens them again, then a new review file)
-WARN  LEDGER-CHANGED: 3 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 60eca3e7d982bbed33e094cf16d09bc078370259): the fact-checker re-opens c316, c317, c318
+FAIL  SCREEN-CHANGED: 2026-12-31_fact_review_draft9_r3.md: Screen sha 9405ffb96956 is not the screens now (123d57fac2c2): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 2f5b8bcc3105ef3801c36859f50d61171da01d3a)
 PASS  LINES: voice/lines.json says what script.md says (182 lines)
 PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (182 lines read)
 PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
@@ -228,4 +229,4 @@ FAIL  PICTURE-NOTE: 0 pictures not compared with their notes since they last cha
 WARN  LEGIBILITY: 1 finding(s), first: text size and reading time never measured (python3 pipeline/qa/pictures_pack.py content/2026-12-30-nvidia-invested-billion-marvell WORK/pictures_<round>, or python3 pipeline/qa/legibility.py content/2 (python3 pipeline/qa/legibility.py content/2026-12-30-nvidia-invested-billion-marvell)
 FAIL  PICTURES-REVIEW: no pictures review in audits/ (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>); a gate closes on a saved fresh report, never on the showrunner's own look
 
-32 FAIL, 33 WARN  (stage: render)
+32 FAIL, 32 WARN  (stage: render)

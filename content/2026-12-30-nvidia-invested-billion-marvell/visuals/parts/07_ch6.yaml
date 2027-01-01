@@ -119,7 +119,7 @@ scenes:
   pics:
   - f: But from 28
     'on': 28 October 2026
-    t: '28 October 2026: last day before the talk'
+    t: '28 October 2026: last trading day before market talk of the deal'
     k: date
     at: BL
     sh: m i g p c

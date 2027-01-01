@@ -2555,10 +2555,10 @@ scenes:
     seconds: 3.33
     text:
       type: label
-      words: 'Partly bought: Cavium, $487.1m by Feb 2019'
-      arrives_on: helped by
+      words: 'Partly bought: Cavium added $487.1m of sales by Feb 2019'
+      arrives_on: in his first
       place: top right
-      at_about_s: 374.83
+      at_about_s: 373.55
       number_style: O
     layout: photo
     rows:
@@ -3065,7 +3065,7 @@ scenes:
       rings:
       - share: 0.024
         shown: About 2.4%
-        label: of Marvell's votes if converted, mid-Dec 2026 (our sum)
+        label: of Marvell's shares if converted, mid-Dec 2026 (our sum)
         claim: c45
         'on': 2.4 percent
         colour: yellow
@@ -3109,7 +3109,7 @@ scenes:
     seconds: 4.07
     text:
       type: key phrase
-      words: Votes on some matters, not control
+      words: Votes on other matters, not control
       arrives_on: These shares
       place: top right
       at_about_s: 468.68
@@ -4754,7 +4754,7 @@ scenes:
     seconds: 5.56
     text:
       type: date
-      words: '28 October 2026: last day before the talk'
+      words: '28 October 2026: last trading day before market talk of the deal'
       arrives_on: 28 October 2026
       place: bottom left
       at_about_s: 718.6

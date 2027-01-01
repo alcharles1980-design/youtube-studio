@@ -139,7 +139,7 @@ p20 c3h HEADLINE: Writing down bought companies | SOURCE LINE: Facts: Marvell Fo
   mv_p20_07 (c3h.2) | A charge on paper: no cash goes out | c246
 p21 c3i HEADLINE: Sales up, then a profit | SOURCE LINE: Facts: Marvell Forms 10-K, 28 Mar 2017, 28 Mar 2019 and 11 Mar 2026; our sum.
   mv_p21_01 (c3i.1) | GRAPHIC: SALES GROWTH / 3.5x / his first year's sales, by January 2026 (our sum) | c139 c140 c141
-  mv_p21_02 (c3i.2) | Partly bought: Cavium, $487.1m by Feb 2019 | c291
+  mv_p21_02 (c3i.2) | Partly bought: Cavium added $487.1m of sales by Feb 2019 | c291
 p21 c3ib HEADLINE: A profit, with a one-off inside | SOURCE LINE: Facts: Marvell Form 10-K, 11 Mar 2026.
   mv_p21_03 (c3ib.1) | GRAPHIC: About $2.67bn / net profit, year to January 2026 | c164
   mv_p21_04 (c3ib.2) | $1.8bn pre-tax gain: car chips sold | c165 c152
@@ -167,10 +167,10 @@ p23 c4d HEADLINE: So Nvidia helps its buyers? | SOURCE LINE: Facts: Marvell Form
 p24 c4e HEADLINE: What Nvidia got for $2 billion | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026; our sum.
   mv_p24_01 (c4e.1) | $2bn bought preferred shares | c01 c02
   mv_p24_02 (c4e.2) | GRAPHIC: WHAT $2BN CAN BECOME / Up to 21.8m / ordinary shares, if converted | c03
-  mv_p24_03 (c4e.3) | GRAPHIC: of Marvell's votes if converted, mid-Dec 2026 (our sum) / About 2.4% | c45 c43
+  mv_p24_03 (c4e.3) | GRAPHIC: of Marvell's shares if converted, mid-Dec 2026 (our sum) / About 2.4% | c45 c43
 p24 c4f HEADLINE: Not a loan, not control | SOURCE LINE: Facts: Marvell Form 8-K, 31 Mar 2026.
   mv_p24_04 (c4f.1) | Not a loan: no right to the money back | c08
-  mv_p24_05 (c4f.2) | Votes on some matters, not control | c42 c06
+  mv_p24_05 (c4f.2) | Votes on other matters, not control | c42 c06
   mv_p24_06 (c4f.3) | No vote for Marvell’s board of directors | c06
 p25 c4g HEADLINE: Partnership: who brings what | SOURCE LINE: Facts: joint release, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.
   mv_p25_01 (c4g.1) | 31 March 2026 | c10 c12
@@ -259,7 +259,7 @@ p31 c6bb HEADLINE: Betting Marvell again | SOURCE LINE: Facts: joint prospectus,
   mv_p31_08 (c6bb.1) | GRAPHIC: of the joined company to Lumentum's owners, if it closes / About 33% | c200
   mv_p31_09 (c6bb.2) | GRAPHIC: OWNERS' SHARE OF JOINED COMPANY / Cavium, 2017 (expected) / About 25% / Lumentum, 2026 / About 33% | c262 c200
 p32 c6c HEADLINE: The shares halved | SOURCE LINE: Facts: joint prospectus, 22 Dec 2026; our sum.
-  mv_p32_01 (c6c.1) | 28 October 2026: last day before the talk | c35
+  mv_p32_01 (c6c.1) | 28 October 2026: last trading day before market talk of the deal | c35
   mv_p32_02 (c6c.2) | GRAPHIC: MARVELL'S SHARE PRICE / 28 October 2026 / $251.65 / 20 November 2026 / $122.28 | c35 c197 c198
   mv_p32_03 (c6c.3) | GRAPHIC: About $52bn / price tag at 20 November share prices, estimated | c196
 p32 c6d HEADLINE: On stage with a UBS analyst | SOURCE LINE: Facts: UBS conference transcript, 2 Dec 2026; Marvell Form 10-Q, 1 Dec 2026.

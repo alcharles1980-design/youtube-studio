@@ -176,7 +176,7 @@ scenes:
     rows: [c45, c43]
     g:
       rings:
-      - {share: 0.024, shown: About 2.4%, label: 'of Marvell''s votes if converted, mid-Dec 2026 (our sum)', claim: c45, 'on': 2.4 percent, colour: yellow}
+      - {share: 0.024, shown: About 2.4%, label: 'of Marvell''s shares if converted, mid-Dec 2026 (our sum)', claim: c45, 'on': 2.4 percent, colour: yellow}
 - p: 24
   id: c4f
   headline: Not a loan, not control
@@ -193,7 +193,7 @@ scenes:
     rows: [c08]
   - f: Nor does it
     'on': These shares
-    t: Votes on some matters, not control
+    t: Votes on other matters, not control
     k: key phrase
     at: TR
     sh: m i g p w

@@ -300,8 +300,8 @@ scenes:
       - {big: 3.5x, small: 'his first year''s sales, by January 2026 (our sum)', claim: c141, 'on': three and a half, colour: yellow}
       title: SALES GROWTH
   - f: in his first year
-    'on': helped by
-    t: 'Partly bought: Cavium, $487.1m by Feb 2019'
+    'on': in his first
+    t: 'Partly bought: Cavium added $487.1m of sales by Feb 2019'
     k: label
     at: TR
     sh: m i g p w

@@ -67,3 +67,14 @@ Headlines changed (they stay up for the whole scene): h01, c3h, c4hb, c6bb, c7c.
 | c7ec.2 |  // It fits, but that is not proof |  // Still not proof | 7w 2.1 s of 1.5 s SHORT | 3w 0.9 s of 1.5 s |
 
 Headlines changed: c3g, c4g. Start words moved: c3i.2 "in his first year", c5bb.3 "handle storage", c5h.2 "right only pays", c6d.2 "on a stage", c6d.3 "from the bank".
+
+## Third pass (31 Dec 2026): the four screens named in fact review round 8
+These lines replace what the tables above say for the same screens.
+| Screen | Old | New | Reading time |
+|---|---|---|---|
+| c3i.2 | Partly bought: Cavium, $487.1m by Feb 2019 | Partly bought: Cavium added $487.1m of sales by Feb 2019 | 10w 3.0 s of 3.3 s |
+| c4e.3 | of Marvell's votes if converted, mid-Dec 2026 (our sum) / About 2.4% | of Marvell's shares if converted, mid-Dec 2026 (our sum) / About 2.4% | 11w 3.3 s of 3.3 s |
+| c4f.2 | Votes on some matters, not control | Votes on other matters, not control | 6w 1.8 s of 4.1 s |
+| c6c.1 | 28 October 2026: last day before the talk | 28 October 2026: last trading day before market talk of the deal | 15w 4.5 s of 5.6 s |
+
+c3i.2 is the REAL finding: $487.1m is sales Cavium added (c291), not its price; the text now arrives at the picture's start. c4e.3: row c45 carries "about 2.4 percent of Marvell's shares" in its `says`. Same checks run again after the change: results as in line 2, except contract_check, now 32 FAIL and 32 WARN: REVIEWED-VERSION is gone (round 8 is saved) and SCREEN-CHANGED is new, because these screens changed after round 8. No other screen changed.
