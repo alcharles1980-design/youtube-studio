@@ -1,0 +1,68 @@
+{
+ "note": "HOOK ONLY (paragraphs 0-3). Categories as Albert accepted on SpaceX v5-v7 and Anthropic. The body's paragraphs are added at section 5.",
+ "categories": {
+  "warm": {
+   "A": [
+    0.6,
+    0.36
+   ],
+   "B": [
+    0.82,
+    0.3
+   ],
+   "level": 0.0
+  },
+  "curious": {
+   "A": [
+    0.7,
+    0.38
+   ],
+   "B": [
+    0.9,
+    0.3
+   ],
+   "level": 1.5
+  },
+  "grave": {
+   "A": [
+    0.45,
+    0.4
+   ],
+   "B": [
+    0.35,
+    0.3
+   ],
+   "level": -2.0
+  },
+  "energy": {
+   "A": [
+    0.75,
+    0.33
+   ],
+   "B": [
+    1.02,
+    0.28
+   ],
+   "level": 2.2
+  },
+  "brisk": {
+   "A": [
+    0.55,
+    0.45
+   ],
+   "B": [
+    0.65,
+    0.38
+   ],
+   "level": 0.3
+  }
+ },
+ "paragraphs": {
+  "0": "energy",
+  "1": "grave",
+  "2": "curious",
+  "3": "warm"
+ },
+ "chain": "raw",
+ "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain."
+}

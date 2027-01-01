@@ -1,0 +1,92 @@
+{
+ "note": "hook only; the body is directed at section 5",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.",
+     "tone": "land the figure",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year.",
+     "tone": "the comparison, a touch slower",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "About five weeks before that deal, Nvidia's own annual report had put Marvell on its list of competitors in networking, the gear that links computers together.",
+     "tone": "plain fact, set up the surprise",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So why would Nvidia put that much money into a company its own report calls a competitor?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The announcement gave no reason for the cash.",
+     "tone": "short and dry",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But Jensen Huang, who runs Nvidia, was asked about it on television that same morning.",
+     "tone": "the turn: lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "We'll set his answer against the filings, and the story of the man who runs Marvell.",
+     "tone": "a promise, steady",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "His name is Matt Murphy.",
+     "tone": "plain, introduce the man",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "On 2 June 2026, on a stage in Taipei, he said that in many ways, \"we are the Switzerland of the industry, and we work with everybody.\" But how neutral can Marvell be, once a competitor holds a piece of it?",
+     "tone": "a story, then his own words, then a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  }
+ ]
+}
