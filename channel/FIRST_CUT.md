@@ -48,7 +48,7 @@ Anthropic's opening took seven films; each fault below was found by a review or 
 10. A list or small print that is complete for less than its reading time.
 11. No pause after the last word: the last card must stay up after it is spoken.
 12. A company, product or term used before the film has said in plain words what it is. Write for a viewer who has never used AI and has never heard of the company: at its first mention say what kind of thing it is and what it does ("its AI software, called Claude"), in the voice and on screen (Albert, 1 Jan 2027 15:35 ET, on "its AI, Claude").
-13. A realistic invented person shown with a real person's name, even from behind: viewers take it for a real photo. Use a place, an object or the name card alone (reviewer of the Oracle opening, 1 Jan 2027).
+13. A realistic invented person shown with a real person's name, even from behind: viewers take it for a real photo. Use a place, an object or the name card alone (reviewer of the Oracle opening, 1 Jan 2027; ours). Exception, his: the man from behind named Dario Amodei in the Anthropic opening stays (Albert, 1 Jan 2027 15:40 ET: "I'd rather keep that shot."); the AI disclosure question goes back to him with the finished film.
 
 ## Lines and pictures (gates 5-7b): find picture problems on the page, not in the render
 - [ ] `prep_lines.py`, then `say.py --check`: every year, number and name reads right. A new name gets a one-line voice
