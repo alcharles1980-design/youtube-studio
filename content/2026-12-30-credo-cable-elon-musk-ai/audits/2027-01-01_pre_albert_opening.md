@@ -1,8 +1,8 @@
-# pre_albert opening: PASS (2027-01-01 09:30 ET)
+# pre_albert opening: PASS (2027-01-01 09:37 ET)
 
-- video: /home/claude/wt/credo/WORK/credo/opening-test-phone.mp4
-- sha256: 00266a78e0f58efaf0b8da3ff922980daaa8cad729e8e66c06c171aee5292c37
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v6-phone.mp4
+- video: /home/claude/wt/credo/WORK/credo/opening-test.mp4
+- sha256: 9c9a1456f105b617ce20e705c447ed23d62b5e002c3d15ef8fa38f82e9a7cac5
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v6-hook.mp4
 - contact sheet: /home/claude/wt/credo/WORK/credo/opening-test-contact.jpg
 - input README.md: c63aee3dea97c7443fc310d1bb42663286cd055802e09a9c7bdf6f4660151490
 - input UPLOAD.md: e2db2e22f7eb6c1f8690ff3d446550f2e7182ae624625007ae4ae1df25b2d448
@@ -166,14 +166,14 @@
 - stamp Brief sha: 2ac61b26ac15
 
 ```
-29 visible changes in 37.8 s = 46.0 a minute (target 25+; a change counts when 25%+ of the pixels move)
+31 visible changes in 37.8 s = 49.2 a minute (target 25+; a change counts when 25%+ of the pixels move)
 longest stretch without a change: 2.8 s (target <= 4 s)
 PACE: PASS
-loudness -16.2 LUFS (-0.2 from -16)
+loudness -16.1 LUFS (-0.1 from -16)
 
 NOTE hook voice compared with the 7 hook lines by content and spoken form: same
 NOTE narration used for the hook: hook_mix.wav (sha256 d8811856ff0d), from the video folder (voice/)
-NOTE opening-test-phone.mp4 was made from exactly the current 13 input files (by sha256, opening-test-phone.mp4.inputs.json)
+NOTE opening-test.mp4 was made from exactly the current 13 input files (by sha256, opening-test.mp4.inputs.json)
 NOTE SCORECARD: 2026-12-31_scorecard_draft14.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
 NOTE VALUE_REVIEW: 2026-12-31_value_review_draft14.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
 NOTE PASS hook voice matches the current script (7 lines, by text and by spoken form where the voiced rows record it)
@@ -182,7 +182,7 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 37.80 s, timings end 
 NOTE NUMBER HOLDS: 7 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test-phone.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v6-phone.mp4 with the same sha256
+NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v6-hook.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: PASS
