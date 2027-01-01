@@ -228,3 +228,6 @@
 
 ## Albert, 30 Dec 2026 03:24 ET: five videos in production at once
 - Albert (source: chat): "Raise the limit to 5". `ops/engine.json` `wip_limit` is 5 (was 2); `channel/ENGINE.md` says the same.
+
+## Albert, 31 Dec 2026 22:04 ET: lessons filed as we go along
+- Albert (source: chat): "Are we filing our learnings and updating our checklist rules and standards as we go along, so we stop making the same mistakes again and again, etc., and save time also? We need to do this as we go along." What we do (ours, to carry out his words): a lesson is filed and locked in the same working session as the failure, not at the weekly pass: a check or test where one can hold it, else one checklist line and a pointer on the card that needs it. PILOT_LESSONS 233 to 237; policy: `learning/LOOP.md` section 9.

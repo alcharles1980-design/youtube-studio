@@ -23,7 +23,7 @@ Rules:
 ## Fresh workspace: how each key comes back (a new cloud session has none of them)
 | Key | Restore path today |
 |---|---|
-| Hugging Face token | **Recorded.** The lab's key handoff: in `quant-research-lab`, `python tools/resources.py restore --code CODE` (a single-use code minted with `select ops.key_handoff_mint('read');`; each use pushes to Albert's phone). Written in `projects/youtube-studio/RUNBOOK.md` and `integrations/others.md`. |
+| Hugging Face token | **Recorded; never ask Albert for it.** Mint a one-use code for this key alone through the Supabase connector (`select ops.key_handoff_mint('read', array['hf_token']);`), then in `quant-research-lab` run `python tools/resources.py restore --code <code>`. Each use sends a message to Albert's phone. Steps: `projects/youtube-studio/RUNBOOK.md`, "Get a video's media". |
 | Cloudflare image worker key (`~/.config/cu/imagegen.env`, `CU_IMG_KEY`) | **NO recorded restore path.** RUNBOOK.md says "Cloudflare image key into ~/.config/cu/imagegen.env" but not where the value comes from. Albert re-creates it from the `cu-imagegen` worker's secret in his Cloudflare dashboard. A finding for Albert; do not invent a path. |
 | Kie.ai (`~/.config/kie/kie.env`, `KIE_API_KEY`) | **NO recorded restore path.** Albert pastes it or issues a new one at kie.ai. The old value was chat-pasted: rotate it. |
 | Gemini (`~/.config/watch/.env`, `/home/claude/.env.gemini`) | **NO recorded restore path** (claude-video's key). Same as Kie.ai: re-issue in Google AI Studio and rotate the chat-pasted one. |

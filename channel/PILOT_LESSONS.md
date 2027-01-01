@@ -308,3 +308,9 @@ Note, 21 Dec 2026 (encoder key; appended): a prefix match accepted ffmpeg 6.1.1-
 | 230 | A company story with no word of its founder: comments, milestones, successes and key points missing | Albert, 28 Dec 2026 23:23 ET (SpaceX v5) | R27: founder quotes and turning points in the ledger, the outline and the reviews | Standard |
 | 231 | ILLUSTRATION on every picture | Albert, 28 Dec 2026 23:23 ET (SpaceX v5) | P32: one line at the end, the description and the upload answer | Standard |
 | 232 | The film stopped 3 s after its closing question, too short for an end screen; found only after filming | upload sheet, 28 Dec 2026 (SpaceX v5) | The last picture holds about 8 s more after the last word, with a free area. An exception to the 6 s picture limit, for the silent end only (ours, 28 Dec 2026; the pace check must learn it with v6) | Standard |
+
+## Videos 4 to 7 (Anthropic, Marvell, Credo), 31 Dec 2026 (filed the same night)
+| # | What went wrong | Where | What now stops it | Status |
+|---|---|---|---|---|
+| 233 | Fact reviews of the screens failed round after round because nobody had read all screens against their rows first | Credo (three rounds), Marvell (104 of 259 screens to correct) | One audit of ALL screens by the source-researcher, saved in audits/, before the first fact review | Standard |
+| 234 | An opening filmed seven times: each review found faults of a kind already seen | Anthropic | The fault list in `channel/FIRST_CUT.md`, given to the art-director first; frames looked at and repaired before a counted review | Standard |

@@ -78,6 +78,11 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Says what the video will answer ("three reasons")
 - [ ] One line of credibility: who is talking or where the numbers come from
 
+- [ ] PILOT_LESSONS 234 -> opening checked against the fault list in FIRST_CUT.md, and repaired, before a review round is used (no check)
+
+## Before the first fact review of the screens (gate 6)
+- [ ] PILOT_LESSONS 233 -> one audit of ALL screens by the source-researcher, saved in audits/, every fault fixed (no check)
+
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
 - [ ] Each chapter: bridge line in, a late step (`frac` ~0.6) on its last line, its first cards after the cut (`frac` ~0.15)
