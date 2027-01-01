@@ -11,5 +11,8 @@ The prompts are NOT copied here: this repo is public and the texts belong to the
 | A day-to-night change of one place, matched frame to frame | twoclipping-747965, twoclipping | the launch site, then and now |
 | A camera that never quite rests: slow float plus slow push, cut to the voice | twoclipping-041659, twoclipping | whole-picture moves in place of the 3D depth effect Albert rejected |
 | One strict palette and one hard accent hit per beat | techhalla-498547, techhalla | bright, punchy number reveals |
+| The cut carries the movement: the old scene leaves left, the new one comes in from the right at the same speed, and the cut falls while both move | motion-doctrine and cut-the-curve, heygen-com/hyperframes 010bcf21 (read 1 Jan 2027) | our sliding joins (40% of v7's); try on one chapter |
+| One main direction for the whole film; another direction only when something turns (up = a conclusion, pulling back = something bigger arrives) | the same | the turn of a story |
+| Everything goes still for a moment just before the big number | the same | the one number a chapter is about |
 
 Limits: our rules win (`channel/RULES.md`, `channel/STYLE.md`); at least three different ways to show numbers in any two minutes is a proposal, not a rule yet.

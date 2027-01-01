@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
-- i858 NEW -> have contract_check compare the date in any "agreed to buy" sentence with "dated as... -> no check yet
-- i861 NEW -> have contract_check flag "signed" or "agreed" in a spoken line when the row's quote... -> no check yet
-- i864 NEW -> have contract_check warn when a spoken sentence uses an own-sum row of kind "times"... -> no check yet
+- i884 NEW -> have contract_check compare the date in any "agreed to buy" sentence with "dated as... -> no check yet
+- i887 NEW -> have contract_check flag "signed" or "agreed" in a spoken line when the row's quote... -> no check yet
+- i890 NEW -> have contract_check warn when a spoken sentence uses an own-sum row of kind "times"... -> no check yet
 - ... and 31 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

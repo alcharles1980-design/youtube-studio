@@ -34,6 +34,7 @@ UNKNOWN = 5      # seconds counted for a test file nobody has measured, when jud
 HAND = (
     # the cards and pages that test_agents_cards reads (it lists .claude/agents)
     (r'\.claude/agents/|\.claude/skills/capital-unwrapped-brand/|channel/(PRODUCTION_PROCESS|ENGINE|FIRST_CUT)\.md$|pipeline/(voice|qa)/README\.md$', ('test_agents_cards.py',), False),
+    (r'\.claude/(agents|skills)/', ('test_skill_headers.py',), False),
     (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py', 'test_ci_image.py', 'test_ci_reuse.py'), True),
     (r'\.githooks/|\.claude/hooks/', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py', 'test_push_secrets.py',
                                 'test_push_fast.py', 'test_ship_fast.py'), True),
