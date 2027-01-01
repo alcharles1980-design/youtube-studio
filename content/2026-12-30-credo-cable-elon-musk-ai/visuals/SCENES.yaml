@@ -72,7 +72,7 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       list:
-      - {n: A, text: 'Customer A', claim: c26, 'on': official report}
+      - {n: A, text: 'Customer A: 51%', claim: c26, 'on': official report}
       - {n: '?', text: 'No name given', claim: c26, 'on': no name}
     shot: {framing: close, place: inside, angle: aerial, kind: document, tone: warm}
   - file: visuals/backgrounds/cr_p01_hall.jpg
