@@ -70,11 +70,12 @@ scenes:
   - {f: was asked, id: mv_p02_05, 'on': it on, t: 'Asked on CNBC, 31 March 2026', k: date, at: BL, sh: c i g p c, set: television studio camera and lights, s: 'a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond', rows: [c273]}
 - p: 2
   id: h04b
-  headline: What we'll test
-  src: 'Facts: CNBC, 31 Mar 2026.'
+  headline: By the end, you'll know
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
-  - {f: We'll set, id: mv_p02_06, 'on': set his, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
-  - {f: and the story, id: mv_p02_11, 'on': of the, t: The man who runs Marvell, k: key phrase, at: BL, sh: w o g p c, set: one lit window high in a dark tower, s: 'a dark modern glass office tower at blue dusk seen from the street below, one single corner office on a high floor glowing warm orange, every other window dark, no people'}
+  - {f: By the end, id: mv_p02_12, 'on': what Nvidia, t: What Nvidia got for its money, k: key phrase, at: BL, sh: m i g p c, set: certificate beside a processor, s: 'one single large plain blank cream share certificate with a dark green ornamental border and a red wax seal, lying on a dark walnut table next to one unmarked square computer processor, bright warm side light, close, absolutely no writing anywhere, no people', rows: [c01]}
+  - {f: why we think, id: mv_p02_06, 'on': why we, t: Why we think it paid, k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
+  - {f: and what Marvell's, id: mv_p02_13, 'on': boss gives, t: What Marvell's boss gives up in deals like this, k: key phrase, at: BL, sh: c i g p w, set: key pushed across a table, s: 'one hand in a dark suit sleeve sliding a single plain old brass key across a polished dark wooden table toward the far side, the key in sharp focus, warm low light, no face, no lettering', people: true, rows: [c01]}
 - p: 3
   id: h05
   headline: His name is Matt Murphy

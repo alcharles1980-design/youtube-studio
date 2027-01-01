@@ -95,6 +95,14 @@
   "tone": "cool",
   "setting": "television studio camera and lights"
  },
+ "mv_p02_12": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "certificate beside a processor"
+ },
  "mv_p02_06": {
   "framing": "medium",
   "place": "inside",
@@ -103,13 +111,13 @@
   "tone": "warm",
   "setting": "stack of filing folders"
  },
- "mv_p02_11": {
-  "framing": "wide",
-  "place": "outside",
+ "mv_p02_13": {
+  "framing": "close",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "one lit window high in a dark tower"
+  "tone": "warm",
+  "setting": "key pushed across a table"
  },
  "mv_p03_05": {
   "framing": "close",

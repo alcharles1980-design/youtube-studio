@@ -76,18 +76,26 @@ images:
     w: 1920
     h: 1088
     setting: television studio camera and lights
+  mv_p02_12:
+    p: 2
+    note: one single large plain blank cream share certificate with a dark green ornamental border and a red wax seal, lying on a dark walnut table next to one unmarked square computer processor, bright
+      warm side light, close, absolutely no writing anywhere, no people.
+    w: 1920
+    h: 1088
+    setting: certificate beside a processor
   mv_p02_06:
     p: 2
     note: a tall stack of plain card filing folders and binders on a long library table, warm lamp.
     w: 1920
     h: 1088
     setting: stack of filing folders
-  mv_p02_11:
+  mv_p02_13:
     p: 2
-    note: a dark modern glass office tower at blue dusk seen from the street below, one single corner office on a high floor glowing warm orange, every other window dark, no people.
+    note: one hand in a dark suit sleeve sliding a single plain old brass key across a polished dark wooden table toward the far side, the key in sharp focus, warm low light, no face, no lettering.
     w: 1920
     h: 1088
-    setting: one lit window high in a dark tower
+    setting: key pushed across a table
+    people: true
   mv_p03_05:
     p: 3
     note: a large round shining silicon wafer standing upright on a small black display stand, rainbow colours reflecting across its grid of tiny squares, deep blue dark background, no people, no hands.

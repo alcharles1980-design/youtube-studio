@@ -122,6 +122,20 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/mv_p02_12.jpg",
+   "sha256": "534fc9f1dfbdd882730c631f70321a94f7a1e67d2d605f4e1d5b75468b45a693",
+   "size": 431005,
+   "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_12.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/mv_p02_13.jpg",
+   "sha256": "71cf17809315d345a5b5e8774a99d0e6a5e4695cb1e0a5a5269685e033be6015",
+   "size": 416712,
+   "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_13.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/mv_p03_01.jpg",
    "sha256": "78f29701337a3e98928ee2da7b2727b892a8d83f7c06972fc325fa96bab00d47",
    "size": 378063,
@@ -1988,6 +2002,20 @@
    "sha256": "8c6bc9a785b923cd2307c6ce1499ac20cefba9622d3a3c3b72a08232e5267c0f",
    "size": 132397,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_11.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/mv_p02_12.png",
+   "sha256": "a6a5957e2a11906e03f7a1aceacfe3cc7a1fc818cf17d08dd41e86e9bffde13a",
+   "size": 106999,
+   "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_12.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/mv_p02_13.png",
+   "sha256": "420510586a67f09b79df9782cd2a34f8017a0c778a039138b4f470ccbbb75a90",
+   "size": 107983,
+   "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_13.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
