@@ -213,7 +213,7 @@ scenes:
     set: "tiny slice of a cake"
     s: "a large round cake with one very thin slice pulled out, seen from above"
     rows: ["c45", "c43"]
-    g: {"rings": [{"share": 0.024, "shown": "About 2.4%", "label": "of Marvell, mid-Dec 2026, if converted (our sum)", "claim": "c45", "on": "2.4 percent", "colour": "yellow"}]}
+    g: {"rings": [{"share": 0.024, "shown": "About 2.4%", "label": "if converted, mid-Dec 2026 (our sum)", "claim": "c45", "on": "2.4 percent", "colour": "yellow"}]}
     id: "mv_p24_03"
 - p: 24
   id: c4f
