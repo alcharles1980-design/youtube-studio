@@ -6,28 +6,28 @@ scenes:
   headline: Google gets a right to buy
   src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026.'
   pics:
-  - f: Nvidia had paid
-    id: mv_p28_01
-    'on': Nvidia had
-    t: Nvidia paid for its stake
-    k: key phrase
-    at: BL
+  - f: "Nvidia had paid"
+    id: "mv_p28_01"
+    'on': "Nvidia had"
+    t: "Nvidia paid for its stake"
+    k: "key phrase"
+    at: "BL"
     sh: m i g d w
-    set: hand putting last coin on a counter
-    s: a hand sliding one tall stack of gold coins across a dark polished counter toward the viewer, warm light, close
-    rows: [c02]
-    people: true
-  - f: Google was offered
-    id: mv_p28_02
-    'on': Marvell shares
-    t: 'Google: a right to buy Marvell shares'
-    k: figure
-    at: TR
+    set: "hand putting last coin on a counter"
+    s: "a hand sliding one tall stack of gold coins across a dark polished counter toward the viewer, warm light, close"
+    rows: ["c02"]
+    g: {"title": "TWO DEALS", "list": [{"n": 1, "text": "Nvidia paid for its stake", "on": "Nvidia had"}]}
+  - f: "Google was offered"
+    id: "mv_p28_02"
+    'on': "Marvell shares"
+    t: "Google: a right to buy Marvell shares"
+    k: "figure"
+    at: "TR"
     sh: w i g p w
-    set: hand holding a plain golden ticket
-    s: a hand holding up one plain shiny golden ticket with empty surface in front of a closed glass door at night, warm glow behind
-    rows: [c63]
-    people: true
+    set: "hand holding a plain golden ticket"
+    s: "a hand holding up one plain shiny golden ticket with empty surface in front of a closed glass door at night, warm glow behind"
+    rows: ["c63"]
+    g: {"title": "GOOGLE", "list": [{"n": 1, "text": "A right to buy Marvell shares", "on": "Google was"}, {"n": 2, "text": "Earned mostly by ordering chips", "on": "ordering"}]}
   - f: In July 2026
     id: mv_p28_03
     'on': a commercial
@@ -69,16 +69,16 @@ scenes:
   headline: What Marvell’s chips do
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Nvidia glossary, read 31 Dec 2026.'
   pics:
-  - f: Marvell's chips work
-    id: mv_p28_06
-    'on': Marvell's chips
-    t: Marvell’s chips work beside it
-    k: key phrase
-    at: TR
+  - f: "Marvell's chips work"
+    id: "mv_p28_06"
+    'on': "Marvell's chips"
+    t: "Marvell’s chips work beside it"
+    k: "key phrase"
+    at: "TR"
     sh: c i g p w
-    set: "motorcycle with a sidecar"
-    s: "an empty vintage motorcycle with a sidecar parked on a cobbled street in warm evening light, seen from the side, no lettering and no badges."
-    rows: [c61]
+    set: "two chips side by side on a board"
+    s: "macro of a green circuit board carrying two square chips side by side, one large and one smaller, joined by many fine copper traces, cool light, no lettering."
+    rows: ["c61"]
   - f: "Some run AI"
     id: mv_p28_08
     'on': "memory"
@@ -129,17 +129,17 @@ scenes:
   headline: 'A warrant: up to 59 million shares'
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our sum.'
   pics:
-  - f: In August 2026
-    id: mv_p29_01
-    'on': 2026, Marvell
-    t: 'A warrant: a right to buy shares'
-    k: date
-    at: TR
+  - f: "In August 2026"
+    id: "mv_p29_01"
+    'on': "2026, Marvell"
+    t: "A warrant: a right to buy shares"
+    k: "date"
+    at: "TR"
     sh: c i g p c
-    set: sealed envelope on dark wood
-    s: a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close
-    rows: [c63]
-    people: true
+    set: "sealed envelope on dark wood"
+    s: "a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close"
+    rows: ["c63"]
+    g: {"title": "A WARRANT, AUGUST 2026", "list": [{"n": 1, "text": "A right to buy Marvell shares", "on": "In August"}]}
   - f: a right to buy
     id: mv_p29_02
     'on': 59 million
@@ -192,16 +192,16 @@ scenes:
     set: pallet of sealed boxes
     s: one shrink wrapped pallet of sealed plain boxes on a factory floor, warm light
     rows: [c66]
-  - f: Google earns
-    id: mv_p29_06
-    'on': shares, and
-    t: 240 steps, one batch of shares each
-    k: figure
-    at: TR
+  - f: "Google earns"
+    id: "mv_p29_06"
+    'on': "shares, and"
+    t: "240 steps, one batch of shares each"
+    k: "figure"
+    at: "TR"
     sh: m i g p c
-    set: "spiral staircase from above"
-    s: "a long spiral staircase seen from directly above, many wooden steps and a dark iron railing winding down, warm side light and deep shadows."
-    rows: [c65]
+    set: "stacked trays of chips"
+    s: "many black plastic trays filled with neat rows of identical small square chips, trays stacked in a factory store, close up, warm light."
+    rows: ["c65"]
 - p: 29
   id: c5f
   headline: Filling the whole card
@@ -224,16 +224,17 @@ scenes:
       - {big: $120bn, small: by January 2033, claim: c73, 'on': 120 billion, colour: yellow}
       ops: ['', ×, '=']
       title: OUR SUM
-  - f: by the end of January
-    id: mv_p29_09
-    'on': by the
-    t: By 29 January 2033
-    k: date
-    at: TR
+  - f: "by the end of January"
+    id: "mv_p29_09"
+    'on': "by the"
+    t: "By 29 January 2033"
+    k: "date"
+    at: "TR"
     sh: c o g p c
-    set: long empty road to a far horizon
-    s: a dead straight empty road running through snow covered plains to a far distant horizon, January morning light, wide view
-    rows: [c309]
+    set: "long empty road to a far horizon"
+    s: "a dead straight empty road running through snow covered plains to a far distant horizon, January morning light, wide view"
+    rows: ["c309"]
+    g: {"title": "THE DEADLINE", "list": [{"n": 1, "text": "End of January 2033", "on": "by the"}]}
 - p: 29
   id: c5fb
   headline: A year of that beats all its sales
@@ -271,26 +272,25 @@ scenes:
   headline: A ceiling, not a promise
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: That's a ceiling
-    'on': The filing
-    t: The purchases are “discretionary”
-    k: label
-    at: TR
+  - f: "That's a ceiling"
+    'on': "The filing"
+    t: "The purchases are “discretionary”"
+    k: "label"
+    at: "TR"
     sh: m i g p c
-    set: shopper passing full shelves
-    s: a shopper seen from behind standing still with an empty basket in front of long shelves of plain white boxes, hands at sides, undecided, cool light
-    rows: [c67]
-    people: true
-  - f: so Google
-    'on': Google doesn't
-    t: Google does not have to buy
-    k: key phrase
-    at: BL
+    set: "shopper passing full shelves"
+    s: "a shopper seen from behind standing still with an empty basket in front of long shelves of plain white boxes, hands at sides, undecided, cool light"
+    rows: ["c67"]
+    g: {"title": "THE FILING'S WORD", "list": [{"n": 1, "text": "The purchases are discretionary", "on": "That's a"}]}
+  - f: "so Google"
+    'on': "Google doesn't"
+    t: "Google does not have to buy"
+    k: "key phrase"
+    at: "BL"
     sh: w o g p w
-    set: fork in a woodland path
-    s: a walker seen from behind standing at a fork where one path splits into two in a sunny wood, wide view
-    rows: [c67]
-    people: true
+    set: "empty loading bay"
+    s: "an empty warehouse loading bay with bare wooden pallets and an open door onto an empty yard, overcast light."
+    rows: ["c67"]
   - f: and by the end
     'on': none
     t: None earned by 31 October 2026
@@ -319,15 +319,16 @@ scenes:
       bars:
       - {label: Google's fixed price, value: 206.58, shown: $206.58, claim: c64, 'on': Google's fixed, colour: yellow}
       - {label: 'Market, 15 Dec 2026', value: 149.16, shown: $149.16, claim: c32, 'on': market price, colour: cyan}
-  - f: right only pays
-    'on': off if
-    t: It pays only if the shares rise
-    k: key phrase
-    at: TR
+  - f: "right only pays"
+    'on': "off if"
+    t: "It pays only if the shares rise"
+    k: "key phrase"
+    at: "TR"
     sh: w o g p c
-    set: hot air balloon leaving the ground
-    s: one bright red hot air balloon just lifting off a green field under a cloudy morning sky, burner flame glowing, plain cloth
-    rows: [c76]
+    set: "hot air balloon leaving the ground"
+    s: "one bright red hot air balloon just lifting off a green field under a cloudy morning sky, burner flame glowing, plain cloth"
+    rows: ["c76"]
+    g: {"title": "WHEN IT PAYS", "list": [{"n": 1, "text": "Only if Marvell's shares rise", "on": "right only"}]}
   - f: Even so
     'on': discount
     t: 'Our view: a discount, paid in rights'
@@ -352,15 +353,16 @@ scenes:
     s: a warm accountant’s study with stacked ledgers and a brass lamp
     rows: [c70, c63, c64]
     g: {design: number, id: c70, label: 'Marvell''s own value for the right, 18 August 2026', places: 1}
-  - f: that off
-    'on': that off
-    t: Taken off sales as Google buys
-    k: label
-    at: BL
+  - f: "that off"
+    'on': "that off"
+    t: "Taken off sales as Google buys"
+    k: "label"
+    at: "BL"
     sh: c i g p c
-    set: scissors cutting a paper strip
-    s: scissors cutting the end off a long strip of paper, close
-    rows: [c71]
+    set: "scissors cutting a paper strip"
+    s: "scissors cutting the end off a long strip of paper, close"
+    rows: ["c71"]
+    g: {"title": "IN THE ACCOUNTS", "list": [{"n": 1, "text": "Taken off sales as Google buys", "on": "that off"}]}
 - p: 30
   id: c5j
   headline: Others got rights too

@@ -6,24 +6,25 @@ scenes:
   headline: Better news the day before
   src: 'Facts: Marvell results release (Form 8-K), 1 Dec 2026.'
   pics:
-  - f: The day before
-    'on': brought better
-    t: 'The day before: better business news'
-    k: date
-    at: BL
+  - f: "The day before"
+    'on': "brought better"
+    t: "The day before: better business news"
+    k: "date"
+    at: "BL"
     sh: w o g p w
-    set: sunrise on a glass tower
-    s: sunrise gleaming on a modern glass office tower seen from below
-    rows: [c170]
-  - f: Marvell had just
-    'on': had a
-    t: A record quarter for sales
-    k: figure
-    at: TR
+    set: "headset on a results call desk"
+    s: "a telephone headset resting on a tidy office desk beside a laptop showing a rising plain line chart with no words or numbers, early morning window light."
+    rows: ["c170"]
+  - f: "Marvell had just"
+    'on': "had a"
+    t: "A record quarter for sales"
+    k: "figure"
+    at: "TR"
     sh: m i g p c
-    set: gold trophy cup on a shelf
-    s: one large shining gold trophy cup with two handles on a dark wooden shelf, bright light from above, plain surface
-    rows: [c170]
+    set: "gold trophy cup on a shelf"
+    s: "one large shining gold trophy cup with two handles on a dark wooden shelf, bright light from above, plain surface"
+    rows: ["c170"]
+    g: {"title": "THE QUARTER", "list": [{"n": 1, "text": "Record sales for Marvell", "on": "Marvell had"}]}
 - p: 36
   id: c7ab
   headline: A raised forecast
@@ -56,15 +57,15 @@ scenes:
       bars:
       - {label: 'Sold, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': That would, colour: cyan}
       - {label: 'Forecast, year to Jan 2028', value: 22000000000, shown: over $22bn, claim: c185, 'on': two and a half, colour: yellow}
-  - f: forecast, and
-    'on': forecast
-    t: A forecast; buyers still have to come
-    k: key phrase
-    at: BL
+  - f: "forecast, and"
+    'on': "forecast"
+    t: "A forecast; buyers still have to come"
+    k: "key phrase"
+    at: "BL"
     sh: m i g m c
-    set: foggy road ahead
-    s: a road running ahead into thick morning fog seen from inside a car through the windscreen, soft light
-    rows: [c185]
+    set: "empty chip trays on a line"
+    s: "a stopped factory conveyor in a clean room carrying empty flat black plastic trays with rows of empty square pockets, one grey robot arm at rest, cool blue light."
+    rows: ["c185"]
 - p: 37
   id: c7b
   headline: A few names do the buying
@@ -80,6 +81,7 @@ scenes:
     s: "two large old keys on a thin ring, on dark slate"
     rows: ["c230", "c231"]
     id: "mv_p37_01"
+    g: {"title": "THE REPORT THAT DAY", "list": [{"n": 1, "text": "How few names do the buying", "on": "Marvell's report"}]}
   - f: "In that same"
     'on': "22 percent"
     t: "One unnamed customer: 22% of sales"
@@ -187,34 +189,34 @@ scenes:
   headline: So why did Nvidia pay?
   src: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - f: So why
-    'on': 2 billion
-    t: So why pay a competitor $2bn?
-    k: key phrase
-    at: LB
+  - f: "So why"
+    'on': "2 billion"
+    t: "So why pay a competitor $2bn?"
+    k: "key phrase"
+    at: "LB"
     sh: m i g d c
-    set: chess king handed across the board
-    s: a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close
-    rows: [c02, c23]
-    people: true
-  - f: Huang's own
-    'on': is that
-    t: 'Huang''s answer: it grows Nvidia''s ecosystem'
-    k: label
-    at: TR
+    set: "chess king handed across the board"
+    s: "a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close"
+    rows: ["c02", "c23"]
+    g: {"title": "THE PUZZLE", "list": [{"n": 1, "text": "Nvidia put $2bn into a competitor", "on": "So why"}]}
+  - f: "Huang's own"
+    'on': "is that"
+    t: "Huang's answer: it grows Nvidia's ecosystem"
+    k: "label"
+    at: "TR"
     sh: w o a p w
-    set: garden of branching paths
-    s: a large formal garden with many paths branching from one centre, seen from above in sun
-    rows: [c274]
-  - f: and that he wanted
-    'on': a stake
-    t: And he wanted a stake
-    k: key phrase
-    at: BL
+    set: "many boards on one backplane"
+    s: "many different coloured circuit boards plugged upright side by side into one long server backplane, angled close view, warm light, no lettering."
+    rows: ["c274"]
+  - f: "and that he wanted"
+    'on': "a stake"
+    t: "And he wanted a stake"
+    k: "key phrase"
+    at: "BL"
     sh: m i g p w
-    set: small flag on hill
-    s: a small plain flag planted on a green hill at morning
-    rows: [c276]
+    set: "fibre being laid toward a data centre"
+    s: "an open trench with orange fibre optic ducts running across flat ground toward a distant data centre building at dusk, wide view."
+    rows: ["c276"]
 - p: 39
   id: c7eb
   headline: Our reading
@@ -254,16 +256,25 @@ scenes:
   headline: What fits is not proof
   src: 'Facts: joint release, 31 Mar 2026; Marvell''s keynote video, 2 Jun 2026; our reading.'
   pics:
-  - f: It fits what
-    'on': agreed to build
-    t: It fits the deal and Taipei
-    k: key phrase
-    at: TR
+  - f: "It fits what"
+    'on': "agreed to build"
+    t: "It fits the deal and Taipei"
+    k: "key phrase"
+    at: "TR"
     sh: w o g p w
-    set: bridge halves nearly meeting
-    s: a bridge under construction with both halves nearly meeting, warm light
-    rows: [c10, c16]
-  - {f: That still, 'on': That still, t: Still not proof, k: key phrase, at: BL, sh: c i g p c, set: jigsaw with one gap, s: 'a nearly finished plain jigsaw with one piece missing, cool light'}
+    set: "bridge halves nearly meeting"
+    s: "a bridge under construction with both halves nearly meeting, warm light"
+    rows: ["c10", "c16"]
+    g: {"title": "WHAT THE READING FITS", "list": [{"n": 1, "text": "What the two agreed to build", "on": "It fits"}, {"n": 2, "text": "What Huang said in Taipei", "on": "Huang said"}]}
+  - f: "That still"
+    'on': "That still"
+    t: "Still not proof"
+    k: "key phrase"
+    at: "BL"
+    sh: c i g p c
+    set: "jigsaw with one gap"
+    s: "a nearly finished plain jigsaw with one piece missing, cool light"
+    g: {"title": "OUR READING", "list": [{"n": 1, "text": "Still not proof", "on": "That still"}]}
 - p: 40
   id: c7f
   headline: Two more readings
@@ -294,37 +305,39 @@ scenes:
   headline: The plainest reading
   src: 'Facts: CNBC, 31 Mar 2026; our reading.'
   pics:
-  - f: The third
-    id: mv_p40_04
-    'on': make money
-    t: 'Reading three: plain money-making'
-    k: key phrase
-    at: BL
+  - f: "The third"
+    id: "mv_p40_04"
+    'on': "make money"
+    t: "Reading three: plain money-making"
+    k: "key phrase"
+    at: "BL"
     sh: m i g p w
-    set: savings jar with sprout
-    s: a glass jar nearly full of coins with a little green plant growing from it
-    rows: [c276]
-  - f: Huang himself
-    id: mv_p40_05
-    'on': fantastic
-    t: '"a fantastic investment for us"'
-    k: quote
-    at: R
+    set: "savings jar with sprout"
+    s: "a glass jar nearly full of coins with a little green plant growing from it"
+    rows: ["c276"]
+    g: {"title": "READING THREE", "list": [{"n": 1, "text": "Nvidia expects to make money on the stake", "on": "The third"}]}
+  - f: "Huang himself"
+    id: "mv_p40_05"
+    'on': "fantastic"
+    t: "\"a fantastic investment for us\""
+    k: "quote"
+    at: "R"
     sh: c i g p c
-    set: sunrise over a field of gold wheat
-    s: a golden wheat field ready for harvest glowing at sunrise, ripe ears close in front, the right half soft
-    rows: [c276]
-    q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
-  - f: Nothing we read
-    id: mv_p40_06
-    'on': read rules
-    t: Nothing we read rules any out
-    k: key phrase
-    at: TR
+    set: "finished accelerator boards in racks"
+    s: "rows of finished green computer accelerator boards standing in a factory test rack with small green lights, long perspective, bright light."
+    rows: ["c276"]
+    q: {"who": "Jensen Huang", "when": "31 March 2026", "where": "CNBC"}
+  - f: "Nothing we read"
+    id: "mv_p40_06"
+    'on': "read rules"
+    t: "Nothing we read rules any out"
+    k: "key phrase"
+    at: "TR"
     sh: m i g p c
-    set: three closed doors in row
-    s: three identical closed wooden doors side by side in a pale corridor
-    rows: [c276, c28]
+    set: "three closed doors in row"
+    s: "three identical closed wooden doors side by side in a pale corridor"
+    rows: ["c276", "c28"]
+    g: {"title": "THREE READINGS", "list": [{"n": 1, "text": "Nothing we read rules any out", "on": "Nothing we"}]}
 - p: 41
   id: c7g
   headline: 'The other half: Murphy'
@@ -375,24 +388,26 @@ scenes:
   headline: Pieces of Marvell
   src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view.'
   pics:
-  - f: So whichever
-    'on': what gave
-    t: 'Our view: the bet gave something to buy'
-    k: key phrase
-    at: LB
+  - f: "So whichever"
+    'on': "what gave"
+    t: "Our view: the bet gave something to buy"
+    k: "key phrase"
+    at: "LB"
     sh: m i g p w
-    set: young tree in empty lot
-    s: a sturdy young tree grown in a former empty lot, golden light
-    rows: [c01]
-  - f: and that to keep
-    'on': one piece
-    t: He keeps handing over pieces of Marvell
-    k: key phrase
-    at: TR
+    set: "young tree in empty lot"
+    s: "a sturdy young tree grown in a former empty lot, golden light"
+    rows: ["c01"]
+    g: {"title": "OUR VIEW", "list": [{"n": 1, "text": "His bet gave Nvidia something to buy into", "on": "So whichever"}]}
+  - f: "and that to keep"
+    'on': "one piece"
+    t: "He keeps handing over pieces of Marvell"
+    k: "key phrase"
+    at: "TR"
     sh: c i g p c
-    set: tart slices on plates
-    s: a round tart with several slices already lifted onto small plates, side light
-    rows: [c85]
+    set: "tart slices on plates"
+    s: "a round tart with several slices already lifted onto small plates, side light"
+    rows: ["c85"]
+    g: {"title": "TO KEEP IT GOING", "list": [{"n": 1, "text": "He has handed over pieces of Marvell", "on": "and that"}]}
 - p: 41
   id: c7hb
   headline: Shares and rights, deal by deal
@@ -407,22 +422,23 @@ scenes:
     set: share papers in a fan
     s: several plain share certificates fanned out on a dark table
     rows: [c261, c149]
-  - f: Amazon and Google got
-    'on': buy in
-    t: 'Amazon and Google: rights to buy in'
-    k: label
-    at: TR
+  - f: "Amazon and Google got"
+    'on': "buy in"
+    t: "Amazon and Google: rights to buy in"
+    k: "label"
+    at: "TR"
     sh: c i g p w
-    set: two keys on two hooks
-    s: two brass keys hanging on two separate hooks on a dark wood board
-    rows: [c81, c63]
-  - f: And a competitor
-    'on': And a
-    t: And a competitor got a stake
-    k: key phrase
-    at: BL
+    set: "two keys on two hooks"
+    s: "two brass keys hanging on two separate hooks on a dark wood board"
+    rows: ["c81", "c63"]
+    g: {"title": "AMAZON AND GOOGLE", "list": [{"n": 1, "text": "Rights to buy in", "on": "Amazon and"}, {"n": 2, "text": "Mostly earned by ordering chips", "on": "ordering"}]}
+  - f: "And a competitor"
+    'on': "And a"
+    t: "And a competitor got a stake"
+    k: "key phrase"
+    at: "BL"
     sh: w o g p c
-    set: rival runner taking the baton
-    s: two runners in different coloured plain kit, one hand passing a baton to the other, close on the hands and baton, athletics track, sunlight
-    rows: [c01, c23]
-    people: true
+    set: "rival runner taking the baton"
+    s: "two runners in different coloured plain kit, one hand passing a baton to the other, close on the hands and baton, athletics track, sunlight"
+    rows: ["c01", "c23"]
+    g: {"title": "AND NVIDIA", "list": [{"n": 1, "text": "A competitor got a stake", "on": "And a"}]}

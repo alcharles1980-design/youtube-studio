@@ -179,7 +179,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "autumn leaves on a quiet road"
  },
@@ -245,13 +245,13 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "chess board mid game"
+  "setting": "processor placed on a test board"
  },
  "mv_p06_02": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "keys passed between hands"
  },
@@ -325,7 +325,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "delivery box on loading dock"
+  "setting": "controller chip under a hard drive"
  },
  "mv_p09_01": {
   "framing": "wide",
@@ -475,7 +475,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "document",
+  "kind": "chart",
   "tone": "warm",
   "setting": "appointment folder and fountain pen"
  },
@@ -501,7 +501,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two towers at dusk"
+  "setting": "one lit desk in a chip design office"
  },
  "mv_p12_05": {
   "framing": "close",
@@ -531,7 +531,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two full jars and one empty"
  },
@@ -579,7 +579,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "single gold coin among silver"
  },
@@ -589,7 +589,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "grey autumn business park"
+  "setting": "cleared desks with packed boxes"
  },
  "mv_p16_02": {
   "framing": "wide",
@@ -613,7 +613,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "empty high diving board"
+  "setting": "server hall being fitted out"
  },
  "mv_p17_01": {
   "framing": "medium",
@@ -627,7 +627,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "four closed folders on a table"
  },
@@ -637,7 +637,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "three boxes on a table"
+  "setting": "three chips in three trays"
  },
  "mv_p18_01": {
   "framing": "wide",
@@ -675,7 +675,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "empty tightrope above a street"
  },
@@ -683,7 +683,7 @@
   "framing": "close",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "all eggs one basket"
  },
@@ -733,7 +733,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "two silver cups on a shelf"
+  "setting": "two large processors on a blue mat"
  },
  "mv_p20_01": {
   "framing": "close",
@@ -779,7 +779,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "closed wallet on a desk"
  },
@@ -795,7 +795,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "small sapling beside a tall young tree"
  },
@@ -803,7 +803,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "puzzle pieces joining"
  },
@@ -835,7 +835,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "wobbling stack of coins"
  },
@@ -853,7 +853,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "arrow in the centre of a target"
+  "setting": "technician building accelerator boards"
  },
  "mv_p22_02": {
   "framing": "medium",
@@ -909,7 +909,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "key cutting machine"
+  "setting": "custom accelerator card"
  },
  "mv_p23_02": {
   "framing": "medium",
@@ -947,7 +947,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "hand giving coins to a market stall"
  },
@@ -955,7 +955,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "half filled shopping trolley"
  },
@@ -987,7 +987,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "closed round vault door"
  },
@@ -1067,7 +1067,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "document",
+  "kind": "chart",
   "tone": "cool",
   "setting": "empty envelope on a desk"
  },
@@ -1093,7 +1093,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "town growing from above"
+  "setting": "technology trade show hall"
  },
  "mv_p26_04": {
   "framing": "medium",
@@ -1101,7 +1101,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "scaffolding around a tower"
+  "setting": "sliding a server into a rack"
  },
  "mv_p26_05": {
   "framing": "close",
@@ -1125,7 +1125,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "wooden stake in a field at sunrise"
+  "setting": "data centre being built at sunrise"
  },
  "mv_p26_08": {
   "framing": "close",
@@ -1133,7 +1133,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "water poured on a sapling"
+  "setting": "new chip machines being unpacked"
  },
  "mv_p26_09": {
   "framing": "medium",
@@ -1171,7 +1171,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "one apple from a crate"
  },
@@ -1179,7 +1179,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "document",
+  "kind": "chart",
   "tone": "warm",
   "setting": "hand putting last coin on a counter"
  },
@@ -1187,7 +1187,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "hand holding a plain golden ticket"
  },
@@ -1221,7 +1221,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "motorcycle with a sidecar"
+  "setting": "two chips side by side on a board"
  },
  "mv_p28_08": {
   "framing": "close",
@@ -1259,7 +1259,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "sealed envelope on dark wood"
  },
@@ -1301,7 +1301,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "spiral staircase from above"
+  "setting": "stacked trays of chips"
  },
  "mv_p29_08": {
   "framing": "wide",
@@ -1315,7 +1315,7 @@
   "framing": "close",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "long empty road to a far horizon"
  },
@@ -1331,7 +1331,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "shopper passing full shelves"
  },
@@ -1341,7 +1341,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "fork in a woodland path"
+  "setting": "empty loading bay"
  },
  "mv_p30_03": {
   "framing": "close",
@@ -1363,7 +1363,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "hot air balloon leaving the ground"
  },
@@ -1387,7 +1387,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "scissors cutting a paper strip"
  },
@@ -1419,7 +1419,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "blank envelope and pen on leather"
  },
@@ -1523,7 +1523,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "wooden door key in a lock"
  },
@@ -1549,7 +1549,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "tide pulling back beach"
+  "setting": "trading screens with falling lines"
  },
  "mv_p32_08": {
   "framing": "close",
@@ -1557,13 +1557,13 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "jeweller valuing a gem"
+  "setting": "analyst desk with calculator and charts"
  },
  "mv_p32_09": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two anchors one deeper"
  },
@@ -1581,7 +1581,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "empty starting blocks"
+  "setting": "optical module held in tweezers"
  },
  "mv_p32_12": {
   "framing": "medium",
@@ -1595,7 +1595,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "bridge between two banks"
  },
@@ -1635,7 +1635,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two white chess knights"
  },
@@ -1645,7 +1645,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "big fish and small fish sculpture"
+  "setting": "chip beside a laser module"
  },
  "mv_p33_08": {
   "framing": "close",
@@ -1683,7 +1683,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "molten gold poured into small moulds"
  },
@@ -1707,7 +1707,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "two padlocks on one gate"
  },
@@ -1739,7 +1739,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "empty captain chair at wheel"
  },
@@ -1749,13 +1749,13 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "sunrise on a glass tower"
+  "setting": "headset on a results call desk"
  },
  "mv_p36_02": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "gold trophy cup on a shelf"
  },
@@ -1781,13 +1781,13 @@
   "angle": "ground",
   "kind": "map",
   "tone": "cool",
-  "setting": "foggy road ahead"
+  "setting": "empty chip trays on a line"
  },
  "mv_p37_01": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two large keys on ring"
  },
@@ -1859,7 +1859,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "document",
+  "kind": "chart",
   "tone": "cool",
   "setting": "chess king handed across the board"
  },
@@ -1869,7 +1869,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "garden of branching paths"
+  "setting": "many boards on one backplane"
  },
  "mv_p39_03": {
   "framing": "medium",
@@ -1877,7 +1877,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "small flag on hill"
+  "setting": "fibre being laid toward a data centre"
  },
  "mv_p39_04": {
   "framing": "close",
@@ -1907,7 +1907,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "bridge halves nearly meeting"
  },
@@ -1915,7 +1915,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "jigsaw with one gap"
  },
@@ -1939,7 +1939,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "savings jar with sprout"
  },
@@ -1949,13 +1949,13 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "sunrise over a field of gold wheat"
+  "setting": "finished accelerator boards in racks"
  },
  "mv_p40_06": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "three closed doors in row"
  },
@@ -1995,7 +1995,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "young tree in empty lot"
  },
@@ -2003,7 +2003,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "tart slices on plates"
  },
@@ -2019,7 +2019,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "two keys on two hooks"
  },
@@ -2027,7 +2027,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "rival runner taking the baton"
  },
@@ -2067,7 +2067,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "open blank diary with ribbon"
  },
@@ -2075,7 +2075,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "river through a few dam gates"
  },
@@ -2083,7 +2083,7 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "ships leaving harbour"
  },

@@ -532,7 +532,11 @@ prep_backgrounds(video, work, only=set(used))
 import fonts; fonts.install(work)
 # the map outline: the video's own, else the shared one, and only for a film that draws a map
 MAPFILE = next((f for f in (video / 'visuals/v5/worldmap.json', HERE / 'worldmap.json') if f.exists() and (f.parent != HERE or any(b.get('k') == 'gmap' for x in BEATS for b in x['add']))), None)
-html = (open(HERE / 'page2.html').read().replace('__BEATS__', json.dumps(BEATS)).replace('__PARAS__', json.dumps(PARAS))
+PAGE = (HERE / 'page2.html').read_text()
+if SET.get('empty_places') is False:      # visuals/scene.yaml: no dashed place and no "?" before a part lands; a part is drawn when its words come
+    PAGE, n = re.subn(r'(?m)^const GH=.*$', 'const GH=a=>0;', PAGE); PAGE, m = re.subn(r'(?m)^const hole=.*$', "const hole=()=>'';", PAGE)
+    if (n, m) != (1, 1): sys.exit('SCENE BUILD FAIL: page2.html has no GH / hole line to switch off')
+html = (PAGE.replace('__BEATS__', json.dumps(BEATS)).replace('__PARAS__', json.dumps(PARAS))
         .replace('__MAP__', MAPFILE.read_text() if MAPFILE else '{}').replace('__FACES__', '{}').replace('__LOGO__', '""').replace('__TOTAL__', str(round(TOTAL, 3))))
 out = work / ('hook.html' if mode == 'hook' else 'page.html'); out.write_text(html)
 import glyphs; glyphs.check_file(out)

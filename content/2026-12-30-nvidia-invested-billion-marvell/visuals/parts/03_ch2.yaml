@@ -6,15 +6,16 @@ scenes:
   headline: Matt Murphy said yes
   src: 'Facts: Marvell Form 8-K, 20 Jun 2016.'
   pics:
-  - f: Matt Murphy said
-    'on': said yes
-    t: Named chief executive in June 2016
-    k: date
-    at: BL
+  - f: "Matt Murphy said"
+    'on': "said yes"
+    t: "Named chief executive in June 2016"
+    k: "date"
+    at: "BL"
     sh: w i g d w
     set: "appointment folder and fountain pen"
     s: "an open dark green leather document folder holding one blank cream sheet, a black fountain pen lying across it, on a polished walnut desk in morning window light, seen from above, nothing written or printed."
-    rows: [c125]
+    rows: ["c125"]
+    g: {"title": "THE NEW BOSS", "list": [{"n": 1, "text": "Matt Murphy: next chief executive", "on": "Matt Murphy"}, {"n": 2, "text": "Announced June 2016", "on": "announced"}]}
   - f: "June 2016"
     'on': '43'
     t: At 43, after 22 years at Maxim
@@ -44,15 +45,15 @@ scenes:
     set: podcast microphones and coffee
     s: two podcast microphones and two mugs on a small round table in a warm studio, nobody there
     rows: [c129]
-  - f: he said
-    'on': needed him
-    t: Marvell needed him more, by his account
-    k: label
-    at: TR
+  - f: "he said"
+    'on': "needed him"
+    t: "Marvell needed him more, by his account"
+    k: "label"
+    at: "TR"
     sh: w o g p c
-    set: two towers at dusk
-    s: two office buildings at dusk, one brightly lit and one with many dark windows
-    rows: [c129]
+    set: "one lit desk in a chip design office"
+    s: "a large dark chip design office at night with a single lit desk and two monitors showing dense colourful microchip layouts, nobody there, no lettering."
+    rows: ["c129"]
   - f: and that he
     'on': that he
     t: 'His account: a bet on himself'
@@ -91,15 +92,16 @@ scenes:
       - {label: Year to Jan 2015, value: 3637206000, shown: $3.6bn, claim: c269, 'on': down from, colour: cyan}
       - {label: Year to Jan 2016, value: 2649216000, shown: $2.65bn, claim: c285, 'on': 3.6 billion, colour: cyan}
       - {label: Year to Jan 2017, value: 2317674000, shown: $2.3bn, claim: c139, 'on': two years, colour: yellow}
-  - f: third of
-    'on': third
-    t: More than a third had gone
-    k: figure
-    at: LB
+  - f: "third of"
+    'on': "third"
+    t: "More than a third had gone"
+    k: "figure"
+    at: "LB"
     sh: m i g p w
     set: "two full jars and one empty"
     s: "three identical large glass jars in a straight row on a wooden shelf, the left and middle jars full of coins, the right jar completely empty, warm side light."
-    rows: [c270]
+    rows: ["c270"]
+    g: {"title": "SALES", "list": [{"n": 1, "text": "More than a third had gone", "on": "third of"}]}
 - p: 14
   id: c2d
   headline: The big success was a toy
@@ -170,29 +172,30 @@ scenes:
   headline: Where data centres stood
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - f: But by his count
-    'on': 10 percent
-    t: 'Data centres: under 10% of sales'
-    k: figure
-    at: LB
+  - f: "But by his count"
+    'on': "10 percent"
+    t: "Data centres: under 10% of sales"
+    k: "figure"
+    at: "LB"
     sh: c i g p w
-    set: single gold coin among silver
-    s: one small gold coin alone beside a long row of silver coins on dark slate
-    rows: [c134]
+    set: "single gold coin among silver"
+    s: "one small gold coin alone beside a long row of silver coins on dark slate"
+    rows: ["c134"]
+    g: {"title": "BY HIS COUNT", "list": [{"n": 1, "text": "Data centres: under 10% of sales", "on": "But by"}]}
 - p: 16
   id: c2f
   headline: A plan to cut about 900 jobs
   src: 'Facts: Marvell Forms 8-K, 20 Jun and 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
   pics:
-  - f: In November 2016
-    'on': In November
-    t: November 2016, four months in
-    k: date
-    at: BL
+  - f: "In November 2016"
+    'on': "In November"
+    t: "November 2016, four months in"
+    k: "date"
+    at: "BL"
     sh: w o g p c
-    set: grey autumn business park
-    s: a grey autumn morning over an office park, bare trees and empty car park
-    rows: [c143, c125]
+    set: "cleared desks with packed boxes"
+    s: "a long row of cleared office desks in a technology company with packed plain cardboard boxes and unplugged monitors on them, flat grey morning light."
+    rows: ["c143", "c125"]
   - f: in, Marvell
     'on': '900'
     t: About 900 jobs, roughly one in six
@@ -217,13 +220,13 @@ scenes:
     set: server rack key in lock
     s: a small key turning in the lock of a tall black server cabinet door, warm light
     rows: [c136]
-  - f: bet the whole
-    'on': bet
-    t: '"So we decided to bet the whole future of Marvell on it."'
-    k: quote
-    at: R
+  - f: "bet the whole"
+    'on': "bet"
+    t: "\"So we decided to bet the whole future of Marvell on it.\""
+    k: "quote"
+    at: "R"
     sh: w o g p c
-    set: "empty high diving board"
-    s: "an empty high white diving board jutting out over a bright blue swimming pool far below, seen from the side against a clear sky, nobody there."
-    rows: [c136]
-    q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}
+    set: "server hall being fitted out"
+    s: "a new data centre hall being fitted out, some server racks installed and many empty rack frames waiting, cable reels on the floor, cool daylight, wide view, nobody close."
+    rows: ["c136"]
+    q: {"who": "Matt Murphy", "when": "2 June 2026, looking back", "where": "Taipei"}

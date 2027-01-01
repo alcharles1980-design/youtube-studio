@@ -17,14 +17,15 @@ scenes:
     rows: [c210]
   - f: "that would end"
     'on': "far bigger"
-    id: mv_p31_30
+    id: "mv_p31_30"
     t: "A far bigger piece, in the end"
-    k: key phrase
-    at: TR
+    k: "key phrase"
+    at: "TR"
     sh: c i a p w
     set: "blank envelope and pen on leather"
     s: "a large closed cream envelope with a red wax seal and a black fountain pen lying on a brown leather desk mat, seen from above, warm lamp."
-    rows: [c210]
+    rows: ["c210"]
+    g: {"title": "WHERE THE TALKS ENDED", "list": [{"n": 1, "text": "A far bigger piece of Marvell", "on": "that would"}]}
   - f: A week before
     id: mv_p31_02
     'on': he'd had
@@ -213,14 +214,15 @@ scenes:
     rows: [c319, c320, c321, c322]
   - f: "and he was reinstated"
     'on': "reinstated"
-    id: mv_p32_30
+    id: "mv_p32_30"
     t: "22 November 2026: back in the job"
-    k: date
-    at: TR
+    k: "date"
+    at: "TR"
     sh: c i g p w
     set: "wooden door key in a lock"
     s: "close view of a single brass key turning in the lock of a plain wooden office door, warm morning light."
-    rows: [c319, c320, c321, c322]
+    rows: ["c319", "c320", "c321", "c322"]
+    g: {"title": "NVIDIA'S CHIEF EXECUTIVE", "list": [{"n": 1, "text": "Reinstated 22 November 2026", "on": "and he"}]}
 - p: 32
   id: c6d
   headline: On stage with a UBS analyst
@@ -253,37 +255,37 @@ scenes:
   headline: Down more than the market, he said
   src: 'Facts: UBS conference transcript, 2 Dec 2026; CFA Institute, price multiples.'
   pics:
-  - id: mv_p32_07
-    f: The whole market
-    'on': market had been down
-    t: Market down; Marvell's valuation too
-    k: key phrase
-    at: BL
+  - id: "mv_p32_07"
+    f: "The whole market"
+    'on': "market had been down"
+    t: "Market down; Marvell's valuation too"
+    k: "key phrase"
+    at: "BL"
     sh: c i g p c
-    set: tide pulling back beach
-    s: a sandy beach as the tide pulls back leaving wet ridges, grey sky
-    rows: [c258]
-  - id: mv_p32_08
-    f: but Marvell's valuation
-    'on': valuation
-    t: 'Valuation: share price against the business'
-    k: label
-    at: TR
+    set: "trading screens with falling lines"
+    s: "several trading desk monitors in a dim room showing only falling red line charts with no numbers and no words, empty chair, shallow focus."
+    rows: ["c258"]
+  - id: "mv_p32_08"
+    f: "but Marvell's valuation"
+    'on': "valuation"
+    t: "Valuation: share price against the business"
+    k: "label"
+    at: "TR"
     sh: c i g p w
-    set: jeweller valuing a gem
-    s: a jeweller’s hand holding a small magnifying loupe over one clear cut gemstone on black velvet, bright light, close
-    rows: [c258, c318]
-    people: true
-  - id: mv_p32_09
-    f: had come down
-    'on': come down
-    t: Fell about twice as much, he said
-    k: figure
-    at: TR
+    set: "analyst desk with calculator and charts"
+    s: "a financial analyst's desk with a calculator, a magnifying glass and printed plain line graphs without any words or numbers, seen from above, warm lamp light."
+    rows: ["c258", "c318"]
+  - id: "mv_p32_09"
+    f: "had come down"
+    'on': "come down"
+    t: "Fell about twice as much, he said"
+    k: "figure"
+    at: "TR"
     sh: m i g p w
-    set: two anchors one deeper
-    s: two iron anchors lying on a harbour floor seen through clear water, one much deeper
-    rows: [c258]
+    set: "two anchors one deeper"
+    s: "two iron anchors lying on a harbour floor seen through clear water, one much deeper"
+    rows: ["c258"]
+    g: {"title": "HE SAID", "list": [{"n": 1, "text": "Marvell's valuation fell about twice as much", "on": "had come"}]}
 - p: 32
   id: c6eb
   headline: 'Murphy: no sense waiting'
@@ -299,17 +301,17 @@ scenes:
     set: "two circuit boards and a notepad"
     s: "two different green circuit boards side by side on a white table with a pencil lying across an open blank notepad between them, seen from above."
     rows: [c204, c302]
-  - id: mv_p32_11
-    f: I don't think
-    'on': sense in waiting
-    t: '"I don''t think there''s any sense in waiting."'
-    k: quote
-    at: R
+  - id: "mv_p32_11"
+    f: "I don't think"
+    'on': "sense in waiting"
+    t: "\"I don't think there's any sense in waiting.\""
+    k: "quote"
+    at: "R"
     sh: w o g p w
-    set: "empty starting blocks"
-    s: "an empty pair of metal starting blocks on a red running track on the left, white lane lines running into the distance, bright sun, low camera."
-    rows: [c204]
-    q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
+    set: "optical module held in tweezers"
+    s: "a small silver optical transceiver module for fibre cables held by fine tweezers over a dark electronics bench, macro, cool light, no lettering."
+    rows: ["c204"]
+    q: {"who": "Matt Murphy", "when": "2 December 2026", "where": "UBS conference"}
   - id: mv_p32_12
     f: By mid-December
     'on': mid-December
@@ -335,15 +337,16 @@ scenes:
   headline: Nvidia on both sides
   src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026.'
   pics:
-  - f: But one investor
-    'on': both sides
-    t: 'One investor on both sides: Nvidia'
-    k: key phrase
-    at: LB
+  - f: "But one investor"
+    'on': "both sides"
+    t: "One investor on both sides: Nvidia"
+    k: "key phrase"
+    at: "LB"
     sh: m i g p c
-    set: bridge between two banks
-    s: a single steel footbridge joining two river banks at dusk, cool light
-    rows: [c42, c283]
+    set: "bridge between two banks"
+    s: "a single steel footbridge joining two river banks at dusk, cool light"
+    rows: ["c42", "c283"]
+    g: {"title": "BOTH SIDES OF THE DEAL", "list": [{"n": 1, "text": "Nvidia had a stake in Marvell", "on": "But one"}, {"n": 2, "text": "And in Lumentum", "on": "Nvidia"}]}
   - f: Four weeks before
     'on': 2 billion
     t: $2bn each, in March 2026
@@ -417,24 +420,25 @@ scenes:
   headline: Nvidia paid two on its own list
   src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: So Nvidia had paid
-    'on': So Nvidia
-    t: Two companies on its list, within a month
-    k: key phrase
-    at: BL
+  - f: "So Nvidia had paid"
+    'on': "So Nvidia"
+    t: "Two companies on its list, within a month"
+    k: "key phrase"
+    at: "BL"
     sh: c i g p w
-    set: two white chess knights
-    s: exactly two white chess knights standing side by side alone on a plain dark table, nothing else, cool light, close
-    rows: [c01, c37, c23]
-  - f: and now one
-    'on': one wants
-    t: Now one wants to buy the other
-    k: key phrase
-    at: TR
+    set: "two white chess knights"
+    s: "exactly two white chess knights standing side by side alone on a plain dark table, nothing else, cool light, close"
+    rows: ["c01", "c37", "c23"]
+    g: {"title": "WITHIN A MONTH", "list": [{"n": 1, "text": "Nvidia paid Lumentum", "on": "So Nvidia"}, {"n": 2, "text": "Nvidia paid Marvell", "on": "its own list"}]}
+  - f: "and now one"
+    'on': "one wants"
+    t: "Now one wants to buy the other"
+    k: "key phrase"
+    at: "TR"
     sh: m i g p c
-    set: big fish and small fish sculpture
-    s: two carved wooden fish on a shelf, the larger one facing the smaller
-    rows: [c194]
+    set: "chip beside a laser module"
+    s: "one square black computer chip beside one small gold fibre optic laser package with a yellow optical fibre coming out of it, on a black optics table, close up, no lettering."
+    rows: ["c194"]
 - p: 33
   id: c6hb
   headline: Murphy on the two stakes
@@ -495,15 +499,16 @@ scenes:
     s: a hand with a pencil working figures on squared paper on a desk
     rows: [c49]
     people: true
-  - f: Take Nvidia's shares
-    'on': Lumentum, swap
-    t: Each Lumentum share becomes 4.5 Marvell
-    k: figure
-    at: TR
+  - f: "Take Nvidia's shares"
+    'on': "Lumentum, swap"
+    t: "Each Lumentum share becomes 4.5 Marvell"
+    k: "figure"
+    at: "TR"
     sh: c i g p w
-    set: molten gold poured into small moulds
-    s: close side view of glowing molten gold being poured from one dark crucible into a row of small plain iron moulds on a workshop bench, bright orange glow, dark background, no person
-    rows: [c48]
+    set: "molten gold poured into small moulds"
+    s: "close side view of glowing molten gold being poured from one dark crucible into a row of small plain iron moulds on a workshop bench, bright orange glow, dark background, no person"
+    rows: ["c48"]
+    g: {"title": "HOW THE SWAP WORKS", "list": [{"n": 1, "text": "Each Lumentum share becomes 4.5 Marvell shares", "on": "Take Nvidia's"}]}
   - f: Marvell shares,
     'on': 12.9 million
     t: About 12.9m Marvell shares
@@ -551,15 +556,16 @@ scenes:
   headline: Only if both things happen
   src: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sums.'
   pics:
-  - f: If the deal closes
-    'on': closes
-    t: Only if the deal closes and both convert
-    k: key phrase
-    at: BL
+  - f: "If the deal closes"
+    'on': "closes"
+    t: "Only if the deal closes and both convert"
+    k: "key phrase"
+    at: "BL"
     sh: c i g p c
-    set: two padlocks on one gate
-    s: two heavy brass padlocks side by side closing one steel gate, close, cool light
-    rows: [c296]
+    set: "two padlocks on one gate"
+    s: "two heavy brass padlocks side by side closing one steel gate, close, cool light"
+    rows: ["c296"]
+    g: {"title": "ONLY IF", "list": [{"n": 1, "text": "The deal closes", "on": "If the"}, {"n": 2, "text": "Both stakes become ordinary shares", "on": "both stakes"}]}
   - f: Nvidia would hold
     'on': 34.7 million
     t: Up to about 34.7m Marvell shares
@@ -597,12 +603,13 @@ scenes:
       rings:
       - {share: 0.026, shown: 2.6%, label: of the joined company's ordinary shares (our sum), claim: c296, 'on': 2.6 percent, colour: yellow}
       title: NVIDIA’S SLICE
-  - f: more of
-    'on': a long
-    t: More of Marvell, far from running it
-    k: key phrase
-    at: BL
+  - f: "more of"
+    'on': "a long"
+    t: "More of Marvell, far from running it"
+    k: "key phrase"
+    at: "BL"
     sh: m i g p c
-    set: empty captain chair at wheel
-    s: an empty captain chair at a ship wheel on a bright bridge
-    rows: [c296]
+    set: "empty captain chair at wheel"
+    s: "an empty captain chair at a ship wheel on a bright bridge"
+    rows: ["c296"]
+    g: {"title": "WHAT IT WOULD MEAN", "list": [{"n": 1, "text": "More of Marvell", "on": "more of"}, {"n": 2, "text": "A long way from running it", "on": "long way"}]}

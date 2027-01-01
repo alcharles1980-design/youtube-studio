@@ -79,15 +79,15 @@ scenes:
     set: open hard disk drives
     s: several opened 1990s hard disk drives with shiny platters and arms laid out on a bench
     rows: [c98]
-  - f: Seagate became
-    'on': Seagate became
-    t: 'First customer: Seagate'
-    k: name
-    at: TR
+  - f: "Seagate became"
+    'on': "Seagate became"
+    t: "First customer: Seagate"
+    k: "name"
+    at: "TR"
     sh: m o g p c
-    set: delivery box on loading dock
-    s: one small sealed cardboard box on a hand trolley at a factory loading dock in early morning
-    rows: [c99]
+    set: "controller chip under a hard drive"
+    s: "the underside of a computer hard disk drive showing its green circuit board with one black square controller chip in the middle, macro, soft daylight, no lettering."
+    rows: ["c99"]
 - p: 9
   id: c1d
   headline: Trouble from two directions

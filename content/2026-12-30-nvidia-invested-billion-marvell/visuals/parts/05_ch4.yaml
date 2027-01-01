@@ -6,16 +6,16 @@ scenes:
   headline: The bet on custom chips
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
-  - f: One part
-    id: mv_p22_01
-    'on': pointed straight
-    t: One part aimed at Nvidia’s customers
-    k: key phrase
-    at: TR
+  - f: "One part"
+    id: "mv_p22_01"
+    'on': "pointed straight"
+    t: "One part aimed at Nvidia’s customers"
+    k: "key phrase"
+    at: "TR"
     sh: m i g p c
-    set: arrow in the centre of a target
-    s: one straight wooden arrow with red feathers stuck firmly in the exact centre of a round straw archery target, side view, the whole arrow shaft visible, cool morning light
-    rows: [c247]
+    set: "technician building accelerator boards"
+    s: "a technician in a blue anti static coat seen from behind assembling large graphics accelerator boards into an open server chassis on a factory bench, bright light."
+    rows: ["c247"]
   - f: By 2017
     id: mv_p22_02
     'on': "2017 or 2018"
@@ -96,8 +96,8 @@ scenes:
     k: "key phrase"
     at: "TR"
     sh: c i g p w
-    set: "key cutting machine"
-    s: "a brass key being cut on a small key cutting machine, bright metal shavings, warm workshop light, close."
+    set: "custom accelerator card"
+    s: "one long custom computer accelerator card with a very large central chip and rows of small memory chips, lying on a dark workbench, angled close up, no lettering."
     rows: ["c83"]
 - p: 23
   id: c4c
@@ -165,9 +165,9 @@ scenes:
     at: "TR"
     sh: w i g p w
     set: "hand giving coins to a market stall"
-    s: "one hand pouring a stream of gold coins into another person\u2019s open cupped hands, dark background, warm side light"
+    s: "one hand pouring a stream of gold coins into another person’s open cupped hands, dark background, warm side light"
     rows: ["c02", "c27"]
-    people: true
+    g: {"title": "ON THAT READING", "list": [{"n": 1, "text": "Nvidia puts $2bn in", "on": "So on"}, {"n": 2, "text": "Into a helper of its own buyers", "on": "a company"}]}
   - f: "that helps"
     id: "mv_p23_06"
     'on': "helps Nvidia's"
@@ -178,6 +178,7 @@ scenes:
     set: "half filled shopping trolley"
     s: "a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light"
     rows: ["c27"]
+    g: {"title": "ON THAT READING", "list": [{"n": 1, "text": "The company helps Nvidia's customers", "on": "that helps"}, {"n": 2, "text": "So they buy less from Nvidia", "on": "buy less"}]}
 - p: 24
   id: c4e
   headline: What Nvidia got for $2 billion
@@ -230,6 +231,7 @@ scenes:
     s: "a massive round steel bank vault door firmly shut, polished spokes and bolts, cool light"
     rows: ["c08"]
     id: "mv_p24_04"
+    g: {"title": "PREFERRED SHARES", "list": [{"n": 1, "text": "Not a loan", "on": "It isn't"}, {"n": 2, "text": "Nvidia cannot ask for the money back", "on": "can't ask"}]}
   - f: "Nor does it"
     'on': "These shares"
     t: "Votes on other matters, not control"
@@ -344,15 +346,16 @@ scenes:
       title: 'MARVELL''S PROXY STATEMENT, 13 MAY 2026'
       lines:
       - {text: personally working with his counterpart at Nvidia, 'on': worked}
-  - f: no reason
-    'on': no reason
-    t: 'Release: no reason for the cash'
-    k: key phrase
-    at: BL
+  - f: "no reason"
+    'on': "no reason"
+    t: "Release: no reason for the cash"
+    k: "key phrase"
+    at: "BL"
     sh: m i g d c
-    set: empty envelope on a desk
-    s: an opened empty plain envelope on a dark desk, single cool lamp
-    rows: [c11]
+    set: "empty envelope on a desk"
+    s: "an opened empty plain envelope on a dark desk, single cool lamp"
+    rows: ["c11"]
+    g: {"title": "THE ANNOUNCEMENT", "list": [{"n": 1, "text": "Gives no reason for the cash", "on": "no reason"}]}
 - p: 26
   id: c4i
   headline: Huang gave a reason on CNBC
@@ -381,26 +384,25 @@ scenes:
   headline: An ecosystem, Huang said
   src: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026.'
   pics:
-  - f: Huang answered
-    'on': expansion
-    t: '"is an expansion of our ecosystem"'
-    k: quote
-    at: R
+  - f: "Huang answered"
+    'on': "expansion"
+    t: "\"is an expansion of our ecosystem\""
+    k: "quote"
+    at: "R"
     sh: w o a p w
-    set: town growing from above
-    s: a fast growing new town with roads branching out seen from above, golden light, the right half open fields
-    rows: [c274]
-    q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
-  - f: the circle of
-    'on': of companies
-    t: 'Ecosystem: firms building on Nvidia tech'
-    k: label
-    at: BL
+    set: "technology trade show hall"
+    s: "a large technology trade show hall seen from a balcony, many small booths displaying server racks and circuit boards, small distant visitors, no signs and no lettering."
+    rows: ["c274"]
+    q: {"who": "Jensen Huang", "when": "31 March 2026", "where": "CNBC"}
+  - f: "the circle of"
+    'on': "of companies"
+    t: "Ecosystem: firms building on Nvidia tech"
+    k: "label"
+    at: "BL"
     sh: m i g p c
-    set: scaffolding around a tower
-    s: several construction crews on scaffolding around one tall glass tower, cool morning
-    rows: [c314]
-    people: true
+    set: "sliding a server into a rack"
+    s: "two hands pushing a long server computer full of circuit boards, fans and heat sinks into a black data centre rack, blue and green status lights, close up."
+    rows: ["c314"]
   - f: With Marvell
     'on': made to
     t: 'With Marvell: chips made to buyers'' needs'
@@ -424,31 +426,31 @@ scenes:
     set: interview chairs under studio lights
     s: two empty armchairs facing each other under bright studio lights in a television interview set, a boom microphone hanging above, dark surroundings
     rows: [c276, c02]
-  - f: '"We want'
-    'on': stake
-    t: '"We want to have a stake in that future."'
-    k: quote
-    at: R
+  - f: "\"We want"
+    'on': "stake"
+    t: "\"We want to have a stake in that future.\""
+    k: "quote"
+    at: "R"
     sh: c o g p w
-    set: wooden stake in a field at sunrise
-    s: one thick pointed wooden stake driven firmly into dark ploughed soil on the left, a wide open field and a bright orange sunrise filling the right half.
-    rows: [c276]
-    q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
+    set: "data centre being built at sunrise"
+    s: "a large data centre building under construction at sunrise, steel frame, two cranes and rooftop cooling units being lifted, warm orange sky, wide view."
+    rows: ["c276"]
+    q: {"who": "Jensen Huang", "when": "31 March 2026", "where": "CNBC"}
 - p: 26
   id: c4jb
   headline: 'Murphy: fuel for growth'
   src: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
   pics:
-  - f: Murphy, on the
-    'on': infusion
-    t: '"an infusion of capital"'
-    k: quote
-    at: R
+  - f: "Murphy, on the"
+    'on': "infusion"
+    t: "\"an infusion of capital\""
+    k: "quote"
+    at: "R"
     sh: c i g p w
-    set: water poured on a sapling
-    s: water pouring from a can onto a young green sapling, sun behind, the right half soft
-    rows: [c277]
-    q: {who: Matt Murphy, when: 31 March 2026, where: CNBC}
+    set: "new chip machines being unpacked"
+    s: "large new semiconductor manufacturing machines half unwrapped from protective plastic in a bright clean room, workers in white suits far back."
+    rows: ["c277"]
+    q: {"who": "Matt Murphy", "when": "31 March 2026", "where": "CNBC"}
   - f: Both men
     'on': an interest
     t: Both men have an interest in the story
@@ -499,14 +501,14 @@ scenes:
     s: a wall of many small open wooden drawers on the left, each holding a different kind of electronic part, one single drawer pulled out further than the rest, warm lamp light, the right half in soft shadow.
     rows: [c16]
     q: {who: Jensen Huang, when: 2 June 2026, where: 'Taipei, on Marvell''s stage'}
-  - f: He wasn't
-    id: mv_p27_04
-    'on': explaining
-    t: Not his reason for investing
-    k: key phrase
-    at: BL
+  - f: "He wasn't"
+    id: "mv_p27_04"
+    'on': "explaining"
+    t: "Not his reason for investing"
+    k: "key phrase"
+    at: "BL"
     sh: c i g p w
-    set: one apple from a crate
-    s: a hand picking one red apple from a full wooden crate, sunlight, the right half soft
-    rows: [c16]
-    people: true
+    set: "one apple from a crate"
+    s: "a hand picking one red apple from a full wooden crate, sunlight, the right half soft"
+    rows: ["c16"]
+    g: {"title": "HIS REMARK ON STAGE", "list": [{"n": 1, "text": "Not about the investment", "on": "He wasn't"}, {"n": 2, "text": "But it fits his CNBC answer", "on": "fits"}]}

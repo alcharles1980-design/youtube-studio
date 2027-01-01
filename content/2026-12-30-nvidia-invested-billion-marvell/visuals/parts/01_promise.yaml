@@ -27,6 +27,7 @@ scenes:
     set: "autumn leaves on a quiet road"
     s: "a quiet country road covered in orange autumn leaves between bare trees, low morning sun, nobody there."
     rows: ["c170"]
+    g: {"title": "THE QUARTER", "list": [{"n": 1, "text": "Three months to 31 October 2026", "on": "In the"}]}
   - f: "it sold"
     'on': "3.16 billion"
     t: "$3.16bn of sales, Aug to Oct 2026"
@@ -116,8 +117,23 @@ scenes:
   id: pr4
   headline: What he bet, what he gave up
   pics:
-  - {f: To see, 'on': we'll follow, t: 'What did Murphy bet on?', k: key phrase, at: TR, sh: m i g p w, set: chess board mid game, s: 'a wooden chess board mid game, one tall piece pushed far forward, warm low light'}
-  - {f: and what he, 'on': handed over, t: 'And what did he hand over?', k: key phrase, at: BL, sh: c i g p w, set: keys passed between hands, s: 'two hands passing a ring of plain brass keys across a dark wooden counter, close', people: true}
+  - f: "To see"
+    'on': "we'll follow"
+    t: "What did Murphy bet on?"
+    k: "key phrase"
+    at: "TR"
+    sh: m i g p w
+    set: "processor placed on a test board"
+    s: "gloved hands of a chip engineer placing one square processor into a test socket on a green circuit board, bright lab bench, close up."
+  - f: "and what he"
+    'on': "handed over"
+    t: "And what did he hand over?"
+    k: "key phrase"
+    at: "BL"
+    sh: c i g p w
+    set: "keys passed between hands"
+    s: "two hands passing a ring of plain brass keys across a dark wooden counter, close"
+    g: {"title": "THE SECOND QUESTION", "list": [{"n": 1, "text": "What did he hand over to keep it going?", "on": "and what"}]}
   - f: The company he
     'on': over began
     t: It began at a kitchen table

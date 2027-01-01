@@ -52,38 +52,41 @@ scenes:
     rows: [c245]
   - f: "which had no date"
     'on': "no date"
-    id: mv_p42_31
+    id: "mv_p42_31"
     t: "As of 30 December 2026"
-    k: date
-    at: TR
+    k: "date"
+    at: "TR"
     sh: c i g p w
     set: "open blank diary with ribbon"
     s: "an open diary with completely blank cream pages and a red ribbon bookmark lying on a wooden desk beside a capped pen, warm lamp light, nothing written or printed."
-    rows: [c245]
-  - f: They'll show
-    id: mv_p42_04
-    'on': sales still
-    t: Do sales still run through a few names?
-    k: key phrase
-    at: TR
+    rows: ["c245"]
+    g: {"title": "NEXT RESULTS", "list": [{"n": 1, "text": "No date yet", "on": "which had"}, {"n": 2, "text": "As of 30 December 2026", "on": "30th"}]}
+  - f: "They'll show"
+    id: "mv_p42_04"
+    'on': "sales still"
+    t: "Do sales still run through a few names?"
+    k: "key phrase"
+    at: "TR"
     sh: w o g p w
-    set: river through a few dam gates
-    s: a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light
-    rows: [c232]
+    set: "river through a few dam gates"
+    s: "a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light"
+    rows: ["c232"]
+    g: {"title": "WHAT THEY WILL SHOW", "list": [{"n": 1, "text": "Do sales still run through few names?", "on": "They'll show"}]}
 - p: 43
   id: cz2
   headline: Still the Switzerland?
   src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - f: Nvidia's stake
-    'on': stopped Marvell
-    t: Nvidia's stake hasn't stopped other work
-    k: key phrase
-    at: BL
+  - f: "Nvidia's stake"
+    'on': "stopped Marvell"
+    t: "Nvidia's stake hasn't stopped other work"
+    k: "key phrase"
+    at: "BL"
     sh: w o a p c
-    set: ships leaving harbour
-    s: a busy harbour with ships leaving in many directions seen from above at morning
-    rows: [c01, c60]
+    set: "ships leaving harbour"
+    s: "a busy harbour with ships leaving in many directions seen from above at morning"
+    rows: ["c01", "c60"]
+    g: {"title": "SINCE THE STAKE", "list": [{"n": 1, "text": "Marvell still works with others", "on": "Nvidia's stake"}]}
   - f: Four months
     'on': it made
     t: 'Four months later: the Google deal'

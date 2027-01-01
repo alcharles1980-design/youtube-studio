@@ -234,3 +234,12 @@ if __name__ == '__main__':
     test_a_document_is_measured(); test_a_document_needs_a_browser(); test_push_voice_records_only_a_narration_that_passes()
     test_a_place_outside_the_shared_map_is_refused(); test_the_checks_follow_the_shared_builder()
     print('test_scene_shared: OK')
+
+def test_a_video_may_switch_off_the_empty_places():
+    """visuals/scene.yaml `empty_places: false` (Marvell, 1 Jan 2027): no dashed place and no "?" before a part lands; without it the page is as before"""
+    with tempfile.TemporaryDirectory() as d:
+        video = made_up(d); work = pathlib.Path(d) / 'w'
+        r = run(SCENE / 'build_page.py', video, work); assert "const hole=(x,y,w,h" in (work / 'page.html').read_text(), r.stdout + r.stderr
+        with open(video / 'visuals/scene.yaml', 'a') as f: f.write('\nempty_places: false\n')
+        r = run(SCENE / 'build_page.py', video, work); page = (work / 'page.html').read_text()
+        assert "const hole=()=>'';" in page and 'const GH=a=>0;' in page and "const hole=(x,y,w,h" not in page, r.stdout + r.stderr

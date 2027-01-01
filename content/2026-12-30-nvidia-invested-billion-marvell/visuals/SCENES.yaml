@@ -567,16 +567,22 @@ scenes:
       arrives_on: In the three
       place: bottom left
       at_about_s: 67.77
-      number_style: L
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c170
     credit: ILLUSTRATION
+    graphic:
+      title: THE QUARTER
+      list:
+      - n: 1
+        text: Three months to 31 October 2026
+        'on': In the
     shot:
       framing: wide
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p04_02.jpg
     from_words: it sold
@@ -798,13 +804,19 @@ scenes:
       arrives_on: handed over
       place: bottom left
       at_about_s: 101.68
-    layout: photo
+    layout: chart
     credit: ILLUSTRATION
+    graphic:
+      title: THE SECOND QUESTION
+      list:
+      - n: 1
+        text: What did he hand over to keep it going?
+        'on': and what
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p06_03.jpg
     from_words: The company he
@@ -1479,16 +1491,25 @@ scenes:
       arrives_on: said yes
       place: bottom left
       at_about_s: 198.47
-      number_style: O
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c125
     credit: ILLUSTRATION
+    graphic:
+      title: THE NEW BOSS
+      list:
+      - n: 1
+        text: 'Matt Murphy: next chief executive'
+        'on': Matt Murphy
+      - n: 2
+        text: Announced June 2016
+        'on': announced
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: document
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p12_02.jpg
     from_words: June 2016
@@ -1679,15 +1700,21 @@ scenes:
       arrives_on: third
       place: lower band, full width
       at_about_s: 231.0
-    layout: photo
+    layout: chart
     rows:
     - c270
     credit: ILLUSTRATION
+    graphic:
+      title: SALES
+      list:
+      - n: 1
+        text: More than a third had gone
+        'on': third of
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Marvell Form 10-K, 28 Mar 2017; our sum.'
 - paragraph: 14
@@ -1840,16 +1867,22 @@ scenes:
       arrives_on: 10 percent
       place: lower band, full width
       at_about_s: 260.86
-      number_style: C
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c134
     credit: ILLUSTRATION
+    graphic:
+      title: BY HIS COUNT
+      list:
+      - n: 1
+        text: 'Data centres: under 10% of sales'
+        'on': But by
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 16
@@ -1999,16 +2032,22 @@ scenes:
       arrives_on: says, he
       place: top right
       at_about_s: 286.07
-      number_style: L
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c138
     credit: ILLUSTRATION
+    graphic:
+      title: HIS SLIDE, DECEMBER 2016
+      list:
+      - n: 1
+        text: Four companies to consider
+        'on': In December
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p17_04.jpg
     from_words: and Marvell went
@@ -2164,15 +2203,21 @@ scenes:
       arrives_on: He's called
       place: top right
       at_about_s: 309.86
-    layout: photo
+    layout: chart
     rows:
     - c146
     credit: ILLUSTRATION
+    graphic:
+      title: IN HIS WORDS
+      list:
+      - n: 1
+        text: A huge risk
+        'on': He's called
     shot:
       framing: wide
       place: outside
       angle: aerial
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p18_06.jpg
     from_words: and says nobody
@@ -2184,15 +2229,21 @@ scenes:
       arrives_on: nobody spends
       place: bottom left
       at_about_s: 312.72
-    layout: photo
+    layout: chart
     rows:
     - c146
     credit: ILLUSTRATION
+    graphic:
+      title: ONE DEAL
+      list:
+      - n: 1
+        text: Few spend so much of a company on one thing
+        'on': and says
     shot:
       framing: close
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
 - paragraph: 19
@@ -2572,17 +2623,26 @@ scenes:
       arrives_on: cash
       place: top right
       at_about_s: 368.7
-    layout: photo
+    layout: chart
     rows:
     - c246
     - c161
     - c162
     credit: ILLUSTRATION
+    graphic:
+      title: WHAT A WRITE-DOWN IS
+      list:
+      - n: 1
+        text: A charge on paper
+        'on': That's a
+      - n: 2
+        text: No cash goes out
+        'on': no cash
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
 - paragraph: 21
@@ -2625,18 +2685,24 @@ scenes:
       arrives_on: three and a half
       place: top right
       at_about_s: 374.46
-      number_style: C
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c139
     - c140
     - c141
     credit: ILLUSTRATION
+    graphic:
+      title: YEARLY SALES (OUR SUM)
+      list:
+      - n: 1
+        text: About 3.5 times his first year
+        'on': yearly sales
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p21_02.jpg
     from_words: in his first year
@@ -2648,16 +2714,22 @@ scenes:
       arrives_on: in his first
       place: top right
       at_about_s: 377.24
-      number_style: O
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c291
     credit: ILLUSTRATION
+    graphic:
+      title: HOW SALES GREW
+      list:
+      - n: 1
+        text: Helped by companies he bought
+        'on': in his
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Marvell Forms 10-K, 28 Mar 2017, 28 Mar 2019 and 11 Mar 2026; our sum.'
 - paragraph: 21
@@ -2754,17 +2826,26 @@ scenes:
       arrives_on: hadn't yet
       place: bottom left
       at_about_s: 396.06
-    layout: photo
+    layout: chart
     rows:
     - c163
     - c164
     - c165
     credit: ILLUSTRATION
+    graphic:
+      title: OUR VIEW
+      list:
+      - n: 1
+        text: More sales
+        'on': but hadn't
+      - n: 2
+        text: No steady profit yet
+        'on': steady
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p21_07.jpg
     from_words: So why would
@@ -3103,17 +3184,26 @@ scenes:
       arrives_on: put 2
       place: top right
       at_about_s: 449.41
-      number_style: C
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c02
     - c27
     credit: ILLUSTRATION
+    graphic:
+      title: ON THAT READING
+      list:
+      - n: 1
+        text: Nvidia puts $2bn in
+        'on': So on
+      - n: 2
+        text: Into a helper of its own buyers
+        'on': a company
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p23_06.jpg
     from_words: that helps
@@ -3125,15 +3215,24 @@ scenes:
       arrives_on: helps Nvidia's
       place: bottom left
       at_about_s: 452.34
-    layout: photo
+    layout: chart
     rows:
     - c27
     credit: ILLUSTRATION
+    graphic:
+      title: ON THAT READING
+      list:
+      - n: 1
+        text: The company helps Nvidia's customers
+        'on': that helps
+      - n: 2
+        text: So they buy less from Nvidia
+        'on': buy less
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
 - paragraph: 24
@@ -3153,7 +3252,7 @@ scenes:
       arrives_on: billion dollars
       place: top right
       at_about_s: 455.63
-      number_style: O
+      number_style: C
     layout: photo
     rows:
     - c01
@@ -3242,15 +3341,24 @@ scenes:
       arrives_on: because Nvidia
       place: bottom left
       at_about_s: 467.27
-    layout: photo
+    layout: chart
     rows:
     - c08
     credit: ILLUSTRATION
+    graphic:
+      title: PREFERRED SHARES
+      list:
+      - n: 1
+        text: Not a loan
+        'on': It isn't
+      - n: 2
+        text: Nvidia cannot ask for the money back
+        'on': can't ask
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p24_05.jpg
     from_words: Nor does it
@@ -3485,15 +3593,21 @@ scenes:
       arrives_on: no reason
       place: bottom left
       at_about_s: 503.85
-    layout: photo
+    layout: chart
     rows:
     - c11
     credit: ILLUSTRATION
+    graphic:
+      title: THE ANNOUNCEMENT
+      list:
+      - n: 1
+        text: Gives no reason for the cash
+        'on': no reason
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: document
+      kind: chart
       tone: cool
   source_line: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
 - paragraph: 26
@@ -3815,15 +3929,24 @@ scenes:
       arrives_on: explaining
       place: bottom left
       at_about_s: 560.35
-    layout: photo
+    layout: chart
     rows:
     - c16
     credit: ILLUSTRATION
+    graphic:
+      title: HIS REMARK ON STAGE
+      list:
+      - n: 1
+        text: Not about the investment
+        'on': He wasn't
+      - n: 2
+        text: But it fits his CNBC answer
+        'on': fits
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our reading.'
 - paragraph: 28
@@ -3844,15 +3967,21 @@ scenes:
       arrives_on: Nvidia had
       place: bottom left
       at_about_s: 564.2
-    layout: photo
+    layout: chart
     rows:
     - c02
     credit: ILLUSTRATION
+    graphic:
+      title: TWO DEALS
+      list:
+      - n: 1
+        text: Nvidia paid for its stake
+        'on': Nvidia had
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: document
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p28_02.jpg
     from_words: Google was offered
@@ -3864,15 +3993,24 @@ scenes:
       arrives_on: Marvell shares
       place: top right
       at_about_s: 568.54
-    layout: photo
+    layout: chart
     rows:
     - c63
     credit: ILLUSTRATION
+    graphic:
+      title: GOOGLE
+      list:
+      - n: 1
+        text: A right to buy Marvell shares
+        'on': Google was
+      - n: 2
+        text: Earned mostly by ordering chips
+        'on': ordering
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p28_03.jpg
     from_words: In July 2026
@@ -4078,15 +4216,22 @@ scenes:
       arrives_on: 2026, Marvell
       place: top right
       at_about_s: 603.0
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c63
     credit: ILLUSTRATION
+    graphic:
+      title: A WARRANT, AUGUST 2026
+      list:
+      - n: 1
+        text: A right to buy Marvell shares
+        'on': In August
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p29_02.jpg
     from_words: a right to buy
@@ -4282,16 +4427,22 @@ scenes:
       arrives_on: by the
       place: top right
       at_about_s: 633.44
-      number_style: L
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c309
     credit: ILLUSTRATION
+    graphic:
+      title: THE DEADLINE
+      list:
+      - n: 1
+        text: End of January 2033
+        'on': by the
     shot:
       framing: close
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; our sum.'
 - paragraph: 29
@@ -4356,15 +4507,21 @@ scenes:
       arrives_on: The filing
       place: top right
       at_about_s: 644.33
-    layout: photo
+    layout: chart
     rows:
     - c67
     credit: ILLUSTRATION
+    graphic:
+      title: THE FILING'S WORD
+      list:
+      - n: 1
+        text: The purchases are discretionary
+        'on': That's a
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p30_02.jpg
     from_words: so Google
@@ -4463,15 +4620,21 @@ scenes:
       arrives_on: off if
       place: top right
       at_about_s: 660.84
-    layout: photo
+    layout: chart
     rows:
     - c76
     credit: ILLUSTRATION
+    graphic:
+      title: WHEN IT PAYS
+      list:
+      - n: 1
+        text: Only if Marvell's shares rise
+        'on': right only
     shot:
       framing: wide
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p30_06.jpg
     from_words: Even so
@@ -4540,15 +4703,21 @@ scenes:
       arrives_on: that off
       place: bottom left
       at_about_s: 673.82
-    layout: photo
+    layout: chart
     rows:
     - c71
     credit: ILLUSTRATION
+    graphic:
+      title: IN THE ACCOUNTS
+      list:
+      - n: 1
+        text: Taken off sales as Google buys
+        'on': that off
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Form 8-K, 19 Aug 2026.'
 - paragraph: 30
@@ -4638,15 +4807,21 @@ scenes:
       arrives_on: far bigger
       place: top right
       at_about_s: 687.09
-    layout: photo
+    layout: chart
     rows:
     - c210
     credit: ILLUSTRATION
+    graphic:
+      title: WHERE THE TALKS ENDED
+      list:
+      - n: 1
+        text: A far bigger piece of Marvell
+        'on': that would
     shot:
       framing: close
       place: inside
       angle: aerial
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p31_02.jpg
     from_words: A week before
@@ -4998,19 +5173,25 @@ scenes:
       arrives_on: reinstated
       place: top right
       at_about_s: 739.01
-      number_style: O
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c319
     - c320
     - c321
     - c322
     credit: ILLUSTRATION
+    graphic:
+      title: NVIDIA'S CHIEF EXECUTIVE
+      list:
+      - n: 1
+        text: Reinstated 22 November 2026
+        'on': and he
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Nvidia Forms 8-K, filed 12 and 23 Nov and 9 Dec 2026.'
 - paragraph: 32
@@ -5127,15 +5308,21 @@ scenes:
       arrives_on: come down
       place: top right
       at_about_s: 759.27
-    layout: photo
+    layout: chart
     rows:
     - c258
     credit: ILLUSTRATION
+    graphic:
+      title: HE SAID
+      list:
+      - n: 1
+        text: Marvell's valuation fell about twice as much
+        'on': had come
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: UBS conference transcript, 2 Dec 2026; CFA Institute, price multiples.'
 - paragraph: 32
@@ -5239,16 +5426,25 @@ scenes:
       arrives_on: both sides
       place: lower band, full width
       at_about_s: 776.69
-    layout: photo
+    layout: chart
     rows:
     - c42
     - c283
     credit: ILLUSTRATION
+    graphic:
+      title: BOTH SIDES OF THE DEAL
+      list:
+      - n: 1
+        text: Nvidia had a stake in Marvell
+        'on': But one
+      - n: 2
+        text: And in Lumentum
+        'on': Nvidia
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p33_02.jpg
     from_words: Four weeks before
@@ -5384,17 +5580,26 @@ scenes:
       arrives_on: So Nvidia
       place: bottom left
       at_about_s: 799.7
-    layout: photo
+    layout: chart
     rows:
     - c01
     - c37
     - c23
     credit: ILLUSTRATION
+    graphic:
+      title: WITHIN A MONTH
+      list:
+      - n: 1
+        text: Nvidia paid Lumentum
+        'on': So Nvidia
+      - n: 2
+        text: Nvidia paid Marvell
+        'on': its own list
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p33_07.jpg
     from_words: and now one
@@ -5556,16 +5761,22 @@ scenes:
       arrives_on: Lumentum, swap
       place: top right
       at_about_s: 830.96
-      number_style: C
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c48
     credit: ILLUSTRATION
+    graphic:
+      title: HOW THE SWAP WORKS
+      list:
+      - n: 1
+        text: Each Lumentum share becomes 4.5 Marvell shares
+        'on': Take Nvidia's
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p35_03.jpg
     from_words: Marvell shares,
@@ -5658,15 +5869,24 @@ scenes:
       arrives_on: closes
       place: bottom left
       at_about_s: 842.75
-    layout: photo
+    layout: chart
     rows:
     - c296
     credit: ILLUSTRATION
+    graphic:
+      title: ONLY IF
+      list:
+      - n: 1
+        text: The deal closes
+        'on': If the
+      - n: 2
+        text: Both stakes become ordinary shares
+        'on': both stakes
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p35_06.jpg
     from_words: Nvidia would hold
@@ -5764,15 +5984,24 @@ scenes:
       arrives_on: a long
       place: bottom left
       at_about_s: 862.02
-    layout: photo
+    layout: chart
     rows:
     - c296
     credit: ILLUSTRATION
+    graphic:
+      title: WHAT IT WOULD MEAN
+      list:
+      - n: 1
+        text: More of Marvell
+        'on': more of
+      - n: 2
+        text: A long way from running it
+        'on': long way
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sum.'
 - paragraph: 36
@@ -5812,15 +6041,21 @@ scenes:
       arrives_on: had a
       place: top right
       at_about_s: 871.25
-    layout: photo
+    layout: chart
     rows:
     - c170
     credit: ILLUSTRATION
+    graphic:
+      title: THE QUARTER
+      list:
+      - n: 1
+        text: Record sales for Marvell
+        'on': Marvell had
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell results release (Form 8-K), 1 Dec 2026.'
 - paragraph: 36
@@ -5936,16 +6171,22 @@ scenes:
       arrives_on: Marvell's report
       place: top right
       at_about_s: 890.05
-    layout: photo
+    layout: chart
     rows:
     - c230
     - c231
     credit: ILLUSTRATION
+    graphic:
+      title: THE REPORT THAT DAY
+      list:
+      - n: 1
+        text: How few names do the buying
+        'on': Marvell's report
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p37_02.jpg
     from_words: In that same
@@ -6186,17 +6427,23 @@ scenes:
       arrives_on: 2 billion
       place: lower band, full width
       at_about_s: 930.49
-      number_style: O
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c02
     - c23
     credit: ILLUSTRATION
+    graphic:
+      title: THE PUZZLE
+      list:
+      - n: 1
+        text: Nvidia put $2bn into a competitor
+        'on': So why
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: document
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p39_02.jpg
     from_words: Huang's own
@@ -6325,16 +6572,25 @@ scenes:
       arrives_on: agreed to build
       place: top right
       at_about_s: 953.24
-    layout: photo
+    layout: chart
     rows:
     - c10
     - c16
     credit: ILLUSTRATION
+    graphic:
+      title: WHAT THE READING FITS
+      list:
+      - n: 1
+        text: What the two agreed to build
+        'on': It fits
+      - n: 2
+        text: What Huang said in Taipei
+        'on': Huang said
     shot:
       framing: wide
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p39_08.jpg
     from_words: That still
@@ -6346,13 +6602,19 @@ scenes:
       arrives_on: That still
       place: bottom left
       at_about_s: 957.42
-    layout: photo
+    layout: chart
     credit: ILLUSTRATION
+    graphic:
+      title: OUR READING
+      list:
+      - n: 1
+        text: Still not proof
+        'on': That still
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: joint release, 31 Mar 2026; Marvell''s keynote video, 2 Jun 2026; our reading.'
 - paragraph: 40
@@ -6421,15 +6683,21 @@ scenes:
       arrives_on: make money
       place: bottom left
       at_about_s: 974.07
-    layout: photo
+    layout: chart
     rows:
     - c276
     credit: ILLUSTRATION
+    graphic:
+      title: READING THREE
+      list:
+      - n: 1
+        text: Nvidia expects to make money on the stake
+        'on': The third
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p40_05.jpg
     from_words: Huang himself
@@ -6465,16 +6733,22 @@ scenes:
       arrives_on: read rules
       place: top right
       at_about_s: 980.55
-    layout: photo
+    layout: chart
     rows:
     - c276
     - c28
     credit: ILLUSTRATION
+    graphic:
+      title: THREE READINGS
+      list:
+      - n: 1
+        text: Nothing we read rules any out
+        'on': Nothing we
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: CNBC, 31 Mar 2026; our reading.'
 - paragraph: 41
@@ -6590,15 +6864,21 @@ scenes:
       arrives_on: what gave
       place: lower band, full width
       at_about_s: 1003.61
-    layout: photo
+    layout: chart
     rows:
     - c01
     credit: ILLUSTRATION
+    graphic:
+      title: OUR VIEW
+      list:
+      - n: 1
+        text: His bet gave Nvidia something to buy into
+        'on': So whichever
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p41_06.jpg
     from_words: and that to keep
@@ -6610,15 +6890,21 @@ scenes:
       arrives_on: one piece
       place: top right
       at_about_s: 1009.4
-    layout: photo
+    layout: chart
     rows:
     - c85
     credit: ILLUSTRATION
+    graphic:
+      title: TO KEEP IT GOING
+      list:
+      - n: 1
+        text: He has handed over pieces of Marvell
+        'on': and that
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view.'
 - paragraph: 41
@@ -6659,16 +6945,25 @@ scenes:
       arrives_on: buy in
       place: top right
       at_about_s: 1017.79
-    layout: photo
+    layout: chart
     rows:
     - c81
     - c63
     credit: ILLUSTRATION
+    graphic:
+      title: AMAZON AND GOOGLE
+      list:
+      - n: 1
+        text: Rights to buy in
+        'on': Amazon and
+      - n: 2
+        text: Mostly earned by ordering chips
+        'on': ordering
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p41_09.jpg
     from_words: And a competitor
@@ -6680,16 +6975,22 @@ scenes:
       arrives_on: And a
       place: bottom left
       at_about_s: 1020.4
-    layout: photo
+    layout: chart
     rows:
     - c01
     - c23
     credit: ILLUSTRATION
+    graphic:
+      title: AND NVIDIA
+      list:
+      - n: 1
+        text: A competitor got a stake
+        'on': And a
     shot:
       framing: wide
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell Forms 8-K, 20 Nov 2017, 29 Oct 2020, 2 Dec 2024, 31 Mar and 19 Aug 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 42
@@ -6798,16 +7099,25 @@ scenes:
       arrives_on: no date
       place: top right
       at_about_s: 1035.3
-      number_style: L
-    layout: photo
+      number_style: T
+    layout: chart
     rows:
     - c245
     credit: ILLUSTRATION
+    graphic:
+      title: NEXT RESULTS
+      list:
+      - n: 1
+        text: No date yet
+        'on': which had
+      - n: 2
+        text: As of 30 December 2026
+        'on': 30th
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p42_04.jpg
     from_words: They'll show
@@ -6819,15 +7129,21 @@ scenes:
       arrives_on: sales still
       place: top right
       at_about_s: 1039.48
-    layout: photo
+    layout: chart
     rows:
     - c232
     credit: ILLUSTRATION
+    graphic:
+      title: WHAT THEY WILL SHOW
+      list:
+      - n: 1
+        text: Do sales still run through few names?
+        'on': They'll show
     shot:
       framing: wide
       place: outside
       angle: ground
-      kind: photo
+      kind: chart
       tone: warm
   source_line: 'Facts: Marvell investor calendar, read 30 Dec 2026; Form 10-Q, 1 Dec 2026.'
 - paragraph: 43
@@ -6847,16 +7163,22 @@ scenes:
       arrives_on: stopped Marvell
       place: bottom left
       at_about_s: 1043.05
-    layout: photo
+    layout: chart
     rows:
     - c01
     - c60
     credit: ILLUSTRATION
+    graphic:
+      title: SINCE THE STAKE
+      list:
+      - n: 1
+        text: Marvell still works with others
+        'on': Nvidia's stake
     shot:
       framing: wide
       place: outside
       angle: aerial
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p43_02.jpg
     from_words: Four months

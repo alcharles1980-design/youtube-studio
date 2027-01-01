@@ -16,26 +16,27 @@ scenes:
     set: shop window of circuit boards
     s: a lit shop window at night displaying assorted circuit boards on stands, no signs
     rows: [c138]
-  - f: In December 2016
-    id: mv_p17_02
-    'on': says, he
-    t: 'December 2016, he says: 4 names on a slide'
-    k: date
-    at: TR
+  - f: "In December 2016"
+    id: "mv_p17_02"
+    'on': "says, he"
+    t: "December 2016, he says: 4 names on a slide"
+    k: "date"
+    at: "TR"
     sh: m i g p w
     set: "four closed folders on a table"
     s: "exactly four closed coloured folders laid in a straight evenly spaced row on a polished dark boardroom table, leather chairs behind, warm light."
-    rows: [c138]
-  - f: and Marvell went
-    id: mv_p17_04
-    'on': and Marvell
-    t: Marvell went on to buy 3, he says
-    k: figure
-    at: BL
+    rows: ["c138"]
+    g: {"title": "HIS SLIDE, DECEMBER 2016", "list": [{"n": 1, "text": "Four companies to consider", "on": "In December"}]}
+  - f: "and Marvell went"
+    id: "mv_p17_04"
+    'on': "and Marvell"
+    t: "Marvell went on to buy 3, he says"
+    k: "figure"
+    at: "BL"
     sh: w i g p c
-    set: three boxes on a table
-    s: three plain wrapped cartons side by side on a long table and a fourth outline of dust beside them
-    rows: [c138]
+    set: "three chips in three trays"
+    s: "three different square computer chips, each in its own small open black tray, in a row on a white laboratory bench, seen from above."
+    rows: ["c138"]
 - p: 18
   id: c3b
   headline: Buying Cavium
@@ -97,24 +98,26 @@ scenes:
   headline: Why he calls it a huge risk
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
-  - f: He's called it
-    'on': He's called
-    t: He has called it a huge risk
-    k: key phrase
-    at: TR
+  - f: "He's called it"
+    'on': "He's called"
+    t: "He has called it a huge risk"
+    k: "key phrase"
+    at: "TR"
     sh: w o a p w
     set: "empty tightrope above a street"
     s: "a single empty thick steel cable stretched tight high above a city street at dusk, running from the near foreground far into the distance to another rooftop, long drop below, car lights blurred."
-    rows: [c146]
-  - f: and says nobody
-    'on': nobody spends
-    t: Most of the company on one deal
-    k: key phrase
-    at: BL
+    rows: ["c146"]
+    g: {"title": "IN HIS WORDS", "list": [{"n": 1, "text": "A huge risk", "on": "He's called"}]}
+  - f: "and says nobody"
+    'on': "nobody spends"
+    t: "Most of the company on one deal"
+    k: "key phrase"
+    at: "BL"
     sh: c o g p c
-    set: all eggs one basket
-    s: a wicker basket holding all of many eggs on a narrow ledge, cool light
-    rows: [c146]
+    set: "all eggs one basket"
+    s: "a wicker basket holding all of many eggs on a narrow ledge, cool light"
+    rows: ["c146"]
+    g: {"title": "ONE DEAL", "list": [{"n": 1, "text": "Few spend so much of a company on one thing", "on": "and says"}]}
 - p: 19
   id: c3d
   headline: Reshaping the company
@@ -192,8 +195,8 @@ scenes:
     k: "key phrase"
     at: "TR"
     sh: m i g p w
-    set: "two silver cups on a shelf"
-    s: "two identical silver trophy cups side by side on a dark wooden shelf, warm spotlight, blank bases."
+    set: "two large processors on a blue mat"
+    s: "two large computer processor packages with shiny metal lids resting side by side on a blue anti static work mat, close up, no lettering."
     rows: ["c288"]
   - f: "\"both worked"
     id: "mv_p20_01"
@@ -274,6 +277,7 @@ scenes:
     set: "closed wallet on a desk"
     s: "a closed brown leather wallet with its strap fastened lying untouched on a dark green desk blotter, soft window light, close."
     rows: ["c246", "c161", "c162"]
+    g: {"title": "WHAT A WRITE-DOWN IS", "list": [{"n": 1, "text": "A charge on paper", "on": "That's a"}, {"n": 2, "text": "No cash goes out", "on": "no cash"}]}
 - p: 21
   id: c3i
   headline: Sales up, then a profit
@@ -292,13 +296,14 @@ scenes:
   - f: "yearly sales"
     id: "mv_p20_31"
     'on': "three and a half"
-    t: "About 3.5x his first year\u2019s sales (our sum)"
+    t: "About 3.5x his first year’s sales (our sum)"
     k: "sum"
     at: "TR"
     sh: w i g p w
     set: "small sapling beside a tall young tree"
     s: "a small sapling in a clay pot standing beside a much taller young tree in a larger clay pot, against a plain blue wall in bright sunlight, no lettering."
     rows: ["c139", "c140", "c141"]
+    g: {"title": "YEARLY SALES (OUR SUM)", "list": [{"n": 1, "text": "About 3.5 times his first year", "on": "yearly sales"}]}
   - f: "in his first year"
     'on': "in his first"
     t: "Partly bought: Cavium added $487.1m of sales by Feb 2019"
@@ -308,8 +313,8 @@ scenes:
     set: "puzzle pieces joining"
     s: "large wooden puzzle pieces being pushed together on a table by two hands, warm light"
     rows: ["c291"]
-    people: true
     id: "mv_p21_02"
+    g: {"title": "HOW SALES GREW", "list": [{"n": 1, "text": "Helped by companies he bought", "on": "in his"}]}
 - p: 21
   id: c3ib
   headline: A profit, with a one-off inside
@@ -360,6 +365,7 @@ scenes:
     s: "a tall slightly leaning stack of coins on a windowsill about to tip, cool light"
     rows: ["c163", "c164", "c165"]
     id: "mv_p21_06"
+    g: {"title": "OUR VIEW", "list": [{"n": 1, "text": "More sales", "on": "but hadn't"}, {"n": 2, "text": "No steady profit yet", "on": "steady"}]}
   - f: "So why would"
     'on': "Nvidia want"
     t: "So why would Nvidia want in?"
