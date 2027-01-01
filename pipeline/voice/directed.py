@@ -565,6 +565,7 @@ def master(items, sr, D, out, name):
 # Albert, 28 Dec 2026: "Much better i prefer 5 voice A raw take.mp3". The takes are joined whole, as the engine made them.
 # A scrap of voice or a breath standing apart at a take's head or tail is cut off before joining (scrap_check.py, 8 ms fade): Albert heard it as
 # speech cut off. LEFT OUT on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.
+# (1 Jan 2027: the film's sharper sound, "Voice 3 definitely", is laid on at the render, pipeline/render/engine/voice_sound.py; these files stay raw.)
 # The only other change to the sound: one constant gain for the whole narration (and a limiter that touches single peaks only).
 def room(takes, sr, sec):
     """`sec` seconds of the engine's own quiet (its quietest 0.1 s, forwards and backwards), never digital zeros."""
