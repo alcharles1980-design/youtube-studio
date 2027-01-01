@@ -1,19 +1,35 @@
 {
- "an_p00_01": {
-  "framing": "wide",
-  "place": "outside",
+ "an_p00_11": {
+  "framing": "close",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "shop street front"
+  "setting": "phone held in the living room"
  },
- "an_p00_02": {
-  "framing": "close",
+ "an_p00_12": {
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "coins on the counter"
+  "setting": "busy office of laptops"
+ },
+ "an_p00_13": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "laptop on a kitchen table"
+ },
+ "an_p00_14": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "rooftop cooling fans at sunset"
  },
  "dr_p00_quarter": {
   "framing": "medium",
@@ -23,93 +39,77 @@
   "tone": "warm",
   "setting": "drawn month pages"
  },
- "an_p00_04": {
+ "an_p00_15": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "till drawer"
- },
- "dr_p00_years": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "drawn ledger page"
- },
- "an_p00_05": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "bars over dark counter"
- },
- "an_p01_01": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "receipt roll at the till"
- },
- "an_p01_02": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "aerial",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "receipt across the shop floor"
- },
- "an_p01_04": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "open accelerator racks, close"
+  "setting": "empty wallet on a dark table"
  },
  "an_p02_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
+  "tone": "cool",
   "setting": "money into a brass letter slot"
  },
- "an_p02_02": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "three doors inside the shop"
- },
- "an_p03_01": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "two sealed envelopes"
- },
- "dr_p03_months": {
-  "framing": "wide",
+ "an_p02_11": {
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "drawn wall planner"
+  "setting": "customer on the sofa"
  },
- "dr_p03_till": {
+ "an_p02_12": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "drawn lamps over a counter"
+  "setting": "investor at a high window"
+ },
+ "an_p02_13": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "table after a dinner"
+ },
+ "an_p02_14": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "stock exchange floor"
+ },
+ "an_p02_16": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "plain brass bell on a blue wall"
+ },
+ "an_p02_17": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "closed walnut double door"
+ },
+ "an_p02_18": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "open bank vault door"
  },
  "an_p03_04": {
   "framing": "medium",
@@ -119,13 +119,45 @@
   "tone": "warm",
   "setting": "portrait in the data centre aisle"
  },
- "an_p03_02": {
+ "an_p03_11": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "fountain pen on a certificate"
+ },
+ "an_p03_12": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "full velvet money bag on a desk"
+ },
+ "an_p04_11": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "data centre campus being built"
+ },
+ "an_p04_12": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "server hall aisle"
+  "setting": "fibre cables in blue"
+ },
+ "an_p01_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "open accelerator racks, close"
  },
  "an_p04_01": {
   "framing": "wide",
@@ -135,13 +167,13 @@
   "tone": "warm",
   "setting": "night podcast studio"
  },
- "an_p04_02": {
+ "an_p04_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "headphones by the recording lamp"
+  "tone": "cool",
+  "setting": "open server tray"
  },
  "an_p04_03": {
   "framing": "wide",
@@ -150,14 +182,6 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "immense data hall from a gantry"
- },
- "an_p04_04": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "open server tray"
  },
  "an_p04_05": {
   "framing": "medium",
@@ -182,22 +206,6 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "empty chair by the night window"
- },
- "an_p05_01": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "half-filled hardware shelves"
- },
- "an_p05_03": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "loading yard with trucks"
  },
  "an_p06_01": {
   "framing": "medium",

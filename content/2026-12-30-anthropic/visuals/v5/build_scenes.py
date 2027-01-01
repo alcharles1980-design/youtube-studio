@@ -162,7 +162,7 @@ def need(sh):
         said = [w for w in (word_at(sh, x.get('on')) for x in ps) if w is not None]
         late = max(said) - sh['t'] - EARLY + GROW[kind] if said else 0
         # wait for the words only as far as the plan leaves room before the next picture: pushing it would take it off its own words
-        sh['base'] = max(MIN, lead(sh) + build + hold(kind, key) + 0.03)
+        sh['base'] = max(least(pic), lead(sh) + build + hold(kind, key) + 0.03)      # a list with no figure holds like any wordless-of-numbers picture
         return max(sh['base'], min(late + hold(kind, key) + 0.03, sh['room'] + WAIT))
     i_ = shots.index(sh)
     if same_quote(i_, i_ + 1) or same_quote(i_ - 1, i_): return max(least(pic), MIN_S.get(f"{sh['sc']['scene']}.{sh['pi']}", 0))      # one card over both pictures: neither waits for the last word (the next picture still does)
@@ -504,7 +504,7 @@ for j, i in enumerate(use):
     if el['k'] == 'panel': hold_panel(el)
     if same_quote(i - 1, i) and el['k'] == 'say':      # the same card as the picture before: it stays, no second one
         SAY['t1'] = round(end - 0.02, 3)
-    elif not (isfull and not takeaway(sc['headline'], pic)):
+    elif not (key in GRAPH.get('no_tag', []) or isfull and not takeaway(sc['headline'], pic)):      # no_tag: the words are written on a screen inside the picture (graphics.yaml screens)
         add.append(el)
         if el['k'] == 'say': SAY = el
     if isfull:

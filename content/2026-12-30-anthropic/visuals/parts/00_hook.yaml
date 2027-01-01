@@ -1,47 +1,459 @@
+# Hook, draft 15 (1 Jan 2027): first picture is Claude on a phone; no shop anywhere in the opening (Albert, 1 Jan 2027).
 chapter: Hook
-paragraphs: [0, 5]
+paragraphs:
+- 0
+- 5
 scenes:
-- {p: 0, id: h00, headline: "Anthropic: $17bn in one quarter", src: "Facts: Anthropic final prospectus (424B4), 18 Nov 2026.", pics: [
-  {id: an_p00_01, f: "Anthropic, the company", on: "Anthropic", t: "Anthropic, the maker of Claude", k: name, at: BL, sh: "w o g p w", set: "shop street front", s: "a small corner shop with a deep bottle green painted front, warm lit window and brass door handle on a clean city street at dusk, seen from across the road"},
-  {id: an_p00_02, f: "sold 17 billion", on: "17 billion", t: "$17 billion of sales", k: figure, at: TR, rows: [c48], sh: "c i g c w", set: "coins on the counter", s: "a tall heap of many tall stacks of gold coins seen exactly from the side at counter height so only their ridged edges show, on a deep bottle green wooden counter, plain green wall behind, warm side light", g: {design: number, id: c48, label: "of sales in three months", places: 0}},
-  {id: dr_p00_quarter, f: "in the three months", on: "three months", t: "July to September 2026", k: date, at: BL, rows: [c48], sh: "m i g c w", set: "drawn month pages", s: "three drawn calendar pages side by side, one for each month of the quarter, plain day squares",
-  g: {title: "THREE MONTHS OF 2026", points: [{when: "July", what: "", claim: c48, "on": "in"}, {when: "August", what: "", claim: c48, "on": "in"}, {when: "September", what: "", claim: c48, "on": "in"}]}},
-  {id: an_p00_04, f: "That's sales, not", on: "not profit", t: "Sales, not profit", k: key phrase, at: TR, sh: "c i a p w", set: "till drawer", s: "an open brass till drawer full of completely smooth plain polished gold discs seen straight from above, deep deep bottle green counter around it"}]}
-- {p: 0, id: h00b, headline: "One quarter beat three years", src: "Facts: Anthropic final prospectus (424B4), 18 Nov 2026.", pics: [
-  {id: dr_p00_years, f: "and it's more than", on: "more than", t: "Against 2023 to 2025", k: key phrase, at: BL, rows: [c43, c44, c45], sh: "m i g c c", set: "drawn ledger page", s: "a drawn ruled ledger page in deep blue, soft light",
-  g: {title: "SALES BY YEAR", list: [{n: "2023", "on": "more than", text: "$41m", claim: c43}, {n: "2024", "on": "more than", text: "$386m", claim: c44}, {n: "2025", "on": "more than", text: "$4.6bn", claim: c45}]}},
-  {id: an_p00_05, f: "in 2023,", on: "2023, 2024 and 2025", t: "More than 2023, 2024 and 2025 together", k: sum, at: LB, rows: [c43, c44, c45, c48], sh: "w i g c c", set: "bars over dark counter", s: "a long empty dark deep bottle green shop counter against a plain deep blue wall, soft evening light",
-  g: {title: "SALES", bars: [{label: "2023 + 2024 + 2025", value: 5012000000, shown: "$41m + $386m + $4.6bn", claim: c45, "on": "2023", colour: cyan}, {label: "Jul to Sep 2026", value: 16956000000, shown: "$17bn", claim: c48, "on": "more than", colour: yellow}]}}]}
-- {p: 1, id: h01, headline: "Now, the spending", src: "Facts: Anthropic final prospectus (424B4), 18 Nov 2026.", pics: [
-  {id: an_p01_01, f: "It has also promised", on: "promised to spend", t: "Promised spending", k: key phrase, at: TR, sh: "c i g p w", set: "receipt roll at the till", s: "very close view of an old brass till with a short curl of flat thin white paper slip coming up out of a narrow slot in its top, completely blank, on a deep bottle green counter, warm lamp"},
-  {id: an_p01_02, f: "about 900 billion", on: "900 billion", t: "About $900bn", k: figure, at: TR, rows: [c81], sh: "w i a c w", set: "receipt across the shop floor", s: "a very long narrow strip of thin cream till receipt tape, completely blank, running off a deep bottle deep bottle green shop counter with brass fittings, looping across a warm terracotta tiled floor and out of the open shop door, seen from high up, rich warm lamp light", g: {title: "", terms: [{big: "About $900bn", small: "promised spending", claim: c81, "on": "900 billion", colour: yellow}]}},
-  {id: an_p01_04, f: "on the computers", on: "computers", t: "Nearly all for computers", k: label, at: R, rows: [c81], sh: "w i g p w", set: "open accelerator racks, close", s: "very close view along the front of open computer server racks packed with stacked units with metal cooling fins and bright green and white status lights, neat bundles of orange cables, deep blue light, filling the whole frame"}]}
-- {p: 2, id: h02, headline: "Who ends up with the money?", pics: [
-  {id: an_p02_04, f: "So when money goes", on: "into Anthropic", t: "Money goes in", k: key phrase, at: TL, sh: "c i g p w", set: "money into a brass letter slot", s: "extreme close view at exactly slot height of a thick stack of old green paper money going into a horizontal brass slot, seen perfectly edge on so that only hundreds of thin layered paper edges in soft green and cream are visible, the top note plain with fine ornamental rosettes and no lettering, deep bottle green painted door, warm golden light"},
-  {id: an_p02_02, f: "who ends up", on: "who ends up", t: "Follow the money", k: key phrase, at: TR, sh: "w i g p c", set: "three doors inside the shop", s: "inside a small corner shop at night, walls and doors painted deep bottle green with brass handles, warm wooden floorboards, three separate doors side by side each with a line of golden light under it: a glazed front door, a narrow plain side door and a wide heavy back door with iron hinges"}]}
-- {p: 3, id: h03, headline: "Two awkward facts", pics: [
-  {id: an_p03_01, f: "Following the money", on: "awkward facts", t: "The computer bill and the share sales", k: key phrase, at: TR, sh: "c i a p c", set: "two sealed envelopes", s: "two plain sealed cream envelopes side by side on a dark slate table under one hard lamp, seen from above"}]}
-- {p: 3, id: h03b, headline: "Where the computer bill went", src: "Facts: Anthropic final prospectus (424B4), 18 Nov 2026; our sum.", pics: [
-  {id: dr_p03_months, f: "In the first nine", on: "nine months of 2026", t: "January to September 2026", k: date, at: BL, rows: [c71], sh: "w i g c w", set: "drawn wall planner", s: "a drawn wall planner of twelve month cards, the first nine filled in warm colour",
-  g: {title: "NINE MONTHS OF 2026", points: [{when: "January", what: "", claim: c71, "on": "first"}, {when: "September", what: "", claim: c71, "on": "nine", state: "on"}]}},
-  {id: dr_p03_till, f: "most of its computer", on: "did not go", t: "Most did not serve paying customers", k: sum, at: LB, rows: [c255, c256], sh: "m i g c c", set: "drawn lamps over a counter", s: "drawn out of focus lamps over a shop counter",
-  g: {title: "OUR SUM", rings: [{share: 0.256, shown: "26%", label: "at most, to serve paying customers (grey: the rest)", claim: c255, "on": "most", colour: yellow}]}}]}
-- {p: 3, id: h03c, headline: "Its chief sold shares", src: "Facts: Anthropic final prospectus (424B4), 18 Nov 2026.", pics: [
-  {id: an_p03_04, f: "And its chief executive,", on: "Dario Amodei", t: "Dario Amodei, chief executive", k: name, at: L, sh: "m i g i w", set: "portrait in the data centre aisle", portrait: true, s: "Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket over an open collared white shirt, three quarter view turned to the left, eyes looking to the left, alert serious look, head and shoulders, placed right of centre, plain open space on the left, behind him a data centre aisle with tall black server racks and small blue status lights, painted in the same loose brushstrokes"},
- {id: an_p03_02, f: "has sold shares", on: "sold shares", t: "Sold shares of his own three times", k: figure, at: LB, rows: [c227, c265, c112], sh: "c i g p c", set: "server hall aisle", s: "a long aisle between tall black computer cabinets with blue and green lights, cold light, wide view",
-  g: {title: "", points: [{when: "June 2025", what: "", claim: c227, "on": "sold shares"}, {when: "April 2026", what: "", claim: c265, "on": "of his own"}, {when: "November 2026", what: "", claim: c112, "on": "three times", state: "on"}]}}]}
-- {p: 4, id: h04, headline: "The computers could sink him", src: "Facts: Dwarkesh Podcast transcript, 13 Feb 2026.", pics: [
-  {id: an_p04_01, f: "The computers could sink", on: "could sink him", t: "The danger: buying too many", k: key phrase, at: BL, rows: [c28], sh: "w i g p w", set: "night podcast studio", s: "a small podcast studio at night, two empty chairs facing each other across a wooden table, two microphones each on a short round desk stand in the middle of the table, nothing above them, one warm table lamp, city lights outside the window"},
-  {id: an_p04_02, f: "Amodei told the", on: "Dwarkesh Podcast", t: "Dwarkesh Podcast, February 2026", k: date, at: BL, rows: [c28], sh: "c i g p w", set: "headphones by the recording lamp", s: "very close view of one pair of black studio headphones resting on a dark wooden table beside a small glowing red recording lamp, warm evening light, soft background of orange acoustic panels"}]}
-- {p: 4, id: h04b, headline: "A supposed trillion-dollar order", src: "Facts: Dwarkesh Podcast transcript, 13 Feb 2026.", pics: [
-  {id: an_p04_03, f: "Suppose he ordered", on: "Suppose he ordered", t: "A trillion dollars a year of computers", k: figure, at: TR, rows: [c28], sh: "w o a p c", set: "immense data hall from a gantry", s: "wide high view from a gantry over an immense data centre hall, dozens of long rows of server racks with small blue and violet lights running away to the far distance, white cable trays overhead, shiny floor"},
-  {id: an_p04_04, f: "meaning the computers", on: "compute", t: "Compute: the computers that run AI", k: key phrase, at: BL, rows: [c28], sh: "c i g p c", set: "open server tray", s: "very close view of an open computer server tray pulled out of a rack, four large processor lids of perfectly blank smooth silver metal in a row with copper heat pipes and gold contacts, blue light"},
-  {id: an_p04_05, f: "and sales came to", on: "800 billion", t: "Supposed: sales of only $800 billion", k: sum, at: LB, rows: [c28], sh: "m i g c c", set: "balance scales", s: "an old brass balance scale, one pan hanging much lower than the other, against a plain dark blue wall",
-  g: {title: "A SUPPOSED CASE", bars: [{label: "Computers bought a year", value: 1000, shown: "A trillion dollars", claim: c28, "on": "trillion", colour: orange}, {label: "Sales", value: 800, shown: "$800bn", claim: c28, "on": "and sales", colour: cyan}]}}]}
-- {p: 4, id: h04c, headline: "Dario Amodei's warning", src: "Facts: Dwarkesh Podcast transcript, 13 Feb 2026.", pics: [
-  {id: an_p04_06, f: "There's no force on", on: "no force on earth", t: "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute\"", k: quote, at: R, rows: [c28], q: {who: Dario Amodei, when: "13 February 2026", where: "Dwarkesh Podcast", note: "Supposed case. Hedge: protection if a bet goes wrong"}, sh: "w i g p c", set: "night podcast studio, from the door", s: "a dim podcast studio at night, one empty chair and one microphone on a boom arm on the left lit by a single cool lamp, the whole right half a wall of soft deep blue acoustic foam in gentle shadow"},
-  {id: an_p04_07, f: "that could stop me", on: "going bankrupt", t: "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute\"", k: quote, at: R, rows: [c28], q: {who: Dario Amodei, when: "13 February 2026", where: "Dwarkesh Podcast", note: "Supposed case. Hedge: protection if a bet goes wrong"}, sh: "c i g p c", set: "empty chair by the night window", s: "an empty leather chair with headphones left on its arm beside a rain-wet night window, city lights blurred"}]}
-- {p: 5, id: h05, headline: "Why he wouldn't buy that much", src: "Facts: Dwarkesh Podcast transcript, 13 Feb 2026.", pics: [
-  {id: an_p05_01, f: "That was why he", on: "wouldn't buy", t: "The risk of going bankrupt", k: key phrase, at: TR, rows: [c28], sh: "m i g p c", set: "half-filled hardware shelves", s: "a tall steel rack in a plain store room only half filled with new grey computer units, the other shelves empty"}]}
-- {p: 5, id: h05b, headline: "But still buying", src: "Facts: Dwarkesh Podcast transcript, 13 Feb 2026.", pics: [
-  {id: an_p05_03, f: "he said", on: "buying", t: "\"We're buying a lot. We're buying a hell of a lot.\"", k: quote, at: R, rows: [c30], q: {who: Dario Amodei, when: "13 February 2026", where: "Dwarkesh Podcast"}, sh: "w o g p w", set: "loading yard with trucks", s: "a busy loading yard in morning sun seen from high up, plain white trailers backed up with tall wrapped crates being lowered on lifts, the right half open sky"}]}
+- p: 0
+  id: h00
+  headline: What it sells
+  src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
+  pics:
+  - id: an_p00_11
+    f: Anthropic sold
+    'on': Anthropic
+    t: CLAUDE, made by Anthropic
+    k: name
+    at: BL
+    sh: c i g p w
+    set: phone held in the living room
+    s: a hand holding a large modern smartphone upright, close to the camera and exactly facing it in the middle of the frame, the whole phone screen completely blank flat dark navy glass with no reflections, a thumb on the side of the phone, a soft blurred
+      warm living room with a lamp behind
+    people: true
+  - id: an_p00_12
+    f: 17 billion dollars
+    'on': 17 billion
+    t: $17 billion of sales
+    k: figure
+    at: TR
+    sh: w i g c w
+    set: busy office of laptops
+    s: a wide bright modern open-plan office where many people work at open laptops, seen from behind, big windows with morning sun, warm wooden desks
+    people: true
+    rows:
+    - c48
+    g:
+      design: number
+      id: c48
+      label: of sales, July to September 2026
+      places: 0
+  - id: an_p00_13
+    f: in subscriptions
+    'on': subscriptions
+    t: Subscriptions and usage fees
+    k: key phrase
+    at: TR
+    sh: m i g c w
+    set: laptop on a kitchen table
+    s: an open laptop with a completely blank dark screen on a wooden kitchen table beside a white cup of coffee and a green plant, morning light through a window
+    rows:
+    - c49
+    - c50
+    g:
+      title: HOW CUSTOMERS PAID
+      list:
+      - n: ''
+        'on': subscriptions
+        text: Subscriptions
+        claim: c50
+      - n: ''
+        'on': usage fees
+        text: Usage fees
+        claim: c49
+- p: 0
+  id: h00b
+  headline: Sales, not profit
+  src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
+  pics:
+  - id: an_p00_14
+    f: But running the business
+    'on': running the business
+    t: Running the business, day to day
+    k: key phrase
+    at: BL
+    sh: w o a c w
+    set: rooftop cooling fans at sunset
+    s: long rows of large industrial cooling fans on the flat roof of a data centre at a golden sunset, seen from above at an angle
+  - id: dr_p00_quarter
+    f: cost about
+    'on': cost about
+    t: Costs a bit above sales
+    k: sum
+    at: LB
+    sh: m i g c w
+    set: drawn month pages
+    s: three drawn calendar pages side by side, one for each month of the quarter, plain day squares
+    rows:
+    - c48
+    - c351
+    small: Costs as booked, not all cash
+    g:
+      design: compare
+      title: JULY TO SEPTEMBER 2026
+      bars:
+      - id: c48
+        label: Sales
+        places: 0
+        'on': cost about
+      - id: c351
+        label: Cost of running it
+        places: 1
+        about: true
+        'on': 17.5 billion
+  - id: an_p00_15
+    f: so it still made
+    'on': a loss
+    t: 'Day-to-day loss: $567 million'
+    k: figure
+    at: TR
+    sh: c i a p w
+    set: empty wallet on a dark table
+    s: an open brown leather wallet, completely empty, lying flat on a dark wooden table under one warm lamp, seen from above
+    rows:
+    - c66
+    small: Before the re-valuing of notes
+- p: 1
+  id: h01
+  headline: Who ends up with the money?
+  pics:
+  - id: an_p02_04
+    f: So when money goes
+    t: Money goes into Anthropic
+    k: key phrase
+    at: TL
+    sh: c i g p c
+    set: money into a brass letter slot
+    s: extreme close view at exactly slot height of a thick stack of old green paper money going into a horizontal brass slot, seen perfectly edge on so that only hundreds of thin layered paper edges in soft green and cream are visible, the top note plain
+      with fine ornamental rosettes and no lettering, deep bottle green painted door, warm golden light
+    'on': into Anthropic
+- p: 1
+  id: h02
+  headline: By the end, you'll know
+  pics:
+  - id: an_p02_11
+    f: By the end, you'll
+    'on': customer's dollar
+    t: A customer's dollar
+    k: key phrase
+    at: LB
+    sh: m i g c w
+    set: customer on the sofa
+    s: a person in a plain sweater seen from behind sitting on a sofa using a laptop with a blank glowing screen in a cosy living room in the evening
+    people: true
+    g:
+      list:
+      - n: ''
+        'on': customer's dollar
+        text: A customer's dollar
+  - id: an_p02_12
+    f: where an investor's
+    'on': investor's
+    t: An investor's dollar
+    k: key phrase
+    at: LB
+    sh: m i g c c
+    set: investor at a high window
+    s: a person in a dark suit seen from behind standing at a floor to ceiling window of a high office, looking out over a city of towers at blue dusk
+    people: true
+    g:
+      list:
+      - n: ''
+        'on': where an investor's
+        text: A customer's dollar
+      - n: ''
+        'on': investor's
+        text: An investor's dollar
+  - id: an_p02_13
+    f: and who could
+    'on': with the bill
+    t: Who could be left with the bill
+    k: key phrase
+    at: LB
+    sh: w i a c w
+    set: table after a dinner
+    s: a long empty wooden dining table after a dinner, a few used white plates and glasses, one folded blank white paper lying alone at the near end under a hanging lamp
+    g:
+      list:
+      - n: ''
+        'on': and who
+        text: A customer's dollar
+      - n: ''
+        'on': and who
+        text: An investor's dollar
+      - n: ''
+        'on': with the bill
+        text: Who could be left with the bill
+- p: 2
+  id: h03
+  headline: The listing
+  src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
+  pics:
+  - id: an_p02_14
+    f: Investors put in
+    'on': more than customers
+    t: Investors put in even more
+    k: key phrase
+    at: TL
+    sh: w i a p c
+    set: stock exchange floor
+    s: a wide view from a balcony of a stock exchange trading floor on a busy morning, many traders seen from above and behind, banks of screens showing only plain glowing coloured blocks, no writing
+    people: true
+  - id: an_p02_16
+    f: sold about 1.1
+    'on': 1.1 billion
+    t: About 1.1 billion shares x $83
+    k: figure
+    at: TR
+    sh: c i g p w
+    set: plain brass bell on a blue wall
+    s: very close view of a large polished completely smooth plain brass hand bell with a wooden handle standing on a dark wooden ledge, plain deep blue wall behind, warm side light, no engraving
+    rows:
+    - c110
+    - c107
+    small: 'November 2026. $83: the listing price'
+- p: 2
+  id: h03b
+  headline: What was raised
+  src: 'Facts: 424B4 and 8-K, Nov 2026.'
+  pics:
+  - id: an_p02_17
+    f: private sale
+    'on': private sale
+    t: Private sale $26bn; founders' shares about $2bn
+    k: sum
+    at: LB
+    sh: m i g p w
+    set: closed walnut double door
+    s: a closed tall double door of dark walnut wood with brass handles, a line of warm light under it, a quiet panelled corridor with soft neutral lamp light
+    rows:
+    - c115
+    - c182
+  - id: an_p02_18
+    f: that raised almost
+    'on': 120 billion
+    t: Founders' shares included
+    k: sum
+    at: LB
+    sh: w i g c c
+    set: open bank vault door
+    s: a huge round steel bank vault door standing open, cool light from inside, polished stone floor
+    rows:
+    - c109
+    - c48
+    g:
+      design: compare
+      title: ''
+      bars:
+      - id: c109
+        label: Raised
+        places: 1
+        about: true
+        'on': that raised
+      - id: c48
+        label: Sales, one quarter
+        places: 0
+        'on': that raised
+- p: 3
+  id: h04
+  headline: Its chief sold shares
+  src: 'Facts: Anthropic 424B4, 18 Nov 2026. $280m: our sum.'
+  pics:
+  - id: an_p03_04
+    f: Its chief executive,
+    t: Dario Amodei, chief executive
+    k: name
+    at: L
+    sh: m i g i w
+    set: portrait in the data centre aisle
+    portrait: true
+    s: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead with the hairline a little back at the temples, loose
+      dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket over an open collared white shirt, three quarter view turned to the left, eyes looking to the left,
+      alert serious look, head and shoulders, placed right of centre, plain open space on the left, behind him a data centre aisle with tall black server racks and small blue status lights, painted in the same loose brushstrokes
+    'on': Dario Amodei
+  - id: an_p03_11
+    f: about 3.4
+    'on': 3.4 million
+    t: Sold 3,378,378 of his own shares
+    k: figure
+    at: LB
+    sh: c i a p w
+    set: fountain pen on a certificate
+    s: very close view from above of a black and gold fountain pen lying across a blank cream paper with an ornate green engraved border and no writing at all, on a dark wooden desk
+    rows:
+    - c112
+  - id: an_p03_12
+    f: for 280 million
+    'on': 280 million
+    t: About $280m, before fee and tax
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: full velvet money bag on a desk
+    s: a plump full dark green velvet drawstring bag tied with a gold cord sitting on a dark walnut desk, one warm lamp, plain dark wall behind
+    rows:
+    - c184
+- p: 4
+  id: h05
+  headline: Promised, years ahead
+  src: 'Facts: 424B4 and 8-K, Nov 2026.'
+  pics:
+  - id: an_p04_11
+    f: But Anthropic has
+    'on': promised
+    t: A promise to spend far more
+    k: key phrase
+    at: BL
+    sh: w o a p w
+    set: data centre campus being built
+    s: aerial drone view of a vast data centre campus under construction at golden dusk, long flat white halls, tall cranes, dirt roads, hills behind
+  - id: an_p04_12
+    f: about 900 billion
+    'on': 900 billion
+    t: Committed spend, over many years
+    k: sum
+    at: LB
+    sh: c i g c c
+    set: fibre cables in blue
+    s: very close view of thick neat bundles of blue and yellow fibre cables running into dark hardware
+    rows:
+    - c48
+    - c109
+    - c81
+    g:
+      title: ''
+      bars:
+      - label: Sales, one quarter
+        value: 16956000000
+        shown: $17bn
+        claim: c48
+        'on': about
+        colour: cyan
+      - label: Raised
+        value: 119500000000
+        shown: $119.5bn
+        claim: c109
+        'on': about
+        colour: orange
+      - label: Promised
+        value: 900900000000
+        shown: About $900bn
+        claim: c81
+        'on': 900 billion
+        colour: yellow
+  - id: an_p01_04
+    f: nearly all on
+    t: Nearly all for computers
+    k: label
+    at: R
+    rows:
+    - c81
+    sh: c i g p w
+    set: open accelerator racks, close
+    s: very close view along the front of open computer server racks packed with stacked units with metal cooling fins and bright green and white status lights, neat bundles of orange cables, deep blue light, filling the whole frame
+    'on': computers
+- p: 5
+  id: h06
+  headline: Why he wouldn't buy that much
+  src: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
+  pics:
+  - id: an_p04_01
+    f: Back in February
+    t: 'Dwarkesh Podcast, February 2026'
+    k: key phrase
+    at: BL
+    rows:
+    - c28
+    sh: w i g p w
+    set: night podcast studio
+    s: a small podcast studio at night, two empty chairs facing each other across a wooden table, two microphones each on a short round desk stand in the middle of the table, nothing above them, one warm table lamp, city lights outside the window
+    'on': February
+  - id: an_p04_04
+    f: why he wouldn't
+    t: 'Compute: the computers that run AI'
+    k: key phrase
+    at: BL
+    rows:
+    - c28
+    sh: c i g p c
+    set: open server tray
+    s: very close view of an open computer server tray pulled out of a rack, four large processor lids of perfectly blank smooth silver metal in a row with copper heat pipes and gold contacts, blue light
+    'on': order
+  - id: an_p04_03
+    f: a trillion dollars
+    t: 'Supposed: a trillion dollars of computers a year'
+    k: figure
+    at: TR
+    rows:
+    - c28
+    sh: w o a p c
+    set: immense data hall from a gantry
+    s: wide high view from a gantry over an immense data centre hall, dozens of long rows of server racks with small blue and violet lights running away to the far distance, white cable trays overhead, shiny floor
+    'on': a trillion
+- p: 5
+  id: h06b
+  headline: A supposed case
+  src: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
+  pics:
+  - id: an_p04_05
+    f: If sales came
+    t: 'Supposed: sales of only $800 billion'
+    k: sum
+    at: LB
+    rows:
+    - c28
+    sh: m i g c c
+    set: balance scales
+    s: an old brass balance scale, one pan hanging much lower than the other, against a plain dark blue wall
+    'on': 800 billion
+    g:
+      title: SUPPOSED CASE, A YEAR
+      bars:
+      - label: Computers bought
+        value: 1000
+        shown: A trillion
+        claim: c28
+        'on': If sales
+        colour: orange
+      - label: Sales
+        value: 800
+        shown: $800bn
+        claim: c28
+        'on': 800 billion
+        colour: cyan
+- p: 5
+  id: h06c
+  headline: Dario Amodei's warning
+  src: 'Facts: Dwarkesh Podcast transcript, 13 Feb 2026.'
+  pics:
+  - id: an_p04_06
+    f: there's no force
+    t: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
+    k: quote
+    at: R
+    rows:
+    - c28
+    q:
+      who: Dario Amodei
+      when: 13 February 2026
+      where: Dwarkesh Podcast
+      note: 'SUPPOSED CASE. Hedge: protection if a bet goes wrong'
+    sh: w i g p c
+    set: night podcast studio, from the door
+    s: a dim podcast studio at night, one empty chair and one microphone on a boom arm on the left lit by a single cool lamp, the whole right half a wall of soft deep blue acoustic foam in gentle shadow
+    'on': no force on earth
+  - id: an_p04_07
+    f: from going bankrupt
+    t: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
+    k: quote
+    at: R
+    rows:
+    - c28
+    q:
+      who: Dario Amodei
+      when: 13 February 2026
+      where: Dwarkesh Podcast
+      note: 'SUPPOSED CASE. Hedge: protection if a bet goes wrong'
+    sh: c i g p c
+    set: empty chair by the night window
+    s: an empty leather chair with headphones left on its arm beside a rain-wet night window, city lights blurred
+    'on': going bankrupt

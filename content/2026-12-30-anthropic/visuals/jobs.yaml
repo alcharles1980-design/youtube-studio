@@ -119,11 +119,34 @@ jobs:
   hardware: a100-large
   est_usd: 0.11
   actual_usd: 0.1033
-  note: 10 pictures, job 6b37121b96fdc27e8a656c98, COMPLETED; art-anth-v9 candidates for the money-in picture (slot_a..r; slot_l used as an_p02_04, repaired by retouch.py)
+  note: 10 pictures, job 6b37121b96fdc27e8a656c98, COMPLETED; art-anth-v9 candidates
+    for the money-in picture (slot_a..r; slot_l used as an_p02_04, repaired by retouch.py)
 - id: anthropic-image-20270101T024334-bb89f8
   kind: image
   model: Z-Image-Turbo
   hardware: a100-large
   est_usd: 0.1
   actual_usd: 0.0979
-  note: 8 pictures, job 6b3712d896fdc27e8a656d4b, COMPLETED; art-anth-v9 candidates for the money-in picture (slot_a..r; slot_l used as an_p02_04, repaired by retouch.py)
+  note: 8 pictures, job 6b3712d896fdc27e8a656d4b, COMPLETED; art-anth-v9 candidates
+    for the money-in picture (slot_a..r; slot_l used as an_p02_04, repaired by retouch.py)
+- id: anthropic-image-20270101T103725-f26712
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.17
+  actual_usd: 0.1738
+  note: 23 pictures, job 6b3781e796fdc27e8a65d90d, COMPLETED
+- id: anthropic-image-20270101T104301-542d42
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.08
+  actual_usd: 0.0625
+  note: 2 pictures, job 6b37833796fdc27e8a65dbb4, COMPLETED
+- id: anthropic-image-20270101T104808-22ef8f
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.08
+  actual_usd: 0.055
+  note: 1 pictures, job 6b37846996fdc27e8a65dd90, COMPLETED
