@@ -5,3 +5,5 @@
 4. **For the next stage:** the hook page has no card for the new sentence (handoff 40) and every cue after 0:17 moves: add it, then `visuals/hook_page.py` and `holds.py`.
 5. **Definition of done met:** hook voice yes, but for the ear.
 6. **Suggestion:** none
+
+Later, 1 Jan 2027 (hook voice v5, replaces the timings above): 37.8 s; pauses before "So why" and "By the end" set to 0.35 s by `voice/hook_assemble.py` (PAUSES), same takes; join_check joined-like. `voice/v5/final/` in media.json.
