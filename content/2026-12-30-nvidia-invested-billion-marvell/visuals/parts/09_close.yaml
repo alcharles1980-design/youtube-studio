@@ -102,11 +102,13 @@ scenes:
     t: '"We work with everybody"'
     k: quote
     at: R
-    sh: w o a p w
-    set: mountain pass road
-    s: a road through a high Alpine pass seen from above on a clear morning, the right half sky
+    sh: c i g i w
+    set: painted portrait cz2c
+    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, seen slightly from below with arms folded on the left third, indigo and coral painted background
     rows: [c286]
     q: {who: Matt Murphy, when: 2 June 2026, where: Taipei}
+    portrait: true
+    people: true
   - f: Do you think
     'on': still be
     t: Can Marvell stay the Switzerland of its industry?

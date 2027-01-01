@@ -11,10 +11,12 @@ scenes:
     t: Sehat Sutardja, born in Indonesia
     k: name
     at: BL
-    sh: w o a p c
-    set: Jakarta rooftops morning
-    s: red tiled rooftops of a 1970s Indonesian neighbourhood in hazy morning light seen from above, palm trees
+    sh: c i g i c
+    set: painted portrait c1a
+    s: Sehat Sutardja, co-founder of Marvell, a man in his forties, glasses, business shirt, head and shoulders, relaxed front view, warm ochre and terracotta painted background
     rows: [c90]
+    portrait: true
+    people: true
   - f: and by 13
     'on': '13'
     t: A certified radio repairer by 13
@@ -68,10 +70,12 @@ scenes:
     t: Dai phoned directory information
     k: label
     at: TR
-    sh: c i g p c
-    set: beige desk telephone
-    s: a 1990s beige wall telephone with its coiled cord and handset off the hook, cool kitchen light
+    sh: c i g i c
+    set: painted portrait c1c
+    s: Weili Dai, co-founder of Marvell, a woman in her thirties, 1990s business jacket, head and shoulders, three quarter view, rose and plum painted background
     rows: [c98]
+    portrait: true
+    people: true
   - f: and got the
     'on': disk drive maker
     t: Every disk drive maker she could name

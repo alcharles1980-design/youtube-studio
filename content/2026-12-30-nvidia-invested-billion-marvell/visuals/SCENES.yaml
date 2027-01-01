@@ -208,9 +208,9 @@ scenes:
     text:
       type: label
       words: 'The announcement: no reason for the cash'
-      arrives_on: gave no
+      arrives_on: The announcement
       place: top right
-      at_about_s: 30.39
+      at_about_s: 29.25
     layout: photo
     rows:
     - c11
@@ -240,12 +240,14 @@ scenes:
       place: bottom left
       at_about_s: 32.21
     layout: photo
-    credit: ILLUSTRATION
+    rows:
+    - c273
+    credit: PAINTED PORTRAIT
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/mv_p02_05.jpg
     from_words: was asked
@@ -325,12 +327,12 @@ scenes:
     layout: photo
     rows:
     - c286
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/mv_p03_02.jpg
     from_words: On 2 June
@@ -701,12 +703,12 @@ scenes:
     layout: photo
     rows:
     - c90
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: wide
-      place: outside
-      angle: aerial
-      kind: photo
+      framing: close
+      place: inside
+      angle: ground
+      kind: illustration
       tone: cool
   - file: visuals/backgrounds/mv_p07_02.jpg
     from_words: and by 13
@@ -822,12 +824,12 @@ scenes:
     layout: photo
     rows:
     - c98
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: cool
   - file: visuals/backgrounds/mv_p08_03.jpg
     from_words: and got the
@@ -1867,12 +1869,12 @@ scenes:
     layout: photo
     rows:
     - c136
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: cool
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 17
@@ -1950,9 +1952,9 @@ scenes:
     text:
       type: figure
       words: Marvell went on to buy 3, he says
-      arrives_on: went on
+      arrives_on: and Marvell
       place: bottom left
-      at_about_s: 288.04
+      at_about_s: 286.93
       number_style: C
     layout: photo
     rows:
@@ -2289,12 +2291,12 @@ scenes:
     layout: photo
     rows:
     - c288
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   source_line: 'Facts: UBS conference transcript, 2 Dec 2026.'
 - paragraph: 20
@@ -2335,9 +2337,9 @@ scenes:
     text:
       type: key phrase
       words: Our sum, from Marvell’s filings
-      arrives_on: its filings
+      arrives_on: We pulled
       place: top right
-      at_about_s: 341.25
+      at_about_s: 339.11
     layout: photo
     rows:
     - c163
@@ -2899,9 +2901,9 @@ scenes:
     text:
       type: key phrase
       words: Why cloud firms use Marvell’s designs
-      arrives_on: use the AI chips
+      arrives_on: of why
       place: bottom left
-      at_about_s: 436.33
+      at_about_s: 433.17
     layout: photo
     rows:
     - c27
@@ -3526,12 +3528,12 @@ scenes:
     layout: photo
     rows:
     - c276
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   source_line: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
 - paragraph: 26
@@ -3661,12 +3663,12 @@ scenes:
     layout: photo
     rows:
     - c16
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/mv_p27_04.jpg
     from_words: '"Just buy'
@@ -4582,12 +4584,12 @@ scenes:
     layout: photo
     rows:
     - c210
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/mv_p31_03.jpg
     from_words: who runs a laser maker
@@ -4624,9 +4626,9 @@ scenes:
     text:
       type: date
       words: '1 November 2026: agrees to buy Lumentum'
-      arrives_on: to buy
+      arrives_on: Less than
       place: top right
-      at_about_s: 697.93
+      at_about_s: 694.99
       number_style: L
     layout: photo
     rows:
@@ -5069,12 +5071,12 @@ scenes:
     layout: photo
     rows:
     - c204
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/mv_p32_12.jpg
     from_words: By mid-December
@@ -5267,9 +5269,9 @@ scenes:
     text:
       type: key phrase
       words: Two companies on its list, within a month
-      arrives_on: on its
+      arrives_on: So Nvidia
       place: bottom left
-      at_about_s: 792.66
+      at_about_s: 790.14
     layout: photo
     rows:
     - c01
@@ -5847,9 +5849,9 @@ scenes:
     text:
       type: label
       words: Few names do the buying
-      arrives_on: how few
+      arrives_on: Marvell's report
       place: top right
-      at_about_s: 882.99
+      at_about_s: 880.49
     layout: photo
     rows:
     - c230
@@ -6285,9 +6287,9 @@ scenes:
     text:
       type: label
       words: They agreed to work on light together
-      arrives_on: agreed to
+      arrives_on: Nvidia and
       place: bottom left
-      at_about_s: 952.92
+      at_about_s: 951.6
     layout: photo
     rows:
     - c13
@@ -6407,9 +6409,9 @@ scenes:
     text:
       type: name
       words: 'The other half of the answer: Murphy'
-      arrives_on: half of
+      arrives_on: That's Nvidia's
       place: bottom left
-      at_about_s: 975.15
+      at_about_s: 973.08
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6551,9 +6553,9 @@ scenes:
     text:
       type: label
       words: 'Cavium, Inphi owners: partly paid in shares'
-      arrives_on: were paid
+      arrives_on: Cavium's and
       place: bottom left
-      at_about_s: 1004.06
+      at_about_s: 1002.34
     layout: photo
     rows:
     - c261
@@ -6839,12 +6841,12 @@ scenes:
     layout: photo
     rows:
     - c286
-    credit: ILLUSTRATION
+    credit: PAINTED PORTRAIT
     shot:
-      framing: wide
-      place: outside
-      angle: aerial
-      kind: photo
+      framing: close
+      place: inside
+      angle: ground
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/mv_p43_06.jpg
     from_words: Do you think

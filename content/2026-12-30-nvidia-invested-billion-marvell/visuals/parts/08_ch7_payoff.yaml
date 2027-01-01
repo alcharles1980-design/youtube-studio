@@ -71,7 +71,7 @@ scenes:
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Marvell's report from
-    'on': how few
+    'on': Marvell's report
     t: Few names do the buying
     k: label
     at: TR
@@ -270,7 +270,7 @@ scenes:
     s: a glass prism splitting a white beam into colours on a dark table
     rows: [c13]
   - f: Nvidia and Marvell agreed
-    'on': agreed to
+    'on': Nvidia and
     t: They agreed to work on light together
     k: label
     at: BL
@@ -326,7 +326,7 @@ scenes:
   headline: 'The other half: Murphy'
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - {f: That's Nvidia's side, 'on': half of, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: head chair by window, s: an empty leather chair at the head of a long table by a sunlit window}
+  - {f: That's Nvidia's side, 'on': That's Nvidia's, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: head chair by window, s: an empty leather chair at the head of a long table by a sunlit window}
   - f: He took over
     'on': big win
     t: 'Big win at the start, he says: a toy'
@@ -388,7 +388,7 @@ scenes:
   src: 'Facts: Marvell Forms 8-K, 20 Nov 2017, 29 Oct 2020, 2 Dec 2024, 31 Mar and 19 Aug 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: Cavium's and
-    'on': were paid
+    'on': Cavium's and
     t: 'Cavium, Inphi owners: partly paid in shares'
     k: label
     at: BL

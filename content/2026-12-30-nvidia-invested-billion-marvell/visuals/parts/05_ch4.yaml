@@ -91,7 +91,7 @@ scenes:
     rows: [c27]
     people: true
   - f: of why companies
-    'on': use the AI chips
+    'on': of why
     t: Why cloud firms use Marvell’s designs
     k: key phrase
     at: BL
@@ -386,11 +386,13 @@ scenes:
     t: '"We want to have a stake in that future."'
     k: quote
     at: R
-    sh: m i g p w
-    set: road to a bright horizon
-    s: a straight empty road running to a bright orange horizon, the right half open sky
+    sh: c i g i w
+    set: painted portrait c4j
+    s: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, speaking with one raised hand on the left third, copper and teal painted background
     rows: [c276]
     q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
+    portrait: true
+    people: true
 - p: 26
   id: c4jb
   headline: 'Murphy: fuel for growth'
@@ -448,11 +450,13 @@ scenes:
     t: '"You don''t have to buy everything from us."'
     k: quote
     at: R
-    sh: m i g p w
-    set: market stall with goods
-    s: a colourful market stall stacked with many goods, one basket set apart, the right half soft
+    sh: c i g i w
+    set: painted portrait c4kb
+    s: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted background
     rows: [c16]
     q: {who: Jensen Huang, when: 2 June 2026, where: 'Taipei, on Marvell''s stage'}
+    portrait: true
+    people: true
   - f: '"Just buy'
     'on': something
     t: '"Just buy something from us."'

@@ -34,7 +34,7 @@ scenes:
     s: snow falling outside the tall window of a quiet meeting room at dusk
     rows: [c138]
   - f: and Marvell went
-    'on': went on
+    'on': and Marvell
     t: Marvell went on to buy 3, he says
     k: figure
     at: BL
@@ -190,11 +190,13 @@ scenes:
     t: '"both worked out as homerun combinations for us"'
     k: quote
     at: R
-    sh: m i g p w
-    set: empty armchairs on a stage
-    s: two empty armchairs on a small conference stage with a low table and water glasses, warm lights, the right half dark curtain
+    sh: c i g i w
+    set: painted portrait c3f
+    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, half length, seated at ease on the left third, crimson and gold painted background
     rows: [c288]
     q: {who: Matt Murphy, when: 2 December 2026, where: 'UBS conference, on Cavium and Inphi'}
+    portrait: true
+    people: true
 - p: 20
   id: c3g
   headline: 'The accounts: five losing years'
@@ -210,7 +212,7 @@ scenes:
     s: an open accounting ledger with blank ruled columns and a pencil, cool window light
     rows: [c158, c159, c160, c161, c162]
   - f: We pulled
-    'on': its filings
+    'on': We pulled
     t: Our sum, from Marvell’s filings
     k: key phrase
     at: TR

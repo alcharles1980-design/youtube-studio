@@ -232,8 +232,10 @@ scenes:
     t: '"So we decided to bet the whole future of Marvell on it."'
     k: quote
     at: R
-    sh: m i g p c
-    set: server hall with one light
-    s: a dark server hall with one aisle lit bright blue, the right half falling into soft shadow
+    sh: c i g i c
+    set: painted portrait c2g
+    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders on the left third, looking straight ahead, electric violet and amber painted background
     rows: [c136]
     q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}
+    portrait: true
+    people: true

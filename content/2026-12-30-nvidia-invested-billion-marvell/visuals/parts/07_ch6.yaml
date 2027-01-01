@@ -20,10 +20,12 @@ scenes:
     t: '11 August 2026: dinner with Michael Hurlston'
     k: date
     at: TR
-    sh: c i g p w
-    set: two wine glasses and candle
-    s: two wine glasses and a lit candle on a white tablecloth, warm close view
+    sh: c i g i w
+    set: painted portrait c6a
+    s: Michael Hurlston, chief executive of Lumentum, a man in his fifties, navy jacket, head and shoulders, three quarter view looking left, slate blue and orange painted background
     rows: [c210]
+    portrait: true
+    people: true
   - f: who runs a laser maker
     'on': Lumentum
     t: 'Lumentum: a laser maker'
@@ -39,7 +41,7 @@ scenes:
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Less than three
-    'on': to buy
+    'on': Less than
     t: '1 November 2026: agrees to buy Lumentum'
     k: date
     at: TR
@@ -235,11 +237,13 @@ scenes:
     t: '"I don''t think there''s any sense in waiting."'
     k: quote
     at: R
-    sh: c i g p w
-    set: hourglass on a desk
-    s: a large wooden hourglass on a desk with sand running, warm light, the right half plain
+    sh: c i g i w
+    set: painted portrait c6eb
+    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, looking down thoughtfully on the left third, close head study, olive and sand painted background
     rows: [c204]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
+    portrait: true
+    people: true
   - f: By mid-December
     'on': won back
     t: 'Mid-December: $149.16, some ground won back'
@@ -326,7 +330,7 @@ scenes:
   src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: So Nvidia had paid
-    'on': on its
+    'on': So Nvidia
     t: Two companies on its list, within a month
     k: key phrase
     at: BL

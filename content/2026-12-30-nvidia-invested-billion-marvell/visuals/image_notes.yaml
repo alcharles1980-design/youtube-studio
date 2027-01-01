@@ -51,10 +51,14 @@ images:
     setting: single press sheet on a lectern
   mv_p02_04:
     p: 2
-    note: a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue lights.
+    note: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, head and shoulders, three quarter view looking left, deep jade green painted background.
     w: 1920
     h: 1088
-    setting: television studio behind cameras
+    setting: painted portrait h04
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p02_05:
     p: 2
     note: very close view of a television camera lens with a red lamp lit, blurred studio lights behind.
@@ -76,10 +80,14 @@ images:
     people: true
   mv_p03_01:
     p: 3
-    note: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats.
+    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders, three quarter view looking right, deep cobalt blue painted background.
     w: 1920
     h: 1088
-    setting: wide empty stage spotlight
+    setting: painted portrait h05
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p03_02:
     p: 3
     note: the city of Taipei with its tall tower and green hills in clear morning light seen from above.
@@ -169,10 +177,14 @@ images:
     setting: family kitchen at night lit
   mv_p07_01:
     p: 7
-    note: red tiled rooftops of a 1970s Indonesian neighbourhood in hazy morning light seen from above, palm trees.
+    note: Sehat Sutardja, co-founder of Marvell, a man in his forties, glasses, business shirt, head and shoulders, relaxed front view, warm ochre and terracotta painted background.
     w: 1920
     h: 1088
-    setting: Jakarta rooftops morning
+    setting: painted portrait c1a
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p07_02:
     p: 7
     note: a boy’s hands soldering inside an opened vintage wooden radio on a workbench, glowing valves, warm lamp.
@@ -201,10 +213,14 @@ images:
     setting: chip beside a small tree
   mv_p08_02:
     p: 8
-    note: a 1990s beige wall telephone with its coiled cord and handset off the hook, cool kitchen light.
+    note: Weili Dai, co-founder of Marvell, a woman in her thirties, 1990s business jacket, head and shoulders, three quarter view, rose and plum painted background.
     w: 1920
     h: 1088
-    setting: beige desk telephone
+    setting: painted portrait c1c
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p08_03:
     p: 8
     note: several opened 1990s hard disk drives with shiny platters and arms laid out on a bench.
@@ -443,10 +459,15 @@ images:
     setting: server rack key in lock
   mv_p16_04:
     p: 16
-    note: a dark server hall with one aisle lit bright blue, the right half falling into soft shadow.
+    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders on the left third, looking straight ahead, electric violet and
+      amber painted background.
     w: 1920
     h: 1088
-    setting: server hall with one light
+    setting: painted portrait c2g
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p17_01:
     p: 17
     note: a lit shop window at night displaying assorted circuit boards on stands, no signs.
@@ -540,10 +561,14 @@ images:
     setting: ship loaded with crates
   mv_p20_01:
     p: 20
-    note: two empty armchairs on a small conference stage with a low table and water glasses, warm lights, the right half dark curtain.
+    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, half length, seated at ease on the left third, crimson and gold painted background.
     w: 1920
     h: 1088
-    setting: empty armchairs on a stage
+    setting: painted portrait c3f
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p20_02:
     p: 20
     note: an open accounting ledger with blank ruled columns and a pencil, cool window light.
@@ -819,10 +844,14 @@ images:
     setting: microphone and coffee mug
   mv_p26_07:
     p: 26
-    note: a straight empty road running to a bright orange horizon, the right half open sky.
+    note: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, speaking with one raised hand on the left third, copper and teal painted background.
     w: 1920
     h: 1088
-    setting: road to a bright horizon
+    setting: painted portrait c4j
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p26_08:
     p: 26
     note: water pouring from a can onto a young green sapling, sun behind, the right half soft.
@@ -849,10 +878,15 @@ images:
     setting: rack of many maker boxes
   mv_p27_03:
     p: 27
-    note: a colourful market stall stacked with many goods, one basket set apart, the right half soft.
+    note: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted
+      background.
     w: 1920
     h: 1088
-    setting: market stall with goods
+    setting: painted portrait c4kb
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p27_04:
     p: 27
     note: a hand picking one red apple from a full wooden crate, sunlight, the right half soft.
@@ -1062,10 +1096,14 @@ images:
     setting: restaurant table for two
   mv_p31_02:
     p: 31
-    note: two wine glasses and a lit candle on a white tablecloth, warm close view.
+    note: Michael Hurlston, chief executive of Lumentum, a man in his fifties, navy jacket, head and shoulders, three quarter view looking left, slate blue and orange painted background.
     w: 1920
     h: 1088
-    setting: two wine glasses and candle
+    setting: painted portrait c6a
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p31_03:
     p: 31
     note: a precise laser assembly on a black optics table with a sharp red beam.
@@ -1171,10 +1209,15 @@ images:
     people: true
   mv_p32_11:
     p: 32
-    note: a large wooden hourglass on a desk with sand running, warm light, the right half plain.
+    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, looking down thoughtfully on the left third, close head study, olive and sand painted
+      background.
     w: 1920
     h: 1088
-    setting: hourglass on a desk
+    setting: painted portrait c6eb
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p32_12:
     p: 32
     note: a small green shoot pushing through dry cracked earth, morning light.
@@ -1574,10 +1617,15 @@ images:
     setting: open notebook and pen
   mv_p43_05:
     p: 43
-    note: a road through a high Alpine pass seen from above on a clear morning, the right half sky.
+    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, seen slightly from below with arms folded on the left third, indigo and coral painted
+      background.
     w: 1920
     h: 1088
-    setting: mountain pass road
+    setting: painted portrait cz2c
+    people: true
+    portrait: true
+    hard: true
+    hard_why: painted likeness, must match the other portraits
   mv_p43_06:
     p: 43
     note: a quiet lake village below snow mountains at warm sunset.

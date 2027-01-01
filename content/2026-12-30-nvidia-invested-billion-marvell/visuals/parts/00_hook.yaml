@@ -88,7 +88,7 @@ scenes:
     s: an open thick report with one line under a yellow highlighter, the print too soft to read, lamp
     rows: [c23]
   - f: The announcement
-    'on': gave no
+    'on': The announcement
     t: 'The announcement: no reason for the cash'
     k: label
     at: TR
@@ -101,7 +101,17 @@ scenes:
   headline: Huang was asked that morning
   src: 'Facts: CNBC, 31 Mar 2026.'
   pics:
-  - {f: But Jensen, 'on': But Jensen, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: w i g p w, set: television studio behind cameras, s: 'a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue lights'}
+  - f: But Jensen
+    'on': But Jensen
+    t: Jensen Huang, who runs Nvidia
+    k: name
+    at: BL
+    sh: c i g i w
+    set: painted portrait h04
+    s: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, head and shoulders, three quarter view looking left, deep jade green painted background
+    portrait: true
+    people: true
+    rows: [c273]
   - f: was asked
     'on': it on
     t: Asked on CNBC, 31 March 2026
@@ -124,10 +134,12 @@ scenes:
     t: Matt Murphy, chief executive, Marvell
     k: name
     at: BL
-    sh: w i g p w
-    set: wide empty stage spotlight
-    s: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats
+    sh: c i g i w
+    set: painted portrait h05
+    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders, three quarter view looking right, deep cobalt blue painted background
     rows: [c286]
+    portrait: true
+    people: true
   - f: On 2 June
     'on': a stage
     t: 2 June 2026, on a stage in Taipei

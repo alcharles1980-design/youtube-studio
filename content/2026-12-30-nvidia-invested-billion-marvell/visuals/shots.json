@@ -64,12 +64,12 @@
   "setting": "single press sheet on a lectern"
  },
  "mv_p02_04": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "television studio behind cameras"
+  "setting": "painted portrait h04"
  },
  "mv_p02_05": {
   "framing": "close",
@@ -96,12 +96,12 @@
   "setting": "man walking to an office at dusk"
  },
  "mv_p03_01": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "wide empty stage spotlight"
+  "setting": "painted portrait h05"
  },
  "mv_p03_02": {
   "framing": "close",
@@ -216,12 +216,12 @@
   "setting": "family kitchen at night lit"
  },
  "mv_p07_01": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "photo",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "illustration",
   "tone": "cool",
-  "setting": "Jakarta rooftops morning"
+  "setting": "painted portrait c1a"
  },
  "mv_p07_02": {
   "framing": "close",
@@ -259,9 +259,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "cool",
-  "setting": "beige desk telephone"
+  "setting": "painted portrait c1c"
  },
  "mv_p08_03": {
   "framing": "medium",
@@ -576,12 +576,12 @@
   "setting": "server rack key in lock"
  },
  "mv_p16_04": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "cool",
-  "setting": "server hall with one light"
+  "setting": "painted portrait c2g"
  },
  "mv_p17_01": {
   "framing": "medium",
@@ -704,12 +704,12 @@
   "setting": "ship loaded with crates"
  },
  "mv_p20_01": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "empty armchairs on a stage"
+  "setting": "painted portrait c3f"
  },
  "mv_p20_02": {
   "framing": "close",
@@ -1064,12 +1064,12 @@
   "setting": "microphone and coffee mug"
  },
  "mv_p26_07": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "road to a bright horizon"
+  "setting": "painted portrait c4j"
  },
  "mv_p26_08": {
   "framing": "close",
@@ -1104,12 +1104,12 @@
   "setting": "rack of many maker boxes"
  },
  "mv_p27_03": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "market stall with goods"
+  "setting": "painted portrait c4kb"
  },
  "mv_p27_04": {
   "framing": "close",
@@ -1387,9 +1387,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "two wine glasses and candle"
+  "setting": "painted portrait c6a"
  },
  "mv_p31_03": {
   "framing": "medium",
@@ -1531,9 +1531,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "hourglass on a desk"
+  "setting": "painted portrait c6eb"
  },
  "mv_p32_12": {
   "framing": "medium",
@@ -2056,12 +2056,12 @@
   "setting": "open notebook and pen"
  },
  "mv_p43_05": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "photo",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "mountain pass road"
+  "setting": "painted portrait cz2c"
  },
  "mv_p43_06": {
   "framing": "wide",
