@@ -3,7 +3,7 @@
 round for an accepted script, but the voice-stage contract check demanded one unless the rounds were past the limit. The fact review is never waived.
 Temp folder, real status page, approvals ledger, review files and gate_log rows; nothing is stubbed. Every word below is a test fixture, not Albert.
 Run: python3 tests/test_accept_early.py"""
-import pathlib, shutil, sys, tempfile
+import contextlib, io, pathlib, shutil, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'scripts'))
 import versions, approve, contract_check as cc
@@ -20,9 +20,10 @@ def row(day, box, yn='yes', video='x', words=WORDS):
     return f'| {day} Dec 2026 | {video} | {box} | "{words}" | {yn} | TEST ONLY fixture |\n'
 
 def case(cold=5, viewer=5, word='yes', day=31, changed=False, fact='PASS', score=83, viewer_says='PASS', typed=False, counts=None,
-         edit=lambda v, status, rows: (status, rows)):
+         edit=lambda v, status, rows: (status, rows), after=None):
     """One video folder: `cold` / `viewer` scored rounds dated 30 Dec 2026 (gate_log rows; the last one saved), his word dated `day` Dec, and with
-    changed=True a later draft that only the fact review read. -> {label: [(level, message)]}."""
+    changed=True a later draft that only the fact review read. `after(v)` runs once the page and ledger are written (the real `approve.py record`).
+    -> {label: [(level, message)]}."""
     tmp = pathlib.Path(tempfile.mkdtemp()); v = tmp / 'content' / 'x'
     keep = engine.ROOT, approve.LEDGER
     try:
@@ -45,6 +46,7 @@ def case(cold=5, viewer=5, word='yes', day=31, changed=False, fact='PASS', score
         status, rows = edit(v, status, rows)
         (v / 'status.md').write_text(status)
         approve.LEDGER.write_text('| date | video | box | words | answer | source |\n|---|---|---|---|---|---|\n' + ''.join(rows))
+        if after: after(v)
         out = []
         cc.check_cold_viewer(v, lambda l, m: out.append((l, m)), 'voice')
         cc.check_reviewed(v, lambda l, m: out.append((l, m)), 'voice')
@@ -132,6 +134,83 @@ def new_promise(v, status, rows):
     f = v / 'audits/2026-12-30_value_review_draft1.md'; f.write_text('Brief sha: 000000000000\n' + f.read_text())
     return status, rows
 r = case(edit=new_promise); ok(lv(r, 'VALUE_REVIEW') == ['FAIL'], f'promises changed after the viewer test still need a new test (up to the limit): {r["VALUE_REVIEW"]}')
+
+# ---- a stale review must not hide a changed promise
+r = case(changed=True, edit=new_promise)
+ok(lv(r, 'VALUE_REVIEW') == ['FAIL'], f'brief AND script changed after the viewer test: his yes does not accept it (up to the limit): {r["VALUE_REVIEW"]}')
+ok(lv(r, 'SCORECARD') == ['PASS'], f'the cold review does not read the promises: {r["SCORECARD"]}')
+r = case(cold=8, viewer=8, changed=True, edit=new_promise)
+ok(lv(r, 'VALUE_REVIEW') == ['PASS'], f'past the limit, as before: {r["VALUE_REVIEW"]}')
+
+# ---- a yes that a later no took back, typed on the page again, never counts
+def retyped(v, status, rows, mark=', no'):
+    stop = 'TEST ONLY not Albert: stop'
+    return (status.replace(f'"{WORDS}"', f'"{WORDS}" **Albert (31 Dec 2026{mark}):** "{stop}" **Albert (31 Dec 2026):** "{WORDS}"'),
+            rows + [row(31, LAB, 'no' if mark == ', no' else 'not-yet', words=stop)])
+for mark in (', no', ', not yet'):
+    refused(f'a yes taken back ({mark[2:]}) and typed again by hand', edit=lambda v, s, rows, mark=mark: retyped(v, s, rows, mark))
+    r = case(cold=8, viewer=8, viewer_says='FIX FIRST', edit=lambda v, s, rows, mark=mark: retyped(v, s, rows, mark))
+    ok(both(r) == (['FAIL'], ['FAIL']), f'the same past the limit ({mark[2:]}): {r["SCORECARD"]} {r["VALUE_REVIEW"]}')
+
+# ---- each condition of _accepted_after refuses on its own
+def other_video(v, status, rows):      # the word is on record for this video on another box, and for another video on a rounds box
+    return status, [row(31, 'Albert approved the opening'), row(31, LAB, video='y')]
+refused('a rounds-box row of another video beside a row of this one', edit=other_video)
+for yn in ('no', 'not-yet'):
+    refused(f'a rounds-box row that is a "{yn}" with the same words', edit=lambda v, s, rows, yn=yn: (s, [row(31, 'Albert approved the opening'), row(31, LAB, yn)]))
+r = case(cold=6, viewer=5, viewer_says='FIX FIRST', counts=(5, 5))
+ok(lv(r, 'VALUE_REVIEW') == ['FAIL'], f'a later cold round reopens the viewer test too (one answer for the section): {r["VALUE_REVIEW"]}')
+def later_cold(v, status, rows):      # viewer at the limit decides the section; a cold round dated after his word but within the recorded count
+    p = engine.ROOT / 'evals/gate_log.csv'; p.write_text(p.read_text().replace('2026-12-30,x,cold,d,6,', '2027-01-01,x,cold,d,6,'))
+    return status, rows
+r = case(cold=6, viewer=7, viewer_says='FIX FIRST', edit=later_cold)
+ok(lv(r, 'SCORECARD') == ['FAIL'], f'a cold round dated after his word: {r["SCORECARD"]}')
+
+# ---- the PASS lines do not claim he saw this draft
+r = case(changed=True); ok('accepted the script on 2026-12-31' in r['SCORECARD'][0][1] and 'may have changed since' in r['SCORECARD'][0][1], f'honest wording, stale: {r["SCORECARD"]}')
+r = case(viewer_says='FIX FIRST'); ok('on 2026-12-31' in r['VALUE_REVIEW'][0][1] and 'may have changed since' in r['VALUE_REVIEW'][0][1], f'honest wording, not a pass: {r["VALUE_REVIEW"]}')
+
+# ---- recorded through the real approve.record
+seen = {}
+def record(v, source='TEST ONLY scratch, not Albert', *extra, words='Yes', box='at most 7 rounds', no=False):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        approve.record([str(v), '--box', box, '--words', words, '--date', '31 Dec 2026', '--source', source, *(['--no'] if no else []), *extra])
+def note(v):
+    seen.update(rows=[r for r in approve.ledger_rows() if r['words'] in ('Yes', 'No')], d=engine.gate_decision(v, '4'))
+def other_box_first(v):
+    approve.ledger_add('31 Dec 2026', 'x', 'Albert approved the opening', 'Yes', 'TEST ONLY scratch, not Albert'); record(v); note(v)
+r = case(word=None, viewer_says='FIX FIRST', after=other_box_first)
+ok(both(r) == (['PASS'], ['PASS']), f'"Yes" on another box, then on the rounds box (real record): {r["SCORECARD"]} {r["VALUE_REVIEW"]}')
+ok(len(seen['rows']) == 2, f'the rounds box gets its own row: {seen["rows"]}')
+def twice(v):
+    record(v); record(v, 'TEST ONLY scratch, not Albert', '--again'); note(v)
+r = case(word=None, viewer_says='FIX FIRST', after=twice)
+ok(len(seen['rows']) == 1 and both(r) == (['PASS'], ['PASS']), f'a true repeat on the rounds box writes no second row: {seen["rows"]}')
+def add_round(*kinds):
+    with open(engine.ROOT / 'evals/gate_log.csv', 'a') as f: f.write(''.join(f'2026-12-30,x,{k},d,9,PASS\n' for k in kinds))
+def more_rounds(other_first):
+    def run(v):
+        if other_first: approve.ledger_add('31 Dec 2026', 'x', 'Albert approved the opening', 'Yes', 'TEST ONLY scratch, not Albert')
+        record(v); add_round('cold'); record(v, 'TEST ONLY scratch, not Albert', '--again'); note(v)
+    return run
+for other_first in (False, True):
+    r = case(word=None, viewer_says='FIX FIRST', after=more_rounds(other_first))
+    ok(seen['d']['accepted'] and both(r) == (['PASS'], ['PASS']), f'the same "Yes" again after one more round (another box first: {other_first}): accepted {seen["d"]["accepted"]} {r["SCORECARD"]} {r["VALUE_REVIEW"]}')
+    ok(len(seen['rows']) == 2 + other_first, f'it gets its own row: {seen["rows"]}')
+def pictures_first(v):      # the same "Yes" on the pictures box, then on this one; a round later that day: the engine reads THIS box's counts
+    approve.ledger_add('31 Dec 2026', 'x', 'Pictures cold review [rounds when recorded: pictures=9]', 'Yes', 'TEST ONLY scratch, not Albert'); record(v); add_round('cold'); note(v)
+r = case(word=None, viewer_says='FIX FIRST', after=pictures_first)
+ok(not seen['d']['accepted'] and lv(r, 'SCORECARD') == ['FAIL'], f'a later round than the "Yes" on this box saw reopens it: accepted {seen["d"]["accepted"]} {r["SCORECARD"]}')
+def two_noes(v):      # each "No" past the limit allows one more round: the second one reads its own counts
+    record(v, words='No', no=True); add_round('cold', 'viewer'); record(v, 'TEST ONLY scratch, not Albert', '--again', words='No', no=True); note(v)
+case(cold=7, viewer=7, word=None, after=two_noes)
+ok(seen['d']['allowed'] == {'cold': 9, 'viewer': 9}, f'a second "No" after round 8 allows round 9: {seen["d"]["allowed"]}')
+def borrowed_no(v):      # the "No" on this box was recorded for the pictures box first: a later rounds row with the same words lends it nothing
+    approve.ledger_add('31 Dec 2026', 'x', 'Pictures cold review [rounds when recorded: pictures=9]', 'No', 'TEST ONLY scratch, not Albert', 'no')
+    p = v / 'status.md'; p.write_text(p.read_text().replace('at most 7 rounds, then Albert decides', 'at most 7 rounds, then Albert decides **Albert (31 Dec 2026, no):** "No"'))
+    approve.ledger_add('31 Dec 2026', 'x', f'{BOX} [rounds when recorded: cold=9 viewer=9]', 'No', 'TEST ONLY scratch, not Albert', 'no'); note(v)
+case(cold=7, viewer=7, word=None, after=borrowed_no)
+ok(seen['d']['allowed'] == {'cold': 8, 'viewer': 8}, f'a "no" does not borrow higher counts: {seen["d"]["allowed"]}')
 
 if bad: print('accept-early test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('accept-early test: all good')
