@@ -183,7 +183,7 @@ Rules: 378. Left out on purpose: 11. Could not place: 8.
 - **P6** On-screen text out of ... -> Grep spec.py and ... [no check] -> SF:P6 +1
 - **P7** An overlay step lost ... -> The step check ... [no check] -> SF:P7
 - **P8** The picture suggests the ... -> Draw every person ... [no check] -> SF:P8 +1
-- **P9** AI pictures with a ... -> Crop the border ... [no check] -> SF:P9
+- **P9** AI pictures with a ... -> Crop the border ... [test_kb] -> SF:P9
 - **P10** A chart label or ... -> Read every chart ... [no check] -> SF:P10
 - **P11** One overlay held over ... -> One overlay per ... [no check] -> SF:P11 +1
 - **P12** Half-empty paper frame: a ... -> Give every paper ... [no check] -> SF:P12 +1
