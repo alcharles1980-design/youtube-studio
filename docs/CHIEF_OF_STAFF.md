@@ -12,9 +12,9 @@ An agent settles routine matters in its own name under a written mandate, so wor
 Spending inside the limits needs no decision: the paid launcher (`pipeline/spend_guard.py`) holds the run, video and month limits by itself.
 
 ## Three ways to decide, and no other
-1. **A question of `ops/asks.yaml`** that the mandate sorts to the chief (15 of the 90 open on 1 Jan 2027, 13 of them with a suggestion). Its answer is our own written suggestion beside the question, word for word; a question with no suggestion is his.
+1. **A question of `ops/asks.yaml`** that the mandate sorts to the chief (13 of the 90 open on 1 Jan 2027, 11 of them with a suggestion). Its answer is our own written suggestion beside the question, word for word; a question with no suggestion is his.
 2. **A review box:** accept the work, or allow one round past the limit, never a second. A script (at any round) needs 83 or more, this draft's facts PASS and the viewer test PASS. Pictures past the limit: at most 2 REAL in the last review, and the commit that fixed them named. An opening is never accepted over its findings.
-3. **A pick between things that exist:** picture files of the film, branches, video folders. **Titles and thumbnails are his**, whatever the file is called: he answers those himself (1 Jan 2027, after the third review). Pictures he has answered are his too. The order of the agreed videos is the chief's; the launch-order rule (`follow-launch-order`) stays his.
+3. **A pick between things that exist:** picture files of the film, branches, video folders. **Titles and thumbnails are his** (the tool refuses a path with "thumb" in it and any file the package pages name): he answers those himself (1 Jan 2027, after the third review). Pictures he has answered are his too. The order of the agreed videos is the chief's; the launch-order rule (`follow-launch-order`) stays his.
 Nothing is typed freely: two reviewers walked past a list of forbidden words in plain English, so there is no list and no free text.
 
 ## What makes a decision count

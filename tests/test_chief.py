@@ -21,8 +21,9 @@ try:
     files = lambda: sorted(f.name for f in log.glob('*.json'))
     shutil.copytree(R / 'content/_template', R / N); v = R / N; (v / 'script.md').write_text('# x\n'); (v / 'outline.md').write_text('# x\n\nTitle A: What Buffett Will Buy Next\n\nTitle B: Why Jensen Huang Had to Sell\n')
     for p in ('one', 'two'): (v / 'visuals').mkdir(exist_ok=True); (v / f'visuals/{p}.jpg').write_bytes(p.encode())
+    git('remote', 'remove', 'origin')      # deciding fetches main first: here main is what the test says it is
     M = (R / 'ops/mandate.yaml').read_text()
-    git('update-ref', '-d', 'refs/remotes/origin/main'); ok(chief('may', 'work_order')[0] == 3, 'no mandate on main, no authority'); main_is_here()
+    ok(chief('may', 'work_order')[0] == 3, 'no mandate on main, no authority'); main_is_here()
     def no(label, **k):
         was = files(); rc, out = chief('decide', *args(**k)); ok(rc == 3 and files() == was, f'must be refused ({label}): {rc} {out[-250:]}'); return out
     def yes(label, **k):
@@ -42,9 +43,8 @@ try:
     no('no reason', ask='rights-reread', why='better'); no('no evidence', ask='rights-reread', evidence=None); no('not sure', ask='rights-reread', sure='low')
     for u in ('it can not be undone at all, sorry', 'there is no way back from this', 'this cannot be undone by anyone'): no('no way back: ' + u, ask='rights-reread', undo=u)
     ok(all((R / f).read_bytes() == (ROOT / f).read_bytes() for f in ('ops/asks.yaml', 'memory/APPROVALS.md')), 'his records are never written')
-    q = lambda: py('-c', "import sys; sys.path.insert(0,'scripts'); import engine; print(len([x for x in engine.snapshot()['queue_albert'] if 'pilot-thumbnail-a' in str(x['id']) or 'thumbnail A' in x['text'] or 'BORROWED' in x['text']]))")[1].split()[-1]
-    was = int(q()); t = yes('a question that stands for a box', ask='pilot-thumbnail-a'); ok(int(q()) == was - 1, f'its box does not come back by itself: {was} then {q()}')
-    y = R / 'ops/asks.yaml'; Y = y.read_text(); k = Y.index('pilot-thumbnail-a'); y.write_text(Y[:k] + re.sub(r'(?m)^  status: .*$', '  status: answered\n  answer: keep SECRET\n  answered: 2027-01-01', Y[k:], count=1)); ok(t not in chief('list')[1], 'his own later answer takes the chief\'s down: ' + chief('list')[1]); y.write_text(Y)
+    for a in ('pilot-thumbnail-a', 'pilot-thumbnail-b-face'): no('a thumbnail question is his: ' + a, ask=a)
+    y = R / 'ops/asks.yaml'; Y = y.read_text(); t = yes('a question he answers later himself', ask='coach-weekly-run'); k = Y.index('coach-weekly-run'); y.write_text(Y[:k] + re.sub(r'(?m)^  status: .*$', '  status: answered\n  answer: No\n  answered: 2027-01-01', Y[k:], count=1)); ok(t not in chief('list')[1], 'his own later answer takes the chief\'s down: ' + chief('list')[1]); y.write_text(Y)
 
     # the daily message, and taking back
     out = chief('brief')[1]; ok(d in out and 'YOURS' in out and 'less sure' in out, f'the daily message: {out[:400]}'); chief('brief', '--sent'); ok(d not in chief('brief')[1] and d in chief('list')[1], 'sent once, and always on the list')
@@ -55,7 +55,7 @@ try:
     for p in ('three', 'four', 'five', 'six', 'seven'): (v / f'visuals/{p}.jpg').write_bytes(p.encode())
     pic = lambda *x: dict(video=N, kind='pictures', options=' || '.join(f'visuals/{i}.jpg' for i in x))
     yes('two pictures', **pic('one', 'two'), pick='2'); d = yes('two others', **pic('three', 'four'), pick='1'); chief('reverse', d, '--words', 'no, the other', '--source', 'chat, 1 Jan 2027 09:02 ET')
-    no('the same pick, turned round', **pic('four', 'three'), pick='2'); no('one of them with a new one', **pic('five', 'three'), pick='1')
+    no('the same pick, turned round', **pic('four', 'three'), pick='2'); no('one of them with a new one', **pic('five', 'three'), pick='1'); no('the same pick, spelled another way', video=N, kind='pictures', options='./visuals/four.jpg || visuals//three.jpg', pick='1')
     old = yes('a pick', **pic('five', 'six'), pick='1'); new = yes('a newer one among some of the same', **pic('five', 'six', 'seven'), pick='2'); L = chief('list')[1]; ok(new in L and old not in L, 'the newer pick replaces the older: ' + L)
     chief('reverse', new, '--words', 'neither of these', '--source', 'chat, 1 Jan 2027 09:03 ET'); L = chief('list')[1]; ok(new not in L and old not in L, 'a reversal takes back every pick it overlaps: ' + L)
     [x.unlink() for x in log.glob('*.json') if 'pick:pictures' in x.read_text()]      # two reversals give the kind back: tested below, not here
@@ -80,11 +80,19 @@ try:
     import engine as E0; keep_w = E0.decision_words, E0.round_dates, C0.folder, C0.mandate
     try:
         import datetime as dt; E0.decision_words = lambda f, sec: [dict(date=dt.date(2027, 1, 2), yn='yes', words='his', counts=dict(pictures=2))] if sec == '6' else []; E0.round_dates = lambda f, k: ['2026-12-30'] * 2
-        row_ = dict(kind='pictures', options=['x'], video=N, at='2027-01-02 09:00 ET'); ok(C0.overtaken(row_) and not C0.overtaken(dict(row_, at='2027-01-03 09:00 ET')), 'his later word on the pictures takes a pick down')
+        row_ = dict(kind='pictures', options=['x'], video=N, at='2027-01-02 09:00 ET', rounds=dict(pictures=2)); ok(C0.overtaken(row_) and not C0.overtaken(dict(row_, rounds=dict(pictures=3))), 'his word on these rounds takes a pick down; a word from before the last round, the same day, leaves it')
         pv = pathlib.Path(S).name; C0.folder = lambda x: ROOT / S; C0.mandate = lambda: dict(asks={}); two = [x.relative_to(ROOT / S).as_posix() for x in sorted((ROOT / S).rglob('*')) if x.suffix in ('.jpg', '.png') and 'thumb' not in str(x)][:2]
         try: C0.choose('pictures', ' || '.join(two), '1', S); ok(False, 'a pick over his word on the pictures')
         except C0.No as e: ok('his own last word on the pictures' in str(e), f'because of his word: {e}')
     finally: E0.decision_words, E0.round_dates, C0.folder, C0.mandate = keep_w
+    keep_r = C0.rows, C0.here_mandate
+    try:
+        C0.here_mandate = lambda: dict(kinds=dict(review_round={}, script_accept={}), asks={}); mk = lambda i, ns, ans, n: dict(what='decide', id=i, ns=ns, at='2027-01-01 09:00 ET', kind='review_round', key=f'r{n}', video=N, sec='6', answer=ans, choice=ans, counts=dict(pictures=n))
+        for ids in (('D-00000001', 'D-ffffffff'), ('D-ffffffff', 'D-00000001')):
+            C0.rows = lambda main=False, a=ids: sorted([mk(a[0], 1, 'another-round', 7), mk(a[1], 2, 'accept', 8)], key=lambda r: r['id']); ok([w['yn'] for w in C0.round_words(v.name, '6')] == ['no', 'yes'], 'the newest decision is the last word, whatever its file is called')
+        C0.rows = lambda main=False: [mk('D-00000001', 1, 'another-round', 7), mk('D-00000002', 2, 'accept', 7)]; ok(C0.round_words(v.name, '6') == [], 'two different answers at the same rounds: neither counts')
+    finally: C0.rows, C0.here_mandate = keep_r
+    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import versions as V0; ok('Albert accepted' not in V0.who(f'{d}: accept the work as it stands', 'the script', '2027-01-01') and d in V0.who(f'{d}: accept', 'x', 'y'), f'a real decision is never called his: {V0.who(d + ": accept", "x", "y")}')
     rev = dict(what='reverse', key='k1', kind='script_accept', video=N, sec='4', counts=dict(cold=3, viewer=2)); dec = lambda c, w: dict(what='decide', key='k2', kind='script_accept', video=N, sec='4', counts=dict(cold=c, viewer=w))
     ok(C0.taken_back(dec(3, 3), [rev]) and C0.taken_back(dec(4, 2), [rev]) and not C0.taken_back(dec(4, 3), [rev]), 'a script he took back is his until both its reviews have run again')
     g.write_text(keep); rounds('pictures', 7, real='3'); [x.unlink() for x in log.glob('*.json') if 'rounds:' in x.read_text()]; no('three findings', video=N, review='pictures', answer='accept', evidence=f'all fixed in {head[:10]} today'); yes('one more round', video=N, review='pictures', answer='another-round')

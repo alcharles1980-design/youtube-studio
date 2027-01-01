@@ -18,14 +18,14 @@ Three ways to decide, and no other. Each also needs --why "..." --evidence "<a f
 Where its authority comes from: ops/mandate.yaml AS IT STANDS ON origin/main, after a fresh review. An edit here can only take authority away. Spending is no decision here: the paid launcher
 holds the limits. Each decision is one file, ops/chief/D-xxxx.json: "decided under mandate", the reason, the evidence and the way back. Files are only ever added. What is READ (by the engine, the
 pages, the guards) is this copy's own files, so a fetch changes nothing here; what is DECIDED is checked against main as well."""
-import hashlib, json, pathlib, re, subprocess, sys, time
+import hashlib, json, os, pathlib, re, subprocess, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import clock
 
 MANDATE, LOG, BACKTEST, TRUSTED = 'ops/mandate.yaml', 'ops/chief', 'ops/chief_backtest.json', 'refs/remotes/origin/main'
 WORDS = 'Build out option 2'                    # what he said; also in memory/DECISIONS.md, or there is no mandate
-CHIEF = ('review_round', 'script_accept', 'pictures', 'packaging_draft', 'work_order', 'housekeeping', 'process_fix')      # every other kind is Albert's, whatever a file says
+CHIEF = ('review_round', 'script_accept', 'pictures', 'work_order', 'housekeeping', 'process_fix')      # every other kind is Albert's, whatever a file says
 REVERSE_AFTER, EXAM_MIN, EXAM_OF = 2, .8, 5     # floors: two of a kind's last ten reversed, or under 80% of five or more past answers, and the kind is his again
 NOT_HIM = re.compile(r"\bAlbert(?:'s| has| had)?(?: \w+){0,2} (?:said|says|approve[sd]?|agree[sd]?|confirm(?:ed|s)|decide[sd]?|accept(?:ed|s)|yes)\b|\bhe (?:\w+ ){0,2}(?:approved|agreed|confirmed|accepted)\b|on behalf of|\*\*Albert", re.I)
 NO_WAY_BACK = re.compile(r"can(?:no| no|')t be (?:undone|taken back|reversed|restored)|no way back|irreversibl|not reversible|impossible|^\s*(?:none|nothing|n/a)\b", re.I)
@@ -104,6 +104,9 @@ def rows(main=False):
 def reversed_keys(rs): return {r['key']: r for r in rs if r['what'] == 'reverse'}
 
 
+def in_order(rs): return sorted(rs, key=lambda r: (r.get('ns', 0), r['at'], r.get('id', '')))      # oldest first: a file's name says nothing about when it was written
+
+
 def same_matter(a, b):
     """do two rows speak about one matter? The same key; picks of one video (or of the order of work) that share a thing; the same review box of one video"""
     return a['key'] == b['key'] or bool((a.get('video'), a['kind']) == (b.get('video'), b['kind']) and set(a.get('options') or []) & set(b.get('options') or [])) or bool(a.get('sec') and (a.get('video'), a['sec']) == (b.get('video'), b.get('sec')))
@@ -119,7 +122,7 @@ def taken_back(r, rs):
 def overtaken(r):
     """Albert has answered the same matter himself since: his answer is the one in force"""
     import engine
-    if r['kind'] == 'pictures' and r.get('options'): return any(w['date'].isoformat() >= r['at'][:10] for w in engine.decision_words(ROOT / r['video'], '6'))
+    if r['kind'] == 'pictures' and r.get('options'): return bool(his_word_covers(ROOT / r['video'], '6', r['rounds']))      # a word from before the last round leaves the pick standing
     if r.get('ask'): return any(a['id'] == r['ask'] and a['status'] == 'answered' for a in engine.load_asks(chief=False))
     if r.get('sec'): return bool(his_word_covers(ROOT / r['video'], r['sec'], r['counts']))
     return False
@@ -129,7 +132,7 @@ def standing():
     """-> {id: decision} in force in this copy: inside its mandate, not reversed (taken_back), not answered by Albert since, and not replaced by a newer pick among some of the same things"""
     m = here_mandate(); rs = rows()
     ok = lambda r: r['kind'] in m['kinds'] and (not r.get('ask') or m['asks'].get(r['ask']) == r['kind']) and (not r.get('sec') or r['kind'] in ('review_round', 'script_accept'))
-    live = sorted((r for r in rs if r['what'] == 'decide' and ok(r) and not taken_back(r, rs)), key=lambda r: (r.get('ns', 0), r['at'], r['id']))
+    live = [r for r in in_order(rs) if r['what'] == 'decide' and ok(r) and not taken_back(r, rs)]
     split = {r['key'] for r in live if any(x['key'] == r['key'] and x['choice'] != r['choice'] for x in live)}      # two branches decided the same matter differently: neither counts
     newest = lambda n, r: not any(same_matter(r, x) for x in live[n + 1:]) if r.get('options') else not any(x['key'] == r['key'] for x in live[:n])      # a pick: the newest; the same answer given on two branches: once
     return {r['id']: r for n, r in enumerate(live) if r['key'] not in split and newest(n, r) and not overtaken(r)}
@@ -150,8 +153,10 @@ def round_words(video, sec):
     import datetime
     try: m = here_mandate(); rs = rows()
     except No: return []
+    mine = [r for r in in_order(rs) if r['what'] == 'decide' and r.get('sec') == sec and not taken_back(r, rs) and r['kind'] in m['kinds'] and pathlib.Path(r.get('video') or '').name == video]
+    mine = [r for r in mine if not any(x['key'] == r['key'] and x['choice'] != r['choice'] for x in mine)]      # two different answers on one matter: neither counts
     return [dict(date=datetime.date.fromisoformat(r['at'][:10]), yn='yes' if r['answer'] == 'accept' else 'no', words=f'{r["id"]}: {r["choice"]}', counts=r['counts'], by=f'the chief of staff ({r["id"]})')
-            for r in rs if r['what'] == 'decide' and r.get('sec') == sec and not taken_back(r, rs) and r['kind'] in m['kinds'] and pathlib.Path(r.get('video') or '').name == video]
+            for r in mine]
 
 
 def record():
@@ -244,9 +249,14 @@ def folder(video):
     return v
 
 
+def things(options):
+    """one spelling for one thing: ./a/b.jpg is a/b.jpg, origin/x is x"""
+    return [os.path.normpath(' '.join(x.split())).removeprefix('origin/') for x in str(options or '').split('||') if x.strip()]
+
+
 def choose(kind, options, pick, video):
     """One of two or more things that already exist. -> (what it was about, the choice)"""
-    opts = [' '.join(x.split()).rstrip('/') for x in str(options or '').split('||') if x.strip()]
+    opts = things(options)
     if len(opts) < 2 or len(set(opts)) != len(opts): raise No('--options "A || B": two or more different things')
     if not str(pick).isdigit() or not 1 <= int(pick) <= len(opts): raise No(f'--pick 1 to {len(opts)}')
     if kind == 'work_order':
@@ -269,6 +279,8 @@ def choose(kind, options, pick, video):
 
 def up_to_date():
     """Never decide what he has answered on main already: his questions, his answers and his decisions there must be in this copy first"""
+    try: subprocess.run(['git', 'fetch', '-q', 'origin', 'main'], cwd=ROOT, capture_output=True, timeout=30)      # no network: main as last fetched
+    except (OSError, subprocess.TimeoutExpired): pass
     base = (git('merge-base', 'HEAD', TRUSTED) or '').strip()
     behind = git('diff', '--name-only', base, TRUSTED, '--', 'ops/asks.yaml', 'memory/APPROVALS.md', 'memory/DECISIONS.md') if base else 'its history'
     if behind is None or behind.strip(): raise No(f'main has words of his that this copy lacks ({", ".join((behind or "unknown").split(chr(10))).strip(", ")}): merge main first (bash scripts/merge_main.sh)')
@@ -296,8 +308,8 @@ def decide(o):
     else:
         kind = o.get('kind')
         if kind not in ('pictures', 'work_order'): raise No('--options goes with --kind pictures or work_order; a title or a thumbnail is his')
-        may(kind); about, choice = choose(kind, o['options'], o.get('pick'), o.get('video')); opts = sorted(' '.join(x.split()).rstrip('/') for x in o['options'].split('||') if x.strip())
-        if kind != 'work_order': extra['video'] = f'content/{folder(o["video"]).name}'
+        may(kind); about, choice = choose(kind, o['options'], o.get('pick'), o.get('video')); opts = sorted(things(o['options']))
+        if kind != 'work_order': extra.update(video=f'content/{folder(o["video"]).name}', rounds=engine.rounds_snapshot(folder(o['video']), '6'))
         extra['options'] = opts; key = f'pick:{kind}:{extra.get("video", "")}:' + ' || '.join(opts)
     rs = rows(main=True); back = taken_back(dict(key=key, kind=kind, **extra), rs)
     if back: raise No(f'he took back a decision on this very matter ({back["at"][:10]}): "{back["words"][:60]}"')

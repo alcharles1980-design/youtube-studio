@@ -369,7 +369,7 @@ round_check, gate_decision = engine.round_check, engine.gate_decision
 
 def who(words, what, day, n=100):
     """"Albert accepted <what> on <day> (his recorded yes ...)", or the chief of staff by name when the words on the box are the chief's (docs/CHIEF_OF_STAFF.md)"""
-    m = re.match(r'(D-[0-9a-f]{4}): ', words or '')
+    m = re.match(r'(D-[0-9a-f]{4,}): ', words or '')
     if m: return f"the chief of staff accepted {what} on {day} under Albert's mandate ({m.group(1)}, ops/chief/)"
     return f'Albert accepted {what} on {day} (his recorded yes on the rounds box: "{words[:n]}")'
 
