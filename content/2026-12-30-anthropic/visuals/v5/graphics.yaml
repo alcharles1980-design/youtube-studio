@@ -9,14 +9,14 @@ ops:
 hold_tag: [h04b.0]
 # 31 Dec 2026 (fact review r14, finding 1): a card that says what a photograph is comes with the photograph and leaves with it. The picture's length is not
 # changed (hold_tag would lengthen it and push the voice's words off their pictures)
-with_picture: [h03c.0, h03.0]
+with_picture: [h03c.0, h03.0, h02.0]      # h02.0: "Money goes in" up from the start of its picture, 2 s whole
 # opening review 5: the warning quotation's source line stands under both of its pictures
 # 31 Dec 2026 (opening v8, main chat's look): the list of earlier years' sales carries its source line, as the chart after it does
 source_all: [h04c, h00b]
 # 31 Dec 2026: the chart comes in already drawn as the list leaves, so no empty ground stands between them (12.6 s)
-at_once: [h00b.1]
+at_once: [h00b.0, h00b.1]      # h00b.0: the three rows stand with their picture, about 2.4 s whole
 # 31 Dec 2026: seconds the last picture of a HOOK-ONLY test cut stands after the last word (the full film runs straight into chapter 1: not used there)
-hook_test_tail_s: 1.0
+hook_test_tail_s: 0.55
 # 31 Dec 2026 (opening v2, pace and reading times): the shortest a picture may stand, in seconds, where its words need longer to be read
 min_s:
   h04c.0: 3.2      # the picture behind the quote card changes so that neither half stands over 4 s (the opening limit)

@@ -536,7 +536,7 @@ scenes:
     seconds: 3.7
     text:
       type: figure
-      words: 'Supposed case: a trillion dollars a year of computers'
+      words: A trillion dollars a year of computers
       arrives_on: Suppose he ordered
       place: top right
       at_about_s: 47.39

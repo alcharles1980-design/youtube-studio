@@ -7,13 +7,13 @@ import pathlib, subprocess, sys
 NUMBER_HOLDS = [
     (2.1, 5.18, '$17 billion of sales'),
     (5.28, 7.83, 'July to September 2026'),
-    (9.93, 12.48, 'Against 2023 to 2025'),
+    (9.83, 12.48, 'Against 2023 to 2025'),
     (12.48, 15.18, 'More than 2023, 2024 and 2025 together'),
     (17.28, 20.36, 'About $900bn'),
     (29.405, 32.225, 'January to September 2026'),
     (32.325, 36.055, 'Most did not serve paying customers'),
     (38.755, 42.235, 'Sold shares of his own three times'),
-    (47.525, 50.355, 'Supposed case: a trillion dollars a year of computers'),
+    (47.525, 50.355, 'A trillion dollars a year of computers'),
     (52.455, 55.935, 'Supposed: sales of only $800 billion'),
 ]
 
