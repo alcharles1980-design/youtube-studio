@@ -1,18 +1,18 @@
-# pre_albert opening: PASS (2027-01-01 03:45 ET)
+# pre_albert opening: FAIL (2027-01-01 07:22 ET)
 
 - video: /home/claude/wt/credo/WORK/credo/opening-test-phone.mp4
-- sha256: bc43b618e99251c14e616643361ef214b4894a625b82ccbb5ec964319ef1f2b1
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v3-phone.mp4
+- sha256: 9fea385620a2991b39f8d520f46b14a7c110ad0fca86ba4939a184a51ee32a17
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v4-phone.mp4
 - contact sheet: /home/claude/wt/credo/WORK/credo/opening-test-contact.jpg
 - input README.md: c63aee3dea97c7443fc310d1bb42663286cd055802e09a9c7bdf6f4660151490
 - input UPLOAD.md: e2db2e22f7eb6c1f8690ff3d446550f2e7182ae624625007ae4ae1df25b2d448
 - input audits/2026-12-31_scorecard_draft14.md: a56d66d9c6b936551b86eed464c9caa8abd74f0969adc915eada023ee5f6649e
 - input audits/2026-12-31_value_review_draft14.md: 61ab1034824e45da1940c2c3497af4454b1e428a8ca22a214b42d4659d7f8f66
-- input brief.md: 958f17b7b191d06840898cff022e7dba245d384cfefabb7f0b1b21306b0d9011
+- input brief.md: cadb7bf28a107efe2e3aba381b04aac15a81f314835a18dacc859e83aed12835
 - input claims.yaml: 369c825ee570c2fdaf705673deb76a27da3aa614d015b654f46917e8fe3f4f20
 - input drafts/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input drafts/build_draft.py: 92b70f8cf33397c2211da4f5259ae00d6f35d5adf942a925ddfad03fba53a1be
-- input drafts/changes_log.md: 5750ae5ca7dd1a4a6e0b3cbbfab0b5ca0b1062b1bbbf99e99460a2c89cbab9d0
+- input drafts/changes_log.md: bfddfdda483943c0b6a9e01d3189658a4629715bb1d507f31f05e2f7bdb4150b
 - input drafts/says_line21_corrected.yaml: 808a6a0870e3b4c4d890985fc45f279d4ccea2cce16526223699e4afd52a71fd
 - input drafts/says_proposed_draft1.yaml: ce6326b4e0e7c7b45ab8b03d9f5b490ea4f86aa37328590f881d92afefe1ce1b
 - input drafts/says_proposed_draft10.yaml: 63ee6289728f65affa735cbec713d6c6414f87ef23c302e9fc15993b30f62d69
@@ -20,6 +20,7 @@
 - input drafts/says_proposed_draft12.yaml: 9322cec857f531d7320cef9f5378c25f6e0102c43a1b6d333f68ecb079956b5a
 - input drafts/says_proposed_draft13.yaml: 189382e52ed700ebf1b09763fadc86423446b0c4270a0449311b4e1409d1fe55
 - input drafts/says_proposed_draft14.yaml: fc7e2ade00b0576d5090cdfd69701778b6c65a48f30867f678393436cbf07e43
+- input drafts/says_proposed_draft15.yaml: d59970f8cb492ae04168ea146e5d799c98278ecdc9519c55e10c2cdfecfab478
 - input drafts/says_proposed_draft2.yaml: baa4c1b5618d12bdb85d23d9b61c6f674f03ec1a00b96dd60256ff0cf3886c4b
 - input drafts/says_proposed_draft3.yaml: 2b9a5e069dbe37c66b09e4e31a07da40325df114d32613d89df478a3e0f6e10a
 - input drafts/says_proposed_draft4.yaml: 5e95680b16654cf90493c8ead599bd2929fe6c5d9ecd0511b66a55dd7b447cb3
@@ -34,6 +35,7 @@
 - input drafts/script_draft12.md: 74a9887650790e75a65f212fc9ca35c6dd6daa151fb753e8150455382111ba90
 - input drafts/script_draft13.md: ff3f633d62d12b15947cb0a55cc0d95c28a0391e04ab7eeab6456c37ea0bbed8
 - input drafts/script_draft14.md: d1334e1da33d60399158a2b49c3a360bfa4be1d11dab696d38118ed5153fcf6d
+- input drafts/script_draft15.md: c8aafff98fadc02a941f68368c4fd4b989fb4e844d21fb3c4fc7f8c901f19e2b
 - input drafts/script_draft2.md: 7e9f9a429f0a2ff4a989945fae654c0121cc1fbd61f336f3d21fa41cbe833bb6
 - input drafts/script_draft3.md: 54e4516fbf927fe94c6cbeb8d6d196d37be44d610f045f8b5a7687af89fa89ae
 - input drafts/script_draft4.md: 47222669546d87b93f86f26ed46ceadf6c1eb0a0760ac429a151f9fd7ec23f0b
@@ -43,9 +45,9 @@
 - input drafts/script_draft8.md: 29f079390003e9e65b100073a1fe790d94d31aac3a8922bd03efc43dc422be6a
 - input drafts/script_draft9.md: 9a5df05b2c833e18cefc879bfd281ccee783fca5054c1f4dbc4dd157efedd8a5
 - input metadata.json: b113d57bddb84befb78c20bf571e53cffbe2bd1ac5bf2d753a9b7fd0ab6c74bd
-- input outline.md: ba5f6e77a53b721b29ea6dc6bb53db25edf1f86ecf80b378c9bd6ccd2c036896
+- input outline.md: f5557bfdcd1ed3137ba3bfd00d55bb7cebb8502386e27138d708563b56aedd83
 - input packaging.md: 5a13904881cff4028609bcac3d75eaee0fa7e3a6e51eb796498c1d1ccee58c4b
-- input pictures: f1574208e9999d6356e1ddf7703f55349fc164a428dc60e45200fdeab9c0d210
+- input pictures: a0afbf715c2bfd91511c80f0ef93cfc3ea736366e02c15e05fcb4d77885430c7
 - input research/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input research/data/edgar_CRDO.csv: 95ad1fa1f90eed8593d945720937690bf456a026c73bf4614bcf320c781388ab
 - input research/data/edgar_CRDO.manifest.json: 9af3a254155cd8ee55e653bddcea236ffbb47fc0743844d491cdcb9763a5cf3d
@@ -118,70 +120,71 @@
 - input research/sources/spacex-2026-06-12-424b4-x-platform-excerpt.txt: 68aa65c9baf74eaea0a67042250c56bf3580476d0d2c2c3b7700bef85d8f358e
 - input research/sources/spacex-2026-10-20-q3-webcast-transcript-excerpt.txt: 32a2e0267013d9661e68a8bcadfa65fa35c4253f99b4049c4ca0ca62c91a932b
 - input research/sources/spacex-2026-10-22-10q-q3-excerpt.txt: b3391e094916fdf7deb5dd62686eb311090d9afe758a4f2f1bac9ee44c433b0e
-- input script.md: d1334e1da33d60399158a2b49c3a360bfa4be1d11dab696d38118ed5153fcf6d
+- input script.md: c8aafff98fadc02a941f68368c4fd4b989fb4e844d21fb3c4fc7f8c901f19e2b
 - input thumbnail/make_thumbnail.py: 3a55b847e689b8d283ad2893f64ec524458ce66b5f9035d24ec933844248f7d1
 - input thumbnail/make_thumbnail_b.py: 6f9a778936636e61049e9995d74c61762395c5a1c8ce1bd55d647ca477bf3acd
 - input visuals/.gitignore: 1e2b184719a5883376500fc48dc6316f880015c82b5f1e5fba70f350ff59b800
-- input visuals/SCENES.yaml: 3439eaf06c8ce125343ba169532ff367c08322b2a5fee1e767bdd2c71186980c
+- input visuals/SCENES.yaml: 47c0d712b56305d97e98f84f870ca26977f1e0ed5225817b3b83b7a0e52da76a
 - input visuals/background_prompts.py: a3ae60fe7fad290499d13cf27029a124b78f4fda4c7d553f3fcccfa5ab06bfc1
 - input visuals/backgrounds/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-- input visuals/hook_page.py: cb5678426a9fdacb1ec7c4cb2def96cb20c19554a9ef42f3e04ab7454043eb92
-- input visuals/image_notes.yaml: 2e243bc7ab1ae973400c2b105907525f572e10a7be3f312883b096bbd5ebff85
+- input visuals/hook_page.py: 364ce250d69250d1e3db43aeeeeb15d6e2015e637c9db6315c47cabad0d796c7
+- input visuals/image_notes.yaml: 9f77e66cc08eb23ca66dd635c5422cdfead7b990c7d4c38850a7ba2bc285aa86
 - input visuals/imagery.json: fb41aa54e0bf6e030cacda992140a924728c6858a164b39d9fc016644dcdc158
-- input visuals/jobs.yaml: 44bc4ad7851ca9d0af087369896e78e01589796705d7912066ac1781423deb65
-- input visuals/media_manifest.json: d60d7cd91115dbc5b63db0d41a339337a7ae5475a12927402f4c86701db67cb4
-- input visuals/shots.json: 52810ec21386c19613aa88a54aeec867026d50cd154bf4c1409c391ed66a26d5
+- input visuals/jobs.yaml: 9804532c43ca3e7566f99ad321539b8c755f73855743a0c71c42e1c4e1e9cffe
+- input visuals/media_manifest.json: 028f8c83a6d32652c87ed893cd6fe476a4a5dd4aefbc331042c1fc642d672eab
+- input visuals/shots.json: 286e34755bba5c6b10c12a7fd875afeef13f7d13a59f27ad57423ab74c94661c
 - input visuals/spec.py: a44276be306facb7c51462f71aa24b649e41aa058ea5fa1e7ab65fb490c3d3c6
-- input visuals/v5/build_scenes.py: c313afa2f204206dd83134fb947996a7e755ddd108d4a1dd1fdfc83f5b5dfaa2
+- input visuals/v5/build_scenes.py: 6a3166d6c6991248fad2ebfa115e1587b94bb6ee9b021dfe3b63a7e2854022de
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
-- input visuals/v5/graphics.yaml: ea9827a7da59e4de9560a33774682e481cb210cf1d46b2afcacde53d3fe849a9
+- input visuals/v5/graphics.yaml: 4b210e93e8bd201e0d623478a5766d894becb539bb23cdbbebf6319b80a4e69c
 - input visuals/v5/holds.py: 7a4dfe1e547939959aa664b3379158d064b7eea56b7faed1165e15a462599121
 - input visuals/v5/page2.html: ecd44fdf489ec2de69161336cfda259d576af81e5b39072a147ee60a863529e1
 - input visuals/v5/stops.py: f3ddb96bff6c5c3c38db9408c00998e005b79354ac12ef1e9603de2c3dc2301b
 - input voice/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-- input voice/hook.wav: cd981b6d4dff955f526876282eb51bdb371b43e40ccb45226f46f542b680c2b3
-- input voice/hook_assemble.py: 1774fc1c13d408e42e7b7011b4be5fc96928b8cabdb204473ec03633e36073a6
-- input voice/hook_durs.json: 48655723a79bbeb6639fe6e7eed8c2dbf2e90b38757d538535690ec82e4adfa7
-- input voice/hook_gaps.json: b24f256e0199d4bc0335c65f49299e2da2a5f37044d63593f5945f82ad3a8737
-- input voice/hook_joined2_lines.json: d43fdc235563ded18260c3b7593a69d8fc327c20201f3873cd87f0789b5d8df1
-- input voice/hook_joined_lines.json: 5d835c5aeed08c2df76c8fb543fb6bf367cc57c202a6ddb4333a654f5207951b
-- input voice/hook_mix.wav: cd981b6d4dff955f526876282eb51bdb371b43e40ccb45226f46f542b680c2b3
-- input voice/hook_sentences.json: eb9cefe78724237427d8f00e76cec2b90121de7a3f2bd0869ee984acaf5a9a6b
-- input voice/hook_takes.json: ac16fbc41adbabf96b3c67c0462ffd4005456298442230240d411eb991186407
-- input voice/hook_words.json: 6c66609b2d5ecbcb6411e44ef334c3d8fe8ffff7a84a5db78328191250ad01f4
-- input voice/lines.json: cb5cc07395fe5c104d60d2c4c962c7d0f49ad2288bed11ac2b79135b5210f208
+- input voice/hook.wav: d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147
+- input voice/hook_assemble.py: 944a60a1db6b52b7b113201e2a7e3623b6e3c707b66c847d593d85ff6e2a6846
+- input voice/hook_durs.json: e77fa86dbcae314b2ffebecba7fab208236227067b2deccb31bd88cedba24b5c
+- input voice/hook_gaps.json: 929075356cbc91541a621ed0fb6e4d6bf03e214a17dd651e4c9428b873b79a7c
+- input voice/hook_joined2_lines.json: 9c626970c1b3142066682b37bf41460ef0a372b46b91312907bf906831ed0582
+- input voice/hook_joined_lines.json: bd2178955dec86e5127f8d604ff968b67659fb74bb9a3ae73bf5cf8507fdaa98
+- input voice/hook_mix.wav: d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147
+- input voice/hook_redo_lines.json: 2bad6fa6588b8c53f2b75f291e864a8c3dd6bc238d88e70dcfdd891d52ccd3d8
+- input voice/hook_sentences.json: 3665870d2ced81836328e397d640b4efb9f1060b885ed8044e2eba2750595a4e
+- input voice/hook_takes.json: c24c4388a1a62f47d5449f4750ce6bed79885e2421b09989f18078c27ee7426c
+- input voice/hook_words.json: 85ed5c65656c84e446628efc27d864b849c7df65f132798140c007382b5752dc
+- input voice/lines.json: 68af9c92fcc63de93b06dead8dba38f5e59d0c04d6268848842e09fb992b8556
 - input voice/name_test_lines.json: dae37c8eb9c0d353452a1f6d9b64675d8fe1f1c6fa70d38940e6615917e14b1e
 - input voice/pronounce.json: 8f616e6de5b19a064709101e4241ffede5725e947dc8fd85873b13e1b7a93df8
-- input voice/stress.json: 80092adb4266f4195186cc182edd1ab5881ba0260be290c6928d0a54d4c4aa07
-- input voice/v1_direction.json: 88ee24f2d2538e7a82fa430770365c07a0c130ed702ecc47ffe5762e5570bbc4
+- input voice/stress.json: 879e23989bada3b10b3984c58a2dc50c17929e7c07f3c3d1314cdca9bc0ef5af
+- input voice/v1_direction.json: 451667f13211a47d4d35bdd16a932d1aeff558e03ff71bbecb5af77d44215509
 - input voice/v1_settings.json: 75c14fda2b5c9914c7973fe8c8b3854b851edb96d86a02c7ad2c1e127d78e162
-- stamp Script sha: d1334e1da33d
+- stamp Script sha: c8aafff98fad
 - stamp Claims sha: 369c825ee570
-- stamp Spoken sha: c3d6e5237d68
-- stamp Screen sha: 26c34746f45d
+- stamp Spoken sha: ba3d22e42b68
+- stamp Screen sha: d4d058e90747
 - stamp Brief sha: 2ac61b26ac15
 
 ```
-24 visible changes in 33.4 s = 43.1 a minute (target 25+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 3.2 s (target <= 4 s)
+27 visible changes in 37.8 s = 42.9 a minute (target 25+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 2.8 s (target <= 4 s)
 PACE: PASS
 loudness -16.2 LUFS (-0.2 from -16)
 
-NOTE hook voice compared with the 6 hook lines by content and spoken form: same
-NOTE narration used for the hook: hook_mix.wav (sha256 cd981b6d4dff), from the video folder (voice/)
+NOTE hook voice compared with the 7 hook lines by content and spoken form: same
+NOTE narration used for the hook: hook_mix.wav (sha256 d8811856ff0d), from the video folder (voice/)
 NOTE opening-test-phone.mp4 was made from exactly the current 13 input files (by sha256, opening-test-phone.mp4.inputs.json)
-NOTE SCORECARD: 2026-12-31_scorecard_draft14.md is not a pass (score 83, fact integrity PASS), but Albert accepted the work as it stands on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
-NOTE Scorecard review file 2026-12-31_scorecard_draft14.md accepted on the full Script sha d1334e1da33d
-NOTE Viewer-test review file 2026-12-31_value_review_draft14.md accepted on the full Script sha d1334e1da33d
-NOTE PASS hook voice matches the current script (6 lines, by text and by spoken form where the voiced rows record it)
-NOTE PASS hook: narration 33.37 s, timings end 33.37 s, difference -0.00 s (limit 0.5 s)
-NOTE PASS hook pictures (sum of hook_durs.json): narration 33.37 s, timings end 33.37 s, difference -0.00 s (limit 0.5 s)
-NOTE NUMBER HOLDS: 6 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
+NOTE SCORECARD: 2026-12-31_scorecard_draft14.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
+NOTE VALUE_REVIEW: 2026-12-31_value_review_draft14.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
+NOTE PASS hook voice matches the current script (7 lines, by text and by spoken form where the voiced rows record it)
+NOTE PASS hook: narration 37.80 s, timings end 37.80 s, difference +0.00 s (limit 0.5 s)
+NOTE PASS hook pictures (sum of hook_durs.json): narration 37.80 s, timings end 37.80 s, difference +0.00 s (limit 0.5 s)
+NOTE NUMBER HOLDS: 7 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test-phone.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v3-phone.mp4 with the same sha256
+NOTE opening-test-phone.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v4-phone.mp4 with the same sha256
+FAIL STATE: state files are stale: run python3 scripts/state.py write
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
-PRE-ALBERT: PASS
+PRE-ALBERT: FAIL - do not send
 
 ```
