@@ -198,12 +198,12 @@ scenes:
     people: true
 - p: 20
   id: c3g
-  headline: 'The accounts: five losing years'
+  headline: Five losing years
   src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
   - f: The accounts tell
     'on': The accounts
-    t: The accounts tell a slower story
+    t: A slower story
     k: key phrase
     at: BL
     sh: c i g d c
@@ -299,7 +299,7 @@ scenes:
       terms:
       - {big: 3.5x, small: 'his first year''s sales, by January 2026 (our sum)', claim: c141, 'on': three and a half, colour: yellow}
       title: SALES GROWTH
-  - f: helped by companies
+  - f: in his first year
     'on': helped by
     t: 'Partly bought: Cavium, $487.1m by Feb 2019'
     k: label

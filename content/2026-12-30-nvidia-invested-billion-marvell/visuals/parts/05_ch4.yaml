@@ -212,12 +212,12 @@ scenes:
     rows: [c06]
 - p: 25
   id: c4g
-  headline: 'The partnership: who brings what'
+  headline: 'Partnership: who brings what'
   src: 'Facts: joint release, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: The two also
     'on': The two
-    t: '31 March 2026: a partnership too'
+    t: 31 March 2026
     k: date
     at: BL
     sh: w i g p w
@@ -300,7 +300,7 @@ scenes:
       - {text: personally working with his counterpart at Nvidia, 'on': personally}
   - f: no reason
     'on': no reason
-    t: The release gives no reason for the cash
+    t: 'Release: no reason for the cash'
     k: key phrase
     at: BL
     sh: m i g d c
@@ -422,7 +422,7 @@ scenes:
   pics:
   - f: Two months later
     'on': Huang joined
-    t: '2 June 2026: Huang joins Murphy on stage'
+    t: '2 June 2026: joining Murphy on stage'
     k: date
     at: BL
     sh: w i g p w

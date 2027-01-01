@@ -8,8 +8,8 @@ scenes:
   pics:
   - f: Nvidia paid
     'on': paid 2
-    t: $2 billion, in cash
-    k: figure
+    t: In cash
+    k: key phrase
     at: TR
     sh: m i g p w
     set: thick banknote bundles

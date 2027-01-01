@@ -65,7 +65,7 @@ scenes:
   pics:
   - f: Murphy's case
     'on': that AI
-    t: 'His case: AI is moving to light'
+    t: To connect its computers
     k: key phrase
     at: BL
     sh: m i g p c
@@ -157,23 +157,23 @@ scenes:
   pics:
   - f: A month after
     'on': agreeing the deal
-    t: 2 December 2026, a month after the deal
+    t: 2 December 2026
     k: date
     at: TR
     sh: w o g p c
     set: grand hotel entrance
     s: the glass entrance of a grand conference hotel in cool rain
     rows: [c203, c194]
-  - f: facing an analyst
+  - f: on a stage
     'on': an analyst
-    t: Facing an analyst from the bank UBS
+    t: Facing an analyst from UBS
     k: name
     at: BL
     sh: m i g p w
     set: stage with two chairs angled
     s: two stage chairs angled toward each other with a small table, warm spotlights
     rows: [c203]
-  - f: '"The market'
+  - f: from the bank
     'on': fairly negatively
     t: '"The market reacted fairly negatively to the deal"'
     k: quote
@@ -183,7 +183,7 @@ scenes:
     s: a single empty stage chair with a water glass on a side table, the right half dark curtain
     rows: [c203, c259]
     q: {who: UBS analyst, when: 2 December 2026, where: UBS conference}
-    small: 'Lumentum''s chief: "we''re down in line with the market" (he names no company)'
+    small: 'Lumentum''s chief: "down in line with the market" (no company named)'
 - p: 32
   id: c6e
   headline: Down more than the market, he said

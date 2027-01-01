@@ -270,7 +270,7 @@ scenes:
     rows: [c115]
   - f: who ran the company
     'on': who ran
-    t: The two founders who ran it
+    t: Both ran the company
     k: key phrase
     at: TR
     sh: w o g p w

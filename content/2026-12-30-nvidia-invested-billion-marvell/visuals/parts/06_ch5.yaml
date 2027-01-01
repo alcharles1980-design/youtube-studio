@@ -40,7 +40,7 @@ scenes:
   pics:
   - f: Those chips aren't
     'on': aren't Google's
-    t: Not the TPU, Google’s own AI chip
+    t: Not Google’s own AI chip
     k: label
     at: TR
     sh: c i g p c
@@ -80,8 +80,8 @@ scenes:
     s: a person’s hands holding a phone with a plain glowing chat bubble screen on a bus
     rows: [c61, c316]
     people: true
-  - f: and others handle
-    'on': and others
+  - f: handle storage
+    'on': handle storage
     t: Others handle storage and memory
     k: label
     at: TR
@@ -158,7 +158,7 @@ scenes:
   pics:
   - f: It works a bit
     'on': a bit
-    t: It works like a loyalty card
+    t: Works like one
     k: key phrase
     at: TR
     sh: c i g d c
@@ -292,7 +292,7 @@ scenes:
       bars:
       - {label: Google's fixed price, value: 206.58, shown: $206.58, claim: c64, 'on': Google's fixed, colour: yellow}
       - {label: 'Market, 15 Dec 2026', value: 149.16, shown: $149.16, claim: c32, 'on': market price, colour: cyan}
-  - f: off if
+  - f: right only pays
     'on': off if
     t: It pays only if the shares rise
     k: key phrase
