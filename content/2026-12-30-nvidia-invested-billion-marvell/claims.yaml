@@ -25,6 +25,8 @@ claims:
   - scene c6h
   - scene c7h
   - scene c7hb
+  - scene cz2
+  - scene cz2b
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -189,6 +191,7 @@ claims:
   - script
   - scene c4g
   - scene c7ec
+  - scene cz2b
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -403,6 +406,7 @@ claims:
   - scene c6h
   - scene c7e
   - scene c7hb
+  - scene cz2b
   as_of: '2026-02-25'
   source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1, "Our current competitors include"
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
@@ -858,6 +862,7 @@ claims:
   - One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal
   used_in:
   - script
+  - scene cz1
   as_of: '2027-02-09'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -879,6 +884,7 @@ claims:
   - script
   - scene c5a
   - scene c7gb
+  - scene cz2
   as_of: '2026-07-29'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -3460,6 +3466,7 @@ claims:
   used_in:
   - script
   - scene c7bb
+  - scene cz1b
   value: 68
   unit: percent of sales
   as_of: '2026-10-31'
@@ -3656,6 +3663,7 @@ claims:
   - Marvell's next set of results, which had no date yet as of 30 December 2026
   used_in:
   - script
+  - scene cz1b
   as_of: '2026-12-30'
   source: Marvell Investor Relations, IR calendar, as shown on 30 Dec 2026
   url: https://investor.marvell.com/news-events/ir-calendar
@@ -4305,6 +4313,7 @@ claims:
   - script
   - scene h05
   - scene h05b
+  - scene cz2c
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (the recording on Marvell's own video site, our machine transcript)
   url: https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK

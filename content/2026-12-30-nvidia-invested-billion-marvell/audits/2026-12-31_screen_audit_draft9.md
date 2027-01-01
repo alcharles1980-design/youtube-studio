@@ -274,3 +274,16 @@ Result: 41 screens, 20 PASS, 21 FAIL.
 - mv_p41_08 (c7hb.2) PASS "Amazon and Google: rights to buy in" | c81 marvell-2024-12-02-8k-aws-warrant.txt; c63 marvell-2026-08-19-8k-google-warrant.txt
 - mv_p41_09 (c7hb.3) FAIL "And a competitor got a stake" | SOURCE LINE: "Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026." -> Facts: Marvell Forms 8-K, 20 Nov 2017, 29 Oct 2020, 2 Dec 2024, 31 Mar and 19 Aug 2026; Nvidia Form 10-K, 25 Feb 2026. (a span of years names no document; "competitor" is Nvidia's 10-K) | rows c01 marvell-2026-03-31-8k-nvidia-preferred.txt; c23 nvidia-2026-02-25-10k-excerpt.txt [rows: c01 -> c01 c23]
 Result: 36 screens, 19 PASS, 17 FAIL.
+
+## Close (p42 to p43)
+- mv_p42_01 (cz1.1) FAIL "Two moments will tell us more" | TEXT: "Two moments will tell us more" -> Two moments should tell us more (the voice says "should"; "will" is a promise) | rows c52 marvell-2026-12-22-424b3-lumentum-meetings-excerpt.txt
+- mv_p42_02 (cz1.2) FAIL "9 February 2027: votes on Lumentum" | SOURCE LINE: "Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026." -> Facts: joint prospectus, 22 Dec 2026. (the calendar is for the next scene) | rows c52 marvell-2026-12-22-424b3-lumentum-meetings-excerpt.txt
+- mv_p42_03 (cz1b.1) PASS "Next results: no date yet" | c245 marvell-2026-12-30-ir-calendar-excerpt.txt
+- mv_p42_04 (cz1b.2) FAIL "Do sales still run through a few names?" | SOURCE LINE: "Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026." -> Facts: Marvell investor calendar, read 30 Dec 2026; Form 10-Q, 1 Dec 2026. (the few names are the 10-Q (c230 to c232); the prospectus is not used) | rows c232 our sum: c230 + c231
+- mv_p43_01 (cz2.1) PASS "Nvidia's stake hasn't stopped other work" | c01 marvell-2026-03-31-8k-nvidia-preferred.txt; c60 marvell-2026-08-19-8k-google-warrant.txt [rows: c60 -> c01 c60]
+- mv_p43_02 (cz2.2) FAIL "Four months later: the Google deal" | SOURCE LINE: "Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026." -> Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026. (the 8-K of 2 Dec 2024 is not used) | rows c01 marvell-2026-03-31-8k-nvidia-preferred.txt; c60 marvell-2026-08-19-8k-google-warrant.txt [rows: c60 -> c01 c60]
+- mv_p43_03 (cz2b.1) PASS "Part-owner, partner and competitor" | c01 marvell-2026-03-31-8k-nvidia-preferred.txt; c10 marvell-2026-03-31-8k-nvidia-preferred.txt; c23 nvidia-2026-02-25-10k-excerpt.txt
+- mv_p43_04 (cz2b.2) FAIL "Education only. Not investment advice." | SOURCE LINE: "Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026." -> Facts: Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026. ("competitor" is Nvidia's 10-K (c23)) | rows a question or our own words: no fact of its own
+- mv_p43_05 (cz2c.1) PASS "We work with everybody" | c286 recordings-heard-2026-12-30-keynote-and-cnbc.txt
+- mv_p43_06 (cz2c.2) FAIL "Can Marvell stay the Switzerland of its industry?" | SOURCE LINE: "Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell's keynote video, 2 Jun 2026." -> Facts: Marvell's keynote video, 2 Jun 2026. (the 8-Ks hold nothing on this scene) | rows c286 recordings-heard-2026-12-30-keynote-and-cnbc.txt
+Result: 10 screens, 4 PASS, 6 FAIL.
