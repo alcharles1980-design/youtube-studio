@@ -1173,6 +1173,12 @@ images:
     w: 1920
     h: 1088
     setting: wrapped parcel on scales
+  mv_p32_20:
+    p: 32
+    note: a wide low modern glass and white steel company headquarters building seen from across an empty paved forecourt with young trees, early morning light, clear sky, no sign, no people, blank walls.
+    w: 1920
+    h: 1088
+    setting: plain headquarters building at dawn
   mv_p32_04:
     p: 32
     note: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide.

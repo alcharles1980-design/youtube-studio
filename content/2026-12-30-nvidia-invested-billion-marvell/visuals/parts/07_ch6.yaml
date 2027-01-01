@@ -177,11 +177,27 @@ scenes:
     rows: [c196]
     g: {design: number, id: c196, label: 'price tag at 20 November share prices, estimated', places: 0, about: true}
 - p: 32
+  id: c6cb
+  headline: 'Meanwhile: Nvidia''s chief executive'
+  src: 'Facts: Nvidia Forms 8-K, filed 12 and 23 November 2026.'
+  pics:
+  - id: mv_p32_20
+    f: In those same
+    'on': resigned
+    t: '11 November 2026: resigns. 22 November 2026: reinstated'
+    k: date
+    at: BL
+    sh: w o g p c
+    set: plain headquarters building at dawn
+    s: a wide low modern glass and white steel company headquarters building seen from across an empty paved forecourt with young trees, early morning light, clear sky, no sign, no people, blank walls
+    rows: [c319, c320, c321, c322]
+- p: 32
   id: c6d
   headline: On stage with a UBS analyst
   src: 'Facts: UBS conference transcript, 2 Dec 2026; Marvell Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: A month after
+  - id: mv_p32_04
+    f: A month after
     'on': agreeing the deal
     t: 2 December 2026
     k: date
@@ -191,7 +207,8 @@ scenes:
     s: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide
     rows: [c203, c194]
     people: true
-  - f: on a stage
+  - id: mv_p32_05
+    f: on a stage
     'on': an analyst
     t: Facing an analyst from UBS
     k: name
@@ -200,7 +217,8 @@ scenes:
     set: stage with two chairs angled
     s: two stage chairs angled toward each other with a small table, warm spotlights
     rows: [c203]
-  - f: from the bank
+  - id: mv_p32_06
+    f: from the bank
     'on': fairly negatively
     t: '"The market reacted fairly negatively to the deal"'
     k: quote
@@ -216,7 +234,8 @@ scenes:
   headline: Down more than the market, he said
   src: 'Facts: UBS conference transcript, 2 Dec 2026; CFA Institute, price multiples.'
   pics:
-  - f: The whole market
+  - id: mv_p32_07
+    f: The whole market
     'on': market had been down
     t: Market down; Marvell's valuation too
     k: key phrase
@@ -225,7 +244,8 @@ scenes:
     set: tide pulling back beach
     s: a sandy beach as the tide pulls back leaving wet ridges, grey sky
     rows: [c258]
-  - f: but Marvell's valuation
+  - id: mv_p32_08
+    f: but Marvell's valuation
     'on': valuation
     t: 'Valuation: share price against the business'
     k: label
@@ -235,7 +255,8 @@ scenes:
     s: a jeweller’s hand holding a small magnifying loupe over one clear cut gemstone on black velvet, bright light, close
     rows: [c258, c318]
     people: true
-  - f: had come down
+  - id: mv_p32_09
+    f: had come down
     'on': come down
     t: Fell about twice as much, he said
     k: figure
@@ -249,7 +270,8 @@ scenes:
   headline: 'Murphy: no sense waiting'
   src: 'Facts: UBS conference transcript, 2 Dec 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
-  - f: Asked why now
+  - id: mv_p32_10
+    f: Asked why now
     'on': customers
     t: Why now? Customers are deciding
     k: key phrase
@@ -259,7 +281,8 @@ scenes:
     s: three business people seen from behind standing at a table and pointing at two different circuit boards, bright office
     rows: [c204, c302]
     people: true
-  - f: I don't think
+  - id: mv_p32_11
+    f: I don't think
     'on': sense in waiting
     t: '"I don''t think there''s any sense in waiting."'
     k: quote
@@ -270,7 +293,8 @@ scenes:
     rows: [c204]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
     people: true
-  - f: By mid-December
+  - id: mv_p32_12
+    f: By mid-December
     'on': won back
     t: Some ground won back
     k: key phrase
