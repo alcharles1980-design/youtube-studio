@@ -5,3 +5,5 @@
 4. **For the next stage:** rebuild and film the opening on these timings; the screen changed since the fact review (handoff 39).
 5. **Definition of done met:** hook voice yes, but for the ear.
 6. **Suggestion:** none
+
+Later, 1 Jan 2027 (hook voice v3, replaces the timings above): 58.8 s; the quiet before "The announcement" widened from 0.1 to 0.3 s by `voice/hook_assemble.py` (PAUSES), same takes; `holds.py` run again. `voice/v3/final/` in media.json.

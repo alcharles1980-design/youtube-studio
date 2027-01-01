@@ -96,6 +96,40 @@ def tighten(audio, sr, rows, W, n, want):
 
 
 for n, want in enumerate(WANT): audio, rows = tighten(audio, sr, rows, W, n, want)
+# (1 Jan 2027, voice-producer) Pauses INSIDE a read that the ear would catch: sentence row -> seconds of quiet before it. Only quiet is cut or added; no voice is touched.
+PAUSES = {4: .30}
+
+
+def set_pause(audio, sr, rows, W, k, want):
+    """The quiet before sentence row k set to `want` s: excess cut from its middle, or the engine's own quiet (d.room) put in there."""
+    q = rows[k]; e, _ = d.envelope(audio, sr); c = int(q['t0'] * 200); quiet = e < -38; runs, i = [], max(0, c - 120)
+    while i < min(len(e), c + 120):
+        j = i
+        while j < len(e) and quiet[j]: j += 1
+        if j - i >= 10: runs.append((i, j))
+        i = j + 1
+    if not runs: raise SystemExit(f'HOOK: no silence before row {k}')
+    lo, hi = min(runs, key=lambda r: max(0, r[0] - c, c - r[1]))
+    extra = (hi - lo) * .005 - want; m = (lo + hi) * .0025; f = int(.008 * sr); r = np.linspace(0, 1, f, dtype='float32')
+    print(f'row {k}: silence {(hi - lo) * .005:.3f} s at {m:.2f} s -> {want} s')
+    if extra > 0:
+        a0, a1 = int((m - extra / 2) * sr), int((m + extra / 2) * sr)
+        left, right = audio[:a0 + f].copy(), audio[a1:]; left[-f:] = left[-f:] * (1 - r) + right[:f] * r
+        out = np.concatenate([left, right[f:]])
+    else:
+        mid = int(m * sr); out = np.concatenate([audio[:mid], d.room([audio], sr, -extra), audio[mid:]])
+    delta = (len(out) - len(audio)) / sr; end = q['t0'] + q['dur'] + delta; centre = (lo * .005) + want / 2
+    q['t0'] = round(centre + .02, 3); q['dur'] = round(end - q['t0'], 3); rows[k - 1]['dur'] = round(q['t0'] - rows[k - 1]['t0'], 3)
+    for x in rows[k + 1:]: x['t0'] = round(x['t0'] + delta, 3)
+    for w in W:
+        if w[1] >= m: w[1], w[2] = round(w[1] + delta, 3), round(w[2] + delta, 3)
+        elif w[2] > lo * .005: w[2] = round(lo * .005, 3)
+    for w in W:      # no word lies in the pause
+        if lo * .005 <= w[1] < lo * .005 + want: w[2], w[1] = round(max(w[2], lo * .005 + want + .05), 3), round(lo * .005 + want, 3)
+    return out, rows
+
+
+for k, want in PAUSES.items(): audio, rows = set_pause(audio, sr, rows, W, k, want)
 (V / 'hook_words.json').write_text(json.dumps({'words': W}, ensure_ascii=False))
 g, over = d.one_gain(audio, sr, V / 'hook.wav')
 if abs(-16 - d.lufs(V / 'hook.wav')) > .2:      # the limiter takes a little off: the same one gain, raised by the difference
