@@ -87,6 +87,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] `python3 scripts/pre_albert.py content/2026-12-30-credo-cable-elon-musk-ai --opening WORK/opening-test.mp4` PASS (fresh files, known-wrong, contract, reviews of the current version, pace, loudness)
   (Dated line, 15 Dec 2026 ET: `pre_albert.py` also refuses a video file that is not listed in `media.json` with its sha256 and not on Hugging Face.)
 - [ ] Contact sheet (`WORK/opening-test-contact.jpg`, a still every second) looked at, and the piece listened to once, before it is sent
+  (1 Jan 2027, render-engineer: PART done, not ticked. WORK/credo/opening-test-contact.jpg and a still every second looked at (audits/2027-01-01_opening_v1_checks.md); the piece has NOT been listened to by ear.)
 - [ ] **render-engineer** The outline and the opening sent to him for information, not for approval (when his topic message is on record): name `outline.md` and the opening file in the handoff note; the main chat sends them with `python3 scripts/deliver.py content/2026-12-30-credo-cable-elon-musk-ai --file WORK/opening-test.mp4 --name opening-v1-phone.mp4`; tick when sent, no reply is needed (with no topic message: [~] n/a, the approval request carries both)
 - [ ] **Albert approved the opening** (date; his own words only tick this box)
 
