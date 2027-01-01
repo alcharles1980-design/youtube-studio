@@ -15,6 +15,14 @@
   "tone": "cool",
   "setting": "glass chip company headquarters at dawn"
  },
+ "mv_p00_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "spring blossom walk"
+ },
  "mv_p00_03": {
   "framing": "wide",
   "place": "inside",
@@ -27,9 +35,17 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "cool",
   "setting": "thick blank report on a desk"
+ },
+ "mv_p02_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "highlighter stroke on a page"
  },
  "mv_p01_02": {
   "framing": "close",
@@ -39,37 +55,37 @@
   "tone": "cool",
   "setting": "bundled network cables"
  },
+ "mv_p02_08": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "forklift with a pallet of cash bundles"
+ },
  "mv_p02_01": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "two runners on a track"
- },
- "mv_p02_02": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "document",
   "tone": "cool",
-  "setting": "finger on one name in a list"
+  "setting": "two racing sailboats"
  },
- "mv_p02_03": {
+ "mv_p02_09": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "document",
-  "tone": "warm",
-  "setting": "single press sheet on a lectern"
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "cluster of press microphones"
  },
- "mv_p02_04": {
+ "mv_p02_10": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "black leather jacket on a hanger"
+  "tone": "cool",
+  "setting": "accelerator chip on a dark board"
  },
  "mv_p02_05": {
   "framing": "close",
@@ -87,29 +103,37 @@
   "tone": "warm",
   "setting": "stack of filing folders"
  },
- "mv_p02_07": {
+ "mv_p02_11": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "man walking to a lit building at dusk"
+  "setting": "one lit window high in a dark tower"
  },
- "mv_p03_01": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "man from behind at a stage curtain"
- },
- "mv_p03_02": {
+ "mv_p03_05": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
+  "tone": "cool",
+  "setting": "silicon wafer on a display stand"
+ },
+ "mv_p03_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
   "tone": "warm",
   "setting": "Taipei skyline morning"
+ },
+ "mv_p03_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty keynote stage in a large hall"
  },
  "mv_p03_03": {
   "framing": "medium",
@@ -126,6 +150,14 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "brass balance scale level"
+ },
+ "mv_p03_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one green block in a block tower"
  },
  "mv_p04_01": {
   "framing": "medium",

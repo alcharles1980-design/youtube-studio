@@ -13,6 +13,12 @@ images:
     w: 1920
     h: 1088
     setting: glass chip company headquarters at dawn
+  mv_p00_04:
+    p: 0
+    note: a walkway lined with cherry trees in full pink blossom beside a modern glass office building, bright early morning spring sun, petals drifting in the air, no people.
+    w: 1920
+    h: 1088
+    setting: spring blossom walk
   mv_p00_03:
     p: 0
     note: long rows of black trays filled with identical square silver computer processors, electronic microchips with gold pins, on warehouse racking, warm light, wide view.
@@ -25,38 +31,45 @@ images:
     w: 1920
     h: 1088
     setting: thick blank report on a desk
+  mv_p02_02:
+    p: 1
+    note: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light.
+    w: 1920
+    h: 1088
+    setting: highlighter stroke on a page
+    people: true
   mv_p01_02:
     p: 1
     note: tight view of hundreds of bright coloured network cables plugged into dark switches, small green lights.
     w: 1920
     h: 1088
     setting: bundled network cables
+  mv_p02_08:
+    p: 2
+    note: a forklift carrying a wooden pallet piled high with tightly banded bundles of pale green banknotes with plain white paper bands, warm light, the notes softly out of focus, no people.
+    w: 1920
+    h: 1088
+    setting: forklift with a pallet of cash bundles
   mv_p02_01:
     p: 2
-    note: two runners in plain kit side by side on a red athletics track seen from behind, low evening sun.
+    note: two sleek racing sailboats leaning hard side by side on a bright blue sea, one with a plain solid green sail and one with a plain solid red sail, white spray, low sun, completely plain unmarked
+      sails and hulls, no numbers.
     w: 1920
     h: 1088
-    setting: two runners on a track
-    people: true
-  mv_p02_02:
+    setting: two racing sailboats
+  mv_p02_09:
     p: 2
-    note: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light.
+    note: a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close.
     w: 1920
     h: 1088
-    setting: finger on one name in a list
-    people: true
-  mv_p02_03:
+    setting: cluster of press microphones
+  mv_p02_10:
     p: 2
-    note: a single plain white sheet on a wooden lectern in an empty press room, soft light.
+    note: close angled view of one very large artificial intelligence processor, a mirror silver square die surrounded by small black memory stacks, on a black circuit board with rows of gold contacts,
+      vivid green light glancing across it, completely unmarked surfaces.
     w: 1920
     h: 1088
-    setting: single press sheet on a lectern
-  mv_p02_04:
-    p: 2
-    note: one plain black leather jacket hanging on a wooden hanger against a deep green wall, warm side light, the leather shining, no person..
-    w: 1920
-    h: 1088
-    setting: black leather jacket on a hanger
+    setting: accelerator chip on a dark board
   mv_p02_05:
     p: 2
     note: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond.
@@ -69,27 +82,32 @@ images:
     w: 1920
     h: 1088
     setting: stack of filing folders
-  mv_p02_07:
+  mv_p02_11:
     p: 2
-    note: a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement.
+    note: a dark modern glass office tower at blue dusk seen from the street below, one single corner office on a high floor glowing warm orange, every other window dark, no people.
     w: 1920
     h: 1088
-    setting: man walking to a lit building at dusk
-    people: true
-  mv_p03_01:
+    setting: one lit window high in a dark tower
+  mv_p03_05:
     p: 3
-    note: one slim middle aged man with very short neat dark hair turning grey at the sides and a charcoal suit jacket seen from directly behind, standing in the gap of a tall deep blue stage curtain with
-      bright white stage light ahead of him, face not visible..
+    note: a large round shining silicon wafer standing upright on a small black display stand, rainbow colours reflecting across its grid of tiny squares, deep blue dark background, no people, no hands.
     w: 1920
     h: 1088
-    setting: man from behind at a stage curtain
-    people: true
+    setting: silicon wafer on a display stand
   mv_p03_02:
     p: 3
     note: the city of Taipei with its tall tower and green hills in clear morning light seen from above.
     w: 1920
     h: 1088
     setting: Taipei skyline morning
+  mv_p03_06:
+    p: 3
+    note: a wide empty conference keynote stage seen from the back of a large dark hall, one bright round spotlight on the bare stage floor, sweeping blue and violet stage lights, rows of seated audience
+      heads in silhouette at the bottom edge, no screen lettering.
+    w: 1920
+    h: 1088
+    setting: empty keynote stage in a large hall
+    people: true
   mv_p03_03:
     p: 3
     note: a green Alpine valley with snowy peaks under a clear morning sky, the right half open sky.
@@ -102,6 +120,12 @@ images:
     w: 1920
     h: 1088
     setting: brass balance scale level
+  mv_p03_07:
+    p: 3
+    note: a tall tower of pale wooden building blocks on a dark table with one single block painted bright green pushed into the middle of the tower, warm side light, close, no hands.
+    w: 1920
+    h: 1088
+    setting: one green block in a block tower
   mv_p04_01:
     p: 4
     note: an engineer seen from behind at a desk studying a huge monitor filled with a dense colourful microchip layout of tiny blocks and lines, dark room, blue and orange glow.

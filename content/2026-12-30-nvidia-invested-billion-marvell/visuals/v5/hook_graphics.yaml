@@ -1,0 +1,9 @@
+# Placements for the opening only (hook_build.py), keyed '<scene>.<picture index>'.
+views: {}
+source_all: [h00, h01, h02, h03, h04, h04b, h05, h05b, h05c]      # a source line on every screen of the opening (Albert)
+quote_after: 0.8
+first_at_once: [h01.0]      # the $2bn bar is drawn from the chart's first frame
+# graphic boxes, clear of the source line
+gbox: {h01.0: [140, 215, 1640, 690], h02.1: [120, 250, 1680, 560]}
+with_picture: [h00.2, h03.0, h05.1]      # short pictures: the words come with the picture, so there is time to read them
+min_s: {h02.0: 2.55, h04b.0: 2.3, h05.0: 2.3}      # the cards over them have time to be read

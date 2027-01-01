@@ -1,3 +1,4 @@
+# The opening, rebuilt on the voiced hook (57.7 s) in the SpaceX v7 way. Every picture has its own id: a number from its place would rename files.
 chapter: "Hook"
 paragraphs: [0, 3]
 scenes:
@@ -6,30 +7,16 @@ scenes:
   headline: Nvidia paid Marvell $2 billion
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
-  - f: Nvidia paid
-    'on': paid 2
-    t: In cash
-    k: key phrase
-    at: TR
-    sh: m i g p w
-    set: cash bundles edge on
-    s: a high wall of tightly banded cash bundles seen edge on from the side so only the cut paper edges show, pale green paper edges with blank white paper bands, filling the whole frame, warm side light, close
-    rows: [c02]
-  - f: for a stake
-    'on': company, Marvell
-    t: A stake in Marvell, 31 March 2026
-    k: date
-    at: BL
-    sh: w o g p c
-    set: glass chip company headquarters at dawn
-    s: a striking modern glass headquarters of a silicon valley technology company at dawn, reflecting pool and lawn in front, glowing lobby, plain walls
-    rows: [c01]
+  - {f: Nvidia paid, id: mv_p00_01, 'on': paid 2, t: Paid in cash, k: key phrase, at: BL, sh: m i g p w, set: cash bundles edge on, s: 'a high wall of tightly banded cash bundles seen edge on from the side so only the cut paper edges show, pale green paper edges with blank white paper bands, filling the whole frame, warm side light, close', rows: [c02]}
+  - {f: for a stake, id: mv_p00_02, 'on': a stake, t: A stake in another chip company, k: key phrase, at: BL, sh: w o g p c, set: glass chip company headquarters at dawn, s: 'a striking modern glass headquarters of a silicon valley technology company at dawn, reflecting pool and lawn in front, glowing lobby, plain walls', rows: [c01]}
+  - {f: on 31, id: mv_p00_04, 'on': March, t: 31 March 2026, k: date, at: BL, sh: w o g p w, set: spring blossom walk, s: 'a walkway lined with cherry trees in full pink blossom beside a modern glass office building, bright early morning spring sun, petals drifting in the air, no people', rows: [c01]}
 - p: 0
   id: h01
-  headline: About a quarter of yearly sales
+  headline: About a quarter of Marvell's yearly sales
   src: 'Facts: Marvell Form 10-K, 11 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our sum.'
   pics:
   - f: That's about
+    id: mv_p00_03
     'on': a quarter
     t: 'About a quarter: our sum'
     k: sum
@@ -37,144 +24,75 @@ scenes:
     sh: w i g p w
     set: trays of processors in a warehouse
     s: long rows of black trays filled with identical square silver computer processors, electronic microchips with gold pins, on warehouse racking, warm light, wide view
-    rows:
-    - c02
-    - c140
-    - c290
+    rows: [c02, c140, c290]
     g:
       bars:
-      - label: Nvidia paid, 31 Mar 2026
-        value: 2000000000
-        shown: $2bn
-        claim: c02
-        'on': That's about
-        colour: yellow
-      - label: Marvell's sales, year to Jan 2026
-        value: 8194600000
-        shown: $8.19bn
-        claim: c140
-        'on': 8.2 billion
-        colour: cyan
+      - {label: 'Nvidia paid, 31 Mar 2026', value: 2000000000, shown: $2bn, claim: c02, 'on': That's about, colour: yellow}
+      - {label: 'Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': 8.2 billion, colour: cyan}
 - p: 1
   id: h02
   headline: On Nvidia's own competitor list
   src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; NIST glossary.'
   pics:
-  - f: About five
+  - {f: About five, id: mv_p01_01, 'on': five weeks, t: About five weeks before the deal, k: label, at: BL, sh: c i g d c, set: thick blank report on a desk, s: 'a thick bound report with a completely plain dark green leather cover lying closed on a dark desk beside folded reading glasses, cool window light', rows: [c23]}
+  - f: Nvidia's own
+    id: mv_p02_02
     'on': annual report
     t: Nvidia annual report, 25 February 2026
     k: date
-    at: BL
+    at: LB
     sh: c i g d c
-    set: thick blank report on a desk
-    s: a thick bound report with a completely plain dark green leather cover lying closed on a dark desk beside folded reading glasses, cool window light
-    rows:
-    - c23
+    set: highlighter stroke on a page
+    s: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light
+    rows: [c23]
+    people: true
     g:
       title: NVIDIA'S ANNUAL REPORT
-      note: '25 February 2026: networking competitors'
+      note: 'Networking competitors'
       lines:
-      - text: 'Our current competitors include:'
-        'on': five weeks
-      - text: Marvell Technology, Inc
-        'on': Marvell
-  - f: networking, the
-    'on': networking
-    t: 'Networking: gear that links computers'
-    k: key phrase
-    at: TR
-    sh: c i g p c
-    set: bundled network cables
-    s: tight view of hundreds of bright coloured network cables plugged into dark switches, small green lights
-    rows: [c272]
+      - {text: 'Our current competitors include:', 'on': own annual}
+      - {text: 'Marvell Technology, Inc', 'on': Marvell}
+  - {f: in networking, id: mv_p01_02, 'on': networking, t: 'Networking: gear that links computers', k: key phrase, at: BL, sh: c i g p c, set: bundled network cables, s: 'tight view of hundreds of bright coloured network cables plugged into dark switches, small green lights', rows: [c272]}
 - p: 2
   id: h03
   headline: Why pay a competitor?
   src: 'Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - {f: So why, 'on': would Nvidia, t: 'Why pay a competitor?', k: key phrase, at: LB, sh: w o g p w, set: two runners on a track, s: 'two runners in plain kit side by side on a red athletics track seen from behind, low evening sun', people: true}
-  - f: into a company
-    'on': company its
-    t: A company its own report calls a competitor
-    k: label
-    at: TR
-    sh: c i g d c
-    set: finger on one name in a list
-    s: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light
-    rows: [c23]
-    people: true
-  - f: The announcement
-    'on': The announcement
-    t: 'The announcement: no reason for the cash'
-    k: label
-    at: TR
-    sh: m i g d w
-    set: single press sheet on a lectern
-    s: a single plain white sheet on a wooden lectern in an empty press room, soft light
-    rows: [c11]
+  - {f: So why, id: mv_p02_08, 'on': much money, t: '$2 billion, to a competitor', k: figure, at: BL, sh: m i g p w, set: forklift with a pallet of cash bundles, s: 'a forklift carrying a wooden pallet piled high with tightly banded bundles of pale green banknotes with plain white paper bands, warm light, the notes softly out of focus, no people', rows: [c02, c23]}
+  - {f: into a company, id: mv_p02_01, 'on': company its, t: A company its own report calls a competitor, k: key phrase, at: BL, sh: w o g p c, set: two racing sailboats, s: 'two sleek racing sailboats leaning hard side by side on a bright blue sea, one with a plain solid green sail and one with a plain solid red sail, white spray, low sun, completely plain unmarked sails and hulls, no numbers', rows: [c23]}
+  - {f: The announcement, id: mv_p02_09, 'on': The announcement, t: 'The announcement: no reason for the cash', k: label, at: BL, sh: m i g p c, set: cluster of press microphones, s: 'a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close', rows: [c11]}
 - p: 2
   id: h04
   headline: Huang was asked that morning
   src: 'Facts: CNBC, 31 Mar 2026.'
   pics:
-  - f: But Jensen
-    'on': But Jensen
-    t: Jensen Huang, who runs Nvidia
-    k: name
-    at: BL
-    sh: c i g p w
-    set: black leather jacket on a hanger
-    s: one plain black leather jacket hanging on a wooden hanger against a deep green wall, warm side light, the leather shining, no person.
-    rows: [c273]
-  - f: was asked
-    'on': it on
-    t: Asked on CNBC, 31 March 2026
-    k: date
-    at: TR
-    sh: c i g p c
-    set: television studio camera and lights
-    s: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond
-    rows: [c273]
-  - {f: We'll set, 'on': set his, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
-  - {f: and the story, 'on': of the, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to a lit building at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
-    people: true}
+  - {f: But Jensen, id: mv_p02_10, 'on': But Jensen, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: c i g p c, set: accelerator chip on a dark board, s: 'close angled view of one very large artificial intelligence processor, a mirror silver square die surrounded by small black memory stacks, on a black circuit board with rows of gold contacts, vivid green light glancing across it, completely unmarked surfaces', rows: [c273]}
+  - {f: was asked, id: mv_p02_05, 'on': it on, t: 'Asked on CNBC, 31 March 2026', k: date, at: BL, sh: c i g p c, set: television studio camera and lights, s: 'a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond', rows: [c273]}
+- p: 2
+  id: h04b
+  headline: What we'll test
+  src: 'Facts: CNBC, 31 Mar 2026.'
+  pics:
+  - {f: We'll set, id: mv_p02_06, 'on': set his, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
+  - {f: and the story, id: mv_p02_11, 'on': of the, t: The man who runs Marvell, k: key phrase, at: BL, sh: w o g p c, set: one lit window high in a dark tower, s: 'a dark modern glass office tower at blue dusk seen from the street below, one single corner office on a high floor glowing warm orange, every other window dark, no people'}
 - p: 3
   id: h05
   headline: His name is Matt Murphy
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - f: His name
-    'on': His name
-    t: Matt Murphy, chief executive, Marvell
-    k: name
-    at: BL
-    sh: m i g p w
-    set: man from behind at a stage curtain
-    s: one slim middle aged man with very short neat dark hair turning grey at the sides and a charcoal suit jacket seen from directly behind, standing in the gap of a tall deep blue stage curtain with bright white stage light ahead of him, face not visible.
-    rows: [c286]
-    people: true
-  - f: On 2 June
-    'on': a stage
-    t: 2 June 2026, on a stage in Taipei
-    k: date
-    at: TR
-    sh: c i g p w
-    set: Taipei skyline morning
-    s: the city of Taipei with its tall tower and green hills in clear morning light seen from above
-    rows: [c286]
+  - {f: His name, id: mv_p03_05, 'on': His name, t: 'Matt Murphy, chief executive, Marvell', k: name, at: BL, sh: c i g p c, set: silicon wafer on a display stand, s: 'a large round shining silicon wafer standing upright on a small black display stand, rainbow colours reflecting across its grid of tiny squares, deep blue dark background, no people, no hands', rows: [c286]}
+  - {f: On 2 June, id: mv_p03_02, 'on': 2 June, t: '2 June 2026, Taipei', k: date, at: BL, sh: w o a p w, set: Taipei skyline morning, s: 'the city of Taipei with its tall tower and green hills in clear morning light seen from above', rows: [c286]}
 - p: 3
   id: h05b
-  headline: 'His phrase: the Switzerland'
+  headline: His words in Taipei
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - f: in many ways
-    'on': Switzerland
-    t: '"In many ways, we are the Switzerland of the industry, and we work with everybody."'
-    k: quote
-    at: R
-    sh: m i g p w
-    set: Alpine valley at morning
-    s: a green Alpine valley with snowy peaks under a clear morning sky, the right half open sky
-    rows: [c286]
-    q: {who: Matt Murphy, when: 2 June 2026, where: 'Taipei, on stage'}
-  - {f: But how neutral, 'on': neutral, t: 'How neutral can Marvell be now?', k: key phrase, at: TR, sh: c o g p c, set: brass balance scale level, s: 'a brass balance scale perfectly level on a stone sill against a deep blue evening sky, close'}
+  - {f: on a stage, id: mv_p03_06, 'on': a stage, t: '"In many ways, we are the Switzerland of the industry, and we work with everybody."', k: quote, at: R, sh: w i g p c, set: empty keynote stage in a large hall, s: 'a wide empty conference keynote stage seen from the back of a large dark hall, one bright round spotlight on the bare stage floor, sweeping blue and violet stage lights, rows of seated audience heads in silhouette at the bottom edge, no screen lettering', people: true, rows: [c286], q: {who: Matt Murphy, when: 2 June 2026, where: 'Taipei, on stage'}}
+  - {f: Switzerland, id: mv_p03_03, 'on': Switzerland, t: '"In many ways, we are the Switzerland of the industry, and we work with everybody."', k: quote, at: R, sh: m i g p w, set: Alpine valley at morning, s: 'a green Alpine valley with snowy peaks under a clear morning sky, the right half open sky', rows: [c286], q: {who: Matt Murphy, when: 2 June 2026, where: 'Taipei, on stage'}}
+- p: 3
+  id: h05c
+  headline: The question for Marvell
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
+  pics:
+  - {f: But how neutral, id: mv_p03_04, 'on': neutral, t: 'How neutral can Marvell be now?', k: key phrase, at: BL, sh: c o g p c, set: brass balance scale level, s: 'a brass balance scale perfectly level on a stone sill against a deep blue evening sky, close'}
+  - {f: once a competitor, id: mv_p03_07, 'on': holds, t: A competitor holds a piece of it, k: key phrase, at: BL, sh: c i g p w, set: one green block in a block tower, s: 'a tall tower of pale wooden building blocks on a dark table with one single block painted bright green pushed into the middle of the tower, warm side light, close, no hands', rows: [c01]}
