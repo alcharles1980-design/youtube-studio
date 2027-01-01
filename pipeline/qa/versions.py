@@ -214,12 +214,13 @@ def review_status(folder, key='fact_review'):
     stale but whose "Spoken sha:" matches, so only notes changed, which nobody hears; `note` says so; never an unstamped review). The fact review
     and the viewer test need the full Script sha: the fact review judges the Sources section, and the viewer test reads the picture notes.
     A review with no Spoken sha line is judged on the full sha alone.
-    verdict: True, False or None (see verdict())."""
+    verdict: True, False or None (see verdict()).
+    brief_changed: a viewer test whose "Brief sha:" is not brief.md's now, in ANY state ('stale' must not hide it from contract_check)."""
     k = 'value_review' if key in VIEWER else key
     f = newest(folder, VIEWER if k == 'value_review' else key)
     folder = pathlib.Path(folder)
     now, cnow, snow = sha(folder / 'script.md'), sha(folder / 'claims.yaml'), spoken_sha(folder / 'script.md')
-    if f is None: return dict(file=None, state='none', scope=None, parent=None, screen_stamp=None, screen_now=screen_sha(folder), note='', spoken_stamp=None, spoken_now=snow, stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='')
+    if f is None: return dict(file=None, state='none', scope=None, parent=None, screen_stamp=None, screen_now=screen_sha(folder), note='', spoken_stamp=None, spoken_now=snow, stamp=None, now=now, revision=None, claims_stamp=None, claims_now=cnow, blob=None, verdict=None, verdict_note='', brief_changed=False)
     text = f.read_text(errors='ignore')
     m, r, c, b = SHA.search(text), REV.search(text), CSHA.search(text), BLOB.search(text)
     scp, bsh = SCOPE.search(text), BRIEFSHA.search(text)
@@ -255,7 +256,8 @@ def review_status(folder, key='fact_review'):
             ok = (not ps or ps.group(1).lower() == 'full') and pv is True
         if not ok:
             state = 'unchained'; snote = 'a changed-lines fact review counts only as a confirmation chained to a passing FULL review: its "Scope: changed-lines of <report>" line names none, or that report is not a full PASS'
-    if k == 'value_review' and state in ('current', 'current-spoken') and bsh and bsh.group(1).lower() not in ('none',) and bsh.group(1).lower() != brief_sha(folder):
+    brief_changed = bool(k == 'value_review' and bsh and bsh.group(1).lower() != 'none' and bsh.group(1).lower() != brief_sha(folder))
+    if brief_changed and state in ('current', 'current-spoken'):
         state = 'stalebrief'; snote = f'the three promises in brief.md changed after this viewer test (Brief sha {bsh.group(1)}, now {brief_sha(folder)}): put the reworded promise to Albert as one line, then run the viewer test again'
     elif k == 'value_review' and state == 'current' and not bsh: snote = snote or 'no "Brief sha:" line: an old viewer test, so nobody can tell which promises it was given'
     v, note = verdict(k, text)
@@ -274,7 +276,7 @@ def review_status(folder, key='fact_review'):
         except Exception as e:
             snote = f'acceptance not checked: {e}'
     return dict(file=f, state=state, scope=scope, parent=parent, screen_stamp=screen_stamp, screen_now=screen_now, note=snote, spoken_stamp=spoken_stamp, spoken_now=snow, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
-                blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note)
+                blob=b.group(1).lower() if b else None, verdict=v, verdict_note=note, brief_changed=brief_changed)
 
 
 def claims_uncommitted(folder):

@@ -34,6 +34,9 @@ Chosen base: Albert liked direction C "in general" (canvas: https://claude.ai/ar
 - Narrator: **Chatterbox "voice D"** shaped on our Kokoro am_fenrir clip (Albert, 12 Dec 2026), at the R13 settings
   (13 Dec 2026): four takes a line picked as one performance (pipeline/voice/README.md). Kokoro am_fenrir 0.9 = free fallback only.
 
+## The style to copy since 31 Dec 2026: SpaceX v7, measured in `channel/STYLE_V7.md` (the written rules stay in force)
+Video thumbnails: the film's own look, `channel/PACKAGING.md` section 2; since 30 Dec 2026 the older look of thumbnails above and below is history (layout 6, ink on white, the drawn character or ink caricature, the Analyst); the number of words, the name and "no real photos" stay.
+
 ## Look and flow since SpaceX v5 (Albert, 27-28 Dec 2026; wins over the older lines on this page where they differ)
 - P29, P30 -> relevant pictures, once each, tied text: RULES R1 (no check)
 - P28 -> no setting or picture style comes back (contract_check, shot_kind)

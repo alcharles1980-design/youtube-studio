@@ -472,6 +472,13 @@ def rows_kept(main, path):
     return blob(main, path) is not None and appended_only(main, path, '') and not rows_lost(path)
 
 
+def added_areas_only(old, base):
+    try:
+        import fix_rounds
+        return bool(fix_rounds.new_areas_only(old, base))
+    except Exception: return False      # it cannot be decided, so the review does not cover it
+
+
 def review_problem(branch):
     """-> '' when the recorded PASS review still covers the code at HEAD, else why not."""
     rec = read_json(reviews_path(), {}).get(branch)
@@ -490,6 +497,8 @@ def review_problem(branch):
         record = (f.startswith(RECORD_DIRS) and f.endswith(RECORD_EXT)) or any(fnmatch.fnmatch(f, p) for p in RECORD_FILES)
         if not f or (record and not any(fnmatch.fnmatch(f, p) for p in NOT_RECORDS)): continue
         if f in APPEND_ONLY_RECORDS and appended_only(old, f): continue
+        # a new fix area for files new on this branch, and nothing else in that file (30 Dec 2026, P122): it changes no code the reviewer saw
+        if f == 'ops/fix_areas.yaml' and base and added_areas_only(old, base): continue
         # came in from main alone: the branch had not touched it when reviewed, and it now equals main's copy
         if base and merged and blob(old, f) == blob(base, f) and blob('HEAD', f) == blob(merged, f): continue
         newer.append(f)

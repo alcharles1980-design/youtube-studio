@@ -88,3 +88,8 @@ Which film each row is measured against (the split is ours):
 | Pictures and text on screen | SpaceX v6 (`content/2026-12-17-spacex-filings-story/`) | replaces the pilot's "Pictures" line and the NVIDIA "Text and flow" line above |
 | Words and voice | as above (R10, R13; Albert, 28 Dec 2026 on v5) | unchanged |
 | The numbers in the table "The numbers to meet or beat" | the pilot v6 | stay as the floor wherever they are stricter than v6 |
+
+## Added 31 Dec 2026: the style to copy is SpaceX v7
+Albert, 02:42 ET: "Remember we need to follow our latest video spcx v7 style in every sense and aspect". 02:56 ET, asked whether anything in v7 should not be copied: "V7 is great". It is not a yes to upload v7.
+- Everything above stands unchanged. v7 is v6 with four corrected paragraphs and a few new pictures.
+- What v7 measured: `channel/STYLE_V7.md`; at your stage: `channel/STYLE_V7_CHECKLISTS.md`; examples: `python3 scripts/style.py find "<words>"`.

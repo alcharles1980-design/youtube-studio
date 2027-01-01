@@ -629,7 +629,11 @@ def main(argv, root=ROOT):
                 print(json.dumps(dict(version=reg.version, agent=argv[0], stage=reg.stage_key(argv[1]), rules=[public(x) for x in here], cross_cutting=[public(x) for x in cross]), indent=1)); return 0
             n, m, lines = for_lines(reg, argv[0], argv[1])
             print(f'RULESET {reg.version} | {argv[0]} at {reg.stage_key(argv[1])}: {n} rules for the stage, {m} cross-cutting. One rule in full: python3 scripts/rules.py show <id>')
-            print('\n'.join(lines)); return 0
+            print('\n'.join(lines))
+            import style
+            facts = style.facts(argv[0], reg.stage_key(argv[1]), root)
+            if facts: print(f'### What SpaceX v7 did at your stage ({len(facts)} measured facts, not rules: channel/STYLE_V7_CHECKLISTS.md)'); print('\n'.join(facts))
+            return 0
         if cmd == 'find':
             if not argv: print('usage: rules.py find "<words>" [--domain d] [--stage s] [--k 10] [--json]'); return 2
             hits = reg.find(' '.join(argv), domain, stage, k)
@@ -640,6 +644,8 @@ def main(argv, root=ROOT):
                 flag = f' [{x["status"].upper()}, not in force: {x["why_out"]}]' if dead else ''
                 whole = dead or x['scope'] == 'reference'      # the note that kills or limits a line sits at its end: never clip it
                 print(f"{x['id']}{flag}{note_of(x)}  {x['text'] if whole else x['action']}\n    {x['status']}; approved: {x['approved_by']} | check: {', '.join(x['checks'][:3])} | {x['source'][0]}")
+            import style
+            for e in style.find(' '.join(argv), root, k=3): print('EXAMPLE ' + style.line_of(e))
             for c in past_problems(root, ' '.join(argv)): print(f'PAST PROBLEM {c[0]} ({c[1]}): {rules.clip(c[2], 34)}\n    fix: {rules.clip(c[4], 34) if len(c) > 4 else "none written"}')
             return 0
         if cmd == 'show':
