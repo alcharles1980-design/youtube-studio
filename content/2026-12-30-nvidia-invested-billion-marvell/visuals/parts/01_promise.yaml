@@ -25,11 +25,11 @@ scenes:
     set: wafer factory clean room
     s: a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off
     rows: [c170]
-    g: {design: number, id: c170, label: 'of sales, three months to 31 October 2026', places: 2}
+    g: {design: number, id: c170, label: 'of sales, three months to 31 October 2026', places: 2, about: true}
 - p: 4
   id: pr2
   headline: Mostly from data centres
-  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Nvidia release, 11 Mar 2019.'
   pics:
   - f: Out of
     'on': '84'
@@ -55,9 +55,17 @@ scenes:
     rows: [c280]
 - p: 5
   id: pr3
-  headline: Not mainly the AI chips
+  headline: Not mainly AI chips, he says
   pics:
-  - {f: You might, 'on': AI chips, t: You might guess AI chips, k: key phrase, at: BL, sh: c i g p c, set: single processor in a socket, s: 'extreme close view of one large square processor with a blank silver lid seated in a socket, cool blue light'}
+  - f: You might
+    'on': AI chips
+    t: You might guess AI chips
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: single processor in a socket
+    s: extreme close view of one large square processor with a blank silver lid seated in a socket, cool blue light
+    rows: [c180]
   - f: but Murphy
     'on': Murphy
     t: Data centre business, by Murphy
@@ -68,6 +76,7 @@ scenes:
     s: a freshly dug trench along a country road with bundles of orange cable conduit, workers in high visibility vests far away
     rows: [c180]
     people: true
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - p: 5
   id: pr3b
   headline: Mostly connections, he says
@@ -91,10 +100,20 @@ scenes:
     set: optical plug into a port
     s: a hand holding a small metal optical transceiver plug next to an open port on network hardware, shallow focus
     rows: [c272]
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; NIST glossary.'
 - p: 6
   id: pr4
   headline: What he bet, what he gave up
   pics:
   - {f: To see, 'on': bet on, t: 'What did Murphy bet on?', k: key phrase, at: TR, sh: m i g p w, set: chess board mid game, s: 'a wooden chess board mid game, one tall piece pushed far forward, warm low light'}
   - {f: and what he, 'on': handed over, t: 'And what did he hand over?', k: key phrase, at: BL, sh: c i g p w, set: keys passed between hands, s: 'two hands passing a ring of plain brass keys across a dark wooden counter, close', people: true}
-  - {f: The company he, 'on': kitchen table, t: It began at a kitchen table, k: key phrase, at: TR, sh: w i g p w, set: family kitchen at night lit, s: 'a 1990s suburban kitchen at night, one warm lamp over an empty wooden table, dark window'}
+  - f: The company he
+    'on': kitchen table
+    t: It began at a kitchen table
+    k: key phrase
+    at: TR
+    sh: w i g p w
+    set: family kitchen at night lit
+    s: a 1990s suburban kitchen at night, one warm lamp over an empty wooden table, dark window
+    rows: [c94]
+  src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'

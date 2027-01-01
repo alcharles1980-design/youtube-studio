@@ -46,7 +46,7 @@ scenes:
 - p: 1
   id: h02
   headline: On Nvidia's own competitor list
-  src: 'Facts: Nvidia Form 10-K, 25 Feb 2026.'
+  src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; NIST glossary.'
   pics:
   - f: About five
     'on': annual report
@@ -75,7 +75,7 @@ scenes:
 - p: 2
   id: h03
   headline: Why pay a competitor?
-  src: 'Facts: joint release, 31 Mar 2026.'
+  src: 'Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - {f: So why, 'on': money, t: 'Why pay a competitor?', k: key phrase, at: LB, sh: w o g p w, set: two runners on a track, s: 'two runners in plain kit side by side on a red athletics track seen from behind, low evening sun', people: true}
   - f: into a company
@@ -89,7 +89,7 @@ scenes:
     rows: [c23]
   - f: The announcement
     'on': no reason
-    t: The announcement gives no reason
+    t: 'The announcement: no reason for the cash'
     k: label
     at: TR
     sh: m i g d w
@@ -101,7 +101,8 @@ scenes:
   headline: Huang was asked that morning
   src: 'Facts: CNBC, 31 Mar 2026.'
   pics:
-  - {f: But Jensen, 'on': Jensen Huang, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: w i g p w, set: television studio behind cameras, s: 'a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue lights'}
+  - {f: But Jensen, 'on': Jensen Huang, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: w i g p w, set: television studio behind cameras, s: 'a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue
+      lights'}
   - f: was asked
     'on': television
     t: Asked on CNBC, 31 March 2026
@@ -112,7 +113,8 @@ scenes:
     s: very close view of a television camera lens with a red lamp lit, blurred studio lights behind
     rows: [c273]
   - {f: We'll set, 'on': the filings, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
-  - {f: and the story, 'on': the man, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement', people: true}
+  - {f: and the story, 'on': the man, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
+    people: true}
 - p: 3
   id: h05
   headline: His name is Matt Murphy
@@ -138,12 +140,12 @@ scenes:
     rows: [c286]
 - p: 3
   id: h05b
-  headline: A neutral supplier, he says
+  headline: 'His phrase: the Switzerland'
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: in many ways
     'on': Switzerland
-    t: '"We are the Switzerland of the industry, and we work with everybody."'
+    t: '"In many ways, we are the Switzerland of the industry, and we work with everybody."'
     k: quote
     at: R
     sh: m i g p w

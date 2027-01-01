@@ -155,7 +155,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Nvidia Form 10-K, 25 Feb 2026.'
+  source_line: 'Facts: Nvidia Form 10-K, 25 Feb 2026; NIST glossary.'
 - paragraph: 2
   scene: h03
   headline: Why pay a competitor?
@@ -207,7 +207,7 @@ scenes:
     seconds: 2.96
     text:
       type: label
-      words: The announcement gives no reason
+      words: 'The announcement: no reason for the cash'
       arrives_on: no reason
       place: top right
       at_about_s: 30.73
@@ -221,7 +221,7 @@ scenes:
       angle: ground
       kind: document
       tone: warm
-  source_line: 'Facts: joint release, 31 Mar 2026.'
+  source_line: 'Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 2
   scene: h04
   headline: Huang was asked that morning
@@ -356,7 +356,7 @@ scenes:
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 3
   scene: h05b
-  headline: A neutral supplier, he says
+  headline: 'His phrase: the Switzerland'
   spoken: in many ways, "we are the Switzerland of the industry, and we work with everybody." But how neutral can Marvell be, once a competitor holds a piece of it?
   t0: 49.97
   dur: 10.75
@@ -367,7 +367,7 @@ scenes:
     seconds: 5.56
     text:
       type: quote
-      words: '"We are the Switzerland of the industry, and we work with everybody."'
+      words: '"In many ways, we are the Switzerland of the industry, and we work with everybody."'
       arrives_on: Switzerland
       place: right third
       at_about_s: 51.68
@@ -451,6 +451,7 @@ scenes:
       id: c170
       label: of sales, three months to 31 October 2026
       places: 2
+      about: true
     shot:
       framing: wide
       place: inside
@@ -515,10 +516,10 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Nvidia release, 11 Mar 2019.'
 - paragraph: 5
   scene: pr3
-  headline: Not mainly the AI chips
+  headline: Not mainly AI chips, he says
   spoken: You might guess that means AI chips, but Murphy says that in the data centre business,
   t0: 77.75
   dur: 5.92
@@ -534,6 +535,8 @@ scenes:
       place: bottom left
       at_about_s: 79.75
     layout: photo
+    rows:
+    - c180
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -561,6 +564,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 5
   scene: pr3b
   headline: Mostly connections, he says
@@ -612,6 +616,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; NIST glossary.'
 - paragraph: 6
   scene: pr4
   headline: What he bet, what he gave up
@@ -666,6 +671,8 @@ scenes:
       place: top right
       at_about_s: 103.41
     layout: photo
+    rows:
+    - c94
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -673,6 +680,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
+  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'
 - paragraph: 7
   scene: c1a
   headline: A radio repairer at 13
