@@ -132,10 +132,10 @@
     },
     {
       "folder": "2026-12-30-larry-ellison-oracle-sam-altman",
-      "stage": "3. Script (gates 2-3)",
+      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
       "who": "agent",
       "held": false,
-      "next": "Read aloud as one passage; every channel/SCRIPT_FLAWS.md A/B/C entry checked (one storyteller whose sentences lean on each other: F12, V13; one fact once per line: F29) (31 Dec 2026, showrunner hel...",
+      "next": "Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)",
       "command": "python3 scripts/engine.py next"
     }
   ],
