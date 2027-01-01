@@ -12,5 +12,9 @@ layout:
 sharp: [h03.2]
 # film v1 (1 Jan 2027): the ring and the timeline stood empty for half a second; the source stands from the scene's first picture
 at_once: [h00.3, h02.1]
-source_all: [h00, h01, h02]
-gbox: {h03.2: [120, 160, 1680, 245]}
+source_all: [h00, h01, h02, h03]
+# film v2 (1 Jan 2027): the two-bar chart stood still for 4.6 s; on "sales" its photograph comes sharp behind it (no new word)
+reframe: {h00.2: {'on': sales, z: 1.45, fx: 70, fy: 45, soft: 0, bright: 0.9, tr: cut}}
+# the name card is gone before the timeline's words come up
+early_out: [h02.0]
+gbox: {h03.2: [120, 160, 1680, 315]}
