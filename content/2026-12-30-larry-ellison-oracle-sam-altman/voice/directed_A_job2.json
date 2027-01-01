@@ -1,0 +1,679 @@
+[
+ {
+  "p": 5,
+  "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him.",
+  "idx": [
+   9,
+   10
+  ],
+  "text": "At 82, Ellison is still Oracle's executive chair and technology chief. In September 2026 he held 38.2 percent of the company, more than a third, so what happens to Oracle happens to him.",
+  "sec": "Promise",
+  "para": 5,
+  "full_row": 5,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "At eighty-two, Ellison is still Oracle's executive chair and technology chief. In September twenty twenty-six he held thirty-eight point two percent of the company, more than a third, so what happens to Oracle happens to him."
+   }
+  ]
+ },
+ {
+  "p": 7,
+  "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven.",
+  "idx": [
+   12,
+   13,
+   14
+  ],
+  "text": "Larry Ellison was born in New York City in 1944. His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. \"I believed until I was twelve years old that I was not adopted,\" he said in an interview in 1997.",
+  "sec": "Chapter 1: The quitter",
+  "para": 7,
+  "full_row": 7,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four. His mother was nineteen and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. I believed until I was twelve years old that I was not adopted, he said in an interview in nineteen ninety-seven."
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one.",
+  "idx": [
+   22,
+   23,
+   24
+  ],
+  "text": "In 1977, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one.",
+  "sec": "Chapter 1: The quitter",
+  "para": 11,
+  "full_row": 12,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In nineteen seventy-seven, he found something worth trying. IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again. Ellison and three other men set out to build one."
+   }
+  ]
+ },
+ {
+  "p": 13,
+  "say": "He put in twelve hundred dollars, all the money in his pocket.",
+  "idx": [
+   25
+  ],
+  "text": "He put in 1,200 dollars, all the money in his pocket.",
+  "sec": "Chapter 1: The quitter",
+  "para": 11,
+  "full_row": 13,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "He put in twelve hundred dollars, all the money in his pocket."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "He put in twelve hundred dollars, all the money in his pocket."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "He put in twelve hundred dollars, all the money in his pocket."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "He put in twelve hundred dollars, all the money in his pocket."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "He put in twelve hundred dollars, all the money in his pocket."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "He put in twelve hundred dollars, all the money in his pocket."
+   }
+  ]
+ },
+ {
+  "p": 21,
+  "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll.",
+  "idx": [
+   46
+  ],
+  "text": "Ken Jacobs, an early employee, later said the company had \"a near death experience because of its aggressive accounting\", and that it needed cash just to meet payroll.",
+  "sec": "Chapter 3: The wall",
+  "para": 18,
+  "full_row": 21,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   }
+  ]
+ },
+ {
+  "p": 35,
+  "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.",
+  "idx": [
+   77
+  ],
+  "text": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.",
+  "sec": "Chapter 4: Gibberish",
+  "para": 29,
+  "full_row": 35,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why."
+   }
+  ]
+ },
+ {
+  "p": 50,
+  "say": "Oracle itself expects most of it to become sales only after more than a year.",
+  "idx": [
+   111
+  ],
+  "text": "Oracle itself expects most of it to become sales only after more than a year.",
+  "sec": "Chapter 6: The bill",
+  "para": 38,
+  "full_row": 50,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Oracle itself expects most of it to become sales only after more than a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Oracle itself expects most of it to become sales only after more than a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Oracle itself expects most of it to become sales only after more than a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Oracle itself expects most of it to become sales only after more than a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Oracle itself expects most of it to become sales only after more than a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Oracle itself expects most of it to become sales only after more than a year."
+   }
+  ]
+ },
+ {
+  "p": 51,
+  "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings.",
+  "idx": [
+   112,
+   113
+  ],
+  "text": "In 1991, Ellison had said \"you pay a price for growing too rapidly\", and this time Oracle is paying up front. From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.",
+  "sec": "Chapter 6: The bill",
+  "para": 39,
+  "full_row": 51,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
+   }
+  ]
+ },
+ {
+  "p": 58,
+  "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need.",
+  "idx": [
+   127,
+   128,
+   129
+  ],
+  "text": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, \"could be locked into multi-year commitments for excess data center space\". So it could be stuck paying for buildings it doesn't need.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 43,
+  "full_row": 58,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
+   }
+  ]
+ },
+ {
+  "p": 63,
+  "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though.",
+  "idx": [
+   140,
+   141
+  ],
+  "text": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 45,
+  "full_row": 63,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
+   }
+  ]
+ },
+ {
+  "p": 66,
+  "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale.",
+  "idx": [
+   148,
+   149
+  ],
+  "text": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 46,
+  "full_row": 66,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
+   }
+  ]
+ },
+ {
+  "p": 72,
+  "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price.",
+  "idx": [
+   162,
+   163,
+   164
+  ],
+  "text": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November 2026 investors put more in, at a price.",
+  "sec": "Payoff",
+  "para": 50,
+  "full_row": 72,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
+   }
+  ]
+ },
+ {
+  "p": 74,
+  "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay.",
+  "idx": [
+   166,
+   167,
+   168
+  ],
+  "text": "Three things could change that answer. Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes. Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.",
+  "sec": "Payoff",
+  "para": 51,
+  "full_row": 74,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
+   }
+  ]
+ }
+]

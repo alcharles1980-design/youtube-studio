@@ -1,0 +1,682 @@
+[
+ {
+  "p": 4,
+  "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power.",
+  "idx": [
+   7,
+   8
+  ],
+  "text": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power.",
+  "sec": "Promise",
+  "para": 4,
+  "full_row": 4,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Much of what Oracle sells is still support for software its customers already have. What OpenAI uses is a newer part of the business, renting out computing power."
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it.",
+  "idx": [
+   15,
+   16
+  ],
+  "text": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In 2016, speaking to a crowd of graduates, he told them what he did about it.",
+  "sec": "Chapter 1: The quitter",
+  "para": 8,
+  "full_row": 8,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person. In twenty sixteen, speaking to a crowd of graduates, he told them what he did about it."
+   }
+  ]
+ },
+ {
+  "p": 16,
+  "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive.",
+  "idx": [
+   31,
+   32,
+   33
+  ],
+  "text": "Being first didn't pay the bills, though. The first customer, in 1979, was the CIA, the US spy agency. The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.",
+  "sec": "Chapter 2: The hurricane",
+  "para": 14,
+  "full_row": 16,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Being first didn't pay the bills, though. The first customer, in nineteen seventy-nine, was the CIA, the U.S. spy agency. The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   }
+  ]
+ },
+ {
+  "p": 24,
+  "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people.",
+  "idx": [
+   52,
+   53
+  ],
+  "text": "\"I had to ask people who I had worked with for a decade to leave. I had to fire people.\"",
+  "sec": "Chapter 3: The wall",
+  "para": 20,
+  "full_row": 24,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "I had to ask people who I had worked with for a decade to leave. I had to fire people."
+   }
+  ]
+ },
+ {
+  "p": 30,
+  "say": "That's my job, that's what I'm paid for.",
+  "idx": [
+   66
+  ],
+  "text": "That's my job, that's what I'm paid for.\"",
+  "sec": "Chapter 4: Gibberish",
+  "para": 25,
+  "full_row": 30,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's my job, that's what I'm paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's my job, that's what I'm paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's my job, that's what I'm paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's my job, that's what I'm paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's my job, that's what I'm paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's my job, that's what I'm paid for."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort.",
+  "idx": [
+   91,
+   92,
+   93
+  ],
+  "text": "On 22 September 2025, Oracle named two new chief executives, and Ellison stayed on. \"Humanity is investing enormous resources in the race to advance Artificial Intelligence,\" he wrote that day. \"Oracle Cloud Infrastructure is playing a major part in that effort.\"",
+  "sec": "Chapter 5: The bet",
+  "para": 33,
+  "full_row": 43,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the twenty-second of September twenty twenty-five, Oracle named two new chief executives, and Ellison stayed on. Humanity is investing enormous resources in the race to advance Artificial Intelligence, he wrote that day. Oracle Cloud Infrastructure is playing a major part in that effort."
+   }
+  ]
+ },
+ {
+  "p": 52,
+  "say": "Even with some customers paying in advance, the building took far more cash than the business brought in.",
+  "idx": [
+   114
+  ],
+  "text": "Even with some customers paying in advance, the building took far more cash than the business brought in.",
+  "sec": "Chapter 6: The bill",
+  "para": 39,
+  "full_row": 52,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
+   }
+  ]
+ },
+ {
+  "p": 55,
+  "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases.",
+  "idx": [
+   119,
+   120,
+   121
+  ],
+  "text": "At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases.",
+  "sec": "Chapter 6: The bill",
+  "para": 41,
+  "full_row": 55,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
+   }
+  ]
+ },
+ {
+  "p": 57,
+  "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.",
+  "idx": [
+   125,
+   126
+  ],
+  "text": "Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.",
+  "sec": "Chapter 6: The bill",
+  "para": 42,
+  "full_row": 57,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
+   }
+  ]
+ },
+ {
+  "p": 60,
+  "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven.",
+  "idx": [
+   133,
+   134
+  ],
+  "text": "By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May 2027.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 44,
+  "full_row": 60,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
+   }
+  ]
+ },
+ {
+  "p": 67,
+  "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.",
+  "idx": [
+   150,
+   151,
+   152
+  ],
+  "text": "Ellison has his own fortune riding on this. In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 47,
+  "full_row": 67,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
+   }
+  ]
+ },
+ {
+  "p": 71,
+  "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it.",
+  "idx": [
+   159,
+   160,
+   161
+  ],
+  "text": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it.",
+  "sec": "Payoff",
+  "para": 50,
+  "full_row": 71,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
+   }
+  ]
+ },
+ {
+  "p": 76,
+  "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum.",
+  "idx": [
+   170,
+   171,
+   172
+  ],
+  "text": "In that 2016 speech, Ellison looked back on his own years in Silicon Valley. \"Like any ongoing adventure, I have no idea how it ends,\" he said. Every figure here comes from a source named on screen, or is our own sum.",
+  "sec": "Close",
+  "para": 52,
+  "full_row": 76,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
+   }
+  ]
+ }
+]

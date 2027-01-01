@@ -1,0 +1,117 @@
+{
+ "note": "The hook's categories and raw chain (v1_settings.json); body paragraphs added 1 Jan 2027.",
+ "categories": {
+  "warm": {
+   "A": [
+    0.6,
+    0.36
+   ],
+   "B": [
+    0.82,
+    0.3
+   ],
+   "level": 0.0
+  },
+  "curious": {
+   "A": [
+    0.7,
+    0.38
+   ],
+   "B": [
+    0.9,
+    0.3
+   ],
+   "level": 1.5
+  },
+  "grave": {
+   "A": [
+    0.45,
+    0.4
+   ],
+   "B": [
+    0.35,
+    0.3
+   ],
+   "level": -2.0
+  },
+  "energy": {
+   "A": [
+    0.75,
+    0.33
+   ],
+   "B": [
+    1.02,
+    0.28
+   ],
+   "level": 2.2
+  },
+  "brisk": {
+   "A": [
+    0.55,
+    0.45
+   ],
+   "B": [
+    0.65,
+    0.38
+   ],
+   "level": 0.3
+  }
+ },
+ "paragraphs": {
+  "0": "energy",
+  "1": "warm",
+  "2": "curious",
+  "3": "warm",
+  "4": "curious",
+  "5": "warm",
+  "6": "curious",
+  "7": "warm",
+  "8": "warm",
+  "9": "grave",
+  "10": "curious",
+  "11": "energy",
+  "12": "brisk",
+  "13": "energy",
+  "14": "warm",
+  "15": "brisk",
+  "16": "energy",
+  "17": "grave",
+  "18": "grave",
+  "19": "curious",
+  "20": "warm",
+  "21": "grave",
+  "22": "brisk",
+  "23": "energy",
+  "24": "brisk",
+  "25": "energy",
+  "26": "curious",
+  "27": "warm",
+  "28": "brisk",
+  "29": "curious",
+  "30": "energy",
+  "31": "brisk",
+  "32": "energy",
+  "33": "warm",
+  "34": "curious",
+  "35": "warm",
+  "36": "grave",
+  "37": "brisk",
+  "38": "curious",
+  "39": "grave",
+  "40": "brisk",
+  "41": "curious",
+  "42": "warm",
+  "43": "grave",
+  "44": "curious",
+  "45": "warm",
+  "46": "brisk",
+  "47": "grave",
+  "48": "curious",
+  "49": "warm",
+  "50": "energy",
+  "51": "brisk",
+  "52": "warm"
+ },
+ "chain": "raw",
+ "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain."
+}

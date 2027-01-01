@@ -1,0 +1,352 @@
+[
+ {
+  "p": 7,
+  "say": "Larry Ellison was born in New York City in nineteen forty-four.",
+  "idx": [
+   12
+  ],
+  "text": "Larry Ellison was born in New York City in 1944.",
+  "sec": "Chapter 1: The quitter",
+  "para": 7,
+  "full_row": 12,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Larry Ellison was born in New York City in nineteen forty-four."
+   }
+  ]
+ },
+ {
+  "p": 11,
+  "say": "Ellison and three other men set out to build one.",
+  "idx": [
+   24
+  ],
+  "text": "Ellison and three other men set out to build one.",
+  "sec": "Chapter 1: The quitter",
+  "para": 11,
+  "full_row": 24,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison and three other men set out to build one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison and three other men set out to build one."
+   }
+  ]
+ },
+ {
+  "p": 14,
+  "say": "The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive.",
+  "idx": [
+   33
+  ],
+  "text": "The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.",
+  "sec": "Chapter 2: The hurricane",
+  "para": 14,
+  "full_row": 33,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year.",
+  "idx": [
+   36
+  ],
+  "text": "Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.",
+  "sec": "Chapter 2: The hurricane",
+  "para": 15,
+  "full_row": 36,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll.",
+  "idx": [
+   46
+  ],
+  "text": "Ken Jacobs, an early employee, later said the company had \"a near death experience because of its aggressive accounting\", and that it needed cash just to meet payroll.",
+  "sec": "Chapter 3: The wall",
+  "para": 18,
+  "full_row": 46,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll."
+   }
+  ]
+ },
+ {
+  "p": 22,
+  "say": "That year, Ellison gave Forbes his own verdict.",
+  "idx": [
+   57
+  ],
+  "text": "That year, Ellison gave Forbes his own verdict.",
+  "sec": "Chapter 3: The wall",
+  "para": 22,
+  "full_row": 57,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That year, Ellison gave Forbes his own verdict."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That year, Ellison gave Forbes his own verdict."
+   }
+  ]
+ },
+ {
+  "p": 23,
+  "say": "In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company.",
+  "idx": [
+   60
+  ],
+  "text": "In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.",
+  "sec": "Chapter 3: The wall",
+  "para": 23,
+  "full_row": 60,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   }
+  ]
+ },
+ {
+  "p": 24,
+  "say": "In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing.",
+  "idx": [
+   62
+  ],
+  "text": "In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.",
+  "sec": "Chapter 3: The wall",
+  "para": 24,
+  "full_row": 62,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing."
+   }
+  ]
+ },
+ {
+  "p": 31,
+  "say": "On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+  "idx": [
+   82
+  ],
+  "text": "On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+  "sec": "Chapter 5: The bet",
+  "para": 31,
+  "full_row": 82,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "Oracle Cloud Infrastructure is playing a major part in that effort.",
+  "idx": [
+   93
+  ],
+  "text": "\"Oracle Cloud Infrastructure is playing a major part in that effort.\"",
+  "sec": "Chapter 5: The bet",
+  "para": 33,
+  "full_row": 93,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle Cloud Infrastructure is playing a major part in that effort."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle Cloud Infrastructure is playing a major part in that effort."
+   }
+  ]
+ },
+ {
+  "p": 36,
+  "say": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "idx": [
+   105
+  ],
+  "text": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "sec": "Chapter 5: The bet",
+  "para": 36,
+  "full_row": 105,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others.",
+  "idx": [
+   143
+  ],
+  "text": "In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 46,
+  "full_row": 143,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold.",
+  "idx": [
+   73
+  ],
+  "text": "That summer, renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold.",
+  "sec": "Chapter 4: Gibberish",
+  "para": 28,
+  "full_row": 73,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   }
+  ]
+ },
+ {
+  "p": 30,
+  "say": "That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines.",
+  "idx": [
+   79
+  ],
+  "text": "That's the kind of software behind ChatGPT, and the race, he said, was \"fueling unlimited demand\" for Oracle's machines.",
+  "sec": "Chapter 5: The bet",
+  "para": 30,
+  "full_row": 79,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   }
+  ]
+ }
+]

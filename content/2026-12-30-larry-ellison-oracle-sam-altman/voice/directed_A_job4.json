@@ -1,0 +1,680 @@
+[
+ {
+  "p": 6,
+  "say": "His story starts with a young man giving up on what everyone wanted him to be.",
+  "idx": [
+   11
+  ],
+  "text": "His story starts with a young man giving up on what everyone wanted him to be.",
+  "sec": "Promise",
+  "para": 6,
+  "full_row": 6,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "His story starts with a young man giving up on what everyone wanted him to be."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "His story starts with a young man giving up on what everyone wanted him to be."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "His story starts with a young man giving up on what everyone wanted him to be."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "His story starts with a young man giving up on what everyone wanted him to be."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "His story starts with a young man giving up on what everyone wanted him to be."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "His story starts with a young man giving up on what everyone wanted him to be."
+   }
+  ]
+ },
+ {
+  "p": 9,
+  "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California.",
+  "idx": [
+   17
+  ],
+  "text": "\"So I decided to stop trying.\" He was 21 when he left college, packed everything he owned into his car and drove to California.",
+  "sec": "Chapter 1: The quitter",
+  "para": 8,
+  "full_row": 9,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So I decided to stop trying. He was twenty-one when he left college, packed everything he owned into his car and drove to California."
+   }
+  ]
+ },
+ {
+  "p": 11,
+  "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making.",
+  "idx": [
+   20,
+   21
+  ],
+  "text": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making.",
+  "sec": "Chapter 1: The quitter",
+  "para": 10,
+  "full_row": 11,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "What he could do was write programs. As a teenager, he said, he'd found that it paid him more than a tenured professor was making."
+   }
+  ]
+ },
+ {
+  "p": 29,
+  "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world.",
+  "idx": [
+   64,
+   65
+  ],
+  "text": "By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994. Ellison wanted the top spot too, and in 1997 he said his job was \"to become the number one software company in the world.",
+  "sec": "Chapter 4: Gibberish",
+  "para": 25,
+  "full_row": 29,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "By then, Oracle was making money again, with a profit of two hundred and eighty-three point seven million dollars in the year to May nineteen ninety-four. Ellison wanted the top spot too, and in nineteen ninety-seven he said his job was to become the number one software company in the world."
+   }
+  ]
+ },
+ {
+  "p": 41,
+  "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained.",
+  "idx": [
+   88,
+   89
+  ],
+  "text": "In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before. \"People are running out of inferencing capacity,\" Ellison told them on a call that day, meaning computers to run AI once it has been trained.",
+  "sec": "Chapter 5: The bet",
+  "para": 32,
+  "full_row": 41,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In September, Oracle told investors that its signed orders had jumped to four hundred and fifty-five billion dollars, more than four times what they were a year before. People are running out of inferencing capacity, Ellison told them on a call that day, meaning computers to run AI once it has been trained."
+   }
+  ]
+ },
+ {
+  "p": 44,
+  "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year.",
+  "idx": [
+   94,
+   95,
+   96
+  ],
+  "text": "The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages 60 billion a year.",
+  "sec": "Chapter 5: The bet",
+  "para": 34,
+  "full_row": 44,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The next day, OpenAI made public its own number for July's agreement, more than three hundred billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends to invest. Over five years, by our sum, it averages sixty billion a year."
+   }
+  ]
+ },
+ {
+  "p": 45,
+  "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet.",
+  "idx": [
+   97,
+   98,
+   99
+  ],
+  "text": "OpenAI, by its own count, ended 2025 selling at a pace of more than 20 billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet.",
+  "sec": "Chapter 5: The bet",
+  "para": 34,
+  "full_row": 45,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "OpenAI, by its own count, ended twenty twenty-five selling at a pace of more than twenty billion dollars a year. So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet."
+   }
+  ]
+ },
+ {
+  "p": 48,
+  "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing.",
+  "idx": [
+   106,
+   107,
+   108
+  ],
+  "text": "What the filings do show is growth. In the year to May 2026, sales from renting out computing power rose 77 percent. But Oracle has to build before it can sell, and the bill was growing.",
+  "sec": "Chapter 5: The bet",
+  "para": 37,
+  "full_row": 48,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
+   }
+  ]
+ },
+ {
+  "p": 53,
+  "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on.",
+  "idx": [
+   115,
+   116
+  ],
+  "text": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on.",
+  "sec": "Chapter 6: The bill",
+  "para": 40,
+  "full_row": 53,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
+   }
+  ]
+ },
+ {
+  "p": 62,
+  "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead.",
+  "idx": [
+   137,
+   138,
+   139
+  ],
+  "text": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026. But that says nothing about the years ahead.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 45,
+  "full_row": 62,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
+   }
+  ]
+ },
+ {
+  "p": 64,
+  "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars.",
+  "idx": [
+   142,
+   143,
+   144
+  ],
+  "text": "Demand hasn't stopped. In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about 26 billion dollars.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 46,
+  "full_row": 64,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
+   }
+  ]
+ },
+ {
+  "p": 68,
+  "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold.",
+  "idx": [
+   153,
+   154
+  ],
+  "text": "And Ellison has said what has to happen. On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence \"is going to have to be translated into products that are sold\".",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 48,
+  "full_row": 68,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
+   }
+  ]
+ },
+ {
+  "p": 70,
+  "say": "Of course, the other possibility is you're crazy.",
+  "idx": [
+   158
+  ],
+  "text": "Of course, the other possibility is you're crazy.\"",
+  "sec": "Payoff",
+  "para": 49,
+  "full_row": 70,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Of course, the other possibility is you're crazy."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Of course, the other possibility is you're crazy."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Of course, the other possibility is you're crazy."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Of course, the other possibility is you're crazy."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Of course, the other possibility is you're crazy."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Of course, the other possibility is you're crazy."
+   }
+  ]
+ }
+]

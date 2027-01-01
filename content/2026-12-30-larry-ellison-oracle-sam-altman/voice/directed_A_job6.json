@@ -1,0 +1,631 @@
+[
+ {
+  "p": 10,
+  "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him.",
+  "idx": [
+   18,
+   19
+  ],
+  "text": "His marriage didn't last either. \"She told me I lacked ambition,\" he told the graduates, about the wife who divorced him.",
+  "sec": "Chapter 1: The quitter",
+  "para": 9,
+  "full_row": 10,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His marriage didn't last either. She told me I lacked ambition, he told the graduates, about the wife who divorced him."
+   }
+  ]
+ },
+ {
+  "p": 19,
+  "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted.",
+  "idx": [
+   40,
+   41,
+   42
+  ],
+  "text": "Four years later, in 1990, Oracle's numbers stopped adding up. It had first reported a profit of 117.4 million dollars for the year to May 1990. Almost a third of that profit was later taken back out, along with sales it had already counted.",
+  "sec": "Chapter 3: The wall",
+  "para": 17,
+  "full_row": 19,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Four years later, in nineteen ninety, Oracle's numbers stopped adding up. It had first reported a profit of a hundred and seventeen point four million dollars for the year to May nineteen ninety. Almost a third of that profit was later taken back out, along with sales it had already counted."
+   }
+  ]
+ },
+ {
+  "p": 23,
+  "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them.",
+  "idx": [
+   49,
+   50,
+   51
+  ],
+  "text": "He took the blame, too, as the man who had driven it into that wall. And in 1997, he said what had gone wrong. \"We were having serious management problems all over the place.\" The managers were still the people who had built Oracle with him when it was small, and it had outgrown them.",
+  "sec": "Chapter 3: The wall",
+  "para": 20,
+  "full_row": 23,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "He took the blame, too, as the man who had driven it into that wall. And in nineteen ninety-seven, he said what had gone wrong. We were having serious management problems all over the place. The managers were still the people who had built Oracle with him when it was small, and it had outgrown them."
+   }
+  ]
+ },
+ {
+  "p": 31,
+  "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish.",
+  "idx": [
+   67,
+   68,
+   69
+  ],
+  "text": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September 2008, Ellison said what he made of all the talk. \"It's really complete gibberish.\"",
+  "sec": "Chapter 4: Gibberish",
+  "para": 26,
+  "full_row": 31,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Then another new idea came along, cloud computing, which means renting computers over the internet. In September two thousand eight, Ellison said what he made of all the talk. It's really complete gibberish."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold.",
+  "idx": [
+   72,
+   73
+  ],
+  "text": "In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold.",
+  "sec": "Chapter 4: Gibberish",
+  "para": 28,
+  "full_row": 33,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In September twenty fourteen, after thirty-seven years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold."
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working.",
+  "idx": [
+   100,
+   101,
+   102
+  ],
+  "text": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in 1997, he did say what keeps him working. \"Whenever I feel even remotely close to being at risk of failure, I can't stop working.\"",
+  "sec": "Chapter 5: The bet",
+  "para": 35,
+  "full_row": 46,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+   }
+  ]
+ },
+ {
+  "p": 54,
+  "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year.",
+  "idx": [
+   117,
+   118
+  ],
+  "text": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.",
+  "sec": "Chapter 6: The bill",
+  "para": 41,
+  "full_row": 54,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
+   }
+  ]
+ },
+ {
+  "p": 59,
+  "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent.",
+  "idx": [
+   130,
+   131,
+   132
+  ],
+  "text": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 44,
+  "full_row": 59,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
+   }
+  ]
+ },
+ {
+  "p": 61,
+  "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up.",
+  "idx": [
+   135,
+   136
+  ],
+  "text": "The leases run for 15 to 19 years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 44,
+  "full_row": 61,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
+   }
+  ]
+ },
+ {
+  "p": 69,
+  "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life.",
+  "idx": [
+   155,
+   156,
+   157
+  ],
+  "text": "Nobody knows yet whether that will happen. Back in 2016, talking about his first big idea, Ellison gave those graduates a warning. \"When people start telling you that you're crazy, you just might be on to the most important innovation in your life.",
+  "sec": "Payoff",
+  "para": 49,
+  "full_row": 69,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
+   }
+  ]
+ },
+ {
+  "p": 73,
+  "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.",
+  "idx": [
+   165
+  ],
+  "text": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.",
+  "sec": "Payoff",
+  "para": 50,
+  "full_row": 73,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
+   }
+  ]
+ },
+ {
+  "p": 77,
+  "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?",
+  "idx": [
+   173,
+   174
+  ],
+  "text": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?",
+  "sec": "Close",
+  "para": 52,
+  "full_row": 77,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
+   }
+  ]
+ }
+]

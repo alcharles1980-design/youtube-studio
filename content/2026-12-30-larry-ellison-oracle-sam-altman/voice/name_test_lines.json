@@ -1,0 +1,190 @@
+[
+ {
+  "p": 7,
+  "s": 0,
+  "sec": "Chapter 1: The quitter",
+  "vis": "Chapter name THE QUITTER; a New York street at dawn, 1940s cars; tag NEW YORK CITY, 1944; then a train window at night, card CHICAGO, AT NINE MONTHS OLD; then a small bedroom with one lit lamp, his words across it, \"I BELIEVED UNTIL I WAS TWELVE YEARS OLD THAT I WAS NOT ADOPTED\", LARRY ELLISON, INTERVIEW, 22 MAY 1997. Source: Academy of Achievement, interview and biography.",
+  "text": "Larry Ellison was born in New York City in 1944.",
+  "say": "Larry Ellison was born in New York City in nineteen forty-four.",
+  "row": 12,
+  "names": [
+   "New",
+   "York",
+   "City",
+   "Larry",
+   "Ellison"
+  ]
+ },
+ {
+  "p": 11,
+  "s": 2,
+  "sec": "Chapter 1: The quitter",
+  "vis": "Close on a stack of typed research pages, stamp PUBLISHED BY IBM, 1970; then four desks in a bare office, card 1977: FOUR MEN; then a few creased dollar bills on a desk, card $1,200, tag ALL THE MONEY IN HIS POCKET, BY A 2007 REPORT. Source: Oracle 10-K for the year to May 1994; Academy interview, 22 May 1997; Philippine Star, 26 Nov 2007.",
+  "text": "Ellison and three other men set out to build one.",
+  "say": "Ellison and three other men set out to build one.",
+  "row": 24,
+  "names": [
+   "IBM",
+   "Ellison"
+  ]
+ },
+ {
+  "p": 14,
+  "s": 2,
+  "sec": "Chapter 2: The hurricane",
+  "vis": "An unpaid-bills spike on a desk; then a guarded gate in a Virginia wood at dusk, card FIRST CUSTOMER: THE CIA, 1979, small print THE NAME ORACLE CAME FROM AN EARLIER CIA PROJECT; stamp $48,000, BY A 2007 REPORT; then a wall calendar losing nine pages, card NINE MONTHS TO BE PAID. Source: Computer History Museum, 12 Jun 2007; Philippine Star, 26 Nov 2007.",
+  "text": "The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.",
+  "say": "The first copy sold for forty-eight thousand dollars, and Ellison said the money took nine months to arrive.",
+  "row": 33,
+  "names": [
+   "CIA",
+   "US"
+  ]
+ },
+ {
+  "p": 15,
+  "s": 2,
+  "sec": "Chapter 2: The hurricane",
+  "vis": "A small office with a few dozen coats on hooks; card PLANNED: 50 PEOPLE; his words, \"I NEVER EXPECTED THE COMPANY TO GROW BEYOND 50 PEOPLE\", LARRY ELLISON, 13 MAY 2016; then a chart line doubling and doubling, tag THE GOAL: DOUBLE SALES EVERY YEAR, MIKE HUMPHRIES, WORKED AT ORACLE IN THE 1980S. Source: speech transcript; Computer History Museum, 12 Jun 2007.",
+  "text": "Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.",
+  "say": "Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year.",
+  "row": 36,
+  "names": [
+   "Mike",
+   "Humphries"
+  ]
+ },
+ {
+  "p": 18,
+  "s": 3,
+  "sec": "Chapter 3: The wall",
+  "vis": "Two bars to scale over a dark bank hall, DEBT DUE SOON: MAY 1990 $42.5M, MAY 1991 $180.1M; then a bank door closing, card JANUARY 1991: ITS LINE OF CREDIT CUT, $170M TO $80M, small print THE BANKS ALSO EASED ITS LOAN TERMS; then pay envelopes, half of them empty, his colleague's words \"A NEAR DEATH EXPERIENCE BECAUSE OF ITS AGGRESSIVE ACCOUNTING\", KEN JACOBS, EARLY EMPLOYEE, 12 JUNE 2007. THE BOARD's 1991 column: WHO TRUSTS IT fills (BANKS CUT ITS CREDIT). Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum.",
+  "text": "Ken Jacobs, an early employee, later said the company had \"a near death experience because of its aggressive accounting\", and that it needed cash just to meet payroll.",
+  "say": "Ken Jacobs, an early employee, later said the company had a near death experience because of its aggressive accounting, and that it needed cash just to meet payroll.",
+  "row": 46,
+  "names": [
+   "Ken",
+   "Jacobs"
+  ]
+ },
+ {
+  "p": 22,
+  "s": 1,
+  "sec": "Chapter 3: The wall",
+  "vis": "THE BOARD's 1991 column: PROFIT OR LOSS fills (A LOSS OF $12.4M, YEAR TO MAY 1991, ITS FIRST LOSING YEAR) and WHAT COULD GO WRONG fills (SALES ALREADY REPORTED CAME BACK OUT); the third row stays blank; then a magazine stand in the rain, 1991; card \"YOU PAY A PRICE FOR GROWING TOO RAPIDLY\", LARRY ELLISON, FORBES, 1991, small print AS QUOTED IN A COMPANY HISTORY. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories.",
+  "text": "That year, Ellison gave Forbes his own verdict.",
+  "say": "That year, Ellison gave Forbes his own verdict.",
+  "row": 57,
+  "names": [
+   "Forbes"
+  ]
+ },
+ {
+  "p": 23,
+  "s": 1,
+  "sec": "Chapter 3: The wall",
+  "vis": "A steel mill pouring at night, card NIPPON STEEL LENDS $80M, DECEMBER 1991; then a new tape box, tag NEW VERSION, 1992. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum; Academy of Achievement, biography (the year 1992).",
+  "text": "In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.",
+  "say": "In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company.",
+  "row": 60,
+  "names": [
+   "Nippon",
+   "Steel",
+   "Japanese",
+   "Jacobs"
+  ]
+ },
+ {
+  "p": 24,
+  "s": 1,
+  "sec": "Chapter 3: The wall",
+  "vis": "A document sheet, ORACLE'S QUARTERLY REPORT, NOVEMBER 1993, its own phrases lit in turn: \"INADEQUATE INTERNAL ACCOUNTING CONTROLS\", \"DID NOT ALLEGE ANY FRAUD\", tag ORACLE'S OWN ACCOUNT; card SETTLED 1993, NO WRONGDOING ADMITTED, $100,000 PENALTY; small print SHAREHOLDERS' SUIT SETTLED FOR $23.25M, NO ONE NAMED IN THE FILING; small print REPORTS OF AUGUST 1989 TO NOVEMBER 1990. Source: Oracle 10-Q for the quarter to 30 Nov 1993; Oracle 10-K for the year to May 1994 (the shareholders' suit only).",
+  "text": "In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.",
+  "say": "In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing.",
+  "row": 62,
+  "names": [
+   "SEC"
+  ]
+ },
+ {
+  "p": 31,
+  "s": 1,
+  "sec": "Chapter 5: The bet",
+  "vis": "The White House at dusk in winter; an empty lectern in a lit room, card STARGATE ANNOUNCED, 21 JANUARY 2025; his words, \"BUT THAT WILL EXPAND TO 20\", LARRY ELLISON, THE WHITE HOUSE, 21 JANUARY 2025, small print OF THE 10 BUILDINGS THEN GOING UP IN TEXAS; small tag \"THE MOST IMPORTANT PROJECT OF THIS ERA\", SAM ALTMAN, SAME DAY; card STARGATE INTENDS TO INVEST $500B IN FOUR YEARS: A DIFFERENT NUMBER FROM THE $300B; small print FIRST FUNDERS: SOFTBANK, OPENAI, ORACLE, MGX; ORACLE'S AMOUNT NOT FOUND. Source: US government transcript, 21 Jan 2025; OpenAI, 21 Jan 2025.",
+  "text": "On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+  "say": "On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+  "row": 82,
+  "names": [
+   "Sam",
+   "Altman",
+   "White",
+   "House",
+   "Stargate"
+  ]
+ },
+ {
+  "p": 33,
+  "s": 2,
+  "sec": "Chapter 5: The bet",
+  "vis": "Two chairs being set at a long table, a third already taken by shadow, card 22 SEPTEMBER 2025: TWO NEW CHIEF EXECUTIVES, ELLISON STAYS; then a wide night view of a lit data centre under stars, his words across it, \"PLAYING A MAJOR PART IN THAT EFFORT\", LARRY ELLISON, WRITTEN STATEMENT, 22 SEPTEMBER 2025. Source: Oracle, 22 Sep 2025.",
+  "text": "\"Oracle Cloud Infrastructure is playing a major part in that effort.\"",
+  "say": "Oracle Cloud Infrastructure is playing a major part in that effort.",
+  "row": 93,
+  "names": [
+   "Oracle",
+   "Cloud",
+   "Infrastructure"
+  ]
+ },
+ {
+  "p": 36,
+  "s": 2,
+  "sec": "Chapter 5: The bet",
+  "vis": "A two-column document sheet, ANNOUNCED BY OPENAI: A PARTNERSHIP OF MORE THAN $300B / FILED: SIGNED ORDERS, \"CERTAIN SIGNIFICANT CLOUD CONTRACTS\", THE WORD OPENAI: 0 TIMES; between them AN ORACLE RELEASE OF 1 FEB 2026 LISTS OPENAI AMONG ITS LARGEST CLOUD CUSTOMERS and \"OUR AUDITED RPO\", HILARY MAXSON, FINANCE CHIEF, 14 DECEMBER 2026; small print RPO: SIGNED ORDERS; OPENAI'S PART: NO FIGURE GIVEN. Source: Oracle 10-Q, 15 Dec 2026; Oracle, 1 Feb 2026; Oracle call transcript, 14 Dec 2026.",
+  "text": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "say": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "row": 105,
+  "names": [
+   "Hilary",
+   "Maxson",
+   "OpenAI"
+  ]
+ },
+ {
+  "p": 46,
+  "s": 1,
+  "sec": "Chapter 7: If they can't pay",
+  "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
+  "text": "In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others.",
+  "say": "In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others.",
+  "row": 143,
+  "names": [
+   "Google",
+   "Meta"
+  ]
+ },
+ {
+  "p": 28,
+  "s": 1,
+  "sec": "Chapter 4: Gibberish",
+  "vis": "An office door closing softly, a name plate being unscrewed, no name readable; card CHIEF EXECUTIVE, 1977 TO 2014; then two bars to scale, RENTING OUT COMPUTING POWER, THREE MONTHS: JUNE TO AUGUST 2014 $138M (OF $8.6B OF SALES: LESS THAN 2 CENTS OF EVERY DOLLAR, OUR SUM), SEPTEMBER TO NOVEMBER 2026 $10.0B; small print WHAT ORACLE COUNTS IN THIS LINE HAS CHANGED. Source: Oracle 8-K, 18 Sep 2014; Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026.",
+  "text": "That summer, renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold.",
+  "say": "That summer, renting out computing power, the business OpenAI now uses, brought in less than two cents of every dollar Oracle sold.",
+  "row": 73,
+  "names": [
+   "OpenAI"
+  ]
+ },
+ {
+  "p": 30,
+  "s": 1,
+  "sec": "Chapter 5: The bet",
+  "vis": "Chapter name THE BET; a starting gate at a night race, lights going green; his words across it, \"THE RACE TO BUILD THE WORLD'S GREATEST LARGE LANGUAGE MODEL IS ON\", LARRY ELLISON, WRITTEN STATEMENT, 11 JUNE 2024; card LARGE LANGUAGE MODEL: SOFTWARE TRAINED ON LARGE AMOUNTS OF TEXT; then a side door ajar in the wall of a great lit hall, card IN THROUGH MICROSOFT; small tag \"WE ARE DELIGHTED TO BE WORKING WITH MICROSOFT AND ORACLE\", SAM ALTMAN, SAME DAY. Source: Oracle, 11 Jun 2024; NCSC, 14 Mar 2023.",
+  "text": "That's the kind of software behind ChatGPT, and the race, he said, was \"fueling unlimited demand\" for Oracle's machines.",
+  "say": "That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines.",
+  "row": 79,
+  "names": [
+   "ChatGPT"
+  ]
+ }
+]

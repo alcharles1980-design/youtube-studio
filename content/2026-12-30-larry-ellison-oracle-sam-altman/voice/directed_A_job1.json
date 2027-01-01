@@ -1,0 +1,631 @@
+[
+ {
+  "p": 14,
+  "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said.",
+  "idx": [
+   26,
+   27
+  ],
+  "text": "The experts said that such a database could be built, but that it would never be fast enough to be useful. \"I thought all those so-called computer experts were wrong,\" Ellison said.",
+  "sec": "Chapter 1: The quitter",
+  "para": 12,
+  "full_row": 14,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The experts said that such a database could be built, but that it would never be fast enough to be useful. I thought all those so-called computer experts were wrong, Ellison said."
+   }
+  ]
+ },
+ {
+  "p": 17,
+  "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year.",
+  "idx": [
+   34,
+   35,
+   36
+  ],
+  "text": "Then the company grew. \"I never expected the company to grow beyond 50 people,\" Ellison told the graduates. Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.",
+  "sec": "Chapter 2: The hurricane",
+  "para": 15,
+  "full_row": 17,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Then the company grew. I never expected the company to grow beyond fifty people, Ellison told the graduates. Yet Mike Humphries, who worked there in the nineteen eighties, remembered Ellison's goal, which was to double sales every year."
+   }
+  ]
+ },
+ {
+  "p": 20,
+  "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half.",
+  "idx": [
+   43,
+   44,
+   45
+  ],
+  "text": "Then the cash ran short. In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million. That January, its banks cut its line of credit, the most they would lend it, by more than half.",
+  "sec": "Chapter 3: The wall",
+  "para": 18,
+  "full_row": 20,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the cash ran short. In the year to May nineteen ninety-one, the debt Oracle had to repay soon went from forty-two point five million dollars to a hundred and eighty point one million. That January, its banks cut its line of credit, the most they would lend it, by more than half."
+   }
+  ]
+ },
+ {
+  "p": 25,
+  "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go.",
+  "idx": [
+   54,
+   55
+  ],
+  "text": "\"I had no choice,\" he said, because otherwise there wouldn't be any Oracle left. \"And if I couldn't make that decision, then I had to go.\"",
+  "sec": "Chapter 3: The wall",
+  "para": 21,
+  "full_row": 25,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "I had no choice, he said, because otherwise there wouldn't be any Oracle left. And if I couldn't make that decision, then I had to go."
+   }
+  ]
+ },
+ {
+  "p": 26,
+  "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly.",
+  "idx": [
+   56,
+   57,
+   58
+  ],
+  "text": "Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. \"You pay a price for growing too rapidly.\"",
+  "sec": "Chapter 3: The wall",
+  "para": 22,
+  "full_row": 26,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle ended the year to May nineteen ninety-one with a loss of twelve point four million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. You pay a price for growing too rapidly."
+   }
+  ]
+ },
+ {
+  "p": 38,
+  "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders.",
+  "idx": [
+   81,
+   82,
+   83
+  ],
+  "text": "Seven months later, Oracle came in by the front door. On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders.",
+  "sec": "Chapter 5: The bet",
+  "para": 31,
+  "full_row": 38,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seven months later, Oracle came in by the front door. On the twenty-first of January twenty twenty-five, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI. Oracle was one of its first funders."
+   }
+  ]
+ },
+ {
+  "p": 39,
+  "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty.",
+  "idx": [
+   84
+  ],
+  "text": "There were already 10 buildings going up in Texas, Ellison said, \"but that will expand to 20\".",
+  "sec": "Chapter 5: The bet",
+  "para": 31,
+  "full_row": 39,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "There were already ten buildings going up in Texas, Ellison said, but that will expand to twenty."
+   }
+  ]
+ },
+ {
+  "p": 42,
+  "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round.",
+  "idx": [
+   90
+  ],
+  "text": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round.",
+  "sec": "Chapter 5: The bet",
+  "para": 32,
+  "full_row": 42,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round."
+   }
+  ]
+ },
+ {
+  "p": 47,
+  "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "idx": [
+   103,
+   104,
+   105
+  ],
+  "text": "The 300 billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December 2026 never mentions OpenAI and speaks only of \"certain significant cloud contracts\". That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "sec": "Chapter 5: The bet",
+  "para": 36,
+  "full_row": 47,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
+   }
+  ]
+ },
+ {
+  "p": 49,
+  "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI.",
+  "idx": [
+   109,
+   110
+  ],
+  "text": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.",
+  "sec": "Chapter 6: The bill",
+  "para": 38,
+  "full_row": 49,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
+   }
+  ]
+ },
+ {
+  "p": 56,
+  "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one.",
+  "idx": [
+   122,
+   123,
+   124
+  ],
+  "text": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from 1991.",
+  "sec": "Chapter 6: The bill",
+  "para": 42,
+  "full_row": 56,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places.",
+  "idx": [
+   145,
+   146,
+   147
+  ],
+  "text": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.",
+  "sec": "Chapter 7: If they can't pay",
+  "para": 46,
+  "full_row": 65,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
+   }
+  ]
+ }
+]

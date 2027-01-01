@@ -1,0 +1,629 @@
+[
+ {
+  "p": 3,
+  "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when.",
+  "idx": [
+   5,
+   6
+  ],
+  "text": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when.",
+  "sec": "Promise",
+  "para": 3,
+  "full_row": 3,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them. The terms aren't public, so we can't say who pays how much, or when."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two.",
+  "idx": [
+   28,
+   29,
+   30
+  ],
+  "text": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, \"And in fact we did.\" Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982.",
+  "sec": "Chapter 2: The hurricane",
+  "para": 13,
+  "full_row": 15,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The experts weren't the only ones to beat. The four men wanted to reach the market before IBM, with IBM's own idea. Years later, Ellison could say, And in fact we did. Oracle brought out its database in June nineteen seventy-nine, and IBM's first one didn't follow until February nineteen eighty-two."
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time.",
+  "idx": [
+   37,
+   38,
+   39
+  ],
+  "text": "Ellison remembered running a company with thousands of people, \"growing so fast that it was impossible for anyone to control\". \"It was like sailing in a hurricane,\" he said. Then, in 1986, Oracle sold its shares to the public for the first time.",
+  "sec": "Chapter 2: The hurricane",
+  "para": 16,
+  "full_row": 18,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Ellison remembered running a company with thousands of people, growing so fast that it was impossible for anyone to control. It was like sailing in a hurricane, he said. Then, in nineteen eighty-six, Oracle sold its shares to the public for the first time."
+   }
+  ]
+ },
+ {
+  "p": 22,
+  "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference.",
+  "idx": [
+   47,
+   48
+  ],
+  "text": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that 2007 conference.",
+  "sec": "Chapter 3: The wall",
+  "para": 19,
+  "full_row": 22,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that two thousand seven conference."
+   }
+  ]
+ },
+ {
+  "p": 27,
+  "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company.",
+  "idx": [
+   59,
+   60
+  ],
+  "text": "But Oracle lived. In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.",
+  "sec": "Chapter 3: The wall",
+  "para": 23,
+  "full_row": 27,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "But Oracle lived. In December nineteen ninety-one, a Japanese steel maker, Nippon Steel, lent it money, and in nineteen ninety-two came the new version of its database that Jacobs says saved the company."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said.",
+  "idx": [
+   61,
+   62,
+   63
+  ],
+  "text": "The trouble over its books lasted longer. In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said.",
+  "sec": "Chapter 3: The wall",
+  "para": 24,
+  "full_row": 28,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The trouble over its books lasted longer. In nineteen ninety-three, Oracle settled with the SEC, the U.S. markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said."
+   }
+  ]
+ },
+ {
+  "p": 32,
+  "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud.",
+  "idx": [
+   70,
+   71
+  ],
+  "text": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by 2012 he had stopped fighting the word cloud.",
+  "sec": "Chapter 4: Gibberish",
+  "para": 27,
+  "full_row": 32,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The man who had made his name by ignoring the experts was now the expert himself. In fairness, by twenty twelve he had stopped fighting the word cloud."
+   }
+  ]
+ },
+ {
+  "p": 34,
+  "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent.",
+  "idx": [
+   74,
+   75,
+   76
+  ],
+  "text": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about 1 billion dollars in the year to May 1991, they had grown to 37.8 billion by the year to May 2017. But the next four years added only 7 percent.",
+  "sec": "Chapter 4: Gibberish",
+  "para": 29,
+  "full_row": 34,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about one billion dollars in the year to May nineteen ninety-one, they had grown to thirty-seven point eight billion by the year to May twenty seventeen. But the next four years added only seven percent."
+   }
+  ]
+ },
+ {
+  "p": 36,
+  "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines.",
+  "idx": [
+   78,
+   79
+  ],
+  "text": "Then, in June 2024, Ellison put his name to a statement that began, \"The race to build the world's greatest large language model is on\". That's the kind of software behind ChatGPT, and the race, he said, was \"fueling unlimited demand\" for Oracle's machines.",
+  "sec": "Chapter 5: The bet",
+  "para": 30,
+  "full_row": 36,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then, in June twenty twenty-four, Ellison put his name to a statement that began, The race to build the world's greatest large language model is on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited demand for Oracle's machines."
+   }
+  ]
+ },
+ {
+  "p": 37,
+  "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.",
+  "idx": [
+   80
+  ],
+  "text": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.",
+  "sec": "Chapter 5: The bet",
+  "para": 30,
+  "full_row": 37,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's."
+   }
+  ]
+ },
+ {
+  "p": 40,
+  "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief.",
+  "idx": [
+   85,
+   86,
+   87
+  ],
+  "text": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more for Stargate. Ellison, at 80, was still Oracle's chairman and technology chief.",
+  "sec": "Chapter 5: The bet",
+  "para": 32,
+  "full_row": 40,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "And Texas was only the start. That July, OpenAI and Oracle made the agreement behind the three hundred billion, to build much more for Stargate. Ellison, at eighty, was still Oracle's chairman and technology chief."
+   }
+  ]
+ },
+ {
+  "p": 75,
+  "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.",
+  "idx": [
+   169
+  ],
+  "text": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.",
+  "sec": "Payoff",
+  "para": 51,
+  "full_row": 75,
+  "name": "obv1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+   }
+  ]
+ }
+]
