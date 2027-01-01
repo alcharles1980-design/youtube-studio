@@ -415,8 +415,8 @@ claims:
 - id: c28
   fact: 'February 2026: the bankruptcy line. A SUPPOSED case.'
   says:
-  - Amodei told the Dwarkesh Podcast in February 2026
-  - a trillion dollars a year of compute
+  - Back in February 2026, Amodei told the Dwarkesh Podcast
+  - a trillion dollars of computers a year
   - sales came to only 800 billion
   - There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.
   used_in:
@@ -451,10 +451,9 @@ claims:
   note: In the same answer he says a data centre takes "a year or two" to build; the prospectus says computers are bought 12 to 18 months ahead. So never "years before".
 - id: c30
   fact: 'February 2026: he said being careful was not about the size of the sum.'
-  says:
-  - We're buying a lot. We're buying a hell of a lot.
+  says: []
   used_in:
-  - script
+  - outline
   - screen h05b quote card
   as_of: '2026-02-13'
   source: Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript
@@ -725,7 +724,7 @@ claims:
 - id: c48
   fact: 'Sales in the third quarter of 2026: 16.956 billion dollars (title A).'
   says:
-  - sold 17 billion dollars of it in the three months to September 2026
+  - sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026
   - Here's how that 17 billion splits up
   - Suppose Anthropic sells the 17 billion we started with every quarter for a year
   used_in:
@@ -747,6 +746,7 @@ claims:
   fact: 'Pay-by-use sales, nine months of 2026: 26.306 billion dollars.'
   says:
   - paying by use
+  - usage fees
   used_in:
   - script
   value: 26306000000
@@ -763,6 +763,7 @@ claims:
   fact: 'Subscription sales, nine months of 2026: 6.936 billion dollars.'
   says:
   - or by subscription
+  - through subscriptions
   used_in:
   - script
   value: 6936000000
@@ -1013,6 +1014,7 @@ claims:
   fact: 'Q3 2026: an operating loss of 567 million dollars.'
   says:
   - The next quarter, it slipped back into a loss
+  - It still made a loss
   used_in:
   - script
   value: -567000000
@@ -1025,7 +1027,7 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   stale_after: '2027-01-20'
-  note: 'The day-to-day result, before interest and re-valuing of notes. The company''s own "adjusted" figure for the quarter is a 2.5bn profit: it leaves out pay in shares and gifts. If one is said, say both.'
+  note: 'The day-to-day result, before interest and re-valuing of notes. The company''s own "adjusted" figure for the quarter is a 2.5bn profit: it leaves out pay in shares and gifts. If one is said, say both. CHECKED 1 Jan 2027 (hook, draft 12): the 103 cents explains this day-to-day loss only. The net loss for the same quarter was 23.291bn (same table, page 165), mostly the re-valuing of notes.'
 - id: c67
   fact: 'Net loss, nine months of 2026: 104.039 billion dollars.'
   says: []
@@ -1244,7 +1246,7 @@ claims:
 - id: c81
   fact: 'Total promised spending: about 900.9 billion dollars.'
   says:
-  - It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI
+  - Anthropic has promised to spend far more, about 900 billion, nearly all on computers to run its AI
   - About half of the 900 billion isn't expected
   used_in:
   - script
@@ -1695,9 +1697,10 @@ claims:
   stale_after: '2027-01-20'
 - id: c107
   fact: Priced on 18 November 2026 at 83 dollars a share.
-  says: []
+  says:
+  - at 83 dollars each
   used_in:
-  - outline
+  - script
   value: 83
   unit: USD a share
   as_of: '2026-11-18'
@@ -1726,6 +1729,7 @@ claims:
   fact: 'Raised in all: about 119.5 billion dollars, including the sellers'' part.'
   says:
   - the sale raised about 119.5 billion dollars
+  - the listing raised almost 120 billion in all
   used_in:
   - script
   value: 119500000000
@@ -1738,12 +1742,13 @@ claims:
   retrieved: '2026-12-29'
   saved: research/sources/anthropic-2026-11-25-8k-closing.txt
   counterparty: closed 2026-11-20
-  note: 'READY FOR SPEECH: "about 119.5 billion dollars was raised in all". It includes about 1.96bn that went to the seven founders (c182) and the 26bn private sale (c115); before the banks'' fee. So "raised in all", not "the company got".'
+  note: 'READY FOR SPEECH: "about 119.5 billion dollars was raised in all". It includes about 1.96bn that went to the seven founders (c182) and the 26bn private sale (c115); before the banks'' fee. So "raised in all", not "the company got". CHECKED 1 Jan 2027 (hook, draft 12): "the listing raised almost 120 billion in all" holds with the private sale named, but only 117.6bn of it was sold by the company itself (91.6bn public, 26.0bn private); offered to the scriptwriter: name the founders'' shares too.'
 - id: c110
   fact: 'Shares sold by the company: 1,103,351,354.'
-  says: []
+  says:
+  - In November 2026, Anthropic sold about 1.1 billion shares to the public
   used_in:
-  - outline
+  - script
   value: 1103351354
   unit: shares
   as_of: '2026-11-20'
@@ -1772,7 +1777,7 @@ claims:
 - id: c112
   fact: Dario Amodei sold 3,378,378 shares in the listing.
   says:
-  - has sold shares of his own three times
+  - sold about 3.4 million of his own
   - Three times, founders have sold shares of their own
   used_in:
   - script
@@ -1822,6 +1827,7 @@ claims:
   says:
   - about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them
   - some of the new money came from companies that Anthropic pays
+  - With a private sale, the listing
   used_in:
   - script
   value: 26000000000
@@ -2673,6 +2679,7 @@ claims:
   fact: Together about 103 cents out for each dollar in.
   says:
   - it had costs of about 103 cents
+  - every dollar of sales cost about 103 cents
   used_in:
   - script
   value: 103.3
@@ -2814,9 +2821,10 @@ claims:
   calc: c112 * 7
 - id: c184
   fact: Each founder, Dario Amodei included, sold about 280 million dollars.
-  says: []
+  says:
+  - worth about 280 million dollars
   used_in:
-  - outline
+  - script
   value: 280405374
   unit: USD
   as_of: '2026-11-20'
@@ -3859,7 +3867,6 @@ claims:
 - id: c256
   fact: 'So at least about 74 cents went elsewhere: mostly building models, research and its own use.'
   says:
-  - most of its computer bill did not go on serving the customers who pay
   - most of that computing wasn't for serving customers
   used_in:
   - script
@@ -4306,7 +4313,6 @@ claims:
 - id: c288
   fact: Yearly sales columns 2023, 2024 and 2025 (row for the years only).
   says:
-  - it's more than it sold in 2023, 2024 and 2025 put together
   - running the business in 2025
   used_in:
   - script
@@ -4320,7 +4326,6 @@ claims:
 - id: c289
   fact: 'Quarterly columns Q1 2025 to Q3 2026: sales rose every quarter (row for the period names only).'
   says:
-  - In the first nine months of 2026, by our sum, most of its computer bill
   - over the first nine months of 2026
   - in the first nine months of 2026, roughly double the year before
   - in the second quarter of 2026
@@ -5015,7 +5020,7 @@ claims:
 - id: c335
   fact: 'February 2026: the refusal itself.'
   says:
-  - That was why he wouldn't buy that much
+  - why he wouldn't order a trillion dollars
   used_in:
   - script
   - screen h05 headline and tag
