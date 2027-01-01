@@ -316,6 +316,7 @@ def checks(v, stage):
                          'near_copy', 'scene_similarity', 'shot_kind')],     # the last three: R19 (20 Dec 2026), strict for videos from 2026-12-21 and SpaceX v5+
              ('info_check', tool('info_check', 'info_check.py', lambda v_, c: [v_, '--quiet']), drawn, note),
              ('plan_holds', tool('plan_holds', 'plan_holds.py', env_vis), (spec and has(v, 'voice/sentences.json')) or scene, 'no spec or body timings yet'),
+             ('portraits', tool('portraits', 'portraits.py', lambda v_, c: ['check', v_]), has(v, 'visuals/image_notes.yaml'), 'no picture notes yet'),      # docs/PORTRAITS.md
              ('media_listed', tool('media_listed', 'media_listed.py', env_vis), spec or scene, 'no visuals/spec.py yet'),
              ('frame_fill', frame_fill, spec or scene, 'no visuals/spec.py yet'),
              ('contract render', contract('render', SET_ASIDE if stage == 'pictures' else ()), spec or scene, 'no visuals/spec.py yet')]
