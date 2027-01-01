@@ -678,7 +678,8 @@ def assemble(a):
         audio, sr, rows = join_raw(chosen, J, D)
         one_gain(audio, sr, out / 'chapter.wav'); (out / 'chapter_sentences.json').write_text(json.dumps(rows, indent=0, ensure_ascii=False))
         code, text = fc().check(v.parent, out / 'chapter.wav', out / 'chapter_sentences.json', fc().key_of(v.parent, a.name, a.version))
-        print(text); print(f"his sample to hear: {out / 'chapter.wav'}")
+        sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import voice_sound
+        print(text); print(f"his sample to hear (the film's sound; chapter.wav stays raw for the checks): {voice_sound.finish(out / 'chapter.wav', out / 'chapter_film.wav')}")
         if code: raise SystemExit(code)
         return
     hook_n = sum(1 for r in D.lines if r['p'] < D.hook)

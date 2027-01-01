@@ -4,9 +4,11 @@
   sound(wav, work, video) -> the wav to put in the film
 
 The narration files in voice/ stay as the engine made them: every check (words, breaths, clarity, timing, one reading) measures those. Here, and only here: less boom (220 Hz), more presence (3 kHz) and air
-(5.5 kHz up), sharp s sounds held back, then ONE gain for the whole file to -16 LUFS and a limiter for single peaks. Length and timing do not change: a file that comes out longer, shorter or shifted is refused.
+(5.5 kHz up), sharp s sounds held back, then one gain for the file (hook and body each) to -16 LUFS and a limiter for single peaks. Length and timing do not change: a file that comes out longer, shorter or shifted is refused.
 Films he watched with the raw voice keep it (RAW) until he says otherwise."""
-import pathlib, re, subprocess, sys
+import hashlib, json, os, pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import media_safe
 
 TONE = 'equalizer=f=220:t=q:w=0.8:g=-4,equalizer=f=3000:t=q:w=0.8:g=5.5,treble=g=8:f=5500,deesser=i=0.35'
 LUFS, PEAK = -16.0, 0.80
@@ -34,8 +36,16 @@ def shift(a, b):
     c = np.fft.irfft(np.fft.rfft(y, m) * np.conj(np.fft.rfft(x, m)), m); k = int(np.argmax(c)); return 4 * (k - m if k > m // 2 else k)
 
 
+def setting(video=None):
+    """what the voice of this video's film sounds like: 'raw', or the finished sound's own number (in each film's record, so a film with another sound is known to be old)"""
+    return 'raw' if video is not None and pathlib.Path(video).name in RAW else hashlib.sha256(json.dumps([TONE, LUFS, PEAK]).encode()).hexdigest()[:12]
+
+
 def finish(src, out):
-    src, out = pathlib.Path(src), pathlib.Path(out); toned = out.with_suffix('.tone.wav'); made = out.with_suffix('.part.wav'); out.parent.mkdir(parents=True, exist_ok=True)
+    """made once: the same narration with the same sound keeps the file, so a restarted render keeps everything made from it"""
+    src, out = pathlib.Path(src), pathlib.Path(out); toned, made = (out.with_name(f'{out.stem}.{os.getpid()}.{x}.part.wav') for x in ('tone', 'level')); out.parent.mkdir(parents=True, exist_ok=True)
+    what = dict(voice=hashlib.sha256(src.read_bytes()).hexdigest(), sound=setting())
+    if media_safe.stamped(out, **what): return out
     try:
         _ff('-i', src, '-af', f'aresample=48000,{TONE}', '-c:a', 'pcm_f32le', toned); gain = LUFS - lufs(toned)
         for _ in range(3):      # the limiter takes a little level away: at most three tries
@@ -44,7 +54,7 @@ def finish(src, out):
             gain += miss
         a, b = samples(src), samples(made)
         if abs(len(a) - len(b)) > 48 or abs(shift(a, b)) > 240: raise RuntimeError(f'voice_sound: {src.name} came out {len(b) - len(a)} samples longer and {shift(a, b)} samples late: the pictures would not match')
-        made.replace(out); return out
+        media_safe.commit(made, out); media_safe.stamp(out, **what); return out
     finally: toned.unlink(missing_ok=True); made.unlink(missing_ok=True)
 
 
