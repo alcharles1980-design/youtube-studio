@@ -143,7 +143,7 @@ scenes:
       lines:
       - text: largest customer has reduced its demand forecast for certain Credo products
         claim: c101
-        'on': cut its forecast
+        'on': Its largest customer
       - text: for reasons Credo understands are unrelated to Credo's performance
         claim: c101
         'on': unrelated

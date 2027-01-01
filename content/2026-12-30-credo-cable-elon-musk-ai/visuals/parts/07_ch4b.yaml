@@ -395,7 +395,7 @@ scenes:
     rows:
     - c166
   - f: '"We generally do'
-    'on': We generally
+    'on': commitments
     t: '"We generally do not obtain long-term commitments with our customers"'
     k: quote
     at: R

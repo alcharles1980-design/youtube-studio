@@ -151,7 +151,7 @@ scenes:
       lines:
       - text: displacing optical rack-to-rack connections
         claim: c62
-        'on': replacing light
+        'on': Credo says
     rows:
     - c62
   src: 'Facts: phoenixNAP; Credo website, 28 Apr 2026.'

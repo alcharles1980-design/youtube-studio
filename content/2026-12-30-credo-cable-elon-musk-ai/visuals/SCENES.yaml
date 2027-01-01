@@ -648,7 +648,7 @@ scenes:
       lines:
       - text: displacing optical rack-to-rack connections
         claim: c62
-        'on': replacing light
+        'on': Credo says
     shot:
       framing: medium
       place: inside
@@ -3180,7 +3180,7 @@ scenes:
       lines:
       - text: largest customer has reduced its demand forecast for certain Credo products
         claim: c101
-        'on': cut its forecast
+        'on': Its largest customer
       - text: for reasons Credo understands are unrelated to Credo's performance
         claim: c101
         'on': unrelated
@@ -4147,7 +4147,7 @@ scenes:
       lines:
       - text: 'Customer A: 51%'
         claim: c26
-        'on': filing says
+        'on': He didn't name
       - text: 'Name: none'
         claim: c26
         'on': Customer A
@@ -4975,9 +4975,9 @@ scenes:
     text:
       type: quote
       words: '"We generally do not obtain long-term commitments with our customers"'
-      arrives_on: We generally
+      arrives_on: commitments
       place: right third
-      at_about_s: 720.13
+      at_about_s: 722.26
       who: Credo's annual report
       when: 15 June 2026
       where: Form 10-K
@@ -5438,7 +5438,7 @@ scenes:
       lines:
       - text: Marvell active electrical cable (AEC) product line
         claim: c126
-        'on': 8 December 2026
+        'on': launched its own
     shot:
       framing: medium
       place: inside
