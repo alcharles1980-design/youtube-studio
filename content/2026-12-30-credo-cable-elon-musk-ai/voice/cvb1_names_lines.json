@@ -1,0 +1,591 @@
+[
+ {
+  "p": 2,
+  "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "idx": [
+   4
+  ],
+  "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "sec": "Hook",
+  "para": 2,
+  "full_row": 4,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   }
+  ]
+ },
+ {
+  "p": 1,
+  "say": "We think it's xAI, Elon Musk's AI company.",
+  "idx": [
+   3
+  ],
+  "text": "We think it's xAI, Elon Musk's AI company.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 3,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "We think it's xAI, Elon Musk's AI company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "We think it's xAI, Elon Musk's AI company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "We think it's xAI, Elon Musk's AI company."
+   }
+  ]
+ },
+ {
+  "p": 4,
+  "say": "What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet.",
+  "idx": [
+   8
+  ],
+  "text": "What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet.",
+  "sec": "Promise",
+  "para": 4,
+  "full_row": 8,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet."
+   }
+  ]
+ },
+ {
+  "p": 7,
+  "say": "This row ran on light, known in the trade as optics.",
+  "idx": [
+   18
+  ],
+  "text": "This row ran on light, known in the trade as optics.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 7,
+  "full_row": 18,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "This row ran on light, known in the trade as optics."
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap.",
+  "idx": [
+   21
+  ],
+  "text": "Again and again a link would let go for a moment and come straight back, which engineers call a flap.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 8,
+  "full_row": 21,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap."
+   }
+  ]
+ },
+ {
+  "p": 9,
+  "say": "His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly.",
+  "idx": [
+   25
+  ],
+  "text": "His customer was losing \"about 20 to 30% of their productivity\" because it was \"fighting link flaps constantly\".",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 9,
+  "full_row": 25,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly."
+   }
+  ]
+ },
+ {
+  "p": 10,
+  "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.",
+  "idx": [
+   29
+  ],
+  "text": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 10,
+  "full_row": 29,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size."
+   }
+  ]
+ },
+ {
+  "p": 14,
+  "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems.",
+  "idx": [
+   49
+  ],
+  "text": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables \"offer the stable transport platform we need to build such massive systems\".",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 14,
+  "full_row": 49,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "Job Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year.",
+  "idx": [
+   51
+  ],
+  "text": "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 15,
+  "full_row": 51,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   }
+  ]
+ },
+ {
+  "p": 17,
+  "say": "In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market.",
+  "idx": [
+   60
+  ],
+  "text": "In between, in January 2022, its shares started trading on the Nasdaq stock market.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 17,
+  "full_row": 60,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   }
+  ]
+ },
+ {
+  "p": 27,
+  "say": "He didn't name it there, and the filing says only Customer A.",
+  "idx": [
+   93
+  ],
+  "text": "He didn't name it there, and the filing says only Customer A.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27,
+  "full_row": 93,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "He didn't name it there, and the filing says only Customer A."
+   }
+  ]
+ },
+ {
+  "p": 35,
+  "say": "In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "idx": [
+   127
+  ],
+  "text": "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 35,
+  "full_row": 127,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   }
+  ]
+ },
+ {
+  "p": 37,
+  "say": "The next day, Brennan was back on stage at the Barclays conference.",
+  "idx": [
+   133
+  ],
+  "text": "The next day, Brennan was back on stage at the Barclays conference.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 37,
+  "full_row": 133,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference."
+   }
+  ]
+ },
+ {
+  "p": 38,
+  "say": "On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "idx": [
+   139
+  ],
+  "text": "On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38,
+  "full_row": 139,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   }
+  ]
+ },
+ {
+  "p": 40,
+  "say": "On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares.",
+  "idx": [
+   148
+  ],
+  "text": "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares.",
+  "sec": "Chapter 6: He buys light",
+  "para": 40,
+  "full_row": 148,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   }
+  ]
+ },
+ {
+  "p": 40,
+  "say": "SpaceX already owned xAI.",
+  "idx": [
+   147
+  ],
+  "text": "SpaceX already owned xAI.",
+  "sec": "Chapter 6: He buys light",
+  "para": 40,
+  "full_row": 147,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX already owned xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX already owned xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX already owned xAI."
+   }
+  ]
+ },
+ {
+  "p": 41,
+  "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers.",
+  "idx": [
+   150
+  ],
+  "text": "On 1 September 2026, Brennan wrote about Credo: \"Our portfolio now spans connectivity from millimeters to kilometers\".",
+  "sec": "Chapter 6: He buys light",
+  "para": 41,
+  "full_row": 150,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
+  "idx": [
+   118
+  ],
+  "text": "In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 33,
+  "full_row": 118,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five."
+   }
+  ]
+ },
+ {
+  "p": 47,
+  "say": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts.",
+  "idx": [
+   170
+  ],
+  "text": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts.",
+  "sec": "Close",
+  "para": 47,
+  "full_row": 170,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts."
+   }
+  ]
+ }
+]

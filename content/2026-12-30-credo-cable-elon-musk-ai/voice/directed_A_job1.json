@@ -1,0 +1,681 @@
+[
+ {
+  "p": 4,
+  "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+  "idx": [
+   7,
+   8,
+   9
+  ],
+  "text": "The story starts in the spring of 2024, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+  "sec": "Promise",
+  "para": 4,
+  "full_row": 4,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+   }
+  ]
+ },
+ {
+  "p": 5,
+  "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh.",
+  "idx": [
+   10,
+   11,
+   12
+  ],
+  "text": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh.",
+  "sec": "Promise",
+  "para": 5,
+  "full_row": 5,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far.",
+  "idx": [
+   35,
+   36,
+   37
+  ],
+  "text": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 11,
+  "full_row": 15,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+   }
+  ]
+ },
+ {
+  "p": 24,
+  "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
+  "idx": [
+   52,
+   53
+  ],
+  "text": "Brennan was still at Marvell then, where he spent 11 years, and he took over at Credo in December 2013. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 15,
+  "full_row": 24,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+   }
+  ]
+ },
+ {
+  "p": 25,
+  "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist.",
+  "idx": [
+   54,
+   55,
+   56
+  ],
+  "text": "So, in about 2017 or 2018, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 16,
+  "full_row": 25,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+   }
+  ]
+ },
+ {
+  "p": 30,
+  "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess.",
+  "idx": [
+   66,
+   67
+  ],
+  "text": "But a lot was resting on one buyer, because in the three months to January 2023 a single customer made up 52 percent of Credo's sales. Credo didn't say who it was, so we won't guess.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 18,
+  "full_row": 30,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+   }
+  ]
+ },
+ {
+  "p": 32,
+  "say": "That cut, and a weaker economy, made Credo lower its own forecast too.",
+  "idx": [
+   71
+  ],
+  "text": "That cut, and a weaker economy, made Credo lower its own forecast too.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 19,
+  "full_row": 32,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+   }
+  ]
+ },
+ {
+  "p": 35,
+  "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors.",
+  "idx": [
+   77,
+   78
+  ],
+  "text": "On the day he had to report that, in May 2023, Brennan was already writing about where computing was heading. \"Compute is now facing a new horizon – generative AI\", he told investors.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 22,
+  "full_row": 35,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "If a filing ever puts another name there, we're wrong.",
+  "idx": [
+   97
+  ],
+  "text": "If a filing ever puts another name there, we're wrong.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27,
+  "full_row": 43,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "If a filing ever puts another name there, we're wrong."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "If a filing ever puts another name there, we're wrong."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "If a filing ever puts another name there, we're wrong."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "If a filing ever puts another name there, we're wrong."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "If a filing ever puts another name there, we're wrong."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "If a filing ever puts another name there, we're wrong."
+   }
+  ]
+ },
+ {
+  "p": 52,
+  "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today.",
+  "idx": [
+   119,
+   120
+  ],
+  "text": "By December 2026 he was speaking of seven metres or six for that next speed. Neither is further than today.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 33,
+  "full_row": 52,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+   }
+  ]
+ },
+ {
+  "p": 60,
+  "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job.",
+  "idx": [
+   136,
+   137
+  ],
+  "text": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 37,
+  "full_row": 60,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+   }
+  ]
+ },
+ {
+  "p": 72,
+  "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year.",
+  "idx": [
+   160,
+   161
+  ],
+  "text": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about 90 percent in its last full year.",
+  "sec": "Payoff",
+  "para": 44,
+  "full_row": 72,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+   }
+  ]
+ },
+ {
+  "p": 76,
+  "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales.",
+  "idx": [
+   166,
+   167,
+   168
+  ],
+  "text": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of 2027, and that should show how far copper can reach. And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales.",
+  "sec": "Payoff",
+  "para": 46,
+  "full_row": 76,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+   }
+  ]
+ }
+]

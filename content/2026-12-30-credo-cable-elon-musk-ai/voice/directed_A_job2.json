@@ -1,0 +1,682 @@
+[
+ {
+  "p": 7,
+  "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way.",
+  "idx": [
+   14,
+   15
+  ],
+  "text": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 6,
+  "full_row": 7,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+   }
+  ]
+ },
+ {
+  "p": 10,
+  "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
+  "idx": [
+   21,
+   22,
+   23
+  ],
+  "text": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 8,
+  "full_row": 10,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+   }
+  ]
+ },
+ {
+  "p": 17,
+  "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed.",
+  "idx": [
+   40,
+   41,
+   42
+  ],
+  "text": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 12,
+  "full_row": 17,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+   }
+  ]
+ },
+ {
+  "p": 20,
+  "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
+  "idx": [
+   46
+  ],
+  "text": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 13,
+  "full_row": 20,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+   }
+  ]
+ },
+ {
+  "p": 23,
+  "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Job Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year.",
+  "idx": [
+   50,
+   51
+  ],
+  "text": "The company that engineer was praising had failed the first time it tried to make a cable like this. Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 15,
+  "full_row": 23,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Jobe Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it.",
+  "idx": [
+   61,
+   62,
+   63
+  ],
+  "text": "Credo's sales for that whole financial year were 106 million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December 2024, they were hardly talking about it.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 17,
+  "full_row": 28,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+   }
+  ]
+ },
+ {
+  "p": 38,
+  "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected.",
+  "idx": [
+   82,
+   83,
+   84
+  ],
+  "text": "When the growth did come, it came fast. Brennan wrote in December 2024 that the turning point had arrived. In his words: \"we are experiencing even greater demand than initially projected\".",
+  "sec": "Chapter 4: One buyer",
+  "para": 25,
+  "full_row": 38,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+   }
+  ]
+ },
+ {
+  "p": 44,
+  "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone.",
+  "idx": [
+   98,
+   99,
+   100
+  ],
+  "text": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about 272 million dollars in a year. About 85 percent of that rise came from this buyer alone.",
+  "sec": "Chapter 4: One buyer",
+  "para": 28,
+  "full_row": 44,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+   }
+  ]
+ },
+ {
+  "p": 45,
+  "say": "One other big buyer shrank, and everyone else, taken together, grew.",
+  "idx": [
+   101
+  ],
+  "text": "One other big buyer shrank, and everyone else, taken together, grew.",
+  "sec": "Chapter 4: One buyer",
+  "para": 28,
+  "full_row": 45,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One other big buyer shrank, and everyone else, taken together, grew."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One other big buyer shrank, and everyone else, taken together, grew."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One other big buyer shrank, and everyone else, taken together, grew."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One other big buyer shrank, and everyone else, taken together, grew."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One other big buyer shrank, and everyone else, taken together, grew."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "One other big buyer shrank, and everyone else, taken together, grew."
+   }
+  ]
+ },
+ {
+  "p": 59,
+  "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule.",
+  "idx": [
+   133,
+   134,
+   135
+  ],
+  "text": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 37,
+  "full_row": 59,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares.",
+  "idx": [
+   146,
+   147,
+   148
+  ],
+  "text": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares.",
+  "sec": "Chapter 6: He buys light",
+  "para": 40,
+  "full_row": 65,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+   }
+  ]
+ },
+ {
+  "p": 69,
+  "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
+  "idx": [
+   154,
+   155
+  ],
+  "text": "On the December 2026 call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
+  "sec": "Chapter 6: He buys light",
+  "para": 42,
+  "full_row": 69,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+   }
+  ]
+ },
+ {
+  "p": 75,
+  "say": "But if that day comes, the man with the copper cable already has a light company.",
+  "idx": [
+   165
+  ],
+  "text": "But if that day comes, the man with the copper cable already has a light company.",
+  "sec": "Payoff",
+  "para": 45,
+  "full_row": 75,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that day comes, the man with the copper cable already has a light company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that day comes, the man with the copper cable already has a light company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that day comes, the man with the copper cable already has a light company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that day comes, the man with the copper cable already has a light company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that day comes, the man with the copper cable already has a light company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But if that day comes, the man with the copper cable already has a light company."
+   }
+  ]
+ }
+]

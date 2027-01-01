@@ -1,0 +1,1504 @@
+{
+ "note": "hook paragraphs as v1; body directed 1 Jan 2027",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer.",
+     "tone": "land the figure",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "That's about half its total.",
+     "tone": "the turn: one customer is half",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Its official report gives no name.",
+     "tone": "plain, a small mystery",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "We think it's xAI, Elon Musk's AI company.",
+     "tone": "the narrator's own view, lean in",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+     "tone": "a story: the scare; 'In twenty twenty-three' set apart",
+     "pace": 0.96,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.6
+    },
+    {
+     "s": 1,
+     "text": "By the end, you'll know both, and what could send AI builders back to light.",
+     "tone": "a promise, steady",
+     "pace": 0.97,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The story starts in the spring of 2024, when xAI came to Credo very frustrated.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The trick is in the plugs.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Picture a runner at each end, who reads a smudged note and writes it out fresh.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That's how Brennan tells it, and he sells the cable, so weigh it that way.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 7,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "There were two older ways to join machines like that.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "This row ran on light, known in the trade as optics.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "\"They were using all optics previously\", Brennan says on a page of Credo's website dated December 2025.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 8,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Again and again a link would let go for a moment and come straight back, which engineers call a flap.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 9,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Brennan has put a figure on it.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "His customer was losing \"about 20 to 30% of their productivity\" because it was \"fighting link flaps constantly\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "At worst, that's 30 hours of every 100 gone.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 10,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Links of light can drop for many reasons.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "At the back of a data hall he sees buckets of the plug-in parts that send and receive the light.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "\"They're full of optics\", he says, and nobody can tell him what's wrong with any of them.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 11,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Back at xAI, the row itself was about to change.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It was moving into a data centre of its own.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "That changed how far the links had to run.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "His copper couldn't reach that far.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "But in xAI's new row of just six racks, seven metres would reach every link.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 7,
+     "text": "The trouble was that the cable Credo was offering reached only three.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 12,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So xAI asked him to stretch it from three metres to seven.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "If Credo could do that, xAI told him, it could build a group of machines whose links don't drop.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo had reached seven metres before, but only at half the speed.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 13,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 14,
+   "section": "Chapter 1: Eighteen racks",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables \"offer the stable transport platform we need to build such massive systems\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 15,
+   "section": "Chapter 2: Laughed at",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The company that engineer was praising had failed the first time it tried to make a cable like this.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Brennan was still at Marvell then, where he spent 11 years, and he took over at Credo in December 2013.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 16,
+   "section": "Chapter 2: Laughed at",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So, in about 2017 or 2018, Brennan and his team made a bet.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "They'd realised that otherwise the product might never exist.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "People laughed at them, and even friendly rivals suggested it might not be the smartest move.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Looking back in December 2026, Brennan said it had played out just the way they'd thought.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "section": "Chapter 2: Laughed at",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The first of these cables came in 2018, so by the time xAI asked, Credo had been working on them for about six years.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In between, in January 2022, its shares started trading on the Nasdaq stock market.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo's sales for that whole financial year were 106 million dollars, about a fifth of what it now sells in three months.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "AI would later help to change those numbers.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Yet when Credo listed its shares, Brennan said in December 2024, they were hardly talking about it.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 18,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "What Brennan did have to talk about, that first year on the stock market, was a big number.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In November 2022 Brennan put it in his own words, for the full financial year: \"we continue to expect we will achieve at least $200 million in revenue\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But a lot was resting on one buyer, because in the three months to January 2023 a single customer made up 52 percent of Credo's sales.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Credo didn't say who it was, so we won't guess.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 19,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then that buyer pulled back.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On 14 February 2023, Credo put out a short filing, an official notice to investors.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Its largest customer had cut its forecast for some Credo products, \"for reasons Credo understands are unrelated to Credo's performance\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "That cut, and a weaker economy, made Credo lower its own forecast too.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 20,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 21,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then the numbers came in.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Sales had gone from 54 million dollars in one quarter to 32 million in the next.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The year Brennan had expected to bring in at least 200 million dollars ended at 184 million.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 22,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On the day he had to report that, in May 2023, Brennan was already writing about where computing was heading.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"Compute is now facing a new horizon – generative AI\", he told investors.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 23,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "And after a year in which one buyer had mattered so much, he described a different kind of growth.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In August 2023, Brennan wrote: \"We believe our growth will be led by multiple customers\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 24,
+   "section": "Chapter 3: Fifty-two percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 25,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "When the growth did come, it came fast.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Brennan wrote in December 2024 that the turning point had arrived.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In his words: \"we are experiencing even greater demand than initially projected\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "He put that down to AI, and to deeper ties with customers.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "That's nearly seven times as much in two years, and along the way its loss turned into a profit.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 26,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "And it was still going in the latest quarter, to October 2026, when Credo's sales doubled on the same quarter a year before.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 27,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "One buyer was far bigger than the rest that quarter.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On the December 2026 call, Brennan told investors that a single customer had come to about half of the quarter's sales.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "He didn't name it there, and the filing says only Customer A.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "But later on that call he named xAI as the customer that had surged.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "The next two in the filing's table were about 12 percent each, so no other buyer came close.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "That's why we take Customer A to be xAI.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "If a filing ever puts another name there, we're wrong.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 28,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Credo's sales for the quarter had gone up by about 272 million dollars in a year.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "About 85 percent of that rise came from this buyer alone.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "One other big buyer shrank, and everyone else, taken together, grew.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That buyer's jump begins at a low point, though.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "We followed the buyer back through six quarters of filings.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo doesn't always give a customer the same letter, so the matching is ours.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "The quarter the jump starts from was the smallest of the six, at about 43 million dollars.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "What swings up this fast can swing down again.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 30,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Under Brennan, Credo has leaned on one buyer even harder than this.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In the year to May 2025, a different customer made up 63 percent of its sales, nearly two dollars in every three.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "It's the big buyer whose purchases fell in the comparison just now.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 31,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Brennan has an answer for swings like these.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 32,
+   "section": "Chapter 4: One buyer",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "But Brennan was talking about customers who speed up, and in February 2023 one had slowed down.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "And in general, Credo's customers aren't tied down by much.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo's annual report from June 2026 puts it this way: \"We generally do not obtain long-term commitments with our customers\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 33,
+   "section": "Chapter 5: The eighth metre",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "By December 2026 he was speaking of seven metres or six for that next speed.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Neither is further than today.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 34,
+   "section": "Chapter 5: The eighth metre",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "For some, seven is already too short.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But its links were longer than seven metres, and it couldn't redesign.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "So the two companies went to work on a steadier link of light instead.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 35,
+   "section": "Chapter 5: The eighth metre",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Not everyone insists on copper between racks, either.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Broadcom is on Credo's own list of rivals.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Linking racks is the very job Credo's cable does, up to seven metres.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 36,
+   "section": "Chapter 5: The eighth metre",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then came a longer copper cable, from a company Brennan knows well.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "With an optional extra, Marvell claims up to 12 metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 37,
+   "section": "Chapter 5: The eighth metre",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The next day, Brennan was back on stage at the Barclays conference.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Part of his pay rides on Credo's sales and its share price.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "On that stage he gave his rule.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "If you can use copper, he said, you will use copper.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Never in history, he claimed, has light replaced copper where copper could do the job.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 38,
+   "section": "Chapter 6: He buys light",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Yet the man who gave that rule had already made a second bet, and this one was on light.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo was building a platform that runs from copper to light, Brennan wrote that day.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "It was there to solve \"the two constraints that matter most at scale: reliability and power efficiency\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "In plain words, he was after links that don't drop, on less power.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 39,
+   "section": "Chapter 6: He buys light",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The deal closed on 28 May 2026, and it was worth 1.3 billion dollars.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That's about as much as everything Credo had sold in its whole financial year, which had ended that same month.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 40,
+   "section": "Chapter 6: He buys light",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Less than six weeks later, the other side of this story bought into light as well.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "SpaceX already owned xAI.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 41,
+   "section": "Chapter 6: He buys light",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On 1 September 2026, Brennan wrote about Credo: \"Our portfolio now spans connectivity from millimeters to kilometers\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On a call that day, he said Credo was on track for more than 600 million dollars of sales from light in the year to about May 2027.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "If he's right, light alone would bring in more than the whole company had sold two years earlier.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "He expects his cables to keep growing too, but light to grow faster.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 42,
+   "section": "Chapter 6: He buys light",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On the December 2026 call, an analyst asked him whether customers might move to light.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 43,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So why did Musk's AI company trade light for copper?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 44,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "One customer made up about half of Credo's sales in the latest quarter, and ten made up about 90 percent in its last full year.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 45,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "When Credo's largest customer cut its forecast in 2023, in a weaker economy too, sales fell by about two fifths in a quarter.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But if that day comes, the man with the copper cable already has a light company.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 46,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Two things should tell us more.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Marvell expects its cables to be on general sale in the first three months of 2027, and that should show how far copper can reach.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 47,
+   "section": "Close",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "This video is for education only, not investment advice.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "If you ran Credo, what would worry you more, one buyer or one more metre?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  }
+ ]
+}

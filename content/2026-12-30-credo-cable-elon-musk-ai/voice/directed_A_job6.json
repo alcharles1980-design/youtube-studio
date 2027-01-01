@@ -1,0 +1,630 @@
+[
+ {
+  "p": 8,
+  "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics.",
+  "idx": [
+   16,
+   17,
+   18
+  ],
+  "text": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 7,
+  "full_row": 8,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+   }
+  ]
+ },
+ {
+  "p": 13,
+  "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them.",
+  "idx": [
+   29,
+   30,
+   31
+  ],
+  "text": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. \"They're full of optics\", he says, and nobody can tell him what's wrong with any of them.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 10,
+  "full_row": 13,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+   }
+  ]
+ },
+ {
+  "p": 27,
+  "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market.",
+  "idx": [
+   59,
+   60
+  ],
+  "text": "The first of these cables came in 2018, so by the time xAI asked, Credo had been working on them for about six years. In between, in January 2022, its shares started trading on the Nasdaq stock market.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 17,
+  "full_row": 27,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+   }
+  ]
+ },
+ {
+  "p": 29,
+  "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue.",
+  "idx": [
+   64,
+   65
+  ],
+  "text": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November 2022 Brennan put it in his own words, for the full financial year: \"we continue to expect we will achieve at least $200 million in revenue\".",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 18,
+  "full_row": 29,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+   }
+  ]
+ },
+ {
+  "p": 42,
+  "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI.",
+  "idx": [
+   94,
+   95,
+   96
+  ],
+  "text": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about 12 percent each, so no other buyer came close. That's why we take Customer A to be xAI.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27,
+  "full_row": 42,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours.",
+  "idx": [
+   102,
+   103,
+   104
+  ],
+  "text": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours.",
+  "sec": "Chapter 4: One buyer",
+  "para": 29,
+  "full_row": 46,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+   }
+  ]
+ },
+ {
+  "p": 47,
+  "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again.",
+  "idx": [
+   105,
+   106,
+   107
+  ],
+  "text": "The quarter the jump starts from was the smallest of the six, at about 43 million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again.",
+  "sec": "Chapter 4: One buyer",
+  "para": 29,
+  "full_row": 47,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+   }
+  ]
+ },
+ {
+  "p": 48,
+  "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now.",
+  "idx": [
+   108,
+   109,
+   110
+  ],
+  "text": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May 2025, a different customer made up 63 percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now.",
+  "sec": "Chapter 4: One buyer",
+  "para": 30,
+  "full_row": 48,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+   }
+  ]
+ },
+ {
+  "p": 49,
+  "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
+  "idx": [
+   111,
+   112,
+   113
+  ],
+  "text": "Brennan has an answer for swings like these. On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
+  "sec": "Chapter 4: One buyer",
+  "para": 31,
+  "full_row": 49,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+   }
+  ]
+ },
+ {
+  "p": 56,
+  "say": "Linking racks is the very job Credo's cable does, up to seven metres.",
+  "idx": [
+   128
+  ],
+  "text": "Linking racks is the very job Credo's cable does, up to seven metres.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 35,
+  "full_row": 56,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Linking racks is the very job Credo's cable does, up to seven metres."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Linking racks is the very job Credo's cable does, up to seven metres."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Linking racks is the very job Credo's cable does, up to seven metres."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Linking racks is the very job Credo's cable does, up to seven metres."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Linking racks is the very job Credo's cable does, up to seven metres."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Linking racks is the very job Credo's cable does, up to seven metres."
+   }
+  ]
+ },
+ {
+  "p": 58,
+  "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
+  "idx": [
+   132
+  ],
+  "text": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 36,
+  "full_row": 58,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+   }
+  ]
+ },
+ {
+  "p": 70,
+  "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
+  "idx": [
+   156
+  ],
+  "text": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
+  "sec": "Chapter 6: He buys light",
+  "para": 42,
+  "full_row": 70,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+   }
+  ]
+ }
+]

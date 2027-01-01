@@ -1,0 +1,678 @@
+[
+ {
+  "p": 6,
+  "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light.",
+  "idx": [
+   13
+  ],
+  "text": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light.",
+  "sec": "Promise",
+  "para": 5,
+  "full_row": 6,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+   }
+  ]
+ },
+ {
+  "p": 9,
+  "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
+  "idx": [
+   19,
+   20
+  ],
+  "text": "\"They were using all optics previously\", Brennan says on a page of Credo's website dated December 2025. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 7,
+  "full_row": 9,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
+  "idx": [
+   27,
+   28
+  ],
+  "text": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 10,
+  "full_row": 12,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+   }
+  ]
+ },
+ {
+  "p": 14,
+  "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six.",
+  "idx": [
+   32,
+   33,
+   34
+  ],
+  "text": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 11,
+  "full_row": 14,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+   }
+  ]
+ },
+ {
+  "p": 21,
+  "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
+  "idx": [
+   47,
+   48
+  ],
+  "text": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 14,
+  "full_row": 21,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+   }
+  ]
+ },
+ {
+  "p": 41,
+  "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A.",
+  "idx": [
+   91,
+   92,
+   93
+  ],
+  "text": "One buyer was far bigger than the rest that quarter. On the December 2026 call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27,
+  "full_row": 41,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+   }
+  ]
+ },
+ {
+  "p": 57,
+  "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
+  "idx": [
+   129,
+   130,
+   131
+  ],
+  "text": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026. With an optional extra, Marvell claims up to 12 metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 36,
+  "full_row": 57,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+   }
+  ]
+ },
+ {
+  "p": 61,
+  "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "idx": [
+   138,
+   139
+  ],
+  "text": "Yet the man who gave that rule had already made a second bet, and this one was on light. On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38,
+  "full_row": 61,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+   }
+  ]
+ },
+ {
+  "p": 66,
+  "say": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
+  "idx": [
+   149
+  ],
+  "text": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
+  "sec": "Chapter 6: He buys light",
+  "para": 40,
+  "full_row": 66,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+   }
+  ]
+ },
+ {
+  "p": 67,
+  "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven.",
+  "idx": [
+   150,
+   151
+  ],
+  "text": "On 1 September 2026, Brennan wrote about Credo: \"Our portfolio now spans connectivity from millimeters to kilometers\". On a call that day, he said Credo was on track for more than 600 million dollars of sales from light in the year to about May 2027.",
+  "sec": "Chapter 6: He buys light",
+  "para": 41,
+  "full_row": 67,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+   }
+  ]
+ },
+ {
+  "p": 71,
+  "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
+  "idx": [
+   157,
+   158,
+   159
+  ],
+  "text": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
+  "sec": "Payoff",
+  "para": 43,
+  "full_row": 71,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+   }
+  ]
+ },
+ {
+  "p": 73,
+  "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
+  "idx": [
+   162
+  ],
+  "text": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
+  "sec": "Payoff",
+  "para": 44,
+  "full_row": 73,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+   }
+  ]
+ },
+ {
+  "p": 78,
+  "say": "If you ran Credo, what would worry you more, one buyer or one more metre?",
+  "idx": [
+   172
+  ],
+  "text": "If you ran Credo, what would worry you more, one buyer or one more metre?",
+  "sec": "Close",
+  "para": 47,
+  "full_row": 78,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+   }
+  ]
+ }
+]

@@ -1,0 +1,629 @@
+[
+ {
+  "p": 11,
+  "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone.",
+  "idx": [
+   24,
+   25,
+   26
+  ],
+  "text": "Brennan has put a figure on it. His customer was losing \"about 20 to 30% of their productivity\" because it was \"fighting link flaps constantly\". At worst, that's 30 hours of every 100 gone.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 9,
+  "full_row": 11,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
+  "idx": [
+   43
+  ],
+  "text": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 12,
+  "full_row": 18,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+   }
+  ]
+ },
+ {
+  "p": 19,
+  "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime.",
+  "idx": [
+   44,
+   45
+  ],
+  "text": "On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 13,
+  "full_row": 19,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+   }
+  ]
+ },
+ {
+  "p": 22,
+  "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems.",
+  "idx": [
+   49
+  ],
+  "text": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables \"offer the stable transport platform we need to build such massive systems\".",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 14,
+  "full_row": 22,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
+  "idx": [
+   72,
+   73
+  ],
+  "text": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 20,
+  "full_row": 33,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+   }
+  ]
+ },
+ {
+  "p": 34,
+  "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million.",
+  "idx": [
+   74,
+   75,
+   76
+  ],
+  "text": "Then the numbers came in. Sales had gone from 54 million dollars in one quarter to 32 million in the next. The year Brennan had expected to bring in at least 200 million dollars ended at 184 million.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 21,
+  "full_row": 34,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+   }
+  ]
+ },
+ {
+  "p": 40,
+  "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
+  "idx": [
+   88,
+   89,
+   90
+  ],
+  "text": "And it was still going in the latest quarter, to October 2026, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
+  "sec": "Chapter 4: One buyer",
+  "para": 26,
+  "full_row": 40,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+   }
+  ]
+ },
+ {
+  "p": 55,
+  "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "idx": [
+   125,
+   126,
+   127
+  ],
+  "text": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 35,
+  "full_row": 55,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+   }
+  ]
+ },
+ {
+  "p": 62,
+  "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power.",
+  "idx": [
+   140,
+   141,
+   142
+  ],
+  "text": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve \"the two constraints that matter most at scale: reliability and power efficiency\". In plain words, he was after links that don't drop, on less power.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38,
+  "full_row": 62,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+   }
+  ]
+ },
+ {
+  "p": 63,
+  "say": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
+  "idx": [
+   143
+  ],
+  "text": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38,
+  "full_row": 63,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+   }
+  ]
+ },
+ {
+  "p": 68,
+  "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster.",
+  "idx": [
+   152,
+   153
+  ],
+  "text": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster.",
+  "sec": "Chapter 6: He buys light",
+  "para": 41,
+  "full_row": 68,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+   }
+  ]
+ },
+ {
+  "p": 77,
+  "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts. This video is for education only, not investment advice.",
+  "idx": [
+   169,
+   170,
+   171
+  ],
+  "text": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts. This video is for education only, not investment advice.",
+  "sec": "Close",
+  "para": 47,
+  "full_row": 77,
+  "name": "cvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts. This video is for education only, not investment advice."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts. This video is for education only, not investment advice."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts. This video is for education only, not investment advice."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts. This video is for education only, not investment advice."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts. This video is for education only, not investment advice."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we red in transcripts. This video is for education only, not investment advice."
+   }
+  ]
+ }
+]

@@ -1,0 +1,886 @@
+[
+ {
+  "p": 0,
+  "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer. That's about half its total.",
+  "idx": [
+   0,
+   1
+  ],
+  "text": "In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer. That's about half its total.",
+  "sec": "Hook",
+  "para": 0
+ },
+ {
+  "p": 1,
+  "say": "Its official report gives no name. We think it's xAI, Elon Musk's AI company.",
+  "idx": [
+   2,
+   3
+  ],
+  "text": "Its official report gives no name. We think it's xAI, Elon Musk's AI company.",
+  "sec": "Hook",
+  "para": 1
+ },
+ {
+  "p": 2,
+  "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "idx": [
+   4
+  ],
+  "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "sec": "Hook",
+  "para": 2
+ },
+ {
+  "p": 3,
+  "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.",
+  "idx": [
+   5,
+   6
+  ],
+  "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.",
+  "sec": "Hook",
+  "para": 3
+ },
+ {
+  "p": 4,
+  "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+  "idx": [
+   7,
+   8,
+   9
+  ],
+  "text": "The story starts in the spring of 2024, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+  "sec": "Promise",
+  "para": 4
+ },
+ {
+  "p": 5,
+  "say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh.",
+  "idx": [
+   10,
+   11,
+   12
+  ],
+  "text": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh.",
+  "sec": "Promise",
+  "para": 5
+ },
+ {
+  "p": 6,
+  "say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light.",
+  "idx": [
+   13
+  ],
+  "text": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light.",
+  "sec": "Promise",
+  "para": 5
+ },
+ {
+  "p": 7,
+  "say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way.",
+  "idx": [
+   14,
+   15
+  ],
+  "text": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row 18 racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 6
+ },
+ {
+  "p": 8,
+  "say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics.",
+  "idx": [
+   16,
+   17,
+   18
+  ],
+  "text": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 7
+ },
+ {
+  "p": 9,
+  "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
+  "idx": [
+   19,
+   20
+  ],
+  "text": "\"They were using all optics previously\", Brennan says on a page of Credo's website dated December 2025. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 7
+ },
+ {
+  "p": 10,
+  "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
+  "idx": [
+   21,
+   22,
+   23
+  ],
+  "text": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 8
+ },
+ {
+  "p": 11,
+  "say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone.",
+  "idx": [
+   24,
+   25,
+   26
+  ],
+  "text": "Brennan has put a figure on it. His customer was losing \"about 20 to 30% of their productivity\" because it was \"fighting link flaps constantly\". At worst, that's 30 hours of every 100 gone.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 9
+ },
+ {
+  "p": 12,
+  "say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
+  "idx": [
+   27,
+   28
+  ],
+  "text": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 10
+ },
+ {
+  "p": 13,
+  "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them.",
+  "idx": [
+   29,
+   30,
+   31
+  ],
+  "text": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. \"They're full of optics\", he says, and nobody can tell him what's wrong with any of them.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 10
+ },
+ {
+  "p": 14,
+  "say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six.",
+  "idx": [
+   32,
+   33,
+   34
+  ],
+  "text": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 11
+ },
+ {
+  "p": 15,
+  "say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far.",
+  "idx": [
+   35,
+   36,
+   37
+  ],
+  "text": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 11
+ },
+ {
+  "p": 16,
+  "say": "But in xAI's new row of just six racks, seven metres would reach every link. The trouble was that the cable Credo was offering reached only three.",
+  "idx": [
+   38,
+   39
+  ],
+  "text": "But in xAI's new row of just six racks, seven metres would reach every link. The trouble was that the cable Credo was offering reached only three.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 11
+ },
+ {
+  "p": 17,
+  "say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed.",
+  "idx": [
+   40,
+   41,
+   42
+  ],
+  "text": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 12
+ },
+ {
+  "p": 18,
+  "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
+  "idx": [
+   43
+  ],
+  "text": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 12
+ },
+ {
+  "p": 19,
+  "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime.",
+  "idx": [
+   44,
+   45
+  ],
+  "text": "On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 13
+ },
+ {
+  "p": 20,
+  "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
+  "idx": [
+   46
+  ],
+  "text": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 13
+ },
+ {
+  "p": 21,
+  "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
+  "idx": [
+   47,
+   48
+  ],
+  "text": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 14
+ },
+ {
+  "p": 22,
+  "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems.",
+  "idx": [
+   49
+  ],
+  "text": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables \"offer the stable transport platform we need to build such massive systems\".",
+  "sec": "Chapter 1: Eighteen racks",
+  "para": 14
+ },
+ {
+  "p": 23,
+  "say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Job Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year.",
+  "idx": [
+   50,
+   51
+  ],
+  "text": "The company that engineer was praising had failed the first time it tried to make a cable like this. Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 15
+ },
+ {
+  "p": 24,
+  "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
+  "idx": [
+   52,
+   53
+  ],
+  "text": "Brennan was still at Marvell then, where he spent 11 years, and he took over at Credo in December 2013. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 15
+ },
+ {
+  "p": 25,
+  "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist.",
+  "idx": [
+   54,
+   55,
+   56
+  ],
+  "text": "So, in about 2017 or 2018, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 16
+ },
+ {
+  "p": 26,
+  "say": "People laughed at them, and even friendly rivals suggested it might not be the smartest move. Looking back in December twenty twenty-six, Brennan said it had played out just the way they'd thought.",
+  "idx": [
+   57,
+   58
+  ],
+  "text": "People laughed at them, and even friendly rivals suggested it might not be the smartest move. Looking back in December 2026, Brennan said it had played out just the way they'd thought.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 16
+ },
+ {
+  "p": 27,
+  "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market.",
+  "idx": [
+   59,
+   60
+  ],
+  "text": "The first of these cables came in 2018, so by the time xAI asked, Credo had been working on them for about six years. In between, in January 2022, its shares started trading on the Nasdaq stock market.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 17
+ },
+ {
+  "p": 28,
+  "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it.",
+  "idx": [
+   61,
+   62,
+   63
+  ],
+  "text": "Credo's sales for that whole financial year were 106 million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December 2024, they were hardly talking about it.",
+  "sec": "Chapter 2: Laughed at",
+  "para": 17
+ },
+ {
+  "p": 29,
+  "say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue.",
+  "idx": [
+   64,
+   65
+  ],
+  "text": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November 2022 Brennan put it in his own words, for the full financial year: \"we continue to expect we will achieve at least $200 million in revenue\".",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 18
+ },
+ {
+  "p": 30,
+  "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess.",
+  "idx": [
+   66,
+   67
+  ],
+  "text": "But a lot was resting on one buyer, because in the three months to January 2023 a single customer made up 52 percent of Credo's sales. Credo didn't say who it was, so we won't guess.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 18
+ },
+ {
+  "p": 31,
+  "say": "Then that buyer pulled back. On the fourteenth of February twenty twenty-three, Credo put out a short filing, an official notice to investors. Its largest customer had cut its forecast for some Credo products, for reasons Credo understands are unrelated to Credo's performance.",
+  "idx": [
+   68,
+   69,
+   70
+  ],
+  "text": "Then that buyer pulled back. On 14 February 2023, Credo put out a short filing, an official notice to investors. Its largest customer had cut its forecast for some Credo products, \"for reasons Credo understands are unrelated to Credo's performance\".",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 19
+ },
+ {
+  "p": 32,
+  "say": "That cut, and a weaker economy, made Credo lower its own forecast too.",
+  "idx": [
+   71
+  ],
+  "text": "That cut, and a weaker economy, made Credo lower its own forecast too.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 19
+ },
+ {
+  "p": 33,
+  "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
+  "idx": [
+   72,
+   73
+  ],
+  "text": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 20
+ },
+ {
+  "p": 34,
+  "say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million.",
+  "idx": [
+   74,
+   75,
+   76
+  ],
+  "text": "Then the numbers came in. Sales had gone from 54 million dollars in one quarter to 32 million in the next. The year Brennan had expected to bring in at least 200 million dollars ended at 184 million.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 21
+ },
+ {
+  "p": 35,
+  "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon – generative AI, he told investors.",
+  "idx": [
+   77,
+   78
+  ],
+  "text": "On the day he had to report that, in May 2023, Brennan was already writing about where computing was heading. \"Compute is now facing a new horizon – generative AI\", he told investors.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 22
+ },
+ {
+  "p": 36,
+  "say": "And after a year in which one buyer had mattered so much, he described a different kind of growth. In August twenty twenty-three, Brennan wrote: We believe our growth will be led by multiple customers.",
+  "idx": [
+   79,
+   80
+  ],
+  "text": "And after a year in which one buyer had mattered so much, he described a different kind of growth. In August 2023, Brennan wrote: \"We believe our growth will be led by multiple customers\".",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 23
+ },
+ {
+  "p": 37,
+  "say": "Even so, the whole year to April twenty twenty-four came in hardly higher than the one before, and Credo lost money.",
+  "idx": [
+   81
+  ],
+  "text": "Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money.",
+  "sec": "Chapter 3: Fifty-two percent",
+  "para": 24
+ },
+ {
+  "p": 38,
+  "say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected.",
+  "idx": [
+   82,
+   83,
+   84
+  ],
+  "text": "When the growth did come, it came fast. Brennan wrote in December 2024 that the turning point had arrived. In his words: \"we are experiencing even greater demand than initially projected\".",
+  "sec": "Chapter 4: One buyer",
+  "para": 25
+ },
+ {
+  "p": 39,
+  "say": "He put that down to AI, and to deeper ties with customers. Credo sold a hundred and ninety-three million dollars' worth in the year to April twenty twenty-four, and one point three billion in the year to May twenty twenty-six. That's nearly seven times as much in two years, and along the way its loss turned into a profit.",
+  "idx": [
+   85,
+   86,
+   87
+  ],
+  "text": "He put that down to AI, and to deeper ties with customers. Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026. That's nearly seven times as much in two years, and along the way its loss turned into a profit.",
+  "sec": "Chapter 4: One buyer",
+  "para": 25
+ },
+ {
+  "p": 40,
+  "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
+  "idx": [
+   88,
+   89,
+   90
+  ],
+  "text": "And it was still going in the latest quarter, to October 2026, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
+  "sec": "Chapter 4: One buyer",
+  "para": 26
+ },
+ {
+  "p": 41,
+  "say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A.",
+  "idx": [
+   91,
+   92,
+   93
+  ],
+  "text": "One buyer was far bigger than the rest that quarter. On the December 2026 call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27
+ },
+ {
+  "p": 42,
+  "say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI.",
+  "idx": [
+   94,
+   95,
+   96
+  ],
+  "text": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about 12 percent each, so no other buyer came close. That's why we take Customer A to be xAI.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27
+ },
+ {
+  "p": 43,
+  "say": "If a filing ever puts another name there, we're wrong.",
+  "idx": [
+   97
+  ],
+  "text": "If a filing ever puts another name there, we're wrong.",
+  "sec": "Chapter 4: One buyer",
+  "para": 27
+ },
+ {
+  "p": 44,
+  "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone.",
+  "idx": [
+   98,
+   99,
+   100
+  ],
+  "text": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about 272 million dollars in a year. About 85 percent of that rise came from this buyer alone.",
+  "sec": "Chapter 4: One buyer",
+  "para": 28
+ },
+ {
+  "p": 45,
+  "say": "One other big buyer shrank, and everyone else, taken together, grew.",
+  "idx": [
+   101
+  ],
+  "text": "One other big buyer shrank, and everyone else, taken together, grew.",
+  "sec": "Chapter 4: One buyer",
+  "para": 28
+ },
+ {
+  "p": 46,
+  "say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours.",
+  "idx": [
+   102,
+   103,
+   104
+  ],
+  "text": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours.",
+  "sec": "Chapter 4: One buyer",
+  "para": 29
+ },
+ {
+  "p": 47,
+  "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again.",
+  "idx": [
+   105,
+   106,
+   107
+  ],
+  "text": "The quarter the jump starts from was the smallest of the six, at about 43 million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again.",
+  "sec": "Chapter 4: One buyer",
+  "para": 29
+ },
+ {
+  "p": 48,
+  "say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now.",
+  "idx": [
+   108,
+   109,
+   110
+  ],
+  "text": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May 2025, a different customer made up 63 percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now.",
+  "sec": "Chapter 4: One buyer",
+  "para": 30
+ },
+ {
+  "p": 49,
+  "say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
+  "idx": [
+   111,
+   112,
+   113
+  ],
+  "text": "Brennan has an answer for swings like these. On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
+  "sec": "Chapter 4: One buyer",
+  "para": 31
+ },
+ {
+  "p": 50,
+  "say": "But Brennan was talking about customers who speed up, and in February twenty twenty-three one had slowed down. And in general, Credo's customers aren't tied down by much. Credo's annual report from June twenty twenty-six puts it this way: We generally do not obtain long-term commitments with our customers.",
+  "idx": [
+   114,
+   115,
+   116
+  ],
+  "text": "But Brennan was talking about customers who speed up, and in February 2023 one had slowed down. And in general, Credo's customers aren't tied down by much. Credo's annual report from June 2026 puts it this way: \"We generally do not obtain long-term commitments with our customers\".",
+  "sec": "Chapter 4: One buyer",
+  "para": 32
+ },
+ {
+  "p": 51,
+  "say": "One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short. In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
+  "idx": [
+   117,
+   118
+  ],
+  "text": "One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short. In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 33
+ },
+ {
+  "p": 52,
+  "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today.",
+  "idx": [
+   119,
+   120
+  ],
+  "text": "By December 2026 he was speaking of seven metres or six for that next speed. Neither is further than today.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 33
+ },
+ {
+  "p": 53,
+  "say": "For some, seven is already too short. Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says. But its links were longer than seven metres, and it couldn't redesign.",
+  "idx": [
+   121,
+   122,
+   123
+  ],
+  "text": "For some, seven is already too short. Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says. But its links were longer than seven metres, and it couldn't redesign.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 34
+ },
+ {
+  "p": 54,
+  "say": "So the two companies went to work on a steadier link of light instead.",
+  "idx": [
+   124
+  ],
+  "text": "So the two companies went to work on a steadier link of light instead.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 34
+ },
+ {
+  "p": 55,
+  "say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "idx": [
+   125,
+   126,
+   127
+  ],
+  "text": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 35
+ },
+ {
+  "p": 56,
+  "say": "Linking racks is the very job Credo's cable does, up to seven metres.",
+  "idx": [
+   128
+  ],
+  "text": "Linking racks is the very job Credo's cable does, up to seven metres.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 35
+ },
+ {
+  "p": 57,
+  "say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
+  "idx": [
+   129,
+   130,
+   131
+  ],
+  "text": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026. With an optional extra, Marvell claims up to 12 metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 36
+ },
+ {
+  "p": 58,
+  "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
+  "idx": [
+   132
+  ],
+  "text": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 36
+ },
+ {
+  "p": 59,
+  "say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule.",
+  "idx": [
+   133,
+   134,
+   135
+  ],
+  "text": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 37
+ },
+ {
+  "p": 60,
+  "say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job.",
+  "idx": [
+   136,
+   137
+  ],
+  "text": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job.",
+  "sec": "Chapter 5: The eighth metre",
+  "para": 37
+ },
+ {
+  "p": 61,
+  "say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "idx": [
+   138,
+   139
+  ],
+  "text": "Yet the man who gave that rule had already made a second bet, and this one was on light. On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38
+ },
+ {
+  "p": 62,
+  "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power.",
+  "idx": [
+   140,
+   141,
+   142
+  ],
+  "text": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve \"the two constraints that matter most at scale: reliability and power efficiency\". In plain words, he was after links that don't drop, on less power.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38
+ },
+ {
+  "p": 63,
+  "say": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
+  "idx": [
+   143
+  ],
+  "text": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
+  "sec": "Chapter 6: He buys light",
+  "para": 38
+ },
+ {
+  "p": 64,
+  "say": "The deal closed on the twenty-eighth of May twenty twenty-six, and it was worth one point three billion dollars. That's about as much as everything Credo had sold in its whole financial year, which had ended that same month.",
+  "idx": [
+   144,
+   145
+  ],
+  "text": "The deal closed on 28 May 2026, and it was worth 1.3 billion dollars. That's about as much as everything Credo had sold in its whole financial year, which had ended that same month.",
+  "sec": "Chapter 6: He buys light",
+  "para": 39
+ },
+ {
+  "p": 65,
+  "say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares.",
+  "idx": [
+   146,
+   147,
+   148
+  ],
+  "text": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares.",
+  "sec": "Chapter 6: He buys light",
+  "para": 40
+ },
+ {
+  "p": 66,
+  "say": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
+  "idx": [
+   149
+  ],
+  "text": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
+  "sec": "Chapter 6: He buys light",
+  "para": 40
+ },
+ {
+  "p": 67,
+  "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven.",
+  "idx": [
+   150,
+   151
+  ],
+  "text": "On 1 September 2026, Brennan wrote about Credo: \"Our portfolio now spans connectivity from millimeters to kilometers\". On a call that day, he said Credo was on track for more than 600 million dollars of sales from light in the year to about May 2027.",
+  "sec": "Chapter 6: He buys light",
+  "para": 41
+ },
+ {
+  "p": 68,
+  "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster.",
+  "idx": [
+   152,
+   153
+  ],
+  "text": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster.",
+  "sec": "Chapter 6: He buys light",
+  "para": 41
+ },
+ {
+  "p": 69,
+  "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
+  "idx": [
+   154,
+   155
+  ],
+  "text": "On the December 2026 call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
+  "sec": "Chapter 6: He buys light",
+  "para": 42
+ },
+ {
+  "p": 70,
+  "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
+  "idx": [
+   156
+  ],
+  "text": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
+  "sec": "Chapter 6: He buys light",
+  "para": 42
+ },
+ {
+  "p": 71,
+  "say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
+  "idx": [
+   157,
+   158,
+   159
+  ],
+  "text": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
+  "sec": "Payoff",
+  "para": 43
+ },
+ {
+  "p": 72,
+  "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year.",
+  "idx": [
+   160,
+   161
+  ],
+  "text": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about 90 percent in its last full year.",
+  "sec": "Payoff",
+  "para": 44
+ },
+ {
+  "p": 73,
+  "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
+  "idx": [
+   162
+  ],
+  "text": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
+  "sec": "Payoff",
+  "para": 44
+ },
+ {
+  "p": 74,
+  "say": "When Credo's largest customer cut its forecast in twenty twenty-three, in a weaker economy too, sales fell by about two fifths in a quarter. More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe.",
+  "idx": [
+   163,
+   164
+  ],
+  "text": "When Credo's largest customer cut its forecast in 2023, in a weaker economy too, sales fell by about two fifths in a quarter. More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe.",
+  "sec": "Payoff",
+  "para": 45
+ },
+ {
+  "p": 75,
+  "say": "But if that day comes, the man with the copper cable already has a light company.",
+  "idx": [
+   165
+  ],
+  "text": "But if that day comes, the man with the copper cable already has a light company.",
+  "sec": "Payoff",
+  "para": 45
+ },
+ {
+  "p": 76,
+  "say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales.",
+  "idx": [
+   166,
+   167,
+   168
+  ],
+  "text": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of 2027, and that should show how far copper can reach. And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales.",
+  "sec": "Payoff",
+  "para": 46
+ },
+ {
+  "p": 77,
+  "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts. This video is for education only, not investment advice.",
+  "idx": [
+   169,
+   170,
+   171
+  ],
+  "text": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts. This video is for education only, not investment advice.",
+  "sec": "Close",
+  "para": 47
+ },
+ {
+  "p": 78,
+  "say": "If you ran Credo, what would worry you more, one buyer or one more metre?",
+  "idx": [
+   172
+  ],
+  "text": "If you ran Credo, what would worry you more, one buyer or one more metre?",
+  "sec": "Close",
+  "para": 47
+ }
+]
