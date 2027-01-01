@@ -1508,7 +1508,7 @@ scenes:
     seconds: 5.93
     text:
       type: sum
-      words: Down from $3.6bn two years before
+      words: 'Sales falling: $3.6bn to $2.3bn'
       arrives_on: 3.6 billion
       place: lower band, full width
       at_about_s: 224.18

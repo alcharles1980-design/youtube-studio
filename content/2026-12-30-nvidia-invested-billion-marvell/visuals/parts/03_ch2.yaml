@@ -79,7 +79,7 @@ scenes:
     people: true
   - f: dollars' worth
     'on': 3.6 billion
-    t: Down from $3.6bn two years before
+    t: 'Sales falling: $3.6bn to $2.3bn'
     k: sum
     at: LB
     sh: w i g p c
