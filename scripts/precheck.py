@@ -3,7 +3,7 @@
 
 usage: python3 scripts/precheck.py content/<folder> [--stage script|pictures|render] [--serial] [--json]
   A NOTE row does not fail: still areas, bare background and shot rotation only advise on scene films (Albert, 29 Dec 2026).
-  --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check
+  --stage  script   (default when no pictures exist) ai_tells (known-wrong wording, R10 fragments), fix_quotes, contract_check --stage script, quote_ground, xbrl_match, evidence_check; with a scene plan: screen_audit, reading_time
            pictures the script checks + scene_events, card_sources, overlay_overlap, docpage_quotes, media_listed, variety_check, R18 imagery checks (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check, ai_disclosure), info_check, plan_holds, frame_fill (the newest pictures pack's stills),
                     contract_check --stage render (the PICTURES-REVIEW / ROUNDS-PICTURES / LISTEN-BODY lines are what the later reviews and voice produce, so they are shown but do not count here)
            render   the pictures checks + the whole of contract_check --stage render (nothing set aside)
@@ -129,6 +129,24 @@ def frame_fill(v, ctx):
     pack = contract_check.newest_pack(pathlib.Path(v))
     if pack is None: return 'FAIL', 'no pictures pack of this video yet: python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>'
     return tool('', 'frame_fill.py', lambda v_, c: [v_, pack, '--quiet'])(v, ctx)
+
+
+def screen_audit(v, ctx):
+    """(31 Dec 2026, PILOT_LESSONS 233) one report in audits/ (<date>_screen_audit_*.md, or _card_audit_) that names 90% or more of the plan's pictures: every screen was read against its row in
+    one pass before a fact review sees the screens. FAIL for videos started from 2027-01-01; a NOTE for older ones, which were under way when it was made."""
+    sys.path.insert(0, str(QA)); import scene_plan
+    names = [pathlib.PurePosixPath(str(p.get('file'))).stem for _, _, p, _ in scene_plan.pictures(v)]; best, where = 0, ''
+    for f in sorted([*(v / 'audits').glob('*_screen_audit*.md'), *(v / 'audits').glob('*_card_audit*.md')]):
+        text = f.read_text(errors='ignore'); n = sum(x in text for x in names)
+        if n >= best: best, where = n, f.name
+    if names and best >= .9 * len(names): return 'PASS', f'{where} names {best} of {len(names)} screens'
+    return ('FAIL' if v.name[:10] >= '2027-01-01' else 'NOTE'), f'no audit of all screens ({where or "none saved"}: {best} of {len(names)}): the source-researcher audits them in one pass, before a fact review'
+
+
+def reading_time(v, ctx):
+    """(31 Dec 2026, PILOT_LESSONS 236) words against seconds on the plan. Advice: the numbers are not calibrated on a phone."""
+    s, d = tool('', 'legibility.py', lambda v_, c: [v_, '--plan'])(v, ctx)
+    return ('NOTE' if s == 'PASS' and d.startswith('WARN') else s), d
 
 
 def advises(label, fn):
@@ -284,7 +302,8 @@ def checks(v, stage):
             ('ai_tells', tool('ai_tells', 'ai_tells.py', lambda v_, c: [v_ / 'script.md'], ai_tells_ok), True, ''),
             ('fix_quotes', tool('fix_quotes', 'fix_quotes.py', lambda v_, c: [v_]), True, ''),
             ('contract script', contract('script'), True, ''),
-            *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')]]      # PILOT_LESSONS 217-219
+            *[(n, tool(n, f'{n}.py', lambda v_, c: [v_, '--quiet']), claims, 'no claims.yaml yet') for n in ('quote_ground', 'xbrl_match', 'evidence_check')],      # PILOT_LESSONS 217-219
+            ('screen_audit', screen_audit, scene, 'no scene plan yet'), ('reading_time', reading_time, scene, 'no scene plan yet')]
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
     rows += [('scene_events', tool('scene_events', 'scene_events.py', env_vis), drawn, note),

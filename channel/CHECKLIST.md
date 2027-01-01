@@ -78,10 +78,12 @@ Stage order: written once, in `channel/AGENT_STANDARDS.md` section 2a (the secti
 - [ ] Says what the video will answer ("three reasons")
 - [ ] One line of credibility: who is talking or where the numbers come from
 
-- [ ] PILOT_LESSONS 234 -> opening checked against the fault list in FIRST_CUT.md, and repaired, before a review round is used (no check)
+- [ ] PILOT_LESSONS 234 -> opening checked against the fault list in FIRST_CUT.md, and repaired, before a review round is used (opening_check)
 
 ## Before the first fact review of the screens (gate 6)
-- [ ] PILOT_LESSONS 233 -> one audit of ALL screens by the source-researcher, saved in audits/, every fault fixed (no check)
+- [ ] PILOT_LESSONS 233 -> one audit of ALL screens by the source-researcher, saved in audits/, every fault fixed (precheck)
+- [ ] PILOT_LESSONS 235 -> every label keeps the noun its figure measures (card_sources)
+- [ ] PILOT_LESSONS 236 -> reading time measured on the plan with `legibility.py --plan`, crowded screens thinned (legibility)
 
 ## Before the render (gate 7b)
 - [ ] seam_stills.py: hold map 0 HIGH; every MEDIUM answered; every seam sheet looked at
