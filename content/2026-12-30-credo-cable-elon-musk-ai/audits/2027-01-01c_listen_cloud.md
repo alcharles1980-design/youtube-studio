@@ -1,0 +1,10 @@
+# Sound checks in the cloud: commit f254fa9f4bca, run credocableel-check-20270101T171757-f5e55a, 18.8 job minutes
+DONE = it ran and its report is saved (read its flags); FOUND = it ran and found faults; NOT RUN = nothing was checked, never a pass.
+
+- quotes_joins: NOT RUN (1032 s): voice/narration.wav sha256 61655253fa5e22033d36426243cb35dcec48fdd2712b2037d992a9b39233d542: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)
+- listen_close: NOT RUN (492 s): voice/body.wav sha256 030f4d3fb141b6d71b8f5af4fea2dd82579ca0e1b56b548c4235239b759d6186: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)
+- listen_body: NOT RUN (334 s): voice/body.wav sha256 030f4d3fb141b6d71b8f5af4fea2dd82579ca0e1b56b548c4235239b759d6186: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)
+- scrap_check: NOT RUN (132 s): voice/narration.wav sha256 61655253fa5e22033d36426243cb35dcec48fdd2712b2037d992a9b39233d542: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)
+- monotony: NOT RUN (7 s): voice/body.wav sha256 030f4d3fb141b6d71b8f5af4fea2dd82579ca0e1b56b548c4235239b759d6186: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)
+- listen_hook: NOT RUN (18 s): voice/hook_mix.wav sha256 d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)
+- listen_hook_close: NOT RUN (15 s): voice/hook_mix.wav sha256 d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147: commit f254fa9f4bca was judged and 1 file(s) differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/media.json (its voice rows)

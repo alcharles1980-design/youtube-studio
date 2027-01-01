@@ -151,8 +151,8 @@
 "text": "\"They were using all optics previously\", Brennan says on a page of Credo's website dated December 2025.",
 "say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five.",
 "t0": 62.985,
-"dur": 6.545,
-"take": "009_04",
+"dur": 6.56,
+"take": "009_02",
 "passage": 9
 },
 {
@@ -162,9 +162,9 @@
 "vis": "Two older cables side by side: a short thick copper one, tag SHORT AND THICK, and one carrying light, tag COSTS MORE, USES MORE POWER, stamp AS CREDO DESCRIBES THEM; then his words along the glowing row, \"THEY WERE USING ALL OPTICS PREVIOUSLY\", BILL BRENNAN, CREDO'S WEBSITE, PAGE DATED 10 DECEMBER 2025 (c22); last, two papers, WEBSITE: NO NAME and BANK CONFERENCE, 10 DECEMBER 2025: XAI, stamp SAME STORY: OUR MATCH. No drawn person (R6). Source: Credo Form 10-K, 15 Jun 2026; Credo website, 10 Dec 2025; Barclays conference transcript, 10 Dec 2025.",
 "text": "The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
 "say": "The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI.",
-"t0": 69.53,
+"t0": 69.545,
 "dur": 7.36,
-"take": "009_04",
+"take": "009_02",
 "passage": 9
 },
 {
@@ -174,8 +174,8 @@
 "vis": "One link in the row blinks off and on, tag A FLAP; every machine in the row goes dark, then a marker slides back along a line to LAST SAVED POINT; card UP TO 30 MINUTES AND UP TO $200,000 EACH TIME, small print AN OUTSIDE ANALYST'S ESTIMATE, 650 GROUP, IN CREDO'S RELEASE, 10 OCTOBER 2024 (c71). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; Credo release, 10 Oct 2024.",
 "text": "Again and again a link would let go for a moment and come straight back, which engineers call a flap.",
 "say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap.",
-"t0": 76.89,
-"dur": 6.16,
+"t0": 76.905,
+"dur": 6.32,
 "take": "010_04",
 "passage": 10
 },
@@ -186,7 +186,7 @@
 "vis": "One link in the row blinks off and on, tag A FLAP; every machine in the row goes dark, then a marker slides back along a line to LAST SAVED POINT; card UP TO 30 MINUTES AND UP TO $200,000 EACH TIME, small print AN OUTSIDE ANALYST'S ESTIMATE, 650 GROUP, IN CREDO'S RELEASE, 10 OCTOBER 2024 (c71). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; Credo release, 10 Oct 2024.",
 "text": "That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer.",
 "say": "That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer.",
-"t0": 83.05,
+"t0": 83.225,
 "dur": 7.1,
 "take": "010_04",
 "passage": 10
@@ -198,7 +198,7 @@
 "vis": "One link in the row blinks off and on, tag A FLAP; every machine in the row goes dark, then a marker slides back along a line to LAST SAVED POINT; card UP TO 30 MINUTES AND UP TO $200,000 EACH TIME, small print AN OUTSIDE ANALYST'S ESTIMATE, 650 GROUP, IN CREDO'S RELEASE, 10 OCTOBER 2024 (c71). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; Credo release, 10 Oct 2024.",
 "text": "The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
 "say": "The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point.",
-"t0": 90.15,
+"t0": 90.325,
 "dur": 6.66,
 "take": "010_04",
 "passage": 10
@@ -210,7 +210,7 @@
 "vis": "His words across the dark row, \"FIGHTING LINK FLAPS CONSTANTLY\", BILL BRENNAN, CREDO'S WEBSITE, PAGE DATED 10 DECEMBER 2025 (c21); then a clock face of 100 hours with 20 shaded dark and the next 10 shaded light, MEANS line on screen: \"MEANS: ABOUT 20 TO 30 OF EVERY 100 HOURS LOST\". No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "Brennan has put a figure on it.",
 "say": "Brennan has put a figure on it.",
-"t0": 96.81,
+"t0": 96.985,
 "dur": 1.9,
 "take": "011_00",
 "passage": 11
@@ -222,7 +222,7 @@
 "vis": "His words across the dark row, \"FIGHTING LINK FLAPS CONSTANTLY\", BILL BRENNAN, CREDO'S WEBSITE, PAGE DATED 10 DECEMBER 2025 (c21); then a clock face of 100 hours with 20 shaded dark and the next 10 shaded light, MEANS line on screen: \"MEANS: ABOUT 20 TO 30 OF EVERY 100 HOURS LOST\". No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "His customer was losing \"about 20 to 30% of their productivity\" because it was \"fighting link flaps constantly\".",
 "say": "His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly.",
-"t0": 98.71,
+"t0": 98.885,
 "dur": 7.04,
 "take": "011_00",
 "passage": 11
@@ -234,7 +234,7 @@
 "vis": "His words across the dark row, \"FIGHTING LINK FLAPS CONSTANTLY\", BILL BRENNAN, CREDO'S WEBSITE, PAGE DATED 10 DECEMBER 2025 (c21); then a clock face of 100 hours with 20 shaded dark and the next 10 shaded light, MEANS line on screen: \"MEANS: ABOUT 20 TO 30 OF EVERY 100 HOURS LOST\". No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "At worst, that's 30 hours of every 100 gone.",
 "say": "At worst, that's thirty hours of every hundred gone.",
-"t0": 105.75,
+"t0": 105.925,
 "dur": 3.63,
 "take": "011_00",
 "passage": 11
@@ -246,7 +246,7 @@
 "vis": "Credo's page, card MANY CAUSES: HEAT, FAULTY PARTS, DAMAGE WHEN FITTED, SOFTWARE (c240), small print LINKS OF LIGHT IN GENERAL, NOT XAI'S SITE; then the back of a data hall, plain buckets full of small metal plug-in parts, no shop logo; his words across it: \"THEY'RE FULL OF OPTICS\", STEVE MANLEY, ORACLE, ON CREDO'S WEBSITE (c73); small card NO PROBLEM AT 2,000 MACHINES, A BIG ONE AT 20,000, HIS POINT (c72, c247, c248). No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "Links of light can drop for many reasons.",
 "say": "Links of light can drop for many reasons.",
-"t0": 109.38,
+"t0": 109.555,
 "dur": 2.48,
 "take": "012_04",
 "passage": 12
@@ -258,7 +258,7 @@
 "vis": "Credo's page, card MANY CAUSES: HEAT, FAULTY PARTS, DAMAGE WHEN FITTED, SOFTWARE (c240), small print LINKS OF LIGHT IN GENERAL, NOT XAI'S SITE; then the back of a data hall, plain buckets full of small metal plug-in parts, no shop logo; his words across it: \"THEY'RE FULL OF OPTICS\", STEVE MANLEY, ORACLE, ON CREDO'S WEBSITE (c73); small card NO PROBLEM AT 2,000 MACHINES, A BIG ONE AT 20,000, HIS POINT (c72, c247, c248). No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
 "say": "Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them.",
-"t0": 111.86,
+"t0": 112.035,
 "dur": 9.955,
 "take": "012_04",
 "passage": 12
@@ -270,7 +270,7 @@
 "vis": "Credo's page, card MANY CAUSES: HEAT, FAULTY PARTS, DAMAGE WHEN FITTED, SOFTWARE (c240), small print LINKS OF LIGHT IN GENERAL, NOT XAI'S SITE; then the back of a data hall, plain buckets full of small metal plug-in parts, no shop logo; his words across it: \"THEY'RE FULL OF OPTICS\", STEVE MANLEY, ORACLE, ON CREDO'S WEBSITE (c73); small card NO PROBLEM AT 2,000 MACHINES, A BIG ONE AT 20,000, HIS POINT (c72, c247, c248). No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.",
 "say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.",
-"t0": 121.815,
+"t0": 121.99,
 "dur": 6.745,
 "take": "013_00",
 "passage": 13
@@ -282,7 +282,7 @@
 "vis": "Credo's page, card MANY CAUSES: HEAT, FAULTY PARTS, DAMAGE WHEN FITTED, SOFTWARE (c240), small print LINKS OF LIGHT IN GENERAL, NOT XAI'S SITE; then the back of a data hall, plain buckets full of small metal plug-in parts, no shop logo; his words across it: \"THEY'RE FULL OF OPTICS\", STEVE MANLEY, ORACLE, ON CREDO'S WEBSITE (c73); small card NO PROBLEM AT 2,000 MACHINES, A BIG ONE AT 20,000, HIS POINT (c72, c247, c248). No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "At the back of a data hall he sees buckets of the plug-in parts that send and receive the light.",
 "say": "At the back of a data hall he sees buckets of the plug-in parts that send and receive the light.",
-"t0": 128.56,
+"t0": 128.735,
 "dur": 5.15,
 "take": "013_00",
 "passage": 13
@@ -294,8 +294,8 @@
 "vis": "Credo's page, card MANY CAUSES: HEAT, FAULTY PARTS, DAMAGE WHEN FITTED, SOFTWARE (c240), small print LINKS OF LIGHT IN GENERAL, NOT XAI'S SITE; then the back of a data hall, plain buckets full of small metal plug-in parts, no shop logo; his words across it: \"THEY'RE FULL OF OPTICS\", STEVE MANLEY, ORACLE, ON CREDO'S WEBSITE (c73); small card NO PROBLEM AT 2,000 MACHINES, A BIG ONE AT 20,000, HIS POINT (c72, c247, c248). No drawn person (R6). Source: Credo website, 10 Dec 2025.",
 "text": "\"They're full of optics\", he says, and nobody can tell him what's wrong with any of them.",
 "say": "They're full of optics, he says, and nobody can tell him what's wrong with any of them.",
-"t0": 133.71,
-"dur": 4.07,
+"t0": 133.885,
+"dur": 4.175,
 "take": "013_00",
 "passage": 13
 },
@@ -306,8 +306,8 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "Back at xAI, the row itself was about to change.",
 "say": "Back at xAI, the row itself was about to change.",
-"t0": 137.78,
-"dur": 4.01,
+"t0": 138.06,
+"dur": 4.25,
 "take": "014_00",
 "passage": 14
 },
@@ -318,7 +318,7 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "It was moving into a data centre of its own.",
 "say": "It was moving into a data centre of its own.",
-"t0": 141.79,
+"t0": 142.31,
 "dur": 2.665,
 "take": "014_00",
 "passage": 14
@@ -330,7 +330,7 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "Liquid cooling there would let it pack the machines much tighter, so 18 racks would become 6.",
 "say": "Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six.",
-"t0": 144.455,
+"t0": 144.975,
 "dur": 6.635,
 "take": "014_00",
 "passage": 14
@@ -342,7 +342,7 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "That changed how far the links had to run.",
 "say": "That changed how far the links had to run.",
-"t0": 151.09,
+"t0": 151.61,
 "dur": 2.705,
 "take": "015_05",
 "passage": 15
@@ -354,7 +354,7 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.",
 "say": "Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.",
-"t0": 153.795,
+"t0": 154.315,
 "dur": 7.74,
 "take": "015_05",
 "passage": 15
@@ -366,7 +366,7 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "His copper couldn't reach that far.",
 "say": "His copper couldn't reach that far.",
-"t0": 161.535,
+"t0": 162.055,
 "dur": 2.04,
 "take": "015_05",
 "passage": 15
@@ -378,7 +378,7 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "But in xAI's new row of just six racks, seven metres would reach every link.",
 "say": "But in xAI's new row of just six racks, seven metres would reach every link.",
-"t0": 163.575,
+"t0": 164.095,
 "dur": 4.57,
 "take": "016_04",
 "passage": 16
@@ -390,8 +390,8 @@
 "vis": "The long row folds up: 18 RACKS becomes 6 RACKS, pipes of coolant running through them, tag XAI'S OWN DATA CENTRE; a floor scale under the row: OLDER LAYOUTS: SOME LINKS OVER 7 METRES, HE SAYS OF CUSTOMERS (c259), then SIX RACKS: EVERY LINK WITHIN 7 METRES (c15); last, a purple cable that ends at 3 METRES, short of the far cabinet; stamp BRENNAN'S ACCOUNT. Source: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; BofA conference transcript, 4 Jun 2026.",
 "text": "The trouble was that the cable Credo was offering reached only three.",
 "say": "The trouble was that the cable Credo was offering reached only three.",
-"t0": 168.145,
-"dur": 4.125,
+"t0": 168.665,
+"dur": 4.1,
 "take": "016_04",
 "passage": 16
 },
@@ -402,8 +402,8 @@
 "vis": "The purple cable stretches from 3 METRES to 7 METRES and touches the last of the six cabinets, stamp WHAT XAI ASKED FOR, BY BRENNAN'S ACCOUNT; then two purple cables of the same length on a bench: OLDER, 400G and NEW, 800G, small print UP TO 7 METRES BOTH TIMES (c220, c01); a dial turns from 400 to 800 and a plain copper wire beside it shrinks, small print FASTER TENDS TO MEAN SHORTER: BRENNAN'S POINT, SEPTEMBER 2025 (c75). Source: Goldman Sachs conference transcripts, 10 Sep 2025 and 10 Sep 2026; Barclays conference transcript, 10 Dec 2025; Credo Form 10-K, 23 Jun 2023; Credo release, 10 Oct 2024.",
 "text": "So xAI asked him to stretch it from three metres to seven.",
 "say": "So xAI asked him to stretch it from three metres to seven.",
-"t0": 172.27,
-"dur": 3.705,
+"t0": 172.765,
+"dur": 4.08,
 "take": "017_04",
 "passage": 17
 },
@@ -414,7 +414,7 @@
 "vis": "The purple cable stretches from 3 METRES to 7 METRES and touches the last of the six cabinets, stamp WHAT XAI ASKED FOR, BY BRENNAN'S ACCOUNT; then two purple cables of the same length on a bench: OLDER, 400G and NEW, 800G, small print UP TO 7 METRES BOTH TIMES (c220, c01); a dial turns from 400 to 800 and a plain copper wire beside it shrinks, small print FASTER TENDS TO MEAN SHORTER: BRENNAN'S POINT, SEPTEMBER 2025 (c75). Source: Goldman Sachs conference transcripts, 10 Sep 2025 and 10 Sep 2026; Barclays conference transcript, 10 Dec 2025; Credo Form 10-K, 23 Jun 2023; Credo release, 10 Oct 2024.",
 "text": "If Credo could do that, xAI told him, it could build a group of machines whose links don't drop.",
 "say": "If Credo could do that, xAI told him, it could build a group of machines whose links don't drop.",
-"t0": 175.975,
+"t0": 176.845,
 "dur": 5.25,
 "take": "017_04",
 "passage": 17
@@ -426,7 +426,7 @@
 "vis": "The purple cable stretches from 3 METRES to 7 METRES and touches the last of the six cabinets, stamp WHAT XAI ASKED FOR, BY BRENNAN'S ACCOUNT; then two purple cables of the same length on a bench: OLDER, 400G and NEW, 800G, small print UP TO 7 METRES BOTH TIMES (c220, c01); a dial turns from 400 to 800 and a plain copper wire beside it shrinks, small print FASTER TENDS TO MEAN SHORTER: BRENNAN'S POINT, SEPTEMBER 2025 (c75). Source: Goldman Sachs conference transcripts, 10 Sep 2025 and 10 Sep 2026; Barclays conference transcript, 10 Dec 2025; Credo Form 10-K, 23 Jun 2023; Credo release, 10 Oct 2024.",
 "text": "Credo had reached seven metres before, but only at half the speed.",
 "say": "Credo had reached seven metres before, but only at half the speed.",
-"t0": 181.225,
+"t0": 182.095,
 "dur": 3.475,
 "take": "017_04",
 "passage": 17
@@ -438,8 +438,8 @@
 "vis": "The purple cable stretches from 3 METRES to 7 METRES and touches the last of the six cabinets, stamp WHAT XAI ASKED FOR, BY BRENNAN'S ACCOUNT; then two purple cables of the same length on a bench: OLDER, 400G and NEW, 800G, small print UP TO 7 METRES BOTH TIMES (c220, c01); a dial turns from 400 to 800 and a plain copper wire beside it shrinks, small print FASTER TENDS TO MEAN SHORTER: BRENNAN'S POINT, SEPTEMBER 2025 (c75). Source: Goldman Sachs conference transcripts, 10 Sep 2025 and 10 Sep 2026; Barclays conference transcript, 10 Dec 2025; Credo Form 10-K, 23 Jun 2023; Credo release, 10 Oct 2024.",
 "text": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
 "say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once.",
-"t0": 184.7,
-"dur": 6.9,
+"t0": 185.57,
+"dur": 6.865,
 "take": "018_04",
 "passage": 18
 },
@@ -450,9 +450,9 @@
 "vis": "A release on a desk, CREDO, 10 OCTOBER 2024, THE 7-METRE FAMILY; then a quiet row of six racks on purple cables, three tags in turn, BRENNAN, 1 JUNE 2026: THE ONLY ONE HE THINKS IS FULLY DEPLOYED (c09); 1 DECEMBER 2026: CHANGED WHOLESALE (c06); 10 SEPTEMBER 2026: 99.9% UPTIME, XAI TOLD HIM (c20), the last one held and large, MEANS line on screen: \"MEANS: ALMOST NO TIME LOST\"; stamp THE SELLER SAYS SO. No drawn person (R6). Source: Credo release, 10 Oct 2024; transcripts of the 1 Jun and 1 Dec 2026 calls; Goldman Sachs conference transcript, 10 Sep 2026.",
 "text": "On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper.",
 "say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper.",
-"t0": 191.6,
-"dur": 9.04,
-"take": "019_02",
+"t0": 192.435,
+"dur": 10.23,
+"take": "019_04",
 "passage": 19
 },
 {
@@ -462,9 +462,9 @@
 "vis": "A release on a desk, CREDO, 10 OCTOBER 2024, THE 7-METRE FAMILY; then a quiet row of six racks on purple cables, three tags in turn, BRENNAN, 1 JUNE 2026: THE ONLY ONE HE THINKS IS FULLY DEPLOYED (c09); 1 DECEMBER 2026: CHANGED WHOLESALE (c06); 10 SEPTEMBER 2026: 99.9% UPTIME, XAI TOLD HIM (c20), the last one held and large, MEANS line on screen: \"MEANS: ALMOST NO TIME LOST\"; stamp THE SELLER SAYS SO. No drawn person (R6). Source: Credo release, 10 Oct 2024; transcripts of the 1 Jun and 1 Dec 2026 calls; Goldman Sachs conference transcript, 10 Sep 2026.",
 "text": "And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime.",
 "say": "And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime.",
-"t0": 200.64,
-"dur": 7.125,
-"take": "019_02",
+"t0": 202.665,
+"dur": 7.02,
+"take": "019_04",
 "passage": 19
 },
 {
@@ -474,9 +474,9 @@
 "vis": "A release on a desk, CREDO, 10 OCTOBER 2024, THE 7-METRE FAMILY; then a quiet row of six racks on purple cables, three tags in turn, BRENNAN, 1 JUNE 2026: THE ONLY ONE HE THINKS IS FULLY DEPLOYED (c09); 1 DECEMBER 2026: CHANGED WHOLESALE (c06); 10 SEPTEMBER 2026: 99.9% UPTIME, XAI TOLD HIM (c20), the last one held and large, MEANS line on screen: \"MEANS: ALMOST NO TIME LOST\"; stamp THE SELLER SAYS SO. No drawn person (R6). Source: Credo release, 10 Oct 2024; transcripts of the 1 Jun and 1 Dec 2026 calls; Goldman Sachs conference transcript, 10 Sep 2026.",
 "text": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
 "say": "On that figure, the customer that had come to him very frustrated was now losing almost no time.",
-"t0": 207.765,
-"dur": 5.86,
-"take": "020_00",
+"t0": 209.685,
+"dur": 5.905,
+"take": "020_02",
 "passage": 20
 },
 {
@@ -486,9 +486,9 @@
 "vis": "A card with three blank lines, ORDER SIZE / WHERE THEY WENT / A FIGURE FOR HOW MUCH OF XAI RUNS ON THEM, stamp NOT FOUND, small print BRENNAN, CALL OF 1 JUNE 2026: \"FULLY DEPLOYED\", NO FIGURE (c09); then one purple cable spanning six racks end to end; the words written along it, \"THE STABLE TRANSPORT PLATFORM WE NEED TO BUILD SUCH MASSIVE SYSTEMS\", MASSINE MERZOUK, NETWORK ENGINEER AT X, ASSISTING XAI, CREDO'S RELEASE, 10 OCTOBER 2024 (c02). No drawn person (R6). Source: Credo release, 10 Oct 2024; transcript of the 1 Jun 2026 call.",
 "text": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them.",
 "say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them.",
-"t0": 213.625,
-"dur": 6.1,
-"take": "021_01",
+"t0": 215.59,
+"dur": 5.715,
+"take": "021_02",
 "passage": 21
 },
 {
@@ -498,9 +498,9 @@
 "vis": "A card with three blank lines, ORDER SIZE / WHERE THEY WENT / A FIGURE FOR HOW MUCH OF XAI RUNS ON THEM, stamp NOT FOUND, small print BRENNAN, CALL OF 1 JUNE 2026: \"FULLY DEPLOYED\", NO FIGURE (c09); then one purple cable spanning six racks end to end; the words written along it, \"THE STABLE TRANSPORT PLATFORM WE NEED TO BUILD SUCH MASSIVE SYSTEMS\", MASSINE MERZOUK, NETWORK ENGINEER AT X, ASSISTING XAI, CREDO'S RELEASE, 10 OCTOBER 2024 (c02). No drawn person (R6). Source: Credo release, 10 Oct 2024; transcript of the 1 Jun 2026 call.",
 "text": "The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
 "say": "The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release.",
-"t0": 219.725,
-"dur": 6.02,
-"take": "021_01",
+"t0": 221.305,
+"dur": 6.2,
+"take": "021_02",
 "passage": 21
 },
 {
@@ -510,7 +510,7 @@
 "vis": "A card with three blank lines, ORDER SIZE / WHERE THEY WENT / A FIGURE FOR HOW MUCH OF XAI RUNS ON THEM, stamp NOT FOUND, small print BRENNAN, CALL OF 1 JUNE 2026: \"FULLY DEPLOYED\", NO FIGURE (c09); then one purple cable spanning six racks end to end; the words written along it, \"THE STABLE TRANSPORT PLATFORM WE NEED TO BUILD SUCH MASSIVE SYSTEMS\", MASSINE MERZOUK, NETWORK ENGINEER AT X, ASSISTING XAI, CREDO'S RELEASE, 10 OCTOBER 2024 (c02). No drawn person (R6). Source: Credo release, 10 Oct 2024; transcript of the 1 Jun 2026 call.",
 "text": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables \"offer the stable transport platform we need to build such massive systems\".",
 "say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems.",
-"t0": 225.745,
+"t0": 227.505,
 "dur": 11.8,
 "take": "022_05",
 "passage": 22
@@ -522,7 +522,7 @@
 "vis": "Chapter card 2, LAUGHED AT; a workbench with a cut-open cable and a chip lying apart from it, stamp FIRST TRY: DID NOT WORK; then small cards FOUNDED 2008; JOB LAM AND LAWRENCE CHENG: LEFT MARVELL, AUGUST 2008 (c79 to c81) and BILL BRENNAN: MARVELL, 2000 TO 2011; CHIEF EXECUTIVE OF CREDO SINCE DECEMBER 2013 (c83, c84); small print FIRST PRODUCT CONTRACT AND FIRST DESIGN LICENCE: 2014 (c218); DESIGNS STILL 17% OF SALES, YEAR TO APRIL 2023 (c219). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Credo proxy statement, 25 Aug 2026; Forms 10-K, 23 Jun 2023 and 15 Jun 2026.",
 "text": "The company that engineer was praising had failed the first time it tried to make a cable like this.",
 "say": "The company that engineer was praising had failed the first time it tried to make a cable like this.",
-"t0": 237.545,
+"t0": 239.305,
 "dur": 5.865,
 "take": "023_04",
 "passage": 23
@@ -534,7 +534,7 @@
 "vis": "Chapter card 2, LAUGHED AT; a workbench with a cut-open cable and a chip lying apart from it, stamp FIRST TRY: DID NOT WORK; then small cards FOUNDED 2008; JOB LAM AND LAWRENCE CHENG: LEFT MARVELL, AUGUST 2008 (c79 to c81) and BILL BRENNAN: MARVELL, 2000 TO 2011; CHIEF EXECUTIVE OF CREDO SINCE DECEMBER 2013 (c83, c84); small print FIRST PRODUCT CONTRACT AND FIRST DESIGN LICENCE: 2014 (c218); DESIGNS STILL 17% OF SALES, YEAR TO APRIL 2023 (c219). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Credo proxy statement, 25 Aug 2026; Forms 10-K, 23 Jun 2023 and 15 Jun 2026.",
 "text": "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.",
 "say": "Job Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year.",
-"t0": 243.41,
+"t0": 245.17,
 "dur": 7.67,
 "take": "023_04",
 "passage": 23
@@ -546,7 +546,7 @@
 "vis": "Chapter card 2, LAUGHED AT; a workbench with a cut-open cable and a chip lying apart from it, stamp FIRST TRY: DID NOT WORK; then small cards FOUNDED 2008; JOB LAM AND LAWRENCE CHENG: LEFT MARVELL, AUGUST 2008 (c79 to c81) and BILL BRENNAN: MARVELL, 2000 TO 2011; CHIEF EXECUTIVE OF CREDO SINCE DECEMBER 2013 (c83, c84); small print FIRST PRODUCT CONTRACT AND FIRST DESIGN LICENCE: 2014 (c218); DESIGNS STILL 17% OF SALES, YEAR TO APRIL 2023 (c219). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Credo proxy statement, 25 Aug 2026; Forms 10-K, 23 Jun 2023 and 15 Jun 2026.",
 "text": "Brennan was still at Marvell then, where he spent 11 years, and he took over at Credo in December 2013.",
 "say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen.",
-"t0": 251.08,
+"t0": 252.84,
 "dur": 6.86,
 "take": "024_05",
 "passage": 24
@@ -558,8 +558,8 @@
 "vis": "Chapter card 2, LAUGHED AT; a workbench with a cut-open cable and a chip lying apart from it, stamp FIRST TRY: DID NOT WORK; then small cards FOUNDED 2008; JOB LAM AND LAWRENCE CHENG: LEFT MARVELL, AUGUST 2008 (c79 to c81) and BILL BRENNAN: MARVELL, 2000 TO 2011; CHIEF EXECUTIVE OF CREDO SINCE DECEMBER 2013 (c83, c84); small print FIRST PRODUCT CONTRACT AND FIRST DESIGN LICENCE: 2014 (c218); DESIGNS STILL 17% OF SALES, YEAR TO APRIL 2023 (c219). No drawn person (R6). Source: Barclays conference transcript, 10 Dec 2025; Credo proxy statement, 25 Aug 2026; Forms 10-K, 23 Jun 2023 and 15 Jun 2026.",
 "text": "Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
 "say": "Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.",
-"t0": 257.94,
-"dur": 7.22,
+"t0": 259.7,
+"dur": 7.185,
 "take": "024_05",
 "passage": 24
 },
@@ -570,8 +570,8 @@
 "vis": "The chip and the cable on the bench are joined into one, tag THE WHOLE CABLE; then an empty meeting room, chairs pushed back, tag LAUGHED AT, BY HIS OWN ACCOUNT, LOOKING BACK ON 9 DECEMBER 2026. No drawn person (R6). Source: Barclays conference transcripts, 10 Dec 2025 and 9 Dec 2026.",
 "text": "So, in about 2017 or 2018, Brennan and his team made a bet.",
 "say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet.",
-"t0": 265.16,
-"dur": 5.3,
+"t0": 266.885,
+"dur": 5.675,
 "take": "025_02",
 "passage": 25
 },
@@ -582,7 +582,7 @@
 "vis": "The chip and the cable on the bench are joined into one, tag THE WHOLE CABLE; then an empty meeting room, chairs pushed back, tag LAUGHED AT, BY HIS OWN ACCOUNT, LOOKING BACK ON 9 DECEMBER 2026. No drawn person (R6). Source: Barclays conference transcripts, 10 Dec 2025 and 9 Dec 2026.",
 "text": "Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it.",
 "say": "Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it.",
-"t0": 270.46,
+"t0": 272.56,
 "dur": 6.14,
 "take": "025_02",
 "passage": 25
@@ -594,7 +594,7 @@
 "vis": "The chip and the cable on the bench are joined into one, tag THE WHOLE CABLE; then an empty meeting room, chairs pushed back, tag LAUGHED AT, BY HIS OWN ACCOUNT, LOOKING BACK ON 9 DECEMBER 2026. No drawn person (R6). Source: Barclays conference transcripts, 10 Dec 2025 and 9 Dec 2026.",
 "text": "They'd realised that otherwise the product might never exist.",
 "say": "They'd realised that otherwise the product might never exist.",
-"t0": 276.6,
+"t0": 278.7,
 "dur": 3.49,
 "take": "025_02",
 "passage": 25
@@ -606,7 +606,7 @@
 "vis": "The chip and the cable on the bench are joined into one, tag THE WHOLE CABLE; then an empty meeting room, chairs pushed back, tag LAUGHED AT, BY HIS OWN ACCOUNT, LOOKING BACK ON 9 DECEMBER 2026. No drawn person (R6). Source: Barclays conference transcripts, 10 Dec 2025 and 9 Dec 2026.",
 "text": "People laughed at them, and even friendly rivals suggested it might not be the smartest move.",
 "say": "People laughed at them, and even friendly rivals suggested it might not be the smartest move.",
-"t0": 280.09,
+"t0": 282.19,
 "dur": 5.4,
 "take": "026_03",
 "passage": 26
@@ -618,7 +618,7 @@
 "vis": "The chip and the cable on the bench are joined into one, tag THE WHOLE CABLE; then an empty meeting room, chairs pushed back, tag LAUGHED AT, BY HIS OWN ACCOUNT, LOOKING BACK ON 9 DECEMBER 2026. No drawn person (R6). Source: Barclays conference transcripts, 10 Dec 2025 and 9 Dec 2026.",
 "text": "Looking back in December 2026, Brennan said it had played out just the way they'd thought.",
 "say": "Looking back in December twenty twenty-six, Brennan said it had played out just the way they'd thought.",
-"t0": 285.49,
+"t0": 287.59,
 "dur": 5.56,
 "take": "026_03",
 "passage": 26
@@ -630,7 +630,7 @@
 "vis": "A line from 2018 to 2024, tag SIX YEARS, OUR SUM; then a trading screen, NASDAQ: CRDO, 27 JANUARY 2022, 10 DOLLARS A SHARE (c97, never beside a later price); two bars to scale, WHOLE YEAR TO APRIL 2022: $106.5M and THREE MONTHS TO OCTOBER 2026: $540.2M, stamp OUR SUM: ABOUT A FIFTH; then the company's sign with the word AI missing from it, small print BRENNAN, 11 DECEMBER 2024. No drawn person (R6). Source: Credo Forms 10-K, 23 Jun 2023, and 10-Q, 2 Dec 2026; prospectus, 27 Jan 2022; Barclays conference transcripts, 11 Dec 2024 and 10 Dec 2025; our sums.",
 "text": "The first of these cables came in 2018, so by the time xAI asked, Credo had been working on them for about six years.",
 "say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years.",
-"t0": 291.05,
+"t0": 293.15,
 "dur": 7.78,
 "take": "027_04",
 "passage": 27
@@ -642,7 +642,7 @@
 "vis": "A line from 2018 to 2024, tag SIX YEARS, OUR SUM; then a trading screen, NASDAQ: CRDO, 27 JANUARY 2022, 10 DOLLARS A SHARE (c97, never beside a later price); two bars to scale, WHOLE YEAR TO APRIL 2022: $106.5M and THREE MONTHS TO OCTOBER 2026: $540.2M, stamp OUR SUM: ABOUT A FIFTH; then the company's sign with the word AI missing from it, small print BRENNAN, 11 DECEMBER 2024. No drawn person (R6). Source: Credo Forms 10-K, 23 Jun 2023, and 10-Q, 2 Dec 2026; prospectus, 27 Jan 2022; Barclays conference transcripts, 11 Dec 2024 and 10 Dec 2025; our sums.",
 "text": "In between, in January 2022, its shares started trading on the Nasdaq stock market.",
 "say": "In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market.",
-"t0": 298.83,
+"t0": 300.93,
 "dur": 5.74,
 "take": "027_04",
 "passage": 27
@@ -654,7 +654,7 @@
 "vis": "A line from 2018 to 2024, tag SIX YEARS, OUR SUM; then a trading screen, NASDAQ: CRDO, 27 JANUARY 2022, 10 DOLLARS A SHARE (c97, never beside a later price); two bars to scale, WHOLE YEAR TO APRIL 2022: $106.5M and THREE MONTHS TO OCTOBER 2026: $540.2M, stamp OUR SUM: ABOUT A FIFTH; then the company's sign with the word AI missing from it, small print BRENNAN, 11 DECEMBER 2024. No drawn person (R6). Source: Credo Forms 10-K, 23 Jun 2023, and 10-Q, 2 Dec 2026; prospectus, 27 Jan 2022; Barclays conference transcripts, 11 Dec 2024 and 10 Dec 2025; our sums.",
 "text": "Credo's sales for that whole financial year were 106 million dollars, about a fifth of what it now sells in three months.",
 "say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months.",
-"t0": 304.57,
+"t0": 306.67,
 "dur": 7.41,
 "take": "028_01",
 "passage": 28
@@ -666,7 +666,7 @@
 "vis": "A line from 2018 to 2024, tag SIX YEARS, OUR SUM; then a trading screen, NASDAQ: CRDO, 27 JANUARY 2022, 10 DOLLARS A SHARE (c97, never beside a later price); two bars to scale, WHOLE YEAR TO APRIL 2022: $106.5M and THREE MONTHS TO OCTOBER 2026: $540.2M, stamp OUR SUM: ABOUT A FIFTH; then the company's sign with the word AI missing from it, small print BRENNAN, 11 DECEMBER 2024. No drawn person (R6). Source: Credo Forms 10-K, 23 Jun 2023, and 10-Q, 2 Dec 2026; prospectus, 27 Jan 2022; Barclays conference transcripts, 11 Dec 2024 and 10 Dec 2025; our sums.",
 "text": "AI would later help to change those numbers.",
 "say": "AI would later help to change those numbers.",
-"t0": 311.98,
+"t0": 314.08,
 "dur": 2.48,
 "take": "028_01",
 "passage": 28
@@ -678,7 +678,7 @@
 "vis": "A line from 2018 to 2024, tag SIX YEARS, OUR SUM; then a trading screen, NASDAQ: CRDO, 27 JANUARY 2022, 10 DOLLARS A SHARE (c97, never beside a later price); two bars to scale, WHOLE YEAR TO APRIL 2022: $106.5M and THREE MONTHS TO OCTOBER 2026: $540.2M, stamp OUR SUM: ABOUT A FIFTH; then the company's sign with the word AI missing from it, small print BRENNAN, 11 DECEMBER 2024. No drawn person (R6). Source: Credo Forms 10-K, 23 Jun 2023, and 10-Q, 2 Dec 2026; prospectus, 27 Jan 2022; Barclays conference transcripts, 11 Dec 2024 and 10 Dec 2025; our sums.",
 "text": "Yet when Credo listed its shares, Brennan said in December 2024, they were hardly talking about it.",
 "say": "Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it.",
-"t0": 314.46,
+"t0": 316.56,
 "dur": 6.53,
 "take": "028_01",
 "passage": 28
@@ -690,7 +690,7 @@
 "vis": "Chapter card 3, FIFTY-TWO PERCENT; his words over a bright warehouse of boxed cables, \"WE CONTINUE TO EXPECT WE WILL ACHIEVE AT LEAST $200 MILLION IN REVENUE\", BILL BRENNAN, RESULTS RELEASE, 30 NOVEMBER 2022, FOR THE FULL FISCAL YEAR TO APRIL 2023 (c208); then one box grows until it fills half the floor, tag ONE CUSTOMER: 52%, THREE MONTHS TO 28 JANUARY 2023, small print CREDO DID NOT SAY WHO. No drawn person (R6). Source: Credo release, 30 Nov 2022; Form 10-Q, 2 Mar 2023.",
 "text": "What Brennan did have to talk about, that first year on the stock market, was a big number.",
 "say": "What Brennan did have to talk about, that first year on the stock market, was a big number.",
-"t0": 320.99,
+"t0": 323.09,
 "dur": 5.1,
 "take": "029_00",
 "passage": 29
@@ -702,8 +702,8 @@
 "vis": "Chapter card 3, FIFTY-TWO PERCENT; his words over a bright warehouse of boxed cables, \"WE CONTINUE TO EXPECT WE WILL ACHIEVE AT LEAST $200 MILLION IN REVENUE\", BILL BRENNAN, RESULTS RELEASE, 30 NOVEMBER 2022, FOR THE FULL FISCAL YEAR TO APRIL 2023 (c208); then one box grows until it fills half the floor, tag ONE CUSTOMER: 52%, THREE MONTHS TO 28 JANUARY 2023, small print CREDO DID NOT SAY WHO. No drawn person (R6). Source: Credo release, 30 Nov 2022; Form 10-Q, 2 Mar 2023.",
 "text": "In November 2022 Brennan put it in his own words, for the full financial year: \"we continue to expect we will achieve at least $200 million in revenue\".",
 "say": "In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue.",
-"t0": 326.09,
-"dur": 10.875,
+"t0": 328.19,
+"dur": 10.89,
 "take": "029_00",
 "passage": 29
 },
@@ -714,9 +714,9 @@
 "vis": "Chapter card 3, FIFTY-TWO PERCENT; his words over a bright warehouse of boxed cables, \"WE CONTINUE TO EXPECT WE WILL ACHIEVE AT LEAST $200 MILLION IN REVENUE\", BILL BRENNAN, RESULTS RELEASE, 30 NOVEMBER 2022, FOR THE FULL FISCAL YEAR TO APRIL 2023 (c208); then one box grows until it fills half the floor, tag ONE CUSTOMER: 52%, THREE MONTHS TO 28 JANUARY 2023, small print CREDO DID NOT SAY WHO. No drawn person (R6). Source: Credo release, 30 Nov 2022; Form 10-Q, 2 Mar 2023.",
 "text": "But a lot was resting on one buyer, because in the three months to January 2023 a single customer made up 52 percent of Credo's sales.",
 "say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales.",
-"t0": 336.965,
-"dur": 9.965,
-"take": "030_01",
+"t0": 339.08,
+"dur": 9.5,
+"take": "030_00",
 "passage": 30
 },
 {
@@ -726,9 +726,9 @@
 "vis": "Chapter card 3, FIFTY-TWO PERCENT; his words over a bright warehouse of boxed cables, \"WE CONTINUE TO EXPECT WE WILL ACHIEVE AT LEAST $200 MILLION IN REVENUE\", BILL BRENNAN, RESULTS RELEASE, 30 NOVEMBER 2022, FOR THE FULL FISCAL YEAR TO APRIL 2023 (c208); then one box grows until it fills half the floor, tag ONE CUSTOMER: 52%, THREE MONTHS TO 28 JANUARY 2023, small print CREDO DID NOT SAY WHO. No drawn person (R6). Source: Credo release, 30 Nov 2022; Form 10-Q, 2 Mar 2023.",
 "text": "Credo didn't say who it was, so we won't guess.",
 "say": "Credo didn't say who it was, so we won't guess.",
-"t0": 346.93,
-"dur": 2.9,
-"take": "030_01",
+"t0": 348.58,
+"dur": 3.375,
+"take": "030_00",
 "passage": 30
 },
 {
@@ -738,8 +738,8 @@
 "vis": "A single sheet of paper on a desk, FORM 8-K, 14 FEBRUARY 2023, the line \"FOR REASONS CREDO UNDERSTANDS ARE UNRELATED TO CREDO'S PERFORMANCE\" lit, small card THE CUT: \"ITS DEMAND FORECAST FOR CERTAIN CREDO PRODUCTS\" (c101); a red line drawn under the forecast below it. No results on screen yet. Source: Credo Form 8-K, 14 Feb 2023.",
 "text": "Then that buyer pulled back.",
 "say": "Then that buyer pulled back.",
-"t0": 349.83,
-"dur": 1.94,
+"t0": 351.955,
+"dur": 2.09,
 "take": "031_02",
 "passage": 31
 },
@@ -750,7 +750,7 @@
 "vis": "A single sheet of paper on a desk, FORM 8-K, 14 FEBRUARY 2023, the line \"FOR REASONS CREDO UNDERSTANDS ARE UNRELATED TO CREDO'S PERFORMANCE\" lit, small card THE CUT: \"ITS DEMAND FORECAST FOR CERTAIN CREDO PRODUCTS\" (c101); a red line drawn under the forecast below it. No results on screen yet. Source: Credo Form 8-K, 14 Feb 2023.",
 "text": "On 14 February 2023, Credo put out a short filing, an official notice to investors.",
 "say": "On the fourteenth of February twenty twenty-three, Credo put out a short filing, an official notice to investors.",
-"t0": 351.77,
+"t0": 354.045,
 "dur": 6.52,
 "take": "031_02",
 "passage": 31
@@ -762,7 +762,7 @@
 "vis": "A single sheet of paper on a desk, FORM 8-K, 14 FEBRUARY 2023, the line \"FOR REASONS CREDO UNDERSTANDS ARE UNRELATED TO CREDO'S PERFORMANCE\" lit, small card THE CUT: \"ITS DEMAND FORECAST FOR CERTAIN CREDO PRODUCTS\" (c101); a red line drawn under the forecast below it. No results on screen yet. Source: Credo Form 8-K, 14 Feb 2023.",
 "text": "Its largest customer had cut its forecast for some Credo products, \"for reasons Credo understands are unrelated to Credo's performance\".",
 "say": "Its largest customer had cut its forecast for some Credo products, for reasons Credo understands are unrelated to Credo's performance.",
-"t0": 358.29,
+"t0": 360.565,
 "dur": 8.46,
 "take": "031_02",
 "passage": 31
@@ -774,7 +774,7 @@
 "vis": "A single sheet of paper on a desk, FORM 8-K, 14 FEBRUARY 2023, the line \"FOR REASONS CREDO UNDERSTANDS ARE UNRELATED TO CREDO'S PERFORMANCE\" lit, small card THE CUT: \"ITS DEMAND FORECAST FOR CERTAIN CREDO PRODUCTS\" (c101); a red line drawn under the forecast below it. No results on screen yet. Source: Credo Form 8-K, 14 Feb 2023.",
 "text": "That cut, and a weaker economy, made Credo lower its own forecast too.",
 "say": "That cut, and a weaker economy, made Credo lower its own forecast too.",
-"t0": 366.75,
+"t0": 369.025,
 "dur": 5.245,
 "take": "032_04",
 "passage": 32
@@ -786,7 +786,7 @@
 "vis": "An empty chair at a long table, a telephone off the hook and a sheet headed FORECAST, its edge curling; tag CALL WITH ANALYSTS, 1 MARCH 2023, small print READ IN A TRANSCRIPT, NOT HEARD. No drawn person (R6). Source: transcript of the 1 Mar 2023 call.",
 "text": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed.",
 "say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed.",
-"t0": 371.995,
+"t0": 374.27,
 "dur": 5.56,
 "take": "033_02",
 "passage": 33
@@ -798,8 +798,8 @@
 "vis": "An empty chair at a long table, a telephone off the hook and a sheet headed FORECAST, its edge curling; tag CALL WITH ANALYSTS, 1 MARCH 2023, small print READ IN A TRANSCRIPT, NOT HEARD. No drawn person (R6). Source: transcript of the 1 Mar 2023 call.",
 "text": "The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
 "say": "The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change.",
-"t0": 377.555,
-"dur": 7.16,
+"t0": 379.83,
+"dur": 7.35,
 "take": "033_02",
 "passage": 33
 },
@@ -810,8 +810,8 @@
 "vis": "Two bars to scale, $54.3M, QUARTER TO JANUARY 2023 and $32.1M, QUARTER TO APRIL 2023; then a year bar, $184.2M, stopping short of a dashed line, EXPECTED: AT LEAST $200M, BRENNAN, 30 NOVEMBER 2022 (c208); small card LOSS THAT QUARTER: $15.9M (c108); MEANS line on screen: \"MEANS: ONE BUYER'S CUT, AND A WEAKER ECONOMY, REACHED THE WHOLE YEAR\" (c101, c227). Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Credo release, 30 Nov 2022.",
 "text": "Then the numbers came in.",
 "say": "Then the numbers came in.",
-"t0": 384.715,
-"dur": 1.81,
+"t0": 387.18,
+"dur": 1.96,
 "take": "034_01",
 "passage": 34
 },
@@ -822,7 +822,7 @@
 "vis": "Two bars to scale, $54.3M, QUARTER TO JANUARY 2023 and $32.1M, QUARTER TO APRIL 2023; then a year bar, $184.2M, stopping short of a dashed line, EXPECTED: AT LEAST $200M, BRENNAN, 30 NOVEMBER 2022 (c208); small card LOSS THAT QUARTER: $15.9M (c108); MEANS line on screen: \"MEANS: ONE BUYER'S CUT, AND A WEAKER ECONOMY, REACHED THE WHOLE YEAR\" (c101, c227). Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Credo release, 30 Nov 2022.",
 "text": "Sales had gone from 54 million dollars in one quarter to 32 million in the next.",
 "say": "Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next.",
-"t0": 386.525,
+"t0": 389.14,
 "dur": 6.01,
 "take": "034_01",
 "passage": 34
@@ -834,7 +834,7 @@
 "vis": "Two bars to scale, $54.3M, QUARTER TO JANUARY 2023 and $32.1M, QUARTER TO APRIL 2023; then a year bar, $184.2M, stopping short of a dashed line, EXPECTED: AT LEAST $200M, BRENNAN, 30 NOVEMBER 2022 (c208); small card LOSS THAT QUARTER: $15.9M (c108); MEANS line on screen: \"MEANS: ONE BUYER'S CUT, AND A WEAKER ECONOMY, REACHED THE WHOLE YEAR\" (c101, c227). Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Credo release, 30 Nov 2022.",
 "text": "The year Brennan had expected to bring in at least 200 million dollars ended at 184 million.",
 "say": "The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million.",
-"t0": 392.535,
+"t0": 395.15,
 "dur": 6.745,
 "take": "034_01",
 "passage": 34
@@ -846,7 +846,7 @@
 "vis": "A dark data hall, one far row of lights coming on; his words across it, \"COMPUTE IS NOW FACING A NEW HORIZON – GENERATIVE AI\", BILL BRENNAN, RESULTS RELEASE, 31 MAY 2023 (c113). No drawn person (R6). Source: Credo Form 8-K, 31 May 2023.",
 "text": "On the day he had to report that, in May 2023, Brennan was already writing about where computing was heading.",
 "say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading.",
-"t0": 399.28,
+"t0": 401.895,
 "dur": 7.58,
 "take": "035_05",
 "passage": 35
@@ -858,7 +858,7 @@
 "vis": "A dark data hall, one far row of lights coming on; his words across it, \"COMPUTE IS NOW FACING A NEW HORIZON – GENERATIVE AI\", BILL BRENNAN, RESULTS RELEASE, 31 MAY 2023 (c113). No drawn person (R6). Source: Credo Form 8-K, 31 May 2023.",
 "text": "\"Compute is now facing a new horizon – generative AI\", he told investors.",
 "say": "Compute is now facing a new horizon – generative AI, he told investors.",
-"t0": 406.86,
+"t0": 409.475,
 "dur": 6.21,
 "take": "035_05",
 "passage": 35
@@ -870,7 +870,7 @@
 "vis": "Many small doors opening along a corridor; his words across them, \"WE BELIEVE OUR GROWTH WILL BE LED BY MULTIPLE CUSTOMERS\", BILL BRENNAN, RESULTS RELEASE, 24 AUGUST 2023 (c209). No drawn person (R6). Source: Credo release, 24 Aug 2023.",
 "text": "And after a year in which one buyer had mattered so much, he described a different kind of growth.",
 "say": "And after a year in which one buyer had mattered so much, he described a different kind of growth.",
-"t0": 413.07,
+"t0": 415.685,
 "dur": 5.44,
 "take": "036_00",
 "passage": 36
@@ -882,7 +882,7 @@
 "vis": "Many small doors opening along a corridor; his words across them, \"WE BELIEVE OUR GROWTH WILL BE LED BY MULTIPLE CUSTOMERS\", BILL BRENNAN, RESULTS RELEASE, 24 AUGUST 2023 (c209). No drawn person (R6). Source: Credo release, 24 Aug 2023.",
 "text": "In August 2023, Brennan wrote: \"We believe our growth will be led by multiple customers\".",
 "say": "In August twenty twenty-three, Brennan wrote: We believe our growth will be led by multiple customers.",
-"t0": 418.51,
+"t0": 421.125,
 "dur": 5.71,
 "take": "036_00",
 "passage": 36
@@ -894,8 +894,8 @@
 "vis": "Two whole-year bars, almost level, $184.2M and $193.0M, YEARS TO APRIL 2023 AND APRIL 2024, small card LOSS IN THE SECOND: $28.4M (c249), the dark data hall still waiting behind it. Source: Credo Form 8-K, 31 May 2023; Form 10-K, 15 Jun 2026.",
 "text": "Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money.",
 "say": "Even so, the whole year to April twenty twenty-four came in hardly higher than the one before, and Credo lost money.",
-"t0": 424.22,
-"dur": 7.14,
+"t0": 426.835,
+"dur": 7.11,
 "take": "037_05",
 "passage": 37
 },
@@ -906,9 +906,9 @@
 "vis": "Chapter card 4, ONE BUYER; a results release, 2 DECEMBER 2024, his words lifted off it, \"EVEN GREATER DEMAND THAN INITIALLY PROJECTED\", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: \"MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS\". No drawn person (R6). Source: Credo release, 2 Dec 2024; Credo Forms 10-K, filed 2022 to 2026 (SEC data read 30 Dec 2026); our sum.",
 "text": "When the growth did come, it came fast.",
 "say": "When the growth did come, it came fast.",
-"t0": 431.36,
-"dur": 3.17,
-"take": "038_01",
+"t0": 433.945,
+"dur": 2.74,
+"take": "038_03",
 "passage": 38
 },
 {
@@ -918,9 +918,9 @@
 "vis": "Chapter card 4, ONE BUYER; a results release, 2 DECEMBER 2024, his words lifted off it, \"EVEN GREATER DEMAND THAN INITIALLY PROJECTED\", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: \"MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS\". No drawn person (R6). Source: Credo release, 2 Dec 2024; Credo Forms 10-K, filed 2022 to 2026 (SEC data read 30 Dec 2026); our sum.",
 "text": "Brennan wrote in December 2024 that the turning point had arrived.",
 "say": "Brennan wrote in December twenty twenty-four that the turning point had arrived.",
-"t0": 434.53,
-"dur": 4.305,
-"take": "038_01",
+"t0": 436.685,
+"dur": 4.2,
+"take": "038_03",
 "passage": 38
 },
 {
@@ -930,9 +930,9 @@
 "vis": "Chapter card 4, ONE BUYER; a results release, 2 DECEMBER 2024, his words lifted off it, \"EVEN GREATER DEMAND THAN INITIALLY PROJECTED\", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: \"MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS\". No drawn person (R6). Source: Credo release, 2 Dec 2024; Credo Forms 10-K, filed 2022 to 2026 (SEC data read 30 Dec 2026); our sum.",
 "text": "In his words: \"we are experiencing even greater demand than initially projected\".",
 "say": "In his words: we are experiencing even greater demand than initially projected.",
-"t0": 438.835,
-"dur": 5.135,
-"take": "038_01",
+"t0": 440.885,
+"dur": 4.615,
+"take": "038_03",
 "passage": 38
 },
 {
@@ -942,7 +942,7 @@
 "vis": "Chapter card 4, ONE BUYER; a results release, 2 DECEMBER 2024, his words lifted off it, \"EVEN GREATER DEMAND THAN INITIALLY PROJECTED\", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: \"MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS\". No drawn person (R6). Source: Credo release, 2 Dec 2024; Credo Forms 10-K, filed 2022 to 2026 (SEC data read 30 Dec 2026); our sum.",
 "text": "He put that down to AI, and to deeper ties with customers.",
 "say": "He put that down to AI, and to deeper ties with customers.",
-"t0": 443.97,
+"t0": 445.5,
 "dur": 3.495,
 "take": "039_00",
 "passage": 39
@@ -954,7 +954,7 @@
 "vis": "Chapter card 4, ONE BUYER; a results release, 2 DECEMBER 2024, his words lifted off it, \"EVEN GREATER DEMAND THAN INITIALLY PROJECTED\", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: \"MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS\". No drawn person (R6). Source: Credo release, 2 Dec 2024; Credo Forms 10-K, filed 2022 to 2026 (SEC data read 30 Dec 2026); our sum.",
 "text": "Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026.",
 "say": "Credo sold a hundred and ninety-three million dollars' worth in the year to April twenty twenty-four, and one point three billion in the year to May twenty twenty-six.",
-"t0": 447.465,
+"t0": 448.995,
 "dur": 8.595,
 "take": "039_00",
 "passage": 39
@@ -966,7 +966,7 @@
 "vis": "Chapter card 4, ONE BUYER; a results release, 2 DECEMBER 2024, his words lifted off it, \"EVEN GREATER DEMAND THAN INITIALLY PROJECTED\", BILL BRENNAN (c210); then the yearly sales chart from our SEC pull, YEARS TO THE END OF APRIL OR START OF MAY: 2020 $53.8M, 2021 $58.7M, 2022 $106.5M, 2023 $184.2M, 2024 $193.0M, 2025 $436.8M, 2026 $1,335.1M; tag 6.9 TIMES IN TWO YEARS, OUR SUM (c215); MEANS line on screen: \"MEANS: NEARLY SEVEN TIMES THE SALES IN TWO YEARS\". No drawn person (R6). Source: Credo release, 2 Dec 2024; Credo Forms 10-K, filed 2022 to 2026 (SEC data read 30 Dec 2026); our sum.",
 "text": "That's nearly seven times as much in two years, and along the way its loss turned into a profit.",
 "say": "That's nearly seven times as much in two years, and along the way its loss turned into a profit.",
-"t0": 456.06,
+"t0": 457.59,
 "dur": 6.33,
 "take": "039_00",
 "passage": 39
@@ -978,7 +978,7 @@
 "vis": "The yearly chart leaves; two bars, $268.0M, AUGUST TO OCTOBER 2025 and $540.2M, AUGUST TO OCTOBER 2026; 29 of 100 coins slide aside, tag 29 OF EVERY 100 DOLLARS LEFT AS PROFIT, $157.0M (c133, c132); card CABLES OF ALL LENGTHS: OVER 90% OF THE GROWTH (c137), small print NOT IN THE FILING: HOW MUCH WAS THE 7-METRE CABLE (c239); small card WHO MAKES THEM: BIZLINK, CABLES; TSMC, CHIPS (c161, c162). Source: Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Form 10-K, 15 Jun 2026.",
 "text": "And it was still going in the latest quarter, to October 2026, when Credo's sales doubled on the same quarter a year before.",
 "say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before.",
-"t0": 462.39,
+"t0": 463.92,
 "dur": 7.825,
 "take": "040_05",
 "passage": 40
@@ -990,7 +990,7 @@
 "vis": "The yearly chart leaves; two bars, $268.0M, AUGUST TO OCTOBER 2025 and $540.2M, AUGUST TO OCTOBER 2026; 29 of 100 coins slide aside, tag 29 OF EVERY 100 DOLLARS LEFT AS PROFIT, $157.0M (c133, c132); card CABLES OF ALL LENGTHS: OVER 90% OF THE GROWTH (c137), small print NOT IN THE FILING: HOW MUCH WAS THE 7-METRE CABLE (c239); small card WHO MAKES THEM: BIZLINK, CABLES; TSMC, CHIPS (c161, c162). Source: Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Form 10-K, 15 Jun 2026.",
 "text": "Cables like the one xAI asked for, at every length, brought in over 90 percent of that growth.",
 "say": "Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth.",
-"t0": 470.215,
+"t0": 471.745,
 "dur": 5.92,
 "take": "040_05",
 "passage": 40
@@ -1002,8 +1002,8 @@
 "vis": "The yearly chart leaves; two bars, $268.0M, AUGUST TO OCTOBER 2025 and $540.2M, AUGUST TO OCTOBER 2026; 29 of 100 coins slide aside, tag 29 OF EVERY 100 DOLLARS LEFT AS PROFIT, $157.0M (c133, c132); card CABLES OF ALL LENGTHS: OVER 90% OF THE GROWTH (c137), small print NOT IN THE FILING: HOW MUCH WAS THE 7-METRE CABLE (c239); small card WHO MAKES THEM: BIZLINK, CABLES; TSMC, CHIPS (c161, c162). Source: Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Form 10-K, 15 Jun 2026.",
 "text": "Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
 "say": "Credo's filing for the quarter doesn't say how much came from the seven-metre one.",
-"t0": 476.135,
-"dur": 4.49,
+"t0": 477.665,
+"dur": 4.47,
 "take": "040_05",
 "passage": 40
 },
@@ -1014,9 +1014,9 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "One buyer was far bigger than the rest that quarter.",
 "say": "One buyer was far bigger than the rest that quarter.",
-"t0": 480.625,
-"dur": 2.515,
-"take": "041_03",
+"t0": 482.135,
+"dur": 3.525,
+"take": "041_02",
 "passage": 41
 },
 {
@@ -1026,9 +1026,9 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "On the December 2026 call, Brennan told investors that a single customer had come to about half of the quarter's sales.",
 "say": "On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales.",
-"t0": 483.14,
-"dur": 7.08,
-"take": "041_03",
+"t0": 485.66,
+"dur": 6.61,
+"take": "041_02",
 "passage": 41
 },
 {
@@ -1038,9 +1038,9 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "He didn't name it there, and the filing says only Customer A.",
 "say": "He didn't name it there, and the filing says only Customer A.",
-"t0": 490.22,
-"dur": 3.93,
-"take": "041_03",
+"t0": 492.27,
+"dur": 3.64,
+"take": "041_02",
 "passage": 41
 },
 {
@@ -1050,7 +1050,7 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "But later on that call he named xAI as the customer that had surged.",
 "say": "But later on that call he named xAI as the customer that had surged.",
-"t0": 494.15,
+"t0": 495.91,
 "dur": 4.16,
 "take": "042_00",
 "passage": 42
@@ -1062,7 +1062,7 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "The next two in the filing's table were about 12 percent each, so no other buyer came close.",
 "say": "The next two in the filing's table were about twelve percent each, so no other buyer came close.",
-"t0": 498.31,
+"t0": 500.07,
 "dur": 4.825,
 "take": "042_00",
 "passage": 42
@@ -1074,7 +1074,7 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "That's why we take Customer A to be xAI.",
 "say": "That's why we take Customer A to be xAI.",
-"t0": 503.135,
+"t0": 504.895,
 "dur": 3.055,
 "take": "042_00",
 "passage": 42
@@ -1086,8 +1086,8 @@
 "vis": "A telephone and the tag CALL, 1 DECEMBER 2026, BILL BRENNAN: ONE CUSTOMER, \"APPROXIMATELY 50% OF TOTAL REVENUE\" (c05); then, later on the same line, THE CUSTOMER THAT SURGED: XAI (c04), small print READ IN THREE THIRD-PARTY TRANSCRIPTS, NOT HEARD; the filing's table, CUSTOMER A 51%, CUSTOMER D 12%, CUSTOMER E 12% (c26, c36, c186); the call and the table slide together, stamp OUR READING: CUSTOMER A IS XAI. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo Form 10-Q, 2 Dec 2026.",
 "text": "If a filing ever puts another name there, we're wrong.",
 "say": "If a filing ever puts another name there, we're wrong.",
-"t0": 506.19,
-"dur": 3.37,
+"t0": 507.95,
+"dur": 3.33,
 "take": "043_02",
 "passage": 43
 },
@@ -1098,9 +1098,9 @@
 "vis": "Three bars that add up to the whole rise of $272M: CUSTOMER A, WHO WE TAKE TO BE XAI, +$233M, EVERYONE ELSE +$87M, CUSTOMER D -$48M, stamp OUR SUM, HOW: SHARE OF SALES TIMES SALES, EACH YEAR, THEN THE DIFFERENCE; tag 233 OF 272 = ABOUT 85%. The dollar parts stay up while the line is said. Source: Credo Form 10-Q, 2 Dec 2026; our sums.",
 "text": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer.",
 "say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer.",
-"t0": 509.56,
-"dur": 4.88,
-"take": "044_01",
+"t0": 511.28,
+"dur": 5.13,
+"take": "044_02",
 "passage": 44
 },
 {
@@ -1110,9 +1110,9 @@
 "vis": "Three bars that add up to the whole rise of $272M: CUSTOMER A, WHO WE TAKE TO BE XAI, +$233M, EVERYONE ELSE +$87M, CUSTOMER D -$48M, stamp OUR SUM, HOW: SHARE OF SALES TIMES SALES, EACH YEAR, THEN THE DIFFERENCE; tag 233 OF 272 = ABOUT 85%. The dollar parts stay up while the line is said. Source: Credo Form 10-Q, 2 Dec 2026; our sums.",
 "text": "Credo's sales for the quarter had gone up by about 272 million dollars in a year.",
 "say": "Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year.",
-"t0": 514.44,
-"dur": 5.145,
-"take": "044_01",
+"t0": 516.41,
+"dur": 5.035,
+"take": "044_02",
 "passage": 44
 },
 {
@@ -1122,9 +1122,9 @@
 "vis": "Three bars that add up to the whole rise of $272M: CUSTOMER A, WHO WE TAKE TO BE XAI, +$233M, EVERYONE ELSE +$87M, CUSTOMER D -$48M, stamp OUR SUM, HOW: SHARE OF SALES TIMES SALES, EACH YEAR, THEN THE DIFFERENCE; tag 233 OF 272 = ABOUT 85%. The dollar parts stay up while the line is said. Source: Credo Form 10-Q, 2 Dec 2026; our sums.",
 "text": "About 85 percent of that rise came from this buyer alone.",
 "say": "About eighty-five percent of that rise came from this buyer alone.",
-"t0": 519.585,
-"dur": 3.8,
-"take": "044_01",
+"t0": 521.445,
+"dur": 4.0,
+"take": "044_02",
 "passage": 44
 },
 {
@@ -1134,8 +1134,8 @@
 "vis": "Three bars that add up to the whole rise of $272M: CUSTOMER A, WHO WE TAKE TO BE XAI, +$233M, EVERYONE ELSE +$87M, CUSTOMER D -$48M, stamp OUR SUM, HOW: SHARE OF SALES TIMES SALES, EACH YEAR, THEN THE DIFFERENCE; tag 233 OF 272 = ABOUT 85%. The dollar parts stay up while the line is said. Source: Credo Form 10-Q, 2 Dec 2026; our sums.",
 "text": "One other big buyer shrank, and everyone else, taken together, grew.",
 "say": "One other big buyer shrank, and everyone else, taken together, grew.",
-"t0": 523.385,
-"dur": 4.825,
+"t0": 525.445,
+"dur": 4.77,
 "take": "045_01",
 "passage": 45
 },
@@ -1146,8 +1146,8 @@
 "vis": "One buyer's latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT THIS BUYER, UP ABOUT 18%; WITHOUT IT AND CUSTOMER D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: \"MEANS: SALES TO THIS BUYER SWING\". Source: Credo Forms 10-Q, 2 Dec 2025, 3 Mar, 2 Sep and 2 Dec 2026; Form 10-K, 15 Jun 2026; our sums.",
 "text": "That buyer's jump begins at a low point, though.",
 "say": "That buyer's jump begins at a low point, though.",
-"t0": 528.21,
-"dur": 2.71,
+"t0": 530.215,
+"dur": 3.1,
 "take": "046_02",
 "passage": 46
 },
@@ -1158,7 +1158,7 @@
 "vis": "One buyer's latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT THIS BUYER, UP ABOUT 18%; WITHOUT IT AND CUSTOMER D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: \"MEANS: SALES TO THIS BUYER SWING\". Source: Credo Forms 10-Q, 2 Dec 2025, 3 Mar, 2 Sep and 2 Dec 2026; Form 10-K, 15 Jun 2026; our sums.",
 "text": "We followed the buyer back through six quarters of filings.",
 "say": "We followed the buyer back through six quarters of filings.",
-"t0": 530.92,
+"t0": 533.315,
 "dur": 3.115,
 "take": "046_02",
 "passage": 46
@@ -1170,8 +1170,8 @@
 "vis": "One buyer's latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT THIS BUYER, UP ABOUT 18%; WITHOUT IT AND CUSTOMER D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: \"MEANS: SALES TO THIS BUYER SWING\". Source: Credo Forms 10-Q, 2 Dec 2025, 3 Mar, 2 Sep and 2 Dec 2026; Form 10-K, 15 Jun 2026; our sums.",
 "text": "Credo doesn't always give a customer the same letter, so the matching is ours.",
 "say": "Credo doesn't always give a customer the same letter, so the matching is ours.",
-"t0": 534.035,
-"dur": 4.875,
+"t0": 536.43,
+"dur": 5.055,
 "take": "046_02",
 "passage": 46
 },
@@ -1182,9 +1182,9 @@
 "vis": "One buyer's latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT THIS BUYER, UP ABOUT 18%; WITHOUT IT AND CUSTOMER D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: \"MEANS: SALES TO THIS BUYER SWING\". Source: Credo Forms 10-Q, 2 Dec 2025, 3 Mar, 2 Sep and 2 Dec 2026; Form 10-K, 15 Jun 2026; our sums.",
 "text": "The quarter the jump starts from was the smallest of the six, at about 43 million dollars.",
 "say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars.",
-"t0": 538.91,
-"dur": 5.55,
-"take": "047_05",
+"t0": 541.485,
+"dur": 4.97,
+"take": "047_04",
 "passage": 47
 },
 {
@@ -1194,9 +1194,9 @@
 "vis": "One buyer's latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT THIS BUYER, UP ABOUT 18%; WITHOUT IT AND CUSTOMER D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: \"MEANS: SALES TO THIS BUYER SWING\". Source: Credo Forms 10-Q, 2 Dec 2025, 3 Mar, 2 Sep and 2 Dec 2026; Form 10-K, 15 Jun 2026; our sums.",
 "text": "Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter.",
 "say": "Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter.",
-"t0": 544.46,
-"dur": 5.195,
-"take": "047_05",
+"t0": 546.455,
+"dur": 5.72,
+"take": "047_04",
 "passage": 47
 },
 {
@@ -1206,9 +1206,9 @@
 "vis": "One buyer's latest six quarters as bars: $78M, $43M (marked THE YEAR-AGO QUARTER: SMALLEST OF ITS LATEST SIX), $159M, $148M, $134M, $275M, QUARTERS TO AUGUST 2025 THROUGH OCTOBER 2026, stamp OUR SUMS, OUR MATCHING OF THE LETTERS; then one card, held: WITHOUT THIS BUYER, UP ABOUT 18%; WITHOUT IT AND CUSTOMER D, UP ABOUT 78%; NEITHER IS THE REAL NUMBER: IT DEPENDS WHO YOU LEAVE OUT (c49, c191, always together); MEANS line on screen: \"MEANS: SALES TO THIS BUYER SWING\". Source: Credo Forms 10-Q, 2 Dec 2025, 3 Mar, 2 Sep and 2 Dec 2026; Form 10-K, 15 Jun 2026; our sums.",
 "text": "What swings up this fast can swing down again.",
 "say": "What swings up this fast can swing down again.",
-"t0": 549.655,
-"dur": 3.215,
-"take": "047_05",
+"t0": 552.175,
+"dur": 3.0,
+"take": "047_04",
 "passage": 47
 },
 {
@@ -1218,7 +1218,7 @@
 "vis": "A year bar, YEAR TO MAY 2025, with 63% filled; a name plate slides under it, CUSTOMER D, OUR MATCHING; beside it an empty plate, THE CUSTOMER OF 2023?, stamp THE FILINGS WE READ DO NOT SAY IF IT WAS D; small card TOP TEN CUSTOMERS: ABOUT 90% OF SALES, YEAR TO MAY 2026 (c169). Source: Credo Forms 10-K for the years to 3 May 2025 and 2 May 2026; Forms 10-Q for the quarters to 2 Nov 2024, 1 Nov 2025 and 31 Oct 2026; our matching.",
 "text": "Under Brennan, Credo has leaned on one buyer even harder than this.",
 "say": "Under Brennan, Credo has leaned on one buyer even harder than this.",
-"t0": 552.87,
+"t0": 555.175,
 "dur": 4.39,
 "take": "048_01",
 "passage": 48
@@ -1230,7 +1230,7 @@
 "vis": "A year bar, YEAR TO MAY 2025, with 63% filled; a name plate slides under it, CUSTOMER D, OUR MATCHING; beside it an empty plate, THE CUSTOMER OF 2023?, stamp THE FILINGS WE READ DO NOT SAY IF IT WAS D; small card TOP TEN CUSTOMERS: ABOUT 90% OF SALES, YEAR TO MAY 2026 (c169). Source: Credo Forms 10-K for the years to 3 May 2025 and 2 May 2026; Forms 10-Q for the quarters to 2 Nov 2024, 1 Nov 2025 and 31 Oct 2026; our matching.",
 "text": "In the year to May 2025, a different customer made up 63 percent of its sales, nearly two dollars in every three.",
 "say": "In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three.",
-"t0": 557.26,
+"t0": 559.565,
 "dur": 7.64,
 "take": "048_01",
 "passage": 48
@@ -1242,8 +1242,8 @@
 "vis": "A year bar, YEAR TO MAY 2025, with 63% filled; a name plate slides under it, CUSTOMER D, OUR MATCHING; beside it an empty plate, THE CUSTOMER OF 2023?, stamp THE FILINGS WE READ DO NOT SAY IF IT WAS D; small card TOP TEN CUSTOMERS: ABOUT 90% OF SALES, YEAR TO MAY 2026 (c169). Source: Credo Forms 10-K for the years to 3 May 2025 and 2 May 2026; Forms 10-Q for the quarters to 2 Nov 2024, 1 Nov 2025 and 31 Oct 2026; our matching.",
 "text": "It's the big buyer whose purchases fell in the comparison just now.",
 "say": "It's the big buyer whose purchases fell in the comparison just now.",
-"t0": 564.9,
-"dur": 4.23,
+"t0": 567.205,
+"dur": 4.415,
 "take": "048_01",
 "passage": 48
 },
@@ -1254,8 +1254,8 @@
 "vis": "A loading bay with one lorry leaving in a hurry and others waiting, a wall clock; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD; card FINANCE CHIEF DAN FLEMING EXPECTS THREE TO FIVE CUSTOMERS ABOVE 10% OF SALES IN THE COMING QUARTERS (c124). No drawn person (R6). Source: transcripts of the 1 Dec 2026 call.",
 "text": "Brennan has an answer for swings like these.",
 "say": "Brennan has an answer for swings like these.",
-"t0": 569.13,
-"dur": 2.5,
+"t0": 571.62,
+"dur": 2.65,
 "take": "049_05",
 "passage": 49
 },
@@ -1266,7 +1266,7 @@
 "vis": "A loading bay with one lorry leaving in a hurry and others waiting, a wall clock; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD; card FINANCE CHIEF DAN FLEMING EXPECTS THREE TO FIVE CUSTOMERS ABOVE 10% OF SALES IN THE COMING QUARTERS (c124). No drawn person (R6). Source: transcripts of the 1 Dec 2026 call.",
 "text": "On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines.",
 "say": "On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines.",
-"t0": 571.63,
+"t0": 574.27,
 "dur": 7.46,
 "take": "049_05",
 "passage": 49
@@ -1278,7 +1278,7 @@
 "vis": "A loading bay with one lorry leaving in a hurry and others waiting, a wall clock; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD; card FINANCE CHIEF DAN FLEMING EXPECTS THREE TO FIVE CUSTOMERS ABOVE 10% OF SALES IN THE COMING QUARTERS (c124). No drawn person (R6). Source: transcripts of the 1 Dec 2026 call.",
 "text": "His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
 "say": "His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters.",
-"t0": 579.09,
+"t0": 581.73,
 "dur": 7.0,
 "take": "049_05",
 "passage": 49
@@ -1290,7 +1290,7 @@
 "vis": "Two quarters side by side under the heading LARGEST CUSTOMER'S SHARE OF SALES, THREE MONTHS: 52%, TO JANUARY 2023 and 51%, TO OCTOBER 2026; then the annual report open at one lit line, \"WE GENERALLY DO NOT OBTAIN LONG-TERM COMMITMENTS WITH OUR CUSTOMERS\", under it CREDO'S ANNUAL REPORT, 15 JUNE 2026 (c166), small card IN SOME CASES, ORDERS CAN BE CANCELLED AT RELATIVELY SHORT NOTICE, WITHOUT PENALTY (c168). Source: Credo Form 10-K, 15 Jun 2026; Forms 10-Q, 2 Mar 2023 and 2 Dec 2026.",
 "text": "But Brennan was talking about customers who speed up, and in February 2023 one had slowed down.",
 "say": "But Brennan was talking about customers who speed up, and in February twenty twenty-three one had slowed down.",
-"t0": 586.09,
+"t0": 588.73,
 "dur": 6.34,
 "take": "050_00",
 "passage": 50
@@ -1302,7 +1302,7 @@
 "vis": "Two quarters side by side under the heading LARGEST CUSTOMER'S SHARE OF SALES, THREE MONTHS: 52%, TO JANUARY 2023 and 51%, TO OCTOBER 2026; then the annual report open at one lit line, \"WE GENERALLY DO NOT OBTAIN LONG-TERM COMMITMENTS WITH OUR CUSTOMERS\", under it CREDO'S ANNUAL REPORT, 15 JUNE 2026 (c166), small card IN SOME CASES, ORDERS CAN BE CANCELLED AT RELATIVELY SHORT NOTICE, WITHOUT PENALTY (c168). Source: Credo Form 10-K, 15 Jun 2026; Forms 10-Q, 2 Mar 2023 and 2 Dec 2026.",
 "text": "And in general, Credo's customers aren't tied down by much.",
 "say": "And in general, Credo's customers aren't tied down by much.",
-"t0": 592.43,
+"t0": 595.07,
 "dur": 3.5,
 "take": "050_00",
 "passage": 50
@@ -1314,7 +1314,7 @@
 "vis": "Two quarters side by side under the heading LARGEST CUSTOMER'S SHARE OF SALES, THREE MONTHS: 52%, TO JANUARY 2023 and 51%, TO OCTOBER 2026; then the annual report open at one lit line, \"WE GENERALLY DO NOT OBTAIN LONG-TERM COMMITMENTS WITH OUR CUSTOMERS\", under it CREDO'S ANNUAL REPORT, 15 JUNE 2026 (c166), small card IN SOME CASES, ORDERS CAN BE CANCELLED AT RELATIVELY SHORT NOTICE, WITHOUT PENALTY (c168). Source: Credo Form 10-K, 15 Jun 2026; Forms 10-Q, 2 Mar 2023 and 2 Dec 2026.",
 "text": "Credo's annual report from June 2026 puts it this way: \"We generally do not obtain long-term commitments with our customers\".",
 "say": "Credo's annual report from June twenty twenty-six puts it this way: We generally do not obtain long-term commitments with our customers.",
-"t0": 595.93,
+"t0": 598.57,
 "dur": 8.32,
 "take": "050_00",
 "passage": 50
@@ -1326,7 +1326,7 @@
 "vis": "Chapter card 5, THE EIGHTH METRE; a tape measure beside the purple cable, 7 M marked MAXIMUM, HIS VIEW, SEPTEMBER 2025; a dial turns one notch to AT THE NEXT SPEED and two marks appear, PROBABLY 5 M, SEPTEMBER 2025 and 7 M OR 6 M, DECEMBER 2026, stamp HIS ESTIMATES (c75, c241); small card ABOUT A MILLION CABLES SHIPPED, THREE MONTHS TO OCTOBER 2026, HE SAYS (c76). Source: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; transcript of the 1 Dec 2026 call.",
 "text": "One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short.",
 "say": "One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short.",
-"t0": 604.25,
+"t0": 606.89,
 "dur": 5.715,
 "take": "051_03",
 "passage": 51
@@ -1338,8 +1338,8 @@
 "vis": "Chapter card 5, THE EIGHTH METRE; a tape measure beside the purple cable, 7 M marked MAXIMUM, HIS VIEW, SEPTEMBER 2025; a dial turns one notch to AT THE NEXT SPEED and two marks appear, PROBABLY 5 M, SEPTEMBER 2025 and 7 M OR 6 M, DECEMBER 2026, stamp HIS ESTIMATES (c75, c241); small card ABOUT A MILLION CABLES SHIPPED, THREE MONTHS TO OCTOBER 2026, HE SAYS (c76). Source: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; transcript of the 1 Dec 2026 call.",
 "text": "In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
 "say": "In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
-"t0": 609.965,
-"dur": 7.78,
+"t0": 612.605,
+"dur": 7.775,
 "take": "051_03",
 "passage": 51
 },
@@ -1350,9 +1350,9 @@
 "vis": "Chapter card 5, THE EIGHTH METRE; a tape measure beside the purple cable, 7 M marked MAXIMUM, HIS VIEW, SEPTEMBER 2025; a dial turns one notch to AT THE NEXT SPEED and two marks appear, PROBABLY 5 M, SEPTEMBER 2025 and 7 M OR 6 M, DECEMBER 2026, stamp HIS ESTIMATES (c75, c241); small card ABOUT A MILLION CABLES SHIPPED, THREE MONTHS TO OCTOBER 2026, HE SAYS (c76). Source: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; transcript of the 1 Dec 2026 call.",
 "text": "By December 2026 he was speaking of seven metres or six for that next speed.",
 "say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed.",
-"t0": 617.745,
-"dur": 4.965,
-"take": "052_05",
+"t0": 620.38,
+"dur": 5.59,
+"take": "052_01",
 "passage": 52
 },
 {
@@ -1362,9 +1362,9 @@
 "vis": "Chapter card 5, THE EIGHTH METRE; a tape measure beside the purple cable, 7 M marked MAXIMUM, HIS VIEW, SEPTEMBER 2025; a dial turns one notch to AT THE NEXT SPEED and two marks appear, PROBABLY 5 M, SEPTEMBER 2025 and 7 M OR 6 M, DECEMBER 2026, stamp HIS ESTIMATES (c75, c241); small card ABOUT A MILLION CABLES SHIPPED, THREE MONTHS TO OCTOBER 2026, HE SAYS (c76). Source: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; transcript of the 1 Dec 2026 call.",
 "text": "Neither is further than today.",
 "say": "Neither is further than today.",
-"t0": 622.71,
-"dur": 1.84,
-"take": "052_05",
+"t0": 625.97,
+"dur": 1.85,
+"take": "052_01",
 "passage": 52
 },
 {
@@ -1374,9 +1374,9 @@
 "vis": "A long row of racks, plain buckets at its far end; the purple cable stops short of the last racks; tag ORACLE'S ROWS, AS BRENNAN TELLS IT; then the card SOME OF THE NAMES CREDO GIVES: ORACLE, LIGHT LINKS (c148); MICROSOFT, A SWITCH CABLE (c95); TENSORWAVE, CABLES AND LIGHT (c149); REBELLIONS, AI SYSTEMS (c150); AMAZON, A RIGHT TO BUY SHARES EARNED BY BUYING, ALL USED BY MAY 2026 (c153); last line CREDO HAS NOT SAID WHO CUSTOMER A OR CUSTOMER D IS. Source: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026; Credo releases, 25 Feb and 20 May 2026.",
 "text": "For some, seven is already too short.",
 "say": "For some, seven is already too short.",
-"t0": 624.55,
-"dur": 2.78,
-"take": "053_01",
+"t0": 627.82,
+"dur": 2.92,
+"take": "053_02",
 "passage": 53
 },
 {
@@ -1386,9 +1386,9 @@
 "vis": "A long row of racks, plain buckets at its far end; the purple cable stops short of the last racks; tag ORACLE'S ROWS, AS BRENNAN TELLS IT; then the card SOME OF THE NAMES CREDO GIVES: ORACLE, LIGHT LINKS (c148); MICROSOFT, A SWITCH CABLE (c95); TENSORWAVE, CABLES AND LIGHT (c149); REBELLIONS, AI SYSTEMS (c150); AMAZON, A RIGHT TO BUY SHARES EARNED BY BUYING, ALL USED BY MAY 2026 (c153); last line CREDO HAS NOT SAID WHO CUSTOMER A OR CUSTOMER D IS. Source: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026; Credo releases, 25 Feb and 20 May 2026.",
 "text": "Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says.",
 "say": "Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says.",
-"t0": 627.33,
-"dur": 5.895,
-"take": "053_01",
+"t0": 630.74,
+"dur": 5.68,
+"take": "053_02",
 "passage": 53
 },
 {
@@ -1398,9 +1398,9 @@
 "vis": "A long row of racks, plain buckets at its far end; the purple cable stops short of the last racks; tag ORACLE'S ROWS, AS BRENNAN TELLS IT; then the card SOME OF THE NAMES CREDO GIVES: ORACLE, LIGHT LINKS (c148); MICROSOFT, A SWITCH CABLE (c95); TENSORWAVE, CABLES AND LIGHT (c149); REBELLIONS, AI SYSTEMS (c150); AMAZON, A RIGHT TO BUY SHARES EARNED BY BUYING, ALL USED BY MAY 2026 (c153); last line CREDO HAS NOT SAID WHO CUSTOMER A OR CUSTOMER D IS. Source: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026; Credo releases, 25 Feb and 20 May 2026.",
 "text": "But its links were longer than seven metres, and it couldn't redesign.",
 "say": "But its links were longer than seven metres, and it couldn't redesign.",
-"t0": 633.225,
-"dur": 3.955,
-"take": "053_01",
+"t0": 636.42,
+"dur": 3.76,
+"take": "053_02",
 "passage": 53
 },
 {
@@ -1410,7 +1410,7 @@
 "vis": "A long row of racks, plain buckets at its far end; the purple cable stops short of the last racks; tag ORACLE'S ROWS, AS BRENNAN TELLS IT; then the card SOME OF THE NAMES CREDO GIVES: ORACLE, LIGHT LINKS (c148); MICROSOFT, A SWITCH CABLE (c95); TENSORWAVE, CABLES AND LIGHT (c149); REBELLIONS, AI SYSTEMS (c150); AMAZON, A RIGHT TO BUY SHARES EARNED BY BUYING, ALL USED BY MAY 2026 (c153); last line CREDO HAS NOT SAID WHO CUSTOMER A OR CUSTOMER D IS. Source: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026; Credo releases, 25 Feb and 20 May 2026.",
 "text": "So the two companies went to work on a steadier link of light instead.",
 "say": "So the two companies went to work on a steadier link of light instead.",
-"t0": 637.18,
+"t0": 640.18,
 "dur": 3.725,
 "take": "054_02",
 "passage": 54
@@ -1422,7 +1422,7 @@
 "vis": "Two racks a few steps apart, a thin beam of light crossing between them; tag BROADCOM, NAMED BY CREDO AS A COMPETITOR (c130); tag BETWEEN RACKS: FINE WITH LIGHT, 4 MARCH 2026, small print READ IN A TRANSCRIPT; then one card headed INSIDE THE RACK: A DIFFERENT LINK: NVIDIA'S JENSEN HUANG, 16 MARCH 2026, COPPER STILL IMPORTANT, AND LIGHT TOO (c114, c115); MARVELL'S MATT MURPHY, 1 DECEMBER 2026, THE MOVE TO LIGHT \"IS HAPPENING NOW\" (c118); BROADCOM, COPPER AS LONG AS YOU CAN (c116). No drawn person (R6). Source: transcript of Broadcom's 4 Mar 2026 call; Credo Form 10-K, 15 Jun 2026; NVIDIA transcript, 16 Mar 2026; Marvell transcript filed with the SEC, 2 Dec 2026.",
 "text": "Not everyone insists on copper between racks, either.",
 "say": "Not everyone insists on copper between racks, either.",
-"t0": 640.905,
+"t0": 643.905,
 "dur": 3.535,
 "take": "055_01",
 "passage": 55
@@ -1434,7 +1434,7 @@
 "vis": "Two racks a few steps apart, a thin beam of light crossing between them; tag BROADCOM, NAMED BY CREDO AS A COMPETITOR (c130); tag BETWEEN RACKS: FINE WITH LIGHT, 4 MARCH 2026, small print READ IN A TRANSCRIPT; then one card headed INSIDE THE RACK: A DIFFERENT LINK: NVIDIA'S JENSEN HUANG, 16 MARCH 2026, COPPER STILL IMPORTANT, AND LIGHT TOO (c114, c115); MARVELL'S MATT MURPHY, 1 DECEMBER 2026, THE MOVE TO LIGHT \"IS HAPPENING NOW\" (c118); BROADCOM, COPPER AS LONG AS YOU CAN (c116). No drawn person (R6). Source: transcript of Broadcom's 4 Mar 2026 call; Credo Form 10-K, 15 Jun 2026; NVIDIA transcript, 16 Mar 2026; Marvell transcript filed with the SEC, 2 Dec 2026.",
 "text": "Broadcom is on Credo's own list of rivals.",
 "say": "Broadcom is on Credo's own list of rivals.",
-"t0": 644.44,
+"t0": 647.44,
 "dur": 2.775,
 "take": "055_01",
 "passage": 55
@@ -1446,8 +1446,8 @@
 "vis": "Two racks a few steps apart, a thin beam of light crossing between them; tag BROADCOM, NAMED BY CREDO AS A COMPETITOR (c130); tag BETWEEN RACKS: FINE WITH LIGHT, 4 MARCH 2026, small print READ IN A TRANSCRIPT; then one card headed INSIDE THE RACK: A DIFFERENT LINK: NVIDIA'S JENSEN HUANG, 16 MARCH 2026, COPPER STILL IMPORTANT, AND LIGHT TOO (c114, c115); MARVELL'S MATT MURPHY, 1 DECEMBER 2026, THE MOVE TO LIGHT \"IS HAPPENING NOW\" (c118); BROADCOM, COPPER AS LONG AS YOU CAN (c116). No drawn person (R6). Source: transcript of Broadcom's 4 Mar 2026 call; Credo Form 10-K, 15 Jun 2026; NVIDIA transcript, 16 Mar 2026; Marvell transcript filed with the SEC, 2 Dec 2026.",
 "text": "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
 "say": "In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
-"t0": 647.215,
-"dur": 6.39,
+"t0": 650.215,
+"dur": 6.395,
 "take": "055_01",
 "passage": 55
 },
@@ -1458,8 +1458,8 @@
 "vis": "Two racks a few steps apart, a thin beam of light crossing between them; tag BROADCOM, NAMED BY CREDO AS A COMPETITOR (c130); tag BETWEEN RACKS: FINE WITH LIGHT, 4 MARCH 2026, small print READ IN A TRANSCRIPT; then one card headed INSIDE THE RACK: A DIFFERENT LINK: NVIDIA'S JENSEN HUANG, 16 MARCH 2026, COPPER STILL IMPORTANT, AND LIGHT TOO (c114, c115); MARVELL'S MATT MURPHY, 1 DECEMBER 2026, THE MOVE TO LIGHT \"IS HAPPENING NOW\" (c118); BROADCOM, COPPER AS LONG AS YOU CAN (c116). No drawn person (R6). Source: transcript of Broadcom's 4 Mar 2026 call; Credo Form 10-K, 15 Jun 2026; NVIDIA transcript, 16 Mar 2026; Marvell transcript filed with the SEC, 2 Dec 2026.",
 "text": "Linking racks is the very job Credo's cable does, up to seven metres.",
 "say": "Linking racks is the very job Credo's cable does, up to seven metres.",
-"t0": 653.605,
-"dur": 5.625,
+"t0": 656.61,
+"dur": 5.585,
 "take": "056_04",
 "passage": 56
 },
@@ -1470,8 +1470,8 @@
 "vis": "A second cable, plain grey, unrolls beside the purple one and runs past it to 12 M, tag MARVELL, 8 DECEMBER 2026: UP TO 12 METRES, second tag UP TO 9 METRES AT THE NEXT SPEED, small print A MAKER'S CLAIMS, BOTH WITH AN OPTIONAL FEATURE, 800G AND 1.6T (c127); stamp SAMPLES ONLY; small card PATENT AGREEMENT BETWEEN THE TWO, ANNOUNCED 17 NOVEMBER 2026, TERMS CONFIDENTIAL (c129). Source: Marvell release, 8 Dec 2026; Credo release, 17 Nov 2026.",
 "text": "Then came a longer copper cable, from a company Brennan knows well.",
 "say": "Then came a longer copper cable, from a company Brennan knows well.",
-"t0": 659.23,
-"dur": 4.3,
+"t0": 662.195,
+"dur": 4.68,
 "take": "057_04",
 "passage": 57
 },
@@ -1482,7 +1482,7 @@
 "vis": "A second cable, plain grey, unrolls beside the purple one and runs past it to 12 M, tag MARVELL, 8 DECEMBER 2026: UP TO 12 METRES, second tag UP TO 9 METRES AT THE NEXT SPEED, small print A MAKER'S CLAIMS, BOTH WITH AN OPTIONAL FEATURE, 800G AND 1.6T (c127); stamp SAMPLES ONLY; small card PATENT AGREEMENT BETWEEN THE TWO, ANNOUNCED 17 NOVEMBER 2026, TERMS CONFIDENTIAL (c129). Source: Marvell release, 8 Dec 2026; Credo release, 17 Nov 2026.",
 "text": "Marvell, where he'd spent those 11 years, launched its own line on 8 December 2026.",
 "say": "Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six.",
-"t0": 663.53,
+"t0": 666.875,
 "dur": 6.12,
 "take": "057_04",
 "passage": 57
@@ -1494,7 +1494,7 @@
 "vis": "A second cable, plain grey, unrolls beside the purple one and runs past it to 12 M, tag MARVELL, 8 DECEMBER 2026: UP TO 12 METRES, second tag UP TO 9 METRES AT THE NEXT SPEED, small print A MAKER'S CLAIMS, BOTH WITH AN OPTIONAL FEATURE, 800G AND 1.6T (c127); stamp SAMPLES ONLY; small card PATENT AGREEMENT BETWEEN THE TWO, ANNOUNCED 17 NOVEMBER 2026, TERMS CONFIDENTIAL (c129). Source: Marvell release, 8 Dec 2026; Credo release, 17 Nov 2026.",
 "text": "With an optional extra, Marvell claims up to 12 metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
 "say": "With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up.",
-"t0": 669.65,
+"t0": 672.995,
 "dur": 8.095,
 "take": "057_04",
 "passage": 57
@@ -1506,8 +1506,8 @@
 "vis": "A second cable, plain grey, unrolls beside the purple one and runs past it to 12 M, tag MARVELL, 8 DECEMBER 2026: UP TO 12 METRES, second tag UP TO 9 METRES AT THE NEXT SPEED, small print A MAKER'S CLAIMS, BOTH WITH AN OPTIONAL FEATURE, 800G AND 1.6T (c127); stamp SAMPLES ONLY; small card PATENT AGREEMENT BETWEEN THE TWO, ANNOUNCED 17 NOVEMBER 2026, TERMS CONFIDENTIAL (c129). Source: Marvell release, 8 Dec 2026; Credo release, 17 Nov 2026.",
 "text": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
 "say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
-"t0": 677.745,
-"dur": 6.97,
+"t0": 681.09,
+"dur": 6.965,
 "take": "058_04",
 "passage": 58
 },
@@ -1518,9 +1518,9 @@
 "vis": "A stage with an empty chair and a microphone, tag BARCLAYS CONFERENCE, 9 DECEMBER 2026, small print READ IN A TRANSCRIPT, NOT HEARD; card HIS PAY AWARD: TIED TO SALES AND SHARE PRICE (c156), small print THE PLAN BEHIND IT: $5 BILLION A YEAR BY THE END OF FISCAL 2031, 3.7 TIMES THE YEAR TO MAY 2026, OUR SUM; NOT A FORECAST TO INVESTORS (c154, c155); then the tape measure running out past the end of the purple cable. No drawn person (R6). Source: Credo proxy statement, 25 Aug 2026; Form 10-K, 15 Jun 2026; Barclays conference transcript, 9 Dec 2026; our sum.",
 "text": "The next day, Brennan was back on stage at the Barclays conference.",
 "say": "The next day, Brennan was back on stage at the Barclays conference.",
-"t0": 684.715,
-"dur": 4.05,
-"take": "059_01",
+"t0": 688.055,
+"dur": 4.035,
+"take": "059_03",
 "passage": 59
 },
 {
@@ -1530,9 +1530,9 @@
 "vis": "A stage with an empty chair and a microphone, tag BARCLAYS CONFERENCE, 9 DECEMBER 2026, small print READ IN A TRANSCRIPT, NOT HEARD; card HIS PAY AWARD: TIED TO SALES AND SHARE PRICE (c156), small print THE PLAN BEHIND IT: $5 BILLION A YEAR BY THE END OF FISCAL 2031, 3.7 TIMES THE YEAR TO MAY 2026, OUR SUM; NOT A FORECAST TO INVESTORS (c154, c155); then the tape measure running out past the end of the purple cable. No drawn person (R6). Source: Credo proxy statement, 25 Aug 2026; Form 10-K, 15 Jun 2026; Barclays conference transcript, 9 Dec 2026; our sum.",
 "text": "Part of his pay rides on Credo's sales and its share price.",
 "say": "Part of his pay rides on Credo's sales and its share price.",
-"t0": 688.765,
-"dur": 3.72,
-"take": "059_01",
+"t0": 692.09,
+"dur": 3.515,
+"take": "059_03",
 "passage": 59
 },
 {
@@ -1542,9 +1542,9 @@
 "vis": "A stage with an empty chair and a microphone, tag BARCLAYS CONFERENCE, 9 DECEMBER 2026, small print READ IN A TRANSCRIPT, NOT HEARD; card HIS PAY AWARD: TIED TO SALES AND SHARE PRICE (c156), small print THE PLAN BEHIND IT: $5 BILLION A YEAR BY THE END OF FISCAL 2031, 3.7 TIMES THE YEAR TO MAY 2026, OUR SUM; NOT A FORECAST TO INVESTORS (c154, c155); then the tape measure running out past the end of the purple cable. No drawn person (R6). Source: Credo proxy statement, 25 Aug 2026; Form 10-K, 15 Jun 2026; Barclays conference transcript, 9 Dec 2026; our sum.",
 "text": "On that stage he gave his rule.",
 "say": "On that stage he gave his rule.",
-"t0": 692.485,
-"dur": 2.47,
-"take": "059_01",
+"t0": 695.605,
+"dur": 2.16,
+"take": "059_03",
 "passage": 59
 },
 {
@@ -1554,9 +1554,9 @@
 "vis": "A stage with an empty chair and a microphone, tag BARCLAYS CONFERENCE, 9 DECEMBER 2026, small print READ IN A TRANSCRIPT, NOT HEARD; card HIS PAY AWARD: TIED TO SALES AND SHARE PRICE (c156), small print THE PLAN BEHIND IT: $5 BILLION A YEAR BY THE END OF FISCAL 2031, 3.7 TIMES THE YEAR TO MAY 2026, OUR SUM; NOT A FORECAST TO INVESTORS (c154, c155); then the tape measure running out past the end of the purple cable. No drawn person (R6). Source: Credo proxy statement, 25 Aug 2026; Form 10-K, 15 Jun 2026; Barclays conference transcript, 9 Dec 2026; our sum.",
 "text": "If you can use copper, he said, you will use copper.",
 "say": "If you can use copper, he said, you will use copper.",
-"t0": 694.955,
-"dur": 4.01,
-"take": "060_04",
+"t0": 697.765,
+"dur": 3.83,
+"take": "060_05",
 "passage": 60
 },
 {
@@ -1566,9 +1566,9 @@
 "vis": "A stage with an empty chair and a microphone, tag BARCLAYS CONFERENCE, 9 DECEMBER 2026, small print READ IN A TRANSCRIPT, NOT HEARD; card HIS PAY AWARD: TIED TO SALES AND SHARE PRICE (c156), small print THE PLAN BEHIND IT: $5 BILLION A YEAR BY THE END OF FISCAL 2031, 3.7 TIMES THE YEAR TO MAY 2026, OUR SUM; NOT A FORECAST TO INVESTORS (c154, c155); then the tape measure running out past the end of the purple cable. No drawn person (R6). Source: Credo proxy statement, 25 Aug 2026; Form 10-K, 15 Jun 2026; Barclays conference transcript, 9 Dec 2026; our sum.",
 "text": "Never in history, he claimed, has light replaced copper where copper could do the job.",
 "say": "Never in history, he claimed, has light replaced copper where copper could do the job.",
-"t0": 698.965,
-"dur": 6.0,
-"take": "060_04",
+"t0": 701.595,
+"dur": 4.97,
+"take": "060_05",
 "passage": 60
 },
 {
@@ -1578,7 +1578,7 @@
 "vis": "Chapter card 6, HE BUYS LIGHT; an open crate, a fine glass-and-light chip under a lamp; his words across it, \"THE TWO CONSTRAINTS THAT MATTER MOST AT SCALE: RELIABILITY AND POWER EFFICIENCY\", BILL BRENNAN, CREDO'S RELEASE, 13 APRIL 2026 (c258), small print WHAT THE COPPER-TO-LIGHT PLATFORM IS FOR (c206); small cards ALSO BOUGHT: HYPERLUME $92.0M, SEPTEMBER 2025 (c144); COMIRA $35.1M, FEBRUARY 2026 (c145). No drawn person (R6). Source: Credo release, 13 Apr 2026; Form 10-Q, 2 Dec 2026.",
 "text": "Yet the man who gave that rule had already made a second bet, and this one was on light.",
 "say": "Yet the man who gave that rule had already made a second bet, and this one was on light.",
-"t0": 704.965,
+"t0": 706.565,
 "dur": 5.07,
 "take": "061_00",
 "passage": 61
@@ -1590,7 +1590,7 @@
 "vis": "Chapter card 6, HE BUYS LIGHT; an open crate, a fine glass-and-light chip under a lamp; his words across it, \"THE TWO CONSTRAINTS THAT MATTER MOST AT SCALE: RELIABILITY AND POWER EFFICIENCY\", BILL BRENNAN, CREDO'S RELEASE, 13 APRIL 2026 (c258), small print WHAT THE COPPER-TO-LIGHT PLATFORM IS FOR (c206); small cards ALSO BOUGHT: HYPERLUME $92.0M, SEPTEMBER 2025 (c144); COMIRA $35.1M, FEBRUARY 2026 (c145). No drawn person (R6). Source: Credo release, 13 Apr 2026; Form 10-Q, 2 Dec 2026.",
 "text": "On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
 "say": "On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
-"t0": 710.035,
+"t0": 711.635,
 "dur": 10.28,
 "take": "061_00",
 "passage": 61
@@ -1602,7 +1602,7 @@
 "vis": "Chapter card 6, HE BUYS LIGHT; an open crate, a fine glass-and-light chip under a lamp; his words across it, \"THE TWO CONSTRAINTS THAT MATTER MOST AT SCALE: RELIABILITY AND POWER EFFICIENCY\", BILL BRENNAN, CREDO'S RELEASE, 13 APRIL 2026 (c258), small print WHAT THE COPPER-TO-LIGHT PLATFORM IS FOR (c206); small cards ALSO BOUGHT: HYPERLUME $92.0M, SEPTEMBER 2025 (c144); COMIRA $35.1M, FEBRUARY 2026 (c145). No drawn person (R6). Source: Credo release, 13 Apr 2026; Form 10-Q, 2 Dec 2026.",
 "text": "Credo was building a platform that runs from copper to light, Brennan wrote that day.",
 "say": "Credo was building a platform that runs from copper to light, Brennan wrote that day.",
-"t0": 720.315,
+"t0": 721.915,
 "dur": 4.94,
 "take": "062_03",
 "passage": 62
@@ -1614,7 +1614,7 @@
 "vis": "Chapter card 6, HE BUYS LIGHT; an open crate, a fine glass-and-light chip under a lamp; his words across it, \"THE TWO CONSTRAINTS THAT MATTER MOST AT SCALE: RELIABILITY AND POWER EFFICIENCY\", BILL BRENNAN, CREDO'S RELEASE, 13 APRIL 2026 (c258), small print WHAT THE COPPER-TO-LIGHT PLATFORM IS FOR (c206); small cards ALSO BOUGHT: HYPERLUME $92.0M, SEPTEMBER 2025 (c144); COMIRA $35.1M, FEBRUARY 2026 (c145). No drawn person (R6). Source: Credo release, 13 Apr 2026; Form 10-Q, 2 Dec 2026.",
 "text": "It was there to solve \"the two constraints that matter most at scale: reliability and power efficiency\".",
 "say": "It was there to solve the two constraints that matter most at scale: reliability and power efficiency.",
-"t0": 725.255,
+"t0": 726.855,
 "dur": 5.755,
 "take": "062_03",
 "passage": 62
@@ -1626,7 +1626,7 @@
 "vis": "Chapter card 6, HE BUYS LIGHT; an open crate, a fine glass-and-light chip under a lamp; his words across it, \"THE TWO CONSTRAINTS THAT MATTER MOST AT SCALE: RELIABILITY AND POWER EFFICIENCY\", BILL BRENNAN, CREDO'S RELEASE, 13 APRIL 2026 (c258), small print WHAT THE COPPER-TO-LIGHT PLATFORM IS FOR (c206); small cards ALSO BOUGHT: HYPERLUME $92.0M, SEPTEMBER 2025 (c144); COMIRA $35.1M, FEBRUARY 2026 (c145). No drawn person (R6). Source: Credo release, 13 Apr 2026; Form 10-Q, 2 Dec 2026.",
 "text": "In plain words, he was after links that don't drop, on less power.",
 "say": "In plain words, he was after links that don't drop, on less power.",
-"t0": 731.01,
+"t0": 732.61,
 "dur": 3.925,
 "take": "062_03",
 "passage": 62
@@ -1638,7 +1638,7 @@
 "vis": "Chapter card 6, HE BUYS LIGHT; an open crate, a fine glass-and-light chip under a lamp; his words across it, \"THE TWO CONSTRAINTS THAT MATTER MOST AT SCALE: RELIABILITY AND POWER EFFICIENCY\", BILL BRENNAN, CREDO'S RELEASE, 13 APRIL 2026 (c258), small print WHAT THE COPPER-TO-LIGHT PLATFORM IS FOR (c206); small cards ALSO BOUGHT: HYPERLUME $92.0M, SEPTEMBER 2025 (c144); COMIRA $35.1M, FEBRUARY 2026 (c145). No drawn person (R6). Source: Credo release, 13 Apr 2026; Form 10-Q, 2 Dec 2026.",
 "text": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
 "say": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
-"t0": 734.935,
+"t0": 736.535,
 "dur": 4.6,
 "take": "063_02",
 "passage": 63
@@ -1650,7 +1650,7 @@
 "vis": "Two bars side by side to scale: DUSTPHOTONICS, CLOSED 28 MAY 2026: $1.3 BILLION, and ALL OF CREDO'S SALES, YEAR TO 2 MAY 2026: $1,335.1M, stamp OUR SUM: ABOUT 97%; MEANS line on screen: \"MEANS: ABOUT A WHOLE YEAR OF SALES, FOR ONE COMPANY\". No cash figure beside it: the row does not say how it was paid. Source: Credo Form 10-Q, 2 Dec 2026; Form 8-K, 1 Jun 2026; our sum.",
 "text": "The deal closed on 28 May 2026, and it was worth 1.3 billion dollars.",
 "say": "The deal closed on the twenty-eighth of May twenty twenty-six, and it was worth one point three billion dollars.",
-"t0": 739.535,
+"t0": 741.135,
 "dur": 6.2,
 "take": "064_04",
 "passage": 64
@@ -1662,8 +1662,8 @@
 "vis": "Two bars side by side to scale: DUSTPHOTONICS, CLOSED 28 MAY 2026: $1.3 BILLION, and ALL OF CREDO'S SALES, YEAR TO 2 MAY 2026: $1,335.1M, stamp OUR SUM: ABOUT 97%; MEANS line on screen: \"MEANS: ABOUT A WHOLE YEAR OF SALES, FOR ONE COMPANY\". No cash figure beside it: the row does not say how it was paid. Source: Credo Form 10-Q, 2 Dec 2026; Form 8-K, 1 Jun 2026; our sum.",
 "text": "That's about as much as everything Credo had sold in its whole financial year, which had ended that same month.",
 "say": "That's about as much as everything Credo had sold in its whole financial year, which had ended that same month.",
-"t0": 745.735,
-"dur": 5.765,
+"t0": 747.335,
+"dur": 5.935,
 "take": "064_04",
 "passage": 64
 },
@@ -1674,9 +1674,9 @@
 "vis": "A crate of glass links is set down beside a purple cable that is still plugged in and lit; tag SPACEX, OWNER OF XAI SINCE 2 FEBRUARY 2026; tag MESH OPTICAL, 6 JULY 2026: $249 MILLION, IN SPACEX SHARES; then the filing page, stamp IT DOES NOT SAY IT REPLACES ANY CABLE. Source: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026.",
 "text": "Less than six weeks later, the other side of this story bought into light as well.",
 "say": "Less than six weeks later, the other side of this story bought into light as well.",
-"t0": 751.5,
-"dur": 4.6,
-"take": "065_04",
+"t0": 753.27,
+"dur": 4.265,
+"take": "065_05",
 "passage": 65
 },
 {
@@ -1686,9 +1686,9 @@
 "vis": "A crate of glass links is set down beside a purple cable that is still plugged in and lit; tag SPACEX, OWNER OF XAI SINCE 2 FEBRUARY 2026; tag MESH OPTICAL, 6 JULY 2026: $249 MILLION, IN SPACEX SHARES; then the filing page, stamp IT DOES NOT SAY IT REPLACES ANY CABLE. Source: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026.",
 "text": "SpaceX already owned xAI.",
 "say": "SpaceX already owned xAI.",
-"t0": 756.1,
-"dur": 2.08,
-"take": "065_04",
+"t0": 757.535,
+"dur": 2.3,
+"take": "065_05",
 "passage": 65
 },
 {
@@ -1698,9 +1698,9 @@
 "vis": "A crate of glass links is set down beside a purple cable that is still plugged in and lit; tag SPACEX, OWNER OF XAI SINCE 2 FEBRUARY 2026; tag MESH OPTICAL, 6 JULY 2026: $249 MILLION, IN SPACEX SHARES; then the filing page, stamp IT DOES NOT SAY IT REPLACES ANY CABLE. Source: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026.",
 "text": "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for 249 million dollars in its own shares.",
 "say": "On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares.",
-"t0": 758.18,
-"dur": 9.515,
-"take": "065_04",
+"t0": 759.835,
+"dur": 9.29,
+"take": "065_05",
 "passage": 65
 },
 {
@@ -1710,7 +1710,7 @@
 "vis": "A crate of glass links is set down beside a purple cable that is still plugged in and lit; tag SPACEX, OWNER OF XAI SINCE 2 FEBRUARY 2026; tag MESH OPTICAL, 6 JULY 2026: $249 MILLION, IN SPACEX SHARES; then the filing page, stamp IT DOES NOT SAY IT REPLACES ANY CABLE. Source: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026.",
 "text": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
 "say": "SpaceX's filing doesn't say that Mesh will replace a single cable.",
-"t0": 767.695,
+"t0": 769.125,
 "dur": 4.3,
 "take": "066_04",
 "passage": 66
@@ -1722,7 +1722,7 @@
 "vis": "His words down a long corridor that runs from a single chip to a far building, \"OUR PORTFOLIO NOW SPANS CONNECTIVITY FROM MILLIMETERS TO KILOMETERS\", BILL BRENNAN, RESULTS RELEASE, 1 SEPTEMBER 2026 (c205); then a dashed bar, SALES FROM LIGHT, YEAR TO ABOUT MAY 2027: OVER $600M, HIS FORECAST, beside a solid one, ALL SALES, YEAR TO MAY 2025: $436.8M; small card LIGHT: MORE THAN 10 TIMES BIGGER THIS YEAR; CABLES: UP 50% TO 60%, HIS FORECASTS (c141); small card A LIGHT CABLE AIMED AT UP TO 50 METRES, FIRST SALES TARGETED FOR THE YEAR FROM MAY 2027 (c146, c147); small print WHAT ELSE IT SELLS: MEMORY AND CHIP-TO-CHIP LINKS, RETIMERS (c139). No drawn person (R6). Source: Credo release, 1 Sep 2026; transcripts of the 1 Sep and 1 Dec 2026 calls; Credo Form 8-K, 1 Jun 2026; Credo release, 12 Oct 2026.",
 "text": "On 1 September 2026, Brennan wrote about Credo: \"Our portfolio now spans connectivity from millimeters to kilometers\".",
 "say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers.",
-"t0": 771.995,
+"t0": 773.425,
 "dur": 8.34,
 "take": "067_01",
 "passage": 67
@@ -1734,7 +1734,7 @@
 "vis": "His words down a long corridor that runs from a single chip to a far building, \"OUR PORTFOLIO NOW SPANS CONNECTIVITY FROM MILLIMETERS TO KILOMETERS\", BILL BRENNAN, RESULTS RELEASE, 1 SEPTEMBER 2026 (c205); then a dashed bar, SALES FROM LIGHT, YEAR TO ABOUT MAY 2027: OVER $600M, HIS FORECAST, beside a solid one, ALL SALES, YEAR TO MAY 2025: $436.8M; small card LIGHT: MORE THAN 10 TIMES BIGGER THIS YEAR; CABLES: UP 50% TO 60%, HIS FORECASTS (c141); small card A LIGHT CABLE AIMED AT UP TO 50 METRES, FIRST SALES TARGETED FOR THE YEAR FROM MAY 2027 (c146, c147); small print WHAT ELSE IT SELLS: MEMORY AND CHIP-TO-CHIP LINKS, RETIMERS (c139). No drawn person (R6). Source: Credo release, 1 Sep 2026; transcripts of the 1 Sep and 1 Dec 2026 calls; Credo Form 8-K, 1 Jun 2026; Credo release, 12 Oct 2026.",
 "text": "On a call that day, he said Credo was on track for more than 600 million dollars of sales from light in the year to about May 2027.",
 "say": "On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven.",
-"t0": 780.335,
+"t0": 781.765,
 "dur": 7.78,
 "take": "067_01",
 "passage": 67
@@ -1746,7 +1746,7 @@
 "vis": "His words down a long corridor that runs from a single chip to a far building, \"OUR PORTFOLIO NOW SPANS CONNECTIVITY FROM MILLIMETERS TO KILOMETERS\", BILL BRENNAN, RESULTS RELEASE, 1 SEPTEMBER 2026 (c205); then a dashed bar, SALES FROM LIGHT, YEAR TO ABOUT MAY 2027: OVER $600M, HIS FORECAST, beside a solid one, ALL SALES, YEAR TO MAY 2025: $436.8M; small card LIGHT: MORE THAN 10 TIMES BIGGER THIS YEAR; CABLES: UP 50% TO 60%, HIS FORECASTS (c141); small card A LIGHT CABLE AIMED AT UP TO 50 METRES, FIRST SALES TARGETED FOR THE YEAR FROM MAY 2027 (c146, c147); small print WHAT ELSE IT SELLS: MEMORY AND CHIP-TO-CHIP LINKS, RETIMERS (c139). No drawn person (R6). Source: Credo release, 1 Sep 2026; transcripts of the 1 Sep and 1 Dec 2026 calls; Credo Form 8-K, 1 Jun 2026; Credo release, 12 Oct 2026.",
 "text": "If he's right, light alone would bring in more than the whole company had sold two years earlier.",
 "say": "If he's right, light alone would bring in more than the whole company had sold two years earlier.",
-"t0": 788.115,
+"t0": 789.545,
 "dur": 5.34,
 "take": "068_01",
 "passage": 68
@@ -1758,7 +1758,7 @@
 "vis": "His words down a long corridor that runs from a single chip to a far building, \"OUR PORTFOLIO NOW SPANS CONNECTIVITY FROM MILLIMETERS TO KILOMETERS\", BILL BRENNAN, RESULTS RELEASE, 1 SEPTEMBER 2026 (c205); then a dashed bar, SALES FROM LIGHT, YEAR TO ABOUT MAY 2027: OVER $600M, HIS FORECAST, beside a solid one, ALL SALES, YEAR TO MAY 2025: $436.8M; small card LIGHT: MORE THAN 10 TIMES BIGGER THIS YEAR; CABLES: UP 50% TO 60%, HIS FORECASTS (c141); small card A LIGHT CABLE AIMED AT UP TO 50 METRES, FIRST SALES TARGETED FOR THE YEAR FROM MAY 2027 (c146, c147); small print WHAT ELSE IT SELLS: MEMORY AND CHIP-TO-CHIP LINKS, RETIMERS (c139). No drawn person (R6). Source: Credo release, 1 Sep 2026; transcripts of the 1 Sep and 1 Dec 2026 calls; Credo Form 8-K, 1 Jun 2026; Credo release, 12 Oct 2026.",
 "text": "He expects his cables to keep growing too, but light to grow faster.",
 "say": "He expects his cables to keep growing too, but light to grow faster.",
-"t0": 793.455,
+"t0": 794.885,
 "dur": 4.625,
 "take": "068_01",
 "passage": 68
@@ -1770,7 +1770,7 @@
 "vis": "A row of racks running on and on past the end of the purple cable, and a thin line of light carrying on from where it stops; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call.",
 "text": "On the December 2026 call, an analyst asked him whether customers might move to light.",
 "say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light.",
-"t0": 798.08,
+"t0": 799.51,
 "dur": 5.56,
 "take": "069_01",
 "passage": 69
@@ -1782,7 +1782,7 @@
 "vis": "A row of racks running on and on past the end of the purple cable, and a thin line of light carrying on from where it stops; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call.",
 "text": "Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
 "say": "Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on.",
-"t0": 803.64,
+"t0": 805.07,
 "dur": 7.28,
 "take": "069_01",
 "passage": 69
@@ -1794,7 +1794,7 @@
 "vis": "A row of racks running on and on past the end of the purple cable, and a thin line of light carrying on from where it stops; tag CALL, 1 DECEMBER 2026, small print READ IN TRANSCRIPTS, NOT HEARD. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call.",
 "text": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
 "say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
-"t0": 810.92,
+"t0": 812.35,
 "dur": 8.855,
 "take": "070_02",
 "passage": 70
@@ -1806,7 +1806,7 @@
 "vis": "The six racks of chapter 1 with one purple cable across them; two papers beside it, THE SELLER'S ACCOUNT and ONE ENGINEER'S PRAISE, and an empty third, A STATEMENT FROM XAI OR MUSK, stamp NOT FOUND. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo release, 10 Oct 2024; Credo website, 10 Dec 2025.",
 "text": "So why did Musk's AI company trade light for copper?",
 "say": "So why did Musk's AI company trade light for copper?",
-"t0": 819.775,
+"t0": 821.205,
 "dur": 4.06,
 "take": "071_05",
 "passage": 71
@@ -1818,7 +1818,7 @@
 "vis": "The six racks of chapter 1 with one purple cable across them; two papers beside it, THE SELLER'S ACCOUNT and ONE ENGINEER'S PRAISE, and an empty third, A STATEMENT FROM XAI OR MUSK, stamp NOT FOUND. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo release, 10 Oct 2024; Credo website, 10 Dec 2025.",
 "text": "By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it.",
 "say": "By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it.",
-"t0": 823.835,
+"t0": 825.265,
 "dur": 6.705,
 "take": "071_05",
 "passage": 71
@@ -1830,8 +1830,8 @@
 "vis": "The six racks of chapter 1 with one purple cable across them; two papers beside it, THE SELLER'S ACCOUNT and ONE ENGINEER'S PRAISE, and an empty third, A STATEMENT FROM XAI OR MUSK, stamp NOT FOUND. No drawn person (R6). Source: transcripts of the 1 Dec 2026 call; Credo release, 10 Oct 2024; Credo website, 10 Dec 2025.",
 "text": "One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
 "say": "One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find.",
-"t0": 830.54,
-"dur": 6.015,
+"t0": 831.97,
+"dur": 6.205,
 "take": "071_05",
 "passage": 71
 },
@@ -1842,8 +1842,8 @@
 "vis": "A row of buyers as blocks to scale, one far bigger than the rest, tag ONE CUSTOMER: 51% OF SALES, THREE MONTHS TO 31 OCTOBER 2026 (c26), then TOP TEN: ABOUT 90%, YEAR TO 2 MAY 2026 (c169); small print GENERALLY NO LONG-TERM COMMITMENTS, CREDO FORM 10-K (c166); card AS SAFE AS THE NEXT ORDERS FROM A FEW VERY LARGE BUYERS, stamp OUR READING. Source: Credo Form 10-Q, 2 Dec 2026; Form 10-K, 15 Jun 2026; our reading.",
 "text": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers.",
 "say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers.",
-"t0": 836.555,
-"dur": 9.54,
+"t0": 838.175,
+"dur": 9.7,
 "take": "072_04",
 "passage": 72
 },
@@ -1854,7 +1854,7 @@
 "vis": "A row of buyers as blocks to scale, one far bigger than the rest, tag ONE CUSTOMER: 51% OF SALES, THREE MONTHS TO 31 OCTOBER 2026 (c26), then TOP TEN: ABOUT 90%, YEAR TO 2 MAY 2026 (c169); small print GENERALLY NO LONG-TERM COMMITMENTS, CREDO FORM 10-K (c166); card AS SAFE AS THE NEXT ORDERS FROM A FEW VERY LARGE BUYERS, stamp OUR READING. Source: Credo Form 10-Q, 2 Dec 2026; Form 10-K, 15 Jun 2026; our reading.",
 "text": "One customer made up about half of Credo's sales in the latest quarter, and ten made up about 90 percent in its last full year.",
 "say": "One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year.",
-"t0": 846.095,
+"t0": 847.875,
 "dur": 7.285,
 "take": "072_04",
 "passage": 72
@@ -1866,7 +1866,7 @@
 "vis": "A row of buyers as blocks to scale, one far bigger than the rest, tag ONE CUSTOMER: 51% OF SALES, THREE MONTHS TO 31 OCTOBER 2026 (c26), then TOP TEN: ABOUT 90%, YEAR TO 2 MAY 2026 (c169); small print GENERALLY NO LONG-TERM COMMITMENTS, CREDO FORM 10-K (c166); card AS SAFE AS THE NEXT ORDERS FROM A FEW VERY LARGE BUYERS, stamp OUR READING. Source: Credo Form 10-Q, 2 Dec 2026; Form 10-K, 15 Jun 2026; our reading.",
 "text": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
 "say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty.",
-"t0": 853.38,
+"t0": 855.16,
 "dur": 9.36,
 "take": "073_03",
 "passage": 73
@@ -1878,7 +1878,7 @@
 "vis": "The 2023 bars return, $54.3M falling to $32.1M, DOWN 41% IN ONE QUARTER, OUR SUM (c107), small print A WEAKER ECONOMY PLAYED A PART TOO, CREDO SAID (c227); then two dials, MORE LARGE BUYERS and THE DISTANCE GROWS, neither pointing anywhere, stamp OUR READING; under the second dial a crate of light parts, DUSTPHOTONICS, OWNED SINCE 28 MAY 2026. Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Form 10-Q, 2 Dec 2026; our sum; our reading.",
 "text": "When Credo's largest customer cut its forecast in 2023, in a weaker economy too, sales fell by about two fifths in a quarter.",
 "say": "When Credo's largest customer cut its forecast in twenty twenty-three, in a weaker economy too, sales fell by about two fifths in a quarter.",
-"t0": 862.74,
+"t0": 864.52,
 "dur": 9.18,
 "take": "074_01",
 "passage": 74
@@ -1890,7 +1890,7 @@
 "vis": "The 2023 bars return, $54.3M falling to $32.1M, DOWN 41% IN ONE QUARTER, OUR SUM (c107), small print A WEAKER ECONOMY PLAYED A PART TOO, CREDO SAID (c227); then two dials, MORE LARGE BUYERS and THE DISTANCE GROWS, neither pointing anywhere, stamp OUR READING; under the second dial a crate of light parts, DUSTPHOTONICS, OWNED SINCE 28 MAY 2026. Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Form 10-Q, 2 Dec 2026; our sum; our reading.",
 "text": "More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe.",
 "say": "More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe.",
-"t0": 871.92,
+"t0": 873.7,
 "dur": 6.485,
 "take": "074_01",
 "passage": 74
@@ -1902,8 +1902,8 @@
 "vis": "The 2023 bars return, $54.3M falling to $32.1M, DOWN 41% IN ONE QUARTER, OUR SUM (c107), small print A WEAKER ECONOMY PLAYED A PART TOO, CREDO SAID (c227); then two dials, MORE LARGE BUYERS and THE DISTANCE GROWS, neither pointing anywhere, stamp OUR READING; under the second dial a crate of light parts, DUSTPHOTONICS, OWNED SINCE 28 MAY 2026. Source: Credo Forms 8-K, 14 Feb and 31 May 2023; Form 10-Q, 2 Dec 2026; our sum; our reading.",
 "text": "But if that day comes, the man with the copper cable already has a light company.",
 "say": "But if that day comes, the man with the copper cable already has a light company.",
-"t0": 878.405,
-"dur": 5.525,
+"t0": 880.185,
+"dur": 5.485,
 "take": "075_02",
 "passage": 75
 },
@@ -1914,8 +1914,8 @@
 "vis": "Two calendar pages: MARVELL'S CABLES, GENERAL SALE EXPECTED JANUARY TO MARCH 2027, and CREDO'S NEXT RESULTS, DAY NOT ANNOUNCED AS OF 30 DECEMBER 2026, small print FORECAST: SALES OF $645M TO $655M (c136); under them, IS ONE BUYER STILL HALF? Re-check both on upload day. Source: Marvell release, 8 Dec 2026; Credo Form 8-K, 1 Dec 2026; Credo events page, read 30 Dec 2026.",
 "text": "Two things should tell us more.",
 "say": "Two things should tell us more.",
-"t0": 883.93,
-"dur": 2.24,
+"t0": 885.67,
+"dur": 2.62,
 "take": "076_00",
 "passage": 76
 },
@@ -1926,7 +1926,7 @@
 "vis": "Two calendar pages: MARVELL'S CABLES, GENERAL SALE EXPECTED JANUARY TO MARCH 2027, and CREDO'S NEXT RESULTS, DAY NOT ANNOUNCED AS OF 30 DECEMBER 2026, small print FORECAST: SALES OF $645M TO $655M (c136); under them, IS ONE BUYER STILL HALF? Re-check both on upload day. Source: Marvell release, 8 Dec 2026; Credo Form 8-K, 1 Dec 2026; Credo events page, read 30 Dec 2026.",
 "text": "Marvell expects its cables to be on general sale in the first three months of 2027, and that should show how far copper can reach.",
 "say": "Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach.",
-"t0": 886.17,
+"t0": 888.29,
 "dur": 8.1,
 "take": "076_00",
 "passage": 76
@@ -1938,7 +1938,7 @@
 "vis": "Two calendar pages: MARVELL'S CABLES, GENERAL SALE EXPECTED JANUARY TO MARCH 2027, and CREDO'S NEXT RESULTS, DAY NOT ANNOUNCED AS OF 30 DECEMBER 2026, small print FORECAST: SALES OF $645M TO $655M (c136); under them, IS ONE BUYER STILL HALF? Re-check both on upload day. Source: Marvell release, 8 Dec 2026; Credo Form 8-K, 1 Dec 2026; Credo events page, read 30 Dec 2026.",
 "text": "And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales.",
 "say": "And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales.",
-"t0": 894.27,
+"t0": 896.39,
 "dur": 9.64,
 "take": "076_00",
 "passage": 76
@@ -1950,7 +1950,7 @@
 "vis": "First picture, for the first sentence: the Promise's purple cable on the floor again, the camera travelling along it to its end; tag 7 METRES, SIX RACKS. Then the end card with the sources line, the education-only line and the question; held 15-20 s; no next video is named. Source: Credo Form 10-K, 15 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025.",
 "text": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough.",
 "say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough.",
-"t0": 903.91,
+"t0": 906.03,
 "dur": 7.38,
 "take": "077_02",
 "passage": 77
@@ -1962,7 +1962,7 @@
 "vis": "First picture, for the first sentence: the Promise's purple cable on the floor again, the camera travelling along it to its end; tag 7 METRES, SIX RACKS. Then the end card with the sources line, the education-only line and the question; held 15-20 s; no next video is named. Source: Credo Form 10-K, 15 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025.",
 "text": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts.",
 "say": "The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts.",
-"t0": 911.29,
+"t0": 913.41,
 "dur": 8.17,
 "take": "077_02",
 "passage": 77
@@ -1974,7 +1974,7 @@
 "vis": "First picture, for the first sentence: the Promise's purple cable on the floor again, the camera travelling along it to its end; tag 7 METRES, SIX RACKS. Then the end card with the sources line, the education-only line and the question; held 15-20 s; no next video is named. Source: Credo Form 10-K, 15 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025.",
 "text": "This video is for education only, not investment advice.",
 "say": "This video is for education only, not investment advice.",
-"t0": 919.46,
+"t0": 921.58,
 "dur": 3.885,
 "take": "077_02",
 "passage": 77
@@ -1986,7 +1986,7 @@
 "vis": "First picture, for the first sentence: the Promise's purple cable on the floor again, the camera travelling along it to its end; tag 7 METRES, SIX RACKS. Then the end card with the sources line, the education-only line and the question; held 15-20 s; no next video is named. Source: Credo Form 10-K, 15 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025.",
 "text": "If you ran Credo, what would worry you more, one buyer or one more metre?",
 "say": "If you ran Credo, what would worry you more, one buyer or one more metre?",
-"t0": 923.345,
+"t0": 925.465,
 "dur": 4.859,
 "take": "078_02",
 "passage": 78
