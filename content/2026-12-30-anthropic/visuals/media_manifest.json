@@ -150,6 +150,27 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/an_p00_18.jpg",
+   "sha256": "48ad5d590e0ef9075f21eb3ab2b4ee0a38fcf322bd0e7ed0b471faba89f882ed",
+   "size": 234788,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p00_18.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/an_p00_19.jpg",
+   "sha256": "501d2c2643fcae0f37491356f8e74d1a2da3736f8e729b7de24f60d402ac4fc5",
+   "size": 315654,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p00_19.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/an_p00_20.jpg",
+   "sha256": "f83f70a137171e07edd6b3fb029d7b3452eecf286e8d58ebbbc941e8df599df0",
+   "size": 393550,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/backgrounds/an_p00_20.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/an_p01_01.jpg",
    "sha256": "8220289c012574cb0187a249da6de83da2cf0d000c0deabf798581e5dbba882a",
    "size": 349648,
@@ -2331,6 +2352,27 @@
    "sha256": "9c2dca998d9bd0f576b23c4b0a75ca98a6e3c50092c354fcaae7ef7fd8857bc0",
    "size": 91337,
    "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p00_17.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/an_p00_18.png",
+   "sha256": "df1c53e40bde8b73a21aaa4b1faef3f8cd94d00cda38757ed64927dc5f3f4bc4",
+   "size": 103509,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p00_18.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/an_p00_19.png",
+   "sha256": "128cca1540d6c8616f3d63d433073b9e0e258742893668235fb3ccb85fc9e732",
+   "size": 82049,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p00_19.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/an_p00_20.png",
+   "sha256": "5efdca6d3a63a0391a37ac1919a199c034d09831967a711f4e1a0b42d0d2faeb",
+   "size": 170448,
+   "hf_path": "videos/2026-12-30-anthropic/visuals/depth/an_p00_20.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {

@@ -470,7 +470,10 @@ for j, i in enumerate(use):
         when_ = {k_: word_at(s, chat_['on'][k_]) for k_ in ('question', 'answer', 'document', 'code')}
         if any(v_ is None for v_ in when_.values()): sys.exit(f'V5 BUILD FAIL: {key} chat: a word is not said: {when_}')
         d_ = {k_: round(v_ - T0 - t, 3) for k_, v_ in when_.items()}
-        add.append(dict(k='chat', t0=round(t + 0.02, 3), t1=round(end - 0.02, 3), box=chat_['box'], q=chat_['q'], ans=esc(chat_['answer']), dh=esc(chat_['doc_title']), dl=[esc(l_) for l_ in chat_['doc_lines']], code=[esc(l_) for l_ in chat_['code_lines']],
+        z_, until_ = chat_['zoom'], word_at(s, chat_['zoom']['until'])      # the camera stands close to the screen for the whole chat (the lettering is zoomed with the picture); at `until` the question moves up and the answers arrive
+        if until_ is None: sys.exit(f'V5 BUILD FAIL: {key} chat zoom: "{z_["until"]}" is not said')
+        shot['z'], shot['fx'], shot['fy'] = z_['z'], z_['fx'], z_['fy']
+        add.append(dict(k='chat', zm=[z_['z'], z_['fx'], z_['fy']], zt=round(until_ - T0 - 0.1 - (t + 0.02), 3), screen=chat_['screen'], t0=round(t + 0.02, 3), t1=round(end - 0.02, 3), box=chat_['box'], q=chat_['q'], ans=esc(chat_['answer']), dh=esc(chat_['doc_title']), dl=[esc(l_) for l_ in chat_['doc_lines']], code=[esc(l_) for l_ in chat_['code_lines']],
                         qt=[d_['question'], round(d_['question'] + chat_['type_s'], 3)], at=[max(0, round(d_['answer'] - 0.15, 3)), round(d_['answer'] + 0.6, 3)], dt=round(d_['document'] - 0.15, 3), ct=round(d_['code'] - 0.15, 3)))
     for c_ in GRAPH.get('cards', {}).get(stem, []):      # plain cards that arrive one at a time on their words (graphics.yaml cards)
         at_ = word_at(s, c_['on'])
