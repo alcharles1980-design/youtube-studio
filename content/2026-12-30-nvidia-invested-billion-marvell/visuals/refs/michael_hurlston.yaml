@@ -1,4 +1,3 @@
-# Written from photos looked at in the browser; no photo is kept (docs/PORTRAITS.md).
 name: Michael Hurlston
 seen:
 - url: https://www.optica.org/events/industry_events/2026/global_photonics_economic_forum/speakers/michael_hurlston/
@@ -22,16 +21,17 @@ features:
   mouth: thin lips, closed, almost no smile
   ears: medium large, slightly out
   build: lean, broad shoulders; navy suit, pale blue shirt, dark grey patterned tie
-description: Michael Hurlston, a lean broad shouldered American business executive in his late fifties with a long narrow lean face, high cheekbones, a strong jaw, hollow cheeks with a vertical crease on
-  each side of the mouth, thick salt and pepper hair in a short classic executive haircut, four centimetres long on top with texture, combed forward and to the side, dark grey on top and silver at the sides,
-  a full straight hairline, low straight light brown eyebrows, small deep set pale grey green eyes, a long straight narrow nose, thin closed lips with a faint calm smile, clean shaven, no glasses, even
-  golden tanned skin, relaxed brow, wearing a navy pinstripe suit jacket, a light blue shirt and a grey patterned tie
+description: Michael Hurlston, a lean broad shouldered American business executive in his late fifties with a long narrow lean face, high cheekbones, a
+  strong jaw, hollow cheeks with a vertical crease on each side of the mouth, thick salt and pepper hair in a short classic executive haircut, four centimetres
+  long on top with texture, combed forward and to the side, dark grey on top and silver at the sides, a full straight hairline, low straight light brown
+  eyebrows, small deep set pale grey green eyes, a long straight narrow nose, thin closed lips with a faint calm smile, clean shaven, no glasses, even golden
+  tanned skin, relaxed brow, wearing a navy pinstripe suit jacket, a light blue shirt and a grey patterned tie
 looks:
   mv_p31_02:
-    round: 2
+    round: 3
     features:
       hair: miss
-      hairline: near
+      hairline: match
       face: near
       glasses: match
       facial_hair: match
@@ -39,7 +39,8 @@ looks:
       brows: match
       eyes: match
       nose: match
-      mouth: near
+      mouth: match
+      ears: match
       build: match
-    sha256: 20cd14be36fbb54fad10330e057698921ec7794fc8989ad4510654583eae9d5f
+    sha256: 633f8a6986e69f252510eefc216eb80054488e5f135e66afb68c33a3fe282a8d
     result: REPAINT

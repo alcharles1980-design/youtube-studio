@@ -69,3 +69,27 @@ jobs:
   est_usd: 0.21
   actual_usd: 0.23
   note: 33 pictures, job 6b372e698ed4b5948fa2ae27, COMPLETED
+- id: nvidiainvest-portrait-20270101T044814-da5326
+  kind: image
+  model: Qwen-Image-2512
+  licence: Apache-2.0
+  revision: 25468b98e3276ca6700de15c6628e51b7de54a26
+  hardware: a100-large
+  est_usd: 0.85
+  actual_usd: 0.9342
+  note: 18 portrait candidates, 50 steps, guidance 4, job 6b3730108ed4b5948fa2af90,
+    COMPLETED
+- id: nvidiainvest-image-20270101T051504-5f938e
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.12
+  actual_usd: 0.1113
+  note: 11 pictures, job 6b37365a8ed4b5948fa2b5df, COMPLETED
+- id: nvidiainvest-image-20270101T051838-9e98fb
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.09
+  actual_usd: 0.0758
+  note: 5 pictures, job 6b37373096fdc27e8a658f2c, COMPLETED

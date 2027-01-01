@@ -20,11 +20,10 @@ scenes:
     t: '11 August 2026: dinner with Michael Hurlston'
     k: date
     at: TR
-    sh: c i g i w
-    set: painted portrait c6a
-    s: Michael Hurlston, a lean broad shouldered American business executive in his late fifties with a long narrow lean face, high cheekbones, a strong jaw, hollow cheeks with a vertical crease on each side of the mouth, thick salt and pepper hair in a short classic executive haircut, four centimetres long on top with texture, combed forward and to the side, dark grey on top and silver at the sides, a full straight hairline, low straight light brown eyebrows, small deep set pale grey green eyes, a long straight narrow nose, thin closed lips with a faint calm smile, clean shaven, no glasses, even golden tanned skin, relaxed brow, wearing a navy pinstripe suit jacket, a light blue shirt and a grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of slate blue and orange
+    sh: w o g p w
+    set: restaurant window from the street at night
+    s: a dark wet street at night with one large warm glowing restaurant window, inside it exactly two men in dark suits sitting across from each other at one small table, seen small and from far away, faces not visible, no sign.
     rows: [c210]
-    portrait: true
     people: true
   - f: who runs a laser maker
     'on': Lumentum
@@ -188,7 +187,7 @@ scenes:
     k: date
     at: TR
     sh: w o g p c
-    set: conference hall filling up
+    set: large event hall filling up
     s: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide
     rows: [c203, c194]
     people: true
@@ -265,12 +264,11 @@ scenes:
     t: '"I don''t think there''s any sense in waiting."'
     k: quote
     at: R
-    sh: c i g i w
-    set: painted portrait c6eb
-    s: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead, a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive green and sand
+    sh: c o g p w
+    set: sprinter leaving the starting blocks
+    s: close low view of bare human heels and plain all white running shoes without any marks pushing off metal starting blocks on a red running track on the left, dust in low sunlight, the right half empty track.
     rows: [c204]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
-    portrait: true
     people: true
   - f: By mid-December
     'on': won back

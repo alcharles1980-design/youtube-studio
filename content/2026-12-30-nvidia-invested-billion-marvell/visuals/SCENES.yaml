@@ -240,12 +240,12 @@ scenes:
     layout: photo
     rows:
     - c273
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/mv_p02_05.jpg
     from_words: was asked
@@ -325,12 +325,12 @@ scenes:
     layout: photo
     rows:
     - c286
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/mv_p03_02.jpg
     from_words: On 2 June
@@ -700,12 +700,12 @@ scenes:
     layout: photo
     rows:
     - c90
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
-      framing: close
-      place: inside
-      angle: ground
-      kind: illustration
+      framing: wide
+      place: outside
+      angle: aerial
+      kind: photo
       tone: cool
   - file: visuals/backgrounds/mv_p07_02.jpg
     from_words: and by 13
@@ -821,12 +821,12 @@ scenes:
     layout: photo
     rows:
     - c98
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: cool
   - file: visuals/backgrounds/mv_p08_03.jpg
     from_words: and got the
@@ -1858,12 +1858,12 @@ scenes:
     layout: photo
     rows:
     - c136
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: cool
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 17
@@ -2279,12 +2279,12 @@ scenes:
     layout: photo
     rows:
     - c288
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
       framing: close
-      place: inside
+      place: outside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   source_line: 'Facts: UBS conference transcript, 2 Dec 2026.'
 - paragraph: 20
@@ -3514,12 +3514,12 @@ scenes:
     layout: photo
     rows:
     - c276
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
       framing: close
-      place: inside
+      place: outside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   source_line: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
 - paragraph: 26
@@ -3649,12 +3649,12 @@ scenes:
     layout: photo
     rows:
     - c16
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/mv_p27_04.jpg
     from_words: '"Just buy'
@@ -4540,12 +4540,12 @@ scenes:
     layout: photo
     rows:
     - c210
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
-      framing: close
-      place: inside
+      framing: wide
+      place: outside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/mv_p31_03.jpg
     from_words: who runs a laser maker
@@ -5026,12 +5026,12 @@ scenes:
     layout: photo
     rows:
     - c204
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
       framing: close
-      place: inside
+      place: outside
       angle: ground
-      kind: illustration
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/mv_p32_12.jpg
     from_words: By mid-December
@@ -6786,12 +6786,12 @@ scenes:
     layout: photo
     rows:
     - c286
-    credit: PAINTED PORTRAIT
+    credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
-      angle: ground
-      kind: illustration
+      angle: aerial
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/mv_p43_06.jpg
     from_words: Do you think

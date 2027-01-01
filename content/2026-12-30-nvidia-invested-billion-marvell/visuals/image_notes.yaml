@@ -53,17 +53,10 @@ images:
     setting: single press sheet on a lectern
   mv_p02_04:
     p: 2
-    note: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
-      and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin
-      narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing
-      a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green.
+    note: one plain black leather jacket hanging on a wooden hanger against a deep green wall, warm side light, the leather shining, no person..
     w: 1920
     h: 1088
-    setting: painted portrait h04
-    people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: black leather jacket on a hanger
   mv_p02_05:
     p: 2
     note: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond.
@@ -81,22 +74,16 @@ images:
     note: a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement.
     w: 1920
     h: 1088
-    setting: man walking to an office at dusk
+    setting: man walking to a lit building at dusk
     people: true
   mv_p03_01:
     p: 3
-    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
-      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
-      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
-      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground
-      of deep cobalt blue and light blue.
+    note: one slim middle aged man with very short neat dark hair turning grey at the sides and a charcoal suit jacket seen from directly behind, standing in the gap of a tall deep blue stage curtain with
+      bright white stage light ahead of him, face not visible..
     w: 1920
     h: 1088
-    setting: painted portrait h05
+    setting: man from behind at a stage curtain
     people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
   mv_p03_02:
     p: 3
     note: the city of Taipei with its tall tower and green hills in clear morning light seen from above.
@@ -187,17 +174,10 @@ images:
     setting: family kitchen at night lit
   mv_p07_01:
     p: 7
-    note: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and creases from nose to mouth, black hair cropped very
-      short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval
-      rimless glasses, only thin silver metal arms and a thin silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a
-      black shirt and a dark grey tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and terracotta.
+    note: red tiled rooftops of a dense Indonesian neighbourhood with tall palm trees in hazy golden morning light, seen from above, a volcano far behind..
     w: 1920
     h: 1088
-    setting: painted portrait c1a
-    people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: red tiled rooftops and palms
   mv_p07_02:
     p: 7
     note: a boy’s hands soldering inside an opened vintage wooden radio on a workbench, glowing valves, warm lamp.
@@ -227,17 +207,12 @@ images:
     setting: chip beside a small tree
   mv_p08_02:
     p: 8
-    note: Weili Dai, an older woman of fifty five, a senior company chairwoman, with a soft oval face, full cheeks beginning to sag, deep smile lines from nose to mouth, wrinkles under and beside the eyes,
-      a soft chin and a lined neck, very long dark brown hair in masses of tight small frizzy corkscrew curls, tightly permed from the roots, falling well past the shoulders, a thick tightly curled fringe
-      covering the forehead, narrow dark eyes, a small rounded nose, full lips with pink lipstick in a small smile, matt pale skin, wearing a plain black long sleeved round neck top. Head and shoulders,
-      turned slightly to the left, plain two colour painted ground of rose and plum.
+    note: extreme close view of one hand holding a plain beige telephone handset by its middle, a long coiled cord hanging down in the foreground, a dark blue evening kitchen window out of focus behind,
+      only the handset and cord in the picture..
     w: 1920
     h: 1088
-    setting: painted portrait c1c
+    setting: hand holding an old beige handset
     people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
   mv_p08_03:
     p: 8
     note: several opened 1990s hard disk drives with shiny platters and arms laid out on a bench.
@@ -480,18 +455,11 @@ images:
     setting: server rack key in lock
   mv_p16_04:
     p: 16
-    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
-      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
-      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
-      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted
-      ground of violet and amber.
+    note: close view from behind of two bare feet standing with the toes over the very edge of a high white diving board on the left, a bright blue pool far below filling the right half..
     w: 1920
     h: 1088
-    setting: painted portrait c2g
+    setting: bare feet at the edge of a high diving board
     people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
   mv_p17_01:
     p: 17
     note: a lit shop window at night displaying assorted circuit boards on stands, no signs.
@@ -587,18 +555,10 @@ images:
     setting: ship loaded with crates
   mv_p20_01:
     p: 20
-    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
-      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
-      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
-      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, turned slightly to the left, plain two colour
-      painted ground of crimson and gold.
+    note: extreme close view of a plain wooden baseball bat hitting a white baseball at the moment of contact on the left, dust flying, warm stadium floodlights out of focus filling the right half, no person..
     w: 1920
     h: 1088
-    setting: painted portrait c3f
-    people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: baseball bat meeting a ball
   mv_p20_02:
     p: 20
     note: a large wooden hourglass with red sand running slowly on a dark office desk, cool window light, close.
@@ -785,7 +745,7 @@ images:
     note: a closed heavy wooden door with a brass lock in a quiet corridor, cool light.
     w: 1920
     h: 1088
-    setting: locked board room door
+    setting: locked heavy wooden door
   mv_p25_01:
     p: 25
     note: two engineers seen from behind connecting two hardware modules on a bright lab bench.
@@ -875,17 +835,10 @@ images:
     setting: interview chairs under studio lights
   mv_p26_07:
     p: 26
-    note: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
-      and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin
-      narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing
-      a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of copper and teal.
+    note: one thick pointed wooden stake driven firmly into dark ploughed soil on the left, a wide open field and a bright orange sunrise filling the right half..
     w: 1920
     h: 1088
-    setting: painted portrait c4j
-    people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: wooden stake in a field at sunrise
   mv_p26_08:
     p: 26
     note: water pouring from a can onto a young green sapling, sun behind, the right half soft.
@@ -913,18 +866,11 @@ images:
     setting: rack of many maker boxes
   mv_p27_03:
     p: 27
-    note: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
-      and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin
-      narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing
-      a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt
-      blue.
+    note: a wall of many small open wooden drawers on the left, each holding a different kind of electronic part, one single drawer pulled out further than the rest, warm lamp light, the right half in soft
+      shadow..
     w: 1920
     h: 1088
-    setting: painted portrait c4kb
-    people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: wall of small wooden parts drawers
   mv_p27_04:
     p: 27
     note: a hand picking one red apple from a full wooden crate, sunlight, the right half soft.
@@ -1135,18 +1081,12 @@ images:
     setting: candle lit dinner table for two
   mv_p31_02:
     p: 31
-    note: Michael Hurlston, a lean broad shouldered American business executive in his late fifties with a long narrow lean face, high cheekbones, a strong jaw, hollow cheeks with a vertical crease on each
-      side of the mouth, thick salt and pepper hair in a short classic executive haircut, four centimetres long on top with texture, combed forward and to the side, dark grey on top and silver at the sides,
-      a full straight hairline, low straight light brown eyebrows, small deep set pale grey green eyes, a long straight narrow nose, thin closed lips with a faint calm smile, clean shaven, no glasses, even
-      golden tanned skin, relaxed brow, wearing a navy pinstripe suit jacket, a light blue shirt and a grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of
-      slate blue and orange.
+    note: a dark wet street at night with one large warm glowing restaurant window, inside it exactly two men in dark suits sitting across from each other at one small table, seen small and from far away,
+      faces not visible, no sign..
     w: 1920
     h: 1088
-    setting: painted portrait c6a
+    setting: restaurant window from the street at night
     people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
   mv_p31_03:
     p: 31
     note: a precise laser assembly on a black optics table with a sharp red beam.
@@ -1214,7 +1154,7 @@ images:
     note: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide.
     w: 1920
     h: 1088
-    setting: conference hall filling up
+    setting: large event hall filling up
     people: true
   mv_p32_05:
     p: 32
@@ -1256,18 +1196,12 @@ images:
     people: true
   mv_p32_11:
     p: 32
-    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
-      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
-      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
-      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive
-      green and sand.
+    note: close low view of bare human heels and plain all white running shoes without any marks pushing off metal starting blocks on a red running track on the left, dust in low sunlight, the right half
+      empty track..
     w: 1920
     h: 1088
-    setting: painted portrait c6eb
+    setting: sprinter leaving the starting blocks
     people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
   mv_p32_12:
     p: 32
     note: one fresh bright green seedling growing out of a crack in dry brown earth, very close, morning light.
@@ -1473,7 +1407,7 @@ images:
     note: a black star shaped conference speaker telephone in the middle of a long dark meeting table, small green lights, empty chairs, the right half plain dark.
     w: 1920
     h: 1088
-    setting: conference speaker phone on a dark table
+    setting: star shaped speaker telephone on a dark table
   mv_p39_01:
     p: 39
     note: a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close.
@@ -1670,18 +1604,10 @@ images:
     setting: open notebook and pen
   mv_p43_05:
     p: 43
-    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
-      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
-      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
-      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted
-      ground of indigo and coral.
+    note: a large round wooden table seen from straight above with ten chairs around it, every chair a different bright colour, on a pale stone floor, nobody there..
     w: 1920
     h: 1088
-    setting: painted portrait cz2c
-    people: true
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: round table ringed by chairs of every colour
   mv_p43_06:
     p: 43
     note: a quiet lake village below snow mountains at warm sunset.

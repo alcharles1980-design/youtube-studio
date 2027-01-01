@@ -1,4 +1,3 @@
-# Written from photos looked at in the browser; no photo is kept (docs/PORTRAITS.md).
 name: Sehat Sutardja
 seen:
 - url: https://spectrum.ieee.org/sehat-sutardja-an-engineering-marvell
@@ -22,18 +21,19 @@ features:
   mouth: full lips, small closed smile
   ears: medium, close to the head
   build: stocky; black shirt, dark patterned tie, grey jacket
-description: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and creases from nose to mouth, black hair cropped very
-  short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval rimless
-  glasses, only thin silver metal arms and a thin silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt
+description: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and
+  creases from nose to mouth, black hair cropped very short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline
+  and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval rimless glasses, only thin silver metal arms and a thin
+  silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt
   and a dark grey tie
 looks:
   mv_p07_01:
-    round: 2
+    round: 3
     features:
       hair: match
       hairline: match
       face: near
-      glasses: near
+      glasses: match
       facial_hair: match
       age: near
       brows: near
@@ -41,5 +41,5 @@ looks:
       nose: match
       mouth: match
       build: match
-    sha256: 8e77815e044d528871960c1bdf8fa8fe081c0898edc9d6508d4753a07be6d088
+    sha256: c013eff8e743f5d15b290d5ea5dcfe948c9adac5b82cb99f5d0dc2bb29b1cd22
     result: REPAINT

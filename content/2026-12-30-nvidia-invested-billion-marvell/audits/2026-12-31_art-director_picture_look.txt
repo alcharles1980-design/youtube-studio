@@ -1,0 +1,262 @@
+Picture look, 31 Dec 2026 to 1 Jan 2027, art-director (art-marvell-look). Every picture was looked at beside its headline, label and spoken words.
+OK 160, REMADE 86, SWAP 11, FAULTY 1; total 258
+id | verdict | reason or note
+
+mv_p00_01 | REMADE | made-up banknotes with faces and gibberish read as dollars
+mv_p00_02 | REMADE | plain shed, does not read as a chip company
+mv_p00_03 | REMADE | potato crisps drawn for computer chips
+mv_p01_01 | REMADE | gibberish title on the cover
+mv_p01_02 | OK | 
+mv_p02_01 | OK | 
+mv_p02_02 | REMADE | gibberish print, marks an empty line
+mv_p02_03 | OK | 
+mv_p02_04 | SWAP | painted portrait of Huang rejected, no face; now: black leather jacket on a hanger
+mv_p02_05 | REMADE | a stills camera, not a television camera
+mv_p02_06 | OK | 
+mv_p02_07 | OK | 
+mv_p03_01 | SWAP | painted portrait of Murphy rejected, no face; now: man from behind at a stage curtain
+mv_p03_02 | OK | 
+mv_p03_03 | OK | 
+mv_p03_04 | OK | 
+mv_p04_01 | REMADE | looks like a crayon drawing, not chip design (minor, left: small unreadable marks on the monitor)
+mv_p04_02 | OK | 
+mv_p04_03 | OK | 
+mv_p04_04 | OK | 
+mv_p05_01 | REMADE | gibberish printed on the board edge
+mv_p05_02 | REMADE | an orange pipe in a field for "the data centre business"
+mv_p05_03 | OK | 
+mv_p05_04 | REMADE | wrong plug for the port
+mv_p06_01 | OK | 
+mv_p06_02 | OK | 
+mv_p06_03 | OK | 
+mv_p07_01 | SWAP | painted portrait of Sutardja rejected, no face; now: red tiled rooftops and palms
+mv_p07_02 | OK | 
+mv_p07_03 | REMADE | twice; first: gibberish cheque; second: four mugs for three founders
+mv_p07_04 | REMADE | twice; first: three men; the founders were a woman and two men; second: a made-up face stands where the label names Weili Dai (minor, left: woman has straight hair; Weili Dai has long curly hair in every captioned photo seen)
+mv_p08_01 | OK | 
+mv_p08_02 | SWAP | painted portrait of Dai rejected, no face; now: hand holding an old beige handset
+mv_p08_03 | OK | 
+mv_p08_04 | OK | 
+mv_p09_01 | OK | 
+mv_p09_02 | OK | 
+mv_p09_03 | OK | 
+mv_p09_04 | OK | 
+mv_p09_05 | REMADE | Chinese lettering on the cheque
+mv_p09_06 | OK | 
+mv_p10_01 | OK | 
+mv_p10_02 | REMADE | gibberish top sheet
+mv_p10_03 | OK | 
+mv_p10_04 | REMADE | garbled calendar
+mv_p10_05 | REMADE | a stray camera on the desk
+mv_p10_06 | REMADE | a French looking flag and faint gibberish
+mv_p10_07 | REMADE | gibberish headline on the report
+mv_p10_08 | OK | 
+mv_p11_01 | OK | 
+mv_p11_02 | OK | 
+mv_p11_03 | OK | 
+mv_p11_04 | OK | 
+mv_p11_05 | OK | 
+mv_p12_01 | OK | 
+mv_p12_02 | OK | 
+mv_p12_03 | OK | 
+mv_p12_04 | OK | 
+mv_p12_05 | OK | 
+mv_p13_01 | OK | 
+mv_p13_02 | OK | 
+mv_p13_03 | OK | 
+mv_p14_01 | REMADE | projector beam goes the wrong way, no one being briefed
+mv_p14_02 | OK | 
+mv_p14_03 | OK | 
+mv_p14_04 | OK | 
+mv_p15_01 | OK | 
+mv_p15_02 | OK | 
+mv_p15_03 | OK | 
+mv_p16_01 | OK | 
+mv_p16_02 | OK | 
+mv_p16_03 | OK | 
+mv_p16_04 | SWAP | painted portrait of Murphy rejected, no face; now: bare feet at the edge of a high diving board
+mv_p17_01 | OK | 
+mv_p17_02 | REMADE | six boxes drawn, the voice says 4
+mv_p17_03 | REMADE | an empty room says nothing of the 4 names
+mv_p17_04 | OK | 
+mv_p18_01 | OK | 
+mv_p18_02 | REMADE | a broken mix of a book and made-up banknotes
+mv_p18_03 | OK | 
+mv_p18_04 | REMADE | gibberish loan form and a real dollar note
+mv_p18_05 | REMADE | twice; first: no tightrope, just a street; second: the walker hangs in the air
+mv_p18_06 | OK | 
+mv_p19_01 | OK | 
+mv_p19_02 | OK | 
+mv_p19_03 | REMADE | reads as a house
+mv_p19_04 | OK | 
+mv_p19_05 | OK |  (minor, left: faint marks on the containers)
+mv_p20_01 | SWAP | painted portrait of Murphy rejected, no face; now: baseball bat meeting a ball (minor, left: ball and bat close to the ground)
+mv_p20_02 | REMADE | twice; first: gibberish headings in the ledger; second: made-up numbers on the spines
+mv_p20_03 | OK | 
+mv_p20_04 | OK | 
+mv_p20_05 | OK | 
+mv_p20_06 | REMADE | twice; first: a blank yellow sheet says nothing of value written down; second: a real hut, not value melting away
+mv_p20_07 | OK | 
+mv_p21_01 | OK | 
+mv_p21_02 | OK | 
+mv_p21_03 | REMADE | an empty desk for a net profit
+mv_p21_04 | OK | 
+mv_p21_05 | OK | 
+mv_p21_06 | OK | 
+mv_p21_07 | OK | 
+mv_p22_01 | REMADE | the arrow is bent and broken
+mv_p22_02 | OK |  (minor, left: cloud drawn on a whiteboard, plain)
+mv_p22_03 | OK | 
+mv_p22_04 | REMADE | twice; first: a scrap, not a chip; the tailoring is lost; second: wrong numbers on the tape, broken scissors
+mv_p22_05 | OK | 
+mv_p23_01 | OK | 
+mv_p23_02 | REMADE | gibberish web page (minor, left: faint marks on the screens)
+mv_p23_03 | OK | 
+mv_p23_04 | OK | 
+mv_p23_05 | REMADE | the seesaw has two planks
+mv_p23_06 | OK | 
+mv_p24_01 | REMADE | gibberish seals
+mv_p24_02 | OK | 
+mv_p24_03 | OK | 
+mv_p24_04 | REMADE | a barred window reads as a prison
+mv_p24_05 | OK | 
+mv_p24_06 | OK | 
+mv_p25_01 | OK | 
+mv_p25_02 | REMADE | stray camera and unknown boxes
+mv_p25_03 | REMADE | the connectors do not meet
+mv_p25_04 | REMADE | unclear object
+mv_p25_05 | OK | 
+mv_p25_06 | OK | 
+mv_p25_07 | OK | 
+mv_p25_08 | OK | 
+mv_p26_01 | OK | 
+mv_p26_02 | OK | 
+mv_p26_03 | OK | 
+mv_p26_04 | OK | 
+mv_p26_05 | REMADE | broken machine, not a chip
+mv_p26_06 | REMADE | stray stills camera
+mv_p26_07 | SWAP | painted portrait of Huang rejected, no face; now: wooden stake in a field at sunrise
+mv_p26_08 | OK | 
+mv_p26_09 | REMADE | twice; first: the mirror shows the wrong chairs; second: two strangers’ faces where the voice speaks of Huang and Murphy (minor, left: two kings of one colour on the board)
+mv_p27_01 | OK | 
+mv_p27_02 | OK | 
+mv_p27_03 | SWAP | painted portrait of Huang rejected, no face; now: wall of small wooden parts drawers
+mv_p27_04 | OK | 
+mv_p27_05 | REMADE | twice; first: the puzzle pieces do not fit; second: the key goes in the wrong way round (minor, left: peg stands loose in the hole)
+mv_p28_01 | REMADE | made-up banknotes and a gibberish receipt
+mv_p28_02 | REMADE | paper rolls say nothing of a right to buy
+mv_p28_03 | OK | 
+mv_p28_04 | OK | 
+mv_p28_05 | REMADE | twice; first: an oil refinery for a chip maker; second: a compact disc for a silicon wafer
+mv_p28_06 | OK | 
+mv_p28_07 | OK | 
+mv_p28_08 | REMADE | a memory module with a broken shape
+mv_p28_09 | OK | 
+mv_p28_10 | REMADE | three racks outdoors, the voice says four cloud companies
+mv_p29_01 | REMADE | gibberish on the ticket
+mv_p29_02 | OK | 
+mv_p29_03 | OK | 
+mv_p29_04 | REMADE | a sheet of faint circles, not a loyalty card
+mv_p29_05 | OK | 
+mv_p29_06 | OK | 
+mv_p29_07 | REMADE | twice; first: a typewriter crossed with a calculator; second: gibberish calculator keys
+mv_p29_08 | OK | 
+mv_p29_09 | REMADE | calendar with wrong dates
+mv_p29_10 | REMADE | one container; the voice compares two sizes
+mv_p30_01 | REMADE | real looking Chinese brand on the boxes
+mv_p30_02 | REMADE | a closed gate says he cannot, not that he need not
+mv_p30_03 | OK | 
+mv_p30_04 | OK | 
+mv_p30_05 | REMADE | a deformed bird
+mv_p30_06 | OK | 
+mv_p30_07 | OK | 
+mv_p30_08 | OK | 
+mv_p30_09 | OK | 
+mv_p30_10 | REMADE | stray camera with lettering under the cloth
+mv_p31_01 | REMADE | gibberish menus
+mv_p31_02 | SWAP | painted portrait of Hurlston rejected, no face; now: restaurant window from the street at night
+mv_p31_03 | OK | 
+mv_p31_04 | OK | 
+mv_p31_05 | REMADE | gibberish on the coins, four where the voice is about shares
+mv_p31_06 | OK | 
+mv_p31_07 | REMADE | a perforated board, not lasers
+mv_p31_08 | OK | 
+mv_p31_09 | REMADE | potato crisps drawn for poker chips
+mv_p32_01 | OK | 
+mv_p32_02 | REMADE | reads as flat rock, no fall
+mv_p32_03 | OK | 
+mv_p32_04 | REMADE | gibberish hotel name
+mv_p32_05 | OK | 
+mv_p32_06 | OK | 
+mv_p32_07 | OK | 
+mv_p32_08 | REMADE | twice; first: the gear hangs from the chain and the scale is broken; second: an empty scale with wrong numbers
+mv_p32_09 | OK | 
+mv_p32_10 | REMADE | factory workers in hard hats, not customers choosing
+mv_p32_11 | SWAP | painted portrait of Murphy rejected, no face; now: sprinter leaving the starting blocks
+mv_p32_12 | REMADE | a man on cracked earth, not the green shoot
+mv_p33_01 | OK | 
+mv_p33_02 | REMADE | made-up banknotes with faces
+mv_p33_03 | REMADE | gibberish book pages
+mv_p33_04 | OK | 
+mv_p33_05 | REMADE | gibberish on the form
+mv_p33_06 | REMADE | twice; first: garbled calendars; second: three pieces where the voice says two
+mv_p33_07 | OK | 
+mv_p33_08 | REMADE | a confusing heap of hands
+mv_p33_09 | OK | 
+mv_p34_01 | OK | 
+mv_p34_02 | OK | 
+mv_p35_01 | OK | 
+mv_p35_02 | FAULTY | invented lettering on the coins, eleven coins instead of 4.5 for 1; two remakes used, a third needs a go
+mv_p35_03 | OK | 
+mv_p35_04 | REMADE | one stream; the sum adds two
+mv_p35_05 | REMADE | numbers on the dials, both conditions not clear
+mv_p35_06 | OK | 
+mv_p35_07 | REMADE | dollar notes in the sacks
+mv_p35_08 | OK | 
+mv_p35_09 | OK | 
+mv_p36_01 | OK | 
+mv_p36_02 | REMADE | a tin beaker, not a record
+mv_p36_03 | OK | 
+mv_p36_04 | OK | 
+mv_p36_05 | REMADE | wrong compass letters, map of China
+mv_p37_01 | OK | 
+mv_p37_02 | REMADE | potato crisps drawn for computer chips
+mv_p37_03 | OK | 
+mv_p37_04 | REMADE | twice; first: a leaking pipe; second: a real car maker’s star on the truck
+mv_p37_05 | OK | 
+mv_p37_06 | REMADE | twice; first: gibberish form; second: three hands
+mv_p38_01 | OK | 
+mv_p38_02 | REMADE | gibberish telephone with wrong keys
+mv_p39_01 | REMADE | gibberish book pages
+mv_p39_02 | OK | 
+mv_p39_03 | OK | 
+mv_p39_04 | OK | 
+mv_p39_05 | OK | 
+mv_p39_06 | OK | 
+mv_p39_07 | OK | 
+mv_p39_08 | OK | 
+mv_p40_01 | OK | 
+mv_p40_02 | REMADE | a stills camera in the lab
+mv_p40_03 | REMADE | garbled calendar
+mv_p40_04 | OK | 
+mv_p40_05 | REMADE | gibberish newspaper and a stray camera
+mv_p40_06 | OK | 
+mv_p41_01 | REMADE | a stray camera
+mv_p41_02 | OK | 
+mv_p41_03 | OK | 
+mv_p41_04 | OK | 
+mv_p41_05 | OK | 
+mv_p41_06 | OK | 
+mv_p41_07 | OK | 
+mv_p41_08 | OK | 
+mv_p41_09 | REMADE | a bird house, the meaning is lost
+mv_p42_01 | OK | 
+mv_p42_02 | REMADE | garbled calendar
+mv_p42_03 | OK | 
+mv_p42_04 | REMADE | many boats, the voice asks about few names
+mv_p43_01 | OK | 
+mv_p43_02 | OK | 
+mv_p43_03 | OK | 
+mv_p43_04 | OK | 
+mv_p43_05 | SWAP | painted portrait of Murphy rejected, no face; now: round table ringed by chairs of every colour
+mv_p43_06 | OK | 

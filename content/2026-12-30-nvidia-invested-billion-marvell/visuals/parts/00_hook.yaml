@@ -122,11 +122,9 @@ scenes:
     t: Jensen Huang, who runs Nvidia
     k: name
     at: BL
-    sh: c i g i w
-    set: painted portrait h04
-    s: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green
-    portrait: true
-    people: true
+    sh: c i g p w
+    set: black leather jacket on a hanger
+    s: one plain black leather jacket hanging on a wooden hanger against a deep green wall, warm side light, the leather shining, no person.
     rows: [c273]
   - f: was asked
     'on': it on
@@ -138,7 +136,7 @@ scenes:
     s: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond
     rows: [c273]
   - {f: We'll set, 'on': set his, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
-  - {f: and the story, 'on': of the, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
+  - {f: and the story, 'on': of the, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to a lit building at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
     people: true}
 - p: 3
   id: h05
@@ -150,11 +148,10 @@ scenes:
     t: Matt Murphy, chief executive, Marvell
     k: name
     at: BL
-    sh: c i g i w
-    set: painted portrait h05
-    s: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead, a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground of deep cobalt blue and light blue
+    sh: m i g p w
+    set: man from behind at a stage curtain
+    s: one slim middle aged man with very short neat dark hair turning grey at the sides and a charcoal suit jacket seen from directly behind, standing in the gap of a tall deep blue stage curtain with bright white stage light ahead of him, face not visible.
     rows: [c286]
-    portrait: true
     people: true
   - f: On 2 June
     'on': a stage

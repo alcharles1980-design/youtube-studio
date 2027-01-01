@@ -11,12 +11,10 @@ scenes:
     t: Sehat Sutardja, born in Indonesia
     k: name
     at: BL
-    sh: c i g i c
-    set: painted portrait c1a
-    s: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and creases from nose to mouth, black hair cropped very short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval rimless glasses, only thin silver metal arms and a thin silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark grey tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and terracotta
+    sh: w o a p c
+    set: red tiled rooftops and palms
+    s: red tiled rooftops of a dense Indonesian neighbourhood with tall palm trees in hazy golden morning light, seen from above, a volcano far behind.
     rows: [c90]
-    portrait: true
-    people: true
   - f: and by 13
     'on': '13'
     t: A certified radio repairer by 13
@@ -70,11 +68,10 @@ scenes:
     t: Dai phoned directory information
     k: label
     at: TR
-    sh: c i g i c
-    set: painted portrait c1c
-    s: Weili Dai, an older woman of fifty five, a senior company chairwoman, with a soft oval face, full cheeks beginning to sag, deep smile lines from nose to mouth, wrinkles under and beside the eyes, a soft chin and a lined neck, very long dark brown hair in masses of tight small frizzy corkscrew curls, tightly permed from the roots, falling well past the shoulders, a thick tightly curled fringe covering the forehead, narrow dark eyes, a small rounded nose, full lips with pink lipstick in a small smile, matt pale skin, wearing a plain black long sleeved round neck top. Head and shoulders, turned slightly to the left, plain two colour painted ground of rose and plum
+    sh: c i g p c
+    set: hand holding an old beige handset
+    s: extreme close view of one hand holding a plain beige telephone handset by its middle, a long coiled cord hanging down in the foreground, a dark blue evening kitchen window out of focus behind, only the handset and cord in the picture.
     rows: [c98]
-    portrait: true
     people: true
   - f: and got the
     'on': disk drive maker

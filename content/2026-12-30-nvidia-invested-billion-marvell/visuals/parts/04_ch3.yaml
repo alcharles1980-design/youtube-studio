@@ -197,13 +197,11 @@ scenes:
     t: '"both worked out as homerun combinations for us"'
     k: quote
     at: R
-    sh: c i g i w
-    set: painted portrait c3f
-    s: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead, a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, turned slightly to the left, plain two colour painted ground of crimson and gold
+    sh: c o g p w
+    set: baseball bat meeting a ball
+    s: extreme close view of a plain wooden baseball bat hitting a white baseball at the moment of contact on the left, dust flying, warm stadium floodlights out of focus filling the right half, no person.
     rows: [c288]
     q: {who: Matt Murphy, when: 2 December 2026, where: 'UBS conference, on Cavium and Inphi'}
-    portrait: true
-    people: true
 - p: 20
   id: c3g
   headline: Five losing years

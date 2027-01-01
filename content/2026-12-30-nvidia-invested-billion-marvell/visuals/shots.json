@@ -67,9 +67,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait h04"
+  "setting": "black leather jacket on a hanger"
  },
  "mv_p02_05": {
   "framing": "close",
@@ -93,15 +93,15 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "man walking to an office at dusk"
+  "setting": "man walking to a lit building at dusk"
  },
  "mv_p03_01": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait h05"
+  "setting": "man from behind at a stage curtain"
  },
  "mv_p03_02": {
   "framing": "close",
@@ -216,12 +216,12 @@
   "setting": "family kitchen at night lit"
  },
  "mv_p07_01": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "illustration",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "painted portrait c1a"
+  "setting": "red tiled rooftops and palms"
  },
  "mv_p07_02": {
   "framing": "close",
@@ -259,9 +259,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "painted portrait c1c"
+  "setting": "hand holding an old beige handset"
  },
  "mv_p08_03": {
   "framing": "medium",
@@ -576,12 +576,12 @@
   "setting": "server rack key in lock"
  },
  "mv_p16_04": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "painted portrait c2g"
+  "setting": "bare feet at the edge of a high diving board"
  },
  "mv_p17_01": {
   "framing": "medium",
@@ -705,11 +705,11 @@
  },
  "mv_p20_01": {
   "framing": "close",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait c3f"
+  "setting": "baseball bat meeting a ball"
  },
  "mv_p20_02": {
   "framing": "close",
@@ -949,7 +949,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "locked board room door"
+  "setting": "locked heavy wooden door"
  },
  "mv_p25_01": {
   "framing": "wide",
@@ -1065,11 +1065,11 @@
  },
  "mv_p26_07": {
   "framing": "close",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait c4j"
+  "setting": "wooden stake in a field at sunrise"
  },
  "mv_p26_08": {
   "framing": "close",
@@ -1104,12 +1104,12 @@
   "setting": "rack of many maker boxes"
  },
  "mv_p27_03": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait c4kb"
+  "setting": "wall of small wooden parts drawers"
  },
  "mv_p27_04": {
   "framing": "close",
@@ -1376,12 +1376,12 @@
   "setting": "candle lit dinner table for two"
  },
  "mv_p31_02": {
-  "framing": "close",
-  "place": "inside",
+  "framing": "wide",
+  "place": "outside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait c6a"
+  "setting": "restaurant window from the street at night"
  },
  "mv_p31_03": {
   "framing": "medium",
@@ -1469,7 +1469,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "conference hall filling up"
+  "setting": "large event hall filling up"
  },
  "mv_p32_05": {
   "framing": "medium",
@@ -1521,11 +1521,11 @@
  },
  "mv_p32_11": {
   "framing": "close",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
-  "kind": "illustration",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait c6eb"
+  "setting": "sprinter leaving the starting blocks"
  },
  "mv_p32_12": {
   "framing": "medium",
@@ -1797,7 +1797,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "conference speaker phone on a dark table"
+  "setting": "star shaped speaker telephone on a dark table"
  },
  "mv_p39_01": {
   "framing": "medium",
@@ -2048,12 +2048,12 @@
   "setting": "open notebook and pen"
  },
  "mv_p43_05": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
-  "angle": "ground",
-  "kind": "illustration",
+  "angle": "aerial",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "painted portrait cz2c"
+  "setting": "round table ringed by chairs of every colour"
  },
  "mv_p43_06": {
   "framing": "wide",
