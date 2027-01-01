@@ -20,7 +20,7 @@ SRC = 'research/sources/'
 # start of the spoken sentence -> rows to add, (saved file, excerpt) to add, or the whole note in our words
 EXTRA = {
     'On his view, the shop could close': {'rows': ['c153'], 'also': ('techcrunch-2026-11-19-circular-financing-excerpt.txt', 'still going to come from a data center managed by Amazon, Google, and Microsoft')},
-    'Suppose sales came to only': {'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "If my revenue is not $1 trillion dollars, if it's even $800 billion")},
+    'If sales came to only': {'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "If my revenue is not $1 trillion dollars, if it's even $800 billion")},
     "Back in February 2026, Amodei told": {'rows': ['c28'], 'also': ('dwarkesh-2026-02-13-amodei-excerpt.txt', "if you're off by only a year, you destroy yourselves. That's the balance.")},
     'He had left the AI company': {'rows': ['c219', 'c266', 'c229']},
     'He leaned towards the other': {'rows': ['c243']},
@@ -48,7 +48,7 @@ EXTRA = {
     'Amodei had named the downside': {'rows': ['c23', 'c250', 'c251']},
     'The ones who bring money in': {'rows': ['c89', 'c88', 'c87']},
     'Investors put in even more': {'rows': ['c109', 'c240', 'c48']},
-    'With a private sale, the listing': {'rows': ['c111', 'c182'], 'also': ('anthropic-2026-11-25-8k-closing.txt', 'at a price per share equal to the IPO Price')},
+    'With a private sale and the founders': {'rows': ['c111', 'c182'], 'also': ('anthropic-2026-11-25-8k-closing.txt', 'at a price per share equal to the IPO Price')},
     'By the end, you': {'note': 'what the film answers, no figure: the customer\'s dollar (c168, c256), the investor\'s dollar (c259), who could be left with the bill (c149, one critic\'s view; c153)'},
     'One very powerful user': {'rows': ['c264']},
     'One big funding round': {'rows': ['c199']},

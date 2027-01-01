@@ -1,0 +1,39 @@
+# Fact diff: content/2026-12-30-anthropic/drafts/script_draft12.md -> content/2026-12-30-anthropic/script.md
+
+3 fact mentions gone, 1 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+- **quote** `There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.`: "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
+- **name** `AI`: Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, through subscriptions and usage fees.
+- **absolute** `all`: With a private sale, the listing raised almost 120 billion in all.
+
+## New (in the new version, not the old)
+- **quote** `there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.`: If sales came to only 800 billion, "there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - ""There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."" <- c28 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 202
+- added:   - "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 1
+- removed:   - "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, through subscriptions and usage fees." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), da
+- removed:   - "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers to run its AI." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 202
+- added:   - "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "are
+- added:   - "If sales came to only 800 billion, "there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."" <- c28 (Dwarkesh Podcast, second inte
+- added:   - "In November 2026, Anthropic sold about 1.1 billion shares at 83 dollars each." <- c107 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Initial public
+- removed:   - "In November 2026, Anthropic sold about 1.1 billion shares to the public at 83 dollars each." <- c107 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "
+- added:   - "Investors put in even more than customers did." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "the Concurrent Private Placement were approxi
+- removed:   - "Investors put in even more." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "the Concurrent Private Placement were approximately $119.5 billi
+- added:   - "It still made a loss on day-to-day running, because by our sum every dollar of sales cost about 103 cents." <- c66 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 
+- removed:   - "It still made a loss, because by our sum every dollar of sales cost about 103 cents." <- c66 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Operatin
+- added:   - "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars." <- c112 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces:
+- removed:   - "Its chief executive, Dario Amodei, sold about 3.4 million of his own, worth about 280 million dollars." <- c112 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 202
+- removed:   - "Suppose sales came to only 800 billion." <- c28 (Dwarkesh Podcast, second interview with Dario Amodei, 13 Feb 2026, publisher transcript: "it would be $1 trillion a year for five years ... If my 
+- added:   - "With a private sale and the founders' shares, that raised almost 120 billion." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "the Concurrent
+- removed:   - "With a private sale, the listing raised almost 120 billion in all." <- c109 (Anthropic, PBC, Form 8-K (closing of the IPO), filed 25 Nov 2026, accession 0001628280-26-: "the Concurrent Private Pl
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- none
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

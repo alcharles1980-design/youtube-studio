@@ -418,7 +418,7 @@ claims:
   - Back in February 2026, Amodei told the Dwarkesh Podcast
   - a trillion dollars of computers a year
   - sales came to only 800 billion
-  - There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.
+  - there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.
   used_in:
   - script
   - screen h04 tag
@@ -763,7 +763,7 @@ claims:
   fact: 'Subscription sales, nine months of 2026: 6.936 billion dollars.'
   says:
   - or by subscription
-  - through subscriptions
+  - in subscriptions
   used_in:
   - script
   value: 6936000000
@@ -1014,7 +1014,7 @@ claims:
   fact: 'Q3 2026: an operating loss of 567 million dollars.'
   says:
   - The next quarter, it slipped back into a loss
-  - It still made a loss
+  - It still made a loss on day-to-day running
   used_in:
   - script
   value: -567000000
@@ -1246,7 +1246,7 @@ claims:
 - id: c81
   fact: 'Total promised spending: about 900.9 billion dollars.'
   says:
-  - Anthropic has promised to spend far more, about 900 billion, nearly all on computers to run its AI
+  - Anthropic has promised to spend far more, about 900 billion, nearly all on computers
   - About half of the 900 billion isn't expected
   used_in:
   - script
@@ -1729,7 +1729,7 @@ claims:
   fact: 'Raised in all: about 119.5 billion dollars, including the sellers'' part.'
   says:
   - the sale raised about 119.5 billion dollars
-  - the listing raised almost 120 billion in all
+  - that raised almost 120 billion
   used_in:
   - script
   value: 119500000000
@@ -1746,7 +1746,7 @@ claims:
 - id: c110
   fact: 'Shares sold by the company: 1,103,351,354.'
   says:
-  - In November 2026, Anthropic sold about 1.1 billion shares to the public
+  - In November 2026, Anthropic sold about 1.1 billion shares
   used_in:
   - script
   value: 1103351354
@@ -1827,7 +1827,7 @@ claims:
   says:
   - about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them
   - some of the new money came from companies that Anthropic pays
-  - With a private sale, the listing
+  - With a private sale
   used_in:
   - script
   value: 26000000000
@@ -2800,6 +2800,7 @@ claims:
   fact: The seven founders sold about 1.96 billion dollars of shares.
   says:
   - worth almost 2 billion dollars together
+  - the founders' shares
   used_in:
   - script
   value: 1962837618
@@ -2822,7 +2823,7 @@ claims:
 - id: c184
   fact: Each founder, Dario Amodei included, sold about 280 million dollars.
   says:
-  - worth about 280 million dollars
+  - for 280 million dollars
   used_in:
   - script
   value: 280405374
