@@ -1000,7 +1000,7 @@ scenes:
     seconds: 5.19
     text:
       type: sum
-      words: More than a quarter of a year’s sales
+      words: 'More than a quarter: our sum'
       arrives_on: quarter
       place: lower band, full width
       at_about_s: 149.26
@@ -1010,10 +1010,8 @@ scenes:
     - c306
     - c112
     - c285
-    - c269
     credit: ILLUSTRATION
     graphic:
-      title: THE BILL AGAINST YEARLY SALES (OUR SUM)
       bars:
       - label: Settlement
         value: 750000000
@@ -1021,18 +1019,12 @@ scenes:
         claim: c112
         'on': That was
         colour: orange
-      - label: Sales, year to Jan 2015
-        value: 3637206000
-        shown: $3.6bn
-        claim: c269
-        'on': quarter
-        colour: cyan
       - label: Sales, year to Jan 2016
         value: 2649216000
         shown: $2.65bn
         claim: c285
-        'on': shrinking
-        colour: yellow
+        'on': quarter
+        colour: cyan
     shot:
       framing: wide
       place: inside

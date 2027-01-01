@@ -152,19 +152,17 @@ scenes:
     g: {design: number, id: c112, label: 'paid to settle, agreed February 2016', places: 0}
   - f: That was more
     'on': quarter
-    t: More than a quarter of a year’s sales
+    t: 'More than a quarter: our sum'
     k: sum
     at: LB
     sh: w i g p c
     set: half empty warehouse shelves
     s: long warehouse shelves only half filled with plain boxes, grey light
-    rows: [c306, c112, c285, c269]
+    rows: [c306, c112, c285]
     g:
-      title: THE BILL AGAINST YEARLY SALES (OUR SUM)
       bars:
       - {label: Settlement, value: 750000000, shown: $750m, claim: c112, 'on': That was, colour: orange}
-      - {label: 'Sales, year to Jan 2015', value: 3637206000, shown: $3.6bn, claim: c269, 'on': quarter, colour: cyan}
-      - {label: 'Sales, year to Jan 2016', value: 2649216000, shown: $2.65bn, claim: c285, 'on': shrinking, colour: yellow}
+      - {label: 'Sales, year to Jan 2016', value: 2649216000, shown: $2.65bn, claim: c285, 'on': quarter, colour: cyan}
 - p: 10
   id: c1f
   headline: The inquiry into some sales ends
