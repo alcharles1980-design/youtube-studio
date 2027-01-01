@@ -86,9 +86,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (30 Dec 2026):** "1. Yes 2. Yes b is good" (his topic message; standing decisions of 23 Dec 2026)
 
 ## 5. Lines (gate 5)
-- [ ] `python pipeline/voice/prep_lines.py content/2026-12-30-nvidia-invested-billion-marvell/script.md content/2026-12-30-nvidia-invested-billion-marvell/voice/lines.json`
-- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-30-nvidia-invested-billion-marvell --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
-- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-nvidia-invested-billion-marvell/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+- [x] `python pipeline/voice/prep_lines.py content/2026-12-30-nvidia-invested-billion-marvell/script.md content/2026-12-30-nvidia-invested-billion-marvell/voice/lines.json` (1 Jan 2027, voice-producer: lines.json last written ecdf110d (draft 11); contract_check LINES PASS)
+- [x] `python3 pipeline/qa/contract_check.py content/2026-12-30-nvidia-invested-billion-marvell --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says) (1 Jan 2027, voice-producer: 0 FAIL, 24 WARN)
+- [x] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-nvidia-invested-billion-marvell/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10) (1 Jan 2027, voice-producer: run and read; numbers, years and names read naturally; DATES PASS)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/2026-12-30-nvidia-invested-billion-marvell --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
@@ -129,19 +129,19 @@ Dated lines (17 Dec 2026 ET, agent audit):
 
 ## 7. Voice (gate 8)
 - [ ] V15, V16, V17 -> varied pitch, pace and tone; close and clear, no processing of the take; no breath before a word (measured, then his ear)
-- [ ] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check)
-- [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
-- [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
+- [x] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check) (1 Jan 2027, voice-producer: scrap check PASS, 0 scraps in 80 takes (audits/2027-01-01_v5_scrap_check.md))
+- [x] One test line voiced for each new name or hard word before the full voice job (process step 8) (1 Jan 2027, voice-producer: job 6b37b6f28ed4b5948fa39b34, 20 lines x 3; Weili and Avera respelled at take level; checked by transcript, not by ear)
+- [x] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv (1 Jan 2027, voice-producer: 76 body passages x 6 takes (directed_A_job1-6.json), cost in sessions/costs.csv)
 - [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
 - [ ] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
 - [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
-- [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
+- [x] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS (1 Jan 2027, voice-producer: done at 4b (voice/hook_gaps.json, hook_mix -16.2 LUFS); hook unchanged since)
 - [ ] Listen-back (`listen_check.py` on hook and body, saved in audits/); V10, V11, V12 -> 0 NUMBER? lines, every flagged line listened to (no check); flags below the benchmark (49)
   (PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop))
   (17 Dec 2026, agent audit: no box for this line: it is a proposal until Albert says yes.)
   (PILOT_LESSONS 73 -> joined body: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
-- [ ] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box
+- [x] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box (1 Jan 2027, voice-producer: voice/body_sentences.json, 174 sentences, by voice/body_assemble.py)
   (V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check))
   (Held by a check: DATES in `contract_check.py --stage voice`; `launch_job.py` refuses on it.)
   (PILOT_LESSONS 77 -> body listen-back saved in audits/; flagged names, product names and dates listened to in full (listen_check))
@@ -153,7 +153,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (PILOT_LESSONS 80 -> retake with retake_passages.py subset and swap; keep every pick folder on Hugging Face (test_pipeline_retake))
   (Held by a check: `retake_passages.py swap` never overwrites a pick; the Hugging Face pick folders have no check yet (INBOX i044): the box below.)
 - [ ] **voice-producer** PILOT_LESSONS 80 -> every pick folder is on Hugging Face `videos/2026-12-30-nvidia-invested-billion-marvell/voice/picks/<name>/` and listed in media.json (no check: i044)
-- [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
+- [x] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13) (1 Jan 2027, voice-producer: no punch list: 0 slammed phrases; hook_mix.wav as approved at 4b)
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-30-nvidia-invested-billion-marvell` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 
