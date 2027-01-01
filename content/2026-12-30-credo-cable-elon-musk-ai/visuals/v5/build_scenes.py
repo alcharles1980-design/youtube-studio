@@ -472,7 +472,7 @@ for j, i in enumerate(use):
                   words=[[esc(w), round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(quote_parts(tx['words'])[1].split(), times)], quote_start=round(start, 3))
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
-        el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912, w=1700)
+        el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912 if s['p'] < HOOK_N else 884, w=1700)      # body: clear of the source line (1 Jan 2027)
     if lay.get('box') and el['k'] == 'tag':
         for k_ in ('r', 'center'): el.pop(k_, None)
         el['x'], el['y'], el['w'] = lay['box']

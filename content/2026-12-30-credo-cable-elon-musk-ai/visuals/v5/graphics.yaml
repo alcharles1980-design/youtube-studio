@@ -20,4 +20,4 @@ source_all: [h00, h01, h02, h03]
 reframe: {h00.2: {'on': sales, z: 1.45, fx: 70, fy: 45, soft: 0, bright: 0.95, tr: dis}, h03.2: {'on': By the end, z: 1.3, fx: 50, fy: 30, soft: 0, bright: 0.95, tr: dis}, h02.2: {'on': by about, z: 1.6, fx: 30, fy: 70, soft: 0, bright: 0.95, tr: dis}}
 # the name card is gone before the timeline's words come up
 early_out: [h02.0]
-gbox: {h03.2: [120, 160, 1680, 315], h03.3: [120, 165, 1680, 480]}
+gbox: {h03.2: [120, 160, 1680, 315], h03.3: [120, 165, 1680, 480], po3.0: [160, 232, 1600, 580]}
