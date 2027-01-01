@@ -58,8 +58,8 @@ scenes:
     k: label
     at: BL
     sh: m i g p w
-    set: tailor fitting a jacket
-    s: a tailor’s hands pinning the shoulder of a dark blue suit jacket onto one customer seen from behind, fitting room, warm light, close
+    set: one chip placed on a chip design
+    s: "two engineers' hands placing one finished square black computer chip onto a large printed chip floorplan drawing on a design desk, soft lamp, close up, no lettering."
     rows: [c181, c248]
     people: true
   - f: In 2019

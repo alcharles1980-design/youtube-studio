@@ -686,10 +686,10 @@ images:
     setting: huge cloud data halls at dawn
   mv_p22_04:
     p: 22
-    note: a tailor’s hands pinning the shoulder of a dark blue suit jacket onto one customer seen from behind, fitting room, warm light, close.
+    note: two engineers' hands placing one finished square black computer chip onto a large printed chip floorplan drawing on a design desk, soft lamp, close up, no lettering..
     w: 1920
     h: 1088
-    setting: tailor fitting a jacket
+    setting: one chip placed on a chip design
     people: true
   mv_p22_05:
     p: 22
@@ -1041,10 +1041,10 @@ images:
     setting: empty loading bay
   mv_p30_03:
     p: 30
-    note: a plain card of empty round boxes lying untouched on a dusty counter, cool light.
+    note: a blank cream loyalty stamp card with rows of empty round circles, none stamped, lying on a cafe table beside a dry unused wooden rubber stamp and a closed ink pad, warm light, close up, no lettering..
     w: 1920
     h: 1088
-    setting: blank card empty boxes
+    setting: unused stamp card
   mv_p30_04:
     p: 30
     note: a tall wooden ladder leaning against a brick wall with its upper rungs bright.

@@ -297,8 +297,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p c
-    set: blank card empty boxes
-    s: a plain card of empty round boxes lying untouched on a dusty counter, cool light
+    set: unused stamp card
+    s: "a blank cream loyalty stamp card with rows of empty round circles, none stamped, lying on a cafe table beside a dry unused wooden rubber stamp and a closed ink pad, warm light, close up, no lettering."
     rows: [c72]
 - p: 30
   id: c5h
