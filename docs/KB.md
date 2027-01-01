@@ -15,6 +15,7 @@ Albert, 31 Dec 2026 22:12 ET: "We need to be able to RAG easily all of these rul
 - **Never an outdated rule:** main's pages are the base. From another branch only what it added or changed is read; a text main has since changed or dropped is left out. A hit that is not on main yet says `[only on branch ...]`: it is not in force everywhere. Lines marked superseded are ranked down and say NOT IN FORCE.
 - **How it searches:** by words (BM25) and by meaning (a 30 MB model on this machine, `pip install model2vec`: no key, no cost), joined by rank. Without the model it is words only and says so.
 - **The pages stay the truth.** A card is the nearest few lines, never the whole list: the full list for a stage is still `python3 scripts/rules.py for <agent> <stage>` (docs/RULES_KB.md).
+- **At every skill and agent level:** the card is asked for by agent name and stage, and skills and agent cards are searched too. A lesson is saved once, with its agent and stage; the agent's own card page is not edited for it.
 - **Lessons** are in `learning/live/<branch>.jsonl`, which only grows; the same words again count as a recurrence.
 
 ## How far it is proven (31 Dec 2026)

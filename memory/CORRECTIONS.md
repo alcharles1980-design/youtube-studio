@@ -148,3 +148,4 @@ way a new line reaches part 1.
 
 ## Albert, 31 Dec 2026 22:04 ET: lessons filed as we go along
 - 2026-12-31 22:04 ET: Albert: "Are we filing our learnings and updating our checklist rules and standards as we go along, so we stop making the same mistakes again and again, etc., and save time also? We need to do this as we go along."
+- 2026-12-31 22:12 ET: Albert: "We need to be able to RAG easily all of these rules, checklists, pointers, conditions, styles, features, aspects, directions, and also known faults, flaws, and errors and bugs all the time, quickly and easily, to build our efficiency. Implement this now, and this process, if you haven't already, of immediately learning and saving and updating our rules at every skill and agent level, and also an instant indexing, ragging method also of checking and learning before doing something in an efficient way." So: `scripts/kb.py` (docs/KB.md).
