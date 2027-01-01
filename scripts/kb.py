@@ -303,6 +303,13 @@ class KB:
         gone = {h for _, cid, _, line, _, _, h, _, _ in rows if (cid, line) in out}      # what rules.py takes out is out in every other branch's copy of the page too
         for r in self.rows.values():
             if r['hash'] in gone: r['dead'] = 1
+        one = {}      # a lesson is one row, as all_lessons() says it stands now, however many branches hold an older row of it
+        cur = {i: pieces('x.jsonl', 'lesson', json.dumps(r))[0][2] for i, (_, r) in all_lessons().items()}
+        for i, r in list(self.rows.items()):
+            k = r['body'].split()[0] if r['kind'] == 'lesson' else None
+            if k not in cur: continue
+            if k in one: self.rows[one[k]]['places'] |= r['places']; del self.rows[i]; by[r['hash']] = one[k]
+            else: one[k] = i; r['body'] = cur[k]
         self.alias = {i: by[h] for i, _, _, _, _, _, h, _, _ in rows if by.get(h) in self.rows}
         self.vec_ids = [i for i, r in self.rows.items() if r['vec']]
         self.mat = np.frombuffer(b''.join(self.rows[i]['vec'] for i in self.vec_ids), dtype='float32').reshape(len(self.vec_ids), -1) if self.vec_ids and np else None
