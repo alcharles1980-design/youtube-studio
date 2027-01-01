@@ -188,3 +188,4 @@ date,area,event,real,findings,source,sha
 2027-01-01,review-gates,review,1,r3-1,docs/reviews/kb_live_review3.md,bfce277ab5d3b4045281a33262a6cf4235987555ba448819fea055c852f17e39
 2027-01-01,review-gates,review,1,r4-1,docs/reviews/kb_live_review4.md,67e35980b555f065c7d07e2ffda90d9252a3d2b20d43fa383d1c04586da9ef28
 2027-01-01,review-gates,review,1,r5-1,docs/reviews/kb_live_review5.md,647a164154edbc043fa00c2b9393251f680c12dd831e57de749a1dc7b0fe5560
+2027-01-01,review-gates,review,0,,docs/reviews/kb_live_review6.md,ee1b2b0e1fe9c6ad42e2640561109091a1d3b560148d7dc1c44887058d4e197d
