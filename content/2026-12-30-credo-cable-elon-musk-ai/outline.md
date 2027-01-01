@@ -58,7 +58,7 @@ Not a change: the "history parallel" beat uses Credo's own past (one customer at
 2. ...say how one customer became half of Credo's sales in a quarter, and what happened in 2023 when the biggest customer cut back. -> chapters 3 and 4
 3. ...say what could send AI builders back from copper to light. -> chapters 5 and 6
 
-## Hook (0:00-0:30, at most 80 words)
+## Opening: the hook (0:00-0:30, at most 80 words)
 | Time | Beat | What the viewer learns | Question opened |
 |---|---|---|---|
 | 0-9 s | One customer bought about **275 million dollars** of gear from Credo in the three months to October 2026 (c45, OURS), **half** of everything it sold (c26). Card: more than all of Credo sold in the same months of 2025 (c46). Small card: all its purchases, not only cables | One buyer, huge | Who? |
@@ -216,7 +216,7 @@ In date order after one marked step back: April, May, July, September, December 
 | Colossus in 122 and 91 days; its gigawatts | c173-c176, c178 | They sit too near a claim that these cables did it |
 | Credo at xAI and Meta with NVIDIA gear | c11 | Could be heard as a sale to NVIDIA |
 
-## Payoff and close (14:35-16:15, about 275 words)
+## Ending: payoff and close (14:35-16:15, about 275 words)
 1. **Why.** By his account: links of light kept dropping, and the row folded up until copper could cross it (c06, c07, c15, c18). One engineer's public praise (c02); xAI itself has not told the story anywhere we found.
 2. **How safe.** One risk is the biggest buyer slowing down: that happened in 2023, and it cost two fifths of a quarter's sales and a year of growth (c101, c107, c112). The other is the distance growing past what copper can reach (c121). He can't stop either. What he could do was buy a light company, and he has (c142). Card: no long-term commitments (c166). No verdict, and no second telling of chapters 3 and 4.
 3. **What to watch.** Marvell's cables, on general sale by its own forecast in the first three months of 2027 (c128). Credo's next results, no day announced as of 30 December 2026 (c136, c238): is one buyer still half? Check both on upload day.
