@@ -4,21 +4,23 @@
  "why": [],
  "blocking": false,
  "metrics": {
-  "clarity_db": 8.92,
-  "fade_ms": 65,
-  "breaths_before_words_per_min": 0.67,
-  "pitch_within_st": 9.03,
-  "pitch_level_sd_st": 0.932,
-  "pitch_step_median_st": 0.358,
-  "rate_cv": 0.085,
-  "loudness_sd_db": 0.603,
+  "clarity_db": 8.89,
+  "fade_ms": 67,
+  "breaths_before_words_per_min": 2.03,
+  "pitch_within_st": 8.86,
+  "pitch_level_sd_st": 0.955,
+  "pitch_step_median_st": 0.482,
+  "rate_cv": 0.091,
+  "loudness_sd_db": 0.528,
   "long_pause_share": 0.0
  },
  "sentences": 17,
- "seconds": 90.1,
+ "seconds": 88.8,
  "breaths_at_s": [
-  145.5
+  133.22,
+  146.32,
+  158.98
  ],
- "when": "2027-01-01T15:34Z",
+ "when": "2027-01-01T16:25Z",
  "continued": null
 }

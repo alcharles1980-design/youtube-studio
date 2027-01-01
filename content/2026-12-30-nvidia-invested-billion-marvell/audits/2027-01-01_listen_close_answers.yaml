@@ -1,0 +1,9 @@
+# voice-producer, 1 Jan 2027: machine re-listens, not a person's ear. Nobody has heard the body.
+- t0: "7:38.9"
+  heard: "Two months later, Hwang joined Murphy on stage in Taipei"
+  reason: "Hwang is how Huang is said; medium.en spelled the sound. The same name passes in the other sentences."
+  sha: "d62edc3038ef1ab0"
+- t0: "15:06.0"
+  heard: "One is the 9th of February, 2027, when shareholders on both sides are due to vote on the Lumentum deal."
+  reason: "medium.en on the whole take 076_03 (the one picked) and on the sentence cut from body.wav both heard the date; the close pass stopped after the sentence before."
+  sha: "d62edc3038ef1ab0"

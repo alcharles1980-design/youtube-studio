@@ -1,0 +1,70 @@
+# Close listen (medium.en): 2 of 22 date / name sentences not heard in their spoken form
+
+Stamp: sentences body_sentences.json sha256 d62edc3038ef1ab0; model medium.en; mode close; sound body.wav sha256 5d0c4e98109f75d7c45d8c9b4d68bd0519319b861612e9c2df7786e689e90b5d
+
+- 7:38.9 FORM? name: Huang
+  - script: Two months later, Huang joined Murphy on stage in Taipei, and spoke about customers who want to design their own chips.
+  - heard:  Two months later, Hwang joined Murphy on stage in Taipei and spoke about customers  who want to design their own chips.
+- 15:06.0 FORM? date: the 9th of February
+  - script: One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal.
+  - heard:  tell us more.
+- 0:03.7 OK
+  - script: In the three months to 31 October 2026 it sold about 3.16 billion dollars' worth.
+  - heard:  companies make them. In the three months to the 31st of October 2026, it sold about  $3.16 billion worth.
+- 1:47.3 OK
+  - script: In 2019, Marvell settled a charge by the US markets regulator that it had misled investors about how it was meeting its sales forecasts.
+  - heard:  targets. In 2019 Marvel settled a charge by the US markets regulator that it had  misled investors about how it was meeting its sales forecasts. It neither  admitted
+- 1:57.9 OK
+  - script: Back on 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai.
+  - heard:  Back on the 1st of April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai, the filing gave no
+- 2:54.1 OK
+  - script: "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that Taipei talk, ten years later.
+  - heard:  a toy. Marvel was designed into the first Wi-Fi-connected Barbie Dreamhouse, he said  in that Taipei Talk 10 years later. That was our bi-
+- 3:02.7 OK
+  - script: What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.
+  - heard:  What he wanted to sell instead was chips  for the big data centers that companies like Google,  Amazon, Microsoft, and Meta run, but by his count.
+- 5:42.4 OK
+  - script: In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that includes custom AI products.
+  - heard:  In December 2024, Marvel announced a five-year agreement with Amazon Web Services that includes custom AI products.
+- 5:50.6 OK
+  - script: And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs.
+  - heard:  AI products. And just after Nvidia's deal, the news site Tom's Hardware gave its view  of why companies like Amazon, Microsoft, and Google use the AI chip's Marvel designs.  It's to reduce their
+- 7:04.5 OK
+  - script: Huang gave one himself, on CNBC, the morning of the deal.
+  - heard:  Huang gave one himself, on CNBC, the morning of the deal.
+- 7:12.8 OK
+  - script: Huang answered that each of them "is an expansion of our ecosystem", the circle of companies building on Nvidia's technology.
+  - heard:  investments, like this one. Huang answered that each of them is an expansion of our  ecosystem, the circle of companies building on NVIDIA's technology. With Marvel he  said that NVIDIA is the world's largest company.
+- 8:27.0 OK
+  - script: By December 2026, Murphy said, work like this reached all four of the biggest US cloud companies.
+  - heard:  working together. By December 2026, Murphy said, work like this reached all four of  the biggest U.S. cloud companies.
+- 9:42.6 OK
+  - script: Amazon got a right like this in 2024, and later so did a customer Marvell doesn't name.
+  - heard:  Google buys. Amazon got a right like this in 2024, and later so did a customer Marvel  doesn't name.
+- 10:25.5 OK
+  - script: But from 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent.
+  - heard:  from the 28th of October 2026, the last trading day before talk of the deal began, to the 20th  of November 2026, Marvel's share price fell by about 51 percent. That put Lumento
+- 10:41.6 OK
+  - script: In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026.
+  - heard:  In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on the 22nd of November, 2026, a month after a green bill was announced.
+- 13:47.4 OK
+  - script: Huang's own answer is that the partnership expands Nvidia's ecosystem, and that he wanted a stake in where it leads.
+  - heard:  a competitor. Huang's own answer is that the partnership expands NVIDIA's ecosystem  and that he wanted a stake in where it leads.
+- 14:02.5 OK
+  - script: It fits what the two companies agreed to build, and what Huang said about customers in Taipei.
+  - heard:  own chip. It fits what the two companies agreed to build, and what Huang said about  customers in Taipei, that still exists.
+- 14:22.5 OK
+  - script: Huang himself called it "a fantastic investment for us".
+  - heard:  Marvel's stake. Huang himself called it a fantastic investment for us. Nothing we read
+- 14:38.1 OK
+  - script: By 2026, both Amazon and Google had custom chip agreements with his company.
+  - heard:  on the data center.  By 2026, both Amazon and Google had custom chip agreements  with his company.  So whichever rea-
+- 14:56.4 OK
+  - script: Amazon and Google got rights to buy in, mostly earned by ordering chips.
+  - heard:  in its shares. Amazon and Google got rights to buy in, mostly earned by ordering chips.
+- 15:12.4 OK
+  - script: The other is Marvell's next set of results, which had no date yet as of 30 December 2026.
+  - heard:  the momentum deal. The other is Marvel's next set of results which had no date yet  as of the 30th of December, 2026. They'll show when the next set of results is released.  They'll show when the next set of results is released.  They'll show when the next set of results is released.
+- 15:38.4 OK
+  - script: In Taipei, Murphy said, "we work with everybody".
+  - heard:  investment advice. In Taipei, Murphy said, we work with everybody. Do you think Marv
