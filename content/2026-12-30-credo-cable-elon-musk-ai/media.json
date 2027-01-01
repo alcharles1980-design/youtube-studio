@@ -257,6 +257,11 @@
    "what": "narration v7: narration_words.json",
    "sha256": "0da4234c9875272f66cb24c7c41b3d02b31b3dbeee4353be9b0c04e0e0ad31dd",
    "size": 88101
+  },
+  "voice/picks/cvb1/body_takes.tar": {
+   "what": "body takes: 450 takes (6 jobs x 75 passages), the hook take j0, name test 57 takes; rows, word times, analysis. The pick: voice/body_takes.json",
+   "sha256": "809ba68db63811c5cccefdcb8f7240011aab65bcfadba83080a61f232a19a33a",
+   "size": 565616640
   }
  },
  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
