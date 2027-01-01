@@ -61,3 +61,25 @@ Result: 27 screens, 18 PASS, 9 FAIL.
 - mv_p11_04 (c1h.4) PASS "The filing gave no cause" | c115 marvell-2016-04-05-8k-leadership.txt
 - mv_p11_05 (c1h.5) PASS "Who would take the job now?" | a question or our own words: no fact of its own
 Result: 27 screens, 19 PASS, 8 FAIL.
+
+## Chapter 2 (p12 to p16)
+- mv_p12_01 (c2a.1) PASS "Named chief executive in June 2016" | c125 marvell-2016-06-20-8k-murphy-appointed-excerpt.txt
+- mv_p12_02 (c2a.2) PASS "At 43, after 22 years at Maxim" | c126 marvell-2016-06-20-8k-murphy-appointed-excerpt.txt; c127 marvell-2016-06-20-8k-murphy-appointed-excerpt.txt
+- mv_p12_03 (c2b.1) PASS "A Bit Personal podcast, February 2026" | c129 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p12_04 (c2b.2) PASS "Marvell needed him more, by his account" | c129 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p12_05 (c2b.3) PASS "His account: a bet on himself" | c130 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p13_01 (c2c.1) PASS "$2.3bn of chips, year to January 2017" | c139 marvell-2017-03-28-10k-excerpt.txt
+- mv_p13_02 (c2c.2) PASS "Down from $3.6bn two years before" | c269 marvell-2017-03-28-10k-excerpt.txt; c285 marvell-2017-03-28-10k-excerpt.txt; c139 marvell-2017-03-28-10k-excerpt.txt
+- mv_p13_03 (c2c.3) PASS "More than a third had gone" | c270 our sum: (1 - c139 / c269) * 100
+- mv_p14_01 (c2d.1) PASS "His first week, by his account" | c133 recordings-heard-2026-12-30-keynote-and-cnbc.txt
+- mv_p14_02 (c2d.2) PASS "Their big success: a toy" | c133 recordings-heard-2026-12-30-keynote-and-cnbc.txt
+- mv_p14_03 (c2db.1) PASS "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse." | c131 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+- mv_p14_04 (c2db.2) PASS "That was our big design win." | c131 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+- mv_p15_01 (c2e.1) PASS "Goal: chips for big data centres" | c136 marvell-2026-06-02-computex-keynote-captions-excerpt.txt; c137 marvell-2026-06-02-computex-keynote-captions-excerpt.txt [rows: none -> c136 c137]
+- mv_p15_02 (c2e.2) PASS "As named: Google, Amazon, Microsoft, Meta" | c137 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+- mv_p15_03 (c2eb.1) PASS "Data centres: under 10% of sales" | c134 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+- mv_p16_01 (c2f.1) FAIL "November 2016, four months in" | HEADLINE: "About 900 jobs cut" -> A plan to cut about 900 jobs (the filing announces a plan ("will eliminate approximately 900 positions"), c143) | rows c143 marvell-2016-11-02-8k-restructuring.txt; c125 marvell-2016-06-20-8k-murphy-appointed-excerpt.txt [rows: c143 -> c143 c125]
+- mv_p16_02 (c2f.2) FAIL "About 900 jobs, roughly one in six" | GRAPHIC: "jobs announced, roughly one in six (our sum)" -> figure: About 900 jobs; label: in the plan, roughly one in six of January 2016 staff (our sum) ("about" (c143) and the base (c307, c308)) | SOURCE LINE: "Facts: Marvell Form 8-K, 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum." -> Facts: Marvell Forms 8-K, 20 Jun and 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum. ("four months in" counts from 11 July 2016 (c125)) | rows c143 marvell-2016-11-02-8k-restructuring.txt; c307 marvell-2019-03-28-10k-employees-excerpt.txt; c308 our sum: c143 / c307 * 100
+- mv_p16_03 (c2g.1) PASS "His chosen target: the data centre" | c136 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+- mv_p16_04 (c2g.2) PASS "So we decided to bet the whole future of Marvell on it." | c136 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+Result: 19 screens, 17 PASS, 2 FAIL.

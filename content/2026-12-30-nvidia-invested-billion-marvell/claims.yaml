@@ -1722,6 +1722,8 @@ claims:
   - When Marvell announced him as its next chief executive in June 2016
   used_in:
   - script
+  - scene c2a
+  - scene c2f
   as_of: '2016-06-20'
   source: Marvell Technology Group Ltd., Form 8-K dated 15 Jun 2016, filed 20 Jun 2016, accession 0001193125-16-626575 (Item 5.02; Exhibit 99.1 press release)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516626575/0001193125-16-626575.txt
@@ -1736,6 +1738,7 @@ claims:
   - he was 43
   used_in:
   - script
+  - scene c2a
   value: 43
   unit: years old
   as_of: '2016-06-20'
@@ -1751,6 +1754,7 @@ claims:
   - he'd spent the past 22 years at another chip maker, Maxim Integrated
   used_in:
   - script
+  - scene c2a
   value: 22
   unit: years
   as_of: '2016-06-20'
@@ -1782,6 +1786,7 @@ claims:
   - he said he'd felt that Marvell needed him more than Maxim did
   used_in:
   - script
+  - scene c2b
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
@@ -1798,6 +1803,7 @@ claims:
   - he was betting on himself
   used_in:
   - script
+  - scene c2b
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
@@ -1814,6 +1820,7 @@ claims:
   - '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that Taipei talk, ten years later. "That was our big design win."'
   used_in:
   - script
+  - scene c2db
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -1844,6 +1851,7 @@ claims:
   - In his first week, he says, the team briefed him on their big success
   used_in:
   - script
+  - scene c2d
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -1860,6 +1868,7 @@ claims:
   - by his count, data centres brought in less than 10 percent of Marvell's sales when he started
   used_in:
   - script
+  - scene c2eb
   value: 10
   unit: percent (upper limit)
   as_of: '2026-06-02'
@@ -1895,6 +1904,8 @@ claims:
   - '"So we decided to bet the whole future of Marvell on it", he said, looking back'
   used_in:
   - script
+  - scene c2e
+  - scene c2g
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -1911,6 +1922,7 @@ claims:
   - companies like Google, Amazon, Microsoft and Meta
   used_in:
   - script
+  - scene c2e
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -1945,6 +1957,7 @@ claims:
   - In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that
   used_in:
   - script
+  - scene c2c
   value: 2317674000
   unit: USD
   as_of: '2017-01-28'
@@ -2006,6 +2019,7 @@ claims:
   - Marvell announced a plan to cut about 900 jobs
   used_in:
   - script
+  - scene c2f
   value: 900
   unit: jobs
   as_of: '2016-10-31'
@@ -3859,6 +3873,7 @@ claims:
   used_in:
   - scene c1d
   - scene c1e
+  - scene c2c
   value: 3637206000
   unit: USD
   as_of: '2015-01-31'
@@ -3875,6 +3890,7 @@ claims:
   - More than a third of its sales had gone
   used_in:
   - script
+  - scene c2c
   value: 36.3
   unit: percent
   as_of: '2017-01-28'
@@ -4104,6 +4120,7 @@ claims:
   says: []
   used_in:
   - scene c1e
+  - scene c2c
   value: 2649216000
   unit: USD
   as_of: '2016-01-30'
@@ -4455,7 +4472,7 @@ claims:
   fact: Marvell had 5,437 employees at the end of the year to January 2016.
   says: []
   used_in:
-  - outline
+  - scene c2f
   value: 5437
   unit: employees
   as_of: '2016-01-30'
@@ -4467,6 +4484,7 @@ claims:
   - roughly one in six
   used_in:
   - script
+  - scene c2f
   value: 16.55
   unit: percent
   as_of: '2016-11-02'
