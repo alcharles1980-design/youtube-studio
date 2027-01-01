@@ -34,3 +34,7 @@ Credo, Marvell and Oracle scripts accepted as they stand; AI disclosure stays No
 - Marvell: 11 painted portraits are planned and the art-director doubts the likenesses; he may want to see them before they go in.
 - Spend: $3 a run, $7.50 a video (SpaceX $16), $50 for January. December logged $36.54.
 - First-cut estimates given to him: Anthropic 2 Jan, Marvell 3 Jan, Credo 3 to 4 Jan, Oracle 4 Jan, the seven new topics by about 12 Jan.
+
+## Due in January (a scheduled reminder sat in the old chat)
+- The cloud test budget was raised to $30 for December 2026 only (26 Dec). Set `ops/engine.json` `test_month_budget_usd` back to 20, with tests/test_test_budget.py (about line 242), docs/CLOUD_CHECKS.md (about line 59), the comment in pipeline/spend_guard.py and a decisions line, as a small change of its own; if January's work clearly needs more, ask Albert for a figure.
+- The old chat keeps no hourly check after the hand-over: the new chat sets its own (hourly, at most three helpers).
