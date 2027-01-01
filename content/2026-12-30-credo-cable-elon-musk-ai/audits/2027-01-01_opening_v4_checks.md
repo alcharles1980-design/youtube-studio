@@ -10,5 +10,5 @@ Film: WORK/credo/opening-test.mp4 (sha256 14b56c599d59, 37.8 s), phone copy WORK
 | legibility | 13 screens, 0 WARN | PASS |
 | pre_albert --opening, film and phone copy | | PASS |
 | Tail | 0.31 s after "light." | WARN |
-| Cloud OCR, same scene on the two new pictures | not run | NOT DONE |
+| Cloud OCR; same scene (13 pictures, 13 types) | no lettering | PASS |
 | Sound by ear | not listened to | NOT DONE |
