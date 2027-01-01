@@ -23,20 +23,16 @@ scenes:
   - id: an_p00_12
     f: 17 billion dollars
     'on': 17 billion
-    t: $17 billion of sales
+    t: $17 billion of Claude sales
     k: figure
     at: TR
-    sh: w i g c w
+    sh: w i g p w
     set: busy office of laptops
     s: a wide bright modern open-plan office where many people work at open laptops, seen from behind, big windows with morning sun, warm wooden desks
     people: true
     rows:
     - c48
-    g:
-      design: number
-      id: c48
-      label: of sales of Claude, July to September 2026
-      places: 0
+    small: July to September 2026
   - id: an_p00_13
     f: in subscriptions
     'on': subscriptions
@@ -68,7 +64,7 @@ scenes:
   - id: an_p00_16
     f: But running the business
     'on': running the business
-    t: "Running Claude, day to day"
+    t: "Running the business, day to day"
     k: key phrase
     at: BL
     sh: w i g p c
@@ -87,7 +83,7 @@ scenes:
     rows:
     - c48
     - c351
-    small: Costs as booked, not all cash
+    small: 'Booked costs. $17.5bn: our sum'
     g:
       design: compare
       title: JULY TO SEPTEMBER 2026
@@ -97,14 +93,14 @@ scenes:
         places: 0
         'on': cost about
       - id: c351
-        label: Cost of running it
+        label: Cost of running the business
         places: 1
         about: true
         'on': 17.5 billion
   - id: an_p00_17
     f: so it still made
     'on': a loss
-    t: 'Day-to-day loss: $567 million'
+    t: 'Loss on running the business: $567 million'
     k: figure
     at: BL
     sh: m i g p w
@@ -112,7 +108,7 @@ scenes:
     s: a finance office desk at night with one large monitor in the left half of the frame facing the camera exactly, its screen completely blank flat dark navy, a calculator and loose blank papers, a warm desk lamp, a dark city window behind
     rows:
     - c66
-    small: Before the re-valuing of notes
+    small: July to September 2026
 - p: 1
   id: h01
   headline: Who ends up with the money?
@@ -121,7 +117,7 @@ scenes:
     f: So when money goes
     t: Money goes into Anthropic
     k: key phrase
-    at: TL
+    at: BL
     sh: c i g p c
     set: phone paying at a cafe counter
     s: a hand holding a large smartphone upright in the middle of the frame, facing the camera exactly, the screen completely blank flat dark navy glass, held above a small blank card payment terminal on a cool grey cafe counter, soft blurred cafe behind
@@ -211,11 +207,11 @@ scenes:
     rows:
     - c110
     - c107
-    small: 'November 2026. $83: the listing price'
+    small: 'November 2026, listing price $83'
     people: true
 - p: 2
   id: h03b
-  headline: What Anthropic raised
+  headline: What the sale raised
   src: 'Facts: 424B4 and 8-K, Nov 2026.'
   pics:
   - id: an_p02_21
@@ -261,17 +257,15 @@ scenes:
   headline: Its chief sold shares
   src: 'Facts: Anthropic 424B4, 18 Nov 2026. $280m: our sum.'
   pics:
-  - id: an_p03_04
+  - id: an_p03_14
     f: Its chief executive,
     t: Dario Amodei, chief executive
     k: name
     at: L
-    sh: m i g i w
-    set: portrait in the data centre aisle
-    portrait: true
-    s: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead with the hairline a little back at the temples, loose
-      dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket over an open collared white shirt, three quarter view turned to the left, eyes looking to the left,
-      alert serious look, head and shoulders, placed right of centre, plain open space on the left, behind him a data centre aisle with tall black server racks and small blue status lights, painted in the same loose brushstrokes
+    sh: m i g p c
+    set: chief from behind before a wall screen
+    people: true
+    s: a man with short dark curly hair in a dark navy suit seen only from behind, head and shoulders, placed in the right third of the frame, looking up at one very large wide wall screen that is completely blank flat dark navy, a dim office, no face visible
     'on': Dario Amodei
   - id: an_p03_11
     f: about 3.4
@@ -279,7 +273,7 @@ scenes:
     t: Sold 3,378,378 of his own shares
     k: figure
     at: LB
-    sh: c i a p w
+    sh: c i a d w
     set: fountain pen on a certificate
     s: very close view from above of a black and gold fountain pen lying across a blank cream paper with an ornate green engraved border and no writing at all, on a dark wooden desk
     rows:
@@ -380,7 +374,7 @@ scenes:
     sh: c i g p c
     set: open server tray
     s: very close view of an open computer server tray pulled out of a rack, four large processor lids of perfectly blank smooth silver metal in a row with copper heat pipes and gold contacts, blue light
-    'on': order
+    'on': why
   - id: an_p04_03
     f: a trillion dollars
     t: 'Supposed: a trillion dollars of computers a year'
@@ -439,7 +433,7 @@ scenes:
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
-      note: 'SUPPOSED CASE. Hedge: protection if a bet goes wrong'
+      note: 'SUPPOSED CASE. Hedge: protection. Compute: the computers for AI'
     sh: w i g p c
     set: night podcast studio, from the door
     s: a dim podcast studio at night, one empty chair and one microphone on a boom arm on the left lit by a single cool lamp, the whole right half a wall of soft deep blue acoustic foam in gentle shadow
@@ -455,7 +449,7 @@ scenes:
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
-      note: 'SUPPOSED CASE. Hedge: protection if a bet goes wrong'
+      note: 'SUPPOSED CASE. Hedge: protection. Compute: the computers for AI'
     sh: c i g p c
     set: empty chair by the night window
     s: an empty leather chair with headphones left on its arm beside a rain-wet night window, city lights blurred

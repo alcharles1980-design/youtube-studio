@@ -99,18 +99,14 @@ images:
     w: 1920
     h: 1088
     setting: open bank vault door
-  an_p03_04:
+  an_p03_14:
     p: 3
-    note: Dario Amodei as he looks in 2026, a 43 year old white American man of Italian descent, slightly heavy friendly face with full cheeks and a rounded chin, fair skin, clean shaven, high forehead
-      with the hairline a little back at the temples, loose dark brown curls standing up on top and shorter at the sides, black rectangular glasses, small smile lines beside the eyes, dark navy suit jacket
-      over an open collared white shirt, three quarter view turned to the left, eyes looking to the left, alert serious look, head and shoulders, placed right of centre, plain open space on the left, behind
-      him a data centre aisle with tall black server racks and small blue status lights, painted in the same loose brushstrokes.
+    note: a man with short dark curly hair in a dark navy suit seen only from behind, head and shoulders, placed in the right third of the frame, looking up at one very large wide wall screen that is completely
+      blank flat dark navy, a dim office, no face visible.
     w: 1920
     h: 1088
-    setting: portrait in the data centre aisle
-    portrait: true
-    hard: true
-    hard_why: painted likeness, must match the other portraits
+    setting: chief from behind before a wall screen
+    people: true
   an_p03_11:
     p: 3
     note: very close view from above of a black and gold fountain pen lying across a blank cream paper with an ornate green engraved border and no writing at all, on a dark wooden desk.

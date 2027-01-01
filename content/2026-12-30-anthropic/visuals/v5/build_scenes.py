@@ -434,11 +434,13 @@ for j, i in enumerate(use):
     if isfull:       # every graphic's background lands at the same middle level, whatever its picture
         from PIL import ImageStat
         lum = ImageStat.Stat(Image.open(picfile(pic['file'])).convert('L').resize((96, 54))).mean[0]
+        if GRAPH.get('layout', {}).get(stem, {}).get('blur') is not None: shot['blur'] = GRAPH['layout'][stem]['blur']
         shot['soft'], shot['bright'] = 1, GRAPH.get('layout', {}).get(pathlib.Path(pic['file']).stem, {}).get('bright') or round(min(2.8, max(0.4, 78 / max(lum, 1))), 2)
     elif iw / ih < 1.2:                                                         # an upright picture: half the frame, the words on the other half
         side = 'left' if 'right' in pic['text']['place'] or 'left' not in pic['text']['place'] else 'right'
         shot['split'], shot['cw'] = side, 960
     if same_quote(i - 1, i): shot['tr'] = 'wipe'      # the card stays while the picture behind it changes, soft-edged (a plain dissolve under the dark wash read as no change)
+    shot['tr'] = GRAPH.get('cut_in', {}).get(stem, shot['tr'])      # a hard cut where a soft edge is too gradual to be seen as a change
     add = [shot]
     rf = GRAPH.get('reframe', {}).get(key)      # a second framing of the same picture on a word, soft-edged (no picture is added)
     if rf:

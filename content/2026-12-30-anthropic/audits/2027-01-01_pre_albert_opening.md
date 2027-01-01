@@ -1,8 +1,8 @@
-# pre_albert opening: PASS (2027-01-01 08:24 ET)
+# pre_albert opening: PASS (2027-01-01 09:47 ET)
 
 - video: /home/claude/wt/anthropic-art/WORK/anthropic-hook/opening-test.mp4
-- sha256: 87bc9b093a8a3b55e8a0e4620d906d7b56776df72443e05c651cafd390fdac4e
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-anthropic/previews/opening-v10-hook.mp4
+- sha256: d6b19adbe4cd426947439bfd5e367a81300daddc6a12d077df1b59fecff14f06
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-anthropic/previews/opening-v11-hook.mp4
 - contact sheet: /home/claude/wt/anthropic-art/WORK/anthropic-hook/opening-test-contact.jpg
 - input .gitignore: f9de85676b2a3ff4bf89176a932c8c5528afe48f151b67617927374150762d9a
 - input README.md: 441d4d82eefb07c372232539a4090155ff4dca837da30d58c1e2ece211a5fb22
@@ -49,7 +49,7 @@
 - input metadata.json: 803dbabf48098cd194951bb2ae91512f3591e26378a323fa00332ef24670db59
 - input outline.md: 235213e7cd388609e57b0deecd6e25bc627cb2ded100980257a120b905be059a
 - input packaging.md: 7bea3b01ea196ea3ced16ab540526583646044edd0d848f6a667b8808c4857b6
-- input pictures: 6f026944b684210251aa884f7eb809b0acc6e30dbedd41c3532df0898346be8d
+- input pictures: c033d1f3102f755fcc8da2f91ed0766c8c2523a1ba90d04a74ba8b5c4cb064cc
 - input research/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input research/evidence.sha256: 6e4e30f61a8457fcbd916e2bf7af4227bc1946028d1c8a264d393e0cfe8e04bc
 - input research/gate1_own_sums.py: 9a7db8ade2b8ce653f0329d9d9e470f20dc30fd093a7e412fa93eeb2b9e8ce55
@@ -159,20 +159,21 @@
 - input thumbnail/thumb_common.py: 7b16c833c42d60d907efc5af739889bc41077c3e96e76f616be32f6d8fed2b03
 - input thumbnail/thumbnail-b.png: 23a7c85534c026ce8e45b86dab5080c5550dc20bbf64fd32bbf7cd109181a2d6
 - input thumbnail/thumbnail.png: ea652968e1d4b92f9d60f787bb656c757c03773fdbcb54aa0ae1320971440aa6
-- input visuals/SCENES.yaml: e0eb0a9f96268218fcc74a8a6c9f25d21d7f73388392380b42eb48e0525ce690
+- input visuals/SCENES.yaml: b31e45445b97c5473b6be180a5f812ecaf351ddeadfff422463d342e5d2c37c3
 - input visuals/STYLE_SHEET.md: f551cac774de7226019572b76c1ae0541c993b8bcd5eef5f156a485ab0193379
 - input visuals/backgrounds/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input visuals/card_sweep.py: d6eadaf0670d7d652c353a8f61112b0d265313efaa396c0372cace68b8231ee2
 - input visuals/docs.py: 1189f2fc16b504daaafa889a195be5586cfd0dc3e8d0b7460ae821b4942466eb
 - input visuals/drawn_hook.py: 56e02938026ed279d390b89f1db09297246194c88bf372325a7b3c1e91136942
-- input visuals/hook_page.py: 8ac69b39df75648daa2cfabd33f7521b9092e9b2a9c64c2cbcb573a6707a5ff7
-- input visuals/image_notes.yaml: f77d824795f5cab6f8329e0147866c0ba0a8b00c61637133a39fd803a7bb1e4f
+- input visuals/hook_page.py: b0c0f6cba1ce634d9b448b7ea787f18c222ae926fd89c6848dd71dfe26b4fcff
+- input visuals/image_notes.yaml: 8e73f9c867572a17d2056aa16b56f45ebea10f67d451e7d9efc01d550cfce68c
 - input visuals/imagery.json: ea9990a742e943d49915ecd135e1d62d6b06ff7c0eb39031e6b4a43a84af1358
-- input visuals/jobs.yaml: b763da3f051976a00db1eeb6a85b61b24b0e7f8ecc9dfa2ab8077345422987a3
+- input visuals/jobs.yaml: ef2cdc906568ebbcc225cc869b71a22291ad27d8a604627a2b9ee62c65e4f331
 - input visuals/join_scenes.py: 0e45bfe38969ed98952b15a68576ac3bd009be7e62142de8233c580c8ac9bb7c
-- input visuals/media_manifest.json: 8b65fd56ddf9619d4efa65f4e24316da1fda57f59045d109f6fddd97c7e31a55
+- input visuals/media_manifest.json: 63e4bd15c8e4f040df4b1bf6715803bd31182bfaa7eddbd0dc462d7eb6321519
 - input visuals/nasa.py: 6acae60b335f0813c3d80689ab2d64c7e7391c135f0e321eea0efb7bc1f031cb
-- input visuals/parts/00_hook.yaml: 0047380994fa8c7e0520a6ca31838e62c67971bf18a2566d64403fe11783afe2
+- input visuals/noface.py: a9dbf45683da1e90275d6f0f12a22cfcb99d28c98bfb0f0aa810c602b48f942a
+- input visuals/parts/00_hook.yaml: 6792e055b410fc4b247eb4a72559a1c92260aa41ceea44648e4b39133de43a72
 - input visuals/parts/01_ch1.yaml: 18e8190fdc64fb2ceccd75e9eaf402fec9841857f429d6f8d92367a57ca6f1b9
 - input visuals/parts/02_ch2.yaml: 1ef0a58d8a9fdb4fe3a66c3bedd1355b848cf9e22ee25c16460c3593c5402bb4
 - input visuals/parts/03_ch3.yaml: 52287d4ac23982b0977fb61bb68461d8ab5a8f67729f51f72605e5091d6a2498
@@ -185,17 +186,18 @@
 - input visuals/picks.yaml: f96cd668797080b2401847c63d7714f84d88d7ef1cc3b3f2d2e4ea3c6729828b
 - input visuals/picture_checks_ok.yaml: 5c41330f1751a6a64d38b4eea3059f9e6ea3b5fc48ea71de756d0ba05561504c
 - input visuals/redo.yaml: 5bb2c3118c7096cf54a2a7841098029c03ee1e77391eb6b153b1cc16acc76019
+- input visuals/refs/dario.yaml: 204c76c1fbacd5b41854302f1cef03099095b60a52fc97c4d25f38eea96e4eed
 - input visuals/refs/dario_2026.md: bff0c3ab2fea90bd14a944efd9f5009acb46367a85a5852268de84a8133d8755
 - input visuals/retime.py: d8516be61840e0dcef9b6d9a3a14036a09847ccaf96852d45fe7ebb17c78ea2d
 - input visuals/retouch.py: ad506d86eb4276f6b8066b0c808f5e64a750201421b9aa1a993e65ac99810975
-- input visuals/shots.json: 782f6a17b13ebf86b5bd9a73e51c1ae4e6817b7b9aa3f225d42b846e0465f621
+- input visuals/shots.json: 9a6337524b8dd9ed5098d988672151493c401463a83deea4a778cd4fb743174f
 - input visuals/sources.yaml: f10a356c591b2f3767422ae9a3bef770a176854674c9554efbb915501d9ba2b0
 - input visuals/spec.py: 5c1a00eed57c1ff8269a737c3990461ad18f1b60144314b486313c1188686809
-- input visuals/v5/build_scenes.py: 395a356980528d7a861b98a164f384654c6630a4462736539d35110f07f98fd2
+- input visuals/v5/build_scenes.py: da4d30753c2e132a0a3a7025ab15cd0d207f260ff9e03f2193e1ed29aad1731c
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
-- input visuals/v5/graphics.yaml: b0b82a1adb09d5a6fa6cad1f81c379575f7295aaaf2e8e0d1927fe43a927ae66
-- input visuals/v5/holds.py: 9e6072451b477ad2771c7771823519b39ff547d28d8cd4a265e5290cd7f50c6a
-- input visuals/v5/page2.html: eb86ce180a2d03ad7deeffb898a8f1d74a08c7a771cdbd0994441aedbcc80431
+- input visuals/v5/graphics.yaml: a46e3083ae234206522d9ee7365f6d570411006a736a5822c27e93dc8d12a257
+- input visuals/v5/holds.py: 6bcb7188fe661b6cc1b100cf2daef7f91b3a5caa14c77698748c8e0bdbd94378
+- input visuals/v5/page2.html: ff51babca01c757e90ff020ff7af2ed74ff29cdd3b4931d3e7561a0f74006319
 - input visuals/v5/push_voice.py: ab0e65e7de62be7ce1daf216b0b8d28130b3b2090b96dbf4ba8548d1ea55bc7a
 - input visuals/v5/stops.py: f3ddb96bff6c5c3c38db9408c00998e005b79354ac12ef1e9603de2c3dc2301b
 - input voice/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -228,11 +230,11 @@
 - stamp Script sha: bd53116035d5
 - stamp Claims sha: 2cc8de10591b
 - stamp Spoken sha: 3070d3955f61
-- stamp Screen sha: e90d0c1981a8
+- stamp Screen sha: 7e1b21e094d8
 - stamp Brief sha: 55cd0d375ca7
 
 ```
-54 visible changes in 70.3 s = 46.1 a minute (target 25+; a change counts when 25%+ of the pixels move)
+55 visible changes in 70.3 s = 46.9 a minute (target 25+; a change counts when 25%+ of the pixels move)
 longest stretch without a change: 3.2 s (target <= 4 s)
 PACE: PASS
 loudness -16.1 LUFS (-0.1 from -16)
@@ -248,7 +250,7 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 69.60 s, timings end 
 NOTE NUMBER HOLDS: 11 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: pasted-like (flaw V13: a sentence-by-sentence read; voice whole passages in one generation, pipeline/voice/assemble_joined.py). A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v10-hook.mp4 with the same sha256
+NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v11-hook.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: PASS
