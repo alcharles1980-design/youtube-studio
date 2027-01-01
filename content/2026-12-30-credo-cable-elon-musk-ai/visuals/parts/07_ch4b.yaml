@@ -266,7 +266,7 @@ scenes:
     'on': purchases fell
     t: 'By our matching: Customer D'
     k: key phrase
-    at: BL
+    at: TR
     sh: m i g p c
     set: a half emptied pallet
     s: a half emptied pallet rack in a warehouse, cool light

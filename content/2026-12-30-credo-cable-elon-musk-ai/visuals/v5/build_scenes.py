@@ -189,6 +189,7 @@ for i_, x in enumerate(shots): x['room'] = (shots[i_ + 1]['t'] if i_ + 1 < len(s
 M = [max(need(x), MIN_S.get(f"{x['sc']['scene']}.{x['pi']}", 0)) for x in shots]
 # a quotation's length is counted from its ideal start; one that starts later needs less (the loop below still keeps QUOTE_AFTER after its last word)
 M = [min(m_, GRAPH.get('max_s', {}).get(f"{x['sc']['scene']}.{x['pi']}", m_)) for x, m_ in zip(shots, M)]
+M = [max(m_, MIN) if x['p'] >= HOOK_N else m_ for m_, x in zip(M, shots)]      # R19a: no body picture under 2.5 s (1 Jan 2027; the finished opening is left as it is)
 for i_, x in enumerate(shots):                                        # a label stays up until its own noun has been said
     tx_ = x['pic']['text']
     if full(x['pic']) or tx_['type'] not in ('label', 'name'): continue

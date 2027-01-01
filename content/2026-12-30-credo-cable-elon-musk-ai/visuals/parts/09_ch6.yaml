@@ -171,7 +171,6 @@ scenes:
     sh: c i a p w
     set: a big heap of
     s: a big heap of coins split into two nearly equal piles on a dark table seen from above
-    small: our sum
     rows:
     - c143
   - f: everything Credo had

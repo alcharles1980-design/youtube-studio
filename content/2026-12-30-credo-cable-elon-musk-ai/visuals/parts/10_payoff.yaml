@@ -117,7 +117,7 @@ scenes:
     'on': about half
     t: 'One customer: about half of sales'
     k: figure
-    at: LB
+    at: TR
     sh: c i a p w
     set: coins on a dark
     s: coins on a dark table split into two halves, one half gathered into one pile
@@ -199,7 +199,7 @@ scenes:
     'on': two fifths
     t: Down 41% in one quarter
     k: figure
-    at: LB
+    at: TR
     sh: w i g p c
     set: a tall stack of
     s: a tall stack of boxes beside a much shorter one in a dim warehouse

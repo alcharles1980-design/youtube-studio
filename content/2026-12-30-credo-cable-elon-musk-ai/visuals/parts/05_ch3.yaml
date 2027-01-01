@@ -285,7 +285,7 @@ scenes:
     'on': at least 200
     t: He expected more than it sold
     k: figure
-    at: LB
+    at: TR
     sh: w o g p w
     set: a high jump bar
     s: a high jump bar in an empty stadium with the crossbar lying below its stand, late light
@@ -303,7 +303,7 @@ scenes:
     'on': 184 million
     t: 'A loss that quarter: $15.9M'
     k: figure
-    at: BL
+    at: TR
     sh: m i g p c
     set: a nearly empty storeroom
     s: a nearly empty storeroom with one small stack of boxes and long shadows

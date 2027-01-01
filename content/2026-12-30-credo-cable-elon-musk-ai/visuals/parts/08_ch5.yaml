@@ -27,11 +27,6 @@ scenes:
     s: a short neat loop of purple cable between two ports on one server, close view from above
     rows:
     - c74
-  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025.'
-- p: 33
-  id: c5b
-  headline: His estimates
-  pics:
   - f: In September 2025
     'on': seven metres
     t: 'September 2025: 7 metres the maximum'

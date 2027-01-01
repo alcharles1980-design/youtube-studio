@@ -636,7 +636,7 @@ scenes:
       type: key phrase
       words: Replacing light, Credo says
       arrives_on: replacing light
-      place: bottom left
+      place: top right
       at_about_s: 80.26
       number_style: T
     layout: chart
@@ -2710,7 +2710,7 @@ scenes:
       type: figure
       words: About six years before xAI asked
       arrives_on: six years
-      place: lower band, full width
+      place: top right
       at_about_s: 383.63
       number_style: T
     layout: chart
@@ -2774,7 +2774,7 @@ scenes:
       type: figure
       words: 'Opening price: $10 a share'
       arrives_on: shares started
-      place: bottom left
+      place: top right
       at_about_s: 386.55
       small: the price at listing, 27 January 2022
       number_style: C
@@ -3442,7 +3442,7 @@ scenes:
       type: figure
       words: He expected more than it sold
       arrives_on: at least 200
-      place: lower band, full width
+      place: top right
       at_about_s: 487.36
       number_style: T
     layout: sum
@@ -3471,7 +3471,7 @@ scenes:
       type: figure
       words: 'A loss that quarter: $15.9M'
       arrives_on: 184 million
-      place: bottom left
+      place: top right
       at_about_s: 490.05
       number_style: C
     layout: photo
@@ -3970,7 +3970,7 @@ scenes:
       type: figure
       words: 'Sales: twice a year earlier'
       arrives_on: doubled
-      place: lower band, full width
+      place: top right
       at_about_s: 562.57
       number_style: B
     layout: chart
@@ -4135,7 +4135,7 @@ scenes:
       type: key phrase
       words: The filing names no company
       arrives_on: Customer A
-      place: lower band, full width
+      place: top right
       at_about_s: 593.56
       number_style: T
     layout: chart
@@ -4720,7 +4720,7 @@ scenes:
       type: key phrase
       words: 'By our matching: Customer D'
       arrives_on: purchases fell
-      place: bottom left
+      place: top right
       at_about_s: 681.04
     layout: photo
     rows:
@@ -4996,9 +4996,10 @@ scenes:
 - paragraph: 33
   scene: c5a
   headline: The cable's reach
-  spoken: One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short.
+  spoken: One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short. In September 2025, Brennan thought seven metres would be the maximum, and that
+    at the next speed up it would probably drop to five. By December 2026 he was speaking of seven metres or six for that next speed. Neither is further than today.
   t0: 723.98
-  dur: 7.69
+  dur: 24.61
   pictures:
   - file: visuals/backgrounds/cr_p33_01.jpg
     from_words: One thing that
@@ -5040,15 +5041,6 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025.'
-- paragraph: 33
-  scene: c5b
-  headline: His estimates
-  spoken: In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five. By December 2026 he was speaking of seven metres or six for
-    that next speed. Neither is further than today.
-  t0: 731.67
-  dur: 16.92
-  pictures:
   - file: visuals/backgrounds/cr_p33_03.jpg
     from_words: In September 2025
     words: In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.
@@ -5094,7 +5086,7 @@ scenes:
       words: 'December 2026: 7 or 6 metres'
       arrives_on: seven metres
       place: bottom left
-      at_about_s: 743.5
+      at_about_s: 743.49
       small: at the next speed, his estimate
       number_style: C
     layout: photo
@@ -5987,7 +5979,6 @@ scenes:
       arrives_on: as much as
       place: top right
       at_about_s: 884.27
-      small: our sum
       number_style: C
     layout: photo
     rows:
@@ -6771,7 +6762,7 @@ scenes:
       type: figure
       words: 'One customer: about half of sales'
       arrives_on: about half
-      place: lower band, full width
+      place: top right
       at_about_s: 1000.89
       number_style: G
     layout: chart
@@ -6919,7 +6910,7 @@ scenes:
       type: figure
       words: Down 41% in one quarter
       arrives_on: two fifths
-      place: lower band, full width
+      place: top right
       at_about_s: 1024.44
       number_style: B
     layout: chart

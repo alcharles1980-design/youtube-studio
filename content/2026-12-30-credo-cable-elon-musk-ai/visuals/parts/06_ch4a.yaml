@@ -147,7 +147,7 @@ scenes:
     'on': doubled
     t: 'Sales: twice a year earlier'
     k: figure
-    at: LB
+    at: TR
     sh: w i g p w
     set: two stacks of plain
     s: two stacks of plain boxes in a warehouse, the right one twice as tall as the left
@@ -241,7 +241,7 @@ scenes:
     'on': Customer A
     t: The filing names no company
     k: key phrase
-    at: LB
+    at: TR
     sh: c i a d w
     set: a closed plain brown
     s: a closed plain brown cardboard folder tied with string on a desk, seen from above, warm lamp
