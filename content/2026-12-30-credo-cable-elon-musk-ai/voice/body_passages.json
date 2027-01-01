@@ -1,0 +1,620 @@
+{
+"passages": [
+{
+"passage": 4,
+"idx": [
+7,
+8,
+9
+],
+"say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI."
+},
+{
+"passage": 5,
+"idx": [
+10,
+11,
+12
+],
+"say": "The trick is in the plugs. The wire is thin copper with an ordinary plug at each end, and inside each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and writes it out fresh."
+},
+{
+"passage": 6,
+"idx": [
+13
+],
+"say": "Between racks, the tall frames that hold the machines, Credo says cables like this are now replacing light."
+},
+{
+"passage": 7,
+"idx": [
+14,
+15
+],
+"say": "When xAI came asking, its machines stood in a data centre that wasn't its own, in a row eighteen racks long. That's how Brennan tells it, and he sells the cable, so weigh it that way."
+},
+{
+"passage": 8,
+"idx": [
+16,
+17,
+18
+],
+"say": "There were two older ways to join machines like that. Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power. This row ran on light, known in the trade as optics."
+},
+{
+"passage": 9,
+"idx": [
+19,
+20
+],
+"say": "They were using all optics previously, Brennan says on a page of Credo's website dated December twenty twenty-five. The page doesn't name the customer, but on stage that same month he told the same story, and there it was xAI."
+},
+{
+"passage": 10,
+"idx": [
+21,
+22,
+23
+],
+"say": "Again and again a link would let go for a moment and come straight back, which engineers call a flap. That sounds harmless, but training an AI takes thousands of chips, all working together as one big computer. The first link out of each chip has no spare, so a single drop can send the whole job back to its last saved point."
+},
+{
+"passage": 11,
+"idx": [
+24,
+25,
+26
+],
+"say": "Brennan has put a figure on it. His customer was losing about twenty to thirty percent of their productivity because it was fighting link flaps constantly. At worst, that's thirty hours of every hundred gone."
+},
+{
+"passage": 12,
+"idx": [
+27,
+28
+],
+"say": "Links of light can drop for many reasons. Their lasers are among the most heat-sensitive electronics made, Credo's page says, and parts can be faulty or get damaged during fitting. xAI wasn't the only one fighting them."
+},
+{
+"passage": 13,
+"idx": [
+29,
+30,
+31
+],
+"say": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size. At the back of a data hall he sees buckets of the plug-in parts that send and receive the light. They're full of optics, he says, and nobody can tell him what's wrong with any of them."
+},
+{
+"passage": 14,
+"idx": [
+32,
+33,
+34
+],
+"say": "Back at xAI, the row itself was about to change. It was moving into a data centre of its own. Liquid cooling there would let it pack the machines much tighter, so eighteen racks would become six."
+},
+{
+"passage": 15,
+"idx": [
+35,
+36,
+37
+],
+"say": "That changed how far the links had to run. Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. His copper couldn't reach that far."
+},
+{
+"passage": 16,
+"idx": [
+38,
+39
+],
+"say": "But in xAI's new row of just six racks, seven metres would reach every link. The trouble was that the cable Credo was offering reached only three."
+},
+{
+"passage": 17,
+"idx": [
+40,
+41,
+42
+],
+"say": "So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop. Credo had reached seven metres before, but only at half the speed."
+},
+{
+"passage": 18,
+"idx": [
+43
+],
+"say": "Copper tends to lose reach as the signal speeds up, so this cable had to be fast and long at once."
+},
+{
+"passage": 19,
+"idx": [
+44,
+45
+],
+"say": "On the tenth of October twenty twenty-four, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper. And in September twenty twenty-six he passed on a number that he said came from xAI: ninety-nine point nine percent uptime."
+},
+{
+"passage": 20,
+"idx": [
+46
+],
+"say": "On that figure, the customer that had come to him very frustrated was now losing almost no time."
+},
+{
+"passage": 21,
+"idx": [
+47,
+48
+],
+"say": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them. The only praise that turned up from xAI's side comes from one engineer, in Credo's own launch release."
+},
+{
+"passage": 22,
+"idx": [
+49
+],
+"say": "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the cables offer the stable transport platform we need to build such massive systems."
+},
+{
+"passage": 23,
+"idx": [
+50,
+51
+],
+"say": "The company that engineer was praising had failed the first time it tried to make a cable like this. Job Lam and Lawrence Cheng both left the chip company Marvell in August two thousand eight, and both helped found Credo that year."
+},
+{
+"passage": 24,
+"idx": [
+52,
+53
+],
+"say": "Brennan was still at Marvell then, where he spent eleven years, and he took over at Credo in December twenty thirteen. Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product."
+},
+{
+"passage": 25,
+"idx": [
+54,
+55,
+56
+],
+"say": "So, in about twenty seventeen or twenty eighteen, Brennan and his team made a bet. Credo was a chip company, and now it would answer for the complete cable, and not only the chip inside it. They'd realised that otherwise the product might never exist."
+},
+{
+"passage": 26,
+"idx": [
+57,
+58
+],
+"say": "People laughed at them, and even friendly rivals suggested it might not be the smartest move. Looking back in December twenty twenty-six, Brennan said it had played out just the way they'd thought."
+},
+{
+"passage": 27,
+"idx": [
+59,
+60
+],
+"say": "The first of these cables came in twenty eighteen, so by the time xAI asked, Credo had been working on them for about six years. In between, in January twenty twenty-two, its shares started trading on the Nasdaq stock market."
+},
+{
+"passage": 28,
+"idx": [
+61,
+62,
+63
+],
+"say": "Credo's sales for that whole financial year were a hundred and six million dollars, about a fifth of what it now sells in three months. AI would later help to change those numbers. Yet when Credo listed its shares, Brennan said in December twenty twenty-four, they were hardly talking about it."
+},
+{
+"passage": 29,
+"idx": [
+64,
+65
+],
+"say": "What Brennan did have to talk about, that first year on the stock market, was a big number. In November twenty twenty-two Brennan put it in his own words, for the full financial year: we continue to expect we will achieve at least two hundred million dollars in revenue."
+},
+{
+"passage": 30,
+"idx": [
+66,
+67
+],
+"say": "But a lot was resting on one buyer, because in the three months to January twenty twenty-three a single customer made up fifty-two percent of Credo's sales. Credo didn't say who it was, so we won't guess."
+},
+{
+"passage": 31,
+"idx": [
+68,
+69,
+70
+],
+"say": "Then that buyer pulled back. On the fourteenth of February twenty twenty-three, Credo put out a short filing, an official notice to investors. Its largest customer had cut its forecast for some Credo products, for reasons Credo understands are unrelated to Credo's performance."
+},
+{
+"passage": 32,
+"idx": [
+71
+],
+"say": "That cut, and a weaker economy, made Credo lower its own forecast too."
+},
+{
+"passage": 33,
+"idx": [
+72,
+73
+],
+"say": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed. The orders and the forecast he'd had in his hand had made him more confident, and now they were learning that things can change."
+},
+{
+"passage": 34,
+"idx": [
+74,
+75,
+76
+],
+"say": "Then the numbers came in. Sales had gone from fifty-four million dollars in one quarter to thirty-two million in the next. The year Brennan had expected to bring in at least two hundred million dollars ended at a hundred and eighty-four million."
+},
+{
+"passage": 35,
+"idx": [
+77,
+78
+],
+"say": "On the day he had to report that, in May twenty twenty-three, Brennan was already writing about where computing was heading. Compute is now facing a new horizon \u2013 generative AI, he told investors."
+},
+{
+"passage": 36,
+"idx": [
+79,
+80
+],
+"say": "And after a year in which one buyer had mattered so much, he described a different kind of growth. In August twenty twenty-three, Brennan wrote: We believe our growth will be led by multiple customers."
+},
+{
+"passage": 37,
+"idx": [
+81
+],
+"say": "Even so, the whole year to April twenty twenty-four came in hardly higher than the one before, and Credo lost money."
+},
+{
+"passage": 38,
+"idx": [
+82,
+83,
+84
+],
+"say": "When the growth did come, it came fast. Brennan wrote in December twenty twenty-four that the turning point had arrived. In his words: we are experiencing even greater demand than initially projected."
+},
+{
+"passage": 39,
+"idx": [
+85,
+86,
+87
+],
+"say": "He put that down to AI, and to deeper ties with customers. Credo sold a hundred and ninety-three million dollars' worth in the year to April twenty twenty-four, and one point three billion in the year to May twenty twenty-six. That's nearly seven times as much in two years, and along the way its loss turned into a profit."
+},
+{
+"passage": 40,
+"idx": [
+88,
+89,
+90
+],
+"say": "And it was still going in the latest quarter, to October twenty twenty-six, when Credo's sales doubled on the same quarter a year before. Cables like the one xAI asked for, at every length, brought in over ninety percent of that growth. Credo's filing for the quarter doesn't say how much came from the seven-metre one."
+},
+{
+"passage": 41,
+"idx": [
+91,
+92,
+93
+],
+"say": "One buyer was far bigger than the rest that quarter. On the December twenty twenty-six call, Brennan told investors that a single customer had come to about half of the quarter's sales. He didn't name it there, and the filing says only Customer A."
+},
+{
+"passage": 42,
+"idx": [
+94,
+95,
+96
+],
+"say": "But later on that call he named xAI as the customer that had surged. The next two in the filing's table were about twelve percent each, so no other buyer came close. That's why we take Customer A to be xAI."
+},
+{
+"passage": 43,
+"idx": [
+97
+],
+"say": "If a filing ever puts another name there, we're wrong."
+},
+{
+"passage": 44,
+"idx": [
+98,
+99,
+100
+],
+"say": "So we worked out, from the shares in the filing, how much of the growth came from that one buyer. Credo's sales for the quarter had gone up by about two hundred and seventy-two million dollars in a year. About eighty-five percent of that rise came from this buyer alone."
+},
+{
+"passage": 45,
+"idx": [
+101
+],
+"say": "One other big buyer shrank, and everyone else, taken together, grew."
+},
+{
+"passage": 46,
+"idx": [
+102,
+103,
+104
+],
+"say": "That buyer's jump begins at a low point, though. We followed the buyer back through six quarters of filings. Credo doesn't always give a customer the same letter, so the matching is ours."
+},
+{
+"passage": 47,
+"idx": [
+105,
+106,
+107
+],
+"say": "The quarter the jump starts from was the smallest of the six, at about forty-three million dollars. Sales to that buyer had nearly halved to get there, and later they doubled in a single quarter. What swings up this fast can swing down again."
+},
+{
+"passage": 48,
+"idx": [
+108,
+109,
+110
+],
+"say": "Under Brennan, Credo has leaned on one buyer even harder than this. In the year to May twenty twenty-five, a different customer made up sixty-three percent of its sales, nearly two dollars in every three. It's the big buyer whose purchases fell in the comparison just now."
+},
+{
+"passage": 49,
+"idx": [
+111,
+112,
+113
+],
+"say": "Brennan has an answer for swings like these. On the December twenty twenty-six call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines. His finance chief said to expect three to five customers, each worth more than a tenth of sales, in the coming quarters."
+},
+{
+"passage": 50,
+"idx": [
+114,
+115,
+116
+],
+"say": "But Brennan was talking about customers who speed up, and in February twenty twenty-three one had slowed down. And in general, Credo's customers aren't tied down by much. Credo's annual report from June twenty twenty-six puts it this way: We generally do not obtain long-term commitments with our customers."
+},
+{
+"passage": 51,
+"idx": [
+117,
+118
+],
+"say": "One thing that could slow a buyer is the cable's reach, because copper only wins while the distance stays short. In September twenty twenty-five, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five."
+},
+{
+"passage": 52,
+"idx": [
+119,
+120
+],
+"say": "By December twenty twenty-six he was speaking of seven metres or six for that next speed. Neither is further than today."
+},
+{
+"passage": 53,
+"idx": [
+121,
+122,
+123
+],
+"say": "For some, seven is already too short. Oracle, the company with the buckets, came to Credo wanting its own dropping links cured, Brennan says. But its links were longer than seven metres, and it couldn't redesign."
+},
+{
+"passage": 54,
+"idx": [
+124
+],
+"say": "So the two companies went to work on a steadier link of light instead."
+},
+{
+"passage": 55,
+"idx": [
+125,
+126,
+127
+],
+"say": "Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals. In March twenty twenty-six its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another."
+},
+{
+"passage": 56,
+"idx": [
+128
+],
+"say": "Linking racks is the very job Credo's cable does, up to seven metres."
+},
+{
+"passage": 57,
+"idx": [
+129,
+130,
+131
+],
+"say": "Then came a longer copper cable, from a company Brennan knows well. Marvell, where he'd spent those eleven years, launched its own line on the eighth of December twenty twenty-six. With an optional extra, Marvell claims up to twelve metres at the speed where Credo's cable reaches seven, and up to nine at the next speed up."
+},
+{
+"passage": 58,
+"idx": [
+132
+],
+"say": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't."
+},
+{
+"passage": 59,
+"idx": [
+133,
+134,
+135
+],
+"say": "The next day, Brennan was back on stage at the Barclays conference. Part of his pay rides on Credo's sales and its share price. On that stage he gave his rule."
+},
+{
+"passage": 60,
+"idx": [
+136,
+137
+],
+"say": "If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job."
+},
+{
+"passage": 61,
+"idx": [
+138,
+139
+],
+"say": "Yet the man who gave that rule had already made a second bet, and this one was on light. On the thirteenth of April twenty twenty-six, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light."
+},
+{
+"passage": 62,
+"idx": [
+140,
+141,
+142
+],
+"say": "Credo was building a platform that runs from copper to light, Brennan wrote that day. It was there to solve the two constraints that matter most at scale: reliability and power efficiency. In plain words, he was after links that don't drop, on less power."
+},
+{
+"passage": 63,
+"idx": [
+143
+],
+"say": "Credo already sold some parts for light, and now it would own the maker of the chips too."
+},
+{
+"passage": 64,
+"idx": [
+144,
+145
+],
+"say": "The deal closed on the twenty-eighth of May twenty twenty-six, and it was worth one point three billion dollars. That's about as much as everything Credo had sold in its whole financial year, which had ended that same month."
+},
+{
+"passage": 65,
+"idx": [
+146,
+147,
+148
+],
+"say": "Less than six weeks later, the other side of this story bought into light as well. SpaceX already owned xAI. On the sixth of July twenty twenty-six it took over Mesh Optical, which makes links of light for data centres, for two hundred and forty-nine million dollars in its own shares."
+},
+{
+"passage": 66,
+"idx": [
+149
+],
+"say": "SpaceX's filing doesn't say that Mesh will replace a single cable."
+},
+{
+"passage": 67,
+"idx": [
+150,
+151
+],
+"say": "On the first of September twenty twenty-six, Brennan wrote about Credo: Our portfolio now spans connectivity from millimeters to kilometers. On a call that day, he said Credo was on track for more than six hundred million dollars of sales from light in the year to about May twenty twenty-seven."
+},
+{
+"passage": 68,
+"idx": [
+152,
+153
+],
+"say": "If he's right, light alone would bring in more than the whole company had sold two years earlier. He expects his cables to keep growing too, but light to grow faster."
+},
+{
+"passage": 69,
+"idx": [
+154,
+155
+],
+"say": "On the December twenty twenty-six call, an analyst asked him whether customers might move to light. Brennan said he wasn't concerned, and he pointed to xAI, which had gone the other way because it needed a network it could rely on."
+},
+{
+"passage": 70,
+"idx": [
+156
+],
+"say": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together."
+},
+{
+"passage": 71,
+"idx": [
+157,
+158,
+159
+],
+"say": "So why did Musk's AI company trade light for copper? By Brennan's account, because its links kept dropping, and because its row of machines folded up until copper could reach across it. One engineer praised the cables in public, but xAI itself hasn't told that story anywhere we could find."
+},
+{
+"passage": 72,
+"idx": [
+160,
+161
+],
+"say": "As for how safe Credo is, it's growing fast and it makes a profit, but our reading is that it's about as safe as the next orders from a few very large buyers. One customer made up about half of Credo's sales in the latest quarter, and ten made up about ninety percent in its last full year."
+},
+{
+"passage": 73,
+"idx": [
+162
+],
+"say": "Credo says its customers generally make no long-term commitments, and in some cases can cancel orders at relatively short notice, without penalty."
+},
+{
+"passage": 74,
+"idx": [
+163,
+164
+],
+"say": "When Credo's largest customer cut its forecast in twenty twenty-three, in a weaker economy too, sales fell by about two fifths in a quarter. More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe."
+},
+{
+"passage": 75,
+"idx": [
+165
+],
+"say": "But if that day comes, the man with the copper cable already has a light company."
+},
+{
+"passage": 76,
+"idx": [
+166,
+167,
+168
+],
+"say": "Two things should tell us more. Marvell expects its cables to be on general sale in the first three months of twenty twenty-seven, and that should show how far copper can reach. And Credo's next results, which had no date as of the thirtieth of December twenty twenty-six, will show whether one buyer is still half of its sales."
+},
+{
+"passage": 77,
+"idx": [
+169,
+170,
+171
+],
+"say": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough. The sales figures come from Credo's own filings, the sums are ours, and what Brennan said on calls and on stage we read in transcripts. This video is for education only, not investment advice."
+},
+{
+"passage": 78,
+"idx": [
+172
+],
+"say": "If you ran Credo, what would worry you more, one buyer or one more metre?"
+}
+]
+}
