@@ -34,25 +34,21 @@ scenes:
     seconds: 5.56
     text:
       type: figure
-      words: $17 billion of sales
+      words: $17 billion of Claude sales
       arrives_on: 17 billion
       place: top right
       at_about_s: 1.5
-      number_style: T
+      small: July to September 2026
+      number_style: C
     layout: photo
     rows:
     - c48
     credit: ILLUSTRATION
-    graphic:
-      design: number
-      id: c48
-      label: of sales of Claude, July to September 2026
-      places: 0
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: chart
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/an_p00_13.jpg
     from_words: in subscriptions
@@ -100,7 +96,7 @@ scenes:
     seconds: 2.59
     text:
       type: key phrase
-      words: Running Claude, day to day
+      words: Running the business, day to day
       arrives_on: running the business
       place: bottom left
       at_about_s: 9.21
@@ -122,7 +118,7 @@ scenes:
       arrives_on: cost about
       place: lower band, full width
       at_about_s: 11.5
-      small: Costs as booked, not all cash
+      small: 'Booked costs. $17.5bn: our sum'
     layout: photo
     rows:
     - c48
@@ -137,7 +133,7 @@ scenes:
         places: 0
         'on': cost about
       - id: c351
-        label: Cost of running it
+        label: Cost of running the business
         places: 1
         about: true
         'on': 17.5 billion
@@ -153,12 +149,12 @@ scenes:
     seconds: 2.22
     text:
       type: figure
-      words: 'Day-to-day loss: $567 million'
+      words: 'Loss on running the business: $567 million'
       arrives_on: a loss
       place: bottom left
       at_about_s: 14.64
-      small: Before the re-valuing of notes
-      number_style: C
+      small: July to September 2026
+      number_style: T
     layout: photo
     rows:
     - c66
@@ -185,7 +181,7 @@ scenes:
       type: key phrase
       words: Money goes into Anthropic
       arrives_on: into Anthropic
-      place: top left, under the headline
+      place: bottom left
       at_about_s: 16.68
     layout: photo
     credit: ILLUSTRATION
@@ -315,8 +311,8 @@ scenes:
       arrives_on: 1.1 billion
       place: bottom left
       at_about_s: 32.7
-      small: 'November 2026. $83: the listing price'
-      number_style: T
+      small: November 2026, listing price $83
+      number_style: C
     layout: photo
     rows:
     - c110
@@ -331,7 +327,7 @@ scenes:
   source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
 - paragraph: 2
   scene: h03b
-  headline: What Anthropic raised
+  headline: What the sale raised
   spoken: private sale and the founders' shares, that raised almost 120 billion.
   t0: 34.48
   dur: 4.07
@@ -346,7 +342,7 @@ scenes:
       arrives_on: private sale
       place: lower band, full width
       at_about_s: 34.48
-      number_style: C
+      number_style: T
     layout: photo
     rows:
     - c115
@@ -428,7 +424,7 @@ scenes:
       arrives_on: 3.4 million
       place: lower band, full width
       at_about_s: 41.26
-      number_style: T
+      number_style: C
     layout: photo
     rows:
     - c112
@@ -449,7 +445,7 @@ scenes:
       arrives_on: 280 million
       place: top right
       at_about_s: 43.25
-      number_style: C
+      number_style: T
     layout: photo
     rows:
     - c184
@@ -586,9 +582,9 @@ scenes:
     text:
       type: key phrase
       words: 'Compute: the computers that run AI'
-      arrives_on: order
+      arrives_on: why
       place: bottom left
-      at_about_s: 56.38
+      at_about_s: 55.26
     layout: photo
     rows:
     - c28
@@ -684,7 +680,7 @@ scenes:
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
-      note: 'SUPPOSED CASE. Hedge: protection if a bet goes wrong'
+      note: 'SUPPOSED CASE. Hedge: protection. Compute: the computers for AI'
       design: side
     layout: photo
     rows:
@@ -709,7 +705,7 @@ scenes:
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
-      note: 'SUPPOSED CASE. Hedge: protection if a bet goes wrong'
+      note: 'SUPPOSED CASE. Hedge: protection. Compute: the computers for AI'
       design: side
     layout: photo
     rows:
