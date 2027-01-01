@@ -5247,3 +5247,20 @@ claims:
   retrieved: '2026-12-31'
   saved: research/sources/anthropic-2026-11-19-424b4.txt
   note: 'OUR PLAIN WORDS (PILOT_LESSONS 94). The filing uses "hedge" for guarding against a loss on something owned; it prints no definition. Amodei did not explain the word in the interview (c28): never show the gloss as his.'
+- id: c351
+  fact: 'Q3 2026: total operating expenses, the day-to-day cost of running the business, of 17.523 billion dollars.'
+  says:
+  - running the business day to day cost about 17.5 billion
+  used_in:
+  - script
+  value: 17523000000
+  unit: USD
+  as_of: '2026-09-30'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 165
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Total operating expenses | 1,311 | 1,987 | 4,471 | 4,876 | 6,398 | 10,581 | 17,523
+  retrieved: '2026-12-29'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  stale_after: '2027-01-20'
+  note: 'Equals c58 + c59 + c60 + c61, and c48 minus c66. Costs as booked, not all cash; before interest and the re-valuing of notes. CHECKED 1 Jan 2027, the total is printed in the filing. It includes costs not paid in cash: 1.1bn of pay in shares (footnote 1, same page) and the 2.0bn charity match (c62). Fair to call it the cost of running the business day to day, as the film does for c65 and c66; never say it was all paid in cash.'
