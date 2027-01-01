@@ -15,7 +15,7 @@ scenes:
     from_words: In the three months
     words: In the three months to October 2026,
     seconds: 3.01
-    text: {type: date, words: 'Sales, August to October 2026', arrives_on: three months, place: bottom left, at_about_s: 0.8}
+    text: {number_style: L, type: date, words: 'Sales, August to October 2026', arrives_on: three months, place: bottom left, at_about_s: 0.8}
     layout: photo
     rows: [c45]
     credit: ILLUSTRATION
@@ -32,22 +32,22 @@ scenes:
     from_words: about 275 million
     words: about 275 million dollars of sales to one customer.
     seconds: 4.71
-    text: {type: figure, words: More than all sales a year earlier, arrives_on: one customer, place: top right, at_about_s: 8.5}
+    text: {number_style: B, type: figure, words: More than all sales a year earlier, arrives_on: one customer, place: top right, at_about_s: 8.5}
     layout: bars
     rows: [c45, c38]
     credit: ILLUSTRATION
     graphic:
       design: compare
       bars:
-      - {id: c45, label: 'One buyer, Aug to Oct 2026', places: 0}
+      - {id: c45, label: 'One buyer, Aug to Oct 2026', places: 0, about: true}
       - {id: c38, label: 'All sales, Aug to Oct 2025', places: 0}
     shot: {framing: wide, place: outside, angle: aerial, kind: chart, tone: warm}
   - file: visuals/backgrounds/cr_p00_boxes.jpg
     from_words: That's about half
     words: That's about half its total.
     seconds: 2.07
-    text: {type: figure, words: About half, arrives_on: half, place: top right, at_about_s: 10.4}
-    layout: ring
+    text: {number_style: G, type: figure, words: About half, arrives_on: half, place: top right, at_about_s: 10.4}
+    layout: chart
     rows: [c26]
     credit: ILLUSTRATION
     graphic:
@@ -66,15 +66,15 @@ scenes:
     from_words: Its official report
     words: Its official report gives no name.
     seconds: 2.56
-    text: {type: key phrase, words: The report gives no name, arrives_on: no name, place: bottom left, at_about_s: 13.2}
-    layout: document
+    text: {number_style: T, type: key phrase, words: The report gives no name, arrives_on: no name, place: bottom left, at_about_s: 13.2}
+    layout: card
     rows: [c26]
     credit: ILLUSTRATION
     graphic:
-      note: 'Credo''s report, Aug to Oct 2026'
-      lines:
-      - {text: 'Customer A: 51% of sales', claim: c26, 'on': official report}
-      - {text: 'Name: not given', claim: c26, 'on': no name}
+      title: 'Credo''s report, Aug to Oct 2026'
+      list:
+      - {n: A, text: 'Customer A: 51% of sales', claim: c26, 'on': official report}
+      - {n: '?', text: 'Name: not given', claim: c26, 'on': no name}
     shot: {framing: close, place: inside, angle: aerial, kind: document, tone: warm}
   - file: visuals/backgrounds/cr_p01_hall.jpg
     from_words: We think it's
@@ -97,7 +97,7 @@ scenes:
     from_words: In 2023
     words: In 2023 Credo's chief, Bill Brennan,
     seconds: 3.43
-    text: {type: name, words: 'Bill Brennan, chief executive of Credo', arrives_on: Bill Brennan, place: bottom left, at_about_s: 20.4}
+    text: {number_style: O, type: name, words: 'Bill Brennan, chief executive of Credo', arrives_on: Bill Brennan, place: bottom left, at_about_s: 20.4}
     layout: photo
     rows: [c84]
     credit: ILLUSTRATION
@@ -115,7 +115,7 @@ scenes:
     from_words: forecast, and sales
     words: forecast, and sales fell by about two fifths in a quarter.
     seconds: 3.68
-    text: {type: figure, words: A weak economy also hurt, arrives_on: two fifths, place: bottom left, at_about_s: 25.2}
+    text: {number_style: B, type: figure, words: A weak economy also hurt, arrives_on: two fifths, place: bottom left, at_about_s: 25.2}
     layout: bars
     rows: [c105, c106, c107, c227]
     credit: ILLUSTRATION
@@ -155,8 +155,12 @@ scenes:
     from_words: and how safe
     words: and how safe is Credo?
     seconds: 2.06
-    text: {type: key phrase, words: 'How safe is Credo?', arrives_on: how safe, place: 'lower band, full width', at_about_s: 31.6}
-    layout: photo
+    text: {number_style: O, type: key phrase, words: 'How safe is Credo?', arrives_on: how safe, place: 'lower band, full width', at_about_s: 31.6}
+    layout: card
+    graphic:
+      list:
+      - {n: '1', text: 'Why copper?', 'on': and how}
+      - {n: '2', text: 'How safe is Credo?', 'on': how safe}
     credit: ILLUSTRATION
     shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
   source_line: 'Credo earnings call, 1 December 2026 (a third party''s transcript).'

@@ -1,0 +1,98 @@
+{
+ "cr_p00_cables": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "rack ports close"
+ },
+ "cr_p00_hands": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "hands at a server"
+ },
+ "cr_p00_hall": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "data centre from the air"
+ },
+ "cr_p00_boxes": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "boxes in a shipping bay"
+ },
+ "cr_p01_report": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "closed report on a desk"
+ },
+ "cr_p01_hall": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "long server aisle"
+ },
+ "cr_p02_window": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "man at an office window"
+ },
+ "cr_p02_bay": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "half-empty loading bay"
+ },
+ "cr_p02_desk": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "desk phone at dusk"
+ },
+ "cr_p03_fibre": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "glowing glass fibres"
+ },
+ "cr_p03_copper": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "cut copper cable"
+ },
+ "cr_p03_coil": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one cable on the floor"
+ }
+}

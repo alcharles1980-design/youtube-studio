@@ -1,6 +1,7 @@
 # Picture plan for this video's BODY (every script paragraph after the hook). The hook has its own page: hook_page.py.
 # A starter (13 Dec 2026): replace the example entries; keep one entry per script paragraph after the hook, in order.
 HOOK_PARAGRAPHS = 4   # script paragraphs 0..N-1 are the hook: must equal len(SCENES) in hook_page.py and the voice's hook count
+BUILDER = 'visuals/v5/build_scenes.py'   # the film is built from visuals/SCENES.yaml, not from SPEC below (the body's scenes are still to be written)
 # Each entry: bg (a name from visuals/backgrounds/, no .jpg, or P for the plain paper page), cam (zoom from, zoom to, focus x,
 # focus y), optional chapter=(n, 'TITLE') (n=0 for an unnumbered section), and steps: step i appears with sentence i
 # (overlays persist within the paragraph). Any overlay can carry 'frac': 0-1 to appear that far into its sentence.
