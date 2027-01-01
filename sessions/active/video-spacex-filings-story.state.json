@@ -133,8 +133,8 @@
       "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
       "who": "agent",
       "held": false,
-      "next": "Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-30-anthropic`, then `review.py save opening content/2026-12-30-anthropic`): REAL findings fixed",
-      "command": "python3 scripts/review.py launch opening content/2026-12-30-anthropic"
+      "next": "Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-30-anthropic --box \"<a phrase of the box>\" --question \"<one question>\"` (it writes \"(asked <date>)\" on the b...",
+      "command": "python3 scripts/approve.py ask content/2026-12-30-anthropic --box \"<a phrase of the box>\" --question \"<one question>\""
     }
   ],
   "schedules": [
