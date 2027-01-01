@@ -401,7 +401,7 @@ scenes:
   - f: in Credo's own
     'on': launch release
     t: Published by the seller
-    k: label
+    k: key phrase
     at: BL
     sh: c i a d c
     set: a plain stapled press
@@ -422,7 +422,7 @@ scenes:
   - f: put it this
     'on': this way
     t: In his words
-    k: label
+    k: key phrase
     at: TR
     sh: c i g p w
     set: a glass of water

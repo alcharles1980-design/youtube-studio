@@ -2156,7 +2156,7 @@ scenes:
     words: in Credo's own launch release.
     seconds: 1.92
     text:
-      type: label
+      type: key phrase
       words: Published by the seller
       arrives_on: launch release
       place: bottom left
@@ -2197,7 +2197,7 @@ scenes:
     words: 'put it this way: the cables'
     seconds: 2.31
     text:
-      type: label
+      type: key phrase
       words: In his words
       arrives_on: this way
       place: top right

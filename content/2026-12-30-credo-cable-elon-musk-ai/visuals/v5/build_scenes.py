@@ -205,7 +205,7 @@ def balance():
     for x, t_ in zip(shots, ideal): x['t'] = t_
     cum = [0.0]
     for m_ in M[:-1]: cum.append(cum[-1] + m_)
-    cuts = [0] + [i for i, x in enumerate(shots) if x['pi'] == 0 and x['p'] == HOOK_N and i] + [len(shots)]
+    cuts = [0] + [i for i, x in enumerate(shots) if i and x['p'] == HOOK_N and shots[i - 1]['p'] != HOOK_N] + [len(shots)]      # one cut, the first body picture, however many scenes paragraph HOOK_N has (1 Jan 2027)
     for n_, (a_, b_) in enumerate(zip(cuts, cuts[1:])):
         t_a = 0.0 if a_ == 0 else HOOK_END
         t_b = HOOK_END if b_ < len(shots) else END
