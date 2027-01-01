@@ -3,15 +3,31 @@
 "p": 0,
 "s": 0,
 "sec": "Hook",
-"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
-"text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.",
-"say": "Anthropic sold seventeen billion dollars' worth of its AI, Claude, in the three months to September twenty twenty-six, in subscriptions and usage fees."
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude.",
+"say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude."
 },
 {
 "p": 0,
 "s": 1,
 "sec": "Hook",
-"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code.",
+"say": "You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code."
+},
+{
+"p": 0,
+"s": 2,
+"sec": "Hook",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "People and companies pay for it through subscriptions and usage fees.",
+"say": "People and companies pay for it through subscriptions and usage fees."
+},
+{
+"p": 0,
+"s": 3,
+"sec": "Hook",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
 "text": "But running the business day to day cost about 17.5 billion, so it still made a loss.",
 "say": "But running the business day to day cost about seventeen and a half billion, so it still made a loss."
 },
@@ -140,8 +156,8 @@
 "s": 2,
 "sec": "Chapter 1: What the dollar buys",
 "vis": "The shop's books for 2025, a red line; tag 2025: LOST $8.1 BILLION RUNNING THE BUSINESS, SALES $4.6 BILLION (c69, c45); card AUTHORS' LAWSUIT: SETTLED, $1.5 BILLION, WRONGDOING DISPUTED (c155); small print A JUDGE'S ORDER, 23 JUNE 2025: OVER SEVEN MILLION PIRATED COPIES DOWNLOADED (c302); TRAINING ITSELF WAS FAIR USE (c303); MEANS line: \"MEANS: IT LOST MORE THAN IT SOLD\"; then the podcast studio again, \"WE COULD BE PROFITABLE IN 2026 IF THE REVENUE GROWS FAST ENOUGH.\", DARIO AMODEI, 13 FEBRUARY 2026 (c31). Source: Anthropic 424B4; Dwarkesh Podcast transcript.",
-"text": "In its prospectus, the company says it disputes any wrongdoing.",
-"say": "In its prospectus, the company says it disputes any wrongdoing."
+"text": "The company says it disputes any wrongdoing.",
+"say": "The company says it disputes any wrongdoing."
 },
 {
 "p": 7,
@@ -260,8 +276,8 @@
 "s": 2,
 "sec": "Chapter 1: What the dollar buys",
 "vis": "The computer jar grows to fill the frame and shows two layers: a thin one, SERVING PAYING CUSTOMERS: AT MOST ABOUT 26%, and a thick one, MOSTLY MODELS, RESEARCH AND ITS OWN USE; change of period stamped JANUARY TO SEPTEMBER 2026; the sum worked on screen in three steps, $18.8B COMPUTERS (c71), $4.8B COST OF SERVING CUSTOMERS (c230), = AT MOST ABOUT 1 DOLLAR IN 4 (c255); then AT LEAST ABOUT 65 OF EVERY 100: MODELS, RESEARCH, OWN USE (c275), small print ASSUMES NO COMPUTERS SIT IN GENERAL COSTS: THE FILING LISTS NONE; card FREE USERS: ABOUT 1% IN 2025, 2026 NOT GIVEN (c272); stamp OUR SUM. Source: Anthropic 424B4; letter to the SEC, 10 Jul 2026; our sums.",
-"text": "Most of the rest went on building models, on research and on the company's own use.",
-"say": "Most of the rest went on building models, on research and on the company's own use."
+"text": "Most of the rest went on building models, the engines behind Claude, on research and on the company's own use.",
+"say": "Most of the rest went on building models, the engines behind Claude, on research and on the company's own use."
 },
 {
 "p": 11,
@@ -404,8 +420,8 @@
 "s": 0,
 "sec": "Chapter 2: Under oath",
 "vis": "A very large cheque on the counter, $580 MILLION, 29 APRIL 2022 (c10); name card LED BY SAM BANKMAN-FRIED, FTX (c11); then a courthouse at night, card CONVICTED OF FRAUD; SENTENCED 28 MARCH 2024: 25 YEARS (c199, c198), small print APPEAL FAILED, 12 JUNE 2026 (c200); then card FTX'S BANKRUPT ESTATE SOLD ITS ANTHROPIC SHARES: ABOUT $1.3 BILLION IN ALL, FOR A $500 MILLION STAKE, THE BLOCK, 1 JUNE 2024 (c204, c201); small print THE PROCEEDS WENT TO THE ESTATE. Never say or draw that Anthropic's money was stolen: no document we read traces it. Source: Anthropic, 29 Apr 2022; US Department of Justice; FTX court filing; The Block.",
-"text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX.",
-"say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX."
+"text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of the crypto exchange FTX.",
+"say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of the crypto exchange FTX."
 },
 {
 "p": 16,
@@ -420,8 +436,8 @@
 "s": 2,
 "sec": "Chapter 2: Under oath",
 "vis": "A very large cheque on the counter, $580 MILLION, 29 APRIL 2022 (c10); name card LED BY SAM BANKMAN-FRIED, FTX (c11); then a courthouse at night, card CONVICTED OF FRAUD; SENTENCED 28 MARCH 2024: 25 YEARS (c199, c198), small print APPEAL FAILED, 12 JUNE 2026 (c200); then card FTX'S BANKRUPT ESTATE SOLD ITS ANTHROPIC SHARES: ABOUT $1.3 BILLION IN ALL, FOR A $500 MILLION STAKE, THE BLOCK, 1 JUNE 2024 (c204, c201); small print THE PROCEEDS WENT TO THE ESTATE. Never say or draw that Anthropic's money was stolen: no document we read traces it. Source: Anthropic, 29 Apr 2022; US Department of Justice; FTX court filing; The Block.",
-"text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
-"say": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported."
+"text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, the news site The Block reported.",
+"say": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, the news site The Block reported."
 },
 {
 "p": 17,
@@ -836,8 +852,8 @@
 "s": 2,
 "sec": "Chapter 4: The bet",
 "vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY FOR RENT UNDER ITS 2026 LEASE, NOTHING DRAWN BY 30 SEPTEMBER 2026 (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); then on its own, never added to it, AMD, WITH NO FIXED SUM: OVER $20B EXPECTED (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
-"text": "Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
-"say": "Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+"text": "The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
+"say": "The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
 },
 {
 "p": 28,
@@ -940,8 +956,8 @@
 "s": 1,
 "sec": "Chapter 5: Listing day",
 "vis": "Chapter card 5, LISTING DAY; the side door swings wide on a crowd; tag NOVEMBER 2026; then a quiet boardroom, two chairs, no drawn likeness; name card JAMIE DIMON, HEAD OF JPMORGAN, small print JPMORGAN: ONE OF THE BANKS SELLING THE SHARES (c341); tag JPMORGAN EVENT, 13 NOVEMBER 2026; \"GOES BACK TO THESE COMPUTE BETS\" (c36), then \"THE MORE CASH WE HAVE ON HAND, THE MORE BUFFER WE HAVE\", DARIO AMODEI (c313); small print BUFFER = A CUSHION; the till with a thick cushion of notes under it. Source: JPMorgan event, 13 Nov 2026, recording.",
-"text": "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now.",
-"say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now."
+"text": "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now.",
+"say": "On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of the bank J.P. Morgan, asked Amodei why now."
 },
 {
 "p": 32,
@@ -956,8 +972,8 @@
 "s": 0,
 "sec": "Chapter 5: Listing day",
 "vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B IN A PRIVATE SALE TO SEVEN COMPANIES, GOOGLE, MICROSOFT AND BROADCOM AMONG THEM (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70), small print right under it, NOT TAKEN OFF YET: EQUIPMENT BOUGHT, $0.9B (c318), AND LEASED EQUIPMENT PAID AHEAD, $2.0B (c348); small print TIMING INSIDE IT, ALWAYS BOTH TOGETHER: BILLS AND OTHER COSTS NOT YET PAID +$4.4B (c317), MONEY CUSTOMERS STILL OWED -$7.1B (c342); then, the same size as the $6.6B, the prospectus: IT EXPECTS \"SIGNIFICANT NET CASH USED IN OPERATING AND INVESTING ACTIVITIES FOR THE FORESEEABLE FUTURE\" (c338); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
-"text": "Six days later, its shares began trading on the Nasdaq.",
-"say": "Six days later, its shares began trading on the Nasdaq."
+"text": "Six days later, its shares began trading on the Nasdaq stock exchange.",
+"say": "Six days later, its shares began trading on the Nasdaq stock exchange."
 },
 {
 "p": 33,
@@ -1324,8 +1340,8 @@
 "s": 3,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "First the prospectus line \"TAKING HARMFUL ACTIONS THAT NO USER OR THIRD PARTY DIRECTED\" (c165); then a row of court folders, a status word on each: MUSIC PUBLISHERS, ALLEGED (c157); REDDIT, ALLEGED (c158); HOW IT SELLS SUBSCRIPTIONS, ALLEGED (c159); AUTHORS WHO REFUSED THE $1.5B DEAL, SUING ON THEIR OWN (c156); FOUR STATES AGAINST NINE AI COMPANIES, 16 DECEMBER 2026, ALLEGED (c163), with ANTHROPIC: \"WE DISAGREE WITH THE CLAIMS IN THIS LAWSUIT\" (c221); US CONSUMER REGULATOR ASKED FOR INFORMATION, NO CLAIM MADE (c162). Source: Anthropic 424B4; OPB / NPR, 16 Dec 2026; Bloomberg Government.",
-"text": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states.",
-"say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states."
+"text": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states.",
+"say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states."
 },
 {
 "p": 42,

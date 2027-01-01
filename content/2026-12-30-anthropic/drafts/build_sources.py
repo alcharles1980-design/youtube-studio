@@ -85,7 +85,7 @@ EXTRA = {
     'About half of the 900 billion': {'rows': ['c225', 'c209', 'c85']},
     'Anthropic disputes the claims': {'rows': ['c322', 'c323']},
     'The other is how much those': {'rows': ['c320']},
-    'In its prospectus, the company says': {'rows': ['c155']},
+    'The company says it disputes any wrongdoing': {'rows': ['c155']},
     'Senator Josh Hawley said': {'rows': ['c312']},
     'One critic, Matt Scherer': {'rows': ['c150']},
 }

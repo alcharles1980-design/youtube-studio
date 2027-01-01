@@ -1,0 +1,45 @@
+# Fact diff: content/2026-12-30-anthropic/drafts/script_draft15.md -> content/2026-12-30-anthropic/script.md
+
+0 fact mentions gone, 4 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **name** `Anthropic`: In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude.
+- **name** `Broadcom`: The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.
+- **name** `Claude` x2: In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- removed:   - "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 1
+- removed:   - "Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent." <- c96 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces
+- removed:   - "But running the business day to day cost about 17.5 billion, so it still made a loss." <- c351 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Total 
+- added:   - "But running the business day to day cost about 17.5 billion, so it still made a loss." <- c66 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Operati
+- removed:   - "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported." <- c204 (The Block (Zack Abrams), "FTX offloads remaining Anthropic shares", 1 Ju
+- added:   - "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, the news site The Block reported." <- c204 (The Block (Zack Abrams), "FTX offloads remaining Anthropic
+- removed:   - "In its prospectus, the company says it disputes any wrongdoing." <- c155 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "settlement in the amount of 
+- added:   - "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude." <- c48 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed
+- removed:   - "Most of the rest went on building models, on research and on the company's own use." <- c275 (ours: (c71 - c230 - c274) / c71 * 100, = 64.7)
+- added:   - "Most of the rest went on building models, the engines behind Claude, on research and on the company's own use." <- c275 (ours: (c71 - c230 - c274) / c71 * 100, = 64.7); c352 (Anthropic, PBC, fina
+- removed:   - "On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock beg
+- added:   - "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common 
+- removed:   - "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX." <- c10 (Anthropic, "Anthropic raises Series B to build steerable, interpretable, ro
+- added:   - "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of the crypto exchange FTX." <- c10 (Anthropic, "Anthropic raises Series B to build steerabl
+- added:   - "People and companies pay for it through subscriptions and usage fees." <- c49 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Consumption-based | $ 3
+- added:   - "Six days later, its shares began trading on the Nasdaq stock exchange." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trad
+- removed:   - "Six days later, its shares began trading on the Nasdaq." <- c108 (Anthropic, "Anthropic announces closing of initial public offering", 20 Nov 2026: "Class A common stock began trading on the Nasd
+- added:   - "The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent." <- c96 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 1
+- removed:   - "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states." <- c157 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, file
+- added:   - "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states." <- c157 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 No
+- added:   - "The company says it disputes any wrongdoing." <- c155 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "settlement in the amount of $1.5 billion and th
+- added:   - "You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code." <- c352 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 202
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- SCENES.yaml:c1b.3 "In its prospectus, the company says it disputes any wrongdoing": holds the deleted words "prospectus the company"
+- SCENES.yaml:c2d.1 "Led by Sam Bankman-Fried of FTX": holds the deleted words "fried of ftx"
+- SCENES.yaml:c6e.3 "Subscription sales, music publishers, Reddit: alleged": holds the deleted words "music publishers reddit"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.

@@ -1,0 +1,68 @@
+# script draft 16 (1 Jan 2027). Written and applied by script-anthropic-16 on the showrunner's assignment (new rows c352 to c354; says only on old rows).
+says:
+  c48:
+  - sold 17 billion dollars' worth of its AI software, called Claude
+  - In the three months to September 2026, Anthropic sold 17 billion
+  - Here's how that 17 billion splits up
+  - Suppose Anthropic sells the 17 billion we started with every quarter for a year
+  c50:
+  - or by subscription
+  - through subscriptions
+  c155:
+  - 1.5 billion to settle with authors
+  - The company says it disputes any wrongdoing
+  c275:
+  - Most of the rest went on building models
+  - on research and on the company's own use
+  c11:
+  - from investors led by Sam Bankman-Fried of the crypto exchange FTX
+  c204:
+  - its Anthropic shares were sold for more than double what it had paid, the news site The Block reported
+  c314:
+  - Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now
+new_rows:
+- id: c352
+  fact: 'What Claude is and does, in plain words: Anthropic''s AI; you type a question or a task, and it answers, drafts documents and writes computer code. People and companies pay for it.'
+  says:
+  - AI software, called Claude
+  - You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code
+  - People and companies pay for it through subscriptions and usage fees
+  - the engines behind Claude
+  used_in:
+  - script
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, pages 151, 209, 211 and F-21
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Claude is powered by our proprietary Claude model family ... Claude can write, run, and iterate on code ... Users describe a task in plain language and Claude breaks it into steps and completes them ... It returns finished documents ... Claude returns answers, drafts, analyses ... The Company generates revenue from customers, including enterprises and prosumers, utilizing its intelligence service, which enables customers to submit text, documents, and other materials (“Prompts”), and receive AI-generated results (“Results”) from its proprietary Claude model family
+  retrieved: '2027-01-01'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: 'Added 1 Jan 2027 for draft 16 (Albert, 15:35 ET: say what Claude is). OUR PLAIN WORDS: "AI software" for the filing''s "intelligence service"; "people" for its "prosumers"; "the engines behind Claude" for its "powered by ... model family". The filing says "plain language", so never "plain English": Claude works in other languages too. The quoted pieces describe Claude and its products (Cowork, Tag, code execution), in page order. The two ways of paying are c49 and c50.'
+- id: c353
+  fact: FTX was a cryptocurrency exchange, founded by Sam Bankman-Fried.
+  says:
+  - the crypto exchange FTX
+  used_in:
+  - script
+  as_of: '2024-03-28'
+  source: US Department of Justice, press release "Samuel Bankman-Fried Sentenced to 25 Years for His Orchestration of Multiple Fraudulent Schemes", 28 Mar 2024 (our OCR of a print-out hosted by CCH)
+  url: https://business.cch.com/srd/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes.pdf
+  kind: primary
+  quote: founder of the cryptocurrency exchange FTX
+  retrieved: '2027-01-01'
+  saved: research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt
+  note: 'Plain-word gloss, draft 16. Same print-out as c198 and c199, opened again 1 Jan 2027; one more line of it saved.'
+- id: c354
+  fact: Broadcom is a semiconductor (computer chip) company.
+  says:
+  - The chip company Broadcom
+  used_in:
+  - script
+  as_of: '2026-06-12'
+  source: Space Exploration Technologies Corp., final prospectus (Form 424B4), filed 12 Jun 2026, accession 0001628280-26-042639, page 228
+  url: https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm
+  kind: primary
+  quote: Broadcom Inc., a global semiconductor company
+  retrieved: '2027-01-01'
+  saved: research/sources/spacex-2026-06-12-424b4-anthropic-excerpt.txt
+  note: 'Plain-word gloss, draft 16. The words are from a SpaceX officer''s biography in that prospectus (saved whole in the SpaceX video''s folder).'
