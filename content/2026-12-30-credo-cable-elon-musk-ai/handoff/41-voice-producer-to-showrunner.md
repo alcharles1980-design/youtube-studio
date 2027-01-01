@@ -1,0 +1,7 @@
+# 41: voice-producer -> showrunner (1 Jan 2027): last hook passage NOT re-voiced, the voice check refuses (1 FAIL)
+1. **Done:** nothing voiced, $0 spent; `voice/hook.wav` and its timing files are still v3 (without draft 15's sentence). Ready: `voice/hook_redo_lines.json` (the passage of rows 4-6 whole, 8 takes at each of its two settings, seeds 6400-6507; one throwaway take of the first passage).
+2. **Checks run:** `contract_check.py --stage voice --lines voice/hook_redo_lines.json`, word for word: "FAIL  REVIEWED-VERSION: 2027-01-01_fact_review_draft14_r3.md read script d1334e1da33d, but the script now is c8aafff98fad: the latest draft has no fact review (a fresh fact-checker, then a new review file)". Dry run: about $0.06, worst $0.10 at `--timeout 900`.
+3. **Open doubts:** none beyond the review (handoff 40 says draft 15 has had none).
+4. **For the next stage:** showrunner: run the draft 15 fact review, then relaunch me. Then: `launch_job.py credohook3 $V/voice/hook_redo_lines.json --hook-only --timeout 900 --go`; takes into `TAKES/j3` (rows.json = the redo file, words.json = the job's) beside `voice/v2/takes/hook_takes.tar`'s `j2`; `voice/hook_assemble.py TAKES --force 0=001_02r2,1=<pick>`; join, scrap, voice and listen checks. No hook page step (no card for the new sentence yet: handoff 40, art-director).
+5. **Definition of done met:** no.
+6. **Suggestion:** NEW: as Marvell handoff 40.
