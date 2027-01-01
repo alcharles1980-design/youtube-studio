@@ -1,0 +1,374 @@
+chapter: 'Chapter 5: The eighth metre'
+paragraphs:
+- 33
+- 37
+scenes:
+- p: 33
+  id: c5a
+  headline: The cable's reach
+  pics:
+  - f: One thing that
+    'on': reach
+    t: 'The risk: how far copper reaches'
+    k: key phrase
+    at: BL
+    sh: w i g p w
+    set: a long server hall
+    s: a long server hall where a purple cable run stops at a pillar while more racks continue far beyond it
+    rows:
+    - c74
+  - f: because copper only
+    'on': stays short
+    t: Copper wins only over short distances
+    k: key phrase
+    at: TR
+    sh: c i a p w
+    set: a short neat loop
+    s: a short neat loop of purple cable between two ports on one server, close view from above
+    rows:
+    - c74
+  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025.'
+- p: 33
+  id: c5b
+  headline: His estimates
+  pics:
+  - f: In September 2025
+    'on': seven metres
+    t: 'September 2025: 7 metres the maximum'
+    k: figure
+    at: LB
+    sh: m i a p c
+    set: a yellow tape measure 2
+    s: a yellow tape measure and a coiled purple cable on a grey bench seen from above, no numbers readable
+    g:
+      bars:
+      - label: Maximum, his view
+        value: 7
+        shown: 7 metres
+        colour: cyan
+        claim: c74
+        'on': seven metres
+      - label: Next speed, probably
+        value: 5
+        shown: 5 metres
+        colour: yellow
+        claim: c75
+        'on': drop to five
+    rows:
+    - c74
+    - c75
+  - f: By December 2026
+    'on': seven metres
+    t: 'December 2026: 7 or 6 metres'
+    k: figure
+    at: BL
+    sh: w i g p c
+    set: a bare stool under
+    s: a bare stool under blue light in front of a plain dark curtain
+    small: at the next speed, his estimate
+    rows:
+    - c241
+  - f: or six for
+    'on': or six
+    t: 'Seven or six: the next speed'
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: a short coil of
+    s: a short coil of thin purple cable beside a steel ruler on a pale wooden workbench
+    rows:
+    - c149
+    - c151
+  - f: Neither is further
+    'on': further than today
+    t: Neither reaches further than today
+    k: key phrase
+    at: TR
+    sh: m o g p w
+    set: a wooden jetty that
+    s: a wooden jetty that ends over calm water, the far shore out of reach, evening light
+    rows:
+    - c241
+  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; Credo release, 25 Feb 2026; Credo prospectus, 27 Jan 2022.'
+- p: 34
+  id: c5c
+  headline: Too short for some
+  pics:
+  - f: For some, seven
+    'on': too short
+    t: For some, 7 metres is too short
+    k: key phrase
+    at: BL
+    sh: w i a p c
+    set: a vast wide data
+    s: a vast wide data hall seen from above with very long distances between groups of racks
+    rows:
+    - c216
+  - f: Oracle, the company
+    'on': Oracle
+    t: Oracle wanted its drops cured, he says
+    k: name
+    at: TR
+    sh: m i a p w
+    set: plain unmarked orange buckets
+    s: plain unmarked orange buckets of small metal modules beside a row of server racks, seen from above at a slant
+    rows:
+    - c216
+  - f: wanting its own
+    'on': dropping links
+    t: Its own dropping links
+    k: label
+    at: BL
+    sh: c i g p c
+    set: a loose yellow fibre
+    s: a loose yellow fibre connector hanging from a server port with a dim amber light
+    rows:
+    - c216
+  - f: But its links
+    'on': longer than seven
+    t: Links over 7 metres, no redesign
+    k: figure
+    at: BL
+    sh: m i g p c
+    set: two server racks standing
+    s: two server racks standing far apart across a wide empty floor, one cable stretched between them high overhead
+    rows:
+    - c216
+  - f: So the two companies
+    'on': link of light
+    t: 'So: a steadier link of light'
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: extreme close view of 9
+    s: extreme close view of two clean glass fibre tips glowing with steady blue light
+    rows:
+    - c148
+  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026.'
+- p: 35
+  id: c5d
+  headline: Not everyone agrees
+  pics:
+  - f: Not everyone insists
+    'on': insists on copper
+    t: Not everyone insists on copper
+    k: key phrase
+    at: BL
+    sh: w i g p c
+    set: a server hall where
+    s: a server hall where thin bright beams of blue fibre light cross between two distant rows of racks
+    rows:
+    - c117
+  - f: Broadcom is on
+    'on': own list
+    t: 'Broadcom: on Credo''s list of rivals'
+    k: name
+    at: TR
+    sh: m o g p c
+    set: a plain tall glass
+    s: a plain tall glass headquarters building under a cloudy sky, no signs or lettering
+    rows:
+    - c130
+  src: 'Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.'
+- p: 35
+  id: c5e
+  headline: 'Broadcom: light is fine'
+  pics:
+  - f: In March 2026
+    'on': Hock Tan
+    t: Hock Tan, Broadcom's chief, March 2026
+    k: name
+    at: BL
+    sh: w i g p w
+    set: an empty investor meeting
+    s: an empty investor meeting room with a long table and a black speakerphone, warm light
+    rows:
+    - c117
+  - f: said Broadcom was
+    'on': fine with light
+    t: 'Rack to rack: fine with light'
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: two racks a few
+    s: two racks a few steps apart with glowing yellow glass fibres running between them overhead, cool light
+    rows:
+    - c117
+  - f: Linking racks is
+    'on': very job
+    t: The very job Credo's cable does
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: two racks a few 2
+    s: two racks a few steps apart joined by neat purple copper cables overhead, warm light
+    small: up to 7 metres
+    rows:
+    - c62
+  src: 'Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo website, 28 Apr 2026.'
+- p: 36
+  id: c5f
+  headline: A longer copper cable
+  pics:
+  - f: Then came a
+    'on': longer copper
+    t: 'Then: a longer copper cable'
+    k: key phrase
+    at: BL
+    sh: c i a p c
+    set: a plain grey cable
+    s: a plain grey cable, about as thick as a finger, unrolling in a long line past the end of a shorter purple cable on a dark floor, seen from above
+    rows:
+    - c126
+  - f: Marvell, where he'd
+    'on': Marvell
+    t: 'Marvell: Brennan''s 11 years'
+    k: name
+    at: TR
+    sh: w o a p w
+    set: aerial view of a 4
+    s: aerial view of a plain modern chip company campus with solar panels on the roofs, bright light
+    rows:
+    - c84
+  - f: launched its own
+    'on': 8 December 2026
+    t: 'Marvell launch: 8 December 2026'
+    k: date
+    at: BL
+    sh: m i g d w
+    set: a trade show booth
+    s: a trade show booth with plain white stands and coiled grey cables on display under spotlights, no signs
+    g:
+      note: Marvell release, 8 December 2026
+      lines:
+      - text: Marvell active electrical cable (AEC) product line
+        claim: c126
+        'on': 8 December 2026
+    rows:
+    - c126
+  src: 'Facts: Marvell release, 8 Dec 2026; Credo proxy statement, 25 Aug 2026.'
+- p: 36
+  id: c5g
+  headline: Up to 12 metres
+  pics:
+  - f: With an optional
+    'on': 12 metres
+    t: Marvell claims up to 12 metres
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: a very long hall
+    s: a very long hall with one grey cable running along the floor far past a shorter purple cable
+    g:
+      bars:
+      - label: Credo
+        value: 7
+        shown: 7 metres
+        colour: cyan
+        claim: c01
+        'on': reaches seven
+      - label: Marvell claim
+        value: 12
+        shown: 12 metres
+        colour: yellow
+        claim: c127
+        'on': 12 metres
+    rows:
+    - c127
+    - c01
+  - f: So far it's
+    'on': samples
+    t: 'So far: samples only'
+    k: label
+    at: BL
+    sh: c i a p w
+    set: a small plain open
+    s: a small plain open cardboard sample box holding one short coiled grey cable, on a desk seen from above
+    rows:
+    - c128
+  - f: but if those
+    'on': rows that Credo's
+    t: If they hold, it reaches further
+    k: key phrase
+    at: TR
+    sh: w i a p c
+    set: a wide hall seen
+    s: a wide hall seen from above with racks far apart, one grey cable reaching the farthest rack
+    rows:
+    - c127
+  src: 'Facts: Marvell release, 8 Dec 2026; Credo release, 10 Oct 2024.'
+- p: 37
+  id: c5h
+  headline: Back on stage
+  pics:
+  - f: The next day
+    'on': back on stage
+    t: 9 December 2026, Barclays conference
+    k: date
+    at: BL
+    sh: w i g p w
+    set: a hotel conference stage
+    s: a hotel conference stage with two armchairs and a small table, warm light, rows of empty chairs in front, no banners
+    rows:
+    - c119
+  - f: Part of his
+    'on': pay rides
+    t: His pay rides on sales and shares
+    k: key phrase
+    at: TR
+    sh: c i a d w
+    set: a stapled plain document
+    s: a stapled plain document with faint unreadable lines beside a small pile of coins on a dark desk, seen from above, warm light
+    rows:
+    - c156
+  src: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo proxy statement, 25 Aug 2026.'
+- p: 37
+  id: c5i
+  headline: His rule
+  pics:
+  - f: On that stage
+    'on': his rule
+    t: His rule
+    k: label
+    at: BL
+    sh: m i g p c
+    set: a single microphone on
+    s: a single microphone on a stand in a narrow pool of cool light on a dark stage
+    rows:
+    - c119
+  - f: If you can
+    'on': use copper
+    t: '"If you can use copper, you will use copper"'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: one neatly coiled thin
+    s: one neatly coiled thin flexible purple cable about as thick as a finger lying in warm light on a wooden stage floor on the left, the right side dark and clear
+    q:
+      who: Bill Brennan
+      when: 9 December 2026
+      where: Barclays conference
+    rows:
+    - c119
+  - f: Never in history
+    'on': Never in history
+    t: Light never beat copper there, he claims
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: old telephone poles with
+    s: old telephone poles with bundles of wires running across open country at sunset
+    small: his claim
+    rows:
+    - c120
+  - f: has light replaced
+    'on': light replaced
+    t: Copper where copper can do it
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: the gleaming cut end
+    s: the gleaming cut end of a bare copper wire bundle on a dark workbench, warm light
+    rows:
+    - c140
+  src: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo call, 1 Sep 2026 (third-party transcript).'

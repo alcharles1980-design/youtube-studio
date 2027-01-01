@@ -1,0 +1,12 @@
+# What join_scenes.py needs (the film is built by this video's own v5/build_scenes.py, which does not read this file).
+picture_prefix: cr
+hook_title: "Where the money goes"
+words_per_second: 2.6
+end:
+  tail_s: 8
+  line: Most pictures in this video are illustrations made with AI.
+colours:
+  text: {figure: yellow, sum: yellow, date: orange, name: lime, label: cyan, key phrase: cyan}
+  takeaway: {number: yellow, other: cyan}
+  series: [cyan, yellow, lime, orange]
+  payers: [cyan, violet, lime, orange, yellow, pink]

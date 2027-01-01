@@ -1,0 +1,441 @@
+chapter: 'Chapter 3: Fifty-two percent'
+paragraphs:
+- 18
+- 24
+scenes:
+- p: 18
+  id: c3a
+  headline: A big number
+  pics:
+  - f: What Brennan did
+    'on': that first year
+    t: First year on the stock market
+    k: label
+    at: BL
+    sh: w i g p w
+    set: a bright tall warehouse
+    s: a bright tall warehouse aisle stacked with plain unmarked cardboard boxes, warm light
+    rows:
+    - c96
+  - f: was a big number
+    'on': big number
+    t: He had a big number
+    k: key phrase
+    at: TR
+    sh: m i a p w
+    set: a forklift carrying a
+    s: a forklift carrying a tall stack of plain cardboard boxes seen from a gantry above
+    rows:
+    - c208
+  - f: for the full
+    'on': full financial year
+    t: For the full year to April 2023
+    k: date
+    at: TL
+    sh: m i g p c
+    set: high stacks of plain
+    s: high stacks of plain boxes seen through a rain-streaked warehouse window at dusk
+    rows:
+    - c208
+  - f: '"we continue to'
+    'on': we continue
+    t: '"We continue to expect we will achieve at least $200 million in revenue"'
+    k: quote
+    at: R
+    sh: w i g p c
+    set: a long loading dock
+    s: a long loading dock with stacked plain boxes on the left half under cool morning light, the right side open and dark
+    q:
+      who: Bill Brennan
+      when: 30 November 2022, year to April 2023
+      where: Credo's results release
+    rows:
+    - c208
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 8-K, 30 Nov 2022.'
+- p: 18
+  id: c3b
+  headline: 'One buyer: 52%'
+  pics:
+  - f: But a lot
+    'on': one buyer
+    t: A lot rested on one buyer
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: one huge wooden crate
+    s: one huge wooden crate balanced on a single narrow steel post in an empty warehouse, dramatic light
+    rows:
+    - c104
+  - f: because in the
+    'on': 52 percent
+    t: 'One customer: 52% of sales'
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: a warehouse floor with
+    s: a warehouse floor with half of it filled by one big block of plain boxes and half empty
+    g:
+      rings:
+      - share: 0.52
+        shown: 52%
+        label: of sales, three months to 28 January 2023
+        claim: c104
+        'on': 52 percent
+        colour: yellow
+    rows:
+    - c104
+  - f: Credo didn't say
+    'on': who it was
+    t: Credo didn't say who
+    k: key phrase
+    at: TR
+    sh: m o g p c
+    set: an unmarked plain white
+    s: an unmarked plain white lorry waiting at a closed warehouse gate in grey fog
+    small: so we won't guess
+    rows:
+    - c104
+  src: 'Facts: Credo Form 10-Q, 2 Mar 2023.'
+- p: 19
+  id: c3c
+  headline: The buyer pulls back
+  pics:
+  - f: Then that buyer
+    'on': pulled back
+    t: Then that buyer pulled back
+    k: key phrase
+    at: BL
+    sh: m o g p w
+    set: the back of an
+    s: the back of an empty lorry trailer pulling away from a loading dock at dusk, warm dock light
+    rows:
+    - c101
+  - f: On 14 February
+    'on': 14 February 2023
+    t: '14 February 2023: a short filing'
+    k: date
+    at: TR
+    sh: c i a d w
+    set: a single plain stapled
+    s: a single plain stapled sheet of white paper with faint unreadable grey lines on a dark desk seen from above, warm lamp
+    rows:
+    - c101
+  - f: a short filing
+    'on': short filing
+    t: An official notice to investors
+    k: label
+    at: BL
+    sh: m i g p c
+    set: a pale blue plain
+    s: a pale blue plain envelope on a dark mail tray in a quiet office corridor, cool light
+    rows:
+    - c101
+  - f: Its largest customer
+    'on': cut its forecast
+    t: The largest customer cut its forecast
+    k: key phrase
+    at: LB
+    sh: m i a d c
+    set: a single white paper
+    s: a single white paper sheet on a blue desk under cool light, seen from above
+    g:
+      note: Credo Form 8-K, 14 February 2023
+      lines:
+      - text: largest customer has reduced its demand forecast for certain Credo products
+        claim: c101
+        'on': cut its forecast
+      - text: for reasons Credo understands are unrelated to Credo's performance
+        claim: c101
+        'on': unrelated
+    rows:
+    - c101
+  - f: '"for reasons'
+    'on': reasons Credo
+    t: Reasons unrelated to Credo, it said
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: a plain grey corded
+    s: a plain grey corded telephone handset off its hook on a dim table
+    rows:
+    - c101
+  src: 'Facts: Credo Form 8-K, 14 Feb 2023.'
+- p: 19
+  id: c3d
+  headline: And the economy
+  pics:
+  - f: That cut, and
+    'on': weaker economy
+    t: The cut, and a weaker economy
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: a quiet industrial street
+    s: a quiet industrial street with closed roller doors under a heavy grey winter sky
+    rows:
+    - c227
+  - f: made Credo lower
+    'on': lower its own
+    t: Credo lowered its own forecast
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: a warehouse workers empty
+    s: a warehouse worker's empty hand trolley beside a half empty pallet of plain boxes, cold light
+    rows:
+    - c102
+    - c227
+  src: 'Facts: Credo Form 8-K, 14 Feb 2023.'
+- p: 20
+  id: c3e
+  headline: '"Things can change"'
+  pics:
+  - f: About two weeks
+    'on': two weeks later
+    t: '1 March 2023: the call'
+    k: date
+    at: BL
+    sh: c i g p w
+    set: a black round speakerphone
+    s: a black round speakerphone on a dark wooden table, one warm lamp, nobody there
+    rows:
+    - c109
+  - f: he told them
+    'on': disappointed
+    t: He told analysts he was disappointed
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: an empty chair at
+    s: an empty chair at the head of a long meeting table, rain running down the window behind, cool light
+    rows:
+    - c111
+  - f: The orders and
+    'on': more confident
+    t: Things can change
+    k: key phrase
+    at: BL
+    sh: w o g p w
+    set: a road forking in
+    s: a road forking in open country under a changing sky, half sun and half dark cloud
+    rows:
+    - c110
+  - f: and now they
+    'on': things can change
+    t: Learning that things can change
+    k: key phrase
+    at: TR
+    sh: c o g p c
+    set: a metal weather vane
+    s: a metal weather vane swinging against a dark stormy sky
+    rows:
+    - c110
+  src: 'Facts: Credo call, 1 Mar 2023 (third-party transcript).'
+- p: 21
+  id: c3f
+  headline: The numbers
+  pics:
+  - f: Then the numbers
+    'on': numbers came in
+    t: The numbers came in
+    k: label
+    at: BL
+    sh: c i a p w
+    set: an open plain accounts
+    s: an open plain accounts ledger with faint ruled lines, a pen and a desk calculator with a blank screen, seen from above
+    rows:
+    - c105
+  - f: Sales had gone
+    'on': 54 million
+    t: 'Quarter to quarter: a big drop'
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: a warehouse with a
+    s: a warehouse with a tall stack of boxes on the left and a clearly shorter stack on the right
+    g:
+      bars:
+      - label: To Jan 2023
+        value: 54.27
+        shown: $54.3M
+        colour: cyan
+        claim: c105
+        'on': 54 million
+      - label: To April 2023
+        value: 32.088
+        shown: $32.1M
+        colour: yellow
+        claim: c106
+        'on': 32 million
+    rows:
+    - c105
+    - c106
+    - c107
+  - f: to 32 million
+    'on': 32 million
+    t: 'One quarter later: down'
+    k: key phrase
+    at: TR
+    sh: m i a p c
+    set: two stacks of plain
+    s: two stacks of plain boxes side by side on a warehouse floor seen from above, one clearly shorter
+    rows:
+    - c75
+  - f: The year Brennan
+    'on': at least 200
+    t: He expected more than it sold
+    k: figure
+    at: LB
+    sh: w o g p w
+    set: a high jump bar
+    s: a high jump bar in an empty stadium with the crossbar lying below its stand, late light
+    g:
+      terms:
+      - big: $184.2M
+        small: sales, year to April 2023; expected at least $200M
+        claim: c213
+        'on': 184 million
+        colour: yellow
+    rows:
+    - c208
+    - c213
+  - f: ended at 184
+    'on': 184 million
+    t: 'A loss that quarter: $15.9M'
+    k: figure
+    at: BL
+    sh: m i g p c
+    set: a nearly empty storeroom
+    s: a nearly empty storeroom with one small stack of boxes and long shadows
+    rows:
+    - c108
+  src: 'Facts: Credo Form 8-K, 31 May 2023; Goldman Sachs conference transcript, 10 Sep 2025; Credo Form 8-K, 30 Nov 2022; SEC EDGAR company facts (XBRL) for Credo; our sum.'
+- p: 22
+  id: c3g
+  headline: Already looking ahead
+  pics:
+  - f: On the day
+    'on': May 2023
+    t: 31 May 2023, the same day
+    k: date
+    at: BL
+    sh: w o g p w
+    set: a sunrise over a
+    s: a sunrise over a dark industrial park with one building window lit
+    rows:
+    - c113
+  - f: Brennan was already
+    'on': computing was heading
+    t: Where was computing heading?
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: a dark data hall 2
+    s: a dark data hall, one far row of server lights coming on, deep perspective
+    rows:
+    - c207
+  - f: '"Compute is now'
+    'on': Compute is now
+    t: '"Compute is now facing a new horizon – generative AI"'
+    k: quote
+    at: R
+    sh: w o g p w
+    set: a wide calm sea
+    s: a wide calm sea horizon at dawn with a glowing sky, open water on both sides
+    q:
+      who: Bill Brennan
+      when: 31 May 2023
+      where: Credo's results release
+    rows:
+    - c113
+  - f: he told investors
+    'on': told investors
+    t: Told to investors, 31 May 2023
+    k: date
+    at: TR
+    sh: w i g p c
+    set: rows of empty chairs
+    s: rows of empty chairs facing a plain dark screen in a dim hall
+    rows:
+    - c113
+  src: 'Facts: Credo Form 8-K, 31 May 2023.'
+- p: 23
+  id: c3h
+  headline: Many customers, not one
+  pics:
+  - f: And after a
+    'on': one buyer had
+    t: After a year leaning on one buyer
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: one single large door
+    s: one single large door closed at the end of a dim corridor, cool light
+    rows:
+    - c104
+  - f: he described a
+    'on': different kind
+    t: A different kind of growth
+    k: key phrase
+    at: TR
+    sh: w i g p w
+    set: a bright corridor with
+    s: a bright corridor with many small doors standing open, warm light spilling from each
+    rows:
+    - c209
+  - f: '"We believe our'
+    'on': We believe
+    t: '"We believe our growth will be led by multiple customers"'
+    k: quote
+    at: R
+    sh: w o a p w
+    set: aerial view of many
+    s: aerial view of many different lorries leaving one depot along several roads, golden light
+    q:
+      who: Bill Brennan
+      when: 24 August 2023
+      where: Credo's results release
+    rows:
+    - c209
+  src: 'Facts: Credo Form 10-Q, 2 Mar 2023; Credo Form 8-K, 24 Aug 2023.'
+- p: 24
+  id: c3i
+  headline: A flat, losing year
+  pics:
+  - f: Even so
+    'on': whole year
+    t: 'Year to April 2024: hardly higher'
+    k: key phrase
+    at: LB
+    sh: w o g p c
+    set: a long completely flat
+    s: a long completely flat road across a grey plain under low cloud
+    g:
+      bars:
+      - label: Year to April 2023
+        value: 184.194
+        shown: $184.2M
+        colour: cyan
+        claim: c213
+        'on': whole year
+      - label: Year to April 2024
+        value: 192.97
+        shown: $193.0M
+        colour: yellow
+        claim: c112
+        'on': hardly higher
+    rows:
+    - c112
+    - c213
+  - f: and Credo lost
+    'on': lost money
+    t: 'And a loss: $28.4M'
+    k: figure
+    at: BL
+    sh: c i g p w
+    set: a few coins left
+    s: a few coins left at the bottom of an empty glass jar on a dark table, warm side light
+    small: year to April 2024
+    rows:
+    - c249
+  src: 'Facts: Credo Form 10-K, 15 Jun 2026; SEC EDGAR company facts (XBRL) for Credo.'

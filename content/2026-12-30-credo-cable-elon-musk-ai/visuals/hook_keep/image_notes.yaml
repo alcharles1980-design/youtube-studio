@@ -1,0 +1,84 @@
+images:
+  cr_p00_hall:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: data centre from the air
+    note: one very large data centre building with completely plain blank grey walls, no windows, no signs and no plates, seen from high above at golden sunset, long rows of white cooling fans on its flat roof, flat green and brown land around it, orange sky.
+  cr_p01_hall:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: long server aisle
+    note: a long aisle inside a huge new data hall, tall black server racks on both sides with many small blue and green lights, thick orange and purple cable bundles running overhead, deep perspective, polished floor.
+  cr_p02_bay:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: half-empty loading bay
+    note: a wide half-empty warehouse loading bay, only a few plain blank cardboard boxes on one pallet, large bare concrete floor, one open roller door with cold grey morning light outside.
+  cr_p02_desk:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: desk phone at dusk
+    note: a black corded desk telephone on an empty office desk at dusk, an empty chair pushed back, window blinds with low orange sun stripes, nobody in the room.
+  cr_p03_fibre:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: glowing glass fibres
+    note: extreme close view of many hair-thin glass optical fibres whose tips glow with bright blue and white light, against a black background.
+  cr_p00_plug:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: a hand plugging a cable into a switch
+    note: very close view of a technician's hand pushing a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack into one of a row of narrow rectangular slots on the front of a flat server network switch in a data centre rack, several more of the same thin purple cables already plugged in beside it, small green lights, no labels, no lettering.
+    people: true
+  cr_p00_link:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: two server racks joined by one cable
+    note: 'two flat silver network switches in two dark server racks, one on the left and one on the right, every port empty except one port on each switch, a single thin purple cable hangs in one smooth U-shaped loop from the left switch to the right switch, one slim rectangular silver metal plug at each end of the cable pushed into its port, only this one cable in the whole picture, sharp close front view, cool light, no labels, no lettering.'
+    hard: true
+    hard_why: one plug and one cable must be built right
+  cr_p00_ports:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: a switch full of purple cables
+    note: front view of a server rack switch with two rows of narrow metal slots, the left half of the slots filled with slim silver metal plugs on thin purple cables hanging down neatly, the right half of the slots empty and dark, cool blue light, no labels, no lettering.
+  cr_p01_filing:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: stapled paper filing on a desk
+    note: a stapled stack of plain white printed paper lying on a wooden desk seen from above, the pages showing only faint soft grey unreadable lines, one line near the middle left completely blank, a black pen beside it, warm desk lamp, no readable words, no logos.
+  cr_p02_boxed:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: cables left boxed in a warehouse
+    note: 'close view into one open plain brown cardboard box on a warehouse floor, inside it lies one neat round coil of a single thin purple cable, the free end of the cable rests across the front of the coil and finishes in one slim rectangular silver metal plug, sharp focus on the plug, one cable and one plug only, stacks of closed plain boxes softly behind, warm light, no labels, no lettering.'
+    hard: true
+    hard_why: one plug and one cable must be built right
+  cr_p03_plugin:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: one plug at a server port
+    note: extreme close view of the silver metal plug of a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack sliding into a narrow rectangular slot on a black server, warm orange side light, shallow background of rack metal, no labels.
+  cr_p03_pair:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: glowing fibre beside copper cable
+    note: 'two thin cables lying side by side across a dark glossy desk in the lower half of the frame seen from above: one a thin translucent glass fibre cable glowing bright electric blue along its length, the other a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack, unlit, dim dark background above, no labels.'
+  cr_p03_glow:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: light cables entering a rack
+    note: several thin bright glowing amber and white optical fibre cables, each ending in a small metal plug seated in a row of ports on a black server rack, seen close from a low angle, the cables and rack filling the lower half of the frame, the upper half plain deep darkness, no labels.

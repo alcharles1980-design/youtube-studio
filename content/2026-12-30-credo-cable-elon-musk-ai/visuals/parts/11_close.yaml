@@ -1,0 +1,75 @@
+chapter: Close
+paragraphs:
+- 47
+- 47
+scenes:
+- p: 47
+  id: cl1
+  headline: Seven metres, six racks
+  pics:
+  - f: What xAI asked
+    'on': copper cable, seven
+    t: 7 metres of copper, he says
+    k: figure
+    at: BL
+    sh: m i a p w
+    set: one long thin flexible
+    s: one long thin flexible purple cable about as thick as a finger with small flat silver metal plugs laid across a polished floor, seen from above, leading the eye to its far end
+    rows:
+    - c18
+  - f: and for a row
+    'on': six racks
+    t: Enough for six racks
+    k: figure
+    at: TR
+    sh: w i g i w
+    set: six server racks in 2
+    s: six server racks in a row joined by a purple cable along the top, warm calm light
+    rows:
+    - c15
+  src: 'Facts: BofA conference transcript, 4 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2026.'
+- p: 47
+  id: cl2
+  headline: Where this comes from
+  pics:
+  - f: The sales figures
+    'on': own filings
+    t: 'Sales: Credo''s filings. Sums: ours'
+    k: label
+    at: BL
+    sh: m i a d w
+    set: a neat stack of
+    s: a neat stack of stapled plain white filings with faint unreadable lines on a wooden desk seen from above, warm light
+    rows:
+    - c26
+  - f: and what Brennan
+    'on': transcripts
+    t: 'Calls and stage: read in transcripts'
+    k: label
+    at: TR
+    sh: c i a d c
+    set: several plain printed pages
+    s: several plain printed pages with faint grey lines and a pair of reading glasses, cool light, seen from above
+    rows:
+    - c06
+  - f: This video is
+    'on': education only
+    t: Education only, not investment advice
+    k: label
+    at: LB
+    sh: w o g p c
+    set: a quiet harbour at
+    s: a quiet harbour at blue hour with calm water and distant lights
+    rows: []
+  - f: If you ran
+    'on': worry you more
+    t: One buyer, or one more metre?
+    k: key phrase
+    at: LB
+    sh: w o g p w
+    set: a lone wooden signpost
+    s: a lone wooden signpost with two blank arms at a fork in a road at golden sunset, no writing
+    rows:
+    - c26
+    - c127
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript); Marvell release, 8 Dec 2026.'

@@ -1,0 +1,373 @@
+chapter: 'Chapter 2: Laughed at'
+paragraphs:
+- 15
+- 17
+scenes:
+- p: 15
+  id: c2a
+  headline: It failed first
+  pics:
+  - f: The company that
+    'on': failed
+    t: Credo's first try failed
+    k: key phrase
+    at: BL
+    sh: c i a p w
+    set: a cutopen thick cable
+    s: a cut-open thick cable on a workbench seen from above, a small green circuit board lying loose apart from it, warm lamp
+    rows:
+    - c90
+  - f: a cable like
+    'on': a cable like
+    t: A cable like this one
+    k: label
+    at: TR
+    sh: m i g p w
+    set: one thick prototype cable
+    s: one thick prototype cable with an oversized rough metal connector lying on an old wooden workbench
+    rows:
+    - c90
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
+- p: 15
+  id: c2b
+  headline: Founded 2008
+  pics:
+  - f: Job Lam and
+    'on': Job Lam
+    t: Job Lam and Lawrence Cheng
+    k: name
+    at: TR
+    sh: w o a p w
+    set: aerial view of a
+    s: aerial view of a technology office park with low plain buildings and car parks in late summer light
+    rows:
+    - c80
+    - c81
+  - f: both left the
+    'on': August 2008
+    t: 'August 2008: they leave Marvell'
+    k: date
+    at: BL
+    sh: c i a d w
+    set: two small stapled plain
+    s: two small stapled plain documents with faint unreadable lines side by side on a desk, seen from above, golden evening light
+    rows:
+    - c80
+    - c81
+  - f: and both helped
+    'on': found Credo
+    t: Credo founded, 2008
+    k: date
+    at: TR
+    sh: m i g d c
+    set: a small bare workshop
+    s: a small bare workshop with two plain desks, an old computer monitor turned away and a whiteboard wiped clean, morning light
+    g:
+      note: Credo Form 10-K, filed 15 June 2026
+      lines:
+      - text: Founded in 2008
+        claim: c79
+        'on': founded Credo
+    rows:
+    - c79
+  src: 'Facts: Credo proxy statement, 25 Aug 2026; Credo Form 10-K, 15 Jun 2026.'
+- p: 15
+  id: c2c
+  headline: Brennan joins later
+  pics:
+  - f: Brennan was still
+    'on': 11 years
+    t: 'Brennan: 11 years at Marvell'
+    k: figure
+    at: BL
+    sh: w o g p c
+    set: a large plain corporate
+    s: a large plain corporate campus building behind trees on an overcast day, no signs
+    rows:
+    - c84
+  - f: and he took over
+    'on': December 2013
+    t: Credo's chief since December 2013
+    k: date
+    at: TR
+    sh: m i g p w
+    set: a snowy winter town
+    s: a snowy winter town seen at sunset from a hilltop, warm lights coming on
+    rows:
+    - c83
+  src: 'Facts: Credo proxy statement, 25 Aug 2026.'
+- p: 15
+  id: c2d
+  headline: Why it failed
+  pics:
+  - f: Credo's first approach
+    'on': first approach
+    t: The first approach did not work
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: a burntout small circuit
+    s: a burnt-out small circuit board with a tiny wisp of smoke on a dark bench, cool light
+    rows:
+    - c90
+  - f: it wasn't thinking
+    'on': whole product
+    t: Nobody owned the whole product
+    k: key phrase
+    at: TR
+    sh: m i a p w
+    set: separate loose cable parts
+    s: 'separate loose cable parts laid out apart on a grey mat seen from above: bare wire, two empty metal plug shells, a small circuit board'
+    small: as Brennan tells it
+    rows:
+    - c90
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
+- p: 16
+  id: c2e
+  headline: The bet
+  pics:
+  - f: So, in about
+    'on': 2017 or 2018
+    t: 'About 2017 or 2018: a bet'
+    k: date
+    at: BL
+    sh: w i g p w
+    set: a wooden kitchen table
+    s: a wooden kitchen table at night with a few coffee cups and a coil of cable under one hanging lamp
+    rows:
+    - c91
+  - f: Credo was a
+    'on': chip company
+    t: Credo was a chip company
+    k: label
+    at: TR
+    sh: c i a p c
+    set: extreme close view from 3
+    s: extreme close view from above of one small black computer chip on a blue surface, cool light
+    rows:
+    - c91
+  - f: and now it
+    'on': complete cable
+    t: 'Now: the whole cable'
+    k: key phrase
+    at: BL
+    sh: m i a p w
+    set: one complete thin flexible
+    s: one complete thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end lying in a neat loop on a wooden bench seen from above, warm light
+    small: not only the chip inside
+    rows:
+    - c91
+  - f: and not only
+    'on': not only
+    t: Not only the chip inside
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: extreme close view of 8
+    s: extreme close view of a tiny chip held in fine tweezers above an open cable plug shell
+    rows:
+    - c91
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
+- p: 16
+  id: c2f
+  headline: Laughed at
+  pics:
+  - f: They'd realised
+    'on': never exist
+    t: Or it might never exist
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: an empty pedestal display
+    s: an empty pedestal display stand under a single cool spotlight in a dark room with one loose purple cable end hanging beside it
+    rows:
+    - c91
+  - f: People laughed
+    'on': laughed
+    t: People laughed at them
+    k: key phrase
+    at: BL
+    sh: w i g p w
+    set: an empty bar table
+    s: an empty bar table after an industry dinner, several chairs pushed back, half full glasses, warm light
+    rows:
+    - c92
+  - f: and even friendly
+    'on': friendly rivals
+    t: Even friendly rivals doubted it
+    k: key phrase
+    at: TR
+    sh: m o g p c
+    set: two plain glass towers
+    s: two plain glass towers facing each other across a wet street on a grey day
+    rows:
+    - c234
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'
+- p: 16
+  id: c2g
+  headline: As they thought
+  pics:
+  - f: Looking back
+    'on': December 2026
+    t: Looking back, December 2026
+    k: date
+    at: BL
+    sh: w i g p c
+    set: a long calm wake
+    s: a long calm wake of a boat stretching back across a grey sea toward the shore at evening
+    rows:
+    - c93
+  - f: Brennan said it
+    'on': played out
+    t: '"It played out exactly the way we thought"'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: a finished coil of
+    s: a finished coil of purple cable under a warm spotlight on the left half, the right half dark and clear
+    q:
+      who: Bill Brennan
+      when: 9 December 2026, looking back
+      where: Barclays conference
+    rows:
+    - c93
+  src: 'Facts: Barclays conference transcript, 9 Dec 2026.'
+- p: 17
+  id: c2h
+  headline: Six years of work
+  pics:
+  - f: The first of
+    'on': '2018'
+    t: 'First cables: 2018'
+    k: date
+    at: BL
+    sh: m i a p c
+    set: one older thick dull
+    s: one older thick dull purple cable with a metal connector lying in an open plain drawer among small tools, seen from above
+    rows:
+    - c237
+    - c220
+  - f: so by the time
+    'on': six years
+    t: About six years before xAI asked
+    k: figure
+    at: LB
+    sh: w o g p w
+    set: a young green tree
+    s: a young green tree and beside it a tall full grown tree in the same field at golden hour
+    g:
+      points:
+      - when: '2018'
+        what: First cables
+        claim: c237
+        'on': so by the time
+        state: 'on'
+      - when: Spring 2024
+        what: xAI asks
+        claim: c246
+        'on': six years
+        state: 'on'
+    rows:
+    - c222
+    - c237
+    - c246
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Barclays conference transcript, 10 Dec 2025; our sum.'
+- p: 17
+  id: c2i
+  headline: Shares start trading
+  pics:
+  - f: In between
+    'on': January 2022
+    t: '27 January 2022: Nasdaq listing'
+    k: date
+    at: TR
+    sh: w o g p c
+    set: a busy city street
+    s: a busy city street with tall glass towers on a clear cold January morning, blank screens, no signs
+    rows:
+    - c96
+  - f: its shares started
+    'on': shares started
+    t: 'Opening price: $10 a share'
+    k: figure
+    at: BL
+    sh: m i a p w
+    set: a trading desk with
+    s: a trading desk with several monitors seen from behind and a cup of coffee, warm light, screens turned away
+    small: the price at listing, 27 January 2022
+    rows:
+    - c97
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo prospectus, 27 Jan 2022.'
+- p: 17
+  id: c2j
+  headline: A small company then
+  pics:
+  - f: Credo's sales for
+    'on': 106 million
+    t: 'Sales, year to April 2022: $106.5M'
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: a modest small warehouse
+    s: a modest small warehouse with a few pallets of plain boxes, cool light
+    g:
+      bars:
+      - label: Year to April 2022
+        value: 106.477
+        shown: $106.5M
+        colour: cyan
+        claim: c98
+        'on': 106 million
+      - label: Aug-Oct 2026, 3 months
+        value: 540.189
+        shown: $540.2M
+        colour: yellow
+        claim: c37
+        'on': what it now
+    rows:
+    - c98
+    - c37
+    - c223
+  - f: about a fifth
+    'on': a fifth
+    t: About a fifth, our sum
+    k: key phrase
+    at: TR
+    sh: c i a p w
+    set: a round pie on
+    s: a round pie on a wooden table seen from above with one slice of five lifted slightly out
+    rows:
+    - c44
+    - c98
+  - f: AI would later
+    'on': AI would
+    t: AI came later
+    k: key phrase
+    at: BL
+    sh: w i g p c
+    set: a dark data hall
+    s: a dark data hall with one far row of blue lights just switching on
+    rows:
+    - c99
+  - f: Yet when Credo
+    'on': listed its shares
+    t: 'AI: hardly talked about at listing'
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: an empty podium with
+    s: an empty podium with a plain brass bell beside it in a bright hall, no signs
+    small: Brennan, 11 December 2024
+    rows:
+    - c99
+  - f: Brennan said in
+    'on': December 2024
+    t: Brennan, December 2024
+    k: date
+    at: BL
+    sh: w i g p c
+    set: a calendarfree window ledge
+    s: a calendar-free window ledge with a pair of reading glasses and a folded newspaper turned blank side up at winter dawn
+    rows:
+    - c99
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 10 Dec 2025; our sum.'

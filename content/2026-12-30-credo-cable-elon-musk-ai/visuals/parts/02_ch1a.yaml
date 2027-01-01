@@ -1,0 +1,424 @@
+chapter: 'Chapter 1: Eighteen racks'
+paragraphs:
+- 6
+- 10
+scenes:
+- p: 6
+  id: c1a
+  headline: Not xAI's own building
+  pics:
+  - f: When xAI came
+    'on': data centre
+    t: A data centre that wasn't its own
+    k: key phrase
+    at: BL
+    sh: w o a p c
+    set: aerial view of one
+    s: aerial view of one long plain rented warehouse building with rows of cooling units on its roof, a fence around it, flat land, overcast morning
+    rows:
+    - c12
+    - c16
+  - f: in a row 18
+    'on': 18 racks
+    t: One row, 18 racks long
+    k: figure
+    at: TR
+    sh: w i g p c
+    set: one very long straight
+    s: one very long straight row of eighteen identical tall black server racks in a bare data hall, seen at a slant, thin blue glowing cables on top
+    rows:
+    - c12
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026.'
+- p: 6
+  id: c1b
+  headline: His account
+  pics:
+  - f: That's how Brennan
+    'on': Brennan
+    t: 'Brennan''s account: he sells the cable'
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: a neat display of
+    s: a neat display of coiled thin flexible purple cable about as thick as a fingers on a plain wooden sales table under a warm spotlight, nobody there
+    small: weigh it that way
+    rows:
+    - c12
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
+- p: 7
+  id: c1c
+  headline: Two older ways
+  pics:
+  - f: There were two
+    'on': two older
+    t: Two older ways to join machines
+    k: label
+    at: TL
+    sh: m i a p c
+    set: on a grey table
+    s: on a grey table seen from above, a thick stiff black cable on the left and a thin yellow glass fibre cable on the right, side by side
+    rows:
+    - c65
+  - f: Plain copper cable
+    'on': short and thick
+    t: 'Plain copper: short and thick'
+    k: label
+    at: BL
+    sh: c i g p w
+    set: extreme close view of 2
+    s: extreme close view of a short very thick stiff black copper cable bent with difficulty on a workbench, its chunky metal connector, warm light
+    small: as Credo describes it
+    rows:
+    - c65
+  - f: while light costs
+    'on': costs more
+    t: 'Light: costs more, more power'
+    k: label
+    at: TR
+    sh: c i g p c
+    set: extreme close view of 3
+    s: extreme close view of the glowing tips of a thin yellow glass fibre cable and its metal optical connector, dark background
+    small: as Credo describes it
+    rows:
+    - c65
+  src: 'Facts: Credo Form 10-K, 15 Jun 2026.'
+- p: 7
+  id: c1d
+  headline: This row ran on light
+  pics:
+  - f: This row ran
+    'on': light, known
+    t: Light, in the trade "optics"
+    k: label
+    at: BL
+    sh: m i g p c
+    set: the top of a
+    s: the top of a row of server racks with many thin yellow and blue glowing fibre cables running along a metal tray, close perspective
+    rows:
+    - c12
+  - f: '"They were using'
+    'on': all optics
+    t: '"They were using all optics previously"'
+    k: quote
+    at: R
+    sh: w i g p c
+    set: an empty dim data
+    s: an empty dim data hall with one long row of racks lit only by thin blue light lines on the left half of the picture, the right half dark and clear
+    q:
+      who: Bill Brennan
+      when: page dated 10 December 2025
+      where: Credo's website
+    rows:
+    - c22
+  - f: on a page
+    'on': a page
+    t: On a page of Credo's website
+    k: date
+    at: TR
+    sh: c i a d c
+    set: a plain laptop on
+    s: a plain laptop on a white desk seen from above, its screen a soft blank blue glow
+    small: dated December 2025
+    rows:
+    - c22
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025; Credo website, 10 Dec 2025.'
+- p: 7
+  id: c1e
+  headline: Same story, on stage
+  pics:
+  - f: The page
+    'on': name the customer
+    t: The page names no customer
+    k: key phrase
+    at: TR
+    sh: c i a d w
+    set: a closed plain paper
+    s: a closed plain paper folder with a completely blank white label on a wooden desk seen from above, warm lamp
+    rows:
+    - c22
+  - f: but on stage
+    'on': on stage
+    t: 'That month on stage: xAI'
+    k: date
+    at: BL
+    sh: w i g p w
+    set: an empty conference stage
+    s: an empty conference stage with two plain armchairs and two microphones under warm stage lights, dark seating in front, no banners
+    small: 10 December 2025
+    rows:
+    - c12
+  - f: there it was
+    'on': it was xAI
+    t: There, it was xAI
+    k: name
+    at: TR
+    sh: c i g p w
+    set: a single stage microphone
+    s: a single stage microphone in close up under warm light with empty dark seats behind
+    rows:
+    - c12
+  src: 'Facts: Credo website, 10 Dec 2025; Barclays conference transcript, 10 Dec 2025.'
+- p: 8
+  id: c1f
+  headline: A link flap
+  pics:
+  - f: Again and again
+    'on': let go
+    t: A link lets go, comes back
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: extreme close view of 4
+    s: extreme close view of a glowing glass fibre connector half pulled out of a server port, a small gap of blue light between them
+    rows:
+    - c17
+  - f: which engineers
+    'on': flap
+    t: Engineers call it a flap
+    k: label
+    at: TR
+    sh: m i g p w
+    set: the front of a
+    s: the front of a network switch with a row of cables, one single amber warning light glowing among many green ones, close perspective
+    rows:
+    - c17
+  - f: That sounds harmless
+    'on': thousands of chips
+    t: Thousands of chips as one computer
+    k: key phrase
+    at: LB
+    sh: w i a p c
+    set: a vast data hall
+    s: a vast data hall seen from high above, hundreds of server racks in parallel rows all lit with the same blue lights, deep perspective
+    rows:
+    - c228
+  - f: all working together
+    'on': one big computer
+    t: All working as one
+    k: key phrase
+    at: BL
+    sh: m i a p c
+    set: thick neat bundles of
+    s: thick neat bundles of blue and purple cables converging from many racks into one cabinet, seen from above
+    rows:
+    - c228
+  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Barclays conference transcript, 10 Dec 2025.'
+- p: 8
+  id: c1g
+  headline: No spare
+  pics:
+  - f: The first link
+    'on': no spare
+    t: 'First link from each chip: no spare'
+    k: key phrase
+    at: BL
+    sh: c i a p w
+    set: extreme close view from 2
+    s: extreme close view from above of one server processor board with a single cable plugged into one single port, warm light
+    rows:
+    - c69
+  - f: so a single drop
+    'on': whole job
+    t: One drop can stop the job
+    k: key phrase
+    at: TR
+    sh: w i g p c
+    set: a row of server
+    s: a row of server racks in a dark hall with all their lights gone out except a few red ones, cold light
+    rows:
+    - c70
+  - f: back to its last
+    'on': saved point
+    t: Back to the last saved point
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: a long straight path
+    s: a long straight path of round floor lights in a dark corridor, one bright orange light far back behind, the rest ahead dark
+    rows:
+    - c70
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
+- p: 9
+  id: c1h
+  headline: He put a figure on it
+  pics:
+  - f: Brennan has put
+    'on': figure
+    t: Brennan's figure
+    k: label
+    at: BL
+    sh: m i g p c
+    set: an empty wooden lectern
+    s: an empty wooden lectern with one microphone in a warm-lit hall, shallow depth of field
+    rows:
+    - c21
+  - f: His customer was
+    'on': fighting link flaps
+    t: '"Fighting link flaps constantly"'
+    k: quote
+    at: R
+    sh: w i g p c
+    set: an idle dim server
+    s: an idle dim server hall with racks on the left, a single empty chair in the aisle, cool light, the right half dark
+    q:
+      who: Bill Brennan
+      when: page dated 10 December 2025
+      where: Credo's website
+    rows:
+    - c21
+  - f: At worst, that's
+    'on': 30 hours
+    t: 'At worst: thirty hours in a hundred'
+    k: figure
+    at: BL
+    sh: w i g p w
+    set: a large industrial hall
+    s: a large industrial hall with rows of still machines half in orange sunset light and half in shadow
+    g:
+      rings:
+      - share: 0.3
+        shown: '30'
+        label: hours of every hundred, at worst
+        claim: c21
+        'on': 30 hours
+        colour: yellow
+    rows:
+    - c21
+  src: 'Facts: Credo website, 10 Dec 2025.'
+- p: 10
+  id: c1i
+  headline: Why light drops
+  pics:
+  - f: Links of light
+    'on': many reasons
+    t: Many causes
+    k: key phrase
+    at: LB
+    sh: c i a p w
+    set: a tangle of thin
+    s: a tangle of thin yellow glass fibre cables on a grey bench seen from above
+    g:
+      list:
+      - n: '1'
+        text: Heat
+        claim: c240
+        'on': many reasons
+      - n: '2'
+        text: Bad parts
+        claim: c240
+        'on': Their lasers
+      - n: '3'
+        text: Damage
+        claim: c240
+        'on': Their lasers
+    rows:
+    - c240
+  - f: Their lasers
+    'on': heat-sensitive
+    t: 'Lasers: very heat-sensitive'
+    k: label
+    at: BL
+    sh: c i g p w
+    set: extreme close view of 5
+    s: extreme close view of a tiny laser chip inside an opened metal optical module glowing warm orange with heat haze
+    small: Credo's page
+    rows:
+    - c240
+  - f: and parts can be
+    'on': faulty
+    t: Or faulty, or damaged in fitting
+    k: key phrase
+    at: TR
+    sh: c i a p c
+    set: one cracked small metal
+    s: one cracked small metal plug-in optical module lying on a blue repair mat seen from above, cool light
+    rows:
+    - c240
+  src: 'Facts: Credo website, 10 Dec 2025.'
+- p: 10
+  id: c1j
+  headline: Not only xAI
+  pics:
+  - f: xAI wasn't
+    'on': only one
+    t: xAI wasn't the only one
+    k: key phrase
+    at: BL
+    sh: w o g p w
+    set: three separate large plain
+    s: three separate large plain data centre buildings along a road at dusk, their windows and cooling towers lit
+    rows:
+    - c72
+  - f: Steve Manley
+    'on': Steve Manley
+    t: Steve Manley, network engineer at Oracle
+    k: name
+    at: TR
+    sh: m i g p c
+    set: an engineers tool cart
+    s: an engineer's tool cart with a laptop turned away, coiled cables and a headlamp in a data hall aisle, nobody there
+    rows:
+    - c256
+  - f: says what wasn't
+    'on': ten times
+    t: Small problem, ten times the size
+    k: key phrase
+    at: LB
+    sh: w i a p c
+    set: a data hall seen
+    s: a data hall seen from a high balcony with a small cluster of lit racks in front and a far larger field of racks stretching behind
+    rows:
+    - c72
+    - c247
+    - c248
+    - c235
+  src: 'Facts: Credo website, 10 Dec 2025; our sum.'
+- p: 10
+  id: c1k
+  headline: Buckets of optics
+  pics:
+  - f: At the back
+    'on': buckets
+    t: Buckets of plug-in light parts
+    k: label
+    at: BL
+    sh: m i a p w
+    set: three plain unmarked orange
+    s: three plain unmarked orange plastic buckets full of small silver metal plug-in modules on the floor at the back of a data hall, seen from above at a slant
+    rows:
+    - c73
+  - f: that send and
+    'on': send and receive
+    t: Parts that send and receive light
+    k: label
+    at: TR
+    sh: m i a p c
+    set: one small silver optical
+    s: one small silver optical plug-in module lying on a black mat with a thin yellow fibre glowing at one end, seen from above
+    rows:
+    - c73
+  - f: '"They''re full of'
+    'on': full of optics
+    t: '"They''re full of optics"'
+    k: quote
+    at: R
+    sh: c i g p c
+    set: extreme close view of 6
+    s: extreme close view of a heap of small silver metal optical plug-in modules filling a plain bucket on the left half, the right side dark and soft
+    q:
+      who: Steve Manley
+      when: page dated 10 December 2025
+      where: Oracle engineer, on Credo's website
+    rows:
+    - c73
+  - f: and nobody can
+    'on': wrong with
+    t: Nobody can say what's wrong
+    k: key phrase
+    at: TR
+    sh: c i a p w
+    set: a single small metal
+    s: a single small metal optical module held under a large magnifying glass on a workbench, seen from above, warm lamp
+    rows:
+    - c226
+  src: 'Facts: Credo website, 10 Dec 2025.'

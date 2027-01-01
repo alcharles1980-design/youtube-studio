@@ -1,0 +1,182 @@
+# The opening's scene plan (hook v5 voice, 37.8 s; paragraphs 0 to 3). The body's scenes are added by the next pictures pass.
+# Times are video seconds; the builder re-times every picture from voice/hook_words.json.
+end:
+  tail_s: 8
+  line: Most pictures in this video are illustrations made with AI.
+scenes:
+- paragraph: 0
+  scene: h00
+  headline: 'Credo: about $275m, one customer'
+  spoken: In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer. That's about half its total.
+  t0: 0.0
+  dur: 11.6
+  pictures:
+  - file: visuals/backgrounds/cr_p00_plug.jpg
+    from_words: In the three months
+    words: In the three months to October 2026,
+    seconds: 3.01
+    text: {number_style: L, type: date, words: 'August-October 2026', arrives_on: In the, place: bottom left, at_about_s: 0.3}
+    layout: photo
+    rows: [c45]
+    credit: ILLUSTRATION
+    shot: {framing: close, place: inside, angle: ground, kind: photo, tone: cool}
+  - file: visuals/backgrounds/cr_p00_link.jpg
+    from_words: the cable company
+    words: the cable company Credo made
+    seconds: 1.81
+    text: {type: label, words: Credo sells cables that link servers, arrives_on: cable company, place: bottom left, at_about_s: 3.3}
+    layout: photo
+    rows: [c60, c62]
+    credit: ILLUSTRATION
+    shot: {framing: medium, place: inside, angle: ground, kind: photo, tone: warm}
+  - file: visuals/backgrounds/cr_p00_hall.jpg
+    from_words: about 275 million
+    words: about 275 million dollars of sales to one customer.
+    seconds: 4.71
+    text: {number_style: B, type: figure, words: More than year-earlier sales, arrives_on: of sales, place: top right, at_about_s: 8.5}
+    layout: bars
+    rows: [c45, c38]
+    credit: ILLUSTRATION
+    graphic:
+      design: compare
+      bars:
+      - {id: c45, label: 'One buyer, Aug-Oct 2026', places: 0, about: true, 'on': about 275}
+      - {id: c38, label: 'All Credo sales, Aug-Oct 2025', places: 0, 'on': of sales}
+    shot: {framing: wide, place: outside, angle: aerial, kind: chart, tone: warm}
+  - file: visuals/backgrounds/cr_p00_ports.jpg
+    from_words: That's about half
+    words: That's about half its total.
+    seconds: 2.07
+    text: {number_style: G, type: figure, words: About half, arrives_on: half, place: top right, at_about_s: 10.4}
+    layout: chart
+    rows: [c26]
+    credit: ILLUSTRATION
+    graphic:
+      rings:
+      - {share: 0.51, shown: 51%, label: 'of sales, Aug-Oct 2026', claim: c26, 'on': half, colour: yellow}
+    shot: {framing: medium, place: inside, angle: ground, kind: chart, tone: warm}
+  source_line: 'Credo 10-Q, 2 December 2026; our sum.'
+- paragraph: 1
+  scene: h01
+  headline: Which customer?
+  spoken: Its official report gives no name. We think it's xAI, Elon Musk's AI company.
+  t0: 11.6
+  dur: 6.24
+  pictures:
+  - file: visuals/backgrounds/cr_p01_filing.jpg
+    from_words: Its official report
+    words: Its official report gives no name.
+    seconds: 2.56
+    text: {number_style: T, type: key phrase, words: No name, arrives_on: no name, place: bottom left, at_about_s: 13.2}
+    layout: card
+    rows: [c26]
+    credit: ILLUSTRATION
+    graphic:
+      list:
+      - {n: A, text: 'Customer A: 51% of sales', claim: c26, 'on': official report}
+      - {n: '?', text: 'No name', claim: c26, 'on': no name}
+    shot: {framing: close, place: inside, angle: aerial, kind: document, tone: warm}
+  - file: visuals/backgrounds/cr_p01_hall.jpg
+    from_words: We think it's
+    words: We think it's xAI, Elon Musk's AI company.
+    seconds: 3.68
+    text: {type: key phrase, words: 'Our reading: xAI, Elon Musk''s AI company', small: Argued in chapter 4, arrives_on: xAI, place: left third, at_about_s: 14.9}
+    layout: photo
+    rows: [c04]
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
+  source_line: 'Credo Form 10-Q, 2 December 2026; the name is our reading.'
+- paragraph: 2
+  scene: h02
+  headline: 'Early 2023: sales drop'
+  spoken: In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.
+  t0: 17.84
+  dur: 8.79
+  pictures:
+  - file: visuals/backgrounds/cr_p02_boxed.jpg
+    from_words: In 2023
+    words: In 2023 Credo's chief, Bill Brennan,
+    seconds: 3.43
+    text: {number_style: O, type: name, words: 'Credo chief Bill Brennan', arrives_on: In 2023, place: bottom left, at_about_s: 18.2}
+    layout: photo
+    rows: [c83]
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
+  - file: visuals/backgrounds/cr_p02_bay.jpg
+    from_words: saw his largest customer
+    words: saw his largest customer cut its forecast,
+    seconds: 2.68
+    text: {number_style: U, type: key phrase, words: 'Biggest customer cuts its forecast', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
+    layout: timeline
+    rows: [c101]
+    graphic:
+      points:
+      - {when: Reported 14 Feb, what: Biggest customer cuts its forecast, claim: c101, 'on': largest customer, state: 'on'}
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
+  - file: visuals/backgrounds/cr_p02_desk.jpg
+    from_words: and sales fell
+    words: and sales fell by about two fifths in a quarter.
+    seconds: 2.68
+    text: {number_style: B, type: figure, words: Credo blamed economy too, arrives_on: and sales, place: bottom left, at_about_s: 25.2}
+    layout: bars
+    rows: [c105, c106, c107, c227]
+    credit: ILLUSTRATION
+    graphic:
+      design: compare
+      bars:
+      - {id: c105, label: 'January quarter', places: 1}
+      - {id: c106, label: 'April quarter', places: 1}
+    shot: {framing: medium, place: inside, angle: ground, kind: chart, tone: warm}
+  source_line: 'Credo Forms 8-K, 14 February and 31 May 2023.'
+- paragraph: 3
+  scene: h03
+  headline: Light to copper
+  spoken: So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.
+  t0: 26.63
+  dur: 11.17
+  pictures:
+  - file: visuals/backgrounds/cr_p03_fibre.jpg
+    from_words: So why did
+    words: So why did Musk's company swap light-carrying cables
+    seconds: 2.34
+    text: {type: label, words: 'Out: light-carrying cables', arrives_on: So why, place: bottom left, at_about_s: 26.8}
+    layout: photo
+    rows: [c06]
+    credit: ILLUSTRATION
+    shot: {framing: close, place: inside, angle: ground, kind: photo, tone: cool}
+  - file: visuals/backgrounds/cr_p03_plugin.jpg
+    from_words: for Brennan's copper
+    words: for Brennan's copper ones,
+    seconds: 2.34
+    text: {type: label, words: 'In: Brennan''s copper cables', arrives_on: for, place: top right, at_about_s: 29.6}
+    layout: photo
+    rows: [c06]
+    credit: ILLUSTRATION
+    shot: {framing: close, place: inside, angle: aerial, kind: photo, tone: warm}
+  - file: visuals/backgrounds/cr_p03_pair.jpg
+    from_words: and how safe
+    words: and how safe is Credo? By the end, you'll know both,
+    seconds: 3.56
+    text: {number_style: O, type: key phrase, words: 'How safe is Credo?', arrives_on: how safe, place: 'lower band, full width', at_about_s: 31.6}
+    layout: card
+    graphic:
+      list:
+      - {n: '1', text: 'Why copper cables?', 'on': and how}
+      - {n: '2', text: 'How safe is Credo?', 'on': how safe}
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: inside, angle: aerial, kind: chart, tone: cool}
+  - file: visuals/backgrounds/cr_p03_glow.jpg
+    from_words: and what could
+    words: and what could send AI builders back to light.
+    seconds: 2.93
+    text: {number_style: T, type: key phrase, words: 'What could bring light back?', arrives_on: what could, place: 'lower band, full width', at_about_s: 35.0}
+    layout: card
+    graphic:
+      list:
+      - {n: '1', text: 'Why copper cables?', 'on': and what}
+      - {n: '2', text: 'How safe is Credo?', 'on': and what}
+      - {n: '3', text: 'What could bring light back?', 'on': what could}
+    credit: ILLUSTRATION
+    shot: {framing: close, place: inside, angle: ground, kind: chart, tone: warm}
+  source_line: 'Bill Brennan, Credo earnings call, 1 December 2026 (a third party''s transcript).'

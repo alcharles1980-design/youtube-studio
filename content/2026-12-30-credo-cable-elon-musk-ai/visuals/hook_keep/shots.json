@@ -1,0 +1,106 @@
+{
+ "cr_p00_hall": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "data centre from the air"
+ },
+ "cr_p01_hall": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "long server aisle"
+ },
+ "cr_p02_bay": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "half-empty loading bay"
+ },
+ "cr_p02_desk": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "desk phone at dusk"
+ },
+ "cr_p03_fibre": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "glowing glass fibres"
+ },
+ "cr_p00_plug": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a hand plugging a cable into a switch"
+ },
+ "cr_p00_link": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two server racks joined by one cable"
+ },
+ "cr_p00_ports": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a switch full of purple cables"
+ },
+ "cr_p01_filing": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "stapled paper filing on a desk"
+ },
+ "cr_p02_boxed": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "cables left boxed in a warehouse"
+ },
+ "cr_p03_plugin": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one plug at a server port"
+ },
+ "cr_p03_pair": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "glowing fibre beside copper cable"
+ },
+ "cr_p03_glow": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "light cables entering a rack"
+ }
+}

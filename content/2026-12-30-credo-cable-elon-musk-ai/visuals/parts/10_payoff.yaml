@@ -1,0 +1,328 @@
+chapter: Payoff
+paragraphs:
+- 43
+- 46
+scenes:
+- p: 43
+  id: po1
+  headline: Why copper?
+  pics:
+  - f: So why did
+    'on': trade light
+    t: So why trade light for copper?
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: a thin glowing glass
+    s: a thin glowing glass fibre and a purple copper cable crossing each other on a black surface
+    rows:
+    - c06
+  - f: By Brennan's account
+    'on': links kept dropping
+    t: Links kept dropping, by his account
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: a server switch with
+    s: a server switch with several amber warning lights and loose yellow fibres, cold light
+    rows:
+    - c12
+    - c21
+  - f: and because its
+    'on': folded up
+    t: And the row folded into copper's reach
+    k: key phrase
+    at: LB
+    sh: m i g p w
+    set: six compact racks under
+    s: six compact racks under bright light joined across the top by one neat run of purple cable
+    rows:
+    - c13
+    - c15
+  - f: One engineer praised
+    'on': in public
+    t: One engineer praised it; xAI hasn't
+    k: key phrase
+    at: BL
+    sh: w i g p c
+    set: an empty speakers podium
+    s: an empty speaker's podium in a dark hall with one narrow spotlight beside it falling on nothing
+    rows:
+    - c02
+    - c09
+  - f: but xAI itself
+    'on': anywhere we
+    t: 'xAI itself: no telling found'
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: a dark closed door
+    s: a dark closed door with no handle plate in a dim corridor, thin light under it
+    rows:
+    - c09
+  src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Barclays conference transcript, 10 Dec 2025; Credo website, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026; Credo release, 10 Oct 2024; Credo call, 1 Jun 2026 (third-party transcript).'
+- p: 44
+  id: po2
+  headline: How safe is Credo?
+  pics:
+  - f: As for how
+    'on': how safe
+    t: How safe is Credo?
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: a lighthouse on a
+    s: a lighthouse on a rock with a dark sea around it under a changing sky
+    rows:
+    - c26
+  - f: it's growing fast
+    'on': makes a profit
+    t: Growing fast and profitable
+    k: key phrase
+    at: TR
+    sh: m o g p w
+    set: a thriving factory with
+    s: a thriving factory with full loading docks and warm lit windows at golden hour
+    rows:
+    - c132
+    - c39
+  - f: but our reading
+    'on': next orders
+    t: As safe as its next orders
+    k: key phrase
+    at: LB
+    sh: w i g p c
+    set: an empty order tray
+    s: an empty order tray on a wooden counter with one slip of blank paper, a busy warehouse soft behind
+    small: our reading
+    rows:
+    - c26
+    - c166
+  - f: from a few
+    'on': very large buyers
+    t: A few very large buyers
+    k: key phrase
+    at: TR
+    sh: w o g p c
+    set: three giant cargo ships
+    s: three giant cargo ships docked side by side dwarfing a small pier
+    rows:
+    - c169
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo Form 10-K, 15 Jun 2026.'
+- p: 44
+  id: po3
+  headline: A few very large buyers
+  pics:
+  - f: One customer made
+    'on': about half
+    t: 'One customer: about half of sales'
+    k: figure
+    at: LB
+    sh: c i a p w
+    set: coins on a dark
+    s: coins on a dark table split into two halves, one half gathered into one pile
+    g:
+      rings:
+      - share: 0.51
+        shown: 51%
+        label: one customer, Aug-Oct 2026
+        claim: c26
+        'on': about half
+        colour: yellow
+      - share: 0.9
+        shown: 90%
+        label: top ten, year to May 2026
+        claim: c169
+        'on': about 90
+        colour: lime
+    rows:
+    - c26
+    - c169
+  - f: and ten made
+    'on': 90 percent
+    t: 'Ten customers: about 90%'
+    k: figure
+    at: BL
+    sh: c i a p w
+    set: ten white porcelain cups
+    s: ten white porcelain cups in a row on a dark table seen from above, nine filled with coffee and one empty
+    rows:
+    - c46
+    - c206
+  - f: Credo says its
+    'on': no long-term
+    t: Generally no long-term commitments
+    k: key phrase
+    at: BL
+    sh: m o g p c
+    set: an open warehouse gate
+    s: an open warehouse gate with a wide empty yard in grey light
+    rows:
+    - c166
+  - f: and in some
+    'on': cancel orders
+    t: Some orders can be cancelled, no penalty
+    k: key phrase
+    at: TR
+    sh: c i a d c
+    set: a blank paper order
+    s: a blank paper order slip torn cleanly in two on a steel desk seen from above, cool light
+    rows:
+    - c168
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo release, 13 Apr 2026; our sum.'
+- p: 45
+  id: po4
+  headline: 2023 showed the risk
+  pics:
+  - f: When Credo's largest
+    'on': cut its forecast
+    t: '2023: the largest customer cut'
+    k: date
+    at: BL
+    sh: w o g p c
+    set: a lorry park almost
+    s: a lorry park almost empty in rain with one lorry leaving
+    rows:
+    - c101
+    - c227
+  - f: in a weaker
+    'on': weaker economy
+    t: A weaker economy too, Credo said
+    k: key phrase
+    at: TR
+    sh: m o g p c
+    set: closed shop shutters along
+    s: closed shop shutters along a quiet rainy high street, no signs
+    rows:
+    - c227
+  - f: sales fell by
+    'on': two fifths
+    t: Down 41% in one quarter
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: a tall stack of
+    s: a tall stack of boxes beside a much shorter one in a dim warehouse
+    g:
+      bars:
+      - label: To Jan 2023
+        value: 54.27
+        shown: $54.3M
+        colour: cyan
+        claim: c105
+        'on': sales fell
+      - label: To April 2023
+        value: 32.088
+        shown: $32.1M
+        colour: yellow
+        claim: c106
+        'on': in a quarter
+    rows:
+    - c105
+    - c106
+    - c107
+    - c227
+  src: 'Facts: Credo Form 8-K, 14 Feb 2023; Credo Form 8-K, 31 May 2023; our sum.'
+- p: 45
+  id: po5
+  headline: What would change it
+  pics:
+  - f: More large buyers
+    'on': safer
+    t: 'More large buyers: safer'
+    k: key phrase
+    at: BL
+    sh: w o a p w
+    set: aerial view of many 2
+    s: aerial view of many lorries arriving at a warehouse from several roads, sunny
+    rows:
+    - c125
+  - f: and links growing
+    'on': less safe
+    t: 'Links past copper''s reach: less safe'
+    k: key phrase
+    at: TR
+    sh: w i a p c
+    set: a very large hall
+    s: a very large hall with a purple cable ending short while glowing fibres carry on to far racks
+    rows:
+    - c121
+  - f: But if that
+    'on': copper cable
+    t: He already owns a light company
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: a plain open crate
+    s: a plain open crate of small glowing glass chips on a bench beside one coiled purple cable
+    rows:
+    - c142
+  - f: already has a
+    'on': light company
+    t: 'DustPhotonics: bought May 2026'
+    k: date
+    at: TR
+    sh: m i a p c
+    set: rows of tiny glass
+    s: rows of tiny glass chips in a black tray glowing faintly, seen from above
+    rows:
+    - c142
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
+- p: 46
+  id: po6
+  headline: What to watch
+  pics:
+  - f: Two things should
+    'on': tell us more
+    t: Two things to watch
+    k: label
+    at: TL
+    sh: w o g p w
+    set: two separate paths leading
+    s: two separate paths leading over green hills toward a bright morning sky
+    rows:
+    - c128
+  - f: Marvell expects
+    'on': first three months
+    t: 'Marvell cables: expected January-March 2027'
+    k: date
+    at: BL
+    sh: m o g p c
+    set: a delivery truck at
+    s: a delivery truck at a loading dock on a frosty winter morning, plain sides
+    rows:
+    - c128
+  - f: and that should
+    'on': copper can reach
+    t: That should show copper's reach
+    k: key phrase
+    at: TR
+    sh: w i a p c
+    set: a grey cable and
+    s: a grey cable and a purple cable laid side by side down a very long empty hall toward bright doors
+    rows:
+    - c128
+    - c127
+  - f: And Credo's next
+    'on': no date
+    t: 'Next results: no date yet'
+    k: date
+    at: TR
+    sh: c i g p w
+    set: a plain wall clock
+    s: a plain wall clock without numbers above an empty desk, warm evening light
+    small: as of 30 December 2026
+    rows:
+    - c238
+  - f: will show whether
+    'on': still half
+    t: Is one buyer still half?
+    k: key phrase
+    at: LB
+    sh: w i g p c
+    set: a warehouse floor split
+    s: a warehouse floor split in the middle, one half full of one block of boxes, the other half mixed small stacks
+    rows:
+    - c26
+    - c136
+  src: 'Facts: Marvell release, 8 Dec 2026; Credo release, 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026.'

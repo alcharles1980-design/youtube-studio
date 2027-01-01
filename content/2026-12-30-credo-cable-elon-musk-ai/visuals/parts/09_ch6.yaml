@@ -1,0 +1,468 @@
+chapter: 'Chapter 6: He buys light'
+paragraphs:
+- 38
+- 42
+scenes:
+- p: 38
+  id: c6a
+  headline: A second bet
+  pics:
+  - f: Yet the man
+    'on': second bet
+    t: A second bet, on light
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: an open small wooden
+    s: an open small wooden crate with a fine glass and gold photonic chip on black foam under a single lamp
+    rows:
+    - c142
+  - f: and this one
+    'on': on light
+    t: 'This one: light'
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: a bright beam of
+    s: a bright beam of light passing through a glass prism on a dark workbench and splitting into colours
+    rows:
+    - c142
+  - f: On 13 April
+    'on': 13 April 2026
+    t: '13 April 2026: buying DustPhotonics'
+    k: date
+    at: TR
+    sh: m i g p c
+    set: a clean room with
+    s: a clean room with a person in a white full body suit and mask working at a bench under cool light, seen from behind a window
+    people: true
+    rows:
+    - c206
+  - f: Credo announced it
+    'on': was buying
+    t: 'Credo: buying a chip developer'
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: a low modern technology
+    s: a low modern technology building with blue glass under a clear sky, no signs
+    rows:
+    - c142
+  - f: which develops chips
+    'on': links made of light
+    t: It develops chips for light links
+    k: label
+    at: BL
+    sh: c i a p c
+    set: a shiny silicon wafer
+    s: a shiny silicon wafer with a grid of tiny chips reflecting blue and violet light, seen from above
+    rows:
+    - c142
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo release, 13 Apr 2026.'
+- p: 38
+  id: c6b
+  headline: Copper to light
+  pics:
+  - f: Credo was building
+    'on': from copper to light
+    t: One platform, copper to light
+    k: key phrase
+    at: TR
+    sh: w i a p w
+    set: on a long bench
+    s: on a long bench seen from above, a purple copper cable on the left meeting a thin glowing glass fibre cable on the right
+    rows:
+    - c206
+  - f: It was there
+    'on': the two constraints
+    t: '"The two constraints that matter most at scale: reliability and power efficiency"'
+    k: quote
+    at: R
+    sh: w o g p c
+    set: a row of electricity
+    s: a row of electricity pylons and power lines against a deep blue dusk sky, clear space on the right
+    q:
+      who: Bill Brennan
+      when: 13 April 2026
+      where: Credo's release
+    rows:
+    - c258
+  - f: In plain words
+    'on': less power
+    t: Links that don't drop, on less power
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: a server rack with
+    s: a server rack with neat cables and a plain electricity meter dial with no numbers beside it, steady green lights
+    rows:
+    - c258
+  src: 'Facts: Credo release, 13 Apr 2026.'
+- p: 38
+  id: c6c
+  headline: Now it owns the chips
+  pics:
+  - f: Credo already sold
+    'on': sold some parts
+    t: Already sold some parts for light
+    k: label
+    at: TR
+    sh: m i a p c
+    set: several small silver optical
+    s: several small silver optical parts laid out in a tray on a blue mat seen from above
+    rows:
+    - c245
+  - f: and now it
+    'on': own the maker
+    t: Now it owns the chip maker too
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: a small plain laboratory
+    s: a small plain laboratory building with lit windows at dusk seen through its front glass, benches and microscopes inside
+    rows:
+    - c142
+  src: 'Facts: Credo release, 13 Apr 2026; Credo Form 10-Q, 2 Dec 2026.'
+- p: 39
+  id: c6d
+  headline: $1.3 billion
+  pics:
+  - f: The deal closed
+    'on': 28 May 2026
+    t: 'Deal closed: 28 May 2026'
+    k: date
+    at: BL
+    sh: c i g p w
+    set: a brass key resting
+    s: a brass key resting on a closed plain leather document case on a wooden desk, warm light
+    rows:
+    - c142
+  - f: and it was
+    'on': 1.3 billion
+    t: A deal worth $1.3bn
+    k: figure
+    at: LB
+    sh: w i g p w
+    set: two equally tall stacks
+    s: two equally tall stacks of plain boxes side by side in a warehouse, warm light
+    g:
+      bars:
+      - label: DustPhotonics deal
+        value: 1300
+        shown: $1.3bn
+        colour: cyan
+        claim: c142
+        'on': 1.3 billion
+      - label: All sales, year to May 2026
+        value: 1335.1
+        shown: $1,335.1M
+        colour: yellow
+        claim: c44
+        'on': everything Credo
+    rows:
+    - c142
+    - c44
+    - c143
+  - f: That's about as
+    'on': as much as
+    t: About 97% of a year's sales
+    k: figure
+    at: TR
+    sh: c i a p w
+    set: a big heap of
+    s: a big heap of coins split into two nearly equal piles on a dark table seen from above
+    small: our sum
+    rows:
+    - c143
+  - f: everything Credo had
+    'on': had sold
+    t: A whole year of sales
+    k: key phrase
+    at: TR
+    sh: w i a p w
+    set: a very long warehouse
+    s: a very long warehouse floor filled with neat stacks of plain boxes seen from a high balcony in warm light
+    rows:
+    - c44
+  - f: which had ended
+    'on': that same month
+    t: The year ended May 2026
+    k: date
+    at: BL
+    sh: w o g p w
+    set: green late spring trees
+    s: green late spring trees along a road leading to a plain office park at evening
+    rows:
+    - c142
+    - c44
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; our sum.'
+- p: 40
+  id: c6e
+  headline: The other side buys light
+  pics:
+  - f: Less than six
+    'on': six weeks later
+    t: Less than six weeks later
+    k: date
+    at: BL
+    sh: m o g p w
+    set: a long straight path 2
+    s: a long straight path through summer fields toward a distant plain factory, bright June light
+    rows:
+    - c233
+  - f: the other side
+    'on': other side
+    t: The other side of this story
+    k: key phrase
+    at: TR
+    sh: m o g p c
+    set: a wide river with
+    s: a wide river with two banks, a modern plain building on the far bank at blue hour
+    rows:
+    - c131
+  - f: SpaceX already owned
+    'on': owned xAI
+    t: SpaceX has owned xAI since February 2026
+    k: key phrase
+    at: TR
+    sh: w o g p c
+    set: a tall plain white
+    s: a tall plain white rocket standing on a launch pad far away at dawn, smooth body, no markings
+    rows:
+    - c182
+  - f: On 6 July
+    'on': Mesh Optical
+    t: '6 July 2026: Mesh Optical'
+    k: date
+    at: BL
+    sh: c i g p c
+    set: a small open black
+    s: a small open black case holding a glowing optical transceiver module on a dark bench
+    rows:
+    - c131
+  src: 'Facts: Our own sum; SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026; our sum.'
+- p: 40
+  id: c6f
+  headline: $249 million in shares
+  pics:
+  - f: which makes links
+    'on': data centres
+    t: Makes light links for data centres
+    k: label
+    at: TR
+    sh: m i g p c
+    set: thin yellow glass fibres
+    s: thin yellow glass fibres plugged into a dense patch panel in a data hall, cool light
+    rows:
+    - c131
+  - f: for 249 million
+    'on': 249 million
+    t: $249M, paid in SpaceX shares
+    k: figure
+    at: LB
+    sh: m i g p w
+    set: a plain glass trophy
+    s: a plain glass trophy case with a small optical module inside on a plinth under warm light
+    g:
+      terms:
+      - big: $249M
+        small: in SpaceX shares, July 2026
+        claim: c131
+        'on': 249 million
+        colour: yellow
+    rows:
+    - c131
+  - f: SpaceX's filing
+    'on': replace a single cable
+    t: The filing names no cable to replace
+    k: key phrase
+    at: BL
+    sh: m i a d c
+    set: a crate of small
+    s: a crate of small glass fibre parts set down beside one purple cable that is still plugged in and lit, seen from above
+    rows:
+    - c131
+  src: 'Facts: SpaceX Form 10-Q, 22 Oct 2026.'
+- p: 41
+  id: c6g
+  headline: Millimetres to kilometres
+  pics:
+  - f: On 1 September
+    'on': 1 September 2026
+    t: 1 September 2026, in writing
+    k: date
+    at: BL
+    sh: w o g p w
+    set: a long bridge running
+    s: a long bridge running from close up to a distant city in clear late summer light
+    rows:
+    - c205
+  - f: '"Our portfolio now'
+    'on': Our portfolio
+    t: '"Our portfolio now spans connectivity from millimeters to kilometers"'
+    k: quote
+    at: R
+    sh: w o a p c
+    set: aerial view of a 5
+    s: aerial view of a single glowing line of light crossing dark countryside from one building toward a far city, the right side clear night sky
+    q:
+      who: Bill Brennan
+      when: 1 September 2026
+      where: Credo's results release
+    rows:
+    - c205
+  src: 'Facts: Credo Form 8-K, 1 Sep 2026.'
+- p: 41
+  id: c6h
+  headline: Over $600M from light
+  pics:
+  - f: On a call
+    'on': 600 million
+    t: 'Light sales: over $600M, his forecast'
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: a bright new production
+    s: a bright new production hall with rows of small optical modules on long benches
+    g:
+      bars:
+      - label: 'Forecast: light, year to about May 2027'
+        value: 600
+        shown: $600M+
+        colour: cyan
+        claim: c140
+        'on': 600 million
+      - label: All sales, year to May 2025
+        value: 436.8
+        shown: $436.8M
+        colour: yellow
+        claim: c214
+        'on': the whole company
+    rows:
+    - c140
+    - c214
+  - f: If he's right
+    'on': light alone
+    t: 'His forecast: light alone beats FY2025'
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: a small glass chip
+    s: a small glass chip glowing on the left side of an old balance scale, outweighing a coil of copper wire
+    rows:
+    - c224
+  - f: than the whole
+    'on': two years earlier
+    t: 'Fiscal 2025: all sales $436.8M'
+    k: figure
+    at: BL
+    sh: w i g p c
+    set: a bright storeroom with
+    s: a bright storeroom with shelves only half filled with plain boxes
+    rows:
+    - c214
+  - f: He expects his
+    'on': cables to keep growing
+    t: Cables up 50-60% this year, he expects
+    k: figure
+    at: BL
+    sh: m i a p w
+    set: a conveyor line carrying
+    s: a conveyor line carrying coiled purple cables in a bright factory, seen from above
+    rows:
+    - c141
+  - f: but light to
+    'on': grow faster
+    t: 'Light: more than 10 times, he expects'
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: a factory line of
+    s: a factory line of many small glowing optical modules moving fast with motion blur
+    rows:
+    - c141
+  src: 'Facts: Credo call, 1 Sep 2026 (third-party transcript); SEC EDGAR company facts (XBRL) for Credo; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
+- p: 42
+  id: c6i
+  headline: Will buyers move to light?
+  pics:
+  - f: On the December
+    'on': analyst asked
+    t: 'An analyst asked: a move to light?'
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: a desk phone with
+    s: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp
+    rows:
+    - c257
+  - f: Brennan said he
+    'on': wasn't concerned
+    t: He said he wasn't concerned
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: a calm flat lake
+    s: a calm flat lake at sunrise with one small jetty
+    rows:
+    - c121
+  - f: and he pointed
+    'on': pointed to
+    t: xAI went the other way, he said
+    k: key phrase
+    at: BL
+    sh: w i g p w
+    set: a server hall with
+    s: a server hall with neat purple cables on the racks, a coil of removed yellow fibre on the floor in front
+    small: it needed a network it could rely on
+    rows:
+    - c06
+    - c07
+  - f: which had gone
+    'on': the other way
+    t: 'The other way: light to copper'
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: a handsized signpostlike junction
+    s: a hand-sized signpost-like junction on a cable tray where yellow fibre ends and purple copper cable takes over
+    rows:
+    - c06
+  src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'
+- p: 42
+  id: c6j
+  headline: Designs can change
+  pics:
+  - f: But designs can
+    'on': designs can change
+    t: Designs can change, he added
+    k: key phrase
+    at: TR
+    sh: m i a p c
+    set: an architects drawing board
+    s: an architect's drawing board seen from above with faint unlabelled floor plan lines of rows of racks, pencil and eraser
+    rows:
+    - c121
+  - f: and connections
+    'on': become longer
+    t: 'Links can get longer, so: a wide range'
+    k: key phrase
+    at: BL
+    sh: w i a p c
+    set: a data hall seen 2
+    s: a data hall seen from above where cable runs of very different lengths fan out across the floor, some purple, some glowing fibre
+    rows:
+    - c121
+    - c122
+  - f: which was why
+    'on': upbeat
+    t: So he is upbeat about the range
+    k: key phrase
+    at: TR
+    sh: m i a p w
+    set: an orderly display tray
+    s: an orderly display tray of different cables and optical parts in a row seen from above, warm light
+    rows:
+    - c121
+    - c122
+  src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'

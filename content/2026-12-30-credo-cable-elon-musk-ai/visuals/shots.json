@@ -102,5 +102,2229 @@
   "kind": "chart",
   "tone": "warm",
   "setting": "light cables entering a rack"
+ },
+ "cr_p04_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a large plain grey"
+ },
+ "cr_p04_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a closed glass meeting"
+ },
+ "cr_p04_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one thin flexible purple"
+ },
+ "cr_p04_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view of"
+ },
+ "cr_p04_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long dark data"
+ },
+ "cr_p05_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view from"
+ },
+ "cr_p05_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a single thin flexible"
+ },
+ "cr_p05_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a small silver metal"
+ },
+ "cr_p05_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two runners in plain"
+ },
+ "cr_p05_05": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "close view of two"
+ },
+ "cr_p05_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two tall black server"
+ },
+ "cr_p05_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "several thin flexible purple"
+ },
+ "cr_p06_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "aerial view of one"
+ },
+ "cr_p06_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one very long straight"
+ },
+ "cr_p06_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a neat display of"
+ },
+ "cr_p07_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "on a grey table"
+ },
+ "cr_p07_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view of 2"
+ },
+ "cr_p07_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view of 3"
+ },
+ "cr_p07_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "the top of a"
+ },
+ "cr_p07_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty dim data"
+ },
+ "cr_p07_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a plain laptop on"
+ },
+ "cr_p07_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a closed plain paper"
+ },
+ "cr_p07_08": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty conference stage"
+ },
+ "cr_p07_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single stage microphone"
+ },
+ "cr_p08_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view of 4"
+ },
+ "cr_p08_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the front of a"
+ },
+ "cr_p08_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a vast data hall"
+ },
+ "cr_p08_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "thick neat bundles of"
+ },
+ "cr_p08_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view from 2"
+ },
+ "cr_p08_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a row of server"
+ },
+ "cr_p08_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long straight path"
+ },
+ "cr_p09_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty wooden lectern"
+ },
+ "cr_p09_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an idle dim server"
+ },
+ "cr_p09_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a large industrial hall"
+ },
+ "cr_p10_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a tangle of thin"
+ },
+ "cr_p10_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view of 5"
+ },
+ "cr_p10_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one cracked small metal"
+ },
+ "cr_p10_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "three separate large plain"
+ },
+ "cr_p10_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an engineers tool cart"
+ },
+ "cr_p10_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a data hall seen"
+ },
+ "cr_p10_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "three plain unmarked orange"
+ },
+ "cr_p10_08": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one small silver optical"
+ },
+ "cr_p10_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view of 6"
+ },
+ "cr_p10_10": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single small metal"
+ },
+ "cr_p11_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long row of"
+ },
+ "cr_p11_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a very large new"
+ },
+ "cr_p11_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view of 7"
+ },
+ "cr_p11_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "six tightly packed server"
+ },
+ "cr_p11_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a yellow tape measure"
+ },
+ "cr_p11_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a sprawling older data"
+ },
+ "cr_p11_07": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long aisle with"
+ },
+ "cr_p11_08": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single server rack"
+ },
+ "cr_p11_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a thin flexible purple"
+ },
+ "cr_p11_10": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "six server racks in"
+ },
+ "cr_p11_11": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long coil of"
+ },
+ "cr_p11_12": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a server rack row"
+ },
+ "cr_p12_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a wide workshop floor"
+ },
+ "cr_p12_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a calm orderly server"
+ },
+ "cr_p12_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a tight group of"
+ },
+ "cr_p12_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "two coiled purple cables"
+ },
+ "cr_p12_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a bright signal of"
+ },
+ "cr_p12_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long straight motorway"
+ },
+ "cr_p13_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a stapled plain white"
+ },
+ "cr_p13_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a server hall aisle"
+ },
+ "cr_p13_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a single glass of"
+ },
+ "cr_p13_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a blank paper note"
+ },
+ "cr_p13_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "six server racks all"
+ },
+ "cr_p13_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a dim server rack"
+ },
+ "cr_p13_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a tidy server rack"
+ },
+ "cr_p14_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "an empty open paper"
+ },
+ "cr_p14_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty microphone on"
+ },
+ "cr_p14_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an engineers workbench with"
+ },
+ "cr_p14_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a plain stapled press"
+ },
+ "cr_p14_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a row of plain"
+ },
+ "cr_p14_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single blank white"
+ },
+ "cr_p14_07": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a huge new data"
+ },
+ "cr_p15_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a cutopen thick cable"
+ },
+ "cr_p15_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one thick prototype cable"
+ },
+ "cr_p15_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "aerial view of a"
+ },
+ "cr_p15_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "two small stapled plain"
+ },
+ "cr_p15_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a small bare workshop"
+ },
+ "cr_p15_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large plain corporate"
+ },
+ "cr_p15_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a snowy winter town"
+ },
+ "cr_p15_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a burntout small circuit"
+ },
+ "cr_p15_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "separate loose cable parts"
+ },
+ "cr_p16_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a wooden kitchen table"
+ },
+ "cr_p16_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view from 3"
+ },
+ "cr_p16_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one complete thin flexible"
+ },
+ "cr_p16_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "extreme close view of 8"
+ },
+ "cr_p16_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty pedestal display"
+ },
+ "cr_p16_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty bar table"
+ },
+ "cr_p16_07": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two plain glass towers"
+ },
+ "cr_p16_08": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long calm wake"
+ },
+ "cr_p16_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a finished coil of"
+ },
+ "cr_p17_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one older thick dull"
+ },
+ "cr_p17_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a young green tree"
+ },
+ "cr_p17_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a busy city street"
+ },
+ "cr_p17_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a trading desk with"
+ },
+ "cr_p17_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a modest small warehouse"
+ },
+ "cr_p17_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a round pie on"
+ },
+ "cr_p17_07": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a dark data hall"
+ },
+ "cr_p17_08": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty podium with"
+ },
+ "cr_p17_09": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a calendarfree window ledge"
+ },
+ "cr_p18_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a bright tall warehouse"
+ },
+ "cr_p18_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a forklift carrying a"
+ },
+ "cr_p18_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "high stacks of plain"
+ },
+ "cr_p18_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long loading dock"
+ },
+ "cr_p18_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one huge wooden crate"
+ },
+ "cr_p18_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a warehouse floor with"
+ },
+ "cr_p18_07": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an unmarked plain white"
+ },
+ "cr_p19_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the back of an"
+ },
+ "cr_p19_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a single plain stapled"
+ },
+ "cr_p19_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a pale blue plain"
+ },
+ "cr_p19_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a single white paper"
+ },
+ "cr_p19_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a plain grey corded"
+ },
+ "cr_p19_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a quiet industrial street"
+ },
+ "cr_p19_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a warehouse workers empty"
+ },
+ "cr_p20_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a black round speakerphone"
+ },
+ "cr_p20_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty chair at"
+ },
+ "cr_p20_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a road forking in"
+ },
+ "cr_p20_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a metal weather vane"
+ },
+ "cr_p21_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an open plain accounts"
+ },
+ "cr_p21_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a warehouse with a"
+ },
+ "cr_p21_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two stacks of plain"
+ },
+ "cr_p21_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a high jump bar"
+ },
+ "cr_p21_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a nearly empty storeroom"
+ },
+ "cr_p22_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a sunrise over a"
+ },
+ "cr_p22_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a dark data hall 2"
+ },
+ "cr_p22_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a wide calm sea"
+ },
+ "cr_p22_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "rows of empty chairs"
+ },
+ "cr_p23_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one single large door"
+ },
+ "cr_p23_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a bright corridor with"
+ },
+ "cr_p23_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "aerial view of many"
+ },
+ "cr_p24_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a long completely flat"
+ },
+ "cr_p24_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a few coins left"
+ },
+ "cr_p25_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a fast freight train"
+ },
+ "cr_p25_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a sharp bend in"
+ },
+ "cr_p25_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a busy bright warehouse"
+ },
+ "cr_p25_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a huge data hall"
+ },
+ "cr_p25_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "aerial view of a 2"
+ },
+ "cr_p25_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a very long row"
+ },
+ "cr_p25_07": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "seven tall identical pallets"
+ },
+ "cr_p25_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a glass jar full"
+ },
+ "cr_p26_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a loading yard in"
+ },
+ "cr_p26_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "two stacks of plain 2"
+ },
+ "cr_p26_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a top view of"
+ },
+ "cr_p26_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a stapled plain white 2"
+ },
+ "cr_p27_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one enormous container ship"
+ },
+ "cr_p27_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an old black desk"
+ },
+ "cr_p27_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an orange cut exactly"
+ },
+ "cr_p27_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a plain white printed"
+ },
+ "cr_p27_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a very large plain"
+ },
+ "cr_p27_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "three stacks of plain"
+ },
+ "cr_p27_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two matching halves of"
+ },
+ "cr_p27_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a closed steel filing"
+ },
+ "cr_p28_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a desk calculator with"
+ },
+ "cr_p28_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a glass measuring jug"
+ },
+ "cr_p28_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "aerial view of a 3"
+ },
+ "cr_p28_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a lone tree half"
+ },
+ "cr_p28_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "one giant block of"
+ },
+ "cr_p28_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a crowd of many"
+ },
+ "cr_p29_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a low river valley"
+ },
+ "cr_p29_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "six plain paper folders"
+ },
+ "cr_p29_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "plain blank coloured index"
+ },
+ "cr_p29_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a row of six"
+ },
+ "cr_p29_05": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a playground swing high"
+ },
+ "cr_p29_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a stack of boxes"
+ },
+ "cr_p29_07": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large brass pendulum"
+ },
+ "cr_p30_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a heavy ladder leaning"
+ },
+ "cr_p30_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a warehouse where nearly"
+ },
+ "cr_p30_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "three equal stacks of"
+ },
+ "cr_p30_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a half emptied pallet"
+ },
+ "cr_p31_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single empty wooden"
+ },
+ "cr_p31_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "ocean waves rolling regularly"
+ },
+ "cr_p31_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long row of 2"
+ },
+ "cr_p31_04": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "many new server racks"
+ },
+ "cr_p31_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "five separate delivery trucks"
+ },
+ "cr_p31_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "ten equal blue blocks"
+ },
+ "cr_p32_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a lorry driving fast"
+ },
+ "cr_p32_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a lorry standing still"
+ },
+ "cr_p32_03": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a loose unfastened mooring"
+ },
+ "cr_p32_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a thick plain bound"
+ },
+ "cr_p32_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an open loading bay"
+ },
+ "cr_p33_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long server hall"
+ },
+ "cr_p33_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a short neat loop"
+ },
+ "cr_p33_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a yellow tape measure 2"
+ },
+ "cr_p33_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a bare stool under"
+ },
+ "cr_p33_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a short coil of"
+ },
+ "cr_p33_06": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a wooden jetty that"
+ },
+ "cr_p34_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a vast wide data"
+ },
+ "cr_p34_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "plain unmarked orange buckets"
+ },
+ "cr_p34_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a loose yellow fibre"
+ },
+ "cr_p34_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two server racks standing"
+ },
+ "cr_p34_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "extreme close view of 9"
+ },
+ "cr_p35_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a server hall where"
+ },
+ "cr_p35_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a plain tall glass"
+ },
+ "cr_p35_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty investor meeting"
+ },
+ "cr_p35_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two racks a few"
+ },
+ "cr_p35_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two racks a few 2"
+ },
+ "cr_p36_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a plain grey cable"
+ },
+ "cr_p36_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "aerial view of a 4"
+ },
+ "cr_p36_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a trade show booth"
+ },
+ "cr_p36_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a very long hall"
+ },
+ "cr_p36_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a small plain open"
+ },
+ "cr_p36_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a wide hall seen"
+ },
+ "cr_p37_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a hotel conference stage"
+ },
+ "cr_p37_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a stapled plain document"
+ },
+ "cr_p37_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a single microphone on"
+ },
+ "cr_p37_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one neatly coiled thin"
+ },
+ "cr_p37_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "old telephone poles with"
+ },
+ "cr_p37_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the gleaming cut end"
+ },
+ "cr_p38_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an open small wooden"
+ },
+ "cr_p38_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a bright beam of"
+ },
+ "cr_p38_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a clean room with"
+ },
+ "cr_p38_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a low modern technology"
+ },
+ "cr_p38_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a shiny silicon wafer"
+ },
+ "cr_p38_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "on a long bench"
+ },
+ "cr_p38_07": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a row of electricity"
+ },
+ "cr_p38_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a server rack with"
+ },
+ "cr_p38_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "several small silver optical"
+ },
+ "cr_p38_10": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a small plain laboratory"
+ },
+ "cr_p39_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a brass key resting"
+ },
+ "cr_p39_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "two equally tall stacks"
+ },
+ "cr_p39_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a big heap of"
+ },
+ "cr_p39_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a very long warehouse"
+ },
+ "cr_p39_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "green late spring trees"
+ },
+ "cr_p40_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long straight path 2"
+ },
+ "cr_p40_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a wide river with"
+ },
+ "cr_p40_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a tall plain white"
+ },
+ "cr_p40_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a small open black"
+ },
+ "cr_p40_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "thin yellow glass fibres"
+ },
+ "cr_p40_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a plain glass trophy"
+ },
+ "cr_p40_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a crate of small"
+ },
+ "cr_p41_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long bridge running"
+ },
+ "cr_p41_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "aerial view of a 5"
+ },
+ "cr_p41_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a bright new production"
+ },
+ "cr_p41_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a small glass chip"
+ },
+ "cr_p41_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a bright storeroom with"
+ },
+ "cr_p41_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a conveyor line carrying"
+ },
+ "cr_p41_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a factory line of"
+ },
+ "cr_p42_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a desk phone with"
+ },
+ "cr_p42_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a calm flat lake"
+ },
+ "cr_p42_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a server hall with"
+ },
+ "cr_p42_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a handsized signpostlike junction"
+ },
+ "cr_p42_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an architects drawing board"
+ },
+ "cr_p42_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a data hall seen 2"
+ },
+ "cr_p42_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an orderly display tray"
+ },
+ "cr_p43_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a thin glowing glass"
+ },
+ "cr_p43_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a server switch with"
+ },
+ "cr_p43_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "six compact racks under"
+ },
+ "cr_p43_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty speakers podium"
+ },
+ "cr_p43_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a dark closed door"
+ },
+ "cr_p44_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a lighthouse on a"
+ },
+ "cr_p44_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a thriving factory with"
+ },
+ "cr_p44_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty order tray"
+ },
+ "cr_p44_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "three giant cargo ships"
+ },
+ "cr_p44_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "coins on a dark"
+ },
+ "cr_p44_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "ten white porcelain cups"
+ },
+ "cr_p44_07": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an open warehouse gate"
+ },
+ "cr_p44_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a blank paper order"
+ },
+ "cr_p45_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a lorry park almost"
+ },
+ "cr_p45_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "closed shop shutters along"
+ },
+ "cr_p45_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a tall stack of"
+ },
+ "cr_p45_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "aerial view of many 2"
+ },
+ "cr_p45_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a very large hall"
+ },
+ "cr_p45_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a plain open crate"
+ },
+ "cr_p45_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "rows of tiny glass"
+ },
+ "cr_p46_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two separate paths leading"
+ },
+ "cr_p46_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a delivery truck at"
+ },
+ "cr_p46_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a grey cable and"
+ },
+ "cr_p46_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a plain wall clock"
+ },
+ "cr_p46_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a warehouse floor split"
+ },
+ "cr_p47_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one long thin flexible"
+ },
+ "cr_p47_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "illustration",
+  "tone": "warm",
+  "setting": "six server racks in 2"
+ },
+ "cr_p47_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a neat stack of"
+ },
+ "cr_p47_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "several plain printed pages"
+ },
+ "cr_p47_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a quiet harbour at"
+ },
+ "cr_p47_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a lone wooden signpost"
  }
 }

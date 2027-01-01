@@ -1,0 +1,328 @@
+chapter: 'Chapter 4: One buyer'
+paragraphs:
+- 25
+- 27
+scenes:
+- p: 25
+  id: c4a
+  headline: The turn
+  pics:
+  - f: When the growth
+    'on': came fast
+    t: Then growth came fast
+    k: key phrase
+    at: BL
+    sh: w o g p w
+    set: a fast freight train
+    s: a fast freight train crossing open land at sunrise, motion in the wheels
+    rows:
+    - c210
+  - f: Brennan wrote in
+    'on': December 2024
+    t: 'December 2024: the turning point'
+    k: date
+    at: TR
+    sh: m i g p w
+    set: a sharp bend in
+    s: a sharp bend in a mountain road opening onto a bright sunny valley
+    rows:
+    - c210
+  - f: In his words
+    'on': we are experiencing
+    t: '"We are experiencing even greater demand than initially projected"'
+    k: quote
+    at: R
+    sh: w i g p w
+    set: a busy bright warehouse
+    s: a busy bright warehouse with forklifts and high stacks of plain boxes on the left, the right side darker and clear
+    q:
+      who: Bill Brennan
+      when: 2 December 2024
+      where: Credo's results release
+    rows:
+    - c210
+  - f: He put that
+    'on': to AI
+    t: 'His reasons: AI, deeper customer ties'
+    k: key phrase
+    at: BL
+    sh: w i g p c
+    set: a huge data hall
+    s: a huge data hall with rows of racks lit bright blue, technicians far away rolling in a new rack
+    people: true
+    rows:
+    - c210
+  src: 'Facts: Credo Form 8-K, 2 Dec 2024.'
+- p: 25
+  id: c4b
+  headline: Seven times in two years
+  pics:
+  - f: Credo sold 193
+    'on': 193 million
+    t: Yearly sales, years to April/May
+    k: label
+    at: LB
+    sh: w o a p c
+    set: aerial view of a 2
+    s: aerial view of a very large new distribution centre with many trucks at its docks, clear light
+    g:
+      bars:
+      - label: to April 2023
+        value: 184.194
+        shown: $184.2M
+        colour: cyan
+        claim: c213
+        'on': Credo sold
+      - label: to April 2024
+        value: 192.97
+        shown: $193.0M
+        colour: yellow
+        claim: c112
+        'on': 193 million
+      - label: to May 2025
+        value: 436.775
+        shown: $436.8M
+        colour: lime
+        claim: c214
+        'on': worth
+      - label: to May 2026
+        value: 1335.116
+        shown: $1,335.1M
+        colour: orange
+        claim: c44
+        'on': 1.3 billion
+    rows:
+    - c112
+    - c44
+    - c214
+    - c213
+  - f: and 1.3 billion
+    'on': 1.3 billion
+    t: Then the year to May 2026
+    k: figure
+    at: BL
+    sh: w o g p w
+    set: a very long row
+    s: a very long row of stacked plain shipping containers glowing in late sun
+    rows:
+    - c44
+  - f: That's nearly seven
+    'on': seven times
+    t: 6.9 times in two years
+    k: figure
+    at: BL
+    sh: w i g p w
+    set: seven tall identical pallets
+    s: seven tall identical pallets of plain boxes standing in a row beside one small pallet
+    small: our sum
+    rows:
+    - c215
+  - f: and along the
+    'on': into a profit
+    t: Loss turned into a profit
+    k: key phrase
+    at: TR
+    sh: c i a p w
+    set: a glass jar full
+    s: a glass jar full of coins overflowing onto a wooden table seen from above, warm light
+    rows:
+    - c134
+    - c249
+  src: 'Facts: Credo Form 10-K, 15 Jun 2026; SEC EDGAR company facts (XBRL) for Credo; our sum.'
+- p: 26
+  id: c4c
+  headline: The latest quarter
+  pics:
+  - f: And it was
+    'on': latest quarter
+    t: 'Quarter: August-October 2026'
+    k: date
+    at: BL
+    sh: m o g p c
+    set: a loading yard in
+    s: a loading yard in autumn with fallen orange leaves and several trucks being loaded
+    rows:
+    - c37
+  - f: when Credo's sales
+    'on': doubled
+    t: 'Sales: twice a year earlier'
+    k: figure
+    at: LB
+    sh: w i g p w
+    set: two stacks of plain 2
+    s: two stacks of plain boxes in a warehouse, the right one twice as tall as the left
+    g:
+      bars:
+      - label: Aug-Oct 2025
+        value: 268.027
+        shown: $268.0M
+        colour: cyan
+        claim: c38
+        'on': sales
+      - label: Aug-Oct 2026
+        value: 540.189
+        shown: $540.2M
+        colour: yellow
+        claim: c37
+        'on': doubled
+    rows:
+    - c38
+    - c37
+    - c39
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026.'
+- p: 26
+  id: c4d
+  headline: Mostly cables
+  pics:
+  - f: Cables like the
+    'on': at every length
+    t: 'Cables: over 90% of the growth'
+    k: figure
+    at: TR
+    sh: c i a p c
+    set: a top view of
+    s: a top view of many coiled purple cables of different lengths arranged on a grey floor
+    g:
+      rings:
+      - share: 0.9
+        shown: 90%+
+        label: 'of the increase in sales: cables of all lengths'
+        claim: c137
+        'on': 90 percent
+        colour: yellow
+    rows:
+    - c137
+  - f: Credo's filing for
+    'on': how much came
+    t: '7-metre share: filing doesn''t say'
+    k: key phrase
+    at: BL
+    sh: m i a d c
+    set: a stapled plain white 2
+    s: a stapled plain white filing with faint unreadable grey lines beside one long coiled purple cable, seen from above, cool light
+    rows:
+    - c239
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026.'
+- p: 27
+  id: c4e
+  headline: One buyer, far bigger
+  pics:
+  - f: One buyer was
+    'on': far bigger
+    t: One buyer dwarfed the rest
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: one enormous container ship
+    s: one enormous container ship beside several tiny boats in a harbour on a grey morning
+    rows:
+    - c26
+  - f: On the December
+    'on': December 2026 call
+    t: '1 December 2026 call: about half'
+    k: date
+    at: TR
+    sh: c i g p w
+    set: an old black desk
+    s: an old black desk telephone with a small red light lit on a dark table, warm light
+    rows:
+    - c05
+  - f: about half of
+    'on': about half
+    t: About half, he told investors
+    k: figure
+    at: BL
+    sh: c i a p w
+    set: an orange cut exactly
+    s: an orange cut exactly in half on a dark wooden table, one half pushed forward, seen from above
+    rows:
+    - c05
+  - f: He didn't name
+    'on': Customer A
+    t: The filing names no company
+    k: key phrase
+    at: LB
+    sh: c i a d w
+    set: a plain white printed
+    s: a plain white printed page with faint unreadable grey table lines and one blank row, seen from above, warm lamp
+    g:
+      note: Credo Form 10-Q, filed 2 December 2026
+      lines:
+      - text: 'Customer A: 51%'
+        claim: c26
+        'on': filing says
+      - text: 'Name: none'
+        claim: c26
+        'on': Customer A
+    rows:
+    - c26
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
+- p: 27
+  id: c4f
+  headline: Who surged?
+  pics:
+  - f: But later on
+    'on': named xAI
+    t: Later on that call, he named xAI
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: a very large plain
+    s: a very large plain industrial data centre with white cooling units beside a wide brown river, evening light
+    small: as the customer that surged
+    rows:
+    - c04
+  - f: The next two
+    'on': 12 percent
+    t: 'Next two buyers: about 12% each'
+    k: figure
+    at: LB
+    sh: w i a p c
+    set: three stacks of plain
+    s: three stacks of plain boxes seen from above, one very large and two small
+    g:
+      bars:
+      - label: Customer A
+        value: 51
+        shown: 51%
+        colour: cyan
+        claim: c26
+        'on': next two
+      - label: Customer D
+        value: 12
+        shown: 12%
+        colour: yellow
+        claim: c36
+        'on': 12 percent
+      - label: Customer E
+        value: 12
+        shown: 12%
+        colour: lime
+        claim: c186
+        'on': no other
+    rows:
+    - c26
+    - c36
+    - c186
+  - f: That's why we
+    'on': we take
+    t: 'Our reading: Customer A is xAI'
+    k: key phrase
+    at: BL
+    sh: m i a p w
+    set: two matching halves of
+    s: two matching halves of a torn blank paper card being fitted together on a wooden table, seen from above
+    rows:
+    - c04
+    - c26
+  - f: If a filing
+    'on': we're wrong
+    t: Another name in a filing? We're wrong
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: a closed steel filing
+    s: a closed steel filing cabinet drawer slightly open in a quiet records room, cool light
+    rows:
+    - c26
+  src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Credo Form 10-Q, 2 Dec 2026.'

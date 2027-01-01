@@ -1,0 +1,157 @@
+chapter: Promise
+paragraphs:
+- 4
+- 5
+scenes:
+- p: 4
+  id: pr1
+  headline: Spring 2024
+  pics:
+  - f: The story starts
+    'on': spring of 2024
+    t: Spring 2024
+    k: date
+    at: BL
+    sh: w o g p w
+    set: a large plain grey
+    s: a large plain grey data centre building seen across a field of yellow spring blossom, bright morning, blank walls
+    rows:
+    - c12
+    - c246
+  - f: when xAI came
+    'on': xAI came
+    t: xAI comes to Credo, very frustrated
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: a closed glass meeting
+    s: a closed glass meeting room door seen from a dim corridor, warm light inside, an empty chair visible, nobody there
+    rows:
+    - c12
+  src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
+- p: 4
+  id: pr2
+  headline: A seven-metre cable
+  pics:
+  - f: What it wanted
+    'on': copper cable
+    t: A copper cable, about 23 feet
+    k: figure
+    at: TR
+    sh: w i a p w
+    set: one thin flexible purple
+    s: one thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end, laid in a long straight line across a wide polished concrete floor, seen from above at a slant
+    small: '7 metres; feet: our sum'
+    rows:
+    - c18
+    - c77
+  - f: That sounds like
+    'on': step backwards
+    t: Back to copper?
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: extreme close view of
+    s: extreme close view of the cut end of a bundle of bright bare copper wire strands on a dark table, dramatic side light
+    rows:
+    - c06
+  - f: because you may
+    'on': light has
+    t: Hasn't light already won in AI?
+    k: key phrase
+    at: LB
+    sh: w i g p c
+    set: a long dark data
+    s: a long dark data hall aisle filled with thin glowing blue glass fibre cables overhead, deep perspective, nobody there
+    rows: []
+  src: 'Facts: BofA conference transcript, 4 Jun 2026; Credo release, 10 Oct 2024; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
+- p: 5
+  id: pr3
+  headline: The trick is the plugs
+  pics:
+  - f: The trick is
+    'on': plugs
+    t: 'The trick: the plugs'
+    k: key phrase
+    at: BL
+    sh: c i a p w
+    set: extreme close view from
+    s: extreme close view from above of one small flat silver metal plug on the end of a thin flexible purple cable about as thick as a finger, lying on a dark workbench, warm lamp light
+    rows:
+    - c61
+  - f: The wire is
+    'on': thin copper
+    t: Thin copper, an ordinary plug each end
+    k: label
+    at: TR
+    sh: m i g p c
+    set: a single thin flexible
+    s: a single thin flexible purple cable about as thick as a finger coiled once on a white workbench with a small flat silver metal plug at each of its two ends, cool daylight
+    rows:
+    - c60
+  - f: and inside each
+    'on': a chip
+    t: A chip inside cleans the signal
+    k: label
+    at: BL
+    sh: c i a p c
+    set: a small silver metal
+    s: a small silver metal cable plug opened up, a tiny green circuit board with one small black chip inside, extreme close view on a dark mat
+    rows:
+    - c61
+  src: 'Facts: Credo website, 28 Apr 2026.'
+- p: 5
+  id: pr4
+  headline: A runner at each end
+  pics:
+  - f: Picture a runner
+    'on': runner
+    t: 'Our picture: a runner each end'
+    k: key phrase
+    at: TL
+    sh: w o g p w
+    set: two runners in plain
+    s: two runners in plain bright shirts standing at opposite ends of a long straight athletics track at golden hour, seen from the side, plain track without numbers
+    people: true
+    rows: []
+  - f: who reads a
+    'on': smudged note
+    t: Reads it, writes it out fresh
+    k: key phrase
+    at: BR
+    sh: c o g d w
+    set: close view of two
+    s: close view of two hands holding a crumpled smudged paper note beside a fresh clean white sheet, outdoors in warm light, no writing
+    people: true
+    rows: []
+- p: 5
+  id: pr5
+  headline: Between the racks
+  pics:
+  - f: Between racks
+    'on': racks
+    t: 'Racks: the frames holding the machines'
+    k: label
+    at: TR
+    sh: m i g p c
+    set: two tall black server
+    s: two tall black server racks standing side by side in a bright data hall, front view, small green lights
+    rows:
+    - c229
+  - f: Credo says
+    'on': replacing light
+    t: Replacing light, Credo says
+    k: key phrase
+    at: BL
+    sh: m i a p w
+    set: several thin flexible purple
+    s: several thin flexible purple cable about as thick as a fingers looping neatly between the tops of two server racks, seen from above at a slant, warm light
+    g:
+      note: Credo website, 28 April 2026
+      lines:
+      - text: displacing optical rack-to-rack connections
+        claim: c62
+        'on': replacing light
+    rows:
+    - c62
+  src: 'Facts: phoenixNAP; Credo website, 28 Apr 2026.'
