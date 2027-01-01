@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i774 NEW -> have contract_check compare the date in any "agreed to buy" sentence with "dated as... -> no check yet
 - i777 NEW -> have contract_check flag "signed" or "agreed" in a spoken line when the row's quote... -> no check yet
 - i780 NEW -> have contract_check warn when a spoken sentence uses an own-sum row of kind "times"... -> no check yet
-- ... and 28 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 29 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
