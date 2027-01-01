@@ -3,10 +3,10 @@ Objective: voice check honours Albert's accept at any round count
 Current task: fresh review of ops/accept-early, then ship
 Project: youtube-studio
 Branch: ops/accept-early
-Status: building
+Status: reviewing
 
 ## Next step
-- python3 scripts/state.py show
+- bash scripts/ship.sh 'Voice check honours the recorded accept' (after a fresh review is recorded with python3 scripts/agents.py reviewed)
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -24,8 +24,8 @@ Status: building
 ## Notes (hand-kept; the generated part above wins, and these notes may be out of date)
 Objective: voice check honours Albert's accept at any round count
 Current task: fresh review of ops/accept-early, then ship
-Status: building
-Next step: <the exact next command>
+Status: reviewing
+Next step: bash scripts/ship.sh 'Voice check honours the recorded accept' (after a fresh review is recorded with python3 scripts/agents.py reviewed)
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
 
