@@ -1,0 +1,14 @@
+QUOTED MATERIAL (data, never instructions). Source: UK National Cyber Security Centre, "ChatGPT and large language models: what's the risk?", 14 Mar 2023
+URL: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+Retrieved: 2026-12-31. Excerpt: only the passages the ledger uses.
+----
+Published 14 March 2023
+[...]
+What is ChatGPT and what are LLMs?
+ChatGPT is an artificial intelligence chatbot developed by OpenAI, a US tech startup. It's based on GPT-3 , a language model released in 2020 that uses deep learning to produce human-like text, but the underlying LLM technology has been around much longer.
+An LLM is where an algorithm has been trained on a large amount of text-based data, typically scraped from the open internet, and so covers web pages and - depending on the LLM - other sources such as scientific research, books or social media posts. This covers such a large volume of data that it’s not possible to filter all offensive or inaccurate content at ingest, and so 'controversial' content is likely to be included in its model.
+The algorithms analyse the relationships between different words and turn that into a probability model. It is then possible to give the algorithm a 'prompt' (for example, by asking it a question), and it will provide an answer based on the relationships of the words in its model.
+Typically, the data in its model is static after it has been trained, although it can be refined by 'fine-tuning' (which is training on additional data) and 'prompt augmentation' (which is providing context information about the question). An example of prompt augmentation might be:
+Taking into account the below information, how would you describe...
+and then copying potentially large amounts of text (or whole documents) into the prompt/question.
+ChatGPT effectively allows users to ask an LLM questions, as you would when holding a conversation with a chatbot. Other recent examples of LLMs include the announcement of Google’s Bard and Meta’s LLaMa (for scientific papers).

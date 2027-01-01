@@ -396,8 +396,8 @@
 "s": 1,
 "sec": "Chapter 2: Under oath",
 "vis": "A step back, date card DECEMBER 2020; an emptying desk in an office at dusk; card OPENAI: \"DARIO AMODEI, VP OF RESEARCH, IS LEAVING\" (c02, 29 DECEMBER 2020); then JANUARY 2021: ANTHROPIC STARTS (c04), card SEVEN CO-FOUNDERS, AMONG THEM DARIO AND DANIELA AMODEI, BROTHER AND SISTER (c38, c229, c266); then his words, \"IT WOULD BE GREAT TO HAVE AN ORGANIZATION LIKE TOP TO BOTTOM WAS JUST FOCUSED ON THIS BET\", FUTURE OF LIFE INSTITUTE PODCAST, 4 MARCH 2022 (c09); small card SERIES A FUNDING: $124M, MAY 2021, LED BY JAAN TALLINN (c05, c06). Source: OpenAI, 29 Dec 2020; Anthropic 424B4; FLI Podcast transcript.",
-"text": "He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
-"say": "He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela."
+"text": "He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.",
+"say": "He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela."
 },
 {
 "p": 15,
@@ -420,8 +420,8 @@
 "s": 0,
 "sec": "Chapter 2: Under oath",
 "vis": "A very large cheque on the counter, $580 MILLION, 29 APRIL 2022 (c10); name card LED BY SAM BANKMAN-FRIED, FTX (c11); then a courthouse at night, card CONVICTED OF FRAUD; SENTENCED 28 MARCH 2024: 25 YEARS (c199, c198), small print APPEAL FAILED, 12 JUNE 2026 (c200); then card FTX'S BANKRUPT ESTATE SOLD ITS ANTHROPIC SHARES: ABOUT $1.3 BILLION IN ALL, FOR A $500 MILLION STAKE, THE BLOCK, 1 JUNE 2024 (c204, c201); small print THE PROCEEDS WENT TO THE ESTATE. Never say or draw that Anthropic's money was stolen: no document we read traces it. Source: Anthropic, 29 Apr 2022; US Department of Justice; FTX court filing; The Block.",
-"text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of the crypto exchange FTX.",
-"say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of the crypto exchange FTX."
+"text": "One big funding round, 580 million dollars of new money in April 2022, came from investors led by Sam Bankman-Fried of the crypto exchange FTX.",
+"say": "One big funding round, five hundred and eighty million dollars of new money in April twenty twenty-two, came from investors led by Sam Bankman-Fried of the crypto exchange FTX."
 },
 {
 "p": 16,
@@ -708,8 +708,8 @@
 "s": 1,
 "sec": "Chapter 4: The bet",
 "vis": "Chapter card 4, THE BET; a bare stage, two chairs, a spotlight, no drawn likeness; tag DEALBOOK SUMMIT, 3 DECEMBER 2025, WITH ANDREW ROSS SORKIN; \"PULL THE RISK DIAL TOO FAR\" (c24), small print HE DID NOT SAY WHICH RIVALS; then \"I TRY TO PLAN IN A CONSERVATIVE WAY, SO I PLAN FOR THE LOWER SIDE OF IT.\" (c25); small card NOV 2025: MICROSOFT INVESTS UP TO $5B, NVIDIA UP TO $10B, ANTHROPIC PROMISES MICROSOFT $30B, ONE PAGE, ONE DAY (c103, c104). Source: The New York Times, recording of the DealBook interview, 3 Dec 2025; Microsoft, 18 Nov 2025.",
-"text": "On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\".",
-"say": "On stage at the DealBook Summit in December twenty twenty-five, he said some players in AI pull the risk dial too far."
+"text": "On stage at the DealBook Summit, a New York Times event, in December 2025, he said some players in AI \"pull the risk dial too far\".",
+"say": "On stage at the DealBook Summit, a New York Times event, in December twenty twenty-five, he said some players in AI pull the risk dial too far."
 },
 {
 "p": 24,
@@ -868,8 +868,8 @@
 "s": 4,
 "sec": "Chapter 4: The bet",
 "vis": "The receipt, full screen, phone-size type, one line at a time, never drawn as slices of the total: TOTAL $900.9 BILLION, NEARLY ALL FOR COMPUTERS (c81); GOOGLE: AT LEAST $121B (c88); EQUIPMENT LEASED FROM BROADCOM: ABOUT $161B OF RENT (c94), small print BROADCOM HAS PASSED PART OF THESE LEASES TO FINANCING FIRMS, card BROADCOM'S CREDIT LINE: UP TO $42B, ONLY FOR RENT UNDER ITS 2026 LEASE, NOTHING DRAWN BY 30 SEPTEMBER 2026 (c96, c97); SPACEX: UP TO ABOUT $120B (c91), small print HOW MUCH OF IT IS IN THE $900.9B: NOT STATED, small print EITHER SIDE CAN LEAVE AFTER EARLY 2027 (c92); then, two at a time, AMAZON AT LEAST $110B (c89), MICROSOFT AT LEAST $47.2B (c87); NSCALE UP TO $44.6B, NO BINDING FINANCING YET, ITS DRAFT PROSPECTUS OF 12 NOVEMBER 2026 SAYS (c99, c100), LAMBDA $41.3B, OF WHICH ABOUT $34.9B CAN ALREADY BE ENDED BY EITHER SIDE (c101, c102); card LEFT OUT OF THE TOTAL: $150B TO $175B MORE, ITS OWN ESTIMATE (c82); then on its own, never added to it, AMD, WITH NO FIXED SUM: OVER $20B EXPECTED (c98); then quote card \"THOSE OBLIGATIONS ARE EFFECTIVELY DEBTS IN A LEGAL AND PRACTICAL SENSE\", MATT SCHERER, 2 NOVEMBER 2026 (c150), label HIS ARGUMENT, AT LEAST $582 BILLION THAT HE COUNTS AS NOT CANCELLABLE (c311); the quote card never shares the frame with $900.9B or SpaceX. Source: Anthropic 424B4; Nscale S-1/A; Tech Policy Press.",
-"text": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
-"say": "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
+"text": "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
+"say": "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense."
 },
 {
 "p": 29,
@@ -924,8 +924,8 @@
 "s": 0,
 "sec": "Chapter 4: The bet",
 "vis": "The company's reply, the same size as the two bars of the picture before: CASH + SALES + CREDIT LINE COVER AT LEAST THE NEXT 12 MONTHS, IT SAID ON 18 NOVEMBER 2026 (c241); last picture, the till beside the first metre of receipt, the rest of the receipt running on out of the frame. Source: Anthropic 424B4; our sum.",
-"text": "The company said in November 2026 that its cash, its sales and its credit line together were enough for at least the next 12 months.",
-"say": "The company said in November twenty twenty-six that its cash, its sales and its credit line together were enough for at least the next twelve months."
+"text": "The company said in November 2026 that its cash, its sales and its credit line, a loan it can draw on when it needs to, together were enough for at least the next 12 months.",
+"say": "The company said in November twenty twenty-six that its cash, its sales and its credit line, a loan it can draw on when it needs to, together were enough for at least the next twelve months."
 },
 {
 "p": 31,
@@ -1004,8 +1004,8 @@
 "s": 4,
 "sec": "Chapter 5: Listing day",
 "vis": "The Nasdaq front on a cold morning, ticker lights, no price shown beside any later price; tag 19 NOVEMBER 2026 (c108); tag RAISED IN ALL: ABOUT $119.5B, THE FOUNDERS' SHARES INCLUDED (c109), OF IT ABOUT $26B IN A PRIVATE SALE TO SEVEN COMPANIES, GOOGLE, MICROSOFT AND BROADCOM AMONG THEM (c115); small card BANKS' FEE $550M (c113); then the prospectus lands on the counter open at the loss: NET LOSS, JANUARY TO SEPTEMBER 2026: $104 BILLION (c67), and in the same frame ABOUT NINE TENTHS: A CHANGE IN PAPER VALUE (c68, c181); the coin and its wall-filling shadow from chapter 3 return, with no figure and no equals sign between the two companies' books; card ALL NOTES IN ANTHROPIC'S BOOKS: $130.5B (c301); then CASH LEFT AFTER DAY-TO-DAY BILLS, SAME NINE MONTHS: +$6.6B (c70), small print right under it, NOT TAKEN OFF YET: EQUIPMENT BOUGHT, $0.9B (c318), AND LEASED EQUIPMENT PAID AHEAD, $2.0B (c348); small print TIMING INSIDE IT, ALWAYS BOTH TOGETHER: BILLS AND OTHER COSTS NOT YET PAID +$4.4B (c317), MONEY CUSTOMERS STILL OWED -$7.1B (c342); then, the same size as the $6.6B, the prospectus: IT EXPECTS \"SIGNIFICANT NET CASH USED IN OPERATING AND INVESTING ACTIVITIES FOR THE FORESEEABLE FUTURE\" (c338); all three stay together; MEANS line: \"MEANS: MOST OF THE LOSS WAS NEVER SPENT\". Source: Anthropic 8-K, 25 Nov 2026; 424B4; our sum.",
-"text": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.",
-"say": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss."
+"text": "Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.",
+"say": "Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss."
 },
 {
 "p": 33,
@@ -1044,8 +1044,8 @@
 "s": 3,
 "sec": "Chapter 5: Listing day",
 "vis": "Three dated cards in a row, the same size: 1, JUNE 2025: THE COMPANY BUYS SHARES BACK, BOTH AMODEIS SELL (c226, c227), $1,153,087 ABOVE FAIR VALUE TO EACH (c228); 2, APRIL 2026: A GROUP OF SHAREHOLDERS BUYS, BOTH SELL AGAIN (c118, c265); 3, NOVEMBER 2026: seven equal envelopes leave the shop, ABOUT $1.96B IN ALL (c182, c183), ABOUT $280M EACH, BEFORE FEE AND TAX (c184); small print FIRST TWO SALES: HOW MUCH EACH SOLD IS NOT GIVEN; name cards DARIO AMODEI, CHIEF EXECUTIVE and DANIELA AMODEI, PRESIDENT AND CHAIR OF THE BOARD (c266). Source: Anthropic 424B4; 8-K, 25 Nov 2026; our sums.",
-"text": "It paid each of them over a million dollars more than their shares' fair value.",
-"say": "It paid each of them over a million dollars more than their shares' fair value."
+"text": "It paid each of them over a million dollars more than their shares' fair value, an estimate of what they were worth.",
+"say": "It paid each of them over a million dollars more than their shares' fair value, an estimate of what they were worth."
 },
 {
 "p": 34,
@@ -1228,8 +1228,8 @@
 "s": 2,
 "sec": "Chapter 6: What if the customers leave?",
 "vis": "The other side, the same size and weight: the opinion's words, \"WHETHER CLAUDE WOULD PERFORM AS NEEDED AND INTENDED\" (c248), label THE GOVERNMENT'S CONCERN, AS THE COURT PUT IT; stamp FEBRUARY 2026: TO BE NAMED A \"SUPPLY-CHAIN RISK\" (c246); tag 6 MARCH 2026: REMOVE WITHIN 180 DAYS (c264); CONTRACTORS: NOT IN THEIR WORK FOR THE DEPARTMENT; then two courthouses side by side, CALIFORNIA, 27 AUGUST 2026: LARGELY FOR ANTHROPIC (c160) and WASHINGTON, 25 SEPTEMBER 2026: 2 TO 1 AGAINST IT (c161), stamp TWO COURTS, TWO DIFFERENT LAWS; under each, in the same size, what it found: CALIFORNIA, THE PROSPECTUS SAYS: \"RETALIATORY ACTS MEANT TO PUNISH US FOR SPEECH\" (c339) and WASHINGTON: NOT RETALIATION, IT WAS OVER A CONTRACT TERM (c340); card CALIFORNIA: GOVERNMENT HAS APPEALED THE FINAL JUDGMENT (c160); small print WASHINGTON: REHEARING ASKED, GOVERNMENT OPPOSES IT (c222); no winner named. Source: D.C. Circuit opinion; Anthropic 424B4; Law360, 18 Nov 2026.",
-"text": "Hegseth directed it in February 2026 to name Anthropic a supply-chain risk.",
-"say": "Hegseth directed it in February twenty twenty-six to name Anthropic a supply-chain risk."
+"text": "Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security.",
+"say": "Hegseth directed it in February twenty twenty-six to name Anthropic a supply-chain risk, a supplier seen as a danger to national security."
 },
 {
 "p": 39,

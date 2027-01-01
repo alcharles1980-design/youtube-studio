@@ -91,10 +91,10 @@ WARN     two: "Another analyst, Gil Luria, looked at who would be hurt if everyo
 WARN     half: "Amodei half answered that in the Senate in July 2023, when he said Google's investment "came with a "
 WARN     two: "Two things are still unknown. One is whether the customers will keep paying. The other is how much t"
 PASS  QUOTES: 31 quotation(s) in the script are in the ledger, word for word
-PASS  CLAIMS: 104 of 104 spoken numbers are in the ledger (scope: all); 354 rows, 271 on primary sources
+PASS  CLAIMS: 104 of 104 spoken numbers are in the ledger (scope: all); 359 rows, 276 on primary sources
 WARN  QUOTE-GROUND: 2 finding(s), first: c199 value 7 is not written in its own quote: "Bankman-Fried was previously found guilty on two counts of wire fraud, tw (python3 pipeline/qa/quote_ground.py content/2026-12-30-anthropic)
 PASS  XBRL-MATCH: 0 row(s) equal to the saved XBRL facts; 142 filing or source number(s) with no XBRL behind them (not checked here); 0 XBRL file(s) saved
-PASS  EVIDENCE: 305 claim row(s) have their evidence file on disk with the recorded sha256
+PASS  EVIDENCE: 310 claim row(s) have their evidence file on disk with the recorded sha256
 WARN  CLAIM-WORDS: 2 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
 WARN     SCREEN: c4e (row c88, c91, c96) "Broadcom leases: about $161bn of rent": the voice says "some" ("n agreed to lend it money for some of the rent. SpaceX, the rocket company"), the screen does not
 WARN     SCREEN: c4e (row c88, c91, c96) "Broadcom may lend up to $42bn, only for its 2026 lease rent": the voice says "some" ("n agreed to lend it money for some of the rent. SpaceX, the rocket company"), the screen does not
@@ -167,55 +167,55 @@ WARN     c334: not a deal: a funding condition, the deal itself is in c116
 WARN     c337: not a deal: a funding condition, the deal itself is in c282
 WARN     c348: not a deal: a total of prepayments, no seller named
 PASS  COUNTERPARTY: 18 deal row(s), each with a current look at the other party's filings
-PASS  SOURCES-ROWS: every ledger row the script speaks (201 phrases) is named in its Sources section
+PASS  SOURCES-ROWS: every ledger row the script speaks (208 phrases) is named in its Sources section
 PASS  VALUE: brief.md says three things the viewer can explain after watching
 PASS  VALUE: 49 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
-PASS  VALUE: 305 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
-PASS  STORY: 14 quote moments of Dario Amodei, first at word 195, longest stretch 396 words of 3018
-WARN  NAMES: 47 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+PASS  VALUE: 310 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 14 quote moments of Dario Amodei, first at word 195, longest stretch 412 words of 3068
+WARN  NAMES: 52 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
 WARN     AI: "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI "
 WARN     All: "Amodei wrote in January 2026, "All of Anthropic's co-founders have pledged to donate 80% o"
 WARN     American: "The week he met Hegseth, Amodei told the American network CBS that the "impact of this des"
 WARN     Amodei: "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dolla"
-WARN     Bankman-Fried: "One big funding round, 580 million dollars in April 2022, came from investors led by Sam B"
+WARN     Bankman-Fried: "One big funding round, 580 million dollars of new money in April 2022, came from investors"
 WARN     Block: "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had pai"
 WARN     Broadcom: "The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money"
 WARN     Brookhart: "And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to "
 WARN     CBS: "The week he met Hegseth, Amodei told the American network CBS that the "impact of this des"
 WARN     California: "A California court ruled largely in its favour, and the government has appealed."
+WARN     ChatGPT: "He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research"
 WARN     Claude: "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI "
-WARN     Daniela: "He had left the AI company OpenAI, where he helped lead the research, in December 2020, an"
+WARN     Daniela: "He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research"
 WARN     Dario: "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dolla"
-WARN     DealBook: "On stage at the DealBook Summit in December 2025, he said some players in AI "pull the ris"
+WARN     DealBook: "On stage at the DealBook Summit, a New York Times event, in December 2025, he said some pl"
 WARN     Dimon: "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now."
 WARN     Dwarkesh: "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion d"
 WARN     East: "Amodei wrote to his staff in July 2025 about taking it from the Middle East."
 WARN     Emirati: "MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another"
-WARN     FTX: "One big funding round, 580 million dollars in April 2022, came from investors led by Sam B"
+WARN     FTX: "One big funding round, 580 million dollars of new money in April 2022, came from investors"
 WARN     Gil: "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other comp"
 WARN     Google: "Amodei was under oath, on 25 July 2023, when a senator asked him about Google."
 WARN     Hawley: "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amo"
 WARN     Hegseth: "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026."
 WARN     I'm: ""This is a real downside and I'm not thrilled about it," he wrote."
+WARN     Institute: "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the p"
 WARN     JPMorgan: "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now."
 WARN     Jamie: "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now."
 WARN     Joey: "And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to "
 WARN     Josh: "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amo"
 WARN     Luria: "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other comp"
 WARN     MGX: "MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another"
-WARN     Matt: "One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively"
+WARN     Markets: "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the p"
+WARN     Matt: "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the p"
 WARN     Middle: "Amodei wrote to his staff in July 2025 about taking it from the Middle East."
 WARN     Nasdaq: "Six days later, its shares began trading on the Nasdaq stock exchange."
-WARN     OpenAI: "He had left the AI company OpenAI, where he helped lead the research, in December 2020, an"
+WARN     Open: "One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the p"
+WARN     OpenAI: "He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research"
 WARN     Pete: "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026."
 WARN     Podcast: "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion d"
-WARN     Qatar: "About six weeks later, Anthropic listed Qatar's state investment fund among its investors."
-WARN     Reddit: "The company is being sued over how it sells its subscriptions, and by music publishers, th"
-WARN     SEC: "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of "
-WARN     Sam: "One big funding round, 580 million dollars in April 2022, came from investors led by Sam B"
-PASS  FIX-QUOTES: 11 changed sentence(s) since the reviewed script, each with a quoted source line found in research/sources
+PASS  FIX-QUOTES: 18 changed sentence(s) since the reviewed script, each with a quoted source line found in research/sources
 PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
-WARN  REVIEWED-VERSION: 2027-01-01_fact_review_draft15.md read script bd53116035d5, but the script now is b03e0100a35a: the latest draft has no fact review (a fresh fact-checker, then a new review file)
-WARN  LEDGER-CHANGED: 10 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob b69926c990b4d22ca4bbef05cb53b8162a213d9d): the fact-checker re-opens c11, c48, c50, c155, c204, c275, c314, c352, c353, c354
+WARN  REVIEWED-VERSION: 2027-01-01_fact_review_draft15.md read script bd53116035d5, but the script now is dd254c06aaff: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+WARN  LEDGER-CHANGED: 20 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob b69926c990b4d22ca4bbef05cb53b8162a213d9d): the fact-checker re-opens c02, c10, c11, c25, c48, c50, c155, c204, c241, c246, c275, c314, c352, c353, c354, c355, c356, c357, c358, c359
 
 0 FAIL, 42 WARN  (stage: script)

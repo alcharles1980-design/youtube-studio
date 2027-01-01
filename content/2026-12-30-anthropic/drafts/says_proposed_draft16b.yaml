@@ -1,0 +1,86 @@
+# script draft 16, second pass (1 Jan 2027): plain phrases at first mentions, on the showrunner's decision. Applied by script-anthropic-16.
+says:
+  c02:
+  - He had left the AI company OpenAI
+  - where he helped lead the research, in December 2020
+  c10:
+  - 580 million dollars of new money in April 2022
+  c25:
+  - On stage at the DealBook Summit, a New York Times event, in December 2025
+  - I try to plan in a conservative way, so I plan for the lower side of it.
+  c241:
+  - The company said in November 2026 that its cash, its sales and its credit line
+  - together were enough for at least the next 12 months
+  c246:
+  - Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security
+new_rows:
+- id: c355
+  fact: OpenAI makes ChatGPT.
+  says:
+  - the maker of ChatGPT
+  used_in:
+  - script
+  as_of: '2023-03-14'
+  source: 'UK National Cyber Security Centre, "ChatGPT and large language models: what''s the risk?", 14 Mar 2023'
+  url: https://www.ncsc.gov.uk/blog-post/chatgpt-and-large-language-models-whats-the-risk
+  kind: primary
+  quote: ChatGPT is an artificial intelligence chatbot developed by OpenAI, a US tech startup
+  retrieved: '2026-12-31'
+  saved: research/sources/ncsc-2023-03-14-chatgpt-and-llms-excerpt.txt
+  note: 'Plain-word gloss, draft 16. Excerpt copied from the Oracle video''s folder, where it was saved on 31 Dec 2026 (its row c265).'
+- id: c356
+  fact: The credit line (the A&R Credit Facility) is a loan Anthropic can draw on and pay back as it needs.
+  says:
+  - a loan it can draw on when it needs to
+  used_in:
+  - script
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 171
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: We may borrow, repay, and reborrow amounts under the A&R Credit Facility from time to time
+  retrieved: '2027-01-01'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: 'Plain-word gloss, draft 16. Nothing was drawn on it at 30 Sep 2026 (same page); it has conditions, as loans do.'
+- id: c357
+  fact: Before the listing the fair value of Anthropic's shares was an estimate, because they were not publicly traded.
+  says:
+  - an estimate of what they were worth
+  used_in:
+  - script
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 182
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: Because our common stock is not yet publicly traded, we must estimate the fair value of our common stock
+  retrieved: '2027-01-01'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: 'Plain-word gloss, draft 16. c228 says "fair market value" of the shares bought back in June 2025, before any listing.'
+- id: c358
+  fact: Matt Scherer is a fellow at the Open Markets Institute; the Roosevelt Institute presents him as a policy expert.
+  says:
+  - a policy expert at the Open Markets Institute
+  used_in:
+  - script
+  as_of: '2026-12-03'
+  source: Roosevelt Institute, "Policy Experts Discuss Anthropic and the Generative-AI Economy's Financing Web", 3 Dec 2026
+  url: https://rooseveltinstitute.org/blog/policy-experts-discuss-anthropic-and-the-generative-ai-economys-financing-web/
+  kind: primary
+  quote: Matthew U. Scherer, fellow at the Open Markets Institute and Good Life Resident on AI at Roosevelt
+  retrieved: '2026-12-30'
+  saved: research/sources/roosevelt-2026-12-03-circular-financing-excerpt.txt
+  note: 'Plain-word gloss, draft 16. "Policy expert" is the page''s own title ("Policy Experts Discuss ..."). It says what he does, not that he is right: the film still calls him a critic.'
+- id: c359
+  fact: Convertible promissory notes are debt that can turn into shares.
+  says:
+  - a kind of loan that could be turned into shares
+  used_in:
+  - script
+  as_of: '2026-11-18'
+  source: Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, accession 0001628280-26-074944, page 65
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+  kind: primary
+  quote: repay such indebtedness and repay the amounts outstanding under the A&R Credit Agreement or outstanding convertible promissory notes at the applicable maturity
+  retrieved: '2027-01-01'
+  saved: research/sources/anthropic-2026-11-19-424b4.txt
+  note: 'Plain-word gloss, draft 16: a note that is repaid at a set date (maturity) is a loan; "convertible" = it can become shares.'

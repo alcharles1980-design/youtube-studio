@@ -1,4 +1,4 @@
-sentences 192, words 3018, mean 15.7, sd 7.1, short(<=5) 8, long(>=25) 23
+sentences 192, words 3068, mean 16.0, sd 7.4, short(<=5) 8, long(>=25) 26
 questions: 9
 
 PHRASE HITS
@@ -9,6 +9,7 @@ TRIPLETS
    he explained in March 2022, on making AI much bigger, and safe.
    where it bills the customer, keeps a fee and passes on the rest.
    It's a pace, not a forecast, and sales have been growing.
+   in November 2026 that its cash, its sales and its credit line,
    Google, Microsoft and Broadcom among them.
     was the buyer in June 2025, when Amodei and his sister,
    Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons.
@@ -30,7 +31,7 @@ NOT-X-BUT-Y / FRAGMENT FLOURISHES
 R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
 
 FILLER / LABELS (F2, F3)
-  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively debts in a legal and practical sense".
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are "effectively debts in a legal and p
   [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small".
   [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] But "for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models".
 
@@ -59,12 +60,12 @@ UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are igno
   ['analyst']: And the analyst Joey Brookhart told the news site TechCrunch...
 
 RHYTHM (F14)
-  sentence-length variation (CV) 0.45  [flag < 0.35; human prose ~0.5-0.9]
+  sentence-length variation (CV) 0.46  [flag < 0.35; human prose ~0.5-0.9]
   longest flat run (neighbours within 3 words): 5  [flag >= 5]
-  spoken sentences over 25 words: 19  [ear rule: one breath; keep few]
+  spoken sentences over 25 words: 22  [ear rule: one breath; keep few]
   distinct first words: 0.42  [flag < 0.6 when > 15 sentences]
   spoken paragraphs over 120 words: 1  [flag: split it, or give the listener a rest]
-    133 words: Six days later, its shares began trading on the Nasdaq stock exchange. The sale 
+    137 words: Six days later, its shares began trading on the Nasdaq stock exchange. The sale 
 
 PERIOD SWITCH (the period changes between figures of one section: is each one named?)
   a quarter -> nine months: For every dollar Anthropic sold that quarter, by our sum, it had costs | But over the first nine months of 2026, by our sum, no more than about a quarter of the co
@@ -78,7 +79,7 @@ SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why 
 
 SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
   So when money goes into Anthropic, who ends up with it? | By the end, you'll know where a customer's dollar goes, where an inves
-  Why did he need money like that? | He had left the AI company OpenAI, where he helped lead the research, 
+  Why did he need money like that? | He had left the AI company OpenAI, the maker of ChatGPT, where he help
 
 FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
 
