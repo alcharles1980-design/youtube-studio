@@ -116,7 +116,7 @@ scenes:
   t0: 9.27
   dur: 4.81
   pictures:
-  - file: visuals/backgrounds/an_p03_05.jpg
+  - file: visuals/backgrounds/dr_p00_years.jpg
     from_words: and it's more than
     words: and it's more than it sold
     seconds: 2.22
@@ -126,15 +126,31 @@ scenes:
       arrives_on: more than
       place: bottom left
       at_about_s: 9.98
-      number_style: O
-    layout: photo
+      number_style: T
+    layout: chart
+    rows:
+    - c43
+    - c44
+    - c45
     credit: ILLUSTRATION
+    graphic:
+      title: SALES BY YEAR
+      list:
+      - n: '2023'
+        text: $41m
+        claim: c43
+      - n: '2024'
+        text: $386m
+        claim: c44
+      - n: '2025'
+        text: $4.6bn
+        claim: c45
     shot:
-      framing: close
+      framing: medium
       place: inside
-      angle: aerial
-      kind: photo
-      tone: warm
+      angle: ground
+      kind: chart
+      tone: cool
   - file: visuals/backgrounds/an_p00_05.jpg
     from_words: in 2023,
     words: in 2023, 2024 and 2025 put together.
@@ -219,7 +235,7 @@ scenes:
       title: PROMISED TO SPEND
       terms:
       - big: About $900bn
-        small: committed spend, the prospectus calls it
+        small: committed spend
         claim: c81
         'on': 900 billion
         colour: yellow
@@ -257,7 +273,7 @@ scenes:
   t0: 21.48
   dur: 4.07
   pictures:
-  - file: visuals/backgrounds/an_p02_01.jpg
+  - file: visuals/backgrounds/dr_p02_inflow.jpg
     from_words: So when money goes
     words: So when money goes into Anthropic,
     seconds: 2.22
@@ -265,7 +281,7 @@ scenes:
       type: key phrase
       words: Money goes in
       arrives_on: into Anthropic
-      place: bottom left
+      place: top left, under the headline
       at_about_s: 22.76
     layout: photo
     credit: ILLUSTRATION
@@ -273,7 +289,7 @@ scenes:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: illustration
       tone: warm
   - file: visuals/backgrounds/an_p02_02.jpg
     from_words: who ends up
@@ -375,11 +391,11 @@ scenes:
     - c256
     credit: ILLUSTRATION
     graphic:
-      title: COMPUTER BILL, JAN TO SEP 2026 (OUR SUM)
+      title: OUR SUM
       rings:
       - share: 0.256
         shown: 26%
-        label: 'at most, on serving paying customers (grey: the rest)'
+        label: 'at most, to serve paying customers (grey: the rest)'
         claim: c255
         'on': most
         colour: yellow
@@ -433,18 +449,18 @@ scenes:
     - c112
     credit: ILLUSTRATION
     graphic:
-      title: HIS OWN SHARE SALES
+      title: ''
       points:
       - when: June 2025
-        what: Sold to the company
+        what: ''
         claim: c227
         'on': sold shares
       - when: April 2026
-        what: Sold to shareholders
+        what: ''
         claim: c265
         'on': of his own
       - when: November 2026
-        what: Sold when shares went public
+        what: ''
         claim: c112
         'on': three times
         state: 'on'

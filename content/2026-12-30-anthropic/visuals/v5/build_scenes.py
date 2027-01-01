@@ -506,8 +506,10 @@ for j, i in enumerate(use):
         if el['k'] == 'say': SAY = el
     if isfull:
         ge, whole = full_el(s, pic, key, t, end); add.insert(1, ge)
+        if ge.get('box') and ge['k'] == 'gshare' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
+            ge['box'] = [*ge['box'][:3], ge['box'][3] - 70]                    # the words beside the ring stay above the source line
         if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline
-        if ge['k'] == 'gchart' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and any(len(str(i_[0])) > 32 for i_ in ge['items']):
+        if ge['k'] == 'gchart' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 60]                    # a bar label on two lines stays above the source line
         WHOLE.append((key, ge['k'], round(end - whole, 2), hold(parts(pic)[0], key)))
     g = None if isfull else GRAPH.get(key)
@@ -530,10 +532,11 @@ for j, i in enumerate(use):
     hidden = pic['credit'] == 'ILLUSTRATION' and not ILLUSTRATION_LABEL
     if not hidden: add.append(dict(k='src', cr=1, t=esc(pic['credit']), top=True, t0=round(t + 0.2, 3), t1=round(end - 0.02, 3)))
     bottom_right = pic['text']['place'] in ('bottom right', 'lower band, full width')
-    if sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
+    whole_ = sc['scene'] in GRAPH.get('source_all', [])      # the source line stands from the scene's first picture to its end
+    if sc.get('source_line') and s['pi'] == (0 if whole_ else len(sc['pictures']) - 1):
         # over a made picture a news outlet's name reads as a photo credit: "Facts: " says what the line is (safety review of v6)
         cited = ('Facts: ' if pic['credit'].startswith(MADE) and not sc['source_line'].startswith('Facts:') else '') + sc['source_line']
-        add.append(dict(k='src', t=esc(cited), left=bottom_right, t0=round(t + 0.05, 3), t1=round(end - 0.02, 3)))
+        add.append(dict(k='src', t=esc(cited), left=bottom_right, t0=round(t + 0.05, 3), t1=round((min(scene_end[sc['scene']] - T0, TOTAL) if whole_ else end) - 0.02, 3)))
     if isfull and pic['text'].get('small'):     # a full-frame graphic has no card to hold the plan's small print: it gets its own line, in the free bottom corner
         add.append(dict(k='src', size=36, t=esc(pic['text']['small']), left=not (sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and bottom_right), t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
     said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)

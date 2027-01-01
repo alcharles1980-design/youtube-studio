@@ -25,12 +25,12 @@ images:
     w: 1920
     h: 1088
     setting: till drawer
-  an_p03_05:
+  dr_p00_years:
     p: 0
-    note: three large plain gold tokens in a row in an open polished wooden box on a warm wooden table, seen from above, close.
+    note: a drawn ruled ledger page in deep blue, soft light.
     w: 1920
     h: 1088
-    setting: three tokens in a box
+    setting: drawn ledger page
   an_p00_05:
     p: 0
     note: a long empty dark deep bottle green shop counter against a plain deep blue wall, soft evening light.
@@ -57,12 +57,12 @@ images:
     w: 1920
     h: 1088
     setting: open accelerator racks, close
-  an_p02_01:
+  dr_p02_inflow:
     p: 2
-    note: very close view of one thick brass token with a plain blank face standing on edge on a brass ledge against a deep bottle green wooden door, warm side light.
+    note: drawn banknotes and dollar coins going into a slot in a brass plate with the word 'ANTHROPIC' on it in our own lettering, deep bottle green wall.
     w: 1920
     h: 1088
-    setting: coin slot in the side door
+    setting: money into the company slot
   an_p02_02:
     p: 2
     note: 'inside a small corner shop at night, walls and doors painted deep bottle green with brass handles, warm wooden floorboards, three separate doors side by side each with a line of golden light

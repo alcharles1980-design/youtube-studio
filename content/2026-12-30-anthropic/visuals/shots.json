@@ -31,13 +31,13 @@
   "tone": "warm",
   "setting": "till drawer"
  },
- "an_p03_05": {
-  "framing": "close",
+ "dr_p00_years": {
+  "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "three tokens in a box"
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "drawn ledger page"
  },
  "an_p00_05": {
   "framing": "wide",
@@ -71,13 +71,13 @@
   "tone": "warm",
   "setting": "open accelerator racks, close"
  },
- "an_p02_01": {
+ "dr_p02_inflow": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "illustration",
   "tone": "warm",
-  "setting": "coin slot in the side door"
+  "setting": "money into the company slot"
  },
  "an_p02_02": {
   "framing": "wide",
