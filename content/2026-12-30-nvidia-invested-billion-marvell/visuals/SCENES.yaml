@@ -5740,10 +5740,10 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell results and earnings call, 1 Dec 2026; our sum.'
+  source_line: 'Facts: Marvell results release (Form 8-K), 1 Dec 2026.'
 - paragraph: 36
   scene: c7ab
-  headline: A much bigger forecast
+  headline: A raised forecast
   spoken: and he'd raised his forecast for the year to January 2028 to over 22 billion dollars. That would be more than two and a half times what it sold in its last full year. It's only a forecast, and
     somebody has to do the buying.
   t0: 863.77
@@ -5836,7 +5836,7 @@ scenes:
       angle: ground
       kind: map
       tone: cool
-  source_line: 'Facts: Marvell results and earnings call, 1 Dec 2026; our sum.'
+  source_line: 'Facts: Marvell earnings call, 1 Dec 2026; Form 10-K, 11 Mar 2026; our sum.'
 - paragraph: 37
   scene: c7b
   headline: A few names do the buying
@@ -5895,7 +5895,7 @@ scenes:
       angle: ground
       kind: chart
       tone: warm
-  source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.'
+  source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
 - paragraph: 37
   scene: c7bb
   headline: A distributor is nearly half
@@ -5921,7 +5921,7 @@ scenes:
     graphic:
       terms:
       - big: 46%
-        small: 'of sales: one distributor, not named'
+        small: 'of sales, Aug to Oct 2026: one distributor, not named'
         claim: c231
         'on': 46 percent
         colour: cyan
@@ -5951,7 +5951,7 @@ scenes:
       rings:
       - share: 0.68
         shown: 68%
-        label: from those two names (our sum)
+        label: from those two names, Aug to Oct 2026 (our sum)
         claim: c232
         'on': two thirds
         colour: orange
@@ -6003,7 +6003,7 @@ scenes:
     seconds: 4.07
     text:
       type: label
-      words: Orders can be cancelled at short notice
+      words: Many orders can be cancelled at short notice
       arrives_on: cancelled
       place: bottom left
       at_about_s: 905.55
@@ -6091,6 +6091,7 @@ scenes:
     layout: photo
     rows:
     - c02
+    - c23
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -6138,7 +6139,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.'
+  source_line: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 39
   scene: c7eb
   headline: Our reading
@@ -6207,7 +6208,7 @@ scenes:
       angle: ground
       kind: illustration
       tone: warm
-  source_line: 'Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.'
+  source_line: 'Facts: Tom''s Hardware, 2 Apr 2026; our reading.'
 - paragraph: 39
   scene: c7ec
   headline: What fits is not proof
@@ -6254,7 +6255,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.'
+  source_line: 'Facts: joint release, 31 Mar 2026; Marvell''s keynote video, 2 Jun 2026; our reading.'
 - paragraph: 40
   scene: c7f
   headline: Two more readings
@@ -6308,14 +6309,14 @@ scenes:
     seconds: 5.93
     text:
       type: date
-      words: And bought into a laser maker in March
+      words: Nvidia bought into a laser maker in March
       arrives_on: laser maker
       place: top right
       at_about_s: 957.39
     layout: photo
     rows:
     - c37
-    - c01
+    - c39
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -6323,7 +6324,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  source_line: 'Facts: joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
 - paragraph: 40
   scene: c7fb
   headline: The plainest reading
@@ -6357,7 +6358,7 @@ scenes:
     seconds: 3.33
     text:
       type: quote
-      words: '"A fantastic investment for us"'
+      words: '"a fantastic investment for us"'
       arrives_on: fantastic
       place: right third
       at_about_s: 968.37
@@ -6387,7 +6388,8 @@ scenes:
       at_about_s: 971.35
     layout: photo
     rows:
-    - c27
+    - c276
+    - c28
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -6395,7 +6397,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  source_line: 'Facts: CNBC, 31 Mar 2026; our reading.'
 - paragraph: 41
   scene: c7g
   headline: 'The other half: Murphy'
@@ -6427,7 +6429,7 @@ scenes:
     seconds: 5.19
     text:
       type: key phrase
-      words: 'Big win at the start: a toy'
+      words: 'Big win at the start, he says: a toy'
       arrives_on: toy
       place: top right
       at_about_s: 982.03
@@ -6441,7 +6443,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; Forms 8-K, 2 Dec 2024 and 19 Aug 2026.'
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 41
   scene: c7gb
   headline: Data centres, then two giants
@@ -6510,6 +6512,8 @@ scenes:
       place: lower band, full width
       at_about_s: 996.16
     layout: photo
+    rows:
+    - c01
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -6537,7 +6541,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.'
+  source_line: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view.'
 - paragraph: 41
   scene: c7hb
   headline: Shares and rights, deal by deal
@@ -6551,14 +6555,14 @@ scenes:
     seconds: 3.7
     text:
       type: label
-      words: 'Cavium''s and Inphi''s owners: paid in shares'
+      words: 'Cavium, Inphi owners: partly paid in shares'
       arrives_on: shares
       place: bottom left
       at_about_s: 1005.59
     layout: photo
     rows:
     - c261
-    - c298
+    - c149
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -6600,6 +6604,7 @@ scenes:
     layout: photo
     rows:
     - c01
+    - c23
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -6607,7 +6612,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.'
+  source_line: 'Facts: Marvell Forms 8-K, 20 Nov 2017, 29 Oct 2020, 2 Dec 2024, 31 Mar and 19 Aug 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 42
   scene: cz1
   headline: Two dates to watch

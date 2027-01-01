@@ -4,7 +4,7 @@ scenes:
 - p: 36
   id: c7a
   headline: Better news the day before
-  src: 'Facts: Marvell results and earnings call, 1 Dec 2026; our sum.'
+  src: 'Facts: Marvell results release (Form 8-K), 1 Dec 2026.'
   pics:
   - f: The day before
     'on': better news
@@ -26,8 +26,8 @@ scenes:
     rows: [c170]
 - p: 36
   id: c7ab
-  headline: A much bigger forecast
-  src: 'Facts: Marvell results and earnings call, 1 Dec 2026; our sum.'
+  headline: A raised forecast
+  src: 'Facts: Marvell earnings call, 1 Dec 2026; Form 10-K, 11 Mar 2026; our sum.'
   pics:
   - f: and he'd raised
     'on': 22 billion
@@ -68,7 +68,7 @@ scenes:
 - p: 37
   id: c7b
   headline: A few names do the buying
-  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.'
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Marvell's report from
     'on': few names
@@ -108,7 +108,7 @@ scenes:
     rows: [c231]
     g:
       terms:
-      - {big: 46%, small: 'of sales: one distributor, not named', claim: c231, 'on': 46 percent, colour: cyan}
+      - {big: 46%, small: 'of sales, Aug to Oct 2026: one distributor, not named', claim: c231, 'on': 46 percent, colour: cyan}
       title: SALES THROUGH A DISTRIBUTOR
   - f: Together
     'on': two thirds
@@ -121,7 +121,7 @@ scenes:
     rows: [c232]
     g:
       rings:
-      - {share: 0.68, shown: 68%, label: from those two names (our sum), claim: c232, 'on': two thirds, colour: orange}
+      - {share: 0.68, shown: 68%, label: 'from those two names, Aug to Oct 2026 (our sum)', claim: c232, 'on': two thirds, colour: orange}
       title: TWO NAMES
 - p: 37
   id: c7c
@@ -144,7 +144,7 @@ scenes:
       - {text: some large customers may begin developing and making their own semiconductor solutions, 'on': their own chips}
   - f: and that many
     'on': cancelled
-    t: Orders can be cancelled at short notice
+    t: Many orders can be cancelled at short notice
     k: label
     at: BL
     sh: c i g d c
@@ -178,7 +178,7 @@ scenes:
 - p: 39
   id: c7e
   headline: So why did Nvidia pay?
-  src: 'Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.'
+  src: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: So why
     'on': competitor
@@ -188,7 +188,7 @@ scenes:
     sh: m i g d c
     set: magnifier over two reports
     s: a brass magnifying glass lying across two bound reports on a dark desk
-    rows: [c02]
+    rows: [c02, c23]
   - f: Huang's own
     'on': ecosystem
     t: 'Huang''s answer: it grows Nvidia''s ecosystem'
@@ -210,7 +210,7 @@ scenes:
 - p: 39
   id: c7eb
   headline: Our reading
-  src: 'Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.'
+  src: 'Facts: Tom''s Hardware, 2 Apr 2026; our reading.'
   pics:
   - f: The reading
     'on': fits best
@@ -244,7 +244,7 @@ scenes:
 - p: 39
   id: c7ec
   headline: What fits is not proof
-  src: 'Facts: CNBC, 31 Mar 2026; joint release and Marvell Form 8-K, 31 Mar 2026.'
+  src: 'Facts: joint release, 31 Mar 2026; Marvell''s keynote video, 2 Jun 2026; our reading.'
   pics:
   - f: It fits what
     'on': agreed to build
@@ -259,7 +259,7 @@ scenes:
 - p: 40
   id: c7f
   headline: Two more readings
-  src: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  src: 'Facts: joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: A second reading
     'on': light
@@ -282,17 +282,17 @@ scenes:
     people: true
   - f: and Nvidia bought
     'on': laser maker
-    t: And bought into a laser maker in March
+    t: Nvidia bought into a laser maker in March
     k: date
     at: TR
     sh: c i g p w
     set: calendar with two squares
     s: a blank month calendar with two circled squares and a red marker on a desk
-    rows: [c37, c01]
+    rows: [c37, c39]
 - p: 40
   id: c7fb
   headline: The plainest reading
-  src: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  src: 'Facts: CNBC, 31 Mar 2026; our reading.'
   pics:
   - f: The third
     'on': make money
@@ -305,7 +305,7 @@ scenes:
     rows: [c276]
   - f: Huang himself
     'on': fantastic
-    t: '"A fantastic investment for us"'
+    t: '"a fantastic investment for us"'
     k: quote
     at: R
     sh: c i g p c
@@ -321,16 +321,16 @@ scenes:
     sh: m i g p c
     set: three closed doors in row
     s: three identical closed wooden doors side by side in a pale corridor
-    rows: [c27]
+    rows: [c276, c28]
 - p: 41
   id: c7g
   headline: 'The other half: Murphy'
-  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; Forms 8-K, 2 Dec 2024 and 19 Aug 2026.'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - {f: That's Nvidia's side, 'on': Murphy, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: head chair by window, s: an empty leather chair at the head of a long table by a sunlit window}
   - f: He took over
     'on': toy
-    t: 'Big win at the start: a toy'
+    t: 'Big win at the start, he says: a toy'
     k: key phrase
     at: TR
     sh: c i g p w
@@ -363,9 +363,17 @@ scenes:
 - p: 41
   id: c7h
   headline: Pieces of Marvell
-  src: 'Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.'
+  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view.'
   pics:
-  - {f: So whichever, 'on': buy into, t: 'Our view: the bet gave something to buy', k: key phrase, at: LB, sh: m i g p w, set: young tree in empty lot, s: 'a sturdy young tree grown in a former empty lot, golden light'}
+  - f: So whichever
+    'on': buy into
+    t: 'Our view: the bet gave something to buy'
+    k: key phrase
+    at: LB
+    sh: m i g p w
+    set: young tree in empty lot
+    s: a sturdy young tree grown in a former empty lot, golden light
+    rows: [c01]
   - f: and that to keep
     'on': piece of Marvell
     t: He keeps handing over pieces of Marvell
@@ -378,17 +386,17 @@ scenes:
 - p: 41
   id: c7hb
   headline: Shares and rights, deal by deal
-  src: 'Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.'
+  src: 'Facts: Marvell Forms 8-K, 20 Nov 2017, 29 Oct 2020, 2 Dec 2024, 31 Mar and 19 Aug 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: Cavium's and
     'on': shares
-    t: 'Cavium''s and Inphi''s owners: paid in shares'
+    t: 'Cavium, Inphi owners: partly paid in shares'
     k: label
     at: BL
     sh: m i g p c
     set: share papers in a fan
     s: several plain share certificates fanned out on a dark table
-    rows: [c261, c298]
+    rows: [c261, c149]
   - f: Amazon and Google got
     'on': buy in
     t: 'Amazon and Google: rights to buy in'
@@ -406,4 +414,4 @@ scenes:
     sh: w o g p c
     set: fox beside a henhouse
     s: a wooden henhouse at dusk with a quiet fox shadow nearby in the field
-    rows: [c01]
+    rows: [c01, c23]
