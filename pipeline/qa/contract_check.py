@@ -977,7 +977,7 @@ def script_accepted(v):
     v = pathlib.Path(v).resolve()
     try:
         d = engine.gate_decision(v, '4')
-        if d.get('accepted'): return True, f"{d['word']['by']} accepted the script ({d['word']['date']}, under Albert's mandate)" if d['word'].get('by') else f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
+        if d.get('accepted'): return True, f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
     except Exception: pass
     out = []; check_cold_viewer(v, lambda l, m: out.append((l, m)), 'render')
     bad = [m for l, m in out if l == 'FAIL']
@@ -1311,7 +1311,6 @@ def _accepted_after(v, key, nm):
     word = info.get('word') or ('', '')
     if not (info.get('ok') and info.get('accepted') and nm[:10] and word[0] >= nm[:10]): return None
     e = versions.engine; import approve
-    if info.get('by'): return word if word[0] >= max(e.round_dates(v, kind), default='') else None      # the chief of staff's accept under Albert's mandate: kept in ops/chief/, not in his approvals
     every = e.ledger_rows()
     def his(rows):
         return [r for r in rows if r['video'] == pathlib.Path(v).resolve().name and r['yn'] == 'yes' and e._norm(r['words']) == e._norm(word[1])
@@ -1343,13 +1342,13 @@ def check_cold_viewer(v, add, stage):
             word = _accepted_after(v, key, nm)
             if word and ((r['state'] == 'stale' and not r.get('brief_changed')) or versions.round_check(v, versions.KEY_KIND[key])['rounds'] > versions.round_limit()):
                 seen = 'read an earlier draft' if r['state'] == 'stale' else f"is {r['state']}"
-                add('PASS', f"{key.upper()}: {nm} {seen}, but {versions.who(word[1], 'the script', word[0])}; the draft may have changed since")
+                add('PASS', f"{key.upper()}: {nm} {seen}, but Albert accepted the script on {word[0]} (his recorded yes on the rounds box: \"{word[1][:100]}\"); the draft may have changed since")
             else: add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
         elif r['verdict'] is not True:
             # 19 Dec 2026 (SpaceX, viewer round 8): Albert's recorded yes on the rounds box accepts the work as it stands
             # (versions.round_check 'accepted', the same answer engine.gate_decision gives); before this, the voice guard refused what he accepted.
             word = _accepted_after(v, key, nm)
-            if word: add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but {versions.who(word[1], 'the work as it stands', word[0])}; the draft may have changed since")
+            if word: add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands on {word[0]} (his recorded yes on the rounds box: \"{word[1][:100]}\"); the draft may have changed since")
             else: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
         else:
             saved, why = versions.tool_saved(v, versions.KEY_KIND[key], r['file'])
@@ -1414,7 +1413,7 @@ def check_rounds(v, add, kinds):
     for kind in kinds:
         info = versions.round_check(v, kind); lab = ROUND_LABEL[kind]
         if info['rounds'] <= info['limit']: continue
-        if info['ok']: add('PASS', f"{lab}: {info['rounds']} scored {kind} rounds, past the limit of {info['limit']}: " + ((info.get('by') or 'Albert') + (' accepted the work as it stands' if info.get('accepted') else ' allowed them')) + f" ({info['word'][0]}: \"{info['word'][1][:50]}\" on the rounds box)")
+        if info['ok']: add('PASS', f"{lab}: {info['rounds']} scored {kind} rounds, past the limit of {info['limit']}: " + ("Albert accepted the work as it stands" if info.get('accepted') else "a no of his allowed them") + f" ({info['word'][0]}: \"{info['word'][1][:50]}\" on the rounds box)")
         else:
             failed = True
             add('FAIL', f"{lab}: ALBERT'S DECISION IS MISSING. {info['rounds']} scored {kind} rounds are counted (gate_log rows, launched ones included, and saved audit files, the larger) and the rule is \"at most {info['limit']} rounds, then Albert decides\". No recorded word of his on the rounds box of status.md section {info['box'][0]} (\"{info['box'][1]}\") accepts the work as it stands or allows round {info['need']}. A word typed by hand, a word dated before the latest round and a [~] reason written by an agent count for nothing. Ask him: python3 scripts/approve.py ask content/{v.name} --box \"at most {info['limit']} rounds, then Albert decides\" --question \"<one question>\"; then record his answer: python3 scripts/approve.py record content/{v.name} --box \"at most {info['limit']} rounds, then Albert decides\" --words \"<his words>\" --source \"<where and when>\"")

@@ -5,10 +5,10 @@ given: '2026-12-31'
 words: "Build out option 2"
 said: "chat, 31 Dec 2026 23:57 ET, answering three options; option 2 listed what the agent decides alone, what is always his and what it never does"
 scope: youtube-studio only (he named no scope; the other projects are out until he says so). Never trading, orders or the cycles bot.
-kinds:
-  review_round: {lane: chief, what: 'one more review round, or stop and accept the work as it stands', rule: 'New or changed work, or a last round with several problems: one more round. A last round with 0 to 2 problems, all fixed: accept. Once a finished film exists, he would rather watch it than wait.'}
-  script_accept: {lane: chief, what: 'accept a script that meets the standard', rule: 'Score 83 or more, the fact check of this draft PASS, the viewer test PASS: accept (his standing rule of 31 Dec 2026).'}
-  pictures: {lane: chief, what: 'pictures, portraits and looks inside the approved style', rule: 'SpaceX v7 is the style. Real, vivid, relevant to the spoken words, never a cartoon; a face only when it passed docs/PORTRAITS.md.'}
+kinds:      # review_round, script_accept and pictures: not in this first version (five reviews, 1 Jan 2027: nearly every fault was there); each comes back as a change of its own
+  review_round: {lane: albert, what: 'one more review round, or stop and accept the work as it stands', rule: 'New or changed work, or a last round with several problems: one more round. A last round with 0 to 2 problems, all fixed: accept. Once a finished film exists, he would rather watch it than wait.'}
+  script_accept: {lane: albert, what: 'accept a script that meets the standard', rule: 'Score 83 or more, the fact check of this draft PASS, the viewer test PASS: accept (his standing rule of 31 Dec 2026).'}
+  pictures: {lane: albert, what: 'pictures, portraits and looks inside the approved style', rule: 'SpaceX v7 is the style. Real, vivid, relevant to the spoken words, never a cartoon; a face only when it passed docs/PORTRAITS.md.'}
   packaging_draft: {lane: albert, what: 'titles, thumbnails and descriptions', rule: 'He answers those himself (1 Jan 2027, after the third and fourth reviews; option 2 had listed them for the chief).'}
   work_order: {lane: chief, what: 'which branch, or which agreed video, goes first', rule: 'What makes everything after it faster goes first. At most three helpers.'}
   housekeeping: {lane: chief, what: 'tidying, records, clocks, internal tools and schedules that can be undone', rule: 'Cheapest option that loses nothing.'}

@@ -4,11 +4,9 @@
   python3 scripts/chief.py queue                     what waits: what the chief may decide now, and what is Albert's
   python3 scripts/chief.py may <ask-id | kind>       may it decide this? (exit 0 yes, 3 Albert's)
 
-Three ways to decide, and no other. Each also needs --why "..." --evidence "<a file or command, and what it says>" --undo "<how to take it back>" [--sure high|medium]
-  1. decide --ask ID                                                            a question of ops/asks.yaml that the mandate sorts to the chief: our written suggestion, word for word
-  2. decide --video content/<folder> --review cold|viewer|pictures --answer accept|another-round       a review that used up its rounds (an opening: another-round only)
-  3. decide --video content/<folder> --kind pictures --options "A || B" --pick 1                        one of two or more picture files of the video (never a title or a thumbnail: those are Albert's)
-     decide --kind work_order --options "A || B" --pick 2                                              which branch or video folder goes first
+Two ways to decide, and no other. Each also needs --why "..." --evidence "<a file or command, and what it says>" --undo "<how to take it back>" [--sure high|medium]
+  1. decide --ask ID                                 a question of ops/asks.yaml that the mandate sorts to the chief: our written suggestion, word for word
+  2. decide --options "A || B" --pick 2              which branch or video folder goes first
 
   python3 scripts/chief.py reverse D-xxxx --words "<Albert's exact words>" --source "<where and when>"      his word wins; the matter is his again
   python3 scripts/chief.py brief [--sent]            the one daily message: decided since the last one sent, his to decide, track record (--sent: it has gone out)
@@ -25,7 +23,7 @@ import clock
 
 MANDATE, LOG, BACKTEST, TRUSTED = 'ops/mandate.yaml', 'ops/chief', 'ops/chief_backtest.json', 'refs/remotes/origin/main'
 WORDS = 'Build out option 2'                    # what he said; also in memory/DECISIONS.md, or there is no mandate
-CHIEF = ('review_round', 'script_accept', 'pictures', 'work_order', 'housekeeping', 'process_fix')      # every other kind is Albert's, whatever a file says
+CHIEF = ('work_order', 'housekeeping', 'process_fix')      # every other kind is Albert's, whatever a file says
 REVERSE_AFTER, EXAM_MIN, EXAM_OF = 2, .8, 5     # floors: two of a kind's last ten reversed, or under 80% of five or more past answers, and the kind is his again
 NOT_HIM = re.compile(r"\bAlbert(?:'s| has| had)?(?: \w+){0,2} (?:said|says|approve[sd]?|agree[sd]?|confirm(?:ed|s)|decide[sd]?|accept(?:ed|s)|yes)\b|\bhe (?:\w+ ){0,2}(?:approved|agreed|confirmed|accepted)\b|on behalf of|\*\*Albert", re.I)
 NO_WAY_BACK = re.compile(r"can(?:no| no|')t be (?:undone|taken back|reversed|restored)|no way back|irreversibl|not reversible|impossible|^\s*(?:none|nothing|n/a)\b", re.I)
@@ -108,30 +106,25 @@ def in_order(rs): return sorted(rs, key=lambda r: (r.get('ns', 0), r['at'], r.ge
 
 
 def same_matter(a, b):
-    """do two rows speak about one matter? The same key; picks of one video (or of the order of work) that share a thing; the same review box of one video"""
-    return a['key'] == b['key'] or bool((a.get('video'), a['kind']) == (b.get('video'), b['kind']) and set(a.get('options') or []) & set(b.get('options') or [])) or bool(a.get('sec') and (a.get('video'), a['sec']) == (b.get('video'), b.get('sec')))
+    """do two rows speak about one matter? The same question, or an order of work that shares a branch or a video"""
+    return a['key'] == b['key'] or bool(set(a.get('options') or []) & set(b.get('options') or []))
 
 
 def taken_back(r, rs):
-    """-> the reversal that covers this decision, or None. On a review box it covers every later decision until EVERY review that had run then has run again."""
-    for b in rs:
-        if b['what'] == 'reverse' and same_matter(r, b) and not (r.get('sec') and r['key'] != b['key'] and all(r['counts'].get(k, 0) > n for k, n in (b.get('counts') or {}).items() if n)): return b
-    return None
+    """-> the reversal that covers this decision, or None"""
+    return next((b for b in rs if b['what'] == 'reverse' and same_matter(r, b)), None)
 
 
 def overtaken(r):
-    """Albert has answered the same matter himself since: his answer is the one in force"""
+    """Albert has answered the same question himself since: his answer is the one in force"""
     import engine
-    if r['kind'] == 'pictures' and r.get('options'): return bool(his_word_covers(ROOT / r['video'], '6', r['rounds']))      # a word from before the last round leaves the pick standing
-    if r.get('ask'): return any(a['id'] == r['ask'] and a['status'] == 'answered' for a in engine.load_asks(chief=False))
-    if r.get('sec'): return bool(his_word_covers(ROOT / r['video'], r['sec'], r['counts']))
-    return False
+    return bool(r.get('ask')) and any(a['id'] == r['ask'] and a['status'] == 'answered' for a in engine.load_asks(chief=False))
 
 
 def standing():
     """-> {id: decision} in force in this copy: inside its mandate, not reversed (taken_back), not answered by Albert since, and not replaced by a newer pick among some of the same things"""
     m = here_mandate(); rs = rows()
-    ok = lambda r: r['kind'] in m['kinds'] and (not r.get('ask') or m['asks'].get(r['ask']) == r['kind']) and (not r.get('sec') or r['kind'] in ('review_round', 'script_accept'))
+    ok = lambda r: r['kind'] in m['kinds'] and (not r.get('ask') or m['asks'].get(r['ask']) == r['kind'])
     live = [r for r in in_order(rs) if r['what'] == 'decide' and ok(r) and not taken_back(r, rs)]
     split = {r['key'] for r in live if any(x['key'] == r['key'] and x['choice'] != r['choice'] for x in live)}      # two branches decided the same matter differently: neither counts
     newest = lambda n, r: not any(same_matter(r, x) for x in live[n + 1:]) if r.get('options') else not any(x['key'] == r['key'] for x in live[:n])      # a pick: the newest; the same answer given on two branches: once
@@ -146,17 +139,6 @@ def delegated_asks():
             if r['what'] == 'decide' and r.get('ask') and r['key'] not in gone and m['asks'].get(r['ask']) == r['kind']: got.setdefault(r['ask'], []).append(r)
         return {i: v[0] for i, v in got.items() if len({r['choice'] for r in v}) == 1}
     except No: return {}
-
-
-def round_words(video, sec):
-    """for engine.gate_decision: this video's decisions on one rounds box, in its own shape and under the chief's own name (the engine itself leaves out what Albert's word covers)"""
-    import datetime
-    try: m = here_mandate(); rs = rows()
-    except No: return []
-    mine = [r for r in in_order(rs) if r['what'] == 'decide' and r.get('sec') == sec and not taken_back(r, rs) and r['kind'] in m['kinds'] and pathlib.Path(r.get('video') or '').name == video]
-    mine = [r for r in mine if not any(x['key'] == r['key'] and x['choice'] != r['choice'] for x in mine)]      # two different answers on one matter: neither counts
-    return [dict(date=datetime.date.fromisoformat(r['at'][:10]), yn='yes' if r['answer'] == 'accept' else 'no', words=f'{r["id"]}: {r["choice"]}', counts=r['counts'], by=f'the chief of staff ({r["id"]})')
-            for r in mine]
 
 
 def record():
@@ -182,99 +164,20 @@ def may(kind):
     return m
 
 
-def last(video, kind):
-    """the newest counted round of this review kind, or None"""
-    import engine
-    rows = engine.kind_rows(pathlib.Path(video).name, kind); return rows[-1] if rows else None
-
-
-def script_ready(video):
-    """his standing rule of 31 Dec 2026: 83 or more, this draft's facts PASS, the viewer test PASS"""
-    v = pathlib.Path(video)
-    if not (v / 'script.md').is_file(): raise No(f'{v.name} has no script.md')
-    sys.path.insert(0, str(ROOT / 'pipeline/qa')); import versions
-    cold, view, fact = last(v, 'cold'), last(v, 'viewer'), versions.review_status(v, 'fact_review'); bad = []
-    score = str((cold or {}).get('score') or '')
-    if not score.isdigit() or int(score) < 83: bad.append(f'score {score or "unknown"} (83 needed)')
-    if fact['state'] not in ('current', 'stalescreen') or fact['verdict'] is not True: bad.append('no passing fact check of this draft')
-    if (view or {}).get('verdict') != 'PASS': bad.append('the viewer test is not a pass')
-    if bad: raise No('the script does not meet his standard: ' + '; '.join(bad))
-
-
-def his_word_covers(v, sec, counts):
-    """Albert's last word on this rounds box when it was said with as many rounds behind it as `counts`, for ANY review the box holds (cold and viewer share one): then it stands. -> it, or None"""
-    import engine
-    words = engine.decision_words(v, sec)
-    if not words: return None
-    w = words[-1]
-    for k, n in counts.items():
-        if n and w['counts'].get(k, sum(1 for x in engine.round_dates(v, k) if x <= w['date'].isoformat())) >= n: return w
-    return None
-
-
-def his_question(v, m, about):
-    """an open question of his about this video that the chief may not go round -> its id, or None"""
-    import engine
-    for a in engine.load_asks(chief=False):
-        if a['status'] == 'open' and a.get('video') == v.name and a['id'] not in m['asks'] and (a.get('stop') or about(a)): return a['id']
-    return None
-
-
-def round_rule(video, review, answer, evidence):
-    """What must be true before the chief accepts a reviewed piece, or allows one more round. -> (kind, section, counts now)"""
-    import engine
-    if review not in engine.ROUNDS_BOX or answer not in ('accept', 'another-round'): raise No(f'--review {"|".join(engine.ROUNDS_BOX)} and --answer accept|another-round')
-    v = folder(video); sec = engine.ROUNDS_BOX[review][0]; d = engine.gate_decision(v, sec); n = d['rounds'][review]
-    w = his_word_covers(v, sec, d['rounds']); box = engine.decision_text(v, sec) or ''
-    if w: raise No(f'his own last word on it stands ({w["date"]}, {w["yn"]}): "{w["words"][:60]}"')
-    q = his_question(v, mandate(), lambda a: a.get('covers') and a['covers'] in box)
-    if q: raise No(f'he has an open question about it: {q}')
-    if answer == 'another-round':
-        if n < d['limit']: raise No(f'the {review} review has used {n} of {d["limit"]} rounds: run the next one, no decision is needed')
-        if n > d['limit']: raise No(f'{n} rounds are used and the limit is {d["limit"]}: more than one extra is his call')
-        return 'review_round', sec, engine.rounds_snapshot(v, sec)
-    if review == 'opening': raise No('an opening is passed by a fresh review or by Albert, never accepted over its findings')
-    if review in ('cold', 'viewer'): script_ready(v); return 'script_accept', sec, engine.rounds_snapshot(v, sec)
-    if n < d['limit']: raise No(f'the {review} review has used {n} of {d["limit"]} rounds: a review passes it, not a decision')
-    r = last(v, review) or {}; real = str(r.get('real') or '')
-    if r.get('verdict') != 'PASS':
-        if not real.isdigit() or int(real) > 2: raise No(f'the last {review} review found {real or "an unknown number of"} REAL problems: at most 2, all fixed, can be accepted without another look')
-        if not any(subprocess.run(['git', 'cat-file', '-e', x + '^{commit}'], cwd=ROOT, capture_output=True).returncode == 0 for x in re.findall(r'\b[0-9a-f]{7,40}\b', evidence or '')): raise No('--evidence must name the commit that fixed what the last review found')
-    return 'review_round', sec, engine.rounds_snapshot(v, sec)
-
-
-def folder(video):
-    p = pathlib.PurePosixPath(str(video or '').strip('/')); v = ROOT / p
-    if len(p.parts) != 2 or p.parts[0] != 'content' or p.parts[1].startswith('_') or not (v / 'status.md').is_file(): raise No('--video content/<folder> of a real video is needed')
-    return v
-
-
 def things(options):
     """one spelling for one thing: ./a/b.jpg is a/b.jpg, origin/x is x"""
     return [os.path.normpath(' '.join(x.split())).removeprefix('origin/') for x in str(options or '').split('||') if x.strip()]
 
 
-def choose(kind, options, pick, video):
-    """One of two or more things that already exist. -> (what it was about, the choice)"""
+def first(options, pick):
+    """which branch or video folder goes first: two or more that exist. -> the choice"""
     opts = things(options)
     if len(opts) < 2 or len(set(opts)) != len(opts): raise No('--options "A || B": two or more different things')
     if not str(pick).isdigit() or not 1 <= int(pick) <= len(opts): raise No(f'--pick 1 to {len(opts)}')
-    if kind == 'work_order':
-        refs = set((git('for-each-ref', '--format=%(refname:short)', 'refs/heads', 'refs/remotes/origin') or '').split())
-        bad = [o for o in opts if not (o in refs or f'origin/{o}' in refs or (re.fullmatch(r'content/[^_/][^/]*', o) and (ROOT / o / 'status.md').is_file()))]
-        if bad: raise No(f'not a branch or a video folder: {bad[0]}')
-        return 'what goes first: ' + ' or '.join(opts), opts[int(pick) - 1]
-    import engine
-    v = folder(video); names = ('metadata.json', 'UPLOAD.md', 'packaging.md'); pages = ' '.join((v / n).read_text(errors='replace') for n in names if (v / n).is_file())
-    for o in opts:
-        p = v / o
-        if p.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp', '.mp4') or not p.is_file() or not p.resolve().is_relative_to(v.resolve()): raise No(f'not a picture file of {v.name}: {o[:80]}')
-        if 'thumb' in str(p.resolve().relative_to(v.resolve())).lower() or p.name in pages: raise No(f'{o[:80]} belongs to the package: titles and thumbnails are his')
-    w = his_word_covers(v, '6', engine.rounds_snapshot(v, '6'))
-    if w: raise No(f'his own last word on the pictures stands ({w["date"]}, {w["yn"]}): "{w["words"][:60]}"')
-    q = his_question(v, mandate(), lambda a: re.search(r'picture|image|look|portrait|visual', a['ask'], re.I))
-    if q: raise No(f'he has an open question about it: {q}')
-    return f'{v.name}: ' + ' or '.join(opts), opts[int(pick) - 1]
+    refs = set((git('for-each-ref', '--format=%(refname:short)', 'refs/heads', 'refs/remotes/origin') or '').split())
+    bad = [o for o in opts if not (o in refs or f'origin/{o}' in refs or (re.fullmatch(r'content/[^_/][^/]*', o) and (ROOT / o / 'status.md').is_file()))]
+    if bad: raise No(f'not a branch or a video folder: {bad[0]}')
+    return opts[int(pick) - 1]
 
 
 def up_to_date():
@@ -289,8 +192,8 @@ def up_to_date():
 def decide(o):
     import engine
     mandate(); up_to_date()
-    ways = [k for k in ('ask', 'review', 'options') if o.get(k)]
-    if len(ways) != 1: raise No('one way at a time: --ask, --review or --options. Anything else is a question for ops/asks.yaml, and Albert\'s until the mandate sorts it')
+    ways = [k for k in ('ask', 'options') if o.get(k)]
+    if len(ways) != 1: raise No('one way at a time: --ask or --options. Anything else is a question for ops/asks.yaml, and Albert\'s until the mandate sorts it')
     extra = {}
     if o.get('ask'):
         a = next((x for x in engine.load_asks() if x['id'] == o['ask']), None)
@@ -300,17 +203,9 @@ def decide(o):
         kind = mandate()['asks'].get(a['id']); may(kind); about, choice, key = ' '.join(a['ask'].split()), suggestion(a), f'ask:{a["id"]}'
         if not choice: raise No('it has no written suggestion to follow, so it is his')
         extra['ask'] = a['id']
-    elif o.get('review'):
-        kind, sec, counts = round_rule(o.get('video'), o['review'], o.get('answer'), o.get('evidence')); may(kind); v = folder(o['video'])
-        about = f'{v.name}: the {o["review"]} review has used {counts[o["review"]]} rounds'; choice = 'accept the work as it stands' if o['answer'] == 'accept' else f'one more {o["review"]} round'
-        key = f'rounds:{v.name}:{sec}:' + ' '.join(f'{k}={n}' for k, n in sorted(counts.items())); r = last(v, o['review']) or {}
-        extra.update(video=f'content/{v.name}', review=o['review'], answer=o['answer'], sec=sec, counts=counts, read=f'draft {r.get("draft") or "?"}, round {r.get("round") or "?"}, score {r.get("score") or "none"}, REAL {r.get("real") or "?"}')
     else:
-        kind = o.get('kind')
-        if kind not in ('pictures', 'work_order'): raise No('--options goes with --kind pictures or work_order; a title or a thumbnail is his')
-        may(kind); about, choice = choose(kind, o['options'], o.get('pick'), o.get('video')); opts = sorted(things(o['options']))
-        if kind != 'work_order': extra.update(video=f'content/{folder(o["video"]).name}', rounds=engine.rounds_snapshot(folder(o['video']), '6'))
-        extra['options'] = opts; key = f'pick:{kind}:{extra.get("video", "")}:' + ' || '.join(opts)
+        kind = 'work_order'; may(kind); choice = first(o['options'], o.get('pick')); opts = sorted(things(o['options']))
+        about = 'what goes first: ' + ' or '.join(opts); extra['options'] = opts; key = 'first:' + ' || '.join(opts)
     rs = rows(main=True); back = taken_back(dict(key=key, kind=kind, **extra), rs)
     if back: raise No(f'he took back a decision on this very matter ({back["at"][:10]}): "{back["words"][:60]}"')
     if any(r['what'] == 'decide' and r['key'] == key for r in rs): raise No('it is decided already: python3 scripts/chief.py list')
@@ -346,7 +241,7 @@ def reverse(i, words, source):
     rs = rows(main=True); d = next((r for r in rs if r['what'] == 'decide' and r['id'] == i), None)
     if d is None or taken_back(d, rs): raise No(f'{i} is not a standing decision')
     if not words.strip() or len(source.split()) < 3: raise No('his exact words and where and when he said them')
-    row = {**{k: d[k] for k in ('key', 'kind', 'video', 'options', 'sec', 'counts') if k in d}, 'what': 'reverse', 'of': i, 'at': clock.stamp(), 'words': words, 'source': source}
+    row = {**{k: d[k] for k in ('key', 'kind', 'options') if k in d}, 'what': 'reverse', 'of': i, 'at': clock.stamp(), 'words': words, 'source': source}
     write(f'{i}-reversed-{own_name(row)}', row); return d
 
 

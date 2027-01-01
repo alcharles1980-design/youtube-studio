@@ -529,8 +529,7 @@ def topic_problem(e, folder, which):
         if which == 'opening':
             for s in ('4', '4b'):
                 if e.gate_decision(folder, s)['blocked']: return 'work', f'the review rounds of section {s} are over the limit and wait for his decision'
-            d4b = e.gate_decision(folder, '4b')
-            if not d4b['accepted'] or (d4b['word'] or {}).get('by'):      # only Albert's own accept stands in for a passing review
+            if not e.gate_decision(folder, '4b')['accepted']:
                 rows = e.kind_rows(folder, 'opening')
                 last = rows[-1] if rows else {}
                 rep = ROOT / (last.get('report') or 'no-report')

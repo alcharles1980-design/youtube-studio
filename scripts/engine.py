@@ -267,13 +267,6 @@ def _passed(folder, kind):
     return bool(rows) and (rows[-1].get('verdict') or '').upper() == 'PASS'
 
 
-def chief_words(folder, sec):
-    """What the chief of staff decided on this rounds box under Albert's mandate and he has not taken back (docs/CHIEF_OF_STAFF.md): the same shape as decision_words, with `by`; never his words."""
-    if not (ROOT / 'ops/mandate.yaml').is_file(): return []
-    import chief
-    return chief.round_words(pathlib.Path(folder).name, sec) if chief.ROOT == ROOT else []
-
-
 def rounds_snapshot(folder, sec):
     return {k: len(round_dates(folder, k)) for k, (s, _) in ROUNDS_BOX.items() if s == sec}
 
@@ -285,8 +278,6 @@ def gate_decision(folder, sec, new_round=False):
     dates = {k: round_dates(folder, k) for k in kinds}
     words = decision_words(folder, sec)
     def at(w, k): return w['counts'].get(k, sum(1 for x in dates[k] if x <= w['date'].isoformat()))
-    if words: base = {k: max(at(w, k) for w in words) for k in kinds}      # the chief of staff's word counts only for rounds run AFTER Albert's own last one: it can never turn his yes, no or not-yet
-    words = words + [w for w in chief_words(folder, sec) if not words or all(w['counts'].get(k, 0) > base[k] for k in kinds if dates[k])]
     last = words[-1] if words else None
     # 18 Dec 2026: his yes decides the kinds that had reached the limit when he said it (`decided`); a kind of the same section still under its
     # limit (video 3: the viewer test had 0 rounds when he accepted the script after 5 cold rounds) runs as normal and does not undo his yes.
@@ -321,7 +312,7 @@ def round_check(folder, kind, new_round=False):
     elif n <= limit: ok = True
     elif new_round: ok = n <= d['allowed'][kind]
     else: ok = d['accepted'] or n <= d['allowed'][kind]
-    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, by=(w or {}).get('by', ''), box=ROUNDS_BOX[kind], accepted=d['accepted'])
+    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, box=ROUNDS_BOX[kind], accepted=d['accepted'])
 
 
 def rounds_allowed(folder, rounds_box_text=None):
