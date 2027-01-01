@@ -1,15 +1,15 @@
 [
  {
-  "p": 20,
+  "p": 19,
   "say": "This investment came with a commitment to spend on the cloud. Google rents out cloud computers. So its money came in at the side door with a string tied to it, leading to the back.",
   "idx": [
-   46,
-   47
+   44,
+   45
   ],
   "text": "\"This investment came with a commitment to spend on the cloud.\" Google rents out cloud computers. So its money came in at the side door with a string tied to it, leading to the back.",
   "sec": "Chapter 2: Under oath",
   "para": 14,
-  "full_row": 20,
+  "full_row": 19,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -40,17 +40,17 @@
   ]
  },
  {
-  "p": 32,
+  "p": 31,
   "say": "So do Google and Microsoft. And at the back door, Anthropic has promised to spend at least a hundred and ten billion dollars with it over ten years. That's about six times what Amazon put in, although Amazon has to supply the computing.",
   "idx": [
-   72,
-   73,
-   74
+   70,
+   71,
+   72
   ],
   "text": "So do Google and Microsoft. And at the back door, Anthropic has promised to spend at least 110 billion dollars with it over ten years. That's about six times what Amazon put in, although Amazon has to supply the computing.",
   "sec": "Chapter 3: Who is at the door",
   "para": 20,
-  "full_row": 32,
+  "full_row": 31,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -81,17 +81,17 @@
   ]
  },
  {
-  "p": 41,
+  "p": 40,
   "say": "In twenty twenty-six, those decisions turned into contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed lease after lease, mostly for computing.",
   "idx": [
-   96,
-   97,
-   98
+   94,
+   95,
+   96
   ],
   "text": "In 2026, those decisions turned into contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed lease after lease, mostly for computing.",
   "sec": "Chapter 4: The bet",
   "para": 26,
-  "full_row": 41,
+  "full_row": 40,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -122,17 +122,17 @@
   ]
  },
  {
-  "p": 49,
+  "p": 48,
   "say": "The company said in November twenty twenty-six that its cash, its sales and its credit line together were enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
   "idx": [
-   115,
-   116,
-   117
+   113,
+   114,
+   115
   ],
   "text": "The company said in November 2026 that its cash, its sales and its credit line together were enough for at least the next 12 months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
   "sec": "Chapter 4: The bet",
   "para": 31,
-  "full_row": 49,
+  "full_row": 48,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -163,15 +163,15 @@
   ]
  },
  {
-  "p": 52,
+  "p": 51,
   "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper.",
   "idx": [
-   124
+   122
   ],
   "text": "Its prospectus showed a loss of 104 billion in the first nine months of 2026, but about nine tenths of that was only a change in value on paper.",
   "sec": "Chapter 5: Listing day",
   "para": 33,
-  "full_row": 52,
+  "full_row": 51,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -198,63 +198,63 @@
     "exag": 0.75,
     "cfg": 0.33,
     "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper."
+   }
+  ]
+ },
+ {
+  "p": 55,
+  "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
+  "idx": [
+   131
+  ],
+  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
+  "sec": "Chapter 5: Listing day",
+  "para": 34,
+  "full_row": 55,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
    }
   ]
  },
  {
   "p": 56,
-  "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
+  "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "idx": [
-   133
+   132
   ],
-  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
+  "text": "Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "sec": "Chapter 5: Listing day",
-  "para": 34,
+  "para": 35,
   "full_row": 56,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together."
-   }
-  ]
- },
- {
-  "p": 57,
-  "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
-  "idx": [
-   134
-  ],
-  "text": "Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
-  "sec": "Chapter 5: Listing day",
-  "para": 35,
-  "full_row": 57,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
     "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back."
@@ -280,15 +280,15 @@
   ]
  },
  {
-  "p": 59,
+  "p": 58,
   "say": "So on our reading, much of the investors' money was still in the till.",
   "idx": [
-   138
+   136
   ],
   "text": "So on our reading, much of the investors' money was still in the till.",
   "sec": "Chapter 5: Listing day",
   "para": 36,
-  "full_row": 59,
+  "full_row": 58,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -319,17 +319,17 @@
   ]
  },
  {
-  "p": 65,
+  "p": 64,
   "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. Hegseth directed it in February twenty twenty-six to name Anthropic a supply-chain risk.",
   "idx": [
-   151,
-   152,
-   153
+   149,
+   150,
+   151
   ],
   "text": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\". Hegseth directed it in February 2026 to name Anthropic a supply-chain risk.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 39,
-  "full_row": 65,
+  "full_row": 64,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -360,16 +360,16 @@
   ]
  },
  {
-  "p": 74,
+  "p": 73,
   "say": "Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill. Before the listing, he wrote that if Anthropic went public, workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due.",
   "idx": [
-   169,
-   170
+   167,
+   168
   ],
   "text": "Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill. Before the listing, he wrote that if Anthropic went public, \"workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 43,
-  "full_row": 74,
+  "full_row": 73,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -400,17 +400,17 @@
   ]
  },
  {
-  "p": 78,
+  "p": 77,
   "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be worth nothing. But for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models.",
   "idx": [
-   176,
-   177,
-   178
+   174,
+   175,
+   176
   ],
   "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be \"worth nothing\". But \"for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 45,
-  "full_row": 78,
+  "full_row": 77,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -441,16 +441,16 @@
   ]
  },
  {
-  "p": 81,
+  "p": 80,
   "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
   "idx": [
-   184,
-   185
+   182,
+   183
   ],
   "text": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
   "sec": "Payoff",
   "para": 47,
-  "full_row": 81,
+  "full_row": 80,
   "name": "anth1",
   "new_only": false,
   "takes": [

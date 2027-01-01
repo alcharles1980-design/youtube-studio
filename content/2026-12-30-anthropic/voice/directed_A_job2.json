@@ -1,62 +1,221 @@
 [
  {
+  "p": 4,
+  "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers.",
+  "idx": [
+   8
+  ],
+  "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
+  "sec": "Hook",
+  "para": 4,
+  "full_row": 4,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers."
+   }
+  ]
+ },
+ {
+  "p": 6,
+  "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "idx": [
+   11,
+   12,
+   13
+  ],
+  "text": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 6,
+  "full_row": 6,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay."
+   }
+  ]
+ },
+ {
   "p": 7,
+  "say": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
+  "idx": [
+   14
+  ],
+  "text": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 6,
+  "full_row": 7,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.",
+  "idx": [
+   15,
+   16
+  ],
+  "text": "This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold. That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 7,
+  "full_row": 8,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books."
+   }
+  ]
+ },
+ {
+  "p": 9,
   "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough.",
   "idx": [
-   19,
-   20,
-   21
+   17,
+   18,
+   19
   ],
   "text": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. \"We could be profitable in 2026 if the revenue grows fast enough.\"",
   "sec": "Chapter 1: What the dollar buys",
   "para": 7,
+  "full_row": 9,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
+   },
+   {
+    "ver": "A",
+    "exag": 0.37,
+    "cfg": 0.36,
+    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
+   }
+  ]
+ },
+ {
+  "p": 10,
+  "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons.",
+  "idx": [
+   20,
+   21,
+   22
+  ],
+  "text": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of 2026. The next quarter, it slipped back into a loss, for two main reasons.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 8,
   "full_row": 10,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
-   },
-   {
-    "ver": "A",
-    "exag": 0.37,
-    "cfg": 0.36,
-    "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough."
-   }
-  ]
- },
- {
-  "p": 8,
-  "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons.",
-  "idx": [
-   22,
-   23,
-   24
-  ],
-  "text": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of 2026. The next quarter, it slipped back into a loss, for two main reasons.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 8,
-  "full_row": 11,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
     "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons."
@@ -82,53 +241,14 @@
   ]
  },
  {
-  "p": 8,
-  "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity.",
+  "p": 13,
+  "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though.",
   "idx": [
-   25
-  ],
-  "text": "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 8,
-  "full_row": 12,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   }
-  ]
- },
- {
-  "p": 9,
-  "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents. Computers took fifty-eight of them, more than everything else put together.",
-  "idx": [
-   26,
    27,
-   28
+   28,
+   29
   ],
-  "text": "Here's how that 17 billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about 103 cents. Computers took 58 of them, more than everything else put together.",
+  "text": "Selling took about 14 cents, and that includes fees to partners. Staff took about 10, and everything else about 21. Not all of that was cash, though.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 9,
   "full_row": 13,
@@ -139,126 +259,85 @@
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents. Computers took fifty-eight of them, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents. Computers took fifty-eight of them, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents. Computers took fifty-eight of them, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents. Computers took fifty-eight of them, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    }
   ]
  },
  {
-  "p": 9,
-  "say": "Selling took about fourteen, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though.",
+  "p": 14,
+  "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use.",
   "idx": [
-   29,
    30,
-   31
+   31,
+   32
   ],
-  "text": "Selling took about 14, and that includes fees to partners. Staff took about 10, and everything else about 21. Not all of that was cash, though.",
+  "text": "You might think those computers are busy answering customers. But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use.",
   "sec": "Chapter 1: What the dollar buys",
-  "para": 9,
+  "para": 10,
   "full_row": 14,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Selling took about fourteen, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Selling took about fourteen, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Selling took about fourteen, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
    },
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "Selling took about fourteen, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
    }
   ]
  },
  {
-  "p": 10,
-  "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use.",
+  "p": 15,
+  "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
   "idx": [
-   32,
    33,
    34
   ],
-  "text": "You might think those computers are busy answering customers. But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use.",
+  "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
   "sec": "Chapter 1: What the dollar buys",
-  "para": 10,
+  "para": 11,
   "full_row": 15,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use."
-   }
-  ]
- },
- {
-  "p": 11,
-  "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
-  "idx": [
-   35,
-   36
-  ],
-  "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 11,
-  "full_row": 16,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
     "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
@@ -280,47 +359,6 @@
     "exag": 0.55,
     "cfg": 0.45,
     "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
-   }
-  ]
- },
- {
-  "p": 12,
-  "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?",
-  "idx": [
-   37,
-   38,
-   39
-  ],
-  "text": "So that's where a customer's dollar goes in 2026. But in the whole of 2023, Anthropic sold only 41 million dollars of AI. Who was paying for the computers back then?",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 12,
-  "full_row": 17,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
    }
   ]
  }

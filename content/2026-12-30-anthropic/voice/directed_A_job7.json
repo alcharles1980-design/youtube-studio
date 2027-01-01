@@ -1,16 +1,16 @@
 [
  {
-  "p": 21,
+  "p": 20,
   "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe.",
   "idx": [
-   48,
-   49,
-   50
+   46,
+   47,
+   48
   ],
   "text": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March 2022, on making AI much bigger, and safe.",
   "sec": "Chapter 2: Under oath",
   "para": 15,
-  "full_row": 21,
+  "full_row": 20,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -41,17 +41,17 @@
   ]
  },
  {
-  "p": 39,
+  "p": 38,
   "say": "But the computers typically have to be bought a year or more ahead. I have to decide now, literally now, he told the same audience. If he orders too few, customers go without.",
   "idx": [
-   90,
-   91,
-   92
+   88,
+   89,
+   90
   ],
   "text": "But the computers typically have to be bought a year or more ahead. \"I have to decide now, literally now,\" he told the same audience. If he orders too few, customers go without.",
   "sec": "Chapter 4: The bet",
   "para": 25,
-  "full_row": 39,
+  "full_row": 38,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -82,17 +82,17 @@
   ]
  },
  {
-  "p": 44,
+  "p": 43,
   "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
   "idx": [
-   104,
-   105,
-   106
+   102,
+   103,
+   104
   ],
   "text": "So let's read the receipt. Google is promised at least about 121 billion by July 2033. Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
   "sec": "Chapter 4: The bet",
   "para": 28,
-  "full_row": 44,
+  "full_row": 43,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -123,16 +123,16 @@
   ]
  },
  {
-  "p": 48,
+  "p": 47,
   "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
   "idx": [
-   113,
-   114
+   111,
+   112
   ],
   "text": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
   "sec": "Chapter 4: The bet",
   "para": 30,
-  "full_row": 48,
+  "full_row": 47,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -163,16 +163,16 @@
   ]
  },
  {
-  "p": 53,
+  "p": 52,
   "say": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss. After its day-to-day bills, it was left with six point six billion dollars of real cash over the same months.",
   "idx": [
-   125,
-   126
+   123,
+   124
   ],
   "text": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss. After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.",
   "sec": "Chapter 5: Listing day",
   "para": 33,
-  "full_row": 53,
+  "full_row": 52,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -203,17 +203,17 @@
   ]
  },
  {
-  "p": 55,
+  "p": 54,
   "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given.",
   "idx": [
-   130,
-   131,
-   132
+   128,
+   129,
+   130
   ],
   "text": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April 2026, this time to a group of shareholders. How much each sold those two times isn't given.",
   "sec": "Chapter 5: Listing day",
   "para": 34,
-  "full_row": 55,
+  "full_row": 54,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -244,17 +244,17 @@
   ]
  },
  {
-  "p": 60,
+  "p": 59,
   "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
   "idx": [
-   139,
-   140,
-   141
+   137,
+   138,
+   139
   ],
   "text": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
   "sec": "Chapter 5: Listing day",
   "para": 37,
-  "full_row": 60,
+  "full_row": 59,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -285,15 +285,15 @@
   ]
  },
  {
-  "p": 64,
+  "p": 63,
   "say": "We cannot in good conscience accede to their request.",
   "idx": [
-   150
+   148
   ],
   "text": "\"We cannot in good conscience accede to their request.\"",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38,
-  "full_row": 64,
+  "full_row": 63,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -320,18 +320,57 @@
     "exag": 0.67,
     "cfg": 0.29,
     "say": "We cannot in good conscience accede to their request."
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "idx": [
+   152,
+   153,
+   154
+  ],
+  "text": "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 39,
+  "full_row": 65,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
    }
   ]
  },
  {
   "p": 66,
-  "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again.",
   "idx": [
-   154,
-   155,
-   156
+   155
   ],
-  "text": "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
+  "text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 39,
   "full_row": 66,
@@ -342,83 +381,44 @@
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    },
    {
     "ver": "A",
     "exag": 0.45,
     "cfg": 0.4,
-    "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed."
+    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
    }
   ]
  },
  {
   "p": 67,
-  "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again.",
+  "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
   "idx": [
+   156,
    157
   ],
-  "text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
+  "text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\". Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next.",
   "sec": "Chapter 6: What if the customers leave?",
-  "para": 39,
+  "para": 40,
   "full_row": 67,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again."
-   }
-  ]
- },
- {
-  "p": 68,
-  "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
-  "idx": [
-   158,
-   159
-  ],
-  "text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\". Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next.",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 40,
-  "full_row": 68,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
     "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next."
@@ -444,16 +444,16 @@
   ]
  },
  {
-  "p": 79,
+  "p": 78,
   "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
   "idx": [
-   179,
-   180
+   177,
+   178
   ],
   "text": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 45,
-  "full_row": 79,
+  "full_row": 78,
   "name": "anth1",
   "new_only": false,
   "takes": [

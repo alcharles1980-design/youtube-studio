@@ -52,6 +52,26 @@
       "what": "opening test v9, hook only 70.3 s 1080p",
       "sha256": "b5d374aeff876ec9a398fe4e900a142d1e0246e8c7b01fef3f41e675c7b69cc0",
       "size": 67222802
+    },
+    "voice/v2/final/hook_mix.wav": {
+      "what": "narration",
+      "sha256": "f3377ebaa06d8ce9db1e155594281e4d84923235a13d320b6c9e5ec1a5c626a3",
+      "size": 6682146
+    },
+    "voice/v2/final/hook_sentences.json": {
+      "what": "narration",
+      "sha256": "0b01659ea0f9db2615cda84efaf8ee26e8b72ba9a792ab4fb2dd4146dc968603",
+      "size": 9051
+    },
+    "voice/v2/final/hook_durs.json": {
+      "what": "narration",
+      "sha256": "ca3d9f496a92bb1b11c9360a8ee68f9e647a522c2877d18c36853ba379f16c8c",
+      "size": 1228
+    },
+    "voice/v2/takes/hook_takes.tar": {
+      "what": "hook takes j1-j3, script draft 15",
+      "sha256": "6be3d9ee2cfb25ba6fa6dd59a91b4cf5509ab79c3c60b9ad82b7711cd4ca610d",
+      "size": 95334400
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
