@@ -2,11 +2,15 @@
 views: {}
 # 1 Jan 2027: the builder held the 51% ring 2.5 s after its last word and pushed the next two pictures into the following sentence
 hold: {h00.3: 0.9, h01.0: 1.0, h02.1: 1.2}
-min_s: {h00.3: 2.7, h02.1: 2.65, h03.2: 2.75}
+min_s: {h00.3: 2.55, h02.1: 2.65, h03.2: 2.75}
 # the takeaway under a full-frame graphic stands above the source line
 layout:
   cr_p00_boxes: {box: [760, 872, 420]}
+  cr_p00_hall: {box: [500, 904, 480]}
   cr_p02_desk: {box: [560, 872, 800]}
 # the question and the date stand over their photograph, not over a blur of it
-sharp: [h02.1, h03.2]
-gbox: {h03.2: [120, 190, 1680, 310]}
+sharp: [h03.2]
+# film v1 (1 Jan 2027): the ring and the timeline stood empty for half a second; the source stands from the scene's first picture
+at_once: [h00.3, h02.1]
+source_all: [h00, h02]
+gbox: {h03.2: [120, 160, 1680, 245]}

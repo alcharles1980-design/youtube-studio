@@ -1,14 +1,75 @@
 # One entry per picture of the opening (the body's are added by the next pictures pass). No real person's face: people are hands or backs only.
 images:
-  cr_p00_cables: {p: 0, w: 1920, h: 1088, setting: rack ports close, note: "very close view of several thick purple-jacketed cables with square metal plugs seated in a row of ports on a server in a data centre, small green lights, smooth plain metal with no labels, filling the whole frame."}
-  cr_p00_hands: {p: 0, w: 1920, h: 1088, people: true, setting: hands at a server, note: "two hands of a technician in a blue work shirt pushing the square metal plug of a thick purple cable into a port of a server, seen from the side, only hands and forearms in view, warm side light, blurred server racks behind."}
-  cr_p00_hall: {p: 0, w: 1920, h: 1088, setting: data centre from the air, note: "one very large data centre building with completely plain blank grey walls, no windows, no signs and no plates, seen from high above at golden sunset, long rows of white cooling fans on its flat roof, flat green and brown land around it, orange sky."}
-  cr_p00_boxes: {p: 0, w: 1920, h: 1088, setting: boxes in a shipping bay, note: "two equal stacks of plain brown cardboard boxes on wooden pallets side by side in a warehouse, the left stack lit bright warm orange and the right stack in deep blue shadow, every box completely blank, seen straight on."}
-  cr_p01_report: {p: 1, w: 1920, h: 1088, setting: closed report on a desk, note: "a thick bound report with a completely plain dark blue cover lying closed on a wooden desk beside a pair of reading glasses and a brass desk lamp, warm lamp light, dark room."}
-  cr_p01_hall: {p: 1, w: 1920, h: 1088, setting: long server aisle, note: "a long aisle inside a huge new data hall, tall black server racks on both sides with many small blue and green lights, thick orange and purple cable bundles running overhead, deep perspective, polished floor."}
-  cr_p02_window: {p: 2, w: 1920, h: 1088, people: true, setting: man at an office window, note: "a man with short grey hair in a dark blazer seen from behind, holding a telephone handset to his ear, standing at a tall office window at dusk, empty desks in the dim office, deep blue sky and orange city lights."}
-  cr_p02_bay: {p: 2, w: 1920, h: 1088, setting: half-empty loading bay, note: "a wide half-empty warehouse loading bay, only a few plain blank cardboard boxes on one pallet, large bare concrete floor, one open roller door with cold grey morning light outside."}
-  cr_p02_desk: {p: 2, w: 1920, h: 1088, setting: desk phone at dusk, note: "a black corded desk telephone on an empty office desk at dusk, an empty chair pushed back, window blinds with low orange sun stripes, nobody in the room."}
-  cr_p03_fibre: {p: 3, w: 1920, h: 1088, setting: glowing glass fibres, note: "extreme close view of many hair-thin glass optical fibres whose tips glow with bright blue and white light, against a black background."}
-  cr_p03_copper: {p: 3, w: 1920, h: 1088, setting: cut copper cable, note: "extreme close view of the cut end of one very thick round purple data centre cable on a dark slate workbench, the cut face showing several separate pairs of copper conductors, each pair wrapped in its own shiny silver foil, all inside a braided metal shield, sharp detail."}
-  cr_p03_coil: {p: 3, w: 1920, h: 1088, setting: one cable on the floor, note: "one very thick round purple data centre cable coiled on a dark glossy floor in the lower half of the frame, each of its two ends finishing in a long flat rectangular silver metal module plug, about the size of two fingers, with a straight square end and a thin pull tab, not a small telephone or ethernet jack, one spotlight, server racks far behind."}
+  cr_p00_cables:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: thick cables on a rack tray
+    note: very close view of a thick bundle of round purple-jacketed data centre cables, each as thick as a finger and smooth, running diagonally along a black metal cable tray beside a server rack, every cable entering and leaving the frame at the edges so that no end, plug or connector is anywhere in view, small green server lights behind, no labels, filling the whole frame.
+  cr_p00_reels:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: cable reels in a factory
+    note: a bright cable factory hall, three huge wooden reels wound full with thick purple cable standing on a clean concrete floor, machines far behind, daylight from high windows, wide medium view, plain blank wood and walls, no signs.
+  cr_p00_hall:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: data centre from the air
+    note: one very large data centre building with completely plain blank grey walls, no windows, no signs and no plates, seen from high above at golden sunset, long rows of white cooling fans on its flat roof, flat green and brown land around it, orange sky.
+  cr_p00_boxes:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: boxes in a shipping bay
+    note: two equal stacks of plain brown cardboard boxes on wooden pallets side by side in a warehouse, the left stack lit bright warm orange and the right stack in deep blue shadow, every box completely blank, seen straight on.
+  cr_p01_report:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: closed report on a desk
+    note: a thick bound report with a completely plain dark blue cover lying closed on a wooden desk beside a pair of reading glasses and a brass desk lamp, warm lamp light, dark room.
+  cr_p01_hall:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: long server aisle
+    note: a long aisle inside a huge new data hall, tall black server racks on both sides with many small blue and green lights, thick orange and purple cable bundles running overhead, deep perspective, polished floor.
+  cr_p02_window:
+    p: 2
+    w: 1920
+    h: 1088
+    people: true
+    setting: man at an office window
+    note: a man with short grey hair in a dark blazer seen from behind, holding a telephone handset to his ear, standing at a tall office window at dusk, empty desks in the dim office, deep blue sky and orange city lights.
+  cr_p02_bay:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: half-empty loading bay
+    note: a wide half-empty warehouse loading bay, only a few plain blank cardboard boxes on one pallet, large bare concrete floor, one open roller door with cold grey morning light outside.
+  cr_p02_desk:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: desk phone at dusk
+    note: a black corded desk telephone on an empty office desk at dusk, an empty chair pushed back, window blinds with low orange sun stripes, nobody in the room.
+  cr_p03_fibre:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: glowing glass fibres
+    note: extreme close view of many hair-thin glass optical fibres whose tips glow with bright blue and white light, against a black background.
+  cr_p03_copper:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: cut copper cable
+    note: extreme close view of the cut end of one very thick round purple data centre cable on a dark slate workbench, the cut face showing several separate pairs of copper conductors, each pair wrapped in its own shiny silver foil, all inside a braided metal shield, sharp detail.
+  cr_p03_coil:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: one cable on the floor
+    note: one very thick round purple data centre cable wound as a single endless closed ring of several neat loops lying flat on a dark glossy floor in the lower half of the frame, a continuous smooth jacket all the way round with no end, no plug and no connector anywhere, one spotlight, server racks far behind.

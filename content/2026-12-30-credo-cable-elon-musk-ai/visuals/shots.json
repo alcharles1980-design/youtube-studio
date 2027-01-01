@@ -7,8 +7,8 @@
   "tone": "cool",
   "setting": "rack ports close"
  },
- "cr_p00_hands": {
-  "framing": "close",
+ "cr_p00_reels": {
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
