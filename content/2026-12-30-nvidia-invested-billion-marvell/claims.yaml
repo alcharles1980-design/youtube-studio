@@ -22,6 +22,7 @@ claims:
   - scene h00
   - scene c3j
   - scene c4e
+  - scene c6h
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -51,6 +52,7 @@ claims:
   - scene c4jb
   - scene c4kb
   - scene c5a
+  - scene c6f
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -71,6 +73,7 @@ claims:
   used_in:
   - script
   - scene c4e
+  - scene c6jb
   value: 21778000
   unit: common shares
   as_of: '2026-03-31'
@@ -390,6 +393,8 @@ claims:
   - script
   - scene h02
   - scene h03
+  - scene c6g
+  - scene c6h
   as_of: '2026-02-25'
   source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1, "Our current competitors include"
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
@@ -520,6 +525,7 @@ claims:
   says: []
   used_in:
   - scene c5h
+  - scene c6eb
   value: 149.16
   unit: USD per share
   as_of: '2026-12-15'
@@ -560,7 +566,7 @@ claims:
   fact: On 28 October 2026 the share closed at 251.65 dollars.
   says: []
   used_in:
-  - outline
+  - scene c6c
   value: 251.65
   unit: USD per share
   as_of: '2026-10-28'
@@ -589,6 +595,8 @@ claims:
   - Nvidia bought its stake in a laser maker in the same month it paid Marvell
   used_in:
   - script
+  - scene c6f
+  - scene c6h
   value: 2876415
   unit: preferred shares
   as_of: '2026-03-02'
@@ -606,6 +614,7 @@ claims:
   - Four weeks before it paid Marvell, it had put the same amount, 2 billion dollars in cash, into Lumentum
   used_in:
   - script
+  - scene c6f
   value: 2000000000
   unit: USD
   as_of: '2026-03-02'
@@ -623,6 +632,9 @@ claims:
   - It also came with a promise by Nvidia to buy billions of dollars' worth
   used_in:
   - script
+  - scene c6a
+  - scene c6b
+  - scene c6g
   as_of: '2026-03-02'
   source: Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 (sale of Series A preferred stock to NVIDIA; Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1633978/000119312526085412/0001193125-26-085412.txt
@@ -670,6 +682,8 @@ claims:
   used_in:
   - script
   - scene c4f
+  - scene c6f
+  - scene c6i
   as_of: '2026-12-15'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -719,6 +733,7 @@ claims:
   used_in:
   - script
   - scene c4e
+  - scene c6i
   value: 2.42
   unit: percent
   as_of: '2026-12-15'
@@ -748,7 +763,7 @@ claims:
   fact: OUR SUM. About 3.1 percent of Lumentum's votes.
   says: []
   used_in:
-  - outline
+  - scene c6i
   value: 3.07
   unit: percent
   as_of: '2026-12-15'
@@ -763,6 +778,8 @@ claims:
   - swap each one for 4.5 Marvell shares
   used_in:
   - script
+  - scene c6ab
+  - scene c6j
   value: 4.5
   unit: Marvell shares per Lumentum share
   as_of: '2026-11-01'
@@ -781,6 +798,8 @@ claims:
   - they become about 12.9 million Marvell shares
   used_in:
   - script
+  - scene c6j
+  - scene c6jb
   value: 12943867.5
   unit: shares
   as_of: '2026-12-22'
@@ -794,6 +813,8 @@ claims:
   - If the deal closes, and if both stakes are turned into ordinary shares, Nvidia would hold up to about 34.7 million Marvell shares
   used_in:
   - script
+  - scene c6jb
+  - scene c6k
   value: 34721867.5
   unit: shares
   as_of: '2026-12-22'
@@ -807,6 +828,7 @@ claims:
   - '"There''s mutual investment, right?", Murphy said on that UBS stage. "They put into us and to them."'
   used_in:
   - script
+  - scene c6hb
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -2887,6 +2909,9 @@ claims:
   - Less than three months later, Marvell agreed to buy the whole of Lumentum
   used_in:
   - script
+  - scene c6ab
+  - scene c6d
+  - scene c6h
   as_of: '2026-11-01'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -2921,6 +2946,7 @@ claims:
   - That put Lumentum's price at about 52 billion dollars
   used_in:
   - script
+  - scene c6c
   value: 52000000000
   unit: USD
   as_of: '2026-11-20'
@@ -2938,7 +2964,8 @@ claims:
   fact: Marvell closed at 122.28 dollars on 20 November 2026.
   says: []
   used_in:
-  - outline
+  - scene c6c
+  - scene c6eb
   value: 122.28
   unit: USD per share
   as_of: '2026-11-20'
@@ -2954,6 +2981,7 @@ claims:
   - From 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent
   used_in:
   - script
+  - scene c6c
   value: 51.4
   unit: percent
   as_of: '2026-11-20'
@@ -2967,6 +2995,7 @@ claims:
   - the shares had won back some of the lost ground
   used_in:
   - script
+  - scene c6eb
   value: 40.7
   unit: percent
   as_of: '2026-12-15'
@@ -2980,6 +3009,7 @@ claims:
   - Lumentum's owners will hold about a third of the joined company
   used_in:
   - script
+  - scene c6bb
   value: 33
   unit: percent
   as_of: '2026-12-15'
@@ -3033,6 +3063,7 @@ claims:
   - '"The market reacted fairly negatively to the deal", the analyst told him. The whole market had been down, he said'
   used_in:
   - script
+  - scene c6d
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -3049,6 +3080,7 @@ claims:
   - '"I don''t think there''s any sense in waiting."'
   used_in:
   - script
+  - scene c6eb
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -3140,6 +3172,7 @@ claims:
   - A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies
   used_in:
   - script
+  - scene c6a
   as_of: '2026-08-11'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -3785,12 +3818,14 @@ claims:
   - for the 4 billion dollars it has already paid
   used_in:
   - script
+  - scene c6k
 - id: c258
   fact: 'UBS''s analyst, the harder half: Marvell''s valuation had shrunk about twice as much as the whole market''s.'
   says:
   - Marvell's valuation, its share price measured against its business, had come down about twice as much
   used_in:
   - script
+  - scene c6e
   value: 2
   unit: times
   as_of: '2026-12-02'
@@ -3807,7 +3842,7 @@ claims:
   fact: 'Lumentum''s chief executive answered him: we are down in line with the market.'
   says: []
   used_in:
-  - outline
+  - scene c6d
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -3824,6 +3859,7 @@ claims:
   - the announcement did say what the money was for, including research and future capacity
   used_in:
   - script
+  - scene c6g
   as_of: '2026-03-02'
   source: Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 (sale of Series A preferred stock to NVIDIA; Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1633978/000119312526085412/0001193125-26-085412.txt
@@ -3856,7 +3892,7 @@ claims:
   fact: Cavium's owners were expected to hold about 25 percent of the joined company.
   says: []
   used_in:
-  - outline
+  - scene c6bb
   value: 25
   unit: percent
   as_of: '2017-11-20'
@@ -4179,7 +4215,8 @@ claims:
   fact: Nvidia's Lumentum shares vote on the deal too, on Lumentum's side.
   says: []
   used_in:
-  - outline
+  - scene c6f
+  - scene c6i
   as_of: '2026-12-15'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -4394,6 +4431,8 @@ claims:
   - only about 2.6 percent of the joined company's ordinary shares
   used_in:
   - script
+  - scene c6k
+  - scene c6kb
   value: 2.63
   unit: percent
   as_of: '2026-12-15'
@@ -4491,6 +4530,7 @@ claims:
   - Asked why now, Murphy said customers were already deciding on this kind of technology
   used_in:
   - script
+  - scene c6eb
   as_of: '2026-12-02'
   quote: And those decisions is the key thing that I think we want to communicate. They’re all being made right now.
   counterparty: Lumentum Holdings Inc.
@@ -4646,6 +4686,7 @@ claims:
   - Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers
   used_in:
   - script
+  - scene c6b
   as_of: '2026-11-02'
   quote: AI infrastructure is undergoing a fundamental architectural shift toward optical connectivity
   note: Our plain words for his release, said as his case. Not a quotation in the voice. "Optical" = by light.
