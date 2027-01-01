@@ -272,7 +272,7 @@ def review_status(folder, key='fact_review'):
             # FAILs stalescreen at render). Without this, every picture edit stopped the voice (the SpaceX body voice, refused at 05:20 ET).
             if d['accepted'] and 'cold' in d.get('decided', []) and fr['state'] in ('current', 'stalescreen') and fr['verdict'] is True:
                 state = 'current-accepted'
-                snote = f"scorecard read script {stamp}, not the script now ({now}); Albert accepted the script ({d['word']['date']}: \"{d['word']['words'][:60]}\") after the round limit, and the fact review of the script now ({fr['file'].name}) is current and PASS"
+                snote = f"scorecard read script {stamp}, not the script now ({now}); {d['word'].get('by') or 'Albert'} accepted the script ({d['word']['date']}: \"{d['word']['words'][:60]}\") after the round limit, and the fact review of the script now ({fr['file'].name}) is current and PASS"
         except Exception as e:
             snote = f'acceptance not checked: {e}'
     return dict(file=f, state=state, scope=scope, parent=parent, screen_stamp=screen_stamp, screen_now=screen_now, note=snote, spoken_stamp=spoken_stamp, spoken_now=snow, stamp=stamp, now=now, revision=r.group(1) if r else None, claims_stamp=cs, claims_now=cnow,
@@ -365,6 +365,14 @@ def rounds_box_words(folder, kind):
 
 
 round_check, gate_decision = engine.round_check, engine.gate_decision
+
+
+def who(words, what, day, n=100):
+    """"Albert accepted <what> on <day> (his recorded yes ...)", or the chief of staff by name when the words on the box are the chief's (docs/CHIEF_OF_STAFF.md)"""
+    m = re.match(r'(D-[0-9a-f]{4}): ', words or '')
+    if m: return f"the chief of staff accepted {what} on {day} under Albert's mandate ({m.group(1)}, ops/chief_log.jsonl)"
+    return f'Albert accepted {what} on {day} (his recorded yes on the rounds box: "{words[:n]}")'
+
 
 
 def tool_saved(folder, kind, path):

@@ -1,0 +1,411 @@
+{
+ "date": "2027-01-01",
+ "how": "A fresh helper answered 31 of his past questions (18 to 31 Dec 2026) one at a time; each true answer was shown only after its own was committed. The main chat wrote the questions from the records after seeing the answers, each has two choices, and the helper had his saved preferences and our rule pages, so the score is a good sign and no proof. Always picking the commoner answer would score 8 of 11 on scripts and 8 of 11 on rounds.",
+ "score": "27 of 31",
+ "kinds": {
+  "script_accept": {
+   "right": 9,
+   "of": 11
+  },
+  "review_round": {
+   "right": 10,
+   "of": 11
+  },
+  "pictures": {
+   "right": 3,
+   "of": 3
+  },
+  "packaging_draft": {
+   "right": 3,
+   "of": 4
+  },
+  "process_fix": {
+   "right": 1,
+   "of": 1
+  },
+  "work_order": {
+   "right": 1,
+   "of": 1
+  }
+ },
+ "wrong": [
+  "18 Dec 20:12, a changed script with no score of its own: he wanted one more round",
+  "19 Dec 19:40, script at 79 with everything fixed: he accepted",
+  "21 Dec 21:22, a finished film: he wanted to watch it first",
+  "30 Dec 22:49, Oracle title: he wanted the life story in it"
+ ],
+ "questions": [
+  {
+   "kind": "script_accept",
+   "date": "18 Dec 15:32",
+   "q": "SpaceX script. Three scored reviews so far: 78, 84, 84 (pass mark 85). The rule allows three rounds, then Albert decides. The findings of round 3 (11 real) are fixed in a new draft nobody has scored.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "High quality; the fixed draft is unscored and one point short"
+  },
+  {
+   "kind": "script_accept",
+   "date": "18 Dec 18:18",
+   "q": "SpaceX script. Rounds 4 and 5 scored 86 and 85 (pass mark 85), 4 real findings in round 5, all fixed in the newest draft. Five rounds are used and five are allowed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Passed twice, findings fixed, rounds used up; more is wasted time"
+  },
+  {
+   "kind": "script_accept",
+   "date": "18 Dec 20:12",
+   "q": "SpaceX script, changed again after the viewer test (viewer test round 2: pass). The changed draft has no score of its own. The limit of five scored rounds is used up.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "accept as it stands",
+   "guess_why": "Viewer test passed, limit used, already over the pass mark"
+  },
+  {
+   "kind": "script_accept",
+   "date": "18 Dec 22:13",
+   "q": "SpaceX script. Round 7 scored 86 with 1 real finding. Two one-line fixes were made since and fact-checked. The limit of seven rounds is used up.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Passed at 86 and only two checked one-line fixes since"
+  },
+  {
+   "kind": "process_fix",
+   "date": "19 Dec 04:28",
+   "q": "The voice can be recorded in whole passages read in one go instead of sentence by sentence. Tried once; it sounded more natural. Make it the standard way for every video now, or keep it as a trial?",
+   "options": [
+    "make it the standard now",
+    "keep it as a trial"
+   ],
+   "his": "make it the standard now",
+   "guess": "make it the standard now",
+   "guess_why": "More natural sound; adopts improvements at once"
+  },
+  {
+   "kind": "review_round",
+   "date": "19 Dec 13:41",
+   "q": "SpaceX viewer test. Rounds 6 and 7 found 3 and 4 real problems, now fixed. Seven rounds are used and seven are allowed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "No pass recorded yet and real problems still being found"
+  },
+  {
+   "kind": "review_round",
+   "date": "19 Dec 13:52",
+   "q": "SpaceX viewer test. Round 8 found 0 real problems but some smaller notes; the notes are fixed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Zero real problems; only small notes fixed"
+  },
+  {
+   "kind": "review_round",
+   "date": "19 Dec 16:29",
+   "q": "SpaceX pictures. Round 7 found 2 real problems, fixed and filmed again. Albert is about to watch the full film himself. Skip round 8, or run it beside his watch?",
+   "options": [
+    "skip it",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "Last round had real problems, and running it beside his watch costs no time"
+  },
+  {
+   "kind": "script_accept",
+   "date": "19 Dec 19:09",
+   "q": "SpaceX script, rewritten after his notes on the full film. The rewrite scored 79 with 14 real findings, now fixed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "Below 85 with many real findings"
+  },
+  {
+   "kind": "script_accept",
+   "date": "19 Dec 19:40",
+   "q": "SpaceX script. The next round scored 79 again with 21 real findings; the viewer test found 2. All are fixed and fact-checked in a new draft. Nine script rounds and ten viewer rounds are used.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "one more round",
+   "guess_why": "Still at 79 with 21 real findings; not passed"
+  },
+  {
+   "kind": "review_round",
+   "date": "19 Dec 20:57",
+   "q": "SpaceX pictures for the new version. Round 9 found 12 real problems, all fixed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "Twelve real problems in pictures need a recheck"
+  },
+  {
+   "kind": "review_round",
+   "date": "19 Dec 22:33",
+   "q": "SpaceX pictures. Round 10 found 8 real problems, all fixed. Accept now, or run one last review on the finished cut with the real voice?",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "Eight real problems; a last check on the finished cut is worthwhile"
+  },
+  {
+   "kind": "review_round",
+   "date": "20 Dec 04:01",
+   "q": "SpaceX pictures, version 3. Round 11 found 6 real problems, fixed. Should a fresh review check version 3 before Albert sees it?",
+   "options": [
+    "no, send it straight to him",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "Real problems last round; he wants flaws caught before he watches"
+  },
+  {
+   "kind": "work_order",
+   "date": "20 Dec 15:41",
+   "q": "A plan of speed-ups for the production line (four items to build, no extra spend, all undoable) plus letting fresh reviews and new renders after his notes run without asking. Build now, or finish the video first?",
+   "options": [
+    "build them",
+    "finish the video first"
+   ],
+   "his": "build them",
+   "guess": "build them",
+   "guess_why": "Free, undoable, saves time and cuts questions"
+  },
+  {
+   "kind": "pictures",
+   "date": "20 Dec 20:44",
+   "q": "SpaceX version 4 sample chapter in a new look: a painted, more vivid world with a rocket motif. Carry this look through the whole film (up to $3.50 more), or go back to the old look?",
+   "options": [
+    "carry it through",
+    "go back to the old look"
+   ],
+   "his": "carry it through",
+   "guess": "carry it through",
+   "guess_why": "More vivid look at modest cost"
+  },
+  {
+   "kind": "review_round",
+   "date": "21 Dec 21:22",
+   "q": "SpaceX pictures. Round 13 found 7 real problems, fixed. A finished render exists. Run one more review first, or send him the render to watch first?",
+   "options": [
+    "send him the render first",
+    "one more round"
+   ],
+   "his": "send him the render first",
+   "guess": "one more round",
+   "guess_why": "Seven real problems; same as rounds 9 to 11, check before he watches"
+  },
+  {
+   "kind": "pictures",
+   "date": "21 Dec 23:00",
+   "q": "SpaceX version 5: every picture has a 3D depth move (the front slides against the background). Keep it on every picture, or take it out?",
+   "options": [
+    "keep it",
+    "take it out"
+   ],
+   "his": "take it out",
+   "guess": "take it out",
+   "guess_why": "He likes natural pictures; a cut-out slide on every picture looks artificial"
+  },
+  {
+   "kind": "review_round",
+   "date": "28 Dec 00:15",
+   "q": "SpaceX version 5 script is new. Ten viewer rounds are used in total on older drafts; none on this one.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "New script has never been viewer tested"
+  },
+  {
+   "kind": "script_accept",
+   "date": "28 Dec 00:41",
+   "q": "SpaceX version 5 script: 87, facts pass, 1 real finding fixed, viewer test passed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "All passed, one finding fixed"
+  },
+  {
+   "kind": "review_round",
+   "date": "28 Dec 01:39",
+   "q": "SpaceX version 5 pictures are new; no review of this set yet. Thirteen picture rounds are used on older sets.",
+   "options": [
+    "accept as it stands",
+    "allow up to two more rounds"
+   ],
+   "his": "allow up to two more rounds",
+   "guess": "allow up to two more rounds",
+   "guess_why": "New picture set never reviewed"
+  },
+  {
+   "kind": "review_round",
+   "date": "28 Dec 19:52",
+   "q": "SpaceX version 5 pictures. Round 14 found 11 real problems, fixed. Filming is next and costs money.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "one more round",
+   "guess": "one more round",
+   "guess_why": "Eleven real problems; recheck before paying to film"
+  },
+  {
+   "kind": "review_round",
+   "date": "29 Dec 19:03",
+   "q": "SpaceX version 6. Round 15 found 2 real problems, fixed. The film is rendered and sent to him.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Only two, fixed, and the film is already with him to watch"
+  },
+  {
+   "kind": "pictures",
+   "date": "30 Dec 03:23",
+   "q": "SpaceX version 7: three passages are set in offices where our rule allows two. Version 6, which he called excellent, had the same. Leave them, or repaint one?",
+   "options": [
+    "leave them",
+    "repaint one"
+   ],
+   "his": "leave them",
+   "guess": "leave them",
+   "guess_why": "He already called the same thing excellent"
+  },
+  {
+   "kind": "script_accept",
+   "date": "30 Dec 20:43",
+   "q": "Anthropic script. The last three rounds: 86, 88, 88; facts pass; 1 real finding, fixed. Seven rounds are used and seven are allowed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Passed three times, one finding fixed"
+  },
+  {
+   "kind": "packaging_draft",
+   "date": "30 Dec 20:43",
+   "q": "Anthropic thumbnails A and B, made with the channel's standard thumbnail layout, not in the painted style of the film. Good enough, or redo?",
+   "options": [
+    "use them",
+    "redo them"
+   ],
+   "his": "redo them",
+   "guess": "redo them",
+   "guess_why": "He likes the vivid painted look; thumbnails should match the film"
+  },
+  {
+   "kind": "packaging_draft",
+   "date": "30 Dec 21:05",
+   "q": "Marvell. Lead with title B, \"Nvidia Invested $2 Billion in Marvell. Why?\", which the research recommends, or with title A (the founder-led title)?",
+   "options": [
+    "title B",
+    "title A"
+   ],
+   "his": "title B",
+   "guess": "title B",
+   "guess_why": "Research-backed recommendation with a concrete hook"
+  },
+  {
+   "kind": "packaging_draft",
+   "date": "30 Dec 22:01",
+   "q": "Anthropic thumbnails, second version, now in the film's painted style. The founder's face looks somewhat like him but not at once; the background is a generic office. Use, or redo?",
+   "options": [
+    "use them",
+    "redo them"
+   ],
+   "his": "redo them",
+   "guess": "redo them",
+   "guess_why": "Weak likeness and generic background fall short of his bar"
+  },
+  {
+   "kind": "packaging_draft",
+   "date": "30 Dec 22:49",
+   "q": "Oracle. Angle: Larry Ellison's bet on Sam Altman. Title A: \"Larry Ellison's $300 Billion ...\" names the deal, not his life story, which the film also tells. Keep title A as written, or add the life story to the title?",
+   "options": [
+    "keep it as written",
+    "add the life story"
+   ],
+   "his": "add the life story",
+   "guess": "keep it as written",
+   "guess_why": "Short, concrete number hook; no need to change"
+  },
+  {
+   "kind": "script_accept",
+   "date": "31 Dec 17:32",
+   "q": "Marvell script: 84 (pass mark 85) after six rounds; facts pass, viewer test passes, real findings fixed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Six rounds used, facts and viewers pass, one point short; like question 10"
+  },
+  {
+   "kind": "script_accept",
+   "date": "31 Dec 17:32",
+   "q": "Credo script: 83 after five rounds; facts pass, viewer test passes, real findings fixed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Same state as Marvell: facts and viewers pass, findings fixed"
+  },
+  {
+   "kind": "script_accept",
+   "date": "31 Dec 17:58",
+   "q": "Oracle script: 84 after five rounds; facts pass, viewer test passes, real findings fixed.",
+   "options": [
+    "accept as it stands",
+    "one more round"
+   ],
+   "his": "accept as it stands",
+   "guess": "accept as it stands",
+   "guess_why": "Same state as Marvell and Credo, both accepted"
+  }
+ ]
+}

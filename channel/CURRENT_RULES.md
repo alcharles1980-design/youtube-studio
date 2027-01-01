@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 382. Left out on purpose: 11. Could not place: 8.
+Rules: 384. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -30,7 +30,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 103 rules)
+(key `script`; 104 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -127,6 +127,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - **PL218** A hand-typed filing number was never compared ... [test_xbrl_match] -> PL:PL218 +1
 - **PL235** A shortened label lost its noun and ... [card_sources] -> PL:PL235 +1
 - **PL236** Screens too crowded to read were found ... [legibility] -> PL:PL236 +1
+- Decisions that wait on Albert (chief-of-staff; added 31 Dec 2026): python3 scripts/chief.py check PASS; every decision names its reason, its evidence ... -> AS:[Every stage: what]
 - Worked example with real numbers, or two people ... -> CL:[Body]
 - Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - One or two light jokes -> CL:[Body]
@@ -379,7 +380,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - "comprehensively review these processes and optimize them starting ... -> PP:[Phase 7. Learn]
 
 ## Every stage (cross-cutting)
-(key `every`; 51 rules)
+(key `every`; 52 rules)
 - **PL40** A three-seed voice job ran ~2.5 h ... [no check] -> PL:PL40
 - **PL41** A worker restart killed a long local ... [no check] -> PL:PL41
 - **PL42** The voice job crashed on ONLY; takes ... [no check] -> PL:PL42
@@ -411,6 +412,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - One written form, for every box of his ... -> CL:[Albert's word on]
 - these are the gating approvals. His other yeses ... -> EN:[Albert's five approvals]
 - 30 ET ("yes, you can work on that ... -> EN:[Albert's five approvals]
+- "Build out option 2") Before any question goes ... -> EN:[Albert's five approvals]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - Dated line, 23 Dec 2026 ET, under the ... -> EN:[The brakes (the]
 - the Claude Code hooks, publish_guard.py included, did not ... -> EN:[The brakes (the]

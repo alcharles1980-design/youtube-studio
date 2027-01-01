@@ -1,0 +1,114 @@
+# The chief of staff's authority (docs/CHIEF_OF_STAFF.md). Read by scripts/chief.py at every decision; what is not written here is Albert's.
+id: CS1
+status: 'on'        # off = every decision goes to Albert again; anyone may switch it off, only Albert's words switch it on
+given: '2026-12-31'
+words: "Build out option 2"
+said: "chat, 31 Dec 2026 23:57 ET, answering three options; option 2 listed what the agent decides alone, what is always his and what it never does"
+scope: youtube-studio only (he named no scope; the other projects are out until he says so). Never trading, orders or the cycles bot.
+kinds:
+  review_round: {lane: chief, what: 'one more review round, or stop and accept the work as it stands', rule: 'New or changed work, or a last round with several problems: one more round. A last round with 0 to 2 problems, all fixed: accept. Once a finished film exists, he would rather watch it than wait.'}
+  script_accept: {lane: chief, what: 'accept a script that meets the standard', rule: 'Score 83 or more, the fact check of this draft PASS, the viewer test PASS: accept (his standing rule of 31 Dec 2026).'}
+  pictures: {lane: chief, what: 'pictures, portraits and looks inside the approved style', rule: 'SpaceX v7 is the style. Real, vivid, relevant to the spoken words, never a cartoon; a face only when it passed docs/PORTRAITS.md.'}
+  packaging_draft: {lane: chief, what: 'titles, thumbnails and descriptions before the final package', rule: 'The angle with the best demand evidence. The thumbnail in the painted style of the film, the person known at a glance, never a generic place. The title may name the life story when the film tells it. Nothing here is final before he sees the package.'}
+  work_order: {lane: chief, what: 'which branch, or which agreed video, goes first', rule: 'What makes everything after it faster goes first. At most three helpers.'}
+  housekeeping: {lane: chief, what: 'tidying, records, clocks, internal tools and schedules that can be undone', rule: 'Cheapest option that loses nothing.'}
+  process_fix: {lane: chief, what: 'a fix or check that carries out a rule he already gave', rule: 'It adds or repairs; it never loosens a check.'}
+  publish: {lane: albert, what: 'upload, publish, schedule, reply or change anything public', rule: 'Cannot be taken back.'}
+  over_limit: {lane: albert, what: 'any spend past a limit, or a limit itself', rule: 'His money.'}
+  accounts_keys: {lane: albert, what: 'accounts, channel settings, keys, sign-ins, who has access', rule: 'Security.'}
+  legal_rights: {lane: albert, what: 'claims about living people under dispute, licences, disclosure answers, tax, promotion rules, terms', rule: 'He carries it in law.'}
+  rule_change: {lane: albert, what: 'a new rule, or a looser or different one', rule: 'His rules are the mandate.'}
+  delete_forever: {lane: albert, what: 'deleting what cannot be restored', rule: 'Cannot be undone.'}
+  only_he_knows: {lane: albert, what: 'his own words, his ear, his address, his devices, his plans', rule: 'Nobody else has the answer.'}
+  final_watch: {lane: albert, what: 'his last look at a finished film and its package', rule: 'Taste, and the step before publishing.'}
+asks:      # every open question of ops/asks.yaml, sorted; a new one that is not here is Albert's
+  pilot-opening-words: only_he_knows
+  name-pronunciation: only_he_knows
+  chapter7-wording: legal_rights
+  brief-promise-3: final_watch
+  opening-pace-band: rule_change
+  main-chat-script-edits: rule_change
+  follow-launch-order: rule_change
+  clear-local-folders: delete_forever
+  helper-tools-go-ahead: housekeeping
+  create-channel: accounts_keys
+  second-owner: accounts_keys
+  trademark-search: housekeeping
+  pilot-thumbnail-a: packaging_draft
+  pilot-thumbnail-b-face: packaging_draft
+  pilot-title-a-float: legal_rights
+  pilot-go-live-pair: publish
+  pilot-go-live-time: publish
+  upload-device: only_he_knows
+  cadence: publish
+  channel-settings: accounts_keys
+  financial-promotion-check: legal_rights
+  pilot-final-package: final_watch
+  rotate-two-keys: accounts_keys
+  picture-key-store: accounts_keys
+  voice-ai-disclosure: legal_rights
+  pilot-omaha-picture: legal_rights
+  yt-ai-question: legal_rights
+  huang-photo-caricature: legal_rights
+  connector-actions: accounts_keys
+  no-signin-key: accounts_keys
+  scout-tool-list: accounts_keys
+  cloud-sessions-project-alone: accounts_keys
+  remove-old-home-skills: delete_forever
+  sec-email: only_he_knows
+  second-copy-location: only_he_knows
+  analytics-connector: accounts_keys
+  upload-reminders: housekeeping
+  chapter7-lawyer: legal_rights
+  nvidia-logo: legal_rights
+  end-card-next-video: only_he_knows
+  github-checks-plan: over_limit
+  date-clock-us-eastern: housekeeping
+  freeze-process-changes: rule_change
+  binding-check-exception: rule_change
+  on-trial-items: rule_change
+  switch-on-schedules: rule_change
+  second-picture-maker: legal_rights
+  audit-pilot-v6: work_order
+  pilot-old-drafts: delete_forever
+  logos-policy: legal_rights
+  economy-news-lane: rule_change
+  audience-definition: only_he_knows
+  music: rule_change
+  end-card-hold: rule_change
+  video-length-range: rule_change
+  cost-per-video-target: over_limit
+  structure-study-continue: housekeeping
+  outside-ai-script-lines: rule_change
+  bundle-private-detail: housekeeping
+  nightly-learning-key: accounts_keys
+  coach-loop-main: housekeeping
+  account-skill-copies: accounts_keys
+  feed-health-alert: housekeeping
+  stop-saving-correction-text: housekeeping
+  big-file-limit: process_fix
+  archive-old-decisions: housekeeping
+  tidy-trading-leftovers: work_order
+  housekeeping-monthly-yes: rule_change
+  narrower-hf-token: accounts_keys
+  template-sync-token: accounts_keys
+  deny-rules-settings: accounts_keys
+  gate-order-wording: rule_change
+  research-privacy-rule: rule_change
+  quote-limit: rule_change
+  lab-terms-read: housekeeping
+  sponsor-disclosure: legal_rights
+  tax-checks-500-subs: legal_rights
+  optional-extras: accounts_keys
+  numbers-table-wins: rule_change
+  picture-models: legal_rights
+  rights-reread: housekeeping
+  reread-30-60-90: housekeeping
+  body-pace-band: rule_change
+  coach-weekly-run: housekeeping
+  wake-up-self-schedule: rule_change
+  pair1-fallback: publish
+  nvidia-pictures-rounds: final_watch
+  spacex-v5-pictures: final_watch
+  launch-first-video: publish
+  launch-safe-settings: accounts_keys

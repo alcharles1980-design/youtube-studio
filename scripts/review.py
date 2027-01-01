@@ -302,8 +302,9 @@ def report_name(folder, kind, draft, date):
 def refuse_round(kind, folder, info, k):
     n, lim = info['rounds'] - 1, info['limit']
     if info.get('accepted'):
-        print(f'REFUSED: Albert accepted the {kind} work of {folder.name} as it stands (his recorded yes on the rounds box), so no further round runs. Only a later word of his allows one: ask him, and if he says no, python3 scripts/approve.py record content/{folder.name} --box "at most {lim} rounds, then Albert decides" --no --words "<his words>" --source "<where and when>".', file=sys.stderr); sys.exit(3)
+        print(f'REFUSED: {versions.who((info.get("word") or ("", ""))[1], "the " + kind + " work of " + folder.name + " as it stands", (info.get("word") or ("", ""))[0])}, so no further round runs. Only a later word of his allows one: ask him, and if he says no, python3 scripts/approve.py record content/{folder.name} --box "at most {lim} rounds, then Albert decides" --no --words "<his words>" --source "<where and when>".', file=sys.stderr); sys.exit(3)
     print(f'REFUSED: {n} scored {kind} rounds are already counted (the larger of the gate_log rows, rejected ones included, and the saved audit files); the rule is "at most {lim} rounds, then Albert decides", and no word of his on the rounds box allows round {info["need"]}.', file=sys.stderr)
+    print(f'First: python3 scripts/chief.py decide --video content/{folder.name} --review {kind} --answer another-round ... (the chief of staff may allow one more; docs/CHIEF_OF_STAFF.md). If it says ALBERT\'S:', file=sys.stderr)
     print(f'Ask Albert (plain words): "The {k["label"][3:].lower()} of {folder.name} has had {n} scored rounds (the rule: at most {lim}, then you decide). Shall I run round {n + 1}, or will you decide with what it has now?"', file=sys.stderr)
     print(f'When he answers, record his exact words on the box (a yes accepts the work as it stands and no further round runs; a no allows exactly ONE more round; the date must be on or after the latest round): python3 scripts/approve.py record content/{folder.name} --box "at most {lim} rounds, then Albert decides" --words "<his words>" [--no] --source "<where and when he said it>"', file=sys.stderr)
     print('Only a word on that box counts: a word on another box, or an agent-written [~] reason, does not. Then launch again.', file=sys.stderr); sys.exit(3)
@@ -638,7 +639,7 @@ def status(folder):
         extra = ''
         if k['scored'] and n >= versions.round_limit():
             info = versions.round_check(folder, kind, new_round=True)
-            extra = '  [one more round: ' + ('allowed by his word' if info['ok'] else 'needs Albert\'s word on the rounds box') + ']'
+            extra = '  [one more round: ' + (('allowed by ' + (info.get('by') or 'his word')) if info['ok'] else 'needs Albert\'s word on the rounds box') + ']'
         print(f'  {kind:10} {n} round(s) counted{"; " + st if st else ""}{"; LAUNCHED, not saved: " + pend[-1]["report"] if pend else ""}{extra}')
     return 0
 
