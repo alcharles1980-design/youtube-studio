@@ -6626,7 +6626,7 @@ scenes:
     seconds: 2.22
     text:
       type: key phrase
-      words: Two moments will tell us more
+      words: Two moments should tell us more
       arrives_on: tell us more
       place: bottom left
       at_about_s: 1014.38
@@ -6661,7 +6661,7 @@ scenes:
       angle: ground
       kind: document
       tone: cool
-  source_line: 'Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.'
+  source_line: 'Facts: joint prospectus, 22 Dec 2026.'
 - paragraph: 42
   scene: cz1b
   headline: What to look for
@@ -6709,7 +6709,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.'
+  source_line: 'Facts: Marvell investor calendar, read 30 Dec 2026; Form 10-Q, 1 Dec 2026.'
 - paragraph: 43
   scene: cz2
   headline: Still the Switzerland?
@@ -6729,6 +6729,7 @@ scenes:
       at_about_s: 1034.43
     layout: photo
     rows:
+    - c01
     - c60
     credit: ILLUSTRATION
     shot:
@@ -6749,6 +6750,7 @@ scenes:
       at_about_s: 1039.07
     layout: photo
     rows:
+    - c01
     - c60
     credit: ILLUSTRATION
     shot:
@@ -6757,7 +6759,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  source_line: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 43
   scene: cz2b
   headline: Owner, partner, rival
@@ -6817,7 +6819,7 @@ scenes:
       angle: ground
       kind: document
       tone: cool
-  source_line: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 43
   scene: cz2c
   headline: His words, our question
@@ -6869,4 +6871,4 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'

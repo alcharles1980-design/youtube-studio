@@ -4,11 +4,11 @@ scenes:
 - p: 42
   id: cz1
   headline: Two dates to watch
-  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.'
+  src: 'Facts: joint prospectus, 22 Dec 2026.'
   pics:
   - f: Two moments
     'on': tell us more
-    t: Two moments will tell us more
+    t: Two moments should tell us more
     k: key phrase
     at: BL
     sh: m i g p c
@@ -27,7 +27,7 @@ scenes:
 - p: 42
   id: cz1b
   headline: What to look for
-  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.'
+  src: 'Facts: Marvell investor calendar, read 30 Dec 2026; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: The other
     'on': next set of results
@@ -50,7 +50,7 @@ scenes:
 - p: 43
   id: cz2
   headline: Still the Switzerland?
-  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Nvidia's stake
     'on': working with others
@@ -60,7 +60,7 @@ scenes:
     sh: w o a p c
     set: ships leaving harbour
     s: a busy harbour with ships leaving in many directions seen from above at morning
-    rows: [c60]
+    rows: [c01, c60]
   - f: Four months
     'on': agreement with Google
     t: 'Four months later: the Google deal'
@@ -69,12 +69,12 @@ scenes:
     sh: m i g p c
     set: handshake in bright lobby
     s: two people seen from behind shaking hands in a bright modern lobby
-    rows: [c60]
+    rows: [c01, c60]
     people: true
 - p: 43
   id: cz2b
   headline: Owner, partner, rival
-  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: But Nvidia is now
     'on': all at once
@@ -95,7 +95,7 @@ scenes:
 - p: 43
   id: cz2c
   headline: His words, our question
-  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: In Taipei
     'on': everybody
