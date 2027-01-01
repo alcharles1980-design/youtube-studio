@@ -86,9 +86,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (30 Dec 2026):** "Yes, okay, go ahead with angle 1. Fine with that. But we also need to put it in the title too. It says life story or whatever." (his topic message; standing decisions of 23 Dec 2026)
 
 ## 5. Lines (gate 5)
-- [ ] `python pipeline/voice/prep_lines.py content/2026-12-30-larry-ellison-oracle-sam-altman/script.md content/2026-12-30-larry-ellison-oracle-sam-altman/voice/lines.json`
-- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-30-larry-ellison-oracle-sam-altman --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
-- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-larry-ellison-oracle-sam-altman/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+- [x] `python pipeline/voice/prep_lines.py content/2026-12-30-larry-ellison-oracle-sam-altman/script.md content/2026-12-30-larry-ellison-oracle-sam-altman/voice/lines.json` (1 Jan 2027, voice-producer: run again into a temporary file: byte for byte `voice/lines.json`, 175 rows; `voice/pronounce.json` holds the two number forms of the draft 13 read aloud)
+- [x] `python3 pipeline/qa/contract_check.py content/2026-12-30-larry-ellison-oracle-sam-altman --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says) (1 Jan 2027, voice-producer: exit 0, 0 FAIL, 58 WARN, DATES PASS; audits/2027-01-01_contract_check_voice_body_draft13.txt)
+- [x] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-larry-ellison-oracle-sam-altman/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10) (1 Jan 2027, voice-producer: read back as text, all 175 spoken rows: years, dates, sums, percentages and abbreviations read as words; nothing changed. The 36 new names get test lines in section 7)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/2026-12-30-larry-ellison-oracle-sam-altman --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
