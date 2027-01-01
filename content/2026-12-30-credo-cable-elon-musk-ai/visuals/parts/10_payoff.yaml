@@ -309,8 +309,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p w
-    set: a plain wall clock
-    s: a plain wall clock without numbers above an empty desk, warm evening light
+    set: a glass hourglass with
+    s: a glass hourglass with sand still running on an empty wooden desk, warm evening light
     small: as of 30 December 2026
     rows:
     - c238

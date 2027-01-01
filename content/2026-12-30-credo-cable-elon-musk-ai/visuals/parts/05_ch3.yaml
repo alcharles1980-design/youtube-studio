@@ -331,7 +331,7 @@ scenes:
     at: TR
     sh: m i g p c
     set: a dark data hall 2
-    s: a dark data hall, one far row of server lights coming on, deep perspective
+    s: a dark data hall, one far row of racks lighting up with tiny round blue points of light, deep perspective
     rows:
     - c207
   - f: '"Compute is now'

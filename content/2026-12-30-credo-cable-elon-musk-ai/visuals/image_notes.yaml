@@ -863,7 +863,7 @@ images:
     setting: a sunrise over a
   cr_p22_02:
     p: 22
-    note: a dark data hall, one far row of server lights coming on, deep perspective.
+    note: a dark data hall, one far row of racks lighting up with tiny round blue points of light, deep perspective.
     w: 1920
     h: 1088
     setting: a dark data hall 2
@@ -1723,10 +1723,10 @@ images:
     setting: a grey cable and
   cr_p46_04:
     p: 46
-    note: a plain wall clock without numbers above an empty desk, warm evening light.
+    note: a glass hourglass with sand still running on an empty wooden desk, warm evening light.
     w: 1920
     h: 1088
-    setting: a plain wall clock
+    setting: a glass hourglass with
   cr_p46_05:
     p: 46
     note: a warehouse floor split in the middle, one half full of one block of boxes, the other half mixed small stacks.
