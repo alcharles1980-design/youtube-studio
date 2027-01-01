@@ -1,0 +1,629 @@
+[
+ {
+  "p": 5,
+  "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next.",
+  "idx": [
+   12,
+   13
+  ],
+  "text": "You might guess that means AI chips, but Murphy says that in the data centre business, \"the vast majority of our revenue actually comes from connectivity\". He meant the parts that carry data from one machine to the next.",
+  "sec": "Promise",
+  "para": 5,
+  "full_row": 5,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "You might guess that means AI chips, but Murphy says that in the data centre business, the vast majority of our revenue actually comes from connectivity. He meant the parts that carry data from one machine to the next."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.",
+  "idx": [
+   35
+  ],
+  "text": "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.",
+  "sec": "Chapter 2: The job, and the doll's house",
+  "para": 12,
+  "full_row": 15,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   }
+  ]
+ },
+ {
+  "p": 21,
+  "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash.",
+  "idx": [
+   48,
+   49,
+   50
+  ],
+  "text": "In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars. Murphy puts that at 85 percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash.",
+  "sec": "Chapter 3: Eighty-five percent",
+  "para": 18,
+  "full_row": 21,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In November twenty seventeen, Marvell announced that it was buying Cavium, another chip maker, for about six billion dollars. Murphy puts that at eighty-five percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash."
+   }
+  ]
+ },
+ {
+  "p": 23,
+  "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers.",
+  "idx": [
+   52,
+   53,
+   54
+  ],
+  "text": "Once that deal had closed, in July 2018, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October 2020 it agreed to buy Inphi, whose parts help carry data as light between computers.",
+  "sec": "Chapter 3: Eighty-five percent",
+  "para": 19,
+  "full_row": 23,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Once that deal had closed, in July twenty eighteen, he kept reshaping the company. The next year Marvell sold its Wi-Fi business. In October twenty twenty it agreed to buy Inphi, whose parts help carry data as light between computers."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks.",
+  "idx": [
+   62,
+   63,
+   64
+  ],
+  "text": "By the year to January 2026, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about 2.67 billion dollars. But much of that came from selling its business in chips for car networks.",
+  "sec": "Chapter 3: Eighty-five percent",
+  "para": 21,
+  "full_row": 28,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "By the year to January twenty twenty-six, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought. That same year Marvell made a net profit of about two point six seven billion dollars. But much of that came from selling its business in chips for car networks."
+   }
+  ]
+ },
+ {
+  "p": 31,
+  "say": "In twenty nineteen it bought a company called Avera to build that business.",
+  "idx": [
+   70
+  ],
+  "text": "In 2019 it bought a company called Avera to build that business.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 22,
+  "full_row": 31,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia.",
+  "idx": [
+   73,
+   74
+  ],
+  "text": "It's \"to reduce their dependence on Nvidia GPUs\", the AI chips Nvidia sells. So on that reading, Nvidia had just put 2 billion dollars into a company that helps Nvidia's customers buy less from Nvidia.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 23,
+  "full_row": 33,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells. So on that reading, Nvidia had just put two billion dollars into a company that helps Nvidia's customers buy less from Nvidia."
+   }
+  ]
+ },
+ {
+  "p": 36,
+  "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it.",
+  "idx": [
+   79,
+   80,
+   81
+  ],
+  "text": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 25,
+  "full_row": 36,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two. So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it."
+   }
+  ]
+ },
+ {
+  "p": 60,
+  "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither.",
+  "idx": [
+   137,
+   138
+  ],
+  "text": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither.",
+  "sec": "Chapter 6: The second bet",
+  "para": 34,
+  "full_row": 60,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither."
+   }
+  ]
+ },
+ {
+  "p": 61,
+  "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into.",
+  "idx": [
+   139,
+   140,
+   141
+  ],
+  "text": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for 4.5 Marvell shares, and they become about 12.9 million Marvell shares. Then add the 22 million or so that its Marvell stake can turn into.",
+  "sec": "Chapter 6: The second bet",
+  "para": 35,
+  "full_row": 61,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for four point five Marvell shares, and they become about twelve point nine million Marvell shares. Then add the twenty-two million or so that its Marvell stake can turn into."
+   }
+  ]
+ },
+ {
+  "p": 64,
+  "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars.",
+  "idx": [
+   145,
+   146
+  ],
+  "text": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January 2028 to over 22 billion dollars.",
+  "sec": "Chapter 7: You never know",
+  "para": 36,
+  "full_row": 64,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January twenty twenty-eight to over twenty-two billion dollars."
+   }
+  ]
+ },
+ {
+  "p": 65,
+  "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying.",
+  "idx": [
+   147,
+   148
+  ],
+  "text": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying.",
+  "sec": "Chapter 7: You never know",
+  "para": 36,
+  "full_row": 65,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "That would be more than two and a half times what it sold in its last full year. It's only a forecast, and somebody has to do the buying."
+   }
+  ]
+ }
+]

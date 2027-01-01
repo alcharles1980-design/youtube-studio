@@ -1,0 +1,1550 @@
+{
+ "note": "hook paragraphs as v1; body directed 1 Jan 2027",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.",
+     "tone": "land the figure",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year.",
+     "tone": "the comparison, a touch slower",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "About five weeks before that deal, Nvidia's own annual report had put Marvell on its list of competitors in networking, the gear that links computers together.",
+     "tone": "plain fact, set up the surprise",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So why would Nvidia put that much money into a company its own report calls a competitor?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The announcement gave no reason for the cash.",
+     "tone": "short and dry",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But Jensen Huang, who runs Nvidia, was asked about it on television that same morning.",
+     "tone": "the turn: lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "By the end, you'll know what Nvidia got for its money, why we think it paid, and what Marvell's boss gives up in deals like this.",
+     "tone": "a promise, steady",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "His name is Matt Murphy.",
+     "tone": "plain, introduce the man",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "On 2 June 2026, on a stage in Taipei, he said that in many ways, \"we are the Switzerland of the industry, and we work with everybody.\" But how neutral can Marvell be, once a competitor holds a piece of it?",
+     "tone": "a story, then his own words, then a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Marvell designs chips and has other companies make them.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In the three months to 31 October 2026 it sold about 3.16 billion dollars' worth.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Out of every 100 dollars of that, 84 came from data centres, the huge halls of computers behind the internet and AI.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "You might guess that means AI chips, but Murphy says that in the data centre business, \"the vast majority of our revenue actually comes from connectivity\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "He meant the parts that carry data from one machine to the next.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The company he took over began at a kitchen table.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 7,
+   "section": "Chapter 1: The kitchen table",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair technician.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 8,
+   "section": "Chapter 1: The kitchen table",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "By Christmas they had working chips but nobody to sell them to.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "So Dai rang directory information and got the number of every disk drive maker she could think of.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Seagate became Marvell's first customer.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 9,
+   "section": "Chapter 1: The kitchen table",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Marvell grew to billions in yearly sales, but by early 2016 trouble was arriving from two directions.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In February 2016, Marvell agreed to pay the university 750 million dollars to settle.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "That was more than a quarter of a year's sales, and sales were shrinking.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 10,
+   "section": "Chapter 1: The kitchen table",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Two weeks later, Marvell said a board committee had finished looking into how some sales had been recorded.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The committee \"identified no fraudulent activity\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But it did find some sales booked too early, and \"significant pressure on sales and finance personnel to meet revenue targets\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "In 2019, Marvell settled a charge by the US markets regulator that it had misled investors about how it was meeting its sales forecasts.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "It neither admitted nor denied it.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 11,
+   "section": "Chapter 1: The kitchen table",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Back on 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The filing gave no cause.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "So who would want to run the company next?",
+     "tone": "a real question",
+     "pace": 0.95,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 12,
+   "section": "Chapter 2: The job, and the doll's house",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Matt Murphy said yes.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 13,
+   "section": "Chapter 2: The job, and the doll's house",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "More than a third of its sales had gone.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 14,
+   "section": "Chapter 2: The job, and the doll's house",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In his first week, he says, the team briefed him on their big success, and it was a toy.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse\", he said in that Taipei talk, ten years later.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"That was our big design win.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 15,
+   "section": "Chapter 2: The job, and the doll's house",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "But by his count, data centres brought in less than 10 percent of Marvell's sales when he started.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 16,
+   "section": "Chapter 2: The job, and the doll's house",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Murphy also chose where the company would go next, the data centre.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"So we decided to bet the whole future of Marvell on it\", he said, looking back.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "section": "Chapter 3: Eighty-five percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "To get there, he went shopping for companies.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In December 2016, he says, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 18,
+   "section": "Chapter 3: Eighty-five percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Murphy puts that at 85 percent of Marvell's enterprise value.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That's what a whole company is worth, counting its debts and taking off its cash.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "He's called it a huge risk, and says nobody spends that much of their company on one thing.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 19,
+   "section": "Chapter 3: Eighty-five percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Once that deal had closed, in July 2018, he kept reshaping the company.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The next year Marvell sold its Wi-Fi business.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In October 2020 it agreed to buy Inphi, whose parts help carry data as light between computers.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Murphy puts the price at 10 billion dollars, paid partly in Marvell shares.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 20,
+   "section": "Chapter 3: Eighty-five percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Murphy later said Cavium and Inphi \"both worked out as homerun combinations for us\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The accounts tell a slower story.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "We pulled Marvell's results from its filings and added them up.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "That's a charge on paper, with no cash going out.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 21,
+   "section": "Chapter 3: Eighty-five percent",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "By the year to January 2026, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That same year Marvell made a net profit of about 2.67 billion dollars.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But much of that came from selling its business in chips for car networks.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "To us, that looks like a bet that had brought in far more sales, but hadn't yet shown a steady profit.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "So why would Nvidia want a part of it?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 22,
+   "section": "Chapter 4: The customers who build their own",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "One part of Murphy's bet pointed straight at Nvidia's own customers.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "By 2017 or 2018, he says, he and a colleague had concluded that AI was coming, and that the biggest cloud companies would build their own AI chips.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "So Marvell bet on custom, which means chips designed around a single customer's needs.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "In 2019 it bought a company called Avera to build that business.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 23,
+   "section": "Chapter 4: The customers who build their own",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that includes custom AI products.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "It's \"to reduce their dependence on Nvidia GPUs\", the AI chips Nvidia sells.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "So on that reading, Nvidia had just put 2 billion dollars into a company that helps Nvidia's customers buy less from Nvidia.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 24,
+   "section": "Chapter 4: The customers who build their own",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "For its 2 billion dollars, Nvidia got preferred shares, a special kind that can turn into at most about 22 million ordinary ones, or about 2.4 percent of Marvell's shares.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It isn't a loan, because Nvidia can't ask for the money back.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Nor does it bring control.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "These shares count in some votes, but not in the one that picks Marvell's board.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 25,
+   "section": "Chapter 4: The customers who build their own",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The two also announced a partnership.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "They'll also work on sending data by light.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Murphy worked on the partnership personally, Marvell's board later said.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "But the announcement gives no reason for the cash.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 26,
+   "section": "Chapter 4: The customers who build their own",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Huang gave one himself, on CNBC, the morning of the deal.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The interviewer asked why he kept investing alongside announcements like this one.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Huang answered that each of them \"is an expansion of our ecosystem\", the circle of companies building on Nvidia's technology.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "With Marvell, he said, it was about chips made to a customer's own needs.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Asked about the 2 billion dollars of stock, he said Nvidia wanted to be an investor.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "\"We want to have a stake in that future.\" Murphy, on the same programme, called the money \"an infusion of capital\" that would help Marvell grow.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "Both men have an interest in how the deal looks.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 27,
+   "section": "Chapter 4: The customers who build their own",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Two months later, Huang joined Murphy on stage in Taipei, and spoke about customers who want to design their own chips.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"You don't have to buy everything from us\", he said.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"Just buy something from us.\" He wasn't explaining the investment there, but it fits his CNBC answer.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 28,
+   "section": "Chapter 5: Google's paper",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Nvidia had paid for its stake.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Google was offered a right to buy Marvell shares, earned mostly by ordering Marvell's chips.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In July 2026, Google and Marvell made a commercial agreement for custom chips.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Those chips aren't Google's own AI chip, the TPU.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Broadcom says it has a long-term agreement to develop and supply future versions of that.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Marvell's chips work alongside the TPU.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "Some run AI, and others handle storage and memory.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 7,
+     "text": "Marvell calls it an \"expanded partnership\", so the two were already working together.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 8,
+     "text": "By December 2026, Murphy said, work like this reached all four of the biggest US cloud companies.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "section": "Chapter 5: Google's paper",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In August 2026, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, which would be about 6 percent of the company, at a fixed price.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It works a bit like a loyalty card.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "For each 500 million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are 240 batches.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "We multiplied that out.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "To fill the whole card, Google would have to buy 120 billion dollars' worth by the end of January 2033.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Spread evenly, that's about 18 billion a year, more than twice what Marvell sold to everyone in its last full year.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 30,
+   "section": "Chapter 5: Google's paper",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That's a ceiling.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The filing calls the purchases \"discretionary\", so Google doesn't have to make them, and by the end of October 2026 none of the right had been earned.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In mid-December 2026, Google's fixed price was higher than the market price, so the right only pays off if Marvell's shares rise.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Even so, to us it works as a discount, paid in rights to shares.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "The accounts valued the right at 8.1 billion dollars the day it was given, and take that off sales as Google buys.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Amazon got a right like this in 2024, and later so did a customer Marvell doesn't name.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 31,
+   "section": "Chapter 6: The second bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "If the deal closes, Lumentum's owners will hold about a third of the joined company.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Murphy was betting Marvell again, as he had on Cavium.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 32,
+   "section": "Chapter 6: The second bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "But from 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That put Lumentum's price at about 52 billion dollars.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "\"The market reacted fairly negatively to the deal\", the analyst told him.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "Asked why now, Murphy said customers were already deciding on this kind of technology.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 7,
+     "text": "\"I don't think there's any sense in waiting.\" By mid-December 2026, the shares had won back some of the lost ground.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 33,
+   "section": "Chapter 6: The second bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "But one investor was on both sides of this deal: Nvidia.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Four weeks before it paid Marvell, it had put the same amount, 2 billion dollars in cash, into Lumentum, on that same list of networking competitors.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That time, the announcement did say what the money was for, including research and future capacity.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "It also came with a promise by Nvidia to buy billions of dollars' worth.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "So Nvidia had paid two companies on its own list within a month, and now one wants to buy the other.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "\"There's mutual investment, right?\", Murphy said on that UBS stage.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "\"They put into us and to them.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 34,
+   "section": "Chapter 6: The second bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That gives Nvidia a vote on both sides when shareholders decide on the deal.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It's only two or three percent at each company, so control of neither.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 35,
+   "section": "Chapter 6: The second bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "No filing we read adds Nvidia's two stakes together, so we did it ourselves.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Take Nvidia's shares in Lumentum, swap each one for 4.5 Marvell shares, and they become about 12.9 million Marvell shares.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Then add the 22 million or so that its Marvell stake can turn into.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "If the deal closes, and if both stakes are turned into ordinary shares, Nvidia would hold up to about 34.7 million Marvell shares, for the 4 billion dollars it has already paid.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "That'd be only about 2.6 percent of the joined company's ordinary shares.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "So Nvidia would own more of Marvell, and still be a long way from running it.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 36,
+   "section": "Chapter 7: You never know",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The day before he faced that UBS analyst, Murphy had brought better news about the business.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Marvell had just had a record quarter for sales, and he'd raised his forecast for the year to January 2028 to over 22 billion dollars.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That would be more than two and a half times what it sold in its last full year.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "It's only a forecast, and somebody has to do the buying.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 37,
+   "section": "Chapter 7: You never know",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Marvell's report from that day shows how few names do that buying.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In that same record quarter, one unnamed customer made up 22 percent of its sales, and one unnamed distributor, which sells on to others, made up another 46 percent.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Together, that's about two thirds of everything it sold.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "The report also warns that large customers may start making their own chips, and that many orders can be cancelled at relatively short notice.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 38,
+   "section": "Chapter 7: You never know",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On that day's call, Murphy spoke to investors' worry that AI spending won't last.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"We think we've got it captured in terms of the risks\", he said, \"but you never know\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 39,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So why did Nvidia put 2 billion dollars into a competitor?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Huang's own answer is that the partnership expands Nvidia's ecosystem, and that he wanted a stake in where it leads.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "It fits what the two companies agreed to build, and what Huang said about customers in Taipei.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "That still isn't proof.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 40,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "A second reading is about light.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Nvidia and Marvell agreed to work on it together, and Nvidia bought its stake in a laser maker in the same month it paid Marvell.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The third is the plain one, that Nvidia expects to make money on its Marvell stake.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Huang himself called it \"a fantastic investment for us\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Nothing we read rules any of them out.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 41,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That's Nvidia's side.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The other half of the answer is Murphy.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "He took over a company whose big win, by his account, was a toy, and he bet its future on the data centre.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "By 2026, both Amazon and Google had custom chip agreements with his company.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "So whichever reading is right, we think his bet is what gave Nvidia something to buy into, and that to keep it going he's handed over one piece of Marvell after another.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Cavium's and Inphi's owners were paid partly in its shares.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "Amazon and Google got rights to buy in, mostly earned by ordering chips.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 7,
+     "text": "And a competitor got a stake.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 42,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Two moments should tell us more.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The other is Marvell's next set of results, which had no date yet as of 30 December 2026.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "They'll show whether sales still run through so few names.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  },
+  {
+   "p": 43,
+   "section": "Close",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Nvidia's stake hasn't stopped Marvell working with others so far.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Four months after taking the money, it made that agreement with Google.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But Nvidia is now a part-owner, a partner and a competitor, all at once.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "This video is for education only, not investment advice.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "In Taipei, Murphy said, \"we work with everybody\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "Do you think Marvell can still be the Switzerland of its industry?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.46
+    }
+   ]
+  }
+ ]
+}

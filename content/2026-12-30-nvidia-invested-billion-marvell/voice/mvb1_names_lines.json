@@ -1,0 +1,622 @@
+[
+ {
+  "p": 7,
+  "say": "In February nineteen ninety-five, he started Marvell with his wife, Weili Dai, and his brother Pantas.",
+  "idx": [
+   17
+  ],
+  "text": "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas.",
+  "sec": "Chapter 1: The kitchen table",
+  "para": 7,
+  "full_row": 17,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In February nineteen ninety-five, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In February nineteen ninety-five, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "In February nineteen ninety-five, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+   }
+  ]
+ },
+ {
+  "p": 20,
+  "say": "Murphy later said Cavium and Inphi both worked out as homerun combinations for us.",
+  "idx": [
+   56
+  ],
+  "text": "Murphy later said Cavium and Inphi \"both worked out as homerun combinations for us\".",
+  "sec": "Chapter 3: Eighty-five percent",
+  "para": 20,
+  "full_row": 56,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Murphy later said Cavium and Inphi both worked out as homerun combinations for us."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Murphy later said Cavium and Inphi both worked out as homerun combinations for us."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "Murphy later said Cavium and Inphi both worked out as homerun combinations for us."
+   }
+  ]
+ },
+ {
+  "p": 7,
+  "say": "Sehat Sutardja grew up in Indonesia, and by thirteen he was already a certified radio repair technician.",
+  "idx": [
+   16
+  ],
+  "text": "Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair technician.",
+  "sec": "Chapter 1: The kitchen table",
+  "para": 7,
+  "full_row": 16,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Sehat Sutardja grew up in Indonesia, and by thirteen he was already a certified radio repair technician."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Sehat Sutardja grew up in Indonesia, and by thirteen he was already a certified radio repair technician."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Sehat Sutardja grew up in Indonesia, and by thirteen he was already a certified radio repair technician."
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.",
+  "idx": [
+   35
+  ],
+  "text": "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.",
+  "sec": "Chapter 2: The job, and the doll's house",
+  "para": 12,
+  "full_row": 35,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "On the podcast A Bit Personal, in an episode from February twenty twenty-six, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself."
+   }
+  ]
+ },
+ {
+  "p": 9,
+  "say": "A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University.",
+  "idx": [
+   22
+  ],
+  "text": "A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University.",
+  "sec": "Chapter 1: The kitchen table",
+  "para": 9,
+  "full_row": 22,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University."
+   }
+  ]
+ },
+ {
+  "p": 14,
+  "say": "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse, he said in that Taipei talk, ten years later.",
+  "idx": [
+   39
+  ],
+  "text": "\"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse\", he said in that Taipei talk, ten years later.",
+  "sec": "Chapter 2: The job, and the doll's house",
+  "para": 14,
+  "full_row": 39,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse, he said in that Taipei talk, ten years later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse, he said in that Taipei talk, ten years later."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse, he said in that Taipei talk, ten years later."
+   }
+  ]
+ },
+ {
+  "p": 25,
+  "say": "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two.",
+  "idx": [
+   80
+  ],
+  "text": "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 25,
+  "full_row": 80,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two."
+   }
+  ]
+ },
+ {
+  "p": 31,
+  "say": "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies.",
+  "idx": [
+   117
+  ],
+  "text": "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies.",
+  "sec": "Chapter 6: The second bet",
+  "para": 31,
+  "full_row": 117,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "say": "Matt Murphy said yes.",
+  "idx": [
+   33
+  ],
+  "text": "Matt Murphy said yes.",
+  "sec": "Chapter 2: The job, and the doll's house",
+  "para": 12,
+  "full_row": 33,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Matt Murphy said yes."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Matt Murphy said yes."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Matt Murphy said yes."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "Marvell's chips work alongside the TPU.",
+  "idx": [
+   100
+  ],
+  "text": "Marvell's chips work alongside the TPU.",
+  "sec": "Chapter 5: Google's paper",
+  "para": 28,
+  "full_row": 100,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Marvell's chips work alongside the TPU."
+   }
+  ]
+ },
+ {
+  "p": 8,
+  "say": "Seagate became Marvell's first customer.",
+  "idx": [
+   20
+  ],
+  "text": "Seagate became Marvell's first customer.",
+  "sec": "Chapter 1: The kitchen table",
+  "para": 8,
+  "full_row": 20,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seagate became Marvell's first customer."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seagate became Marvell's first customer."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Seagate became Marvell's first customer."
+   }
+  ]
+ },
+ {
+  "p": 26,
+  "say": "Huang gave one himself, on CNBC, the morning of the deal.",
+  "idx": [
+   85
+  ],
+  "text": "Huang gave one himself, on CNBC, the morning of the deal.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 26,
+  "full_row": 85,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Huang gave one himself, on CNBC, the morning of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Huang gave one himself, on CNBC, the morning of the deal."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Huang gave one himself, on CNBC, the morning of the deal."
+   }
+  ]
+ },
+ {
+  "p": 33,
+  "say": "There's mutual investment, right?, Murphy said on that UBS stage.",
+  "idx": [
+   135
+  ],
+  "text": "\"There's mutual investment, right?\", Murphy said on that UBS stage.",
+  "sec": "Chapter 6: The second bet",
+  "para": 33,
+  "full_row": 135,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "There's mutual investment, right?, Murphy said on that UBS stage."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "There's mutual investment, right?, Murphy said on that UBS stage."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "There's mutual investment, right?, Murphy said on that UBS stage."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "Do you think Marvell can still be the Switzerland of its industry?",
+  "idx": [
+   182
+  ],
+  "text": "Do you think Marvell can still be the Switzerland of its industry?",
+  "sec": "Close",
+  "para": 43,
+  "full_row": 182,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Do you think Marvell can still be the Switzerland of its industry?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Do you think Marvell can still be the Switzerland of its industry?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Do you think Marvell can still be the Switzerland of its industry?"
+   }
+  ]
+ },
+ {
+  "p": 23,
+  "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells.",
+  "idx": [
+   73
+  ],
+  "text": "It's \"to reduce their dependence on Nvidia GPUs\", the AI chips Nvidia sells.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 23,
+  "full_row": 73,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "It's to reduce their dependence on Nvidia GPUs, the AI chips Nvidia sells."
+   }
+  ]
+ },
+ {
+  "p": 22,
+  "say": "In twenty nineteen it bought a company called Avera to build that business.",
+  "idx": [
+   70
+  ],
+  "text": "In 2019 it bought a company called Avera to build that business.",
+  "sec": "Chapter 4: The customers who build their own",
+  "para": 22,
+  "full_row": 70,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "In twenty nineteen it bought a company called Avera to build that business."
+   }
+  ]
+ },
+ {
+  "p": 28,
+  "say": "Broadcom says it has a long-term agreement to develop and supply future versions of that.",
+  "idx": [
+   99
+  ],
+  "text": "Broadcom says it has a long-term agreement to develop and supply future versions of that.",
+  "sec": "Chapter 5: Google's paper",
+  "para": 28,
+  "full_row": 99,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Broadcom says it has a long-term agreement to develop and supply future versions of that."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Broadcom says it has a long-term agreement to develop and supply future versions of that."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Broadcom says it has a long-term agreement to develop and supply future versions of that."
+   }
+  ]
+ },
+ {
+  "p": 15,
+  "say": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.",
+  "idx": [
+   41
+  ],
+  "text": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.",
+  "sec": "Chapter 2: The job, and the doll's house",
+  "para": 15,
+  "full_row": 41,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run."
+   }
+  ]
+ },
+ {
+  "p": 39,
+  "say": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip.",
+  "idx": [
+   157
+  ],
+  "text": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip.",
+  "sec": "Payoff",
+  "para": 39,
+  "full_row": 157,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip."
+   }
+  ]
+ },
+ {
+  "p": 12,
+  "say": "When Marvell announced him as its next chief executive in June twenty sixteen, he was forty-three, and he'd spent the past twenty-two years at another chip maker, Maxim Integrated.",
+  "idx": [
+   34
+  ],
+  "text": "When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated.",
+  "sec": "Chapter 2: The job, and the doll's house",
+  "para": 12,
+  "full_row": 34,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When Marvell announced him as its next chief executive in June twenty sixteen, he was forty-three, and he'd spent the past twenty-two years at another chip maker, Maxim Integrated."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When Marvell announced him as its next chief executive in June twenty sixteen, he was forty-three, and he'd spent the past twenty-two years at another chip maker, Maxim Integrated."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "When Marvell announced him as its next chief executive in June twenty sixteen, he was forty-three, and he'd spent the past twenty-two years at another chip maker, Maxim Integrated."
+   }
+  ]
+ }
+]

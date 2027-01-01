@@ -1,0 +1,680 @@
+[
+ {
+  "p": 6,
+  "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table.",
+  "idx": [
+   14,
+   15
+  ],
+  "text": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table.",
+  "sec": "Promise",
+  "para": 6,
+  "full_row": 6,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "To see what Nvidia was buying into, we'll follow what Murphy bet on, and what he handed over to keep that bet going. The company he took over began at a kitchen table."
+   }
+  ]
+ },
+ {
+  "p": 10,
+  "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking.",
+  "idx": [
+   23,
+   24
+  ],
+  "text": "In February 2016, Marvell agreed to pay the university 750 million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking.",
+  "sec": "Chapter 1: The kitchen table",
+  "para": 9,
+  "full_row": 10,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In February twenty sixteen, Marvell agreed to pay the university seven hundred and fifty million dollars to settle. That was more than a quarter of a year's sales, and sales were shrinking."
+   }
+  ]
+ },
+ {
+  "p": 26,
+  "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss.",
+  "idx": [
+   59,
+   60
+  ],
+  "text": "It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss.",
+  "sec": "Chapter 3: Eighty-five percent",
+  "para": 20,
+  "full_row": 26,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "It made a net loss five years in a row, from the year to January twenty twenty-one through the year to February twenty twenty-five, about two point six eight billion dollars in all. In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU.",
+  "idx": [
+   98,
+   99,
+   100
+  ],
+  "text": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU.",
+  "sec": "Chapter 5: Google's paper",
+  "para": 28,
+  "full_row": 43,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that. Marvell's chips work alongside the TPU."
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three.",
+  "idx": [
+   106,
+   107,
+   108
+  ],
+  "text": "For each 500 million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are 240 batches. We multiplied that out. To fill the whole card, Google would have to buy 120 billion dollars' worth by the end of January 2033.",
+  "sec": "Chapter 5: Google's paper",
+  "para": 29,
+  "full_row": 46,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "For each five hundred million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are two hundred and forty batches. We multiplied that out. To fill the whole card, Google would have to buy a hundred and twenty billion dollars' worth by the end of January twenty thirty-three."
+   }
+  ]
+ },
+ {
+  "p": 47,
+  "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year.",
+  "idx": [
+   109
+  ],
+  "text": "Spread evenly, that's about 18 billion a year, more than twice what Marvell sold to everyone in its last full year.",
+  "sec": "Chapter 5: Google's paper",
+  "para": 29,
+  "full_row": 47,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Spread evenly, that's about eighteen billion a year, more than twice what Marvell sold to everyone in its last full year."
+   }
+  ]
+ },
+ {
+  "p": 50,
+  "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies.",
+  "idx": [
+   116,
+   117
+  ],
+  "text": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies.",
+  "sec": "Chapter 6: The second bet",
+  "para": 31,
+  "full_row": 50,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker called Lumentum, and they'd discussed combining the two companies."
+   }
+  ]
+ },
+ {
+  "p": 51,
+  "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company.",
+  "idx": [
+   118,
+   119,
+   120
+  ],
+  "text": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company.",
+  "sec": "Chapter 6: The second bet",
+  "para": 31,
+  "full_row": 51,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares. Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers. If the deal closes, Lumentum's owners will hold about a third of the joined company."
+   }
+  ]
+ },
+ {
+  "p": 55,
+  "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology.",
+  "idx": [
+   127,
+   128
+  ],
+  "text": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology.",
+  "sec": "Chapter 6: The second bet",
+  "para": 32,
+  "full_row": 55,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much. Asked why now, Murphy said customers were already deciding on this kind of technology."
+   }
+  ]
+ },
+ {
+  "p": 59,
+  "say": "They put into us and to them.",
+  "idx": [
+   136
+  ],
+  "text": "\"They put into us and to them.\"",
+  "sec": "Chapter 6: The second bet",
+  "para": 33,
+  "full_row": 59,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "They put into us and to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "They put into us and to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "They put into us and to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "They put into us and to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "They put into us and to them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "They put into us and to them."
+   }
+  ]
+ },
+ {
+  "p": 63,
+  "say": "So Nvidia would own more of Marvell, and still be a long way from running it.",
+  "idx": [
+   144
+  ],
+  "text": "So Nvidia would own more of Marvell, and still be a long way from running it.",
+  "sec": "Chapter 6: The second bet",
+  "para": 35,
+  "full_row": 63,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So Nvidia would own more of Marvell, and still be a long way from running it."
+   }
+  ]
+ },
+ {
+  "p": 76,
+  "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six.",
+  "idx": [
+   173,
+   174,
+   175
+  ],
+  "text": "Two moments should tell us more. One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of 30 December 2026.",
+  "sec": "Payoff",
+  "para": 42,
+  "full_row": 76,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Two moments should tell us more. One is the ninth of February twenty twenty-seven, when shareholders on both sides are due to vote on the Lumentum deal. The other is Marvell's next set of results, which had no date yet as of the thirtieth of December twenty twenty-six."
+   }
+  ]
+ },
+ {
+  "p": 78,
+  "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once.",
+  "idx": [
+   177,
+   178,
+   179
+  ],
+  "text": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once.",
+  "sec": "Close",
+  "para": 43,
+  "full_row": 78,
+  "name": "mvb1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google. But Nvidia is now a part-owner, a partner and a competitor, all at once."
+   }
+  ]
+ }
+]
