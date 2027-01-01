@@ -66,6 +66,13 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/cr_p02_office.jpg",
+   "sha256": "88787341fe388282530c7532ca6c7d05296ebfda6d5245740dce6bb1534808c9",
+   "size": 464077,
+   "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p02_office.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/backgrounds/cr_p02_window.jpg",
    "sha256": "16146095245db273eb30d32dc0e4008bdfe407a1206be161388f52fbe122bc18",
    "size": 342733,
@@ -154,6 +161,13 @@
    "sha256": "5c42456f11c97389fc577a1338aadd0cf49965cf8c6fd87ac362f23080072990",
    "size": 109157,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p02_desk.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/cr_p02_office.png",
+   "sha256": "2193f73115ddb989e3e78a178b52bf712784faba57675e13a411e7e2760a1a66",
+   "size": 139347,
+   "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p02_office.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {

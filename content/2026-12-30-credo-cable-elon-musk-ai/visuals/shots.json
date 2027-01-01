@@ -47,8 +47,8 @@
   "tone": "cool",
   "setting": "long server aisle"
  },
- "cr_p02_window": {
-  "framing": "medium",
+ "cr_p02_office": {
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",

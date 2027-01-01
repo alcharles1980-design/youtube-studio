@@ -5,11 +5,11 @@ import pathlib, subprocess, sys
 # The stretches of the hook that show a figure, in seconds of the film (pipeline/qa/opening_check.py, flaw P27: each stays 2.5 s or longer).
 # Filled from the built page by `python3 visuals/v5/holds.py WORK/<dir>`.
 NUMBER_HOLDS = [
-    (4.62, 9.63, 'More than all'),
+    (4.62, 9.63, 'More than all year-earlier sales'),
     (9.63, 12.18, 'About half'),
     (12.28, 14.925, 'No name'),
-    (20.03, 22.68, 'Largest customer cuts its forecast'),
-    (22.78, 26.26, 'Weak economy too'),
+    (20.16, 22.68, 'Credo reports forecast cut'),
+    (22.78, 26.26, 'Credo blamed economy too'),
     (30.72, 33.37, 'How safe is Credo?'),
 ]
 

@@ -1,4 +1,3 @@
-# One entry per picture of the opening (the body's are added by the next pictures pass). No real person's face: people are hands or backs only.
 images:
   cr_p00_cables:
     p: 0
@@ -36,13 +35,12 @@ images:
     h: 1088
     setting: long server aisle
     note: a long aisle inside a huge new data hall, tall black server racks on both sides with many small blue and green lights, thick orange and purple cable bundles running overhead, deep perspective, polished floor.
-  cr_p02_window:
+  cr_p02_office:
     p: 2
     w: 1920
     h: 1088
-    people: true
-    setting: man at an office window
-    note: a man with short grey hair in a dark blazer seen from behind, holding a telephone handset to his ear, standing at a tall office window at dusk, empty desks in the dim office, deep blue sky and orange city lights.
+    setting: empty office at dusk
+    note: an empty open-plan office at dusk with nobody in it, rows of clean empty desks and pushed-in chairs, dark blank monitor screens, tall windows with a deep blue sky and orange city lights, wide view from the back of the room, no people, no figures, no signs.
   cr_p02_bay:
     p: 2
     w: 1920

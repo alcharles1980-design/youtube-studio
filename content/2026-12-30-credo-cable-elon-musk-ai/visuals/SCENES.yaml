@@ -6,7 +6,7 @@ end:
 scenes:
 - paragraph: 0
   scene: h00
-  headline: 'Credo: $275m, one customer'
+  headline: 'Credo: about $275m, one customer'
   spoken: In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer. That's about half its total.
   t0: 0.0
   dur: 11.6
@@ -15,7 +15,7 @@ scenes:
     from_words: In the three months
     words: In the three months to October 2026,
     seconds: 3.01
-    text: {number_style: L, type: date, words: 'August to October 2026', arrives_on: In the, place: bottom left, at_about_s: 0.3}
+    text: {number_style: L, type: date, words: 'August-October 2026', arrives_on: In the, place: bottom left, at_about_s: 0.3}
     layout: photo
     rows: [c45]
     credit: ILLUSTRATION
@@ -26,13 +26,14 @@ scenes:
     seconds: 1.81
     text: {type: label, words: Credo sells cables for data centres, arrives_on: cable company, place: top right, at_about_s: 3.3}
     layout: photo
+    rows: [c60, c62]
     credit: ILLUSTRATION
     shot: {framing: medium, place: inside, angle: ground, kind: photo, tone: warm}
   - file: visuals/backgrounds/cr_p00_hall.jpg
     from_words: about 275 million
     words: about 275 million dollars of sales to one customer.
     seconds: 4.71
-    text: {number_style: B, type: figure, words: More than all, arrives_on: one customer, place: top right, at_about_s: 8.5}
+    text: {number_style: B, type: figure, words: More than all year-earlier sales, arrives_on: of sales, place: top right, at_about_s: 8.5}
     layout: bars
     rows: [c45, c38]
     credit: ILLUSTRATION
@@ -72,8 +73,8 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       list:
-      - {n: A, text: 'Customer A: 51%', claim: c26, 'on': official report}
-      - {n: '?', text: 'No name given', claim: c26, 'on': no name}
+      - {n: A, text: 'Customer A: 51% of sales', claim: c26, 'on': official report}
+      - {n: '?', text: 'No name', claim: c26, 'on': no name}
     shot: {framing: close, place: inside, angle: aerial, kind: document, tone: warm}
   - file: visuals/backgrounds/cr_p01_hall.jpg
     from_words: We think it's
@@ -87,38 +88,37 @@ scenes:
   source_line: 'Credo Form 10-Q, 2 December 2026; the name is our reading.'
 - paragraph: 2
   scene: h02
-  headline: '2023: sales fall'
+  headline: 'Early 2023: sales drop'
   spoken: In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.
   t0: 17.84
   dur: 8.79
   pictures:
-  - file: visuals/backgrounds/cr_p02_window.jpg
+  - file: visuals/backgrounds/cr_p02_office.jpg
     from_words: In 2023
     words: In 2023 Credo's chief, Bill Brennan,
     seconds: 3.43
     text: {number_style: O, type: name, words: 'Credo chief Bill Brennan', arrives_on: In 2023, place: bottom left, at_about_s: 18.2}
     layout: photo
-    rows: [c84]
+    rows: [c83]
     credit: ILLUSTRATION
-    shot: {framing: medium, place: inside, angle: ground, kind: photo, tone: cool}
+    shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
   - file: visuals/backgrounds/cr_p02_bay.jpg
     from_words: saw his largest customer
     words: saw his largest customer cut its
     seconds: 1.68
-    text: {number_style: U, type: key phrase, words: 'Largest customer cuts its forecast', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
+    text: {number_style: U, type: key phrase, words: 'Credo reports forecast cut', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
     layout: timeline
-    rows: [c101, c227]
+    rows: [c101]
     graphic:
       points:
-      - {when: 14 Feb, what: Customer cuts, claim: c101, 'on': largest customer, state: 'on'}
-      - {when: 29 Apr, what: Quarter ends, claim: c227, 'on': its}
+      - {when: 14 Feb, what: Credo reports forecast cut, claim: c101, 'on': largest customer, state: 'on'}
     credit: ILLUSTRATION
     shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
   - file: visuals/backgrounds/cr_p02_desk.jpg
     from_words: forecast, and sales
     words: forecast, and sales fell by about two fifths in a quarter.
     seconds: 3.68
-    text: {number_style: B, type: figure, words: Weak economy too, arrives_on: and sales, place: bottom left, at_about_s: 25.2}
+    text: {number_style: B, type: figure, words: Credo blamed economy too, arrives_on: and sales, place: bottom left, at_about_s: 25.2}
     layout: bars
     rows: [c105, c106, c107, c227]
     credit: ILLUSTRATION
@@ -166,4 +166,4 @@ scenes:
       - {n: '2', text: 'How safe?', 'on': how safe}
     credit: ILLUSTRATION
     shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
-  source_line: 'Credo earnings call, 1 December 2026 (a third party''s transcript).'
+  source_line: 'Bill Brennan, Credo earnings call, 1 December 2026 (a third party''s transcript).'
