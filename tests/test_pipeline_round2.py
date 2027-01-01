@@ -90,6 +90,7 @@ with tempfile.TemporaryDirectory() as d:
     r['film_sha256'] = vc.sha256(vid); r['film'] = 'other.mp4'; json.dump(r, open(rec, 'w')); out = gate(); expect('describes another film' in out, 'a record naming another film passed')
     vc.write_record(vid, v, 'opening', {'hook': v / 'voice/hook_mix.wav'}); (v / 'voice/hook_mix.wav').write_bytes((v / 'voice/hook_mix.wav').read_bytes() + b'\0')
     out = gate(); expect('MADE-FROM: voice/hook_mix.wav changed after the video was made' in out, f'a changed narration did not fail made-from:\n{out[-500:]}')
+    rec = vc.write_record(vid, v, 'opening', {'hook': v / 'voice/hook_mix.wav'}); r = json.load(open(rec)); r.pop('voice_sound'); json.dump(r, open(rec, 'w')); out = gate(); expect('does not have the sound in force' in out, f'a film with the old voice sound passed:\n{out[-500:]}')
     # 13: no hook_mix: the hook.wav actually used is recorded
     (v / 'voice/hook.wav').write_bytes(b'plain'); (v / 'voice/hook_mix.wav').unlink(); ir = vc.input_record(v, 'opening'); expect('voice/hook.wav' in ir, f'the narration used (hook.wav, no hook_mix) is not in the record: {list(ir)}')
     # 6. stale voice: the script changes after voicing

@@ -81,7 +81,8 @@ def film_sample(video, work, a_s, z_s, out):
     r = subprocess.run([sys.executable, str(ROOT / 'pipeline/render/engine/shoot.py'), str(work / 'page.html'), str(silent), '--range', str(a), str(z), '--draft', 'dsf'])
     if r.returncode or not silent.exists(): return False, f'shoot.py failed (exit {r.returncode})'
     import voice_check
-    wav = voice_check.pick_narration(pathlib.Path(video), work, 'body', download=False)
+    import voice_sound
+    wav = voice_sound.sound(voice_check.pick_narration(pathlib.Path(video), work, 'body', download=False), work, video)      # the sound the film will have
     if wav:
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(silent), '-ss', f'{a / FPS:.3f}', '-t', f'{(z - a) / FPS:.3f}', '-i', str(wav), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', str(out)], check=True)

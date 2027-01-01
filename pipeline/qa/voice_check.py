@@ -125,8 +125,8 @@ def write_record(video_file, video_dir, mode, narration=None, work=None, film_sh
     vf = pathlib.Path(video_file)
     if not film_sha256 and not vf.is_file(): raise SystemExit(f'RECORD: {vf} is not there: write the inputs record after the video exists')
     nar = {part: {'file': pathlib.Path(p).name, 'sha256': sha256(p), 'from': narration_source(p, video_dir, work)} for part, p in (narration or {}).items() if p and pathlib.Path(p).is_file()}
-    rec = pathlib.Path(str(vf) + '.inputs.json')
-    rec.write_text(json.dumps({'mode': mode, 'film': vf.name, 'film_sha256': film_sha256 or sha256(vf), 'inputs': input_record(video_dir, mode, {k: v for k, v in (narration or {}).items() if v}), 'narration': nar}, indent=1)); return rec
+    rec = pathlib.Path(str(vf) + '.inputs.json'); sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'render/engine')); import voice_sound
+    rec.write_text(json.dumps({'mode': mode, 'film': vf.name, 'film_sha256': film_sha256 or sha256(vf), 'inputs': input_record(video_dir, mode, {k: v for k, v in (narration or {}).items() if v}), 'narration': nar, 'voice_sound': voice_sound.setting(video_dir)}, indent=1)); return rec
 
 
 def _key(r, with_say):
