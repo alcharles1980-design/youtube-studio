@@ -1,14 +1,14 @@
 [
  {
-  "p": 22,
+  "p": 21,
   "say": "It would be great to have an organization like top to bottom was just focused on this bet. But bigger AI needs more computers, which cost money.",
   "idx": [
-   51
+   49
   ],
   "text": "\"It would be great to have an organization like top to bottom was just focused on this bet.\" But bigger AI needs more computers, which cost money.",
   "sec": "Chapter 2: Under oath",
   "para": 15,
-  "full_row": 22,
+  "full_row": 21,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -39,15 +39,15 @@
   ]
  },
  {
-  "p": 24,
+  "p": 23,
   "say": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
   "idx": [
-   54
+   52
   ],
   "text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
   "sec": "Chapter 2: Under oath",
   "para": 16,
-  "full_row": 24,
+  "full_row": 23,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -78,17 +78,17 @@
   ]
  },
  {
-  "p": 28,
+  "p": 27,
   "say": "Wired magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich dictators, his own word. This is a real downside and I'm not thrilled about it, he wrote.",
   "idx": [
-   62,
-   63,
-   64
+   60,
+   61,
+   62
   ],
   "text": "WIRED magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich \"dictators\", his own word. \"This is a real downside and I'm not thrilled about it,\" he wrote.",
   "sec": "Chapter 3: Who is at the door",
   "para": 18,
-  "full_row": 28,
+  "full_row": 27,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -119,17 +119,17 @@
   ]
  },
  {
-  "p": 33,
+  "p": 32,
   "say": "On paper, Amazon has done very well. At the end of September twenty twenty-six, its own books valued that investment at about two hundred and thirty-nine billion, roughly thirteen times what it paid. But that's an estimate, not cash.",
   "idx": [
-   75,
-   76,
-   77
+   73,
+   74,
+   75
   ],
   "text": "On paper, Amazon has done very well. At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid. But that's an estimate, not cash.",
   "sec": "Chapter 3: Who is at the door",
   "para": 21,
-  "full_row": 33,
+  "full_row": 32,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -160,17 +160,17 @@
   ]
  },
  {
-  "p": 38,
+  "p": 37,
   "say": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December twenty twenty-five, he said some players in AI pull the risk dial too far. About himself he said, I try to plan in a conservative way, so I plan for the lower side of it.",
   "idx": [
-   87,
-   88,
-   89
+   85,
+   86,
+   87
   ],
   "text": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\". About himself he said, \"I try to plan in a conservative way, so I plan for the lower side of it.\"",
   "sec": "Chapter 4: The bet",
   "para": 24,
-  "full_row": 38,
+  "full_row": 37,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -201,17 +201,17 @@
   ]
  },
  {
-  "p": 50,
+  "p": 49,
   "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have.",
   "idx": [
-   118,
-   119,
-   120
+   116,
+   117,
+   118
   ],
   "text": "It comes from the side door, which Anthropic was about to open to everyone. On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now. The biggest reason, he said, \"goes back to these compute bets\", and he added that \"the more cash we have on hand, the more buffer we have\".",
   "sec": "Chapter 5: Listing day",
   "para": 32,
-  "full_row": 50,
+  "full_row": 49,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -242,17 +242,17 @@
   ]
  },
  {
-  "p": 62,
+  "p": 61,
   "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
   "idx": [
-   144,
-   145,
-   146
+   142,
+   143,
+   144
   ],
   "text": "One very powerful user, the US military, has already ordered Claude out. The military had been using Claude since 2024, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38,
-  "full_row": 62,
+  "full_row": 61,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -283,15 +283,15 @@
   ]
  },
  {
-  "p": 69,
+  "p": 68,
   "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses.",
   "idx": [
-   160
+   158
   ],
   "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 40,
-  "full_row": 69,
+  "full_row": 68,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -322,16 +322,16 @@
   ]
  },
  {
-  "p": 73,
+  "p": 72,
   "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
   "idx": [
-   167,
-   168
+   165,
+   166
   ],
   "text": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states. Anthropic disputes the claims, and they remain unproven.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 42,
-  "full_row": 73,
+  "full_row": 72,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -362,16 +362,16 @@
   ]
  },
  {
-  "p": 86,
+  "p": 85,
   "say": "SpaceX's computing deals could be worth up to about a hundred and twenty billion dollars, running into twenty twenty-nine. By the end of March twenty twenty-seven, their fixed periods will be over, and either side can then walk away on ninety days' notice.",
   "idx": [
-   193,
-   194
+   191,
+   192
   ],
   "text": "SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029. By the end of March 2027, their fixed periods will be over, and either side can then walk away on 90 days' notice.",
   "sec": "Close",
   "para": 50,
-  "full_row": 86,
+  "full_row": 85,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -402,17 +402,17 @@
   ]
  },
  {
-  "p": 88,
+  "p": 87,
   "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door. If you'd been the senator, what would you have asked Amodei next?",
   "idx": [
-   196,
-   197,
-   198
+   194,
+   195,
+   196
   ],
   "text": "This video is for education only, not investment advice. In that Senate room in 2023, the string on Google's money led to the back door. If you'd been the senator, what would you have asked Amodei next?",
   "sec": "Close",
   "para": 51,
-  "full_row": 88,
+  "full_row": 87,
   "name": "anth1",
   "new_only": false,
   "takes": [

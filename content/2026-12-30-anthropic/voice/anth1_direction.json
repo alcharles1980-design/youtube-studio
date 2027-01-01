@@ -3,138 +3,124 @@
   {
    "p": 0,
    "section": "Hook",
-   "tone": "cold open, a number that lands",
+   "tone": "cold open, the sales figure and the catch",
    "pace": "medium",
    "sentences": [
     {
      "s": 0,
-     "text": "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026.",
+     "text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.",
      "tone": "land the figure",
-     "pace": 0.98,
-     "pause_after_s": 0.5
+     "pace": 0.99,
+     "pause_after_s": 0.4
     },
     {
      "s": 1,
-     "text": "That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.",
-     "tone": "the turn: not profit",
-     "pace": 1.0,
-     "pause_after_s": 0.6
+     "text": "But running the business day to day cost about 17.5 billion, so it still made a loss.",
+     "tone": "the catch: still a loss",
+     "pace": 0.98,
+     "pause_after_s": 0.7
     }
    ]
   },
   {
    "p": 1,
    "section": "Hook",
-   "tone": "the other side of the number",
-   "pace": "slow",
+   "tone": "the question of the film",
+   "pace": "medium",
    "sentences": [
     {
      "s": 0,
-     "text": "It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.",
-     "tone": "weigh the figure",
-     "pace": 0.95,
-     "pause_after_s": 0.6
+     "text": "So when money goes into Anthropic, who ends up with it?",
+     "tone": "real question",
+     "pace": 0.96,
+     "pause_after_s": 0.55
+    },
+    {
+     "s": 1,
+     "text": "By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
+     "tone": "the promise of the film",
+     "pace": 1.02,
+     "pause_after_s": 0.65
     }
    ]
   },
   {
    "p": 2,
    "section": "Hook",
-   "tone": "the question of the film",
-   "pace": "slow",
+   "tone": "what investors put in",
+   "pace": "medium",
    "sentences": [
     {
      "s": 0,
-     "text": "So when money goes into Anthropic, who ends up with it?",
-     "tone": "real question",
-     "pace": 0.95,
-     "pause_after_s": 0.9
+     "text": "Investors put in even more than customers did.",
+     "tone": "the step up",
+     "pace": 0.98,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "In November 2026, Anthropic sold about 1.1 billion shares.",
+     "tone": "plain fact",
+     "pace": 1.0,
+     "pause_after_s": 0.3
+    },
+    {
+     "s": 2,
+     "text": "With a private sale and the founders' shares, that raised almost 120 billion.",
+     "tone": "land the figure",
+     "pace": 0.98,
+     "pause_after_s": 0.6
     }
    ]
   },
   {
    "p": 3,
    "section": "Hook",
-   "tone": "two awkward facts, lean in",
+   "tone": "his own shares",
    "pace": "medium",
    "sentences": [
     {
      "s": 0,
-     "text": "Following the money turns up two awkward facts.",
-     "tone": "quietly, a promise to the listener",
-     "pace": 0.98,
-     "pause_after_s": 0.5
-    },
-    {
-     "s": 1,
-     "text": "In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay.",
-     "tone": "plain, our sum",
+     "text": "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.",
+     "tone": "plain",
      "pace": 1.0,
-     "pause_after_s": 0.4
-    },
-    {
-     "s": 2,
-     "text": "And its chief executive, Dario Amodei, has sold shares of his own three times.",
-     "tone": "plain, then stop",
-     "pace": 0.96,
-     "pause_after_s": 0.8
+     "pause_after_s": 0.7
     }
    ]
   },
   {
    "p": 4,
    "section": "Hook",
-   "tone": "a story: his own nightmare",
+   "tone": "far more promised",
    "pace": "slow",
    "sentences": [
     {
      "s": 0,
-     "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026.",
-     "tone": "storytelling",
-     "pace": 0.98,
-     "pause_after_s": 0.35
-    },
-    {
-     "s": 1,
-     "text": "Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
-     "tone": "suppose, walk through it",
-     "pace": 1.0,
-     "pause_after_s": 0.45
-    },
-    {
-     "s": 2,
-     "text": "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
-     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation",
-     "pace": 0.93,
-     "pause_after_s": 0.9
+     "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
+     "tone": "weigh the figure",
+     "pace": 0.96,
+     "pause_after_s": 0.8
     }
    ]
   },
   {
    "p": 5,
    "section": "Hook",
-   "tone": "and yet",
+   "tone": "his own words",
    "pace": "medium",
    "sentences": [
     {
      "s": 0,
-     "text": "That was why he wouldn't buy that much.",
-     "tone": "release",
-     "pace": 1.02,
-     "pause_after_s": 0.35
+     "text": "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year.",
+     "tone": "storytelling",
+     "pace": 1.0,
+     "pause_after_s": 0.4
     },
     {
      "s": 1,
-     "text": "But in the same interview he said, \"We're buying a lot.",
-     "tone": "set up the quote",
-     "pace": 1.0,
-     "pause_after_s": 0.2
-    },
-    {
-     "s": 2,
-     "text": "We're buying a hell of a lot.\"",
-     "tone": "the quote: said as his words by the same narrator, a touch slower, no imitation, with a little lift",
-     "pace": 0.96,
+     "text": "If sales came to only 800 billion, \"there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
+     "tone": "suppose, then his words as speech",
+     "pace": 0.95,
      "pause_after_s": 0.9
     }
    ]
@@ -269,21 +255,21 @@
     },
     {
      "s": 1,
-     "text": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about 103 cents.",
+     "text": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents.",
      "tone": "the sum",
      "pace": 0.96,
      "pause_after_s": 0.4
     },
     {
      "s": 2,
-     "text": "Computers took 58 of them, more than everything else put together.",
+     "text": "Computers took 58 cents of that, more than everything else put together.",
      "tone": "the big one",
      "pace": 0.98,
      "pause_after_s": 0.4
     },
     {
      "s": 3,
-     "text": "Selling took about 14, and that includes fees to partners.",
+     "text": "Selling took about 14 cents, and that includes fees to partners.",
      "tone": "list begins, a little quicker",
      "pace": 1.04,
      "pause_after_s": 0.25

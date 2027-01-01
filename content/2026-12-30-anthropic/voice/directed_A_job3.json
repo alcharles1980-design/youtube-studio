@@ -1,13 +1,52 @@
 [
  {
-  "p": 25,
+  "p": 24,
   "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way.",
   "idx": [
-   55,
-   56,
-   57
+   53,
+   54,
+   55
   ],
   "text": "Two weeks after the Senate hearing, in August 2023, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, \"you just find a way.",
+  "sec": "Chapter 2: Under oath",
+  "para": 17,
+  "full_row": 24,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   },
+   {
+    "ver": "A",
+    "exag": 0.62,
+    "cfg": 0.34,
+    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
+   }
+  ]
+ },
+ {
+  "p": 25,
+  "say": "You just accept the trade offs. But who could write cheques big enough?",
+  "idx": [
+   56
+  ],
+  "text": "You just accept the trade offs.\" But who could write cheques big enough?",
   "sec": "Chapter 2: Under oath",
   "para": 17,
   "full_row": 25,
@@ -18,45 +57,6 @@
     "ver": "A",
     "exag": 0.62,
     "cfg": 0.34,
-    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
-   },
-   {
-    "ver": "A",
-    "exag": 0.62,
-    "cfg": 0.34,
-    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
-   },
-   {
-    "ver": "A",
-    "exag": 0.62,
-    "cfg": 0.34,
-    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
-   },
-   {
-    "ver": "A",
-    "exag": 0.62,
-    "cfg": 0.34,
-    "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way."
-   }
-  ]
- },
- {
-  "p": 26,
-  "say": "You just accept the trade offs. But who could write cheques big enough?",
-  "idx": [
-   58
-  ],
-  "text": "You just accept the trade offs.\" But who could write cheques big enough?",
-  "sec": "Chapter 2: Under oath",
-  "para": 17,
-  "full_row": 26,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.62,
-    "cfg": 0.34,
     "say": "You just accept the trade offs. But who could write cheques big enough?"
    },
    {
@@ -80,15 +80,15 @@
   ]
  },
  {
-  "p": 29,
+  "p": 28,
   "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on.",
   "idx": [
-   65
+   63
   ],
   "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
   "sec": "Chapter 3: Who is at the door",
   "para": 18,
-  "full_row": 29,
+  "full_row": 28,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -119,17 +119,17 @@
   ]
  },
  {
-  "p": 31,
+  "p": 30,
   "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
   "idx": [
-   69,
-   70,
-   71
+   67,
+   68,
+   69
   ],
   "text": "Let's follow Amazon round the shop. At the side door, it had put in 18 billion dollars by September 2026. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
   "sec": "Chapter 3: Who is at the door",
   "para": 20,
-  "full_row": 31,
+  "full_row": 30,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -160,16 +160,16 @@
   ]
  },
  {
-  "p": 37,
+  "p": 36,
   "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
   "idx": [
-   85,
-   86
+   83,
+   84
   ],
   "text": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
   "sec": "Chapter 3: Who is at the door",
   "para": 23,
-  "full_row": 37,
+  "full_row": 36,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -200,17 +200,17 @@
   ]
  },
  {
-  "p": 47,
+  "p": 46,
   "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion.",
   "idx": [
-   110,
-   111,
-   112
+   108,
+   109,
+   110
   ],
   "text": "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026. Suppose Anthropic sells the 17 billion we started with every quarter for a year. That makes about 68 billion.",
   "sec": "Chapter 4: The bet",
   "para": 30,
-  "full_row": 47,
+  "full_row": 46,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -241,17 +241,17 @@
   ]
  },
  {
-  "p": 51,
+  "p": 50,
   "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
   "idx": [
-   121,
-   122,
-   123
+   119,
+   120,
+   121
   ],
   "text": "Six days later, its shares began trading on the Nasdaq. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
   "sec": "Chapter 5: Listing day",
   "para": 33,
-  "full_row": 51,
+  "full_row": 50,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -282,17 +282,17 @@
   ]
  },
  {
-  "p": 54,
+  "p": 53,
   "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold.",
   "idx": [
-   127,
-   128,
-   129
+   125,
+   126,
+   127
   ],
   "text": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
   "sec": "Chapter 5: Listing day",
   "para": 34,
-  "full_row": 54,
+  "full_row": 53,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -319,17 +319,56 @@
     "exag": 0.45,
     "cfg": 0.4,
     "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold."
+   }
+  ]
+ },
+ {
+  "p": 69,
+  "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop.",
+  "idx": [
+   159,
+   160
+  ],
+  "text": "The five biggest customers brought in about a quarter of all sales in the first nine months of 2026. Many of the top ones can cut back whenever they like, and some can stop.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 41,
+  "full_row": 69,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
    }
   ]
  },
  {
   "p": 70,
-  "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop.",
+  "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
   "idx": [
-   161,
-   162
+   161
   ],
-  "text": "The five biggest customers brought in about a quarter of all sales in the first nine months of 2026. Many of the top ones can cut back whenever they like, and some can stop.",
+  "text": "By the company's own estimate, 5 to 7 percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 41,
   "full_row": 70,
@@ -340,45 +379,6 @@
     "ver": "A",
     "exag": 0.55,
     "cfg": 0.45,
-    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop."
-   }
-  ]
- },
- {
-  "p": 71,
-  "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
-  "idx": [
-   163
-  ],
-  "text": "By the company's own estimate, 5 to 7 percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
-  "sec": "Chapter 6: What if the customers leave?",
-  "para": 41,
-  "full_row": 71,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
     "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them."
    },
    {
@@ -402,16 +402,16 @@
   ]
  },
  {
-  "p": 76,
+  "p": 75,
   "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
   "idx": [
-   173,
-   174
+   171,
+   172
   ],
   "text": "Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 44,
-  "full_row": 76,
+  "full_row": 75,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -442,15 +442,15 @@
   ]
  },
  {
-  "p": 87,
+  "p": 86,
   "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
   "idx": [
-   195
+   193
   ],
   "text": "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
   "sec": "Close",
   "para": 50,
-  "full_row": 87,
+  "full_row": 86,
   "name": "anth1",
   "new_only": false,
   "takes": [

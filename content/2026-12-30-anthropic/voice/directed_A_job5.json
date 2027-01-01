@@ -1,16 +1,16 @@
 [
  {
-  "p": 27,
+  "p": 26,
   "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East.",
   "idx": [
-   59,
-   60,
-   61
+   57,
+   58,
+   59
   ],
   "text": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July 2025 about taking it from the Middle East.",
   "sec": "Chapter 3: Who is at the door",
   "para": 18,
-  "full_row": 27,
+  "full_row": 26,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -41,17 +41,17 @@
   ]
  },
  {
-  "p": 30,
+  "p": 29,
   "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money.",
   "idx": [
-   66,
-   67,
-   68
+   64,
+   65,
+   66
   ],
   "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026. Amodei had named the downside, and the company had taken the money.",
   "sec": "Chapter 3: Who is at the door",
   "para": 19,
-  "full_row": 30,
+  "full_row": 29,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -78,146 +78,146 @@
     "exag": 0.45,
     "cfg": 0.4,
     "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money."
+   }
+  ]
+ },
+ {
+  "p": 34,
+  "say": "Either way, it's gone before Anthropic pays for a single computer.",
+  "idx": [
+   79
+  ],
+  "text": "Either way, it's gone before Anthropic pays for a single computer.",
+  "sec": "Chapter 3: Who is at the door",
+  "para": 22,
+  "full_row": 34,
+  "name": "anth1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Either way, it's gone before Anthropic pays for a single computer."
    }
   ]
  },
  {
   "p": 35,
-  "say": "Either way, it's gone before Anthropic pays for a single computer.",
+  "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors.",
   "idx": [
-   81
+   80,
+   81,
+   82
   ],
-  "text": "Either way, it's gone before Anthropic pays for a single computer.",
+  "text": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
   "sec": "Chapter 3: Who is at the door",
-  "para": 22,
+  "para": 23,
   "full_row": 35,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    },
    {
     "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "Either way, it's gone before Anthropic pays for a single computer."
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
    }
   ]
  },
  {
-  "p": 36,
-  "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors.",
+  "p": 41,
+  "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt.",
   "idx": [
-   82,
-   83,
-   84
+   97,
+   98
   ],
-  "text": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
-  "sec": "Chapter 3: Who is at the door",
-  "para": 23,
-  "full_row": 36,
+  "text": "The ones that hadn't started yet came to about 50 billion dollars at the end of 2025. Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt.",
+  "sec": "Chapter 4: The bet",
+  "para": 26,
+  "full_row": 41,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
    },
    {
     "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors."
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
    }
   ]
  },
  {
   "p": 42,
-  "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt.",
+  "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane.",
   "idx": [
    99,
-   100
+   100,
+   101
   ],
-  "text": "The ones that hadn't started yet came to about 50 billion dollars at the end of 2025. Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt.",
+  "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026. Some investments, they wrote, \"may seem irresponsibly large at first glance\". Their aim was to be \"bold but sane\".",
   "sec": "Chapter 4: The bet",
-  "para": 26,
+  "para": 27,
   "full_row": 42,
   "name": "anth1",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
-   },
-   {
-    "ver": "A",
-    "exag": 0.75,
-    "cfg": 0.33,
-    "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt."
-   }
-  ]
- },
- {
-  "p": 43,
-  "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane.",
-  "idx": [
-   101,
-   102,
-   103
-  ],
-  "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026. Some investments, they wrote, \"may seem irresponsibly large at first glance\". Their aim was to be \"bold but sane\".",
-  "sec": "Chapter 4: The bet",
-  "para": 27,
-  "full_row": 43,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
     "exag": 0.52,
     "cfg": 0.32,
     "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane."
@@ -243,15 +243,15 @@
   ]
  },
  {
-  "p": 46,
+  "p": 45,
   "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions.",
   "idx": [
-   109
+   107
   ],
   "text": "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions.",
   "sec": "Chapter 4: The bet",
   "para": 29,
-  "full_row": 46,
+  "full_row": 45,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -282,16 +282,16 @@
   ]
  },
  {
-  "p": 61,
+  "p": 60,
   "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
   "idx": [
-   142,
-   143
+   140,
+   141
   ],
   "text": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
   "sec": "Chapter 5: Listing day",
   "para": 37,
-  "full_row": 61,
+  "full_row": 60,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -322,17 +322,17 @@
   ]
  },
  {
-  "p": 63,
+  "p": 62,
   "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
   "idx": [
-   147,
-   148,
-   149
+   145,
+   146,
+   147
   ],
   "text": "Hegseth praised Claude and then gave him three days to accept that the military could put it to \"all lawful uses\". Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38,
-  "full_row": 63,
+  "full_row": 62,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -363,17 +363,17 @@
   ]
  },
  {
-  "p": 72,
+  "p": 71,
   "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts.",
   "idx": [
-   164,
-   165,
-   166
+   162,
+   163,
+   164
   ],
   "text": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by \"taking harmful actions that no user or third party directed\". Then there are the courts.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 42,
-  "full_row": 72,
+  "full_row": 71,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -404,15 +404,15 @@
   ]
  },
  {
-  "p": 77,
+  "p": 76,
   "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
   "idx": [
-   175
+   173
   ],
   "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 44,
-  "full_row": 77,
+  "full_row": 76,
   "name": "anth1",
   "new_only": false,
   "takes": [
@@ -443,17 +443,17 @@
   ]
  },
  {
-  "p": 80,
+  "p": 79,
   "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion.",
   "idx": [
-   181,
-   182,
-   183
+   179,
+   180,
+   181
   ],
   "text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\". It was reported to be 300 million dollars then. Google has put in far more since, and has been promised at least about 121 billion.",
   "sec": "Payoff",
   "para": 46,
-  "full_row": 80,
+  "full_row": 79,
   "name": "anth1",
   "new_only": false,
   "takes": [

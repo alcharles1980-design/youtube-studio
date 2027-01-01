@@ -1,999 +1,988 @@
 [
  {
   "p": 0,
-  "say": "Anthropic, the company behind the AI called Claude, sold seventeen billion dollars of it in the three months to September twenty twenty-six. That's sales, not profit, and it's more than it sold in twenty twenty-three, twenty twenty-four and twenty twenty-five put together.",
+  "say": "Anthropic sold seventeen billion dollars' worth of its AI, Claude, in the three months to September twenty twenty-six, in subscriptions and usage fees. But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
   "idx": [
    0,
    1
   ],
-  "text": "Anthropic, the company behind the AI called Claude, sold 17 billion dollars of it in the three months to September 2026. That's sales, not profit, and it's more than it sold in 2023, 2024 and 2025 put together.",
+  "text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees. But running the business day to day cost about 17.5 billion, so it still made a loss.",
   "sec": "Hook",
   "para": 0
  },
  {
   "p": 1,
-  "say": "It has also promised to spend about nine hundred billion, nearly all of it on the computers that run its AI.",
+  "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
   "idx": [
-   2
+   2,
+   3
   ],
-  "text": "It has also promised to spend about 900 billion, nearly all of it on the computers that run its AI.",
+  "text": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
   "sec": "Hook",
   "para": 1
  },
  {
   "p": 2,
-  "say": "So when money goes into Anthropic, who ends up with it?",
-  "idx": [
-   3
-  ],
-  "text": "So when money goes into Anthropic, who ends up with it?",
-  "sec": "Hook",
-  "para": 2
- },
- {
-  "p": 3,
-  "say": "Following the money turns up two awkward facts. In the first nine months of twenty twenty-six, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion.",
   "idx": [
    4,
    5,
    6
   ],
-  "text": "Following the money turns up two awkward facts. In the first nine months of 2026, by our sum, most of its computer bill did not go on serving the customers who pay. And its chief executive, Dario Amodei, has sold shares of his own three times.",
+  "text": "Investors put in even more than customers did. In November 2026, Anthropic sold about 1.1 billion shares. With a private sale and the founders' shares, that raised almost 120 billion.",
+  "sec": "Hook",
+  "para": 2
+ },
+ {
+  "p": 3,
+  "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars.",
+  "idx": [
+   7
+  ],
+  "text": "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.",
   "sec": "Hook",
   "para": 3
  },
  {
   "p": 4,
-  "say": "The computers could sink him, Amodei told the Dwarkesh Podcast in February twenty twenty-six. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only eight hundred billion.",
+  "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers.",
   "idx": [
-   7,
    8
   ],
-  "text": "The computers could sink him, Amodei told the Dwarkesh Podcast in February 2026. Suppose he ordered a trillion dollars a year of compute, meaning the computers that run AI, and sales came to only 800 billion.",
+  "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
   "sec": "Hook",
   "para": 4
  },
  {
   "p": 5,
-  "say": "There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
+  "say": "Back in February twenty twenty-six, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year. If sales came to only eight hundred billion, there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
   "idx": [
-   9
+   9,
+   10
   ],
-  "text": "\"There's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
-  "sec": "Hook",
-  "para": 4
- },
- {
-  "p": 6,
-  "say": "That was why he wouldn't buy that much. But in the same interview he said, We're buying a lot. We're buying a hell of a lot.",
-  "idx": [
-   10,
-   11,
-   12
-  ],
-  "text": "That was why he wouldn't buy that much. But in the same interview he said, \"We're buying a lot. We're buying a hell of a lot.\"",
+  "text": "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year. If sales came to only 800 billion, \"there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
   "sec": "Hook",
   "para": 5
  },
  {
-  "p": 7,
+  "p": 6,
   "say": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
   "idx": [
-   13,
-   14,
-   15
+   11,
+   12,
+   13
   ],
   "text": "Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 6
  },
  {
-  "p": 8,
+  "p": 7,
   "say": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
   "idx": [
-   16
+   14
   ],
   "text": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 6
  },
  {
-  "p": 9,
+  "p": 8,
   "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.",
   "idx": [
-   17,
-   18
+   15,
+   16
   ],
   "text": "This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold. That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 7
  },
  {
-  "p": 10,
+  "p": 9,
   "say": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. We could be profitable in twenty twenty-six if the revenue grows fast enough.",
   "idx": [
-   19,
-   20,
-   21
+   17,
+   18,
+   19
   ],
   "text": "In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. \"We could be profitable in 2026 if the revenue grows fast enough.\"",
   "sec": "Chapter 1: What the dollar buys",
   "para": 7
  },
  {
-  "p": 11,
+  "p": 10,
   "say": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of twenty twenty-six. The next quarter, it slipped back into a loss, for two main reasons.",
   "idx": [
-   22,
-   23,
-   24
+   20,
+   21,
+   22
   ],
   "text": "Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of 2026. The next quarter, it slipped back into a loss, for two main reasons.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 8
  },
  {
-  "p": 12,
+  "p": 11,
   "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity.",
   "idx": [
-   25
+   23
   ],
   "text": "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 8
  },
  {
-  "p": 13,
-  "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents. Computers took fifty-eight of them, more than everything else put together.",
+  "p": 12,
+  "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together.",
   "idx": [
-   26,
-   27,
-   28
+   24,
+   25,
+   26
   ],
-  "text": "Here's how that 17 billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about 103 cents. Computers took 58 of them, more than everything else put together.",
+  "text": "Here's how that 17 billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took 58 cents of that, more than everything else put together.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 9
+ },
+ {
+  "p": 13,
+  "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though.",
+  "idx": [
+   27,
+   28,
+   29
+  ],
+  "text": "Selling took about 14 cents, and that includes fees to partners. Staff took about 10, and everything else about 21. Not all of that was cash, though.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 9
  },
  {
   "p": 14,
-  "say": "Selling took about fourteen, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though.",
-  "idx": [
-   29,
-   30,
-   31
-  ],
-  "text": "Selling took about 14, and that includes fees to partners. Staff took about 10, and everything else about 21. Not all of that was cash, though.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 9
- },
- {
-  "p": 15,
   "say": "You might think those computers are busy answering customers. But over the first nine months of twenty twenty-six, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use.",
   "idx": [
-   32,
-   33,
-   34
+   30,
+   31,
+   32
   ],
   "text": "You might think those computers are busy answering customers. But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay. Most of the rest went on building models, on research and on the company's own use.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 10
  },
  {
-  "p": 16,
+  "p": 15,
   "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
   "idx": [
-   35,
-   36
+   33,
+   34
   ],
   "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 11
  },
  {
-  "p": 17,
+  "p": 16,
   "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?",
   "idx": [
-   37,
-   38,
-   39
+   35,
+   36,
+   37
   ],
   "text": "So that's where a customer's dollar goes in 2026. But in the whole of 2023, Anthropic sold only 41 million dollars of AI. Who was paying for the computers back then?",
   "sec": "Chapter 1: What the dollar buys",
   "para": 12
  },
  {
-  "p": 18,
+  "p": 17,
   "say": "One answer came out in the U.S. Senate. Amodei was under oath, on the twenty-fifth of July twenty twenty-three, when a senator asked him about Google. They don't control any board seats, he said, but yes, Google is an investor in Anthropic.",
   "idx": [
-   40,
-   41,
-   42
+   38,
+   39,
+   40
   ],
   "text": "One answer came out in the US Senate. Amodei was under oath, on 25 July 2023, when a senator asked him about Google. \"They don't control any board seats,\" he said, \"but yes, Google is an investor in Anthropic.\"",
   "sec": "Chapter 2: Under oath",
   "para": 13
  },
  {
-  "p": 19,
+  "p": 18,
   "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
   "idx": [
-   43,
-   44,
-   45
+   41,
+   42,
+   43
   ],
   "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
   "sec": "Chapter 2: Under oath",
   "para": 14
  },
  {
-  "p": 20,
+  "p": 19,
   "say": "This investment came with a commitment to spend on the cloud. Google rents out cloud computers. So its money came in at the side door with a string tied to it, leading to the back.",
   "idx": [
-   46,
-   47
+   44,
+   45
   ],
   "text": "\"This investment came with a commitment to spend on the cloud.\" Google rents out cloud computers. So its money came in at the side door with a string tied to it, leading to the back.",
   "sec": "Chapter 2: Under oath",
   "para": 14
  },
  {
-  "p": 21,
+  "p": 20,
   "say": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December twenty twenty, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March twenty twenty-two, on making AI much bigger, and safe.",
   "idx": [
-   48,
-   49,
-   50
+   46,
+   47,
+   48
   ],
   "text": "Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela. They were betting, he explained in March 2022, on making AI much bigger, and safe.",
   "sec": "Chapter 2: Under oath",
   "para": 15
  },
  {
-  "p": 22,
+  "p": 21,
   "say": "It would be great to have an organization like top to bottom was just focused on this bet. But bigger AI needs more computers, which cost money.",
   "idx": [
-   51
+   49
   ],
   "text": "\"It would be great to have an organization like top to bottom was just focused on this bet.\" But bigger AI needs more computers, which cost money.",
   "sec": "Chapter 2: Under oath",
   "para": 15
  },
  {
-  "p": 23,
+  "p": 22,
   "say": "One big funding round, five hundred and eighty million dollars in April twenty twenty-two, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to twenty-five years in prison.",
   "idx": [
-   52,
-   53
+   50,
+   51
   ],
   "text": "One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to 25 years in prison.",
   "sec": "Chapter 2: Under oath",
   "para": 16
  },
  {
-  "p": 24,
+  "p": 23,
   "say": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
   "idx": [
-   54
+   52
   ],
   "text": "FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, The Block reported.",
   "sec": "Chapter 2: Under oath",
   "para": 16
  },
  {
-  "p": 25,
+  "p": 24,
   "say": "Two weeks after the Senate hearing, in August twenty twenty-three, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, you just find a way.",
   "idx": [
-   55,
-   56,
-   57
+   53,
+   54,
+   55
   ],
   "text": "Two weeks after the Senate hearing, in August 2023, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned towards the other, \"you just find a way.",
   "sec": "Chapter 2: Under oath",
   "para": 17
  },
  {
-  "p": 26,
+  "p": 25,
   "say": "You just accept the trade offs. But who could write cheques big enough?",
   "idx": [
-   58
+   56
   ],
   "text": "You just accept the trade offs.\" But who could write cheques big enough?",
   "sec": "Chapter 2: Under oath",
   "para": 17
  },
  {
-  "p": 27,
+  "p": 26,
   "say": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July twenty twenty-five about taking it from the Middle East.",
   "idx": [
-   59,
-   60,
-   61
+   57,
+   58,
+   59
   ],
   "text": "Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July 2025 about taking it from the Middle East.",
   "sec": "Chapter 3: Who is at the door",
   "para": 18
  },
  {
-  "p": 28,
+  "p": 27,
   "say": "Wired magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich dictators, his own word. This is a real downside and I'm not thrilled about it, he wrote.",
   "idx": [
-   62,
-   63,
-   64
+   60,
+   61,
+   62
   ],
   "text": "WIRED magazine got hold of the note, which we haven't seen in full. By its account, he granted that this would probably enrich \"dictators\", his own word. \"This is a real downside and I'm not thrilled about it,\" he wrote.",
   "sec": "Chapter 3: Who is at the door",
   "para": 18
  },
  {
-  "p": 29,
+  "p": 28,
   "say": "Unfortunately, I think No bad person should ever benefit from our success is a pretty difficult principle to run a business on.",
   "idx": [
-   65
+   63
   ],
   "text": "\"Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on.\"",
   "sec": "Chapter 3: Who is at the door",
   "para": 18
  },
  {
-  "p": 30,
+  "p": 29,
   "say": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. M G X, which Wired describes as owned by the Emirati state, was among the leaders of another round in February twenty twenty-six. Amodei had named the downside, and the company had taken the money.",
   "idx": [
-   66,
-   67,
-   68
+   64,
+   65,
+   66
   ],
   "text": "About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026. Amodei had named the downside, and the company had taken the money.",
   "sec": "Chapter 3: Who is at the door",
   "para": 19
  },
  {
-  "p": 31,
+  "p": 30,
   "say": "Let's follow Amazon round the shop. At the side door, it had put in eighteen billion dollars by September twenty twenty-six. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
   "idx": [
-   69,
-   70,
-   71
+   67,
+   68,
+   69
   ],
   "text": "Let's follow Amazon round the shop. At the side door, it had put in 18 billion dollars by September 2026. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
   "sec": "Chapter 3: Who is at the door",
   "para": 20
  },
  {
-  "p": 32,
+  "p": 31,
   "say": "So do Google and Microsoft. And at the back door, Anthropic has promised to spend at least a hundred and ten billion dollars with it over ten years. That's about six times what Amazon put in, although Amazon has to supply the computing.",
   "idx": [
-   72,
-   73,
-   74
+   70,
+   71,
+   72
   ],
   "text": "So do Google and Microsoft. And at the back door, Anthropic has promised to spend at least 110 billion dollars with it over ten years. That's about six times what Amazon put in, although Amazon has to supply the computing.",
   "sec": "Chapter 3: Who is at the door",
   "para": 20
  },
  {
-  "p": 33,
+  "p": 32,
   "say": "On paper, Amazon has done very well. At the end of September twenty twenty-six, its own books valued that investment at about two hundred and thirty-nine billion, roughly thirteen times what it paid. But that's an estimate, not cash.",
   "idx": [
-   75,
-   76,
-   77
+   73,
+   74,
+   75
   ],
   "text": "On paper, Amazon has done very well. At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid. But that's an estimate, not cash.",
   "sec": "Chapter 3: Who is at the door",
   "para": 21
  },
  {
-  "p": 34,
+  "p": 33,
   "say": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of twenty twenty-six, roughly double the year before. Some may have gone to other partners.",
   "idx": [
-   78,
-   79,
-   80
+   76,
+   77,
+   78
   ],
   "text": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first nine months of 2026, roughly double the year before. Some may have gone to other partners.",
   "sec": "Chapter 3: Who is at the door",
   "para": 22
  },
  {
-  "p": 35,
+  "p": 34,
   "say": "Either way, it's gone before Anthropic pays for a single computer.",
   "idx": [
-   81
+   79
   ],
   "text": "Either way, it's gone before Anthropic pays for a single computer.",
   "sec": "Chapter 3: Who is at the door",
   "para": 22
  },
  {
-  "p": 36,
+  "p": 35,
   "say": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft simultaneously serve as our investors, customers, distribution partners, and competitors.",
   "idx": [
-   82,
-   83,
-   84
+   80,
+   81,
+   82
   ],
   "text": "So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
   "sec": "Chapter 3: Who is at the door",
   "para": 23
  },
  {
-  "p": 37,
+  "p": 36,
   "say": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
   "idx": [
-   85,
-   86
+   83,
+   84
   ],
   "text": "The ones who bring money in are also waiting to be paid. So how did the promises get this big?",
   "sec": "Chapter 3: Who is at the door",
   "para": 23
  },
  {
-  "p": 38,
+  "p": 37,
   "say": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December twenty twenty-five, he said some players in AI pull the risk dial too far. About himself he said, I try to plan in a conservative way, so I plan for the lower side of it.",
   "idx": [
-   87,
-   88,
-   89
+   85,
+   86,
+   87
   ],
   "text": "It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December 2025, he said some players in AI \"pull the risk dial too far\". About himself he said, \"I try to plan in a conservative way, so I plan for the lower side of it.\"",
   "sec": "Chapter 4: The bet",
   "para": 24
  },
  {
-  "p": 39,
+  "p": 38,
   "say": "But the computers typically have to be bought a year or more ahead. I have to decide now, literally now, he told the same audience. If he orders too few, customers go without.",
   "idx": [
-   90,
-   91,
-   92
+   88,
+   89,
+   90
   ],
   "text": "But the computers typically have to be bought a year or more ahead. \"I have to decide now, literally now,\" he told the same audience. If he orders too few, customers go without.",
   "sec": "Chapter 4: The bet",
   "para": 25
  },
  {
-  "p": 40,
+  "p": 39,
   "say": "If he orders too many, the bills arrive without them. In February twenty twenty-six he put it this way. If you're off by a couple years, that can be ruinous.",
   "idx": [
-   93,
-   94,
-   95
+   91,
+   92,
+   93
   ],
   "text": "If he orders too many, the bills arrive without them. In February 2026 he put it this way. \"If you're off by a couple years, that can be ruinous.\"",
   "sec": "Chapter 4: The bet",
   "para": 25
  },
  {
-  "p": 41,
+  "p": 40,
   "say": "In twenty twenty-six, those decisions turned into contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed lease after lease, mostly for computing.",
   "idx": [
-   96,
-   97,
-   98
+   94,
+   95,
+   96
   ],
   "text": "In 2026, those decisions turned into contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed lease after lease, mostly for computing.",
   "sec": "Chapter 4: The bet",
   "para": 26
  },
  {
-  "p": 42,
+  "p": 41,
   "say": "The ones that hadn't started yet came to about fifty billion dollars at the end of twenty twenty-five. Nine months later, they came to about four hundred and fifty-one billion, about nine times as much, and about half of everything on the receipt.",
   "idx": [
-   99,
-   100
+   97,
+   98
   ],
   "text": "The ones that hadn't started yet came to about 50 billion dollars at the end of 2025. Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt.",
   "sec": "Chapter 4: The bet",
   "para": 26
  },
  {
-  "p": 43,
+  "p": 42,
   "say": "All seven founders signed a letter inside the prospectus, dated the eighteenth of November twenty twenty-six. Some investments, they wrote, may seem irresponsibly large at first glance. Their aim was to be bold but sane.",
   "idx": [
-   101,
-   102,
-   103
+   99,
+   100,
+   101
   ],
   "text": "All seven founders signed a letter inside the prospectus, dated 18 November 2026. Some investments, they wrote, \"may seem irresponsibly large at first glance\". Their aim was to be \"bold but sane\".",
   "sec": "Chapter 4: The bet",
   "para": 27
  },
  {
-  "p": 44,
+  "p": 43,
   "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
   "idx": [
-   104,
-   105,
-   106
+   102,
+   103,
+   104
   ],
   "text": "So let's read the receipt. Google is promised at least about 121 billion by July 2033. Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
   "sec": "Chapter 4: The bet",
   "para": 28
  },
  {
-  "p": 45,
+  "p": 44,
   "say": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.",
   "idx": [
-   107,
-   108
+   105,
+   106
   ],
   "text": "SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are \"effectively debts in a legal and practical sense\".",
   "sec": "Chapter 4: The bet",
   "para": 28
  },
  {
-  "p": 46,
+  "p": 45,
   "say": "About half of the nine hundred billion isn't expected to be spent until after twenty thirty, and about a fifth can still be ended or depends on conditions.",
   "idx": [
-   109
+   107
   ],
   "text": "About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions.",
   "sec": "Chapter 4: The bet",
   "para": 29
  },
  {
-  "p": 47,
+  "p": 46,
   "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion.",
   "idx": [
-   110,
-   111,
-   112
+   108,
+   109,
+   110
   ],
   "text": "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026. Suppose Anthropic sells the 17 billion we started with every quarter for a year. That makes about 68 billion.",
   "sec": "Chapter 4: The bet",
   "para": 30
  },
  {
-  "p": 48,
+  "p": 47,
   "say": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
   "idx": [
-   113,
-   114
+   111,
+   112
   ],
   "text": "So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.",
   "sec": "Chapter 4: The bet",
   "para": 30
  },
  {
-  "p": 49,
+  "p": 48,
   "say": "The company said in November twenty twenty-six that its cash, its sales and its credit line together were enough for at least the next twelve months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
   "idx": [
-   115,
-   116,
-   117
+   113,
+   114,
+   115
   ],
   "text": "The company said in November 2026 that its cash, its sales and its credit line together were enough for at least the next 12 months. But part of that is sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?",
   "sec": "Chapter 4: The bet",
   "para": 31
  },
  {
-  "p": 50,
+  "p": 49,
   "say": "It comes from the side door, which Anthropic was about to open to everyone. On the thirteenth of November twenty twenty-six, Jamie Dimon, the head of J.P. Morgan, asked Amodei why now. The biggest reason, he said, goes back to these compute bets, and he added that the more cash we have on hand, the more buffer we have.",
   "idx": [
-   118,
-   119,
-   120
+   116,
+   117,
+   118
   ],
   "text": "It comes from the side door, which Anthropic was about to open to everyone. On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now. The biggest reason, he said, \"goes back to these compute bets\", and he added that \"the more cash we have on hand, the more buffer we have\".",
   "sec": "Chapter 5: Listing day",
   "para": 32
  },
  {
-  "p": 51,
+  "p": 50,
   "say": "Six days later, its shares began trading on the Nasdaq. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
   "idx": [
-   121,
-   122,
-   123
+   119,
+   120,
+   121
   ],
   "text": "Six days later, its shares began trading on the Nasdaq. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays.",
   "sec": "Chapter 5: Listing day",
   "para": 33
  },
  {
-  "p": 52,
+  "p": 51,
   "say": "Its prospectus showed a loss of a hundred and four billion in the first nine months of twenty twenty-six, but about nine tenths of that was only a change in value on paper.",
   "idx": [
-   124
+   122
   ],
   "text": "Its prospectus showed a loss of 104 billion in the first nine months of 2026, but about nine tenths of that was only a change in value on paper.",
   "sec": "Chapter 5: Listing day",
   "para": 33
  },
  {
-  "p": 53,
+  "p": 52,
   "say": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss. After its day-to-day bills, it was left with six point six billion dollars of real cash over the same months.",
   "idx": [
-   125,
-   126
+   123,
+   124
   ],
   "text": "Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss. After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.",
   "sec": "Chapter 5: Listing day",
   "para": 33
  },
  {
-  "p": 54,
+  "p": 53,
   "say": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June twenty twenty-five, when Amodei and his sister, its president, both sold.",
   "idx": [
-   127,
-   128,
-   129
+   125,
+   126,
+   127
   ],
   "text": "Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
   "sec": "Chapter 5: Listing day",
   "para": 34
  },
  {
-  "p": 55,
+  "p": 54,
   "say": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April twenty twenty-six, this time to a group of shareholders. How much each sold those two times isn't given.",
   "idx": [
-   130,
-   131,
-   132
+   128,
+   129,
+   130
   ],
   "text": "It paid each of them over a million dollars more than their shares' fair value. They sold again in April 2026, this time to a group of shareholders. How much each sold those two times isn't given.",
   "sec": "Chapter 5: Listing day",
   "para": 34
  },
  {
-  "p": 56,
+  "p": 55,
   "say": "Then, at the listing, all seven founders sold equal amounts, worth almost two billion dollars together.",
   "idx": [
-   133
+   131
   ],
   "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
   "sec": "Chapter 5: Listing day",
   "para": 34
  },
  {
-  "p": 57,
+  "p": 56,
   "say": "Amodei wrote in January twenty twenty-six, All of Anthropic's co-founders have pledged to donate eighty percent of our wealth. The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "idx": [
-   134
+   132
   ],
   "text": "Amodei wrote in January 2026, \"All of Anthropic's co-founders have pledged to donate 80% of our wealth.\" The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.",
   "sec": "Chapter 5: Listing day",
   "para": 35
  },
  {
-  "p": 58,
+  "p": 57,
   "say": "The company's own till was already well filled before the listing. At the end of September twenty twenty-six, it had about a hundred and thirty-two billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans.",
   "idx": [
-   135,
-   136,
-   137
+   133,
+   134,
+   135
   ],
   "text": "The company's own till was already well filled before the listing. At the end of September 2026, it had about 132 billion dollars on hand. That's nearly as much as its investors had paid in, although some of it came from customers and loans.",
   "sec": "Chapter 5: Listing day",
   "para": 36
  },
  {
-  "p": 59,
+  "p": 58,
   "say": "So on our reading, much of the investors' money was still in the till.",
   "idx": [
-   138
+   136
   ],
   "text": "So on our reading, much of the investors' money was still in the till.",
   "sec": "Chapter 5: Listing day",
   "para": 36
  },
  {
-  "p": 60,
+  "p": 59,
   "say": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
   "idx": [
-   139,
-   140,
-   141
+   137,
+   138,
+   139
   ],
   "text": "The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
   "sec": "Chapter 5: Listing day",
   "para": 37
  },
  {
-  "p": 61,
+  "p": 60,
   "say": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
   "idx": [
-   142,
-   143
+   140,
+   141
   ],
   "text": "So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?",
   "sec": "Chapter 5: Listing day",
   "para": 37
  },
  {
-  "p": 62,
+  "p": 61,
   "say": "One very powerful user, the U.S. military, has already ordered Claude out. The military had been using Claude since twenty twenty-four, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on the twenty-fourth of February twenty twenty-six.",
   "idx": [
-   144,
-   145,
-   146
+   142,
+   143,
+   144
   ],
   "text": "One very powerful user, the US military, has already ordered Claude out. The military had been using Claude since 2024, through its contractors. Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38
  },
  {
-  "p": 63,
+  "p": 62,
   "say": "Hegseth praised Claude and then gave him three days to accept that the military could put it to all lawful uses. Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
   "idx": [
-   147,
-   148,
-   149
+   145,
+   146,
+   147
   ],
   "text": "Hegseth praised Claude and then gave him three days to accept that the military could put it to \"all lawful uses\". Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons. His answer came two days later.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38
  },
  {
-  "p": 64,
+  "p": 63,
   "say": "We cannot in good conscience accede to their request.",
   "idx": [
-   150
+   148
   ],
   "text": "\"We cannot in good conscience accede to their request.\"",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 38
  },
  {
-  "p": 65,
+  "p": 64,
   "say": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure whether Claude would perform as needed and intended. Hegseth directed it in February twenty twenty-six to name Anthropic a supply-chain risk.",
   "idx": [
-   151,
-   152,
-   153
+   149,
+   150,
+   151
   ],
   "text": "The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure \"whether Claude would perform as needed and intended\". Hegseth directed it in February 2026 to name Anthropic a supply-chain risk.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 39
  },
  {
-  "p": 66,
+  "p": 65,
   "say": "In March twenty twenty-six it ordered Claude off its systems within a hundred and eighty days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
   "idx": [
-   154,
-   155,
-   156
+   152,
+   153,
+   154
   ],
   "text": "In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 39
  },
  {
-  "p": 67,
+  "p": 66,
   "say": "In Washington, an appeals court ruled two to one against Anthropic, which has asked for the case to be heard again.",
   "idx": [
-   157
+   155
   ],
   "text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 39
  },
  {
-  "p": 68,
+  "p": 67,
   "say": "The week he met Hegseth, Amodei told the American network CBS that the impact of this designation is fairly small. Sales more than doubled after that, from four point seven billion dollars that quarter to eleven point six billion the next.",
   "idx": [
-   158,
-   159
+   156,
+   157
   ],
   "text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\". Sales more than doubled after that, from 4.7 billion dollars that quarter to 11.6 billion the next.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 40
  },
  {
-  "p": 69,
+  "p": 68,
   "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses.",
   "idx": [
-   160
+   158
   ],
   "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 40
  },
  {
-  "p": 70,
+  "p": 69,
   "say": "The five biggest customers brought in about a quarter of all sales in the first nine months of twenty twenty-six. Many of the top ones can cut back whenever they like, and some can stop.",
   "idx": [
-   161,
-   162
+   159,
+   160
   ],
   "text": "The five biggest customers brought in about a quarter of all sales in the first nine months of 2026. Many of the top ones can cut back whenever they like, and some can stop.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 41
  },
  {
-  "p": 71,
+  "p": 70,
   "say": "By the company's own estimate, five to seven percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
   "idx": [
-   163
+   161
   ],
   "text": "By the company's own estimate, 5 to 7 percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 41
  },
  {
-  "p": 72,
+  "p": 71,
   "say": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by taking harmful actions that no user or third party directed. Then there are the courts.",
   "idx": [
-   164,
-   165,
-   166
+   162,
+   163,
+   164
   ],
   "text": "Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by \"taking harmful actions that no user or third party directed\". Then there are the courts.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 42
  },
  {
-  "p": 73,
+  "p": 72,
   "say": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
   "idx": [
-   167,
-   168
+   165,
+   166
   ],
   "text": "The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states. Anthropic disputes the claims, and they remain unproven.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 42
  },
  {
-  "p": 74,
+  "p": 73,
   "say": "Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill. Before the listing, he wrote that if Anthropic went public, workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due.",
   "idx": [
-   169,
-   170
+   167,
+   168
   ],
   "text": "Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill. Before the listing, he wrote that if Anthropic went public, \"workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 43
  },
  {
-  "p": 75,
+  "p": 74,
   "say": "He also says Anthropic and six of its suppliers are essentially passing the same money back and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers.",
   "idx": [
-   171,
-   172
+   169,
+   170
   ],
   "text": "He also says Anthropic and six of its suppliers \"are essentially passing the same money back and forth\". Anthropic's letter to the regulator covers one part of that, the clouds as customers.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 44
  },
  {
-  "p": 76,
+  "p": 75,
   "say": "Up to June twenty twenty-six, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
   "idx": [
-   173,
-   174
+   171,
+   172
   ],
   "text": "Up to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 44
  },
  {
-  "p": 77,
+  "p": 76,
   "say": "And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to prop them up anymore.",
   "idx": [
-   175
+   173
   ],
   "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 44
  },
  {
-  "p": 78,
+  "p": 77,
   "say": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be worth nothing. But for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models.",
   "idx": [
-   176,
-   177,
-   178
+   174,
+   175,
+   176
   ],
   "text": "Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be \"worth nothing\". But \"for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models\".",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 45
  },
  {
-  "p": 79,
+  "p": 78,
   "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
   "idx": [
-   179,
-   180
+   177,
+   178
   ],
   "text": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
   "sec": "Chapter 6: What if the customers leave?",
   "para": 45
  },
  {
-  "p": 80,
+  "p": 79,
   "say": "Amodei half answered that in the Senate in July twenty twenty-three, when he said Google's investment came with a commitment to spend on the cloud. It was reported to be three hundred million dollars then. Google has put in far more since, and has been promised at least about a hundred and twenty-one billion.",
   "idx": [
-   181,
-   182,
-   183
+   179,
+   180,
+   181
   ],
   "text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\". It was reported to be 300 million dollars then. Google has put in far more since, and has been promised at least about 121 billion.",
   "sec": "Payoff",
   "para": 46
  },
  {
-  "p": 81,
+  "p": 80,
   "say": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
   "idx": [
-   184,
-   185
+   182,
+   183
   ],
   "text": "Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.",
   "sec": "Payoff",
   "para": 47
  },
  {
-  "p": 82,
+  "p": 81,
   "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
   "idx": [
-   186,
-   187
+   184,
+   185
   ],
   "text": "For every dollar of sales in the first nine months of 2026, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
   "sec": "Payoff",
   "para": 48
  },
  {
-  "p": 83,
+  "p": 82,
   "say": "And some of the new shareholders' money went to founders, for shares they sold.",
   "idx": [
-   188
+   186
   ],
   "text": "And some of the new shareholders' money went to founders, for shares they sold.",
   "sec": "Payoff",
   "para": 48
  },
  {
-  "p": 84,
+  "p": 83,
   "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
   "idx": [
-   189,
-   190,
-   191
+   187,
+   188,
+   189
   ],
   "text": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
   "sec": "Payoff",
   "para": 49
  },
  {
-  "p": 85,
+  "p": 84,
   "say": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
   "idx": [
-   192
+   190
   ],
   "text": "Anthropic says what it has promised the biggest of them, not what it has paid them.",
   "sec": "Payoff",
   "para": 49
  },
  {
-  "p": 86,
+  "p": 85,
   "say": "SpaceX's computing deals could be worth up to about a hundred and twenty billion dollars, running into twenty twenty-nine. By the end of March twenty twenty-seven, their fixed periods will be over, and either side can then walk away on ninety days' notice.",
   "idx": [
-   193,
-   194
+   191,
+   192
   ],
   "text": "SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029. By the end of March 2027, their fixed periods will be over, and either side can then walk away on 90 days' notice.",
   "sec": "Close",
   "para": 50
  },
  {
-  "p": 87,
+  "p": 86,
   "say": "Anthropic's results for the whole of twenty twenty-six are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
   "idx": [
-   195
+   193
   ],
   "text": "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
   "sec": "Close",
   "para": 50
  },
  {
-  "p": 88,
+  "p": 87,
   "say": "This video is for education only, not investment advice. In that Senate room in twenty twenty-three, the string on Google's money led to the back door. If you'd been the senator, what would you have asked Amodei next?",
   "idx": [
-   196,
-   197,
-   198
+   194,
+   195,
+   196
   ],
   "text": "This video is for education only, not investment advice. In that Senate room in 2023, the string on Google's money led to the back door. If you'd been the senator, what would you have asked Amodei next?",
   "sec": "Close",
