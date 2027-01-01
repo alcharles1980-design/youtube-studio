@@ -1,0 +1,3 @@
+# Panels and placements the builder adds on top of visuals/SCENES.yaml, keyed '<scene>.<picture index>' or by picture name (views, ops, split,
+# layout, points, screens, payer_pictures). Add a row only after looking at a still.
+views: {}

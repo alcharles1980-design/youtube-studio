@@ -1,0 +1,257 @@
+chapter: "Chapter 1: The kitchen table"
+paragraphs: [7, 11]
+scenes:
+- p: 7
+  id: c1a
+  headline: A radio repairer at 13
+  src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'
+  pics:
+  - f: Sehat Sutardja
+    'on': Indonesia
+    t: Sehat Sutardja, born in Indonesia
+    k: name
+    at: BL
+    sh: w o a p w
+    set: Jakarta rooftops morning
+    s: red tiled rooftops of a 1970s Indonesian neighbourhood in hazy morning light seen from above, palm trees
+    rows: [c90]
+  - f: and by 13
+    'on': '13'
+    t: A certified radio repairer by 13
+    k: figure
+    at: TR
+    sh: c i g p w
+    set: radio on a repair bench
+    s: a boy’s hands soldering inside an opened vintage wooden radio on a workbench, glowing valves, warm lamp
+    rows: [c91]
+    people: true
+- p: 7
+  id: c1b
+  headline: 'February 1995: Marvell begins'
+  src: 'Facts: IEEE Spectrum, 29 Oct 2010; Marvell, 18 Sep 2024.'
+  pics:
+  - f: In February
+    'on': February 1995
+    t: February 1995
+    k: date
+    at: BL
+    sh: m i g p w
+    set: mugs and sketches on a table
+    s: a kitchen table at night seen at an angle with three coffee mugs, pencil circuit sketches on graph paper and a chequebook, warm lamp
+    rows: [c93, c94]
+  - f: with his wife
+    'on': Weili Dai
+    t: With Weili Dai and Pantas Sutardja
+    k: name
+    at: TR
+    sh: w i g p w
+    set: three people round a table
+    s: three young engineers seen from behind leaning over a kitchen table of papers in 1990s clothes, warm light
+    rows: [c93]
+    people: true
+- p: 8
+  id: c1c
+  headline: Chips, but no customers
+  src: 'Facts: IEEE Spectrum, 29 Oct 2010.'
+  pics:
+  - f: By Christmas
+    'on': Christmas
+    t: Working chips by Christmas 1995
+    k: date
+    at: BL
+    sh: c i g p w
+    set: chip beside a small tree
+    s: one small black microchip on a wooden table beside a tiny lit Christmas tree, warm bokeh
+    rows: [c97]
+  - f: So Dai
+    'on': directory
+    t: Dai phoned directory information
+    k: label
+    at: TR
+    sh: c i g p c
+    set: beige desk telephone
+    s: a 1990s beige wall telephone with its coiled cord and handset off the hook, cool kitchen light
+    rows: [c98]
+  - f: and got the
+    'on': disk drive maker
+    t: Every disk drive maker she could name
+    k: label
+    at: BL
+    sh: m i g p w
+    set: open hard disk drives
+    s: several opened 1990s hard disk drives with shiny platters and arms laid out on a bench
+    rows: [c98]
+  - f: Seagate became
+    'on': first customer
+    t: 'First customer: Seagate'
+    k: name
+    at: TR
+    sh: m o g p c
+    set: delivery box on loading dock
+    s: one small sealed cardboard box on a hand trolley at a factory loading dock in early morning
+    rows: [c99]
+- p: 9
+  id: c1d
+  headline: Trouble from two directions
+  src: 'Facts: US District Court, W.D. Pennsylvania, judgment of 7 May 2014; Marvell Form 8-K, 17 Feb 2016.'
+  pics:
+  - {f: Marvell grew, 'on': billions, t: Sales grew into the billions, k: key phrase, at: BL, sh: w o a p c, set: office park aerial, s: aerial view of a large modern technology office park with car parks in clear midday light}
+  - {f: but by early, 'on': two directions, t: 'Early 2016: trouble from two sides', k: date, at: TR, sh: w o g p c, set: storm clouds over two roads, s: 'a road forking in open country under two heavy dark storm fronts, dramatic light'}
+  - f: A jury
+    'on': jury
+    t: A jury had already found against it
+    k: label
+    at: BL
+    sh: m i g p w
+    set: empty courtroom bench
+    s: an empty wood panelled American courtroom, judge bench and jury box, late sun through tall windows
+    rows: [c111, c315]
+  - f: in a patent
+    'on': Carnegie Mellon
+    t: 'A patent case: Carnegie Mellon University'
+    k: name
+    at: TR
+    sh: m o g p w
+    set: university hall of stone
+    s: a grand stone university hall with columns and autumn trees, no lettering
+    rows: [c111]
+- p: 9
+  id: c1e
+  headline: $750 million to settle
+  src: 'Facts: Marvell Form 8-K, 17 Feb 2016; Form 10-K, 28 Mar 2017; our sum.'
+  pics:
+  - f: In February 2016
+    'on': 750 million
+    t: $750m to settle, February 2016
+    k: figure
+    at: TR
+    sh: c i g p c
+    set: cheque book and fountain pen
+    s: a blank cheque book and a black fountain pen on a dark leather desk pad, cool light
+    rows: [c112]
+    g: {design: number, id: c112, label: 'paid to settle, agreed February 2016', places: 0}
+  - f: That was more
+    'on': quarter
+    t: More than a quarter of a year’s sales
+    k: sum
+    at: LB
+    sh: w i g p c
+    set: half empty warehouse shelves
+    s: long warehouse shelves only half filled with plain boxes, grey light
+    rows: [c306, c112, c285, c269]
+    g:
+      title: THE BILL AGAINST YEARLY SALES (OUR SUM)
+      bars:
+      - {label: Settlement, value: 750000000, shown: $750m, claim: c112, 'on': That was, colour: orange}
+      - {label: 'Sales, year to Jan 2015', value: 3637206000, shown: $3.6bn, claim: c269, 'on': quarter, colour: cyan}
+      - {label: 'Sales, year to Jan 2016', value: 2649216000, shown: $2.65bn, claim: c285, 'on': shrinking, colour: yellow}
+- p: 10
+  id: c1f
+  headline: The sales inquiry ends
+  src: 'Facts: Marvell release, 1 Mar 2016.'
+  pics:
+  - f: Two weeks
+    'on': board committee
+    t: '1 March 2016: board committee reports'
+    k: date
+    at: BL
+    sh: w i g p w
+    set: closed file in a meeting room
+    s: a single closed grey file on a long polished meeting table in an empty meeting room, morning light
+    rows: [c113]
+  - f: The committee
+    'on': identified no fraudulent
+    t: '"Identified no fraudulent activity"'
+    k: quote
+    at: R
+    sh: m i g d c
+    set: magnifier over ledger pages
+    s: a brass magnifying glass resting on blank ruled accounting paper, cool light, the right half plain
+    rows: [c113]
+    q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
+  - f: But it did
+    'on': too early
+    t: 'But: some sales booked too early'
+    k: label
+    at: BL
+    sh: c i g p w
+    set: calendar page and rubber stamp
+    s: a wooden rubber date stamp and an ink pad on a desk beside a torn off calendar page with plain squares
+    rows: [c114]
+  - f: and "significant
+    'on': significant pressure
+    t: '"Significant pressure on sales and finance personnel to meet revenue targets"'
+    k: quote
+    at: R
+    sh: m i g p c
+    set: tired desk at night
+    s: a cluttered finance desk late at night, calculator, cold coffee, one lamp, dark window on the right
+    rows: [c114]
+    q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
+- p: 10
+  id: c1g
+  headline: The regulator’s charge
+  src: 'Facts: SEC press release 2019-175, 16 Sep 2019.'
+  pics:
+  - f: In 2019
+    'on': regulator
+    t: '2019: $5.5m settlement with the SEC'
+    k: figure
+    at: TR
+    sh: w o g p c
+    set: Washington agency building
+    s: a large modern government office building in Washington with flags, overcast sky
+    rows: [c118]
+    g: {design: number, id: c118, label: 'paid to settle the SEC charge, September 2019', places: 1}
+  - f: that it had
+    'on': misled
+    t: 'The charge: investors were misled'
+    k: label
+    at: BL
+    sh: m i g p w
+    set: investor reading at a window
+    s: an older investor seen from behind reading a printed report by a tall window
+    rows: [c119]
+    people: true
+  - f: It neither
+    'on': neither
+    t: Neither admitted nor denied
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: gavel on a block
+    s: a wooden gavel resting on its block on a dark bench, warm light, close
+    rows: [c118]
+- p: 11
+  id: c1h
+  headline: Both founders are out
+  src: 'Facts: Marvell Form 8-K, 5 Apr 2016.'
+  pics:
+  - f: Back on
+    'on': board ended
+    t: '1 April 2016: the board ends their jobs'
+    k: date
+    at: BL
+    sh: w i g p c
+    set: two empty head chairs
+    s: two empty leather chairs at the head of a long table in evening light, turned away
+    rows: [c115]
+  - f: Sehat Sutardja and
+    'on': Weili Dai
+    t: Sehat Sutardja and Weili Dai
+    k: name
+    at: TR
+    sh: m i g p w
+    set: box of desk belongings
+    s: a cardboard box with a desk lamp, framed picture turned away and a plant on an office desk, late sun
+    rows: [c115]
+  - f: The filing
+    'on': no cause
+    t: The filing gave no cause
+    k: key phrase
+    at: BL
+    sh: c i g d c
+    set: blank filed form
+    s: a plain blank official form in a grey folder on a desk, shallow focus, cool light
+    rows: [c115]
+  - {f: So who, 'on': who would, t: 'Who would take the job now?', k: key phrase, at: TR, sh: m i g p w, set: open door into empty office, s: 'an open door into an empty corner office, warm evening light falling across the floor'}

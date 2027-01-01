@@ -1,0 +1,402 @@
+{
+ "mv_p00_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "thick banknote bundles"
+ },
+ "mv_p00_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "chip company campus at dawn"
+ },
+ "mv_p00_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "finished chip trays in a warehouse"
+ },
+ "mv_p01_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "thick bound report on a desk"
+ },
+ "mv_p01_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "bundled network cables"
+ },
+ "mv_p02_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two runners on a track"
+ },
+ "mv_p02_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "single press sheet on a lectern"
+ },
+ "mv_p02_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "television studio behind cameras"
+ },
+ "mv_p02_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "studio camera lens"
+ },
+ "mv_p02_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "stack of filing folders"
+ },
+ "mv_p02_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "man walking to an office at dusk"
+ },
+ "mv_p03_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "conference hall stage spotlight"
+ },
+ "mv_p03_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "Alpine valley at morning"
+ },
+ "mv_p03_03": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "brass balance scale level"
+ },
+ "mv_p04_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "engineer at a chip layout screen"
+ },
+ "mv_p04_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "wafer factory clean room"
+ },
+ "mv_p04_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "coins in two piles"
+ },
+ "mv_p04_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "desert data centre from above"
+ },
+ "mv_p05_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "single processor in a socket"
+ },
+ "mv_p05_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "fibre trench along a road"
+ },
+ "mv_p05_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "aisle of glowing fibre cables"
+ },
+ "mv_p05_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "optical plug into a port"
+ },
+ "mv_p06_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "chess board mid game"
+ },
+ "mv_p06_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "keys passed between hands"
+ },
+ "mv_p06_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "family kitchen at night lit"
+ },
+ "mv_p07_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "Jakarta rooftops morning"
+ },
+ "mv_p07_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "radio on a repair bench"
+ },
+ "mv_p07_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "mugs and sketches on a table"
+ },
+ "mv_p07_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "three people round a table"
+ },
+ "mv_p08_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "chip beside a small tree"
+ },
+ "mv_p08_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "beige desk telephone"
+ },
+ "mv_p08_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "open hard disk drives"
+ },
+ "mv_p08_04": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "delivery box on loading dock"
+ },
+ "mv_p09_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "office park aerial"
+ },
+ "mv_p09_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "storm clouds over two roads"
+ },
+ "mv_p09_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "empty courtroom bench"
+ },
+ "mv_p09_04": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "university hall of stone"
+ },
+ "mv_p09_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "cheque book and fountain pen"
+ },
+ "mv_p09_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "half empty warehouse shelves"
+ },
+ "mv_p10_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "closed file in a meeting room"
+ },
+ "mv_p10_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "magnifier over ledger pages"
+ },
+ "mv_p10_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "calendar page and rubber stamp"
+ },
+ "mv_p10_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "tired desk at night"
+ },
+ "mv_p10_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "Washington agency building"
+ },
+ "mv_p10_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "investor reading at a window"
+ },
+ "mv_p10_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "gavel on a block"
+ },
+ "mv_p11_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two empty head chairs"
+ },
+ "mv_p11_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "box of desk belongings"
+ },
+ "mv_p11_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "blank filed form"
+ },
+ "mv_p11_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "open door into empty office"
+ }
+}

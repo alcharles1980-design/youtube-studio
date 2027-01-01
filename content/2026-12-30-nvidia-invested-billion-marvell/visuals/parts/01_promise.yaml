@@ -1,0 +1,96 @@
+chapter: "Promise"
+paragraphs: [4, 6]
+scenes:
+- p: 4
+  id: pr1
+  headline: Marvell designs, others make
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  pics:
+  - f: Marvell designs
+    'on': designs chips
+    t: Marvell designs chips, others make them
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: engineer at a chip layout screen
+    s: an engineer seen from behind before a wide monitor showing an abstract colourful chip layout in a dim room
+    rows: [c182]
+    people: true
+  - f: In the three
+    'on': 3.16 billion
+    t: $3.16bn of sales, Aug to Oct 2026
+    k: figure
+    at: TR
+    sh: w i g p c
+    set: wafer factory clean room
+    s: a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off
+    rows: [c170]
+    g: {design: number, id: c170, label: 'of sales, three months to 31 October 2026', places: 2}
+- p: 4
+  id: pr2
+  headline: Mostly from data centres
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  pics:
+  - f: Out of
+    'on': '84'
+    t: '$84 of every $100: data centres'
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: coins in two piles
+    s: one large heap and one small heap of gold coins on a dark wooden table seen from above
+    rows: [c175]
+    g:
+      rings:
+      - {share: 0.84, shown: 84%, label: of sales came from data centres, claim: c175, 'on': '84', colour: yellow}
+      title: EVERY $100 OF SALES, AUG TO OCT 2026
+  - f: the huge halls
+    'on': halls of computers
+    t: 'Data centres: huge halls of computers'
+    k: key phrase
+    at: TR
+    sh: w o a p w
+    set: desert data centre from above
+    s: drone view of several huge white data centre buildings with rows of rooftop cooling fans in a golden desert at sunset
+    rows: [c280]
+- p: 5
+  id: pr3
+  headline: Not mainly the AI chips
+  pics:
+  - {f: You might, 'on': AI chips, t: You might guess AI chips, k: key phrase, at: BL, sh: c i g p c, set: single processor in a socket, s: 'extreme close view of one large square processor with a blank silver lid seated in a socket, cool blue light'}
+  - f: but Murphy
+    'on': Murphy
+    t: Data centre business, by Murphy
+    k: name
+    at: TR
+    sh: m o g p w
+    set: fibre trench along a road
+    s: a freshly dug trench along a country road with bundles of orange cable conduit, workers in high visibility vests far away
+    rows: [c180]
+    people: true
+  - f: '"the vast'
+    'on': connectivity
+    t: '"The vast majority of our revenue actually comes from connectivity"'
+    k: quote
+    at: R
+    sh: w i g p c
+    set: aisle of glowing fibre cables
+    s: a dark data hall aisle where thousands of fine glowing fibre cables arc between racks, the right half soft and dark
+    rows: [c180]
+    q: {who: Matt Murphy, when: 2 June 2026, where: Taipei; speaking of the data centre business}
+  - f: He meant
+    'on': carry data
+    t: 'Connectivity: parts that carry data'
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: optical plug into a port
+    s: a hand holding a small metal optical transceiver plug next to an open port on network hardware, shallow focus
+    rows: [c272]
+- p: 6
+  id: pr4
+  headline: What he bet, what he gave up
+  pics:
+  - {f: To see, 'on': bet on, t: 'What did Murphy bet on?', k: key phrase, at: TR, sh: m i g p w, set: chess board mid game, s: 'a wooden chess board mid game, one tall piece pushed far forward, warm low light'}
+  - {f: and what he, 'on': handed over, t: 'And what did he hand over?', k: key phrase, at: BL, sh: c i g p w, set: keys passed between hands, s: 'two hands passing a ring of plain brass keys across a dark wooden counter, close', people: true}
+  - {f: The company he, 'on': kitchen table, t: It began at a kitchen table, k: key phrase, at: TR, sh: w i g p w, set: family kitchen at night lit, s: 'a 1990s suburban kitchen at night, one warm lamp over an empty wooden table, dark window'}

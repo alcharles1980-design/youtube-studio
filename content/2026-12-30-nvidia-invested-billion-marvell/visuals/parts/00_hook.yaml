@@ -1,0 +1,136 @@
+chapter: "Hook"
+paragraphs: [0, 3]
+scenes:
+- p: 0
+  id: h00
+  headline: Nvidia paid Marvell $2 billion
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
+  pics:
+  - f: Nvidia paid
+    'on': 2 billion
+    t: $2 billion, in cash
+    k: figure
+    at: TR
+    sh: m i g p w
+    set: thick banknote bundles
+    s: thick bundles of plain banknotes with blank paper bands stacked high on a brushed steel table, warm side light, close
+    rows: [c02]
+  - f: for a stake
+    'on': Marvell
+    t: A stake in Marvell, 31 March 2026
+    k: date
+    at: BL
+    sh: w o g p c
+    set: chip company campus at dawn
+    s: a low glass and white concrete chip company building at dawn with empty lawn and cool blue sky, plain walls
+    rows: [c01]
+- p: 0
+  id: h01
+  headline: A quarter of a year of sales
+  src: 'Facts: Marvell Form 10-K, 11 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our sum.'
+  pics:
+  - f: That's about
+    'on': a quarter
+    t: 'About a quarter: our sum'
+    k: sum
+    at: LB
+    sh: w i g p w
+    set: finished chip trays in a warehouse
+    s: rows of plastic trays holding square chips on warehouse shelves, warm light
+    rows: [c02, c140, c290]
+    g:
+      title: ONE CASH PAYMENT, ONE YEAR OF SALES
+      bars:
+      - {label: 'Nvidia paid, 31 Mar 2026', value: 2000000000, shown: $2bn, claim: c02, 'on': That's about, colour: yellow}
+      - {label: 'Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': 8.2 billion, colour: cyan}
+- p: 1
+  id: h02
+  headline: On Nvidia's own competitor list
+  src: 'Facts: Nvidia Form 10-K, 25 Feb 2026.'
+  pics:
+  - f: About five
+    'on': annual report
+    t: Nvidia annual report, 25 February 2026
+    k: date
+    at: BL
+    sh: c i g d c
+    set: thick bound report on a desk
+    s: a thick bound company report lying closed on a dark desk beside reading glasses, cool window light
+    rows: [c23]
+    g:
+      title: NVIDIA'S ANNUAL REPORT
+      note: '25 February 2026: networking competitors'
+      lines:
+      - {text: 'Our current competitors include:', 'on': five weeks}
+      - {text: 'Marvell Technology, Inc', 'on': Marvell}
+  - f: in networking
+    'on': networking
+    t: 'Networking: gear that links computers'
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: bundled network cables
+    s: tight view of hundreds of bright coloured network cables plugged into dark switches, small green lights
+    rows: [c272]
+- p: 2
+  id: h03
+  headline: Why pay a competitor?
+  src: 'Facts: joint release, 31 Mar 2026.'
+  pics:
+  - {f: So why, 'on': money, t: 'Why pay a competitor?', k: key phrase, at: LB, sh: w o g p w, set: two runners on a track, s: 'two runners in plain kit side by side on a red athletics track seen from behind, low evening sun', people: true}
+  - f: The announcement
+    'on': no reason
+    t: The announcement gives no reason
+    k: label
+    at: TR
+    sh: m i g d w
+    set: single press sheet on a lectern
+    s: a single plain white sheet on a wooden lectern in an empty press room, soft light
+    rows: [c11]
+    g:
+      title: THE ANNOUNCEMENT, 31 MARCH 2026
+      note: Its one line on the money
+      lines:
+      - {text: NVIDIA has invested $2 billion in Marvell., 'on': The announcement}
+- p: 2
+  id: h04
+  headline: Huang was asked that morning
+  src: 'Facts: CNBC, 31 Mar 2026.'
+  pics:
+  - {f: But Jensen, 'on': Jensen Huang, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: w i g p w, set: television studio behind cameras, s: 'a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue lights'}
+  - f: was asked
+    'on': television
+    t: Asked on CNBC, 31 March 2026
+    k: date
+    at: TR
+    sh: c i g p c
+    set: studio camera lens
+    s: very close view of a television camera lens with a red lamp lit, blurred studio lights behind
+    rows: [c273]
+  - {f: We'll set, 'on': the filings, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
+  - {f: and the story, 'on': the man, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement', people: true}
+- p: 3
+  id: h05
+  headline: His name is Matt Murphy
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
+  pics:
+  - f: His name
+    'on': Matt Murphy
+    t: Matt Murphy, chief executive, Marvell
+    k: name
+    at: BL
+    sh: w i g p c
+    set: conference hall stage spotlight
+    s: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats
+    rows: [c286]
+  - f: in many ways
+    'on': Switzerland
+    t: '"We are the Switzerland of the industry, and we work with everybody."'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: Alpine valley at morning
+    s: a green Alpine valley with snowy peaks under a clear morning sky, the right half open sky
+    rows: [c286]
+    q: {who: Matt Murphy, when: 2 June 2026, where: 'Taipei, on stage'}
+  - {f: But how neutral, 'on': neutral, t: 'How neutral can Marvell be now?', k: key phrase, at: TR, sh: c o g p c, set: brass balance scale level, s: 'a brass balance scale perfectly level on a stone sill against a deep blue evening sky, close'}
