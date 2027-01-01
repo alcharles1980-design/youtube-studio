@@ -2765,7 +2765,7 @@ scenes:
     seconds: 4.44
     text:
       type: key phrase
-      words: Cloud giants would build their own
+      words: Cloud giants would build their own, he says
       arrives_on: their own
       place: top right
       at_about_s: 411.22
@@ -2779,7 +2779,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
+  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
 - paragraph: 22
   scene: c4ab
   headline: Custom, and a company to build it
@@ -2822,7 +2822,6 @@ scenes:
     layout: photo
     rows:
     - c305
-    - c301
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -2830,10 +2829,10 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
+  source_line: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Forms 10-K, 23 Mar 2020 and 11 Mar 2026.'
 - paragraph: 23
   scene: c4b
-  headline: Amazon signs for five years
+  headline: A five-year deal with Amazon
   spoken: In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that includes custom AI products.
   t0: 422.04
   dur: 6.3
@@ -2852,12 +2851,11 @@ scenes:
     layout: chart
     rows:
     - c83
-    - c81
     credit: ILLUSTRATION
     graphic:
       points:
       - when: December 2024
-        what: Five-year agreement with AWS, custom AI products
+        what: 'Announced: five-year agreement with AWS, custom AI products'
         claim: c83
         state: 'on'
         'on': 5-year agreement
@@ -2917,7 +2915,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: Tom''s Hardware, April 2026.'
+  source_line: 'Facts: Tom''s Hardware, 2 Apr 2026.'
 - paragraph: 23
   scene: c4cb
   headline: Less reliance on Nvidia
@@ -2931,7 +2929,7 @@ scenes:
     seconds: 4.81
     text:
       type: quote
-      words: '"To reduce their dependence on Nvidia GPUs"'
+      words: '"to reduce their dependence on Nvidia GPUs"'
       arrives_on: dependence
       place: right third
       at_about_s: 439.69
@@ -2939,7 +2937,7 @@ scenes:
       when: April 2026
       where: news site, its view
       design: side
-      small: 'GPUs: Nvidia’s main AI chips'
+      small: 'GPUs: the AI chips Nvidia sells'
     layout: photo
     rows:
     - c27
@@ -2951,7 +2949,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Tom''s Hardware, April 2026.'
+  source_line: 'Facts: Tom''s Hardware, 2 Apr 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 23
   scene: c4d
   headline: So Nvidia helps its buyers?
@@ -2965,7 +2963,7 @@ scenes:
     seconds: 5.19
     text:
       type: figure
-      words: 'On that reading: $2bn to a rival’s helper'
+      words: 'On that reading: $2bn to its buyers'' helper'
       arrives_on: 2 billion
       place: top right
       at_about_s: 446.0
@@ -2973,6 +2971,7 @@ scenes:
     layout: photo
     rows:
     - c02
+    - c27
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -2986,7 +2985,7 @@ scenes:
     seconds: 2.96
     text:
       type: key phrase
-      words: It helps Nvidia’s buyers buy less
+      words: On that view, it helps buyers buy less
       arrives_on: buy less
       place: bottom left
       at_about_s: 450.09
@@ -3000,7 +2999,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, April 2026.'
+  source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
 - paragraph: 24
   scene: c4e
   headline: What Nvidia got for $2 billion
@@ -3104,7 +3103,7 @@ scenes:
     seconds: 4.44
     text:
       type: label
-      words: 'Not a loan: no money back'
+      words: 'Not a loan: no right to the money back'
       arrives_on: money back
       place: bottom left
       at_about_s: 466.07
@@ -3293,7 +3292,7 @@ scenes:
     seconds: 2.96
     text:
       type: label
-      words: They will also send data by light
+      words: They will also work on data by light
       arrives_on: light
       place: top right
       at_about_s: 494.61
@@ -3307,10 +3306,10 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
+  source_line: 'Facts: joint release, 31 Mar 2026.'
 - paragraph: 25
   scene: c4hb
-  headline: What the board said, and did not
+  headline: What the papers say, and do not
   spoken: Murphy worked on the partnership personally, Marvell's board later said. But the announcement gives no reason for the cash.
   t0: 494.97
   dur: 7.03
@@ -3321,7 +3320,7 @@ scenes:
     seconds: 3.7
     text:
       type: label
-      words: '"Personally working" on it, his board says'
+      words: '"personally working" on it, his board says'
       arrives_on: personally
       place: lower band, full width
       at_about_s: 496.74
@@ -3348,7 +3347,7 @@ scenes:
     seconds: 3.33
     text:
       type: key phrase
-      words: Still no reason given for the cash
+      words: The release gives no reason for the cash
       arrives_on: no reason
       place: bottom left
       at_about_s: 500.5
@@ -3425,7 +3424,7 @@ scenes:
     seconds: 4.44
     text:
       type: quote
-      words: '"Is an expansion of our ecosystem"'
+      words: '"is an expansion of our ecosystem"'
       arrives_on: expansion
       place: right third
       at_about_s: 513.17
@@ -3469,7 +3468,7 @@ scenes:
     seconds: 5.19
     text:
       type: key phrase
-      words: 'With Marvell: made to customers’ needs'
+      words: 'With Marvell: chips made to buyers'' needs'
       arrives_on: needs
       place: top right
       at_about_s: 522.72
@@ -3483,7 +3482,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: CNBC, 31 Mar 2026.'
+  source_line: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026.'
 - paragraph: 26
   scene: c4j
   headline: A stake in that future
@@ -3551,7 +3550,7 @@ scenes:
     seconds: 6.3
     text:
       type: quote
-      words: '"An infusion of capital"'
+      words: '"an infusion of capital"'
       arrives_on: infusion
       place: right third
       at_about_s: 535.54
@@ -3581,6 +3580,7 @@ scenes:
       at_about_s: 540.0
     layout: photo
     rows:
+    - c02
     - c273
     credit: ILLUSTRATION
     shot:
@@ -3639,7 +3639,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.'
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 27
   scene: c4kb
   headline: “Just buy something from us”
@@ -3701,7 +3701,7 @@ scenes:
     seconds: 4.44
     text:
       type: key phrase
-      words: Not about the $2bn, but it fits
+      words: 'Our reading: not about the $2bn, but it fits'
       arrives_on: CNBC answer
       place: bottom left
       at_about_s: 559.77
@@ -3709,6 +3709,7 @@ scenes:
     layout: photo
     rows:
     - c16
+    - c274
     - c02
     credit: ILLUSTRATION
     shot:
@@ -3717,7 +3718,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.'
+  source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our reading.'
 - paragraph: 28
   scene: c5a
   headline: Google gets a right to buy

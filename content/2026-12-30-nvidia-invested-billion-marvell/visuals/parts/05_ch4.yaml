@@ -4,7 +4,7 @@ scenes:
 - p: 22
   id: c4a
   headline: The bet on custom chips
-  src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
   - f: One part
     'on': Nvidia's own
@@ -26,7 +26,7 @@ scenes:
     rows: [c247]
   - f: and that the biggest
     'on': their own
-    t: Cloud giants would build their own
+    t: Cloud giants would build their own, he says
     k: key phrase
     at: TR
     sh: w o a p w
@@ -36,7 +36,7 @@ scenes:
 - p: 22
   id: c4ab
   headline: Custom, and a company to build it
-  src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Form 10-K, 11 Mar 2026.'
+  src: 'Facts: A Bit Personal podcast, 20 Feb 2026; Marvell Forms 10-K, 23 Mar 2020 and 11 Mar 2026.'
   pics:
   - f: So Marvell bet
     'on': custom
@@ -56,10 +56,10 @@ scenes:
     sh: c i g p c
     set: design lab bench with wafer
     s: a silicon wafer on a lab bench under a magnifying lamp with colourful reflections
-    rows: [c305, c301]
+    rows: [c305]
 - p: 23
   id: c4b
-  headline: Amazon signs for five years
+  headline: A five-year deal with Amazon
   src: 'Facts: Marvell Form 8-K, 2 Dec 2024.'
   pics:
   - f: In December 2024
@@ -70,16 +70,16 @@ scenes:
     sh: w i g p c
     set: bright server rack row
     s: a clean bright server hall row with orange cable bundles and a single technician far away
-    rows: [c83, c81]
+    rows: [c83]
     people: true
     g:
       points:
-      - {when: December 2024, what: 'Five-year agreement with AWS, custom AI products', claim: c83, state: 'on', 'on': 5-year agreement}
+      - {when: December 2024, what: 'Announced: five-year agreement with AWS, custom AI products', claim: c83, state: 'on', 'on': 5-year agreement}
       title: AMAZON
 - p: 23
   id: c4c
   headline: One outside view
-  src: 'Facts: Tom''s Hardware, April 2026.'
+  src: 'Facts: Tom''s Hardware, 2 Apr 2026.'
   pics:
   - f: And just after
     'on': Hardware
@@ -103,11 +103,11 @@ scenes:
 - p: 23
   id: c4cb
   headline: Less reliance on Nvidia
-  src: 'Facts: Tom''s Hardware, April 2026.'
+  src: 'Facts: Tom''s Hardware, 2 Apr 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: It's "to reduce
     'on': dependence
-    t: '"To reduce their dependence on Nvidia GPUs"'
+    t: '"to reduce their dependence on Nvidia GPUs"'
     k: quote
     at: R
     sh: c i g p c
@@ -115,24 +115,24 @@ scenes:
     s: a large graphics processor card with a green lit fan on a dark bench, the right half dark
     rows: [c27, c282]
     q: {who: Tom's Hardware, when: April 2026, where: 'news site, its view'}
-    small: 'GPUs: Nvidia’s main AI chips'
+    small: 'GPUs: the AI chips Nvidia sells'
 - p: 23
   id: c4d
   headline: So Nvidia helps its buyers?
-  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, April 2026.'
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
   pics:
   - f: So on that reading
     'on': 2 billion
-    t: 'On that reading: $2bn to a rival’s helper'
+    t: 'On that reading: $2bn to its buyers'' helper'
     k: figure
     at: TR
     sh: w i g p w
     set: seesaw with weights
     s: a wooden playground seesaw at sunset with a small box on one end and a heavy box on the other
-    rows: [c02]
+    rows: [c02, c27]
   - f: that helps
     'on': buy less
-    t: It helps Nvidia’s buyers buy less
+    t: On that view, it helps buyers buy less
     k: key phrase
     at: BL
     sh: m i g p c
@@ -186,7 +186,7 @@ scenes:
   pics:
   - f: It isn't a loan
     'on': money back
-    t: 'Not a loan: no money back'
+    t: 'Not a loan: no right to the money back'
     k: label
     at: BL
     sh: m i g p c
@@ -253,7 +253,7 @@ scenes:
 - p: 25
   id: c4h
   headline: A customer’s own chip, Nvidia parts
-  src: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
+  src: 'Facts: joint release, 31 Mar 2026.'
   pics:
   - f: So a customer
     'on': own AI chip
@@ -275,7 +275,7 @@ scenes:
     rows: [c304]
   - f: They'll also work
     'on': light
-    t: They will also send data by light
+    t: They will also work on data by light
     k: label
     at: TR
     sh: c i g p w
@@ -284,12 +284,12 @@ scenes:
     rows: [c13]
 - p: 25
   id: c4hb
-  headline: What the board said, and did not
+  headline: What the papers say, and do not
   src: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
   pics:
   - f: Murphy worked
     'on': personally
-    t: '"Personally working" on it, his board says'
+    t: '"personally working" on it, his board says'
     k: label
     at: LB
     sh: c i g d c
@@ -303,7 +303,7 @@ scenes:
       - {text: personally working with his counterpart at Nvidia, 'on': personally}
   - f: But the announcement
     'on': no reason
-    t: Still no reason given for the cash
+    t: The release gives no reason for the cash
     k: key phrase
     at: BL
     sh: m i g d c
@@ -337,11 +337,11 @@ scenes:
 - p: 26
   id: c4ib
   headline: An ecosystem, Huang said
-  src: 'Facts: CNBC, 31 Mar 2026.'
+  src: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026.'
   pics:
   - f: Huang answered
     'on': expansion
-    t: '"Is an expansion of our ecosystem"'
+    t: '"is an expansion of our ecosystem"'
     k: quote
     at: R
     sh: w o a p w
@@ -361,7 +361,7 @@ scenes:
     people: true
   - f: With Marvell
     'on': needs
-    t: 'With Marvell: made to customers’ needs'
+    t: 'With Marvell: chips made to buyers'' needs'
     k: key phrase
     at: TR
     sh: c i g p w
@@ -399,7 +399,7 @@ scenes:
   pics:
   - f: Murphy, on the
     'on': infusion
-    t: '"An infusion of capital"'
+    t: '"an infusion of capital"'
     k: quote
     at: R
     sh: c i g p w
@@ -415,11 +415,11 @@ scenes:
     sh: m i g p c
     set: two chairs facing mirrors
     s: two empty chairs opposite a large mirror in a studio dressing room, cool light
-    rows: [c273]
+    rows: [c02, c273]
 - p: 27
   id: c4k
   headline: Huang walks on in Taipei
-  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Two months later
     'on': Taipei
@@ -442,7 +442,7 @@ scenes:
 - p: 27
   id: c4kb
   headline: “Just buy something from us”
-  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026.'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our reading.'
   pics:
   - f: You don't have
     'on': everything
@@ -467,10 +467,10 @@ scenes:
     people: true
   - f: He wasn't
     'on': CNBC answer
-    t: Not about the $2bn, but it fits
+    t: 'Our reading: not about the $2bn, but it fits'
     k: key phrase
     at: BL
     sh: m i g p c
     set: two puzzle pieces matching
     s: two large plain puzzle pieces about to click together on a dark table
-    rows: [c16, c02]
+    rows: [c16, c274, c02]
