@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i662 NEW -> but its c-numbers are missing from that chapter of script.md. -> no check yet
 - i663 NEW -> have contract_check.py fail a Sources line marked "narration" that states a checkable fact, and... -> no check yet
 - i664 NEW -> have the script check list every "our sum" stamp whose spoken line never says... -> no check yet
-- ... and 26 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 27 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

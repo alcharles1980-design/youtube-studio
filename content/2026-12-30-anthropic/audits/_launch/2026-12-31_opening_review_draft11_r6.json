@@ -2381,7 +2381,7 @@
     ]
   },
   "launched": "2026-12-31 23:17 ET",
-  "state": "launched",
+  "state": "saved",
   "albert_word": null,
   "frames": [
     "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_00.jpg",
@@ -2396,5 +2396,10 @@
     "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_09.jpg",
     "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_10.jpg",
     "/tmp/review/2026-12-30-anthropic_2026-12-31_opening_11/frames/cut_every_0.5s_11.jpg"
-  ]
+  ],
+  "saved": "2026-12-31 23:24 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "a4b097402d813cb17ec6f5448468b26d679602a6fecc83f72310ef29d62757de"
 }
