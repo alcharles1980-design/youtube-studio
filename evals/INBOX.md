@@ -556,3 +556,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i716 | 2026-12-31 | retro e9f306dca60e (gotcha) | showrunner | a quotation on main with no saved record breaks every branch's GitHub run | NEW |  | open | 2027-01-07 |
 | i724 | 2026-12-31 | retro 434eb31aebff (gotcha) | showrunner | a passed docs change waited nine hours behind the merge slot: ship small passed changes first | NEW |  | open | 2027-01-07 |
 | i732 | 2026-12-31 | retro a0315d4c0711 (gotcha) | showrunner | carry a small owner decision as its own change, never inside a risky one | NEW |  | open | 2027-01-07 |
+| i772 | 2026-12-31 | retro 9a095ff3ee91 (gotcha) | coach | Two readers of the same yes (voice check, review launcher) disagreed: a rule about Albert's word is read through one function, and its test records through the real approve.py | NEW |  | open | 2027-01-07 |

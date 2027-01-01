@@ -5,8 +5,8 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i077 V4 -> NEW. Give each "tool not proven" voice flaw a golden case in `evals/golden/` with... -> no check yet
 - i688 NEW -> A fault found late was usually there early: sweep for its kind over the... -> no check yet
 - i689 NEW -> Stopping processes by name reaches other agents: stop only your own, by number -> no check yet
+- i772 NEW -> Two readers of the same yes disagreed: a rule about Albert's word is read... -> no check yet
 - i031 NEW -> check: test:tests/test_brief_rules.py
 - i038 PL69 -> check: test:tests/test_lessons_inbox.py
 - i046 NEW -> check: test:tests/test_shellcheck.py
-- i055 NEW -> check: test:tests/test_card_ownership.py
-- ... and 7 more caught by a check: `evals/INBOX.md`
+- ... and 8 more caught by a check: `evals/INBOX.md`
