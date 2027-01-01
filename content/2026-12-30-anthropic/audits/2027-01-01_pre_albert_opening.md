@@ -1,8 +1,8 @@
-# pre_albert opening: PASS (2027-01-01 10:34 ET)
+# pre_albert opening: PASS (2027-01-01 18:43 ET)
 
-- video: /home/claude/wt/anthropic/WORK/anthropic-hook/opening-test.mp4
-- sha256: 409315bf81087238a7bda97c2e27c229ebde799bf9f65d8a8a5fa0f02311b802
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-anthropic/previews/opening-v12-hook.mp4
+- video: /home/claude/wt/anthropic/WORK/anthropic-hook/opening-test-phone.mp4
+- sha256: 3031bf6bbd707843dab8a7f3a73294e2457dd67e273c5ebc446ce040ac752397
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-anthropic/previews/opening-v13-phone.mp4
 - contact sheet: /home/claude/wt/anthropic/WORK/anthropic-hook/opening-test-contact.jpg
 - input .gitignore: f9de85676b2a3ff4bf89176a932c8c5528afe48f151b67617927374150762d9a
 - input README.md: 441d4d82eefb07c372232539a4090155ff4dca837da30d58c1e2ece211a5fb22
@@ -10,11 +10,11 @@
 - input audits/2026-12-30_scorecard_draft6.md: 978cc350bfa0484adeec3ef0e909443d1107527ea132f9f5a4f3fa5c173cfcef
 - input audits/2026-12-30_value_review_draft9.md: f71a47ade2b4d073bac40ad157bce75e6737fb99587057a0a6795018cfcf8db1
 - input brief.md: 099de30d6e13137e3b9fe9d71c35d0190d0a2564b2a3a41c0bae08bcf64e364c
-- input claims.yaml: 2cc8de10591bedc5cf17d9e5e250073574d3e5705670e97674d1a6178bfae79c
+- input claims.yaml: d003fbfe6b8b817adff4f480d76e5f9265e6a0a864d308df6f8de216fc07b515
 - input drafts/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input drafts/apply_says.py: 5e496a6fdd1b542dbee7f1d271dcda65ab181bfe42846bea3ac998a53b4292f4
-- input drafts/build_sources.py: 9f5498d4a86319ddb2b71ecfae9a7285329a3643265eb385ff422c63afdbcf0c
-- input drafts/changes_log.md: 897df318abe5073bfc8d829033f332262c48ddb6545d2b6d712492f67580a66f
+- input drafts/build_sources.py: d17e2ffa6c01b729bfbaee227e44df3f068768df9742081bb79f1dee2f35e879
+- input drafts/changes_log.md: 94e6b3fa69305bb6a22e9487183e12c4e226a886d25b9c79304fe74aa6523de1
 - input drafts/says_proposed_draft1.yaml: edc636ca785c6378820522210312e2ed67112c1d72394f40a41606768a10ae79
 - input drafts/says_proposed_draft10.yaml: f72ccf48fc0ea2981599fc6e46a5798cb3234c01909622319a60a66339d7be09
 - input drafts/says_proposed_draft11.yaml: 22ae7e9b716e002ccbd09dfc90edac4507491ef8dcd0a07cc051f57286140a6e
@@ -23,6 +23,8 @@
 - input drafts/says_proposed_draft14.yaml: 6de859fd8c5dda34a603e102b46581fe197c37b6c82718aaf6a9fc81390b4701
 - input drafts/says_proposed_draft15.yaml: aca350fdd55966d3506f8c2446e8f510d44781bdcaf9d6bfb080dcf8a0720c17
 - input drafts/says_proposed_draft15_row.yaml: 7c66e1643b131f5fea39d0113360da16c8f651c1d9c8761688fad0edd58bf13b
+- input drafts/says_proposed_draft16.yaml: ef70160845b02d7f2e70075cf0722dddb5f156a3cc7733f929bcb2c0a0606f27
+- input drafts/says_proposed_draft16b.yaml: 05d19dfd8d0368510276bce068a1a8d7d9e7a35c4e555b7dd46910befc8fac4b
 - input drafts/says_proposed_draft3.yaml: 532e02c19af7683857282071faa390db124c313ffda2da050c8f59b3a2d456ed
 - input drafts/says_proposed_draft4.yaml: 62d46918d46d5dbbcbd328a465f85e573ec97aa25d01ae7f2a13a904fc7fddf6
 - input drafts/says_proposed_draft4b.yaml: 4194a957572ab65aa98c2ef4ff0e63143a0f855e7791d0dfe2ec6c359d248b73
@@ -38,6 +40,7 @@
 - input drafts/script_draft13.md: 0100eb08298446b6b6d327e428c6ef66fa86f5fc343abdc6a123b79ed97cad91
 - input drafts/script_draft14.md: 6ba9e60146b32c4b8d321233db1a23d848de62637e5719095185ab7ef203dd7b
 - input drafts/script_draft15.md: bd53116035d5b36a273d66084b57fc43d183fc77c6ccb9cfbe61ab8aaffe3bdb
+- input drafts/script_draft16.md: dd254c06aaff9eed22379b4a51b9fff45110f0017e8db386ecc5c85a7fd93833
 - input drafts/script_draft2.md: 66b85a8419459ed61b2b7d3cea03af755ef10dc93bee85e2a2d001511e4538fe
 - input drafts/script_draft3.md: 56df6f60c7d4f16507294b77f0281a33323f6a1faad8e539074db2ae68b9639b
 - input drafts/script_draft4.md: e606a4e2e14be6811356ed51d13d621203c9ec62b8c4fef0d21aadb44e3dbbb8
@@ -49,9 +52,9 @@
 - input metadata.json: 803dbabf48098cd194951bb2ae91512f3591e26378a323fa00332ef24670db59
 - input outline.md: 235213e7cd388609e57b0deecd6e25bc627cb2ded100980257a120b905be059a
 - input packaging.md: 7bea3b01ea196ea3ced16ab540526583646044edd0d848f6a667b8808c4857b6
-- input pictures: c033d1f3102f755fcc8da2f91ed0766c8c2523a1ba90d04a74ba8b5c4cb064cc
+- input pictures: 88d7a8914c1ef715cf705c31b91be0dea8e3bb7b685a0d254858be3d063063da
 - input research/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-- input research/evidence.sha256: 6e4e30f61a8457fcbd916e2bf7af4227bc1946028d1c8a264d393e0cfe8e04bc
+- input research/evidence.sha256: 6a94b40490944d7ae3a90b497112c9285ba83ffe75d63ca83d6a0aa939e31862
 - input research/gate1_own_sums.py: 9a7db8ade2b8ce653f0329d9d9e470f20dc30fd093a7e412fa93eeb2b9e8ce55
 - input research/own_sums.csv: dcf6aa39e6624733a42659a5f64041b06524f7ed14e1b8f522b1f351a6354b25
 - input research/own_sums.py: fdcac01cec268558c8ab72f7815e79c1bf183e24754d6eb879d12e538dfb1e47
@@ -80,7 +83,7 @@
 - input research/sources/cfr-2025-03-10-amodei-excerpt.txt: 56b1b95f1e7d784900bac0d02bbd70362fba3932b9ad0335edb94eedb7eb33d0
 - input research/sources/dealroom-2026-11-13-amodei-dimon-excerpt.txt: 7885ab46d76008fa02f3f6c35abf3fc7f26e1d9949628b2719deeac0b6f6e131
 - input research/sources/deccanherald-2026-05-07-amodei-developer-conference-excerpt.txt: 62b3f030f4706b55cea503ea29d4dde7f854e56d15cd1d8e309ef486652f964d
-- input research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt: 99177775ce6df6c7710d34e9b295a4d270be839d88e514dc2b8c7f8c973b4aa3
+- input research/sources/doj-2024-03-28-bankman-fried-sentenced-ocr-excerpt.txt: 05ba2b794fc23bce5e6fa742cdbae52e7adc0fce7f3e4b930840a8dbf0065a06
 - input research/sources/dwarkesh-2023-08-08-amodei-excerpt.txt: 2c355e5130a32a09500d472f61b511e8694cd36d19958b1b64e7655ceb9c2fa4
 - input research/sources/dwarkesh-2026-02-13-amodei-excerpt.txt: 9fe7265c436c08647f4061ef252d2fe61e83ac1fda912db57c07abfd4a3bd21d
 - input research/sources/fli-2022-03-04-amodei-excerpt.txt: 8ea842a36a621bc551bc701d6e441385ae8792c668cddc6108af09e881c725fa
@@ -91,6 +94,7 @@
 - input research/sources/lexfridman-2024-11-11-amodei-excerpt.txt: 3c9823f0bb0f5b0e76e1ecc43cf88adcd713439f904ca14a52b1b97844ab2eda
 - input research/sources/marcus-2026-11-10-just-say-no-excerpt.txt: 5839300f929dc5ce9c3a9d56b5c572299bca8aa3c998dbb5dde8cae93334ac42
 - input research/sources/microsoft-2025-11-18-announcement-excerpt.txt: 286ce89b139d116f89526ade46c3425472f7c1afe73bea3ca028c001a38bc164
+- input research/sources/ncsc-2023-03-14-chatgpt-and-llms-excerpt.txt: b09c3a4a52a05f60eb4b4150e29dcb493ce81a3e7a2796898c5685934255b97f
 - input research/sources/ndcal-2025-06-23-bartz-v-anthropic-order-on-fair-use.txt: 7a9ff11fc040bbaa58f9b6a843a7c754c501bff6c9d53a2126db7a9ca78fa1e7
 - input research/sources/nscale-2026-11-12-s1a-anthropic-excerpt.txt: 3949c54164b26531cdf65fbb93c1c34054203716fb240a48b72265cd0d006206
 - input research/sources/nvidia-2026-12-09-10q.txt: 5bd9da92aa4e223c949adbfa154b6d36865d3492e073ee74c8f213e478d8c7e7
@@ -102,7 +106,7 @@
 - input research/sources/roosevelt-2026-12-03-circular-financing-excerpt.txt: 3d53db39a46616626aed76438960aa8227bc90fb6652adb93b4ec398585d46d9
 - input research/sources/senate-2023-07-25-hearing-118-108-excerpt.txt: 64f7c7eafe746bbeea5d3fc38cda5c308a6ebc4b51fddf8ca0bf4013b389367b
 - input research/sources/singjupost-2025-12-03-dealbook-transcript-excerpt.txt: 5f95bdd5e48e5fce022ff7b00404adbdf60277590d01891bba2a85f24e07a94f
-- input research/sources/spacex-2026-06-12-424b4-anthropic-excerpt.txt: 0adecc72644aa7f8e793c288ab6087f383a82db8e0d1f348f6345ccc2df4362e
+- input research/sources/spacex-2026-06-12-424b4-anthropic-excerpt.txt: 17636f755498b24916182b82a7bd6c8fd0bab898b384db79cb4dcc0281030bf1
 - input research/sources/spacex-2026-08-04-q2-webcast-excerpt.txt: 2a806602c31a4b96742f0c9b250b897a1a4e76c0f4d24772f9e03f4a9d6de033
 - input research/sources/spacex-2026-10-22-10q.txt: 4a82bde1befe389c92c21290791b194eed22bd9c651236cd3dda1a07f0ae9893
 - input research/sources/stocktwits-2026-11-19-amodei-cnbc-excerpt.txt: 0d4bad228fd399a3a14e98626835ab92af107d770b8379f072095a1a144a9107
@@ -116,7 +120,7 @@
 - input research/thumbnails.jpg: 3e7a80fb680bae6ecedd3c8513d33fcad146cb4e8a38e353f9a0523b31c2eddb
 - input research/topics.csv: b45fc57ae1a7e444b963cf17b93f36e82a3b885217c02e5be4bf28f7e909283f
 - input research/winners.csv: bc414890bd4e8b0eea399fc30bdc0388e903e8a7c4d14bda0486e2c176390e14
-- input script.md: bd53116035d5b36a273d66084b57fc43d183fc77c6ccb9cfbe61ab8aaffe3bdb
+- input script.md: dd254c06aaff9eed22379b4a51b9fff45110f0017e8db386ecc5c85a7fd93833
 - input thumbnail/concept_kit.py: 2c5354dbf72a80786572d81aa8f851df4633ba62e735ba44394c5598fd7e0ec4
 - input thumbnail/make_concepts.py: b07ab9bfb9e00460227659fe72979c6bf3f87d1f6e5253c740f32d0281a03197
 - input thumbnail/make_concepts_v2.py: 9a17305654fdd715d25db737ea9c0b1710032bd44a7e77378942b72f8f41dcb6
@@ -159,22 +163,22 @@
 - input thumbnail/thumb_common.py: 7b16c833c42d60d907efc5af739889bc41077c3e96e76f616be32f6d8fed2b03
 - input thumbnail/thumbnail-b.png: 23a7c85534c026ce8e45b86dab5080c5550dc20bbf64fd32bbf7cd109181a2d6
 - input thumbnail/thumbnail.png: ea652968e1d4b92f9d60f787bb656c757c03773fdbcb54aa0ae1320971440aa6
-- input visuals/SCENES.yaml: 08c28fcf991b73d83f38ea96f33ab7f063098ce459fd7a4c3842bf06c9664544
+- input visuals/SCENES.yaml: 960cff20f1c2135a40a6fa4870bde9a87dc280c377a3b11019462f1d365876d5
 - input visuals/STYLE_SHEET.md: f551cac774de7226019572b76c1ae0541c993b8bcd5eef5f156a485ab0193379
 - input visuals/backgrounds/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input visuals/card_sweep.py: d6eadaf0670d7d652c353a8f61112b0d265313efaa396c0372cace68b8231ee2
 - input visuals/docs.py: 1189f2fc16b504daaafa889a195be5586cfd0dc3e8d0b7460ae821b4942466eb
 - input visuals/drawn_hook.py: 56e02938026ed279d390b89f1db09297246194c88bf372325a7b3c1e91136942
-- input visuals/hook_page.py: b0c0f6cba1ce634d9b448b7ea787f18c222ae926fd89c6848dd71dfe26b4fcff
-- input visuals/image_notes.yaml: 8e73f9c867572a17d2056aa16b56f45ebea10f67d451e7d9efc01d550cfce68c
+- input visuals/hook_page.py: cb8c495c56996d9fe3eaf8b6ad80b047e4f27fe305abc0e82732fe3a3a280e6b
+- input visuals/image_notes.yaml: 29fc54d7e6c7db3c7c6beb3549ce45b72ed2cb4c35a8920646e4fb00f4a5bd9f
 - input visuals/imagery.json: ea9990a742e943d49915ecd135e1d62d6b06ff7c0eb39031e6b4a43a84af1358
-- input visuals/jobs.yaml: ef2cdc906568ebbcc225cc869b71a22291ad27d8a604627a2b9ee62c65e4f331
+- input visuals/jobs.yaml: d9e21288047544068e9b344986a3f1336b92fa6c8b877704e456c8092b00d15a
 - input visuals/join_scenes.py: 0e45bfe38969ed98952b15a68576ac3bd009be7e62142de8233c580c8ac9bb7c
-- input visuals/media_manifest.json: 63e4bd15c8e4f040df4b1bf6715803bd31182bfaa7eddbd0dc462d7eb6321519
+- input visuals/media_manifest.json: 99d8ae9c5c69654cc85214e71738c72222dafc7620897c47fd5118b6df507bca
 - input visuals/nasa.py: 6acae60b335f0813c3d80689ab2d64c7e7391c135f0e321eea0efb7bc1f031cb
 - input visuals/noface.py: a9dbf45683da1e90275d6f0f12a22cfcb99d28c98bfb0f0aa810c602b48f942a
-- input visuals/parts/00_hook.yaml: b5a1c9cce8013b7277d72e9d42c878c05cf9d20e9e6c2e676a75c313c8262339
-- input visuals/parts/01_ch1.yaml: 18e8190fdc64fb2ceccd75e9eaf402fec9841857f429d6f8d92367a57ca6f1b9
+- input visuals/parts/00_hook.yaml: 72c9e2104274a4200b2ea4d1cef986dbbb43a9ad9ae0ef494a13546b6fbb1f78
+- input visuals/parts/01_ch1.yaml: 66c7a3bdec7c460fe68786a48dfca78c56650014c2a95c3a3ea0bd7db7785c08
 - input visuals/parts/02_ch2.yaml: 1ef0a58d8a9fdb4fe3a66c3bedd1355b848cf9e22ee25c16460c3593c5402bb4
 - input visuals/parts/03_ch3.yaml: 52287d4ac23982b0977fb61bb68461d8ab5a8f67729f51f72605e5091d6a2498
 - input visuals/parts/04_ch4.yaml: 186f40ebd76b555ec038b172d6e7036a8652beec96c383be2ec5dc3f6190a983
@@ -183,74 +187,76 @@
 - input visuals/parts/07_payoff.yaml: 989d01454084f2a31da2afc0978b2556544dad665b145cf927860af15b7aeafb
 - input visuals/parts/08_close.yaml: fb2e16c76cd49dbcbf5fd1886be7be18c47bc3e623822822dbb703e8b8bce883
 - input visuals/parts/README.md: e1712a66ccd250927b3349095db084db2b598fd64c38eed1b118319918314d1d
-- input visuals/picks.yaml: f96cd668797080b2401847c63d7714f84d88d7ef1cc3b3f2d2e4ea3c6729828b
+- input visuals/picks.yaml: 3421b1184bcf94b313d4da5b46ad203e38835c3675e1f75957aa9c8f812d45df
 - input visuals/picture_checks_ok.yaml: 5c41330f1751a6a64d38b4eea3059f9e6ea3b5fc48ea71de756d0ba05561504c
 - input visuals/redo.yaml: 5bb2c3118c7096cf54a2a7841098029c03ee1e77391eb6b153b1cc16acc76019
 - input visuals/refs/dario.yaml: 204c76c1fbacd5b41854302f1cef03099095b60a52fc97c4d25f38eea96e4eed
 - input visuals/refs/dario_2026.md: bff0c3ab2fea90bd14a944efd9f5009acb46367a85a5852268de84a8133d8755
 - input visuals/retime.py: d8516be61840e0dcef9b6d9a3a14036a09847ccaf96852d45fe7ebb17c78ea2d
 - input visuals/retouch.py: ad506d86eb4276f6b8066b0c808f5e64a750201421b9aa1a993e65ac99810975
-- input visuals/shots.json: 9a6337524b8dd9ed5098d988672151493c401463a83deea4a778cd4fb743174f
+- input visuals/shots.json: e4e695a726aaa78ca5fc27703e31981b3f680b1d7aa6e0a52a35b506a5efbdc6
 - input visuals/sources.yaml: f10a356c591b2f3767422ae9a3bef770a176854674c9554efbb915501d9ba2b0
 - input visuals/spec.py: 5c1a00eed57c1ff8269a737c3990461ad18f1b60144314b486313c1188686809
-- input visuals/v5/build_scenes.py: da4d30753c2e132a0a3a7025ab15cd0d207f260ff9e03f2193e1ed29aad1731c
+- input visuals/v5/build_scenes.py: e3c5806d3907c971ff6695dfa05b2aab0ed6d4bf29aa6b4cba6f9e0c977a6ed4
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
-- input visuals/v5/graphics.yaml: a46e3083ae234206522d9ee7365f6d570411006a736a5822c27e93dc8d12a257
+- input visuals/v5/graphics.yaml: f0989786e8c8e1310cc2d98716c141426da838b51a6bbfe49948000becc7da8c
 - input visuals/v5/holds.py: 6bcb7188fe661b6cc1b100cf2daef7f91b3a5caa14c77698748c8e0bdbd94378
-- input visuals/v5/page2.html: ff51babca01c757e90ff020ff7af2ed74ff29cdd3b4931d3e7561a0f74006319
+- input visuals/v5/page2.html: 4a9a80a6daee919cfc12ccad9e5efb55f3be3617e3c55c05cb3342e61eeae621
 - input visuals/v5/push_voice.py: ab0e65e7de62be7ce1daf216b0b8d28130b3b2090b96dbf4ba8548d1ea55bc7a
 - input visuals/v5/stops.py: f3ddb96bff6c5c3c38db9408c00998e005b79354ac12ef1e9603de2c3dc2301b
 - input voice/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-- input voice/anth1_direction.json: 49be745127b4604de37252b70ad4986cec4ce54df567d53c8e71c73308316a4e
-- input voice/anth1_joined_lines.json: c64b8cdb737d5b25be2a30c0b94cd9b0b0ffb1e5fa23091b516af468c71c2c72
-- input voice/anth1_settings.json: 7c67cc04bb39e0e57adc65fb0bde59f2e496943ffe1d64a14064a7b0bded734a
-- input voice/directed_A_job1.json: 25ddc7df17e91de2768e62473b6f9e8fa1863a1b6b940dd4c861729429c769f7
-- input voice/directed_A_job2.json: 07b63938a512c5a5ad16cd4802b5e5d22598bb565793d09d1d80dd386a4e5f3d
-- input voice/directed_A_job3.json: 0b660341b89bb6cfcac35e972c59945b721fd406ee4ee7b10dc69c2b67dc6d94
-- input voice/directed_A_job4.json: 4cbb991e47e8bbd78080b976ee25a152d43702b26ba99c7478aabe87252a2ec9
-- input voice/directed_A_job5.json: 89f354a02e681f164d372010e620b4a57a0338d2afe9fdd6318c5c9f7d3d6d82
-- input voice/directed_A_job6.json: 115227b57657ab2d8dde29b6bd3a362ff978e04133c5e612219d58ab0a046c51
-- input voice/directed_A_job7.json: 01e948c64c5749969bf27fde3048f49f2c61ef2408b563248238c5ce916a4db0
-- input voice/directed_A_job8.json: ad628e4380216a9021d4220241fbad79f6465ab6dc11c7a723204fdb88c9c55b
-- input voice/hook.wav: f3377ebaa06d8ce9db1e155594281e4d84923235a13d320b6c9e5ec1a5c626a3
-- input voice/hook_assemble.py: 5e7ec81e83a9f442b617e8d2afcd9195ba562d70ab2b7de7adaf826a2b228933
+- input voice/anth1_direction.json: 99ec34f193f69dd4accf09900038282e5cbfbc103ee6aa0f161c4e4664c0a596
+- input voice/anth1_joined_lines.json: fc379b49425012570a1efee0126c3aceefcbb264644845fa9289a7cbcd50ecac
+- input voice/anth1_settings.json: ff299c77f6bc3261d2a727433f5ce053eebc4b99f238e16dfedda81ede1bb563
+- input voice/directed_A_job1.json: ed26312d71d72565e9b333c658c7d2b87b6bed2947fe13116f1d7ce0e49af829
+- input voice/directed_A_job2.json: 87b870b1b7a7442c266acaf9c2f624ed0dab6ebef61285238fefe6141d1fdc30
+- input voice/directed_A_job3.json: 11b37bc46a64b7ee8414fdabc93315c8f1fb27002e0633ed2d601e892992f3cc
+- input voice/directed_A_job4.json: 680fcf9a2492dbfd60e00a3ca26d73a21c51315e3e1f2f094280f53a116d34a6
+- input voice/directed_A_job5.json: 469dfed62de61b7e016ad798d2e7c332a34c6c171f8307ddf74243f9fc29f75e
+- input voice/directed_A_job6.json: ec604606cbe0cbea20f19adf3d5edb5ca3c424af5a051baab3f22384131fb76c
+- input voice/directed_A_job7.json: 57a33ac89aff58024bd60bb3677d58a4c330af88741828c7f363df9e9c5aa164
+- input voice/directed_A_job8.json: b6b5e6e694e24f4badd882ebce7930eb5c290eb50cb341ff9055560efb249a34
+- input voice/hook.wav: f0d4f431baa77ad54f618d59a7fb6f13350a1633e0fdaff0e78ee10637030752
+- input voice/hook_assemble.py: f0cfa23ed92c128e52530f32b53395a5b37a0694ed383d05ee47851a2f187ec1
 - input voice/hook_d15_1.json: 5e513ee3393b1df108be271361a9487d003a902d194865c49d57063e60f5f143
 - input voice/hook_d15_2.json: 3a7a23b05ad88830fd69ea1212753df7993ba157d7729f4996e361a1f262dc25
 - input voice/hook_d15_3.json: 7cd617b4a46faa6c441d7b3f2091422be53a881e0b6d5a0f2e2ad1c104741da4
-- input voice/hook_durs.json: ca3d9f496a92bb1b11c9360a8ee68f9e647a522c2877d18c36853ba379f16c8c
-- input voice/hook_gaps.json: 84b9a461eb1d745e50f275bc956ba21467d75c4cc3d998480d9d8bdd02eb00fc
-- input voice/hook_mix.wav: f3377ebaa06d8ce9db1e155594281e4d84923235a13d320b6c9e5ec1a5c626a3
-- input voice/hook_sentences.json: 0b01659ea0f9db2615cda84efaf8ee26e8b72ba9a792ab4fb2dd4146dc968603
-- input voice/hook_takes.json: 8b5ef2c7c695cf873b643b37ac69cf627c4548a65db22936c96bb076c5bec62c
-- input voice/hook_words.json: afd56c9f46a4671b837ae7509f6cd2fa4354ff283fa8b187a6ee7b55862fbeea
-- input voice/lines.json: 16b7a2019853f16d81ad6922a642a241f596a06443def0463dbf55c07d50170f
+- input voice/hook_d16_1.json: 045d6aa3b2ec7ce3ba29571100d9bffc53f2f9d362e8a12f185437dd2c69330b
+- input voice/hook_d16_2.json: 4e39b691bea08302086a0df939914fa8ea8340304d85cd5d3b2a5d3842ddf4ff
+- input voice/hook_durs.json: ee2e359f6a21497ad0959900b1edb3ad6cd1a93dd37675cca4091e50982cde45
+- input voice/hook_gaps.json: 1c213251be313835159b61233989cb467a9ecd557e4f7e8476c313c9410ed54e
+- input voice/hook_mix.wav: f0d4f431baa77ad54f618d59a7fb6f13350a1633e0fdaff0e78ee10637030752
+- input voice/hook_sentences.json: 05c3bd4a9d921a98fdc4a320852efa4a01652fd958fe868583906c92497b8b05
+- input voice/hook_takes.json: 136f7b6239c5119dc1775c389569270615888556458d123c605d6e8d1887cddb
+- input voice/hook_words.json: 2ec8c67a307b77792b06656107ce33738d4fd74dafaea17bf55993e45c240607
+- input voice/lines.json: 2395fd152f848abe1954838dbf16a7153f0fe057654f08c44661c58cd2692ce7
 - input voice/names_test_anth.json: b992f120ae55a66e277cb46768c89f60235704ec3494cd724de5b37401bfa3ee
 - input voice/pronounce.json: c220e4a3ce804673545adbc3d61aef90dff9622a52fbbd59edf5ee153390f280
 - input voice/retake_hook_A.json: 3c6059a9ff2ff7ff727c3ae791891d99a4db18a7c7cd828a37f07c372f9fbf96
-- stamp Script sha: bd53116035d5
-- stamp Claims sha: 2cc8de10591b
-- stamp Spoken sha: 3070d3955f61
-- stamp Screen sha: 08f83cfdb59e
+- stamp Script sha: dd254c06aaff
+- stamp Claims sha: d003fbfe6b8b
+- stamp Spoken sha: d2ca480f66d7
+- stamp Screen sha: 69785707bcd5
 - stamp Brief sha: 55cd0d375ca7
 
 ```
-55 visible changes in 70.3 s = 46.9 a minute (target 25+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 3.2 s (target <= 4 s)
+52 visible changes in 79.5 s = 39.3 a minute (target 25+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 3.8 s (target <= 4 s)
 PACE: PASS
-loudness -16.1 LUFS (-0.1 from -16)
+loudness -16.2 LUFS (-0.2 from -16)
 
-NOTE hook voice compared with the 11 hook lines by content and spoken form: same
-NOTE narration used for the hook: hook_mix.wav (sha256 f3377ebaa06d), from the video folder (voice/)
-NOTE opening-test.mp4 was made from exactly the current 14 input files (by sha256, opening-test.mp4.inputs.json)
-NOTE Scorecard review file 2026-12-30_scorecard_draft6.md accepted on the SPOKEN sha 51e235c541eb (scorecard read script 8dc5bf70b71a, not the script now (bd53116035d5); Albert accepted the script (2026-12-30: "1. Yes") after the round limit, and the fact review of the script now (2027-01-01_fact_review_draft15.md) is current and PASS)
+NOTE hook voice compared with the 13 hook lines by content and spoken form: same
+NOTE narration used for the hook: hook_mix.wav (sha256 f0d4f431baa7), from the video folder (voice/)
+NOTE opening-test-phone.mp4 was made from exactly the current 14 input files (by sha256, opening-test-phone.mp4.inputs.json)
+NOTE Scorecard review file 2026-12-30_scorecard_draft6.md accepted on the SPOKEN sha 51e235c541eb (scorecard read script 8dc5bf70b71a, not the script now (dd254c06aaff); Albert accepted the script (2026-12-30: "1. Yes") after the round limit, and the fact review of the script now (2027-01-01_fact_review_draft16.md) is current and PASS)
 NOTE VALUE_REVIEW: 2026-12-30_value_review_draft9.md read an earlier draft, but Albert accepted the script on 2026-12-30 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
-NOTE PASS hook voice matches the current script (11 lines, by text and by spoken form where the voiced rows record it)
-NOTE PASS hook: narration 69.60 s, timings end 69.61 s, difference -0.00 s (limit 0.5 s)
-NOTE PASS hook pictures (sum of hook_durs.json): narration 69.60 s, timings end 69.61 s, difference -0.00 s (limit 0.5 s)
+NOTE PASS hook voice matches the current script (13 lines, by text and by spoken form where the voiced rows record it)
+NOTE PASS hook: narration 78.72 s, timings end 78.72 s, difference -0.00 s (limit 0.5 s)
+NOTE PASS hook pictures (sum of hook_durs.json): narration 78.72 s, timings end 78.72 s, difference -0.00 s (limit 0.5 s)
 NOTE NUMBER HOLDS: 11 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: pasted-like (flaw V13: a sentence-by-sentence read; voice whole passages in one generation, pipeline/voice/assemble_joined.py). A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v12-hook.mp4 with the same sha256
+NOTE opening-test-phone.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v13-phone.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
 PRE-ALBERT: PASS
