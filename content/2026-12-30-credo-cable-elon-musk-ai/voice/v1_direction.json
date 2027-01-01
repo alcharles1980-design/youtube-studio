@@ -1,0 +1,71 @@
+{
+ "note": "hook only; the body is directed at section 5",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer.",
+     "tone": "land the figure",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "That's about half its total.",
+     "tone": "the turn: one customer is half",
+     "pace": 0.95,
+     "pause_after_s": 0.6
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Its official report gives no name.",
+     "tone": "plain, a small mystery",
+     "pace": 0.98,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "We think it's xAI, Elon Musk's AI company.",
+     "tone": "the narrator's own view, lean in",
+     "pace": 0.98,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+     "tone": "a story: the scare; 'In twenty twenty-three' set apart",
+     "pace": 0.96,
+     "pause_after_s": 0.8
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+[
+ {
+  "p": 0,
+  "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer. That's about half its total.",
+  "idx": [
+   0,
+   1
+  ],
+  "text": "In the three months to October 2026, the cable company Credo made about 275 million dollars of sales to one customer. That's about half its total.",
+  "sec": "Hook",
+  "para": 0,
+  "full_row": 0,
+  "name": "v1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer. That's about half its total."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer. That's about half its total."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer. That's about half its total."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "In the three months to October twenty twenty-six, the cable company Credo made about two hundred and seventy-five million dollars of sales to one customer. That's about half its total."
+   }
+  ]
+ },
+ {
+  "p": 1,
+  "say": "Its official report gives no name. We think it's xAI, Elon Musk's AI company.",
+  "idx": [
+   2,
+   3
+  ],
+  "text": "Its official report gives no name. We think it's xAI, Elon Musk's AI company.",
+  "sec": "Hook",
+  "para": 1,
+  "full_row": 1,
+  "name": "v1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Its official report gives no name. We think it's xAI, Elon Musk's AI company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Its official report gives no name. We think it's xAI, Elon Musk's AI company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Its official report gives no name. We think it's xAI, Elon Musk's AI company."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Its official report gives no name. We think it's xAI, Elon Musk's AI company."
+   }
+  ]
+ },
+ {
+  "p": 2,
+  "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "idx": [
+   4
+  ],
+  "text": "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter.",
+  "sec": "Hook",
+  "para": 2,
+  "full_row": 2,
+  "name": "v1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "In twenty twenty-three Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales fell by about two fifths in a quarter."
+   }
+  ]
+ },
+ {
+  "p": 3,
+  "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
+  "idx": [
+   5
+  ],
+  "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
+  "sec": "Hook",
+  "para": 3,
+  "full_row": 3,
+  "name": "v1",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+   }
+  ]
+ },
+ {
+  "p": 4,
+  "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+  "idx": [
+   6,
+   7,
+   8
+  ],
+  "text": "The story starts in the spring of 2024, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
+  "sec": "Promise",
+  "para": 4,
+  "full_row": 4,
+  "name": "v1",
+  "new_only": false
+ }
+]
