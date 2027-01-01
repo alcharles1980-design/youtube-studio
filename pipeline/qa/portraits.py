@@ -8,8 +8,10 @@
 
 PASS = every MUST feature matches, at most two others are only near, none is a miss, at least three others were seen. Three rounds without a PASS: no face (an object, a place, the
 person from behind). The photos are looked at in the browser only: a sheet holds web addresses and words, never a file. Exit 0 = all pass, 1 = FAIL."""
-import datetime, hashlib, pathlib, re, sys
+import hashlib, pathlib, re, sys
 import yaml
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'scripts'))
+from clock import today
 
 MUST = ('hair', 'hairline', 'face', 'glasses', 'facial_hair', 'age')
 MORE = ('brows', 'eyes', 'nose', 'mouth', 'ears', 'build')
@@ -105,7 +107,7 @@ def main(a):
         p = sheet_path(v, a[2])
         if p.exists(): die(f'{p.name} is there already')
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(f'# Written from photos looked at in the browser; no photo is kept (docs/PORTRAITS.md).\nname: {a[3]}\nseen:      # two or more pages that name the person beside the photo\n- {{url: "", caption: "", photo_date: "", looked: "{datetime.date.today().isoformat()}"}}\nfeatures: {{{", ".join(k + ": " + chr(34) * 2 for k in MUST + MORE)}}}\ndescription: ""      # one paragraph from the features, letter for letter in every note of this person\nlooks: {{}}\n'); print(p); return 0
+        p.write_text(f'# Written from photos looked at in the browser; no photo is kept (docs/PORTRAITS.md).\nname: {a[3]}\nseen:      # two or more pages that name the person beside the photo\n- {{url: "", caption: "", photo_date: "", looked: "{today().isoformat()}"}}\nfeatures: {{{", ".join(k + ": " + chr(34) * 2 for k in MUST + MORE)}}}\ndescription: ""      # one paragraph from the features, letter for letter in every note of this person\nlooks: {{}}\n'); print(p); return 0
     if cmd == 'look' and len(a) > 6 and a[4] == '--round' and a[5].isdigit():
         pairs = [x.split('=', 1) for x in a[6:]]
         if any(len(x) != 2 for x in pairs): die('write each feature as name=match')

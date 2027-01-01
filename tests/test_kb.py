@@ -3,11 +3,12 @@
 A throwaway repo with real git; words-only search (the meaning model is not needed). Run: python3 tests/test_kb.py"""
 import json, os, pathlib, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'      # the real repo ignores __pycache__; the throwaway one has no such list
 T = pathlib.Path(tempfile.mkdtemp()); bad = []
 def ok(c, m):
     if not c: bad.append(m)
 ENV = {k: v for k, v in os.environ.items() if k not in ('AGENT_ID',) and not k.startswith('GIT_')}
-ENV.update(GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t', PYTHONPATH=str(T / 'nomodel'))
+ENV.update(GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t', GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t', PYTHONDONTWRITEBYTECODE='1', PYTHONPATH=str(T / 'nomodel'))
 (T / 'nomodel').mkdir(); (T / 'nomodel/model2vec.py').write_text('raise ImportError("not in the test")\n')
 def run(*c, cwd, **env): return subprocess.run([str(x) for x in c], cwd=cwd, env={**ENV, **env}, capture_output=True, text=True)
 def git(*c, cwd): r = run('git', *c, cwd=cwd); assert r.returncode == 0, (c, r.stderr); return r.stdout.strip()
@@ -68,7 +69,7 @@ try:
     ok(h.check_lessons(b)[0] is False, 'open lessons fail the hand-off'); ok(h.check_lessons(a)[0] is True, 'none open passes'); ok(h.check_lessons(T)[0] is None, 'a copy without the tool is not judged')
     # a page edited and not committed is read at the next call
     put(b, 'channel/RULES.md', (b / 'channel/RULES.md').read_text() + '- An axolotl rule typed a second ago and not committed.\n'); ok('axolotl' in kb(a, 'find', 'axolotl').stdout, 'an uncommitted edit is found at once')
-    ok('learning' not in git('status', '--porcelain', cwd=a) and not git('status', '--porcelain', cwd=a), 'searching writes nothing in the work copy')
+    ok('learning' not in git('status', '--porcelain', cwd=a) and not git('status', '--porcelain', cwd=a), 'searching writes nothing in the work copy: ' + git('status', '--porcelain', cwd=a))
 finally: shutil.rmtree(T, ignore_errors=True)
 if bad: print('kb test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('kb test: all good')

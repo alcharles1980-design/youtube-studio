@@ -1301,10 +1301,31 @@ def check_reviewed(v, add, stage):
 
 
 def _accepted_after(v, key, nm):
-    """True when the rounds box carries Albert's recorded yes (round_check 'accepted', past the limit) dated on or after the review file's date (YYYY-MM-DD prefix)."""
-    info = versions.round_check(v, versions.KEY_KIND[key])
+    """-> (iso date, words) when Albert's recorded yes on the rounds box (round_check 'accepted') accepts this kind of review as it stands, dated on or after
+    the review file (YYYY-MM-DD prefix), else None. At any round count (31 Dec 2026): review.py launch refuses a further round after such a yes, so the
+    voice guard may not demand one. A yes that a later no or not-yet on the same box took back never counts (approve.in_force), even typed on the page again.
+    Up to the limit two more things must hold, because 'accepted' is one answer for the whole section: his word is dated on or after this kind's latest
+    scored round, and an in-force approvals row of that day with those words was written for a rounds box (approve.py's "[rounds when recorded: ...]" label)
+    and had seen every round of this kind counted now."""
+    kind = versions.KEY_KIND[key]; info = versions.round_check(v, kind)
     word = info.get('word') or ('', '')
-    return bool(info.get('ok') and info.get('accepted') and info['rounds'] > info['limit'] and nm[:10] and word[0] >= nm[:10])
+    if not (info.get('ok') and info.get('accepted') and nm[:10] and word[0] >= nm[:10]): return None
+    e = versions.engine; import approve
+    every = e.ledger_rows()
+    def his(rows):
+        return [r for r in rows if r['video'] == pathlib.Path(v).resolve().name and r['yn'] == 'yes' and e._norm(r['words']) == e._norm(word[1])
+                and r['date'] == e.day_text(datetime.date.fromisoformat(word[0]))]
+    live = his(approve.in_force(every))
+    if his(every) and not live: return None
+    if info['rounds'] > info['limit']: return word
+    rounds = e.round_dates(v, kind)
+    if word[0] < max(rounds, default=''): return None
+    for row in live:
+        label = e.COUNTS_LABEL.search(row['box'])
+        if label:
+            seen = dict(x.split('=', 1) for x in label.group(1).split() if '=' in x).get(kind, '')
+            if seen.isdigit() and len(rounds) <= int(seen): return word
+    return None
 
 
 def check_cold_viewer(v, add, stage):
@@ -1313,17 +1334,21 @@ def check_cold_viewer(v, add, stage):
     for key, what, how in (('scorecard', 'cold review', 'python3 scripts/review.py launch cold content/<folder> --draft N'), ('value_review', 'viewer test', 'python3 scripts/review.py launch viewer content/<folder> --draft N')):
         r = versions.review_status(v, key); nm = r['file'].name if r['file'] else ''
         if r['state'] == 'none': add('FAIL', f'{key.upper()}: no {what} in audits/ ({how})')
-        elif r['state'] not in ('current', 'current-spoken', 'current-accepted') and _accepted_after(v, key, nm):
+        elif r['state'] not in ('current', 'current-spoken', 'current-accepted'):
             # 19 Dec 2026 (SpaceX 3y): Albert was asked "accept the script with these fixes in, or one more round?" and said "Accept". His yes on the
             # rounds box, dated on or after this review, accepts the fixed draft without another scored round. The fact review is NOT waived (check_reviewed).
-            add('PASS', f"{key.upper()}: {nm} read an earlier draft, but Albert accepted the fixed draft past the round limit (his recorded word, on or after this review)")
-        elif r['state'] not in ('current', 'current-spoken', 'current-accepted'): add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
+            # Up to the round limit only a review of an earlier draft ('stale') is accepted; a changed brief (also one that 'stale' hides) or an unstamped
+            # review still needs a new one.
+            word = _accepted_after(v, key, nm)
+            if word and ((r['state'] == 'stale' and not r.get('brief_changed')) or versions.round_check(v, versions.KEY_KIND[key])['rounds'] > versions.round_limit()):
+                seen = 'read an earlier draft' if r['state'] == 'stale' else f"is {r['state']}"
+                add('PASS', f"{key.upper()}: {nm} {seen}, but Albert accepted the script on {word[0]} (his recorded yes on the rounds box: \"{word[1][:100]}\"); the draft may have changed since")
+            else: add('FAIL', f"{key.upper()}: {nm} is {r['state']} (it read script {r['stamp'] or 'unstamped'}; the script now is {r['now']}){': ' + r['note'] if r.get('note') else ''}: a {what} of the current version is needed ({how})")
         elif r['verdict'] is not True:
-            # 19 Dec 2026 (SpaceX, viewer round 8): past the round limit, Albert's recorded yes on the rounds box accepts the work as it stands
+            # 19 Dec 2026 (SpaceX, viewer round 8): Albert's recorded yes on the rounds box accepts the work as it stands
             # (versions.round_check 'accepted', the same answer engine.gate_decision gives); before this, the voice guard refused what he accepted.
-            info = versions.round_check(v, versions.KEY_KIND[key])
-            if info['rounds'] > info['limit'] and info.get('ok') and info.get('accepted'):
-                add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands after {info['rounds']} rounds (his recorded word on the rounds box)")
+            word = _accepted_after(v, key, nm)
+            if word: add('PASS', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}), but Albert accepted the work as it stands on {word[0]} (his recorded yes on the rounds box: \"{word[1][:100]}\"); the draft may have changed since")
             else: add('FAIL', f"{key.upper()}: {nm} is not a pass ({r['verdict_note']}): fix, then a new {what}")
         else:
             saved, why = versions.tool_saved(v, versions.KEY_KIND[key], r['file'])

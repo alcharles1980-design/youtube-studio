@@ -234,10 +234,13 @@ def is_decision_box(folder, text):
 
 
 def decision_words(folder, sec):
-    """-> [dict(date, yn, words, counts)] in order: the words of his on the section's rounds box that are in the approvals record (typed ones are left out)."""
+    """-> [dict(date, yn, words, counts)] in order: the words of his on the section's rounds box that are in the approvals record (typed ones are left out).
+    The counts come from a row written for this section's rounds box when there is one: the n-th time the same answer stands on the box reads the n-th such
+    row (the last if there are fewer; a "no" recorded for another section keeps that row). The first row with those words may be another box's, or an earlier recording that had seen fewer rounds (31 Dec 2026)."""
     t = decision_text(folder, sec); out = []
     if t is None: return out
-    rows = ledger_rows(); name = pathlib.Path(folder).name
+    rows = ledger_rows(); name = pathlib.Path(folder).name; said = {}
+    kinds = {k for k, (s, _) in ROUNDS_BOX.items() if s == sec}
     for m in WORD_FORM.finditer(ASKED.sub('', t)):
         try: d = datetime.date(int(m.group(3)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(1)))
         except ValueError: continue
@@ -245,6 +248,11 @@ def decision_words(folder, sec):
         if d > _today() or (yn == 'yes' and NOT_A_YES.match(w)): continue
         r = ledger_row_for(name, d, yn, w, rows)
         if r is None: continue
+        own = [x for x in rows if ledger_row_for(name, d, yn, w, [x]) and (c := COUNTS_LABEL.search(x['box'])) and kinds & {kv.partition('=')[0] for kv in c.group(1).split()}]
+        if own:
+            i = said.get((d, yn, _norm(w)), 0); said[d, yn, _norm(w)] = i + 1
+            # a "no" whose first row was written for ANOTHER section's rounds box keeps it: higher borrowed counts would allow one round more
+            if yn == 'yes' or r in own or not COUNTS_LABEL.search(r['box']): r = own[min(i, len(own) - 1)]
         c = COUNTS_LABEL.search(r['box']); counts = {}
         if c:
             for kv in c.group(1).split():

@@ -16,7 +16,7 @@ The pages stay the source of truth: nothing is copied by hand. The index is a ca
 by content hash at every call. Main's pages are the base; of every other recent branch (and of every work copy, uncommitted edits included) only what it ADDED or changed is read,
 so an old branch never serves a rule main has changed since.
 Search = words (SQLite FTS5, BM25) and meaning (model2vec, a 30 MB model on this machine: no key, no cost), joined by rank. Without the model it is words only, and it says so."""
-import sys, os, re, json, pathlib, hashlib, subprocess, sqlite3, time, datetime
+import sys, os, re, json, pathlib, hashlib, subprocess, sqlite3, time
 
 HOME = pathlib.Path(__file__).resolve().parent.parent
 
@@ -29,6 +29,8 @@ def _root():
 
 
 ROOT = _root()
+sys.path.insert(0, str(HOME / 'scripts'))
+from clock import now      # Albert's day, never the machine's
 VERSION = '4'                        # change it when chunking changes: the index is rebuilt
 MODEL = 'minishlab/potion-base-8M'
 DAYS = 14                            # a branch with no commit for longer is left out (main holds what was merged)
@@ -66,12 +68,6 @@ def home():
 
 
 def branch(root=None): return git('rev-parse', '--abbrev-ref', 'HEAD', root=root).decode().strip() or 'HEAD'
-
-
-def now():
-    try:
-        import zoneinfo; return datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
-    except Exception: return datetime.datetime.now()
 
 
 def kind_of(rel):
