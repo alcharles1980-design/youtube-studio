@@ -1,0 +1,224 @@
+{
+  "kind": "opening",
+  "key": "opening_review",
+  "video": "2026-12-30-credo-cable-elon-musk-ai",
+  "draft": "15",
+  "round": 3,
+  "scored_rounds_before": 2,
+  "report": "content/2026-12-30-credo-cable-elon-musk-ai/audits/2027-01-01_opening_review_draft15_r3.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "render-engineer",
+  "section": "4b. Opening",
+  "stamp": [
+    "Script sha: c8aafff98fad",
+    "Claims sha: 369c825ee570",
+    "Revision: 2d23bcad",
+    "Claims blob: f5ec9473f13e47f70db843a052bd6bb1726bd29b",
+    "Spoken sha: ba3d22e42b68",
+    "Screen sha: 50b8117c8894",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/content/2026-12-30-credo-cable-elon-musk-ai",
+  "script_sha": "c8aafff98fad",
+  "script_blob": "551522f7086f5dca1c046a0a3472331694b5b940",
+  "tools": {
+    "contract_voice": "content/2026-12-30-credo-cable-elon-musk-ai/audits/2027-01-01_contract_check_voice_opening_draft15_round3.txt",
+    "pace_opening": "content/2026-12-30-credo-cable-elon-musk-ai/audits/2027-01-01_pace_check_opening_opening_draft15_round3.txt"
+  },
+  "attach": [],
+  "cut": "/home/claude/wt/credo/WORK/credo/opening-test.mp4",
+  "head": "2d23bcaddcf73ff2603dab6583b481d0f9476060",
+  "precheck": "SKIPPED by --skip-precheck (LAST PRECHECK IS NOT A PASS: none on record for this version). Reason given: only the opening exists: the body pictures are not made, so the whole-film picture checks cannot pass; the opening's own checks passed in pre_albert --opening",
+  "tree": {
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2027-01-01_contract_check_voice_opening_draft15_round3.txt": [
+      "??",
+      "c2ec58d1b87913da"
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/audits/2027-01-01_pace_check_opening_opening_draft15_round3.txt": [
+      "??",
+      "84d4704864f3e0ca"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p00_hall.jpg": [
+      456007,
+      1798784759170796870
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p00_link.jpg": [
+      471626,
+      1798813298167962236
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p00_plug.jpg": [
+      358496,
+      1798810742155437190
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p00_ports.jpg": [
+      664508,
+      1798810742156780606
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p01_filing.jpg": [
+      360205,
+      1798810966430295481
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p01_hall.jpg": [
+      684294,
+      1798784589304727546
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p02_bay.jpg": [
+      405648,
+      1798784589307978325
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p02_boxed.jpg": [
+      373735,
+      1798813298182546037
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p02_desk.jpg": [
+      438691,
+      1798784589308383250
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p03_fibre.jpg": [
+      384224,
+      1798784589308562584
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p03_glow.jpg": [
+      289859,
+      1798810965382295419
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p03_pair.jpg": [
+      407497,
+      1798810965102295402
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p03_plugin.jpg": [
+      358918,
+      1798810966522295486
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p00_hall.png": [
+      94517,
+      1798784759171427721
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p00_link.png": [
+      240630,
+      1798813298180995447
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p00_plug.png": [
+      185237,
+      1798810742159073027
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p00_ports.png": [
+      289911,
+      1798810742158307170
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p01_filing.png": [
+      125290,
+      1798810742157807298
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p01_hall.png": [
+      90185,
+      1798784589310141866
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p02_bay.png": [
+      53223,
+      1798784589309483956
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p02_boxed.png": [
+      200041,
+      1798813298182926678
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p02_desk.png": [
+      109157,
+      1798784589309557312
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_fibre.png": [
+      348140,
+      1798784589309648250
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_glow.png": [
+      216959,
+      1798810742158557301
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_pair.png": [
+      70555,
+      1798810742159218841
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_plugin.png": [
+      168605,
+      1798810742157968385
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/cr_p00_link__v1.jpg": [
+      559079,
+      1798813012702568503
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/cr_p00_link__v2.jpg": [
+      574741,
+      1798813012702376275
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/cr_p00_link__v3.jpg": [
+      471626,
+      1798813012702964103
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/cr_p02_boxed__v1.jpg": [
+      373735,
+      1798813012702049877
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/cr_p02_boxed__v2.jpg": [
+      326260,
+      1798813012702829279
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/cr_p02_boxed__v3.jpg": [
+      320202,
+      1798813012702235263
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/depth/cr_p00_link__v1.png": [
+      245617,
+      1798813012703432356
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/depth/cr_p00_link__v2.png": [
+      285102,
+      1798813012703641652
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/depth/cr_p00_link__v3.png": [
+      240630,
+      1798813012703940953
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/depth/cr_p02_boxed__v1.png": [
+      200041,
+      1798813012703329683
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/depth/cr_p02_boxed__v2.png": [
+      189616,
+      1798813012703840346
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/visuals/versions/depth/cr_p02_boxed__v3.png": [
+      181332,
+      1798813012703544664
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/voice/hook.wav": [
+      3629358,
+      1798803039445824277
+    ],
+    "content/2026-12-30-credo-cable-elon-musk-ai/voice/hook_mix.wav": [
+      3629358,
+      1798803039454947209
+    ]
+  },
+  "launched": "2027-01-01 09:32 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_00.jpg",
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_01.jpg",
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_02.jpg",
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_03.jpg",
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_04.jpg",
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_05.jpg",
+    "/tmp/review/2026-12-30-credo-cable-elon-musk-ai_2027-01-01_opening_15/frames/cut_every_0.5s_06.jpg"
+  ],
+  "saved": "2027-01-01 09:34 ET",
+  "verdict": "PASS",
+  "score": "",
+  "real": 0,
+  "report_sha256": "7f5371a9b386c1adb3fc3006a96ddae6d5728c96d2a34c666518452494b2b7ad"
+}
