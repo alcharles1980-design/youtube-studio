@@ -3990,7 +3990,6 @@ scenes:
         claim: c63
         'on': 59 million
         colour: yellow
-      title: GOOGLE'S WARRANT
     shot:
       framing: wide
       place: inside
@@ -4003,7 +4002,7 @@ scenes:
     seconds: 5.19
     text:
       type: figure
-      words: About 6% of the company
+      words: About 6.3% of ordinary shares, our sum
       arrives_on: 6 percent
       place: lower band, full width
       at_about_s: 607.81
@@ -4016,7 +4015,7 @@ scenes:
     graphic:
       rings:
       - share: 0.063
-        shown: 6.3%
+        shown: About 6.3%
         label: of ordinary shares once issued (our sum)
         claim: c77
         'on': 6 percent
@@ -4203,42 +4202,14 @@ scenes:
   pictures:
   - file: visuals/backgrounds/mv_p29_10.jpg
     from_words: Spread evenly
-    words: Spread evenly, that's about 18 billion
-    seconds: 2.22
-    text:
-      type: figure
-      words: About $18bn a year, our sum
-      arrives_on: 18 billion
-      place: top right
-      at_about_s: 633.99
-      number_style: T
-    layout: sum
-    rows:
-    - c310
-    credit: ILLUSTRATION
-    graphic:
-      terms:
-      - big: About $18bn
-        small: a year, spread evenly (our sum)
-        claim: c310
-        'on': 18 billion
-        colour: yellow
-    shot:
-      framing: medium
-      place: inside
-      angle: ground
-      kind: chart
-      tone: warm
-  - file: visuals/backgrounds/mv_p29_11.jpg
-    from_words: a year,
-    words: a year, more than twice what Marvell sold to everyone in its last full year.
-    seconds: 5.56
+    words: Spread evenly, that's about 18 billion a year, more than twice what Marvell sold to everyone in its last full year.
+    seconds: 7.78
     text:
       type: sum
-      words: More than twice all sales last year
+      words: If spread evenly
       arrives_on: more than twice
       place: lower band, full width
-      at_about_s: 635.14
+      at_about_s: 635.47
       number_style: B
     layout: chart
     rows:
@@ -4247,15 +4218,14 @@ scenes:
     - c311
     credit: ILLUSTRATION
     graphic:
-      title: A YEAR OF GOOGLE STEPS VS ALL SALES
       bars:
       - label: Needed a year (our sum)
         value: 18461538462
         shown: About $18bn
         claim: c310
-        'on': more than twice
+        'on': 18 billion
         colour: yellow
-      - label: All Marvell's sales, year to Jan 2026
+      - label: Sales, year to Jan 2026
         value: 8194600000
         shown: $8.19bn
         claim: c140
@@ -4362,7 +4332,7 @@ scenes:
     - c64
     credit: ILLUSTRATION
     graphic:
-      title: PRICE OF A MARVELL SHARE
+      title: PER MARVELL SHARE
       bars:
       - label: Google's fixed price
         value: 206.58

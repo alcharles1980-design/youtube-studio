@@ -1280,14 +1280,6 @@
   "setting": "calendar wall of years"
  },
  "mv_p29_10": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "clock and coins in rows"
- },
- "mv_p29_11": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",

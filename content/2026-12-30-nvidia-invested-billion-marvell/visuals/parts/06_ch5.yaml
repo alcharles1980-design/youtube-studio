@@ -138,10 +138,9 @@ scenes:
     g:
       terms:
       - {big: Up to about 59m, small: 'Marvell shares, at a fixed price', claim: c63, 'on': 59 million, colour: yellow}
-      title: GOOGLE'S WARRANT
   - f: shares, which
     'on': 6 percent
-    t: About 6% of the company
+    t: 'About 6.3% of ordinary shares, our sum'
     k: figure
     at: LB
     sh: c i g p w
@@ -150,7 +149,7 @@ scenes:
     rows: [c77, c78]
     g:
       rings:
-      - {share: 0.063, shown: 6.3%, label: of ordinary shares once issued (our sum), claim: c77, 'on': 6 percent, colour: yellow}
+      - {share: 0.063, shown: About 6.3%, label: of ordinary shares once issued (our sum), claim: c77, 'on': 6 percent, colour: yellow}
       title: GOOGLE'S SHARE IF FULLY USED
 - p: 29
   id: c5e
@@ -229,20 +228,8 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-K, 11 Mar 2026; our sums.'
   pics:
   - f: Spread evenly
-    'on': 18 billion
-    t: About $18bn a year, our sum
-    k: figure
-    at: TR
-    sh: m i g p w
-    set: clock and coins in rows
-    s: a large round wall clock above neat rows of coin stacks on a shelf, warm light
-    rows: [c310]
-    g:
-      terms:
-      - {big: About $18bn, small: 'a year, spread evenly (our sum)', claim: c310, 'on': 18 billion, colour: yellow}
-  - f: a year,
     'on': more than twice
-    t: More than twice all sales last year
+    t: If spread evenly
     k: sum
     at: LB
     sh: c i g p c
@@ -250,10 +237,9 @@ scenes:
     s: a large shipping container beside a much smaller one on a dock, morning
     rows: [c310, c140, c311]
     g:
-      title: A YEAR OF GOOGLE STEPS VS ALL SALES
       bars:
-      - {label: Needed a year (our sum), value: 18461538462, shown: About $18bn, claim: c310, 'on': more than twice, colour: yellow}
-      - {label: 'All Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': everyone, colour: cyan}
+      - {label: Needed a year (our sum), value: 18461538462, shown: About $18bn, claim: c310, 'on': 18 billion, colour: yellow}
+      - {label: 'Sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': everyone, colour: cyan}
 - p: 30
   id: c5g
   headline: A ceiling, not a promise
@@ -302,7 +288,7 @@ scenes:
     s: a tall wooden ladder leaning against a brick wall with its upper rungs bright
     rows: [c313, c32, c64]
     g:
-      title: PRICE OF A MARVELL SHARE
+      title: PER MARVELL SHARE
       bars:
       - {label: Google's fixed price, value: 206.58, shown: $206.58, claim: c64, 'on': Google's fixed, colour: yellow}
       - {label: 'Market, 15 Dec 2026', value: 149.16, shown: $149.16, claim: c32, 'on': market price, colour: cyan}
