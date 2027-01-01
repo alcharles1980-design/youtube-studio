@@ -6,7 +6,7 @@ import pathlib, subprocess, sys
 NUMBER_HOLDS = [
     (7.705, 12.928, 'About a quarter: our sum'),
     (15.478, 19.798, 'Nvidia annual report, 25 February 2026'),
-    (23.155, 25.925, '$2 billion, to a competitor'),
+    (22.922, 25.442, '$2 billion, to a competitor'),
 ]
 
 if __name__ == '__main__':
