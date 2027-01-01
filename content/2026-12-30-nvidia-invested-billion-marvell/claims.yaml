@@ -1228,6 +1228,7 @@ claims:
   - Sehat Sutardja grew up in Indonesia
   used_in:
   - script
+  - scene c1a
   as_of: '1961-12-31'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1242,6 +1243,7 @@ claims:
   - by 13 he was already a certified radio repair technician
   used_in:
   - script
+  - scene c1a
   value: 13
   unit: years old
   as_of: '2024-09-18'
@@ -1275,6 +1277,7 @@ claims:
   - In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas
   used_in:
   - script
+  - scene c1b
   as_of: '1995-02-10'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1290,6 +1293,7 @@ claims:
   used_in:
   - script
   - scene pr4
+  - scene c1b
   as_of: '1995-02-10'
   source: Marvell, "Remembering Sehat Sutardja, Marvell Co-Founder", September 2024
   url: https://www.marvell.com/blogs/remembering-sehat-sutardja-marvell-co-founder.html
@@ -1330,6 +1334,7 @@ claims:
   - By Christmas they had working chips
   used_in:
   - script
+  - scene c1c
   as_of: '1995-12-25'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1344,6 +1349,7 @@ claims:
   - Dai rang directory information and got the number of every disk drive maker she could think of
   used_in:
   - script
+  - scene c1c
   as_of: '2010-10-29'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1358,6 +1364,7 @@ claims:
   - Seagate became Marvell's first customer
   used_in:
   - script
+  - scene c1c
   as_of: '2010-10-29'
   source: 'Tekla S. Perry, "Sehat Sutardja: An Engineering Marvell", IEEE Spectrum, 29 Oct 2010'
   url: https://spectrum.ieee.org/semiconductors/design/sehat-sutardja-an-engineering-marvell
@@ -1534,6 +1541,7 @@ claims:
   - A jury had found against it about three years earlier, in a patent case brought by Carnegie Mellon University
   used_in:
   - script
+  - scene c1d
   value: 1169140271
   unit: USD
   as_of: '2012-12-26'
@@ -1552,6 +1560,8 @@ claims:
   - In February 2016, Marvell agreed to pay the university 750 million dollars to settle
   used_in:
   - script
+  - scene c1d
+  - scene c1e
   value: 750000000
   unit: USD
   as_of: '2016-02-17'
@@ -1570,6 +1580,8 @@ claims:
   - a board committee had finished looking into how some sales had been recorded. The committee "identified no fraudulent activity"
   used_in:
   - script
+  - scene c1f
+  - scene c1fb
   as_of: '2016-03-01'
   source: Marvell Technology Group Ltd., press release on the Audit Committee investigation, 1 Mar 2016 (Form 8-K, accession 0001193125-16-486940, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516486940/0001193125-16-486940.txt
@@ -1585,6 +1597,7 @@ claims:
   - it did find some sales booked too early, and "significant pressure on sales and finance personnel to meet revenue targets"
   used_in:
   - script
+  - scene c1fb
   as_of: '2016-03-01'
   source: Marvell Technology Group Ltd., press release on the Audit Committee investigation, 1 Mar 2016 (Form 8-K, accession 0001193125-16-486940, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516486940/0001193125-16-486940.txt
@@ -1599,6 +1612,7 @@ claims:
   - On 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai
   used_in:
   - script
+  - scene c1h
   as_of: '2016-04-01'
   source: Marvell Technology Group Ltd., Form 8-K dated 1 Apr 2016, filed 5 Apr 2016, accession 0001193125-16-530109 (Item 5.02; Exhibit 99.1 press release)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312516530109/0001193125-16-530109.txt
@@ -1642,6 +1656,7 @@ claims:
   - It neither admitted nor denied it
   used_in:
   - script
+  - scene c1g
   value: 5500000
   unit: USD
   as_of: '2019-09-16'
@@ -1660,6 +1675,7 @@ claims:
   - In 2019, Marvell settled a charge by the US markets regulator that it had misled investors about how it was meeting its sales forecasts
   used_in:
   - script
+  - scene c1g
   as_of: '2019-09-16'
   source: US Securities and Exchange Commission, press release 2019-175 on Marvell Technology Group, Ltd., September 2019
   url: https://www.sec.gov/newsroom/press-releases/2019-175
@@ -3841,7 +3857,8 @@ claims:
   fact: 'Sales, year to 31 January 2015: 3.64 billion dollars, two years before his first.'
   says: []
   used_in:
-  - outline
+  - scene c1d
+  - scene c1e
   value: 3637206000
   unit: USD
   as_of: '2015-01-31'
@@ -4086,7 +4103,7 @@ claims:
   fact: 'Sales, year to 30 January 2016: 2.65 billion dollars.'
   says: []
   used_in:
-  - outline
+  - scene c1e
   value: 2649216000
   unit: USD
   as_of: '2016-01-30'
@@ -4421,6 +4438,7 @@ claims:
   - more than a quarter of a year's sales
   used_in:
   - script
+  - scene c1e
   value: 28.3
   unit: percent
   as_of: '2016-02-17'
@@ -4549,7 +4567,7 @@ claims:
   fact: '7 May 2014: the court''s final judgment against Marvell in the Carnegie Mellon case, 1,535,889,387.60 dollars.'
   says: []
   used_in:
-  - outline
+  - scene c1d
   value: 1535889387.60
   unit: USD
   as_of: '2014-05-07'

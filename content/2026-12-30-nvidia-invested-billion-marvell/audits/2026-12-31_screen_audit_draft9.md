@@ -31,3 +31,33 @@ How to read it: a headline fault is charged to the scene's FIRST screen; a sourc
 - mv_p06_02 (pr4.2) PASS "And what did he hand over?" | a question or our own words: no fact of its own
 - mv_p06_03 (pr4.3) FAIL "It began at a kitchen table" | SOURCE LINE: "none" -> Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024. (no source line and no row; the kitchen table is c94) | rows c94 marvell-2024-09-remembering-sutardja-excerpt.txt [rows: none -> c94]
 Result: 27 screens, 18 PASS, 9 FAIL.
+
+## Chapter 1 (p7 to p11)
+- mv_p07_01 (c1a.1) PASS "Sehat Sutardja, born in Indonesia" | c90 ieee-spectrum-2010-10-29-sutardja-excerpt.txt
+- mv_p07_02 (c1a.2) FAIL "A certified radio repairer by 13" | SOURCE LINE: "Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024." -> Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024; IEEE Spectrum, 29 Oct 2010. (born in Indonesia is IEEE Spectrum (c90)) | rows c91 marvell-2024-09-remembering-sutardja-excerpt.txt
+- mv_p07_03 (c1b.1) PASS "February 1995" | c93 ieee-spectrum-2010-10-29-sutardja-excerpt.txt; c94 marvell-2024-09-remembering-sutardja-excerpt.txt
+- mv_p07_04 (c1b.2) PASS "With Weili Dai and Pantas Sutardja" | c93 ieee-spectrum-2010-10-29-sutardja-excerpt.txt
+- mv_p08_01 (c1c.1) PASS "Working chips by Christmas 1995" | c97 ieee-spectrum-2010-10-29-sutardja-excerpt.txt
+- mv_p08_02 (c1c.2) PASS "Dai phoned directory information" | c98 ieee-spectrum-2010-10-29-sutardja-excerpt.txt
+- mv_p08_03 (c1c.3) PASS "Every disk drive maker she could name" | c98 ieee-spectrum-2010-10-29-sutardja-excerpt.txt
+- mv_p08_04 (c1c.4) PASS "First customer: Seagate" | c99 ieee-spectrum-2010-10-29-sutardja-excerpt.txt
+- mv_p09_01 (c1d.1) PASS "Sales grew into the billions" | c269 marvell-2017-03-28-10k-excerpt.txt [rows: none -> c269]
+- mv_p09_02 (c1d.2) PASS "Early 2016: trouble from two sides" | c112 marvell-2016-02-17-8k-cmu-settlement.txt [rows: none -> c112]
+- mv_p09_03 (c1d.3) PASS "A jury had already found against it" | c111 court-2013-01-14-cmu-v-marvell-judgment-on-jury-verdict.txt; c315 court-2014-05-07-cmu-v-marvell-final-judgment.txt
+- mv_p09_04 (c1d.4) FAIL "A patent case: Carnegie Mellon University" | SOURCE LINE: "Facts: US District Court, W.D. Pennsylvania, judgment of 7 May 2014; Marvell Form 8-K, 17 Feb 2016." -> Facts: US District Court judgments, 14 Jan 2013 (jury verdict, 26 Dec 2012) and 7 May 2014; Marvell 8-K, 17 Feb 2016; 10-K, 28 Mar 2017. (the jury's verdict is the judgment of 14 Jan 2013 (c111); the sales and the second trouble had no document) | rows c111 court-2013-01-14-cmu-v-marvell-judgment-on-jury-verdict.txt
+- mv_p09_05 (c1e.1) PASS "$750m to settle, February 2016" | c112 marvell-2016-02-17-8k-cmu-settlement.txt
+- mv_p09_06 (c1e.2) PASS "More than a quarter of a year’s sales" | c306 our sum: c112 / c285 * 100; c112 marvell-2016-02-17-8k-cmu-settlement.txt; c285 marvell-2017-03-28-10k-excerpt.txt; c269 marvell-2017-03-28-10k-excerpt.txt
+- mv_p10_01 (c1f.1) FAIL "1 March 2016: board committee reports" | HEADLINE: "The sales inquiry ends" -> The inquiry into some sales ends (it covered some sales, not all (c113, c114)) | rows c113 marvell-2016-03-01-8k-audit-committee.txt
+- mv_p10_02 (c1f.2) FAIL "The question: how sales were recorded" | TEXT: "The question: how sales were recorded" -> The question: how some sales were recorded (same) | rows c113 marvell-2016-03-01-8k-audit-committee.txt
+- mv_p10_03 (c1fb.1) FAIL "Identified no fraudulent activity" | TEXT: ""Identified no fraudulent activity"" -> "identified no fraudulent activity" (the company's words start mid-sentence) | rows c113 marvell-2016-03-01-8k-audit-committee.txt
+- mv_p10_04 (c1fb.2) PASS "But: some sales booked too early" | c114 marvell-2016-03-01-8k-audit-committee.txt
+- mv_p10_05 (c1fb.3) FAIL "Significant pressure on sales and finance personnel to meet revenue targets" | TEXT: ""Significant pressure on sales and finance personnel to meet revenue targets"" -> "significant pressure on sales and finance personnel to meet revenue targets" (same) | rows c114 marvell-2016-03-01-8k-audit-committee.txt
+- mv_p10_06 (c1g.1) FAIL "2019: $5.5m settlement with the SEC" | GRAPHIC: "paid to settle the SEC charge, September 2019" -> label: penalty Marvell agreed to pay the SEC, September 2019 (the release says it agreed to pay; not that it had paid (c118)) | rows c118 sec-2019-09-16-release-2019-175-marvell.txt
+- mv_p10_07 (c1g.2) PASS "The charge: investors were misled" | c119 sec-2019-09-16-release-2019-175-marvell.txt
+- mv_p10_08 (c1g.3) PASS "Neither admitted nor denied" | c118 sec-2019-09-16-release-2019-175-marvell.txt
+- mv_p11_01 (c1h.1) FAIL "1 April 2016: the board ends their jobs" | HEADLINE: "Both founders are out" -> Two founders lose their jobs (there were three founders, and the same filing says both stay on the board of directors: "out" is too much (c115)) | rows c115 marvell-2016-04-05-8k-leadership.txt
+- mv_p11_02 (c1h.2) PASS "The two founders who ran it" | c115 marvell-2016-04-05-8k-leadership.txt
+- mv_p11_03 (c1h.3) PASS "Sehat Sutardja and Weili Dai" | c115 marvell-2016-04-05-8k-leadership.txt
+- mv_p11_04 (c1h.4) PASS "The filing gave no cause" | c115 marvell-2016-04-05-8k-leadership.txt
+- mv_p11_05 (c1h.5) PASS "Who would take the job now?" | a question or our own words: no fact of its own
+Result: 27 screens, 19 PASS, 8 FAIL.
