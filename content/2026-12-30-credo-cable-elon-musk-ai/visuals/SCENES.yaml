@@ -6339,15 +6339,21 @@ scenes:
       arrives_on: sold some parts
       place: top right
       at_about_s: 872.63
-    layout: photo
+    layout: chart
     rows:
     - c245
     credit: ILLUSTRATION
+    graphic:
+      list:
+      - n: •
+        text: 'Already sold: some parts for light links'
+        claim: c245
+        'on': sold some parts
     shot:
       framing: medium
       place: inside
       angle: aerial
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/cr_p38_11.jpg
     from_words: and now it
@@ -6665,15 +6671,21 @@ scenes:
       arrives_on: replace a single cable
       place: bottom left
       at_about_s: 911.71
-    layout: photo
+    layout: chart
     rows:
     - c131
     credit: ILLUSTRATION
+    graphic:
+      list:
+      - n: •
+        text: 'SpaceX''s filing: no cable replaced by name'
+        claim: c131
+        'on': replace a single cable
     shot:
       framing: medium
       place: inside
       angle: aerial
-      kind: document
+      kind: chart
       tone: cool
   source_line: 'Facts: SpaceX Form 10-Q, 22 Oct 2026.'
 - paragraph: 41
@@ -7518,15 +7530,21 @@ scenes:
       arrives_on: copper cable
       place: bottom left
       at_about_s: 1037.95
-    layout: photo
+    layout: chart
     rows:
     - c142
     credit: ILLUSTRATION
+    graphic:
+      list:
+      - n: •
+        text: He already owns a light company
+        claim: c142
+        'on': copper cable
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/cr_p45_07.jpg
     from_words: already has a
@@ -7534,20 +7552,25 @@ scenes:
     seconds: 1.92
     text:
       type: date
-      words: 'DustPhotonics: bought May 2026'
+      words: 'The light company: DustPhotonics'
       arrives_on: light company
       place: top right
       at_about_s: 1039.95
-      number_style: L
-    layout: photo
+    layout: chart
     rows:
     - c142
     credit: ILLUSTRATION
+    graphic:
+      list:
+      - n: •
+        text: 'The light company: DustPhotonics'
+        claim: c142
+        'on': light company
     shot:
       framing: medium
       place: inside
       angle: aerial
-      kind: photo
+      kind: chart
       tone: cool
   source_line: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
 - paragraph: 46

@@ -121,6 +121,12 @@ scenes:
     sh: m i a p c
     set: several small silver optical
     s: several small silver optical parts laid out in a tray on a blue mat seen from above
+    g:
+      list:
+      - n: •
+        text: 'Already sold: some parts for light links'
+        claim: c245
+        'on': sold some parts
     rows:
     - c245
   - f: and now it
@@ -304,6 +310,12 @@ scenes:
     sh: m i a d c
     set: a crate of small
     s: a crate of small glass fibre parts set down beside one purple cable that is still plugged in and lit, seen from above
+    g:
+      list:
+      - n: •
+        text: 'SpaceX''s filing: no cable replaced by name'
+        claim: c131
+        'on': replace a single cable
     rows:
     - c131
   src: 'Facts: SpaceX Form 10-Q, 22 Oct 2026.'

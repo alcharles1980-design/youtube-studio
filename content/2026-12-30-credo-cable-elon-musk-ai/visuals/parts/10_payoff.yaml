@@ -286,16 +286,28 @@ scenes:
     sh: c i g p c
     set: a plain open crate
     s: a plain open crate of small glowing glass chips on a bench beside one coiled purple cable
+    g:
+      list:
+      - n: •
+        text: He already owns a light company
+        claim: c142
+        'on': copper cable
     rows:
     - c142
   - f: already has a
     'on': light company
-    t: 'DustPhotonics: bought May 2026'
+    t: 'The light company: DustPhotonics'
     k: date
     at: TR
     sh: m i a p c
     set: rows of tiny glass
     s: rows of tiny glass chips in a black tray glowing faintly, seen from above
+    g:
+      list:
+      - n: •
+        text: 'The light company: DustPhotonics'
+        claim: c142
+        'on': light company
     rows:
     - c142
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'

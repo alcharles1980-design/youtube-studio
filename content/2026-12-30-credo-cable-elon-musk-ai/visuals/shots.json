@@ -1891,7 +1891,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "several small silver optical"
  },
@@ -1995,7 +1995,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a crate of small"
  },
@@ -2259,7 +2259,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "a plain open crate"
  },
@@ -2267,7 +2267,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "rows of tiny glass"
  },
