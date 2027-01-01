@@ -1,0 +1,175 @@
+WARN  CLAIMS: c27 rests on a secondary source (Luke James, "Why Nvidia just poured $2 billion int): find the primary one
+WARN  CLAIMS: c28 rests on a secondary source (Luke James, "Why Nvidia just poured $2 billion int): find the primary one
+WARN  CLAIMS: c29 rests on a secondary source (Luke James, "Why Nvidia just poured $2 billion int): find the primary one
+WARN  CLAIMS: c79 rests on a secondary source (Stocktwits, "Marvell CEO Calls Google Deal 'Game C): find the primary one
+WARN  CLAIMS: c90 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c93 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c95 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c96 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c97 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c98 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c99 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c100 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c101 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c110 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c279 rests on a secondary source (Marvell Technology, Inc., Q2 fiscal 2027 earnings ): find the primary one
+WARN  CLAIMS: c317 rests on a secondary source (Business Development Bank of Canada (BDC), glossar): find the primary one
+WARN  CLAIMS: c318 rests on a secondary source (CFA Institute, refresher reading, 2026 curriculum,): find the primary one
+PASS  CLAIMS: c31 worked out again: 91.84 (stated 91.836)
+PASS  CLAIMS: c33 worked out again: 3.248e+09 (stated 3.24841e+09)
+PASS  CLAIMS: c34 worked out again: 62.42 (stated 62.4)
+PASS  CLAIMS: c36 worked out again: 5.48e+09 (stated 5.48043e+09)
+PASS  CLAIMS: c45 worked out again: 2.422 (stated 2.42)
+PASS  CLAIMS: c47 worked out again: 3.067 (stated 3.07)
+PASS  CLAIMS: c49 worked out again: 1.294e+07 (stated 1.29439e+07)
+PASS  CLAIMS: c50 worked out again: 3.472e+07 (stated 3.47219e+07)
+PASS  CLAIMS: c73 worked out again: 1.2e+11 (stated 1.2e+11)
+PASS  CLAIMS: c74 worked out again: 14.64 (stated 14.64)
+PASS  CLAIMS: c75 worked out again: 6.75 (stated 6.75)
+PASS  CLAIMS: c76 worked out again: 27.8 (stated 27.8)
+PASS  CLAIMS: c77 worked out again: 6.292 (stated 6.29)
+PASS  CLAIMS: c85 worked out again: 6.415e+07 (stated 6.41516e+07)
+PASS  CLAIMS: c141 worked out again: 3.536 (stated 3.536)
+PASS  CLAIMS: c142 worked out again: 1.361 (stated 1.361)
+PASS  CLAIMS: c157 worked out again: 3.6e+10 (stated 3.6e+10)
+PASS  CLAIMS: c163 worked out again: -2.68e+09 (stated -2.6802e+09)
+PASS  CLAIMS: c168 worked out again: 14.92 (stated 14.9)
+PASS  CLAIMS: c173 worked out again: 21.97 (stated 21.97)
+PASS  CLAIMS: c198 worked out again: 51.41 (stated 51.4)
+PASS  CLAIMS: c199 worked out again: 40.73 (stated 40.7)
+PASS  CLAIMS: c220 worked out again: 1.307e+06 (stated 1.30668e+06)
+PASS  CLAIMS: c232 worked out again: 68 (stated 68)
+PASS  CLAIMS: c256 worked out again: 2.68e+09 (stated 2.6802e+09)
+PASS  CLAIMS: c257 worked out again: 4e+09 (stated 4e+09)
+PASS  CLAIMS: c270 worked out again: 36.28 (stated 36.3)
+PASS  CLAIMS: c271 worked out again: 99.62 (stated 99.6)
+PASS  CLAIMS: c290 worked out again: 24.41 (stated 24.4)
+PASS  CLAIMS: c296 worked out again: 2.628 (stated 2.63)
+PASS  CLAIMS: c299 worked out again: 2.685 (stated 2.685)
+PASS  CLAIMS: c306 worked out again: 28.31 (stated 28.3)
+PASS  CLAIMS: c308 worked out again: 16.55 (stated 16.55)
+PASS  CLAIMS: c310 worked out again: 1.846e+10 (stated 1.84615e+10)
+PASS  CLAIMS: c311 worked out again: 2.253 (stated 2.253)
+WARN  CLAIMS: 13 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     five: "About five weeks before that deal, Nvidia's own annual report had put Marvell on its list of competi"
+WARN     two: "Two weeks later, Marvell said a board committee had finished looking into how some sales had been re"
+WARN     four: "In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six"
+WARN     two: "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings othe"
+WARN     two: "Two months later, Huang joined Murphy on stage in Taipei, and spoke about customers who want to desi"
+WARN     two: "Nvidia had paid for its stake. Google was offered a right to buy Marvell shares, earned mostly by or"
+WARN     two: "But one investor was on both sides of this deal: Nvidia. Four weeks before it paid Marvell, it had p"
+WARN     two: "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three "
+WARN     three: "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three "
+WARN     two: "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in"
+WARN     half: "That's Nvidia's side. The other half of the answer is Murphy. He took over a company whose big win, "
+WARN     two: "Two moments should tell us more. One is 9 February 2027, when shareholders on both sides are due to "
+WARN     four: "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money"
+PASS  QUOTES: 22 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 91 of 91 spoken numbers are in the ledger (scope: all); 299 rows, 247 on primary sources
+WARN  QUOTE-GROUND: 4 finding(s), first: c04 value 91.8355 is not written in its own quote: "will convert into shares of Common Stock at an initial conversion pr (python3 pipeline/qa/quote_ground.py content/2026-12-30-nvidia-invested-billion-marvell)
+PASS  XBRL-MATCH: 11 row(s) equal to the saved XBRL facts; 111 filing or source number(s) with no XBRL behind them (not checked here); 1 XBRL file(s) saved
+PASS  EVIDENCE: 264 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  CLAIM-WORDS: 7 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN     PEOPLE: c2g (row c136) "His bet: the data centre": mv_p16_04.jpg shows one made-up person beside a named speaker
+WARN     PEOPLE: c3f (row c288) "His verdict: home runs": mv_p20_01.jpg shows one made-up person beside a named speaker
+WARN     PEOPLE: c4j (row c276) "A stake in that future": mv_p26_07.jpg shows one made-up person beside a named speaker
+WARN     PEOPLE: c4kb (row c16) "“Just buy something from us”": mv_p27_03.jpg shows one made-up person beside a named speaker
+WARN     PEOPLE: c6eb (row c199, c204, c302) "Murphy: no sense waiting": mv_p32_11.jpg shows one made-up person beside a named speaker
+WARN     SCREEN: c7hb (row c81, c261) "Shares and rights, deal by deal": the voice says "partly" ("and Inphi's owners were paid partly in its shares. Amazon and Google got ri"), the screen does not
+WARN     PEOPLE: cz2c (row c286) "His words, our question": mv_p43_05.jpg shows one made-up person beside a named speaker
+WARN  COUNTERPARTY: 40 exception(s), each to be read by the fact-checker:
+WARN     c05: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c06: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c07: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c08: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c23: not a deal: a list of competitors in a yearly report, reviewed by source-researcher, 2026-12-30
+WARN     c24: not a deal: a list of competitors in a yearly report, reviewed by source-researcher, 2026-12-30
+WARN     c30: not a deal: how an accounting line is made up, reviewed by source-researcher, 2026-12-30
+WARN     c84: not a deal: the filing does not name the customer, reviewed by source-researcher, 2026-12-30
+WARN     c108: closed 2008-05-08
+WARN     c112: closed 2016-02-17
+WARN     c117: closed 2016-04-25
+WARN     c118: closed 2019-09-16
+WARN     c132: closed 2015-09-22
+WARN     c144: closed 2018-07-06
+WARN     c148: closed 2018-07-06
+WARN     c149: closed 2021-04-20
+WARN     c150: closed 2021-04-20
+WARN     c152: closed 2025-08-14
+WARN     c165: closed 2025-08-14
+WARN     c191: closed 2026-02-02
+WARN     c192: closed 2026-02-10
+WARN     c193: closed 2026-10-31
+WARN     c211: closed 2026-04-15
+WARN     c214: closed 2026-10-22
+WARN     c216: closed 2026-10-31
+WARN     c219: not a deal: a dividend to all shareholders, reviewed by source-researcher, 2026-12-30
+WARN     c246: not a deal: a yearly charge in Marvell's own accounts, reviewed by source-researcher, 2026-12-30
+WARN     c261: closed 2018-07-06
+WARN     c262: closed 2018-07-06
+WARN     c280: not a deal: this row only explains what data centres are, reviewed by source-researcher, 2026-12-30
+WARN     c284: not a deal: what the company makes, reviewed by source-researcher, 2026-12-30
+WARN     c287: closed 2018-07-06
+WARN     c288: not a deal: Murphy's own verdict on two finished deals, reviewed by source-researcher, 2026-12-30
+WARN     c291: closed 2018-07-06
+WARN     c292: closed 2018-07-06
+WARN     c293: closed 2021-04-20
+WARN     c294: closed 2018-07-06
+WARN     c298: closed 2021-04-20
+WARN     c301: closed 2019-11-05
+WARN     c305: closed 2019-11-05
+WARN  COUNTERPARTY: 2 deal row(s) with no current look at the other party's own filings (FAIL at upload for videos from 2026-12-29):
+WARN     c217 "CASH OUT, same nine months: own shares bought back, 600.0 million.": needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files: why>" (or "closed <date>", or "not a deal: <why>")
+WARN     c218 "PROMISES TO SUPPLIERS: 12,091.2 million dollars of purchases it must pay for, at": needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files: why>" (or "closed <date>", or "not a deal: <why>")
+PASS  SOURCES-ROWS: every ledger row the script speaks (168 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 35 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 264 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 10 quote moments of Matt Murphy, first at word 138, longest stretch 597 words of 2849
+WARN  NAMES: 41 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Out of every 100 dollars of that, 84 came from data centres, the huge halls of computers b"
+WARN     Avera: "In 2019 it bought a company called Avera to build that business."
+WARN     Barbie: ""Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that T"
+WARN     Bit: "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Ma"
+WARN     CNBC: "Huang gave one himself, on CNBC, the morning of the deal."
+WARN     Carnegie: "A jury had found against it about three years earlier, in a patent case brought by Carnegi"
+WARN     Cavium: "In November 2017, Marvell announced that it was buying Cavium, another chip maker, for abo"
+WARN     Christmas: "By Christmas they had working chips but nobody to sell them to."
+WARN     Dai: "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+WARN     Dreamhouse: ""Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that T"
+WARN     Fusion: "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and a"
+WARN     GPUs: "It's "to reduce their dependence on Nvidia GPUs", the AI chips Nvidia sells."
+WARN     Google: "What he wanted to sell instead was chips for the big data centres that companies like Goog"
+WARN     Hardware: "And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies "
+WARN     Hurlston: "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a la"
+WARN     Indonesia: "Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair tec"
+WARN     Inphi: "In October 2020 it agreed to buy Inphi, whose parts help carry data as light between compu"
+WARN     Integrated: "When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd s"
+WARN     Lumentum: "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a la"
+WARN     Marvell: "Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 "
+WARN     Matt: "His name is Matt Murphy."
+WARN     Maxim: "When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd s"
+WARN     Mellon: "A jury had found against it about three years earlier, in a patent case brought by Carnegi"
+WARN     Meta: "What he wanted to sell instead was chips for the big data centres that companies like Goog"
+WARN     Michael: "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a la"
+WARN     Murphy: "His name is Matt Murphy."
+WARN     NVLink: "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and a"
+WARN     Pantas: "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+WARN     Personal: "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Ma"
+WARN     Sehat: "Back on 1 April 2016, the board ended the employment of both founders who ran the company,"
+WARN     Services: "In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that inclu"
+WARN     Sutardja: "Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair tec"
+WARN     Switzerland: "On 2 June 2026, on a stage in Taipei, he said that in many ways, "we are the Switzerland o"
+WARN     TPU: "Those chips aren't Google's own AI chip, the TPU."
+WARN     Tom: "And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies "
+WARN     UBS: "A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS"
+WARN     University: "A jury had found against it about three years earlier, in a patent case brought by Carnegi"
+WARN     Web: "In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that inclu"
+WARN     Weili: "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+WARN     Wi-Fi: "The next year Marvell sold its Wi-Fi business."
+PASS  FIX-QUOTES: reviewed script = commit eac5d31d; no changed sentence
+PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
+WARN  REVIEWED-VERSION: 2026-12-31_fact_review_draft9_r2.md read claims.yaml 3a62296da134, but the ledger now is 2d6424793317: rows were edited after the review (the fact-checker opens them again, then a new review file)
+WARN  LEDGER-CHANGED: 3 claims row(s) have a different says/quote (or are new) since the ledger the reviewer was given (blob 60eca3e7d982bbed33e094cf16d09bc078370259): the fact-checker re-opens c316, c317, c318
+
+0 FAIL, 25 WARN  (stage: script)
