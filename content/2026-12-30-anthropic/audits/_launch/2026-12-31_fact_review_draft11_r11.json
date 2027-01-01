@@ -2391,7 +2391,12 @@
     ]
   },
   "launched": "2026-12-31 22:26 ET",
-  "state": "launched",
+  "state": "saved",
   "albert_word": null,
-  "frames": []
+  "frames": [],
+  "saved": "2026-12-31 22:37 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 1,
+  "report_sha256": "3bed515391bb9d56593eff7eb7255979862b021c13cf36ea44a309e38264fa0a"
 }
