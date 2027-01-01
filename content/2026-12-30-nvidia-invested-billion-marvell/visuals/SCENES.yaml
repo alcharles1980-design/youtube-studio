@@ -3788,7 +3788,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
+  source_line: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026.'
 - paragraph: 28
   scene: c5b
   headline: Chips that attach to Google’s TPU
@@ -3822,7 +3822,7 @@ scenes:
     seconds: 5.56
     text:
       type: name
-      words: 'Broadcom: to develop and supply the TPU'
+      words: 'Broadcom: to develop and supply future TPUs'
       arrives_on: develop and supply
       place: bottom left
       at_about_s: 579.32
@@ -3877,6 +3877,7 @@ scenes:
     layout: photo
     rows:
     - c61
+    - c316
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -3904,7 +3905,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
+  source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; Nvidia glossary, read 31 Dec 2026.'
 - paragraph: 28
   scene: c5c
   headline: Already working together
@@ -3938,7 +3939,7 @@ scenes:
     seconds: 6.3
     text:
       type: figure
-      words: All four of the biggest US cloud firms
+      words: All four big US cloud firms, Murphy says
       arrives_on: all four
       place: bottom left
       at_about_s: 596.21
@@ -3955,7 +3956,7 @@ scenes:
   source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; earnings call, 1 Dec 2026.'
 - paragraph: 29
   scene: c5d
-  headline: A warrant for 59 million shares
+  headline: 'A warrant: up to 59 million shares'
   spoken: In August 2026, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, which would be about 6 percent of the company, at a fixed price.
   t0: 599.02
   dur: 11.84
@@ -3998,7 +3999,7 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       terms:
-      - big: Up to 59m
+      - big: Up to about 59m
         small: Marvell shares, at a fixed price
         claim: c63
         'on': 59 million
@@ -4206,10 +4207,10 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.'
+  source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; our sum.'
 - paragraph: 29
   scene: c5fb
-  headline: More each year than all its sales
+  headline: A year of that beats all its sales
   spoken: Spread evenly, that's about 18 billion a year, more than twice what Marvell sold to everyone in its last full year.
   t0: 632.36
   dur: 7.77
@@ -4265,7 +4266,7 @@ scenes:
       bars:
       - label: Needed a year (our sum)
         value: 18461538462
-        shown: $18bn
+        shown: About $18bn
         claim: c310
         'on': more than twice
         colour: yellow
@@ -4281,7 +4282,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.'
+  source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-K, 11 Mar 2026; our sums.'
 - paragraph: 30
   scene: c5g
   headline: A ceiling, not a promise
@@ -4428,6 +4429,7 @@ scenes:
       at_about_s: 661.76
     layout: photo
     rows:
+    - c71
     - c75
     credit: ILLUSTRATION
     shot:
@@ -4436,10 +4438,10 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell joint prospectus, 22 Dec 2026; our sum.'
+  source_line: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view.'
 - paragraph: 30
   scene: c5i
-  headline: What the accounts say it’s worth
+  headline: What the accounts valued it at
   spoken: The accounts valued the right at 8.1 billion dollars the day it was given, and take that off sales as Google buys.
   t0: 664.57
   dur: 8.15
@@ -4450,7 +4452,7 @@ scenes:
     seconds: 5.19
     text:
       type: figure
-      words: Booked at $8.1bn on the day
+      words: Valued at $8.1bn on the day
       arrives_on: 8.1 billion
       place: top right
       at_about_s: 666.95
@@ -4458,6 +4460,8 @@ scenes:
     layout: photo
     rows:
     - c70
+    - c63
+    - c64
     credit: ILLUSTRATION
     graphic:
       design: number
@@ -4490,7 +4494,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Form 8-K, 19 Aug 2026.'
 - paragraph: 30
   scene: c5j
   headline: Others got rights too

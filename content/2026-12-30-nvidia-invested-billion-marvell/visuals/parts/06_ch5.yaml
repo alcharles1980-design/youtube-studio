@@ -4,7 +4,7 @@ scenes:
 - p: 28
   id: c5a
   headline: Google gets a right to buy
-  src: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
+  src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026.'
   pics:
   - f: Nvidia had paid
     'on': paid
@@ -49,7 +49,7 @@ scenes:
     rows: [c61]
   - f: Broadcom says
     'on': develop and supply
-    t: 'Broadcom: to develop and supply the TPU'
+    t: 'Broadcom: to develop and supply future TPUs'
     k: name
     at: BL
     sh: m i g p c
@@ -59,7 +59,7 @@ scenes:
 - p: 28
   id: c5bb
   headline: What Marvell’s chips do
-  src: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Nvidia glossary, read 31 Dec 2026.'
   pics:
   - f: Marvell's chips work
     'on': alongside
@@ -78,7 +78,7 @@ scenes:
     sh: m i g p w
     set: chat screen on a phone
     s: a person’s hands holding a phone with a plain glowing chat bubble screen on a bus
-    rows: [c61]
+    rows: [c61, c316]
     people: true
   - f: and others handle
     'on': storage
@@ -105,7 +105,7 @@ scenes:
     rows: [c61]
   - f: By December
     'on': all four
-    t: All four of the biggest US cloud firms
+    t: All four big US cloud firms, Murphy says
     k: figure
     at: BL
     sh: w o a p w
@@ -114,7 +114,7 @@ scenes:
     rows: [c80]
 - p: 29
   id: c5d
-  headline: A warrant for 59 million shares
+  headline: 'A warrant: up to 59 million shares'
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our sum.'
   pics:
   - f: In August 2026
@@ -137,7 +137,7 @@ scenes:
     rows: [c63, c64]
     g:
       terms:
-      - {big: Up to 59m, small: 'Marvell shares, at a fixed price', claim: c63, 'on': 59 million, colour: yellow}
+      - {big: Up to about 59m, small: 'Marvell shares, at a fixed price', claim: c63, 'on': 59 million, colour: yellow}
       title: GOOGLE'S WARRANT
   - f: which would be
     'on': 6 percent
@@ -187,7 +187,7 @@ scenes:
 - p: 29
   id: c5f
   headline: Filling the whole card
-  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.'
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; our sum.'
   pics:
   - f: We multiplied
     'on': multiplied
@@ -225,8 +225,8 @@ scenes:
     rows: [c309]
 - p: 29
   id: c5fb
-  headline: More each year than all its sales
-  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums.'
+  headline: A year of that beats all its sales
+  src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-K, 11 Mar 2026; our sums.'
   pics:
   - f: Spread evenly
     'on': 18 billion
@@ -253,7 +253,7 @@ scenes:
     g:
       title: A YEAR OF GOOGLE STEPS VS ALL SALES
       bars:
-      - {label: Needed a year (our sum), value: 18461538462, shown: $18bn, claim: c310, 'on': more than twice, colour: yellow}
+      - {label: Needed a year (our sum), value: 18461538462, shown: About $18bn, claim: c310, 'on': more than twice, colour: yellow}
       - {label: 'All Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': everyone, colour: cyan}
 - p: 30
   id: c5g
@@ -291,7 +291,7 @@ scenes:
 - p: 30
   id: c5h
   headline: Below Google’s price
-  src: 'Facts: Marvell joint prospectus, 22 Dec 2026; our sum.'
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view.'
   pics:
   - f: In mid-December
     'on': market price
@@ -324,21 +324,21 @@ scenes:
     sh: m i g p c
     set: price tag on a shelf
     s: a blank price tag with a string tied around a plain box on a shop shelf
-    rows: [c75]
+    rows: [c71, c75]
 - p: 30
   id: c5i
-  headline: What the accounts say it’s worth
-  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  headline: What the accounts valued it at
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Form 8-K, 19 Aug 2026.'
   pics:
   - f: The accounts valued
     'on': 8.1 billion
-    t: Booked at $8.1bn on the day
+    t: Valued at $8.1bn on the day
     k: figure
     at: TR
     sh: w i g p w
     set: accountant study with ledgers
     s: a warm accountant’s study with stacked ledgers and a brass lamp
-    rows: [c70]
+    rows: [c70, c63, c64]
     g: {design: number, id: c70, label: 'Marvell''s own value for the right, 18 August 2026', places: 1}
   - f: and take that off
     'on': off sales
