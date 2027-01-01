@@ -128,7 +128,7 @@ scenes:
   source_line: 'Credo Forms 8-K, 14 February and 31 May 2023.'
 - paragraph: 3
   scene: h03
-  headline: Why did Musk's company choose copper?
+  headline: 'Musk''s company: from light to copper'
   spoken: So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?
   t0: 26.63
   dur: 6.74
@@ -137,7 +137,7 @@ scenes:
     from_words: So why did
     words: So why did Musk's company swap light-carrying cables
     seconds: 2.34
-    text: {type: label, words: 'Swapped out: light-carrying cables', arrives_on: light-carrying, place: bottom left, at_about_s: 28.6}
+    text: {type: label, words: 'Swapped out: light-carrying cables', arrives_on: So why, place: bottom left, at_about_s: 26.8}
     layout: photo
     rows: [c06]
     credit: ILLUSTRATION
@@ -146,7 +146,7 @@ scenes:
     from_words: for Brennan's copper
     words: for Brennan's copper ones,
     seconds: 2.34
-    text: {type: label, words: 'Swapped in: Brennan''s copper cables', arrives_on: copper, place: top right, at_about_s: 30.5}
+    text: {type: label, words: 'Swapped in: Brennan''s copper cables', arrives_on: for, place: top right, at_about_s: 29.6}
     layout: photo
     rows: [c06]
     credit: ILLUSTRATION
