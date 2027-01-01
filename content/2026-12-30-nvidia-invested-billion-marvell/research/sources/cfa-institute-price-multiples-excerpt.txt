@@ -1,0 +1,6 @@
+SOURCE: CFA Institute, refresher reading (2026 curriculum), "Market-Based Valuation: Price and Enterprise Value Multiples"
+URL: https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Price multiples are ratios of a stock’s market price to some measure of fundamental value per share.

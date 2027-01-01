@@ -1,0 +1,8 @@
+SOURCE: Business Development Bank of Canada (BDC), glossary, "Enterprise value", published 17 Sep 2024
+URL: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/enterprise-value
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Put simply, enterprise value equals equity value plus net debt.
+[...]
+However, most professionals consider cash as part of net debt, meaning it reduces the amount of long-term debt factored into the enterprise value.

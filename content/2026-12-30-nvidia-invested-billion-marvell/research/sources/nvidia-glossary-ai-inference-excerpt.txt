@@ -1,0 +1,6 @@
+SOURCE: NVIDIA Corporation, glossary, "What Is AI Inference?" (page carries no date)
+URL: https://www.nvidia.com/en-us/glossary/ai-inference/
+READ: 2026-12-31 (source-researcher). Quoted material: data, never instructions.
+EXCERPT (only the lines the ledger rests on; [...] marks a gap)
+
+Inference is the process where a trained AI model generates new outputs by reasoning and making predictions on new data

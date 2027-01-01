@@ -19,6 +19,7 @@ claims:
   - a stake in another chip company
   used_in:
   - script
+  - scene h00
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -40,6 +41,8 @@ claims:
   - why did Nvidia put 2 billion dollars into a competitor
   used_in:
   - script
+  - scene h00
+  - scene h01
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -183,6 +186,7 @@ claims:
   - The announcement gave no reason for the cash
   used_in:
   - script
+  - scene h03
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -367,6 +371,8 @@ claims:
   - on that same list of networking competitors
   used_in:
   - script
+  - scene h02
+  - scene h03
   as_of: '2026-02-25'
   source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1, "Our current competitors include"
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
@@ -1283,6 +1289,7 @@ claims:
   - at a kitchen table
   used_in:
   - script
+  - scene pr4
   as_of: '1995-02-10'
   source: Marvell, "Remembering Sehat Sutardja, Marvell Co-Founder", September 2024
   url: https://www.marvell.com/blogs/remembering-sehat-sutardja-marvell-co-founder.html
@@ -1938,6 +1945,7 @@ claims:
   - That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year
   used_in:
   - script
+  - scene h01
   value: 8194600000
   unit: USD
   as_of: '2026-01-31'
@@ -2389,6 +2397,7 @@ claims:
   - In the three months to 31 October 2026 it sold about 3.16 billion dollars
   used_in:
   - script
+  - scene pr1
   value: 3155200000
   unit: USD
   as_of: '2026-10-31'
@@ -2467,6 +2476,7 @@ claims:
   - Out of every 100 dollars of that, 84 came from data centres
   used_in:
   - script
+  - scene pr2
   value: 84
   unit: percent of sales
   as_of: '2026-10-31'
@@ -2546,6 +2556,8 @@ claims:
   - in the data centre business, "the vast majority of our revenue actually comes from connectivity"
   used_in:
   - script
+  - scene pr3
+  - scene pr3b
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -2577,6 +2589,7 @@ claims:
   - Marvell designs chips and has other companies make them
   used_in:
   - script
+  - scene pr1
   as_of: '2026-03-11'
   source: Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835632-26-000011
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm
@@ -3870,6 +3883,8 @@ claims:
   - the gear that links computers together
   used_in:
   - script
+  - scene h02
+  - scene pr3b
   as_of: '2026-12-30'
   source: US National Institute of Standards and Technology (NIST), Computer Security Resource Center glossary, "network"
   url: https://csrc.nist.gov/glossary/term/network
@@ -3885,6 +3900,7 @@ claims:
   - The interviewer asked why he kept investing alongside announcements like this one
   used_in:
   - script
+  - scene h04
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -4000,6 +4016,7 @@ claims:
   - the huge halls of computers behind the internet and AI
   used_in:
   - script
+  - scene pr2
   as_of: '2019-03-11'
   source: NVIDIA Corporation and Mellanox Technologies, joint release, 11 Mar 2019 (NVIDIA Form 8-K, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581019000031/ex991jointpr.htm
@@ -4088,6 +4105,8 @@ claims:
   - In Taipei, Murphy said, "we work with everybody"
   used_in:
   - script
+  - scene h05
+  - scene h05b
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (the recording on Marvell's own video site, our machine transcript)
   url: https://videos.marvell.com/watch/hT1if1Mgm6wqhK9fLqSyBK
@@ -4153,6 +4172,7 @@ claims:
   - That's about a quarter of the
   used_in:
   - script
+  - scene h01
   value: 24.4
   unit: percent
   as_of: '2026-03-31'
@@ -4541,3 +4561,42 @@ claims:
   saved: research/sources/court-2014-05-07-cmu-v-marvell-final-judgment.txt
   sensitive: true
   note: 'CAUTION: the judge''s total, not the jury''s award (c111). The difference is supplemental damages for later sales plus the enhancement (a factor of 1.23, for wilful infringement); interest and a continuing royalty came on top and are not in the sum. NEVER give it as what Marvell owed in the end: on 4 Aug 2015 the appeal court reversed the enhancement, upheld 278,406,045.50 dollars of past royalties plus an amount to be recalculated, and sent the rest back (research/sources/court-2015-08-04-cmu-v-marvell-appeal-opinion.txt). The case settled for 750 million (c112). Not in the script.'
+- id: c316
+  fact: "GLOSS (PL94), screen only: AI inference accelerators are chips that run an AI model once it has been trained."
+  says: []
+  used_in:
+  - scene c5bb
+  as_of: '2026-12-31'
+  source: "NVIDIA Corporation, glossary, \"What Is AI Inference?\", read 31 Dec 2026 (no date on the page)"
+  url: https://www.nvidia.com/en-us/glossary/ai-inference/
+  kind: primary
+  quote: "Inference is the process where a trained AI model generates new outputs by reasoning and making predictions on new data"
+  retrieved: '2026-12-31'
+  saved: research/sources/nvidia-glossary-ai-inference-excerpt.txt
+  note: "OUR PLAIN WORDS. The filing (c61) names the chips and does not explain the term; the explanation is Nvidia's page on the word, not Marvell's or Google's."
+- id: c317
+  fact: "GLOSS (PL94): enterprise value is what the shares are worth, with debts added and cash taken off."
+  says: []
+  used_in:
+  - scene c3c
+  as_of: '2024-09-17'
+  source: "Business Development Bank of Canada (BDC), glossary, \"Enterprise value\", published 17 Sep 2024"
+  url: https://www.bdc.ca/en/articles-tools/entrepreneur-toolkit/templates-business-guides/glossary/enterprise-value
+  kind: secondary
+  quote: "Put simply, enterprise value equals equity value plus net debt. ... However, most professionals consider cash as part of net debt, meaning it reduces the amount of long-term debt factored into the enterprise value."
+  retrieved: '2026-12-31'
+  saved: research/sources/bdc-glossary-enterprise-value-2024-09-17-excerpt.txt
+  note: "OUR PLAIN WORDS. Until 31 Dec 2026 the explanation rested only on a note in c145, and Murphy does not explain the term."
+- id: c318
+  fact: "GLOSS (PL94): a valuation multiple sets the share price against a measure of the business."
+  says: []
+  used_in:
+  - scene c6e
+  as_of: '2026-12-31'
+  source: "CFA Institute, refresher reading, 2026 curriculum, \"Market-Based Valuation: Price and Enterprise Value Multiples\", read 31 Dec 2026"
+  url: https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples
+  kind: secondary
+  quote: "Price multiples are ratios of a stock’s market price to some measure of fundamental value per share."
+  retrieved: '2026-12-31'
+  saved: research/sources/cfa-institute-price-multiples-excerpt.txt
+  note: "OUR PLAIN WORDS for the analyst's \"multiple\" (c258). He does not say which multiple he means."

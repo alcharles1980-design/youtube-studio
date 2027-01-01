@@ -1,8 +1,10 @@
 # sha256 of the saved evidence files (pipeline/qa/evidence_check.py --stamp)
 b8286190b33291726de9026879bc81f2e11e9b7364b5ab2c2456c3ee01434852  research/sources/abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+80b96cb4b7f80da376c767837986bbee62baaef51ea2009fd3cec9d4d8683c69  research/sources/bdc-glossary-enterprise-value-2024-09-17-excerpt.txt
 3d30917bdaaa0c04b1bde9bbbdf286ba056ba8df3ea3b495b7f175ad6e094aad  research/sources/berkeley-2014-03-kuh-lecture-sutardja-captions-excerpt.txt
 a9a535e8a35f84681a08b916c6481dc841887221d3594662e86f69af8c68ab7a  research/sources/berkeley-2024-09-sutardja-has-died-excerpt.txt
 daf3d47afa11720eae706236248cddc6396a4f23147d917bb0ed475ddac104b6  research/sources/broadcom-2026-04-06-8k-google-tpu.txt
+677630bf410120c6d5014f718a6b0e92d196ce252cb7ecc18894cc25107a633f  research/sources/cfa-institute-price-multiples-excerpt.txt
 b80a8b468e2787e5c168a925a9b3cb07736bad5f5d7f1f41266462451a7ccd0b  research/sources/cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt
 da10ab98ff65a3e68ba87295214f3d28a74aedbfc3a2ccd4159419d29bb46522  research/sources/court-2013-01-14-cmu-v-marvell-judgment-on-jury-verdict.txt
 e1fbe4dd27198adf3b7aa3b0f85ffc3dcf07c8b9fb415bfc0d0e0788749b774f  research/sources/court-2014-05-07-cmu-v-marvell-final-judgment.txt
@@ -52,6 +54,7 @@ ddd21ce506dcba6dbb44f116a54576bd61d00564f42394adc1e28447d30c83dd  research/sourc
 55eb1087c6195ac3aacc4c4b5723af6867016374dd9b9c3cac5049b5f50365fd  research/sources/nvidia-2026-02-25-10k-gpu-excerpt.txt
 faec8a6326002e8095cbd370758bf3b7b56a270e1fbdb7b0cdee31e64b8ac81d  research/sources/nvidia-2026-03-31-press-release-marvell.txt
 15036e7a83d49fdf6f97b7c803546d65ea8cc4d0e354af9c6b16fda8eca058f3  research/sources/nvidia-2026-05-20-10q-excerpt.txt
+da2e6cfc11c7431918cfa46573e98d429ff1f483ad4d6cc958802c333f76ee66  research/sources/nvidia-glossary-ai-inference-excerpt.txt
 b78026c5687c82116a856c19831960fb5d9e5f8fa683a961d6de81c7a62fe104  research/sources/recordings-heard-2026-12-30-keynote-and-cnbc.txt
 4f42a2f5cd8bf125b14b29c84995c852aead09f54f6c762ef0f5b90b93fb64ef  research/sources/sec-2008-05-08-lr20559-marvell-dai.txt
 6c95af8ffa1a30863216446b81cdda90124cd43725469345ef7e1320dc8468f9  research/sources/sec-2019-09-16-release-2019-175-marvell.txt
