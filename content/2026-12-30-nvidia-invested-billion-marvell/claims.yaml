@@ -21,6 +21,7 @@ claims:
   - script
   - scene h00
   - scene c3j
+  - scene c4e
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -44,6 +45,11 @@ claims:
   - script
   - scene h00
   - scene h01
+  - scene c4d
+  - scene c4e
+  - scene c4j
+  - scene c4jb
+  - scene c4kb
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -63,6 +69,7 @@ claims:
   - add the 22 million or so that its Marvell stake can turn into
   used_in:
   - script
+  - scene c4e
   value: 21778000
   unit: common shares
   as_of: '2026-03-31'
@@ -111,6 +118,7 @@ claims:
   - These shares count in some votes, but not in the one that picks Marvell's board
   used_in:
   - script
+  - scene c4f
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -139,6 +147,7 @@ claims:
   - Nvidia can't ask for the money back
   used_in:
   - script
+  - scene c4f
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -171,6 +180,7 @@ claims:
   - It fits what the two companies agreed to build
   used_in:
   - script
+  - scene c4g
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -188,6 +198,7 @@ claims:
   used_in:
   - script
   - scene h03
+  - scene c4hb
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -206,6 +217,7 @@ claims:
   - Marvell brings custom chips and networking, Nvidia brings other parts of the system
   used_in:
   - script
+  - scene c4g
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -223,6 +235,7 @@ claims:
   - Nvidia and Marvell agreed to work on it together
   used_in:
   - script
+  - scene c4h
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -267,6 +280,8 @@ claims:
   - what Huang said about customers in Taipei
   used_in:
   - script
+  - scene c4k
+  - scene c4kb
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -340,7 +355,7 @@ claims:
   fact: 'Huang walks on: "The next trillion-dollar company, ladies and gentlemen."'
   says: []
   used_in:
-  - outline
+  - scene c4k
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -404,6 +419,7 @@ claims:
   - Murphy worked on the partnership personally, Marvell's board later said
   used_in:
   - script
+  - scene c4hb
   as_of: '2026-05-13'
   source: Marvell Technology, Inc., 2026 proxy statement (DEF 14A), filed 13 May 2026, accession 0001104659-26-060253
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926060253/tm261486-1_def14a.htm
@@ -436,6 +452,9 @@ claims:
   - just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs. It's "to reduce their dependence on Nvidia GPUs"
   used_in:
   - script
+  - scene c4c
+  - scene c4cb
+  - scene c4d
   as_of: '2026-04-02'
   source: Luke James, "Why Nvidia just poured $2 billion into AI ASIC competitor Marvell", Tom's Hardware, about 1 Apr 2026
   url: https://www.tomshardware.com/tech-industry/nvidia-invests-2-billion-in-marvell-whose-biggest-clients-are-trying-to-replace-nvidia-chips
@@ -649,6 +668,7 @@ claims:
   - That gives Nvidia a vote on both sides
   used_in:
   - script
+  - scene c4f
   as_of: '2026-12-15'
   source: Marvell Technology, Inc. and Lumentum Holdings Inc., joint proxy statement/prospectus (Form 424B3), filed 22 Dec 2026, accession 0001104659-26-140110
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926140110/tm2630233-11_424b3.htm
@@ -663,7 +683,7 @@ claims:
   fact: 'Marvell votes on record at 15 December 2026: 877,510,780 ordinary shares.'
   says: []
   used_in:
-  - outline
+  - scene c4e
   value: 877510780
   unit: common shares
   as_of: '2026-12-15'
@@ -697,6 +717,7 @@ claims:
   - about 2.4 percent of Marvell's shares
   used_in:
   - script
+  - scene c4e
   value: 2.42
   unit: percent
   as_of: '2026-12-15'
@@ -1180,6 +1201,7 @@ claims:
   - Amazon got a right like this in 2024
   used_in:
   - script
+  - scene c4b
   value: 5
   unit: years
   as_of: '2024-12-02'
@@ -2633,6 +2655,7 @@ claims:
   - chips designed around a single customer's needs
   used_in:
   - script
+  - scene c4ab
   as_of: '2026-03-11'
   source: Marvell Technology, Inc., Form 10-K for the year to 31 Jan 2026 (fiscal 2026), filed 11 Mar 2026, accession 0001835632-26-000011
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm
@@ -3579,6 +3602,7 @@ claims:
   - the biggest cloud companies would build their own AI chips
   used_in:
   - script
+  - scene c4a
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
@@ -3595,6 +3619,7 @@ claims:
   - Marvell bet on custom
   used_in:
   - script
+  - scene c4ab
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
@@ -3966,6 +3991,8 @@ claims:
   used_in:
   - script
   - scene h04
+  - scene c4i
+  - scene c4jb
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -3982,6 +4009,8 @@ claims:
   - the partnership expands Nvidia's ecosystem
   used_in:
   - script
+  - scene c4ib
+  - scene c4kb
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -3998,6 +4027,7 @@ claims:
   - With Marvell, he said, it was about chips made to a customer's own needs
   used_in:
   - script
+  - scene c4ib
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -4018,6 +4048,7 @@ claims:
   - Asked about the 2 billion dollars of stock
   used_in:
   - script
+  - scene c4j
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -4034,6 +4065,7 @@ claims:
   - Murphy, on the same programme, called the money "an infusion of capital" that would help Marvell grow
   used_in:
   - script
+  - scene c4jb
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -4109,6 +4141,7 @@ claims:
   - the AI chips Nvidia sells
   used_in:
   - script
+  - scene c4cb
   as_of: '2026-02-25'
   source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
@@ -4467,6 +4500,8 @@ claims:
   - a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it
   used_in:
   - script
+  - scene c4g
+  - scene c4h
   as_of: '2026-03-31'
   quote: For customers developing custom XPUs, NVLink Fusion enables a heterogeneous AI infrastructure fully compatible with NVIDIA systems
 - id: c305
@@ -4475,6 +4510,7 @@ claims:
   - In 2019 it bought a company called Avera to build that business
   used_in:
   - script
+  - scene c4ab
   as_of: '2019-11-05'
   source: Marvell Technology Group Ltd., Form 10-K for the year to 1 Feb 2020 (fiscal 2020), filed 23 Mar 2020, accession 0001058057-20-000014
   url: https://www.sec.gov/Archives/edgar/data/1058057/000105805720000014/mrvl-20200201.htm
@@ -4613,6 +4649,7 @@ claims:
   - the circle of companies building on Nvidia's technology
   used_in:
   - script
+  - scene c4ib
   as_of: '2026-03-31'
   quote: offering customers building on NVIDIA architectures greater choice and flexibility
   note: 'Our plain words, not Huang''s: outside the quotation marks.'
