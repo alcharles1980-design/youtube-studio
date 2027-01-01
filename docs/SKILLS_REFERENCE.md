@@ -48,7 +48,7 @@ Ten were cloned into an empty folder outside this repo and scanned (no hidden te
 
 | Tool | Licence | Verdict |
 |---|---|---|
-| Barty-Bart/motion-graphics (3d83d98) | MIT; its sounds CC0 | **Installed: 99 recorded sound effects**, `channel/sounds/cc0/`, sources in `channel/sounds/sources.csv`. Ours were made in code, and our film bodies have none. One sample on the Credo opening went to Albert; no film uses them before his yes |
+| Barty-Bart/motion-graphics (3d83d98) | MIT; its sounds CC0 | **Installed: 99 recorded sound effects**, `channel/sounds/cc0/`, sources in `channel/sounds/sources.csv`. Ours were made in code, and our film bodies have none. A sample on the Credo opening (a whoosh at three turns, a soft hit on three numbers, a pop on list lines) went to Albert: "No, I don't like these sounds" (1 Jan 2027 17:15 ET). Saved, not used; he may look at other types later |
 | iart-ai/motion-skills (eaa7341) | MIT | **Installed: two skills**, `chart-animation` and `animation-principles`, our note on top |
 | AgriciDaniel/claude-shorts (a369fad) | MIT | **For Shorts, when they start:** score a passage on hook 30%, stands alone 25%, emotion 20%, value 15%, payoff 10%; cut only where a sentence ends and a pause is measured, 0.3 s after the last word. Its face tracking and Remotion captions: no use here |
 | kajisho5/ffmpeg-skill (79cd9ec) | MIT | **For Shorts, when they start:** captions spelled from our script and timed by the voice, a check against a platform's limits, one picture per spoken line to compare words and pictures. Sends no usage data by its own privacy page. Not installed: our checks cover long films |
@@ -63,4 +63,9 @@ Ten were cloned into an empty folder outside this repo and scanned (no hidden te
 | LPengYang/MotionClone (8b3d937) | none given | Nothing taken: research code from 2024-25 that copies the movement of someone else's video |
 | zhuyansen/awesome-claude-video-skills | not read | A directory: a place to look |
 
-**Ideas to try on one film first:** hold a chart's final state for 2 to 3 seconds; slow down at the turning point; ease a counted number and keep its digits one width; the rundown that comes back ticked at the end.
+**In use from now on** (Albert, 17:15 ET: "use whatever is applicable to help us do things better, more efficiently, straight away"), first on the Oracle and Anthropic body pictures; finished pictures are not redone for it:
+- choose the chart from the shape of the data, so the point shows before a label is read;
+- one thing moves at a time; slow down at the turning point; hold the final state 2 to 3 seconds;
+- a counted number eases to its end and its digits keep one width;
+- before any picture is paid for, read the plan as one line per spoken sentence with its picture beside it, and fix what does not match there.
+**To try on one film first:** a rundown that opens a film and comes back ticked off at the end.
