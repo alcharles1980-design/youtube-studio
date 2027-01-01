@@ -2044,7 +2044,6 @@ scenes:
         claim: c145
         'on': '85'
         colour: yellow
-      title: THE SIZE OF THE BET
     shot:
       framing: close
       place: inside
@@ -2246,7 +2245,7 @@ scenes:
     graphic:
       terms:
       - big: $10bn
-        small: Murphy's figure for Inphi, paid partly in Marvell shares
+        small: Murphy's figure, paid partly in Marvell shares
         claim: c150
         'on': 10 billion
         colour: yellow
@@ -2344,9 +2343,9 @@ scenes:
 - paragraph: 20
   scene: c3gb
   headline: We added up the losses
-  spoken: It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all.
+  spoken: It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all. In each of the
   t0: 343.18
-  dur: 10.37
+  dur: 11.85
   pictures:
   - file: visuals/backgrounds/mv_p20_04.jpg
     from_words: It made a net loss
@@ -2354,7 +2353,7 @@ scenes:
     seconds: 8.52
     text:
       type: sum
-      words: A net loss five years running
+      words: Losses, year by year
       arrives_on: five years
       place: lower band, full width
       at_about_s: 344.68
@@ -2368,7 +2367,7 @@ scenes:
     - c162
     credit: ILLUSTRATION
     graphic:
-      title: NET PROFIT OR LOSS, MARVELL
+      title: NET PROFIT OR LOSS
       bars:
       - label: Year to Jan 2021
         value: -277300000
@@ -2408,8 +2407,8 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/mv_p20_05.jpg
     from_words: 2.68 billion
-    words: 2.68 billion dollars in all.
-    seconds: 1.85
+    words: 2.68 billion dollars in all. In each of the
+    seconds: 3.33
     text:
       type: figure
       words: About $2.68bn of losses, our sum
@@ -2425,7 +2424,7 @@ scenes:
     graphic:
       design: number
       id: c256
-      label: of net losses over five years (our sum)
+      label: net losses over five years (our sum)
       places: 2
       about: true
     shot:
@@ -2437,21 +2436,21 @@ scenes:
   source_line: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
 - paragraph: 20
   scene: c3h
-  headline: The write-down
-  spoken: In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a charge on paper, with no cash going out.
-  t0: 353.55
-  dur: 12.59
+  headline: Writing down bought companies
+  spoken: last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a charge on paper, with no cash going out.
+  t0: 355.03
+  dur: 11.11
   pictures:
   - file: visuals/backgrounds/mv_p20_06.jpg
-    from_words: In each of the last
-    words: In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a
-    seconds: 9.63
+    from_words: last two of
+    words: last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a
+    seconds: 8.15
     text:
       type: sum
-      words: The charge for bought firms beat the loss
+      words: The write-down beat the net loss
       arrives_on: writing down
       place: lower band, full width
-      at_about_s: 356.65
+      at_about_s: 356.88
       number_style: B
     layout: chart
     rows:
@@ -2460,27 +2459,27 @@ scenes:
     - c162
     credit: ILLUSTRATION
     graphic:
-      title: WRITE-DOWN OF BOUGHT COMPANIES VS NET LOSS
+      title: YEARS TO FEBRUARY
       bars:
-      - label: Write-down, Feb 2024
+      - label: Write-down, 2024
         value: 1097900000
         shown: $1,097.9m
         claim: c246
         'on': writing down
         colour: yellow
-      - label: Net loss, Feb 2024
+      - label: Net loss, 2024
         value: 933400000
         shown: $933.4m
         claim: c161
         'on': bought
         colour: orange
-      - label: Write-down, Feb 2025
+      - label: Write-down, 2025
         value: 1052600000
         shown: $1,052.6m
         claim: c246
         'on': more than
         colour: yellow
-      - label: Net loss, Feb 2025
+      - label: Net loss, 2025
         value: 885000000
         shown: $885.0m
         claim: c162

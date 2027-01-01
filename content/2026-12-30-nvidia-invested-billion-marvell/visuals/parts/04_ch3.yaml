@@ -83,7 +83,6 @@ scenes:
     g:
       rings:
       - {share: 0.85, shown: 85%, label: 'of Marvell''s enterprise value, by his account', claim: c145, 'on': '85', colour: yellow}
-      title: THE SIZE OF THE BET
   - f: whole company
     'on': whole company
     t: 'Enterprise value: debts added, cash off'
@@ -179,7 +178,7 @@ scenes:
     rows: [c150, c149]
     g:
       terms:
-      - {big: $10bn, small: 'Murphy''s figure for Inphi, paid partly in Marvell shares', claim: c150, 'on': 10 billion, colour: yellow}
+      - {big: $10bn, small: 'Murphy''s figure, paid partly in Marvell shares', claim: c150, 'on': 10 billion, colour: yellow}
 - p: 20
   id: c3f
   headline: 'His verdict: home runs'
@@ -227,7 +226,7 @@ scenes:
   pics:
   - f: It made a net loss
     'on': five years
-    t: A net loss five years running
+    t: 'Losses, year by year'
     k: sum
     at: LB
     sh: w i g p c
@@ -235,7 +234,7 @@ scenes:
     s: a large mostly dark open office at night with a few desk lamps and city lights outside
     rows: [c158, c159, c160, c161, c162]
     g:
-      title: NET PROFIT OR LOSS, MARVELL
+      title: NET PROFIT OR LOSS
       bars:
       - {label: Year to Jan 2021, value: -277300000, shown: -$277.3m, claim: c158, 'on': net loss, colour: orange}
       - {label: Jan 2022, value: -421000000, shown: -$421.0m, claim: c159, 'on': five years, colour: orange}
@@ -251,15 +250,15 @@ scenes:
     set: coins draining through a funnel
     s: gold coins pouring through a brass funnel into a dark bowl, side light
     rows: [c163, c256]
-    g: {design: number, id: c256, label: of net losses over five years (our sum), places: 2, about: true}
+    g: {design: number, id: c256, label: net losses over five years (our sum), places: 2, about: true}
 - p: 20
   id: c3h
-  headline: The write-down
+  headline: Writing down bought companies
   src: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
   pics:
-  - f: In each of the last
+  - f: last two of
     'on': writing down
-    t: The charge for bought firms beat the loss
+    t: The write-down beat the net loss
     k: sum
     at: LB
     sh: c i g p w
@@ -267,12 +266,12 @@ scenes:
     s: a yellowing paper blueprint with faded ink lines under glass on a wooden table
     rows: [c246, c161, c162]
     g:
-      title: WRITE-DOWN OF BOUGHT COMPANIES VS NET LOSS
+      title: YEARS TO FEBRUARY
       bars:
-      - {label: 'Write-down, Feb 2024', value: 1097900000, shown: '$1,097.9m', claim: c246, 'on': writing down, colour: yellow}
-      - {label: 'Net loss, Feb 2024', value: 933400000, shown: $933.4m, claim: c161, 'on': bought, colour: orange}
-      - {label: 'Write-down, Feb 2025', value: 1052600000, shown: '$1,052.6m', claim: c246, 'on': more than, colour: yellow}
-      - {label: 'Net loss, Feb 2025', value: 885000000, shown: $885.0m, claim: c162, 'on': whole loss, colour: orange}
+      - {label: 'Write-down, 2024', value: 1097900000, shown: '$1,097.9m', claim: c246, 'on': writing down, colour: yellow}
+      - {label: 'Net loss, 2024', value: 933400000, shown: $933.4m, claim: c161, 'on': bought, colour: orange}
+      - {label: 'Write-down, 2025', value: 1052600000, shown: '$1,052.6m', claim: c246, 'on': more than, colour: yellow}
+      - {label: 'Net loss, 2025', value: 885000000, shown: $885.0m, claim: c162, 'on': whole loss, colour: orange}
   - f: charge on
     'on': charge on paper
     t: 'A charge on paper: no cash goes out'
