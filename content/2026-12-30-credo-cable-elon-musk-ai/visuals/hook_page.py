@@ -8,9 +8,10 @@ NUMBER_HOLDS = [
     (4.62, 9.63, 'More than all year-earlier sales'),
     (9.63, 12.18, 'About half'),
     (12.28, 14.925, 'No name'),
-    (20.16, 22.68, "Credo reports customer's cut"),
-    (22.78, 26.26, 'Credo blamed economy too'),
-    (30.72, 33.37, 'How safe is Credo?'),
+    (20.51, 23.03, "Credo reports customer's cut"),
+    (23.13, 26.69, 'Credo blamed economy too'),
+    (31.295, 34.635, 'How safe is Credo?'),
+    (34.635, 37.805, 'What could bring light back?'),
 ]
 
 if __name__ == '__main__':

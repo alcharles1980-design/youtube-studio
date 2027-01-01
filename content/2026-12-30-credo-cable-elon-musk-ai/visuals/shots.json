@@ -87,12 +87,20 @@
   "tone": "warm",
   "setting": "cut copper cable"
  },
- "cr_p03_coil": {
+ "cr_p03_pair": {
   "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "two cables side by side"
+ },
+ "cr_p03_glow": {
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "one cable on the floor"
+  "tone": "warm",
+  "setting": "one glowing cable close up"
  }
 }

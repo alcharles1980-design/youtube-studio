@@ -65,9 +65,15 @@ images:
     h: 1088
     setting: cut copper cable
     note: extreme close view of the cut end of one very thick round purple data centre cable on a dark slate workbench, the cut face showing several separate pairs of copper conductors, each pair wrapped in its own shiny silver foil, all inside a braided metal shield, sharp detail.
-  cr_p03_coil:
+  cr_p03_pair:
     p: 3
     w: 1920
     h: 1088
-    setting: one cable on the floor
-    note: one very thick round purple data centre cable wound as a single endless closed ring of several neat loops lying flat on a dark glossy floor in the lower half of the frame, a continuous smooth jacket all the way round with no end, no plug and no connector anywhere, one spotlight, server racks far behind.
+    setting: two cables side by side
+    note: two thick data centre cables lying side by side across a dark glossy floor in the lower half of the frame, seen from above at an angle, the first a translucent light-carrying cable glowing brilliant electric blue from inside along its whole length, the second a plain solid purple copper cable with no light, both running from edge to edge of the frame with no ends and no plugs anywhere, dim dark background above.
+  cr_p03_glow:
+    p: 3
+    w: 1920
+    h: 1088
+    setting: one glowing cable close up
+    note: close view of one thick clear cable sweeping in a wide curve from the lower left edge of the frame to the upper right edge, both ends far outside the frame, blazing from inside with intense warm golden and white light that spills onto a glossy black surface, small sparkles of light, deep black background, the cable uninterrupted with nothing attached to it.

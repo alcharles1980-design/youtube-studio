@@ -1,4 +1,4 @@
-# The opening's scene plan (hook v3 voice, 33.4 s; paragraphs 0 to 3). The body's scenes are added by the next pictures pass.
+# The opening's scene plan (hook v5 voice, 37.8 s; paragraphs 0 to 3). The body's scenes are added by the next pictures pass.
 # Times are video seconds; the builder re-times every picture from voice/hook_words.json.
 end:
   tail_s: 8
@@ -132,9 +132,9 @@ scenes:
 - paragraph: 3
   scene: h03
   headline: From light to copper
-  spoken: So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?
+  spoken: So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.
   t0: 26.63
-  dur: 6.74
+  dur: 11.17
   pictures:
   - file: visuals/backgrounds/cr_p03_fibre.jpg
     from_words: So why did
@@ -154,10 +154,10 @@ scenes:
     rows: [c06]
     credit: ILLUSTRATION
     shot: {framing: close, place: inside, angle: aerial, kind: photo, tone: warm}
-  - file: visuals/backgrounds/cr_p03_coil.jpg
+  - file: visuals/backgrounds/cr_p03_pair.jpg
     from_words: and how safe
-    words: and how safe is Credo?
-    seconds: 2.06
+    words: and how safe is Credo? By the end, you'll know both,
+    seconds: 3.56
     text: {number_style: O, type: key phrase, words: 'How safe is Credo?', arrives_on: how safe, place: 'lower band, full width', at_about_s: 31.6}
     layout: card
     graphic:
@@ -165,5 +165,18 @@ scenes:
       - {n: '1', text: 'Why copper?', 'on': and how}
       - {n: '2', text: 'How safe?', 'on': how safe}
     credit: ILLUSTRATION
-    shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
+    shot: {framing: wide, place: inside, angle: aerial, kind: chart, tone: cool}
+  - file: visuals/backgrounds/cr_p03_glow.jpg
+    from_words: and what could
+    words: and what could send AI builders back to light.
+    seconds: 2.93
+    text: {number_style: T, type: key phrase, words: 'What could bring light back?', arrives_on: what could, place: 'lower band, full width', at_about_s: 35.0}
+    layout: card
+    graphic:
+      list:
+      - {n: '1', text: 'Why copper?', 'on': and what}
+      - {n: '2', text: 'How safe?', 'on': and what}
+      - {n: '3', text: 'What could bring light back?', 'on': what could}
+    credit: ILLUSTRATION
+    shot: {framing: close, place: inside, angle: ground, kind: chart, tone: warm}
   source_line: 'Bill Brennan, Credo earnings call, 1 December 2026 (a third party''s transcript).'

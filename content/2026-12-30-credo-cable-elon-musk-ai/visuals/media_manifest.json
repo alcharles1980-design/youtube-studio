@@ -101,6 +101,20 @@
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
+   "path": "visuals/backgrounds/cr_p03_glow.jpg",
+   "sha256": "4b65e032d64509d765a3c1960491dc24cda7e66776cc057e2087ea420c86bd7b",
+   "size": 212482,
+   "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p03_glow.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/backgrounds/cr_p03_pair.jpg",
+   "sha256": "d2b5a4e02f58d217054dfb248accee219295b6d8aa00ca43073ef17333ffe914",
+   "size": 389146,
+   "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p03_pair.jpg",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
    "path": "visuals/depth/cr_p00_boxes.png",
    "sha256": "f8a0a662d42c7958c5dc69b907382b12ccdc2884c2e29c22864c13aac7ebd821",
    "size": 78948,
@@ -196,6 +210,20 @@
    "sha256": "7ceba9a44f9792a75e3d95ade8e4977bc15ff7531c3face8c17c0f5d33a5c8f5",
    "size": 348140,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_fibre.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/cr_p03_glow.png",
+   "sha256": "b00fd4529ae910d3d36aa1f5d440556ea514cb7024d5623ac9c088871d8d62e4",
+   "size": 182359,
+   "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_glow.png",
+   "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
+  },
+  {
+   "path": "visuals/depth/cr_p03_pair.png",
+   "sha256": "57e7103c958085e35d62a926a3a7cbeee155d25c4238fa35a1b1f64453fafd47",
+   "size": 64249,
+   "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p03_pair.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   }
  ]
