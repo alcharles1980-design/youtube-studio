@@ -7,7 +7,7 @@ bad = []
 def ok(c, m):
     if not c: bad.append(m)
 DESC = 'Jane Roe, a woman in her fifties, short straight silver hair parted on the left and tucked behind the ears, high forehead, long narrow face, thin dark brows, round steel glasses, straight nose, thin lips, no make-up, slim, a charcoal jacket over a white shirt'
-ALL = dict(hair='match', hairline='match', face='match', glasses='match', facial_hair='match', age='match', brows='match', eyes='near', nose='match', mouth='near')
+ALL = dict(hair='match', hairline='match', face='match', glasses='match', facial_hair='match', age='match', brows='match', eyes='near', nose='match', mouth='match')
 PAGES = [dict(url='https://a.example/team', caption='Jane Roe, chief executive', looked='2026-12-31'), dict(url='https://b.example/bio', caption='Ms Roe in 2025', looked='2026-12-31')]
 def case(feats=ALL, pages=PAGES, desc=DESC, note=None, name='2027-02-01-x', sheet=True, looked=True, touch=False, **more):
     v = pathlib.Path(tempfile.mkdtemp()) / name; (v / 'visuals/refs').mkdir(parents=True); (v / 'visuals/backgrounds').mkdir(); img = v / 'visuals/backgrounds/p1.jpg'; img.write_bytes(b'one')

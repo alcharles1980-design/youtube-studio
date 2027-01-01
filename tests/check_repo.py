@@ -39,8 +39,10 @@ if NO_TESTS: print('check_repo: !!! --no-tests: the test files are NOT run in th
 # they make do not meet a real one. The one heavy file, test_cloud_states.py, is given the real lock and runs its quick set when another job holds it (the check on GitHub, on an idle machine, runs it in full).
 TEST_LOCK = os.environ.get('YS_HEAVY_LOCK') or '/tmp/ys-heavy.lock'
 def test_env(name):
-    if name == 'test_cloud_states.py': return {'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
-    return {'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
+    # git tidies up in the background after a commit or a fetch: a clone made by a test was then reported as "left processes running" (twice on 31 Dec 2026, test_review_1217_struct.py)
+    quiet = {'GIT_CONFIG_COUNT': '2', 'GIT_CONFIG_KEY_0': 'gc.auto', 'GIT_CONFIG_VALUE_0': '0', 'GIT_CONFIG_KEY_1': 'maintenance.auto', 'GIT_CONFIG_VALUE_1': 'false'}
+    if name == 'test_cloud_states.py': return {**quiet, 'YS_HEAVY_LOCK': TEST_LOCK, 'YS_HEAVY_FALLBACK': 'quick'}
+    return {**quiet, 'YS_HEAVY_LOCK': f'/tmp/ys-heavy-tests.{os.getpid()}.lock'}
 HELD = {h for h in subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0') if h}
 HELD_DIRS = {str(par) for h in HELD for par in pathlib.PurePosixPath(h).parents if str(par) != '.'}
 def held(p):

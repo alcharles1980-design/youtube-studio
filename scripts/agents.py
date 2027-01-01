@@ -23,7 +23,7 @@ SHIP_HOLD_MIN = float(os.environ.get('SHIP_HOLD_MIN', '90'))      # a cut-off sh
 HELD = ('pushed', 'green', 'merged')                              # ship phases that have a pull request open or merged
 # Pages every agent may write in its own worktree (the step and state tools rebuild them); never part of a lease.
 RECORDS = ('sessions/*', 'learning/retros/*', 'content/BOARD.md', 'projects/*/STATE.md',
-           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
+           'evals/LESSONS_INDEX.md', 'learning/agents/*.md', 'learning/live/*', 'channel/CURRENT_RULES.md', 'docs/reviews/*.md')   # ship's prepare commits the generated ones
 # ops/fix_rounds.csv (APPEND_ONLY_RECORDS below) is also never part of a lease, but only for a commit that adds lines at its end.
 # After a review, these may still change without a new one: record pages only, never a script.
 RECORD_DIRS = ('sessions/', 'learning/', 'memory/', 'evals/', 'content/BOARD.md', 'projects/')

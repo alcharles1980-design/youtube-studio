@@ -15,3 +15,7 @@ Albert, 31 Dec 2026 23:14 ET, on eleven Marvell portraits made from vague words:
 - **Only** adults known for the public role the film is about. Head and shoulders, business clothes, plain painted ground: not in a place or an act nobody recorded (no courtroom, no handshake). Plainly a painting, labelled PAINTED PORTRAIT.
 - **Words decide the likeness.** Hair (colour, length, parting, grey), hairline, face shape, brows, eyes, glasses, nose, mouth, ears, facial hair, build. Anthropic's portraits, painted from a detailed paragraph, matched a captioned photo; Marvell's ("dark jacket, early fifties") matched nobody, and two men got one face.
 - **Limit:** a painting made from words resembles; it is not an exact copy of a face. That is why a person who does not pass gets no face.
+
+## The bar (Albert, 31 Dec 2026 23:42 ET: "portraits to be a true like resemblance.")
+- Beside the six features that must match, at most ONE other may be only near; none may miss.
+- The last question before PASS: would someone who knows the person name them without the label? If not, it is a REPAINT, whatever the features say.
