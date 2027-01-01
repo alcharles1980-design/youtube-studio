@@ -1,0 +1,80 @@
+images:
+  or_p00_phone:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: phone with a chat on a cafe table
+    note: close view of a modern smartphone lying on a wooden cafe table in warm morning sun, its screen showing a chat app as a few plain rounded message bubbles in blue and grey with completely blank insides, no text, no icons, no logos, a white coffee cup beside it, nothing else.
+  or_p00_laptop:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: person chatting on a laptop at night
+    note: over the shoulder view of exactly one person, a young man in a grey sweater, seen from behind on the left third of the picture, typing with both hands on a laptop at a kitchen table at night, the large screen facing the camera shows a chat conversation with several big solid bright blue message bubbles on the right and solid grey message bubbles on the left on a white background, the bubbles clearly visible with strong colour and blank insides, a warm lamp behind, nobody else in the picture, no text, no logos.
+    people: true
+  or_p00_frame:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: steel frame on Texas ground at first light
+    note: a very long, wide and low steel frame of an enormous warehouse-sized data centre hall under construction, rows and rows of bare steel columns and roof beams stretching into the distance, cranes lifting a beam, flat bare reddish Texas ground at first light, orange and blue sky, seen from a slightly raised viewpoint, no signs, no lettering.
+  or_p00_campus:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: data centre campus from the air at sunset
+    note: a huge data centre campus seen from high above at golden sunset, four long low plain grey buildings in a row with white cooling units on the flat roofs, an electricity substation beside them, flat dry land around, no signs, no windows, no lettering.
+  or_p01_hall:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: long server aisle
+    note: a long aisle inside a new data hall, tall black server racks on both sides with many small blue and green lights, orange and yellow cable bundles overhead, deep perspective, polished floor, nobody there.
+  or_p01_stage:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: conference hall seen from behind the speaker
+    note: a man with short grey-brown hair in a dark suit seen only from behind, standing at the front of a big stage under bright stage lights, facing a very large dim audience in a convention hall in 2007, completely plain dark backdrop, no screens with text, no banners, no signs, no lettering.
+    people: true
+  or_p01_office:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: deserted office of 1990
+    note: a deserted software company office at night in 1990, rows of desks with beige box computers switched off, one green desk lamp on, cardboard boxes packed with folders on the floor, chairs pushed back, venetian blinds, nobody there, no lettering.
+  or_p01_wall:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: red brick wall through a windscreen
+    note: a narrow dead-end alley seen from the driver's seat of a fast moving car, the alley runs straight ahead between two long brick side walls and ends in a high flat red brick wall facing the driver, very close, no doors and no windows anywhere, side walls and cobbled ground streaked with strong radial motion blur, steering wheel and dashboard at the bottom, warm evening light on the end wall, no signs, no lettering.
+    hard: true
+    hard_why: "the wall must close the road head on"
+  or_p02_team:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: engineers at screens in a modern office
+    note: several young engineers seen from behind at a long desk in a dim modern office in the evening, each large monitor filled with glowing colourful line charts and soft streams of abstract light, their faces not visible, no text, no logos, no lettering.
+    people: true
+  or_p02_pour:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: concrete foundation being poured at dawn
+    note: construction workers in orange high visibility vests and white hard hats seen from behind pouring wet concrete from a large concrete pump hose into a huge new foundation with steel reinforcing bars on bare earth at dawn, empty hall not yet built, no signs, no lettering.
+    people: true
+  or_p02_man:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: man facing a long brick wall at dusk
+    note: a man with short grey hair in a dark suit seen only from behind, standing alone on a narrow cobbled lane and facing a very high deep dark red brick wall that closes the end of the lane, the same deep red brickwork on both sides of the lane, soft flat overcast evening light with no shadows on the wall, no doors, no windows, no other people, no signs, no lettering.
+    people: true
+  or_p01_impact:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: red brick wall filling a windscreen
+    note: view from the driver's seat through a car windscreen, the dashboard and steering wheel at the bottom, a high solid red brick wall very close ahead filling the windscreen, the road streaked with motion blur, no signs, no lettering.

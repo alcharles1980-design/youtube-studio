@@ -1,0 +1,6 @@
+# pictures live on Hugging Face (pipeline/imagery/media_sync.py push; media_manifest.json is committed)
+backgrounds/*.jpg
+backgrounds/*.png
+depth/
+versions/
+__pycache__/

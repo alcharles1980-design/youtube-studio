@@ -1,0 +1,5 @@
+# confirmed picks of the hard pictures (pipeline/imagery/picks.py)
+picks:
+  or_p01_wall:
+    sha256: 944669eded22e51721e01b9c679740dc822a117bf0a9c0ef909fd7137eadf354
+    version: 2
