@@ -1,7 +1,7 @@
 # Current rules, per stage (generated; do not edit by hand)
 
 Built by `python3 scripts/rules.py build` from the rule pages (`rules.py check` fails when stale). The pages keep every line; this is one line per rule as it stands NOW. Repeats of one rule (flaw id, lesson row, checklist box) are one line; corrected and NOT-IN-FORCE lines are left out and listed at the end. Line ends: `[file]` = the check, test or golden case that names the rule, `[no check]` = none does; then sources as page:id or page:"heading" (RU RULES, SF SCRIPT_FLAWS, PL PILOT_LESSONS, CL CHECKLIST, AS AGENT_STANDARDS, PP PRODUCTION_PROCESS, EN ENGINE, all in channel/). The page wins over this summary.
-Rules: 382. Left out on purpose: 11. Could not place: 8.
+Rules: 383. Left out on purpose: 11. Could not place: 8.
 
 ## 0. Start
 (key `start`; 0 rules)
@@ -30,7 +30,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - Every box in the structure checklist at the ... -> CL:[Structure]
 
 ## 3. Script (gates 2-3)
-(key `script`; 103 rules)
+(key `script`; 104 rules)
 - **R3** Every number on screen is right, dated ... -> RU:R3 +1
 - **R4** Explain the mechanism properly: that is our ... -> RU:R4 +1
 - **R5** Fair on anything contested -> RU:R5 +1
@@ -67,7 +67,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - **F28** The climax number left ... -> Speak the story's ... [no check] -> SF:F28
 - **F29** The same fact said ... -> One date per ... [ai_tells] -> SF:F29 +2
 - **F30** Sales said as money ... -> Say "sales"; use ... [no check] -> SF:F30
-- **M1** Says the opposite of ... -> "borrowing more cheaply ... [known_wrong.tsv] -> SF:M1 +1
+- **M1** Says the opposite of ... -> "borrowing more cheaply ... [chief] -> SF:M1 +2
 - **M2** Unclear "it", "he", "his" -> "asked Buffett what ... [test_agents_merge_lease] -> SF:M2
 - **M3** Wrong object -> "copy him" / ... [no check] -> SF:M3
 - **M4** Reasoning that doesn't prove ... -> "It didn't shrink... ... [no check] -> SF:M4
@@ -127,6 +127,7 @@ Rules: 382. Left out on purpose: 11. Could not place: 8.
 - **PL218** A hand-typed filing number was never compared ... [test_xbrl_match] -> PL:PL218 +1
 - **PL235** A shortened label lost its noun and ... [card_sources] -> PL:PL235 +1
 - **PL236** Screens too crowded to read were found ... [legibility] -> PL:PL236 +1
+- Decisions that wait on Albert (chief-of-staff; added 31 Dec 2026): python3 scripts/chief.py check PASS; every decision names its reason, its evidence ... -> AS:[Every stage: what]
 - Worked example with real numbers, or two people ... -> CL:[Body]
 - Covers the strongest objection (what a sharp viewer ... -> CL:[Body]
 - One or two light jokes -> CL:[Body]
