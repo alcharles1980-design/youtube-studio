@@ -1,0 +1,1 @@
+{"id": "L7201b2f", "date": "2027-01-01", "what": "A hook re-voice was sent to the voice-producer while the new draft had no current fact review, so the voice check refused the job", "fix": "Pass contract_check.py --stage voice (fact review current, script.md committed) before sending a re-voice", "agent": "voice-producer", "stage": "voice", "t": 1798797205.784}
