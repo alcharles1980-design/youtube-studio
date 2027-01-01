@@ -116,6 +116,7 @@ if '--opening' in sys.argv:
     ok, lines = voice_check.check(video, work, 'opening', hook=aud, body=body_wav); print('\n'.join(lines))
     if not ok: sys.exit('RENDER: the narration does not match its timing file (above): fix that before filming an opening')
     hd = dur(work / 'hook_v.mp4'); OPEN_S = 45.0
+    import voice_sound; aud_s = voice_sound.sound(aud, work, video)      # the narrator's finished sound (the record below names the raw files)
     page = work / 'page.html'
     if body_built and page.exists() and body_wav and hd < OPEN_S:        # the hook plus the first body paragraphs, 45 s in all
         n = int((OPEN_S - hd) * 30); bv = work / 'opening_body_v.mp4'; bk = work / 'opening_body_v.html.last'; key = fingerprint.body_film_key(work, n, film_py)
@@ -124,14 +125,14 @@ if '--opening' in sys.argv:
         (work / 'opening_parts.txt').write_text(f"file '{work}/hook_v.mp4'\nfile '{bv}'\n")
         run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', work / 'opening_parts.txt', '-c', 'copy', work / 'opening_v.mp4')
         vid, total, scope = work / 'opening_v.mp4', dur(work / 'opening_v.mp4'), f'hook {hd:.1f} s + first body paragraphs to {OPEN_S:g} s'
-        run('ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', aud, '-i', body_wav, '-filter_complex',
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', vid, '-i', aud_s, '-i', voice_sound.sound(body_wav, work, video), '-filter_complex',
             f'[1:a]aresample=48000,apad,atrim=0:{hd}[h];[2:a]aresample=48000,atrim=0:{total - hd}[b];[h][b]concat=n=2:v=0:a=1,apad,atrim=0:{total}[a]',
             '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
     else:
         why = 'no body page (WORK/page.html)' if not (body_built and page.exists()) else 'no body narration (voice/body.wav)' if not body_wav else f'the hook already fills the {OPEN_S:g} s'
         print(f'HOOK ONLY ({why}): this test is {hd:.1f} s' + (f', shorter than the {OPEN_S:g} s that R1 measures; judge the rest on the full render' if hd < OPEN_S else ''))
         scope = f'hook only, {hd:.1f} s'
-        run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud_s, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
             '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
     run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
         'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')

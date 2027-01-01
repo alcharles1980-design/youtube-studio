@@ -8,6 +8,7 @@
 | ElevenLabs | `app_config.elevenlabs_api_key` — planned | voice step |
 | Hugging Face | env `HF_TOKEN` / `~/.cache/huggingface/token` | hf CLI, job launchers (voice: `pipeline/voice/launch_job.py`) |
 | Cloudflare Workers AI (images) | `~/.config/cu/imagegen.env` (`CU_IMG_KEY`, mode 600) → move to `app_config.cu_imagegen_key` | `pipeline/cf_image.py` |
+| Download page (`SHARE_PAGE_URL`, `SHARE_UPLOAD_TOKEN`, `SHARE_PAGE_PASSWORD`) | `~/.config/cu/share.env` (mode 600), made by `python3 scripts/share_page.py init`; the Worker holds only hashes and `SESSION_KEY`. A lost file is re-made, not restored (`pipeline/share/DEPLOY.md`) | `scripts/share_page.py` |
 | GitHub sync | Actions secret `SYNC_TOKEN` | sync workflow |
 | Anthropic (PR review, learning loop) | Actions secret `ANTHROPIC_API_KEY` (optional: both workflows skip without it; claude-review then shows green with a warning and reviews nothing) | claude-review, learning-loop |
 | vidIQ, NexLev | the connector's own sign-in on claude.ai (no key in this repo) | MCP tools |
@@ -22,7 +23,7 @@ Rules:
 ## Fresh workspace: how each key comes back (a new cloud session has none of them)
 | Key | Restore path today |
 |---|---|
-| Hugging Face token | **Recorded.** The lab's key handoff: in `quant-research-lab`, `python tools/resources.py restore --code CODE` (a single-use code minted with `select ops.key_handoff_mint('read');`; each use pushes to Albert's phone). Written in `projects/youtube-studio/RUNBOOK.md` and `integrations/others.md`. |
+| Hugging Face token | **Recorded; never ask Albert for it.** Mint a one-use code for this key alone through the Supabase connector (`select ops.key_handoff_mint('read', array['hf_token']);`), then in `quant-research-lab` run `python tools/resources.py restore --code <code>`. Each use sends a message to Albert's phone. Steps: `projects/youtube-studio/RUNBOOK.md`, "Get a video's media". |
 | Cloudflare image worker key (`~/.config/cu/imagegen.env`, `CU_IMG_KEY`) | **NO recorded restore path.** RUNBOOK.md says "Cloudflare image key into ~/.config/cu/imagegen.env" but not where the value comes from. Albert re-creates it from the `cu-imagegen` worker's secret in his Cloudflare dashboard. A finding for Albert; do not invent a path. |
 | Kie.ai (`~/.config/kie/kie.env`, `KIE_API_KEY`) | **NO recorded restore path.** Albert pastes it or issues a new one at kie.ai. The old value was chat-pasted: rotate it. |
 | Gemini (`~/.config/watch/.env`, `/home/claude/.env.gemini`) | **NO recorded restore path** (claude-video's key). Same as Kie.ai: re-issue in Google AI Studio and rotate the chat-pasted one. |

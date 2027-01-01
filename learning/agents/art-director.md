@@ -4,9 +4,9 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - Albert 2026-12-14 P27, PL64 -> opening v3: at 7-11 s the animation too fast to process; logo request recorded... -> caught by: chart_complete.py, opening_check.py, pace_check.py
 - i068 PL67, P24 -> words only; idea: the picture plan names the approved reference drawing for every likeness... -> no check yet
 - i618 PL229 -> Bent hands and objects: each made picture with a hand, paper, tool or vehicle... -> no check yet
+- i799 PL234 -> Opening fault list given first; still by eye: empty ground, cartoon look, objects cut... -> no check yet
 - i003 P27 -> check: test:tests/test_pace_fast.py
 - i026 NEW -> check: test:tests/test_pipeline_holds.py
 - i048 NEW -> check: test:tests/test_r18_text_fit.py
 - i061 PL60, P22 -> check: test:tests/test_scene_facts.py
-- i127 NEW -> check: test:tests/test_scene_shared.py
-- ... and 26 more caught by a check: `evals/INBOX.md`
+- ... and 29 more caught by a check: `evals/INBOX.md`

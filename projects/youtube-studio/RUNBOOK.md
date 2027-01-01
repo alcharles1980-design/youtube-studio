@@ -7,7 +7,7 @@ pip install --break-system-packages pillow numpy kokoro-onnx soundfile faster-wh
 python -m playwright install --with-deps chromium   # render engine and thumbnails film pages in Chromium
 # Kokoro model files (not in git): kokoro-v1.0.onnx and voices-v1.0.bin from the kokoro-onnx GitHub releases
 bash scripts/sync_voice.sh                   # puts channel/voice.md where the yt-* skills look
-# Keys: with access to Albert's quant-research-lab repo, restore HF and others with its tools/resources.py; WITHOUT that repo (another Claude user, another AI) ask Albert for a Hugging Face token, see "Get a video's media" below. Kie key into ~/.config/kie/kie.env (mode 600);
+# Keys: the Hugging Face key comes back by the recorded route in "Get a video's media" below; never ask Albert for it. Kie key into ~/.config/kie/kie.env (mode 600);
 # Cloudflare image key into ~/.config/cu/imagegen.env (see integrations/SECRETS.md). Never paste a key into a chat.
 # Gemini 'watch' tool (MIT): git clone https://github.com/bradautomates/claude-video /home/claude/tools/claude-video
 #   (runner: pipeline/research/watch_notes.py; Gemini key in ~/.config/watch, never in git; free allowance 20 requests a day)
@@ -17,7 +17,10 @@ python3 tests/check_repo.py                  # repo health check: run it before 
 
 ## Get a video's media (Hugging Face; added 17 Dec 2026, cold-start review)
 Renders, voice and pictures are not in git. They are in the PRIVATE dataset `Greattests/youtube-studio-media`, folder `videos/<folder>/`; the folder's `media.json` lists every file with its size and sha256.
-- **Access needs a Hugging Face token from Albert** (read access to that dataset). Ask him; he sends it through his own key route, never in chat or git. Export it as `HF_TOKEN` in your shell (do not print or commit it). Without it the download fails with 401/403 and you work from git alone.
+- **Access needs the Hugging Face key. Never ask Albert for it** (corrected 31 Dec 2026: this line said to ask him). Two steps, for this key alone:
+  1. Through the Supabase connector (AQA's project), run `select ops.key_handoff_mint('read', array['hf_token']);`. It returns a code that works once, for about 10 minutes.
+  2. In the `quant-research-lab` repo, run `python tools/resources.py restore --code <that code>`. It writes `~/.cache/huggingface/token` and prints no key.
+  Each use sends a message to Albert's phone, so do it once per workspace. Never print, commit or repeat the key or the code. No connector or no lab repo: work from git alone and say so; the download fails with 401/403.
 - With the `hf` command (check: `which hf`; install: `pip install --break-system-packages huggingface_hub`):
   `hf download Greattests/youtube-studio-media --repo-type dataset --include "videos/<folder>/*" --local-dir ~/ytmedia`
   (a single file: `--include "videos/<folder>/final/upload-1080p.mp4"`). The files land under `~/ytmedia/videos/<folder>/`, outside the repo (media must never be committed: `*.mp4` and `*.wav` are git-ignored, but keep it out of the work copy anyway). Copy only what a tool needs into `content/<folder>/` (see its `media.json`).

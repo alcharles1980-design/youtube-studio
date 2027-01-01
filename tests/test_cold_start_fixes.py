@@ -90,5 +90,5 @@ finally: shutil.rmtree(S.parent, ignore_errors=True)
 # 1/5. rules --full and brief example
 r = subprocess.run([sys.executable, str(ROOT / 'scripts/rules.py'), 'stage', 'voice', '--full'], capture_output=True, text=True, cwd=ROOT)
 ok(r.returncode == 0 and 'Full text' in r.stdout and len(r.stdout) > 2 * len(subprocess.run([sys.executable, str(ROOT / 'scripts/rules.py'), 'stage', 'voice'], capture_output=True, text=True, cwd=ROOT).stdout) * 0.9, 'rules.py stage --full prints the whole rules')
-ok('youtube-studio-media' in (ROOT / 'projects/youtube-studio/RUNBOOK.md').read_text() and 'HF_TOKEN' in (ROOT / 'projects/youtube-studio/RUNBOOK.md').read_text(), 'RUNBOOK says how to fetch media and that a token comes from Albert')
+ok('youtube-studio-media' in (ROOT / 'projects/youtube-studio/RUNBOOK.md').read_text() and 'key_handoff_mint' in (ROOT / 'projects/youtube-studio/RUNBOOK.md').read_text(), 'RUNBOOK says how to fetch media and how the key comes back without asking Albert')
 print('cold-start fixes test: all good' if not fails else f'{len(fails)} failure(s)'); sys.exit(1 if fails else 0)

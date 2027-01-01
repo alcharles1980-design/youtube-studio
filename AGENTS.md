@@ -13,6 +13,7 @@ numbers and his corrections in one card).
 **The benchmark** (`channel/BENCHMARK.md`): SpaceX v6 for story, quotes, pictures and text on screen (`channel/STORY_STANDARD.md`, Albert 29 Dec 2026 on story and quotes; pictures and screen text ours), the Buffett pilot v6 for the numbers where stricter. A first cut must meet or beat it. Read
 `channel/FIRST_CUT.md` (how to pass every gate first time) and `channel/PILOT_LESSONS.md` (every mistake from v1 to v6
 and what now stops it) before starting a new video.
+**The style to copy since 31 Dec 2026: SpaceX v7** (Albert: "follow our latest video spcx v7 style in every sense and aspect"): what it measured, `channel/STYLE_V7.md`; at your stage, `channel/STYLE_V7_CHECKLISTS.md`; examples, `python3 scripts/style.py find "<words>"`. The written rules stay in force.
 **The whole process on one page**: `channel/PRODUCTION_PROCESS.md` (idea to published video and back, who does what).
 **What to make** (pillars, topics, launch order, titles, thumbnails) is in `channel/CONTENT_GUIDE.md`, and every new video starts with the `yt-video-research` skill (gate 1). Title, thumbnails A/B, description, tags and hashtags follow `channel/PACKAGING.md`.
 **Running production continuously (the engine, 13 Dec 2026):** `channel/ENGINE.md`. `python3 scripts/engine.py board` shows
@@ -43,6 +44,10 @@ Everyone reads 0 to 2. The rest only for the job named in brackets. A specialist
 **Newcomer commands in one line (added 17 Dec 2026):** `bash scripts/session.sh start`, `python3 scripts/state.py show`, `python3 scripts/engine.py next`, `python3 scripts/pm.py report`, `python3 scripts/rules.py stage <stage>`, `bash scripts/ship.sh "<title>"`, and last `bash scripts/session.sh end` (it runs `python3 scripts/handoff_check.py`).
 
 No file access? Ask the human for `HANDOFF_BUNDLE.md` (built by `scripts/handoff.sh`). It contains all of the above in one file.
+
+## Look up before, save after (Albert, 31 Dec 2026; `docs/KB.md`)
+Before any task: `python3 scripts/kb.py before <agent> <stage> "<the task>"`; a question: `python3 scripts/kb.py find "<plain words>"` (rules, checklists, styles, faults, reviews, decisions, how-to; about a second).
+The moment something goes wrong: `python3 scripts/kb.py learn "<what>" --fix "<instead>" --agent <a>`; when a check, test or page holds it: `kb.py lock <id> --by "<it>"`.
 
 ## Non-negotiable rules (for every model)
 - **Research only. No live orders.** Alpaca use is paper or market data only. Never change the cycles bot's settings; the owner (Albert) applies them himself.

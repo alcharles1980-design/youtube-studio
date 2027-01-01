@@ -6,8 +6,10 @@ Every rule, lesson and checklist line of this repo, searchable and filtered by a
 
 | You want | Command |
 |---|---|
+| Anything at all: rules, faults, reviews, decisions, how-to, on every branch, in a second | `python3 scripts/kb.py find "<words>"` (`docs/KB.md`) |
 | The rules for my role at my step | `python3 scripts/rules.py for <agent> <stage>` |
 | An answer to a question | `python3 scripts/rules.py find "voice pace"` (`--domain`, `--stage`, `--k`, `--json`) |
+| What the film SpaceX v7 did (measured facts and examples, not rules) | `python3 scripts/style.py find "<words>"`; `for` prints your stage's facts under the rules, `find` the three nearest examples |
 | One rule in full, with every page that states it | `python3 scripts/rules.py show PL110` |
 | Rules no check enforces | `python3 scripts/rules.py coverage` |
 | Guesses that need a human look | `python3 scripts/rules.py guesses` |

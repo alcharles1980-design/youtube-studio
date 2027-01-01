@@ -24,7 +24,7 @@ WHOLE_TREE = ('test_agents_paths.py', 'test_agents_tools.py', 'test_agents_untru
               'test_fresh_clone.py', 'test_heavy_lock.py', 'test_heavy_wiring.py', 'test_machinery_deps.py', 'test_machinery_secrets.py',
               'test_no_bare_review_tags.py', 'test_no_external_fonts.py', 'test_one_record.py', 'test_pipeline_pilot.py', 'test_pipeline_spoken_dates.py',
               'test_pre_albert_evidence.py', 'test_render_fg.py', 'test_review_structure.py', 'test_rules_kb.py', 'test_rules_view.py', 'test_shellcheck.py',
-              'test_spend_one_source.py', 'test_spoken_text.py', 'test_state_slug.py', 'test_test_budget.py')
+              'test_spend_one_source.py', 'test_spoken_text.py', 'test_state_slug.py', 'test_style_v7.py', 'test_test_budget.py')
 # read the world outside the change (GitHub's branch list, origin/main, today's date, the real report): no changed file predicts their red,
 # so every change gets them and the output says which they are
 OUTSIDE = ('test_append_only.py', 'test_c9_clean_tree.py', 'test_cold_start_fixes.py', 'test_final_fixes_pages.py', 'test_fresh_clone.py', 'test_pm.py')
@@ -34,6 +34,7 @@ UNKNOWN = 5      # seconds counted for a test file nobody has measured, when jud
 HAND = (
     # the cards and pages that test_agents_cards reads (it lists .claude/agents)
     (r'\.claude/agents/|\.claude/skills/capital-unwrapped-brand/|channel/(PRODUCTION_PROCESS|ENGINE|FIRST_CUT)\.md$|pipeline/(voice|qa)/README\.md$', ('test_agents_cards.py',), False),
+    (r'\.claude/(agents|skills)/', ('test_skill_headers.py',), False),
     (r'\.github/workflows/', ('test_ci_shards.py', 'test_ci_timeouts.py', 'test_machinery_workflows.py', 'test_cloud_checks.py', 'test_ci_image.py', 'test_ci_reuse.py'), True),
     (r'\.githooks/|\.claude/hooks/', ('test_machinery_ship.py', 'test_machinery_install.py', 'test_machinery_secrets.py', 'test_push_secrets.py',
                                 'test_push_fast.py', 'test_ship_fast.py'), True),

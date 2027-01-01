@@ -28,6 +28,7 @@ vs Hedge Funds vs ETFs Explained!" (2.1M).
 - Why [Common Belief] Is Wrong
 
 ## Thumbnail
+(Since 30 Dec 2026: the film's own look, `channel/PACKAGING.md` section 2; how a person is shown: same section; the look described below is history.)
 A split "vs" with two characters (BUY vs RENT), a row of simple icons with labels, or a chalkboard-style diagram
 under one word ("BONDS"). Three words or fewer.
 

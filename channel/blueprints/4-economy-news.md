@@ -29,6 +29,7 @@
 - The [Number] Nobody Is Talking About
 
 ## Thumbnail
+(Since 30 Dec 2026: the film's own look, `channel/PACKAGING.md` section 2; how a person is shown: same section; the look described below is history.)
 White page, a black three-word phrase in a serif font, a stick figure reacting, and one chart: past vs now
 ("2008" next to "2026", "WE ARE HERE").
 

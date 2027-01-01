@@ -1,0 +1,346 @@
+# Examples of the v7 style (31 Dec 2026), found with `python3 scripts/style.py find "<words>"` and under `python3 scripts/rules.py find`.
+# Paths are inside `folder`; `still` + `store` = the picture on the private Hugging Face dataset. No picture is copied into git. `scene` is <scene>.<picture> of visuals/SCENES.yaml.
+# "why" is ours (what makes it a model); the film is the model by Albert's words: "V7 is great" (31 Dec 2026).
+folder: content/2026-12-17-spacex-filings-story (version v7, branch video/spacex-v7-prep)
+store: Greattests/youtube-studio-media/videos/2026-12-17-spacex-filings-story
+examples:
+- id: photo-real
+  kind: 'scene: real photograph'
+  title: A real Falcon 9 on its side, with the opening figure
+  why: opens on something true; one huge subject; the card sits in empty sky
+  line: v7.72
+  scene: p00.1.1
+  where: visuals/SCENES.yaml p00.1, picture 1; film 0:02
+  still: visuals/archive/nasa_ksc_2012_5656.jpg
+  plan: 'photo; headline "SpaceX spent $19.6bn on building"; figure "$19.6 billion, July to September 2026" at top right, arrives on "19.6 billion"; credit Photo: NASA, October 2012'
+- id: photo-made
+  kind: 'scene: made photograph'
+  title: Smoke over a tiny atoll seen from the air
+  why: looks like a documentary photograph; shows the very event the words name, with its time
+  line: v7.25
+  scene: p01.1.1
+  where: visuals/SCENES.yaml p01.1, picture 1; film 0:20
+  still: visuals/backgrounds/v5p_p01_21.jpg
+  plan: photo; headline "A rocket fails in 2006"; figure "Failed about 30 seconds after lift-off" at bottom left, arrives on "30 seconds"; credit ILLUSTRATION
+- id: photo-object
+  kind: 'scene: made photograph, one object'
+  title: An orange warning lamp in a dark server room
+  why: one bright object says "what could go wrong" without a cliche person
+  line: v7.25
+  scene: p51.1.0
+  where: visuals/SCENES.yaml p51.1, picture 0; film 14:27
+  still: visuals/backgrounds/v5q_p51_c01.jpg
+  plan: photo; headline "One customer, 34.5 percent"; key phrase "What could go wrong" at top right, arrives on "go wrong"; credit ILLUSTRATION
+- id: photo-place
+  kind: 'scene: made photograph, place'
+  title: A white satellite dish above a vineyard
+  why: the product named, in an unexpected outdoor place, with sky for the headline
+  line: v7.23
+  scene: p04.1.1
+  where: visuals/SCENES.yaml p04.1, picture 1; film 0:41
+  still: visuals/backgrounds/v6_p04_01.jpg
+  plan: photo; headline "Three businesses today"; label "2. Starlink internet service" at bottom left, arrives on "Starlink"; credit ILLUSTRATION
+- id: archive-orbit
+  kind: 'scene: real photograph'
+  title: The Dragon capsule at the space station
+  why: the real thing when the line needs the real thing, with its photo credit and month
+  line: v7.24
+  scene: p17.1.2
+  where: visuals/SCENES.yaml p17.1, picture 2; film 4:02
+  still: visuals/archive/nasa_iss059e051334.jpg
+  plan: 'photo; headline "A $1.6bn contract"; label "Dragon capsule" at bottom right, arrives on "Dragon"; credit Photo: NASA, May 2019'
+- id: bars
+  kind: 'figure card: bars'
+  title: Spending beside sales, two bars to scale
+  why: 'the figure does not stand alone: the bar beside it makes it big; each bar rises on its own words'
+  line: v7.29
+  scene: p00.3.0
+  where: visuals/SCENES.yaml p00.3, picture 0; film 0:08
+  still: visuals/backgrounds/v5_p00_01.jpg
+  plan: chart; headline "More than its sales"; sum "$19.6bn built, $14.6bn sales" at lower band, full width, arrives on "14.6 billion"; graphic "JULY TO SEPTEMBER 2026"; credit ILLUSTRATION
+- id: sum
+  kind: 'figure card: sum'
+  title: The bill split into from the business and from somewhere else
+  why: turns a figure into the film's question with a question mark on the missing part
+  line: v7.29
+  scene: p00.3.1
+  where: visuals/SCENES.yaml p00.3, picture 1; film 0:12
+  still: visuals/backgrounds/v5p_p00_02.jpg
+  plan: sum; headline "More than its sales"; key phrase "Some had to come from elsewhere" at top right, arrives on "somewhere else"; graphic "WHERE DID THE MONEY COME FROM?"; credit ILLUSTRATION
+- id: rings
+  kind: 'figure card: rings'
+  title: Two rings, each business's share of sales
+  why: shares drawn as shares, not as text
+  line: v7.28
+  scene: p05.2.0
+  where: visuals/SCENES.yaml p05.2, picture 0; film 0:52
+  still: visuals/backgrounds/v5r_p05_03.jpg
+  plan: 'chart; headline "Starlink 36%, AI 52%"; small chart "AI: about half" at bottom right, arrives on "about half"; graphic "SALES, JULY TO SEPTEMBER 2026"; credit ILLUSTRATION'
+- id: votes
+  kind: 'figure card: share'
+  title: About 82 percent of votes
+  why: one share, one shape, readable in a second
+  line: v7.28
+  scene: p52.2.0
+  where: visuals/SCENES.yaml p52.2, picture 0; film 14:54
+  still: visuals/backgrounds/v5_p52_02.jpg
+  plan: 'chart; headline "Musk: about 82% of votes"; figure "About 82 percent of shareholder votes" at top right, arrives on "82 percent"; graphic "VOTES AFTER THE SHARE SALE"; credit ILLUSTRATION'
+- id: timeline
+  kind: 'figure card: timeline'
+  title: Days after the prospectus
+  why: order in time drawn as a line, each point on its spoken date
+  line: v7.28
+  scene: p35.2.0
+  where: visuals/SCENES.yaml p35.2, picture 0; film 8:43
+  still: visuals/backgrounds/v5p_p35_01.jpg
+  plan: timeline; headline "A slice goes to investors"; key phrase "Days after the prospectus" at top right, arrives on "prospectus"; graphic "THE SHARE SALE, 2026"; credit ILLUSTRATION
+- id: list
+  kind: 'figure card: list'
+  title: What the prospectus is
+  why: a short numbered list, a row at a time
+  line: v7.28
+  scene: p30.1.0
+  where: visuals/SCENES.yaml p30.1, picture 0; film 7:15
+  still: visuals/backgrounds/v5_p30_01.jpg
+  plan: 'list; headline "June 2026: the prospectus"; date "June 2026: SpaceX prospectus" at bottom left, arrives on "prospectus"; graphic "In our words: the SpaceX prospectus of 11 June 2026"; credit ILLUSTRATION'
+- id: payers-empty
+  kind: 'returning graphic: who has paid'
+  title: Six empty cards with question marks
+  why: asks the film's question without words and promises an answer
+  line: v7.30
+  scene: p03.1.0
+  where: visuals/SCENES.yaml p03.1, picture 0; film 0:30
+  still: visuals/backgrounds/v5_p6a_street.jpg
+  plan: sum; headline "Who has paid for SpaceX?"; key phrase "At each step since its first days" at top right, arrives on "paid for SpaceX"; graphic "WHO HAS PAID FOR SPACEX?"; credit ILLUSTRATION
+- id: payers-full
+  kind: 'returning graphic: who has paid'
+  title: The six cards again at the payoff
+  why: the same cards fill up as the answer is spoken, so the end answers the start
+  line: v7.30
+  scene: p57.1.0
+  where: visuals/SCENES.yaml p57.1, picture 0; film 15:53
+  still: visuals/backgrounds/v5p_p57_01.jpg
+  plan: sum; headline "Founder, investors, then NASA"; label "Founder and private investors" at top right, arrives on "founder"; graphic "WHO HAS PAID FOR SPACEX?"; credit ILLUSTRATION
+- id: map
+  kind: map
+  title: Kwajalein Atoll in the Pacific
+  why: 'dark map, one yellow pin, one move in: where it happened, nothing else'
+  line: v7.45
+  scene: p01.1.0
+  where: visuals/SCENES.yaml p01.1, picture 0; film 0:15
+  still: visuals/backgrounds/v5q_p01_c01.jpg
+  plan: map; headline "A rocket fails in 2006"; date "March 2006, a Pacific atoll" at bottom left, arrives on "Pacific atoll"; graphic "MARCH 2006"; credit ILLUSTRATION
+- id: map-plan
+  kind: map
+  title: A planned chip plant in Texas
+  why: a plan shown as a pin on a map, not as a finished building
+  line: v7.45
+  scene: p49.4.1
+  where: visuals/SCENES.yaml p49.4, picture 1; film 13:46
+  still: visuals/backgrounds/v5p_p49_03.jpg
+  plan: 'map; headline "Terafab: a chip project"; figure "Texas: first phase over $16.8bn" at top right, arrives on "16.8 billion"; graphic "TERAFAB, A PLANNED CHIP PLANT"; credit ILLUSTRATION'
+- id: document
+  kind: document crop
+  title: 'The prospectus: use of proceeds'
+  why: four of the document's own phrases on yellow strips, read out as they light
+  line: v7.44
+  scene: p36.1.0
+  where: visuals/SCENES.yaml p36.1, picture 0; film 9:02
+  still: visuals/backgrounds/v5_p30_03.jpg
+  plan: 'document; headline "Money for growth"; label "Prospectus: use of proceeds" at top right, arrives on "the money was for"; graphic "SpaceX prospectus: Use of Proceeds"; credit ILLUSTRATION'
+- id: document-2
+  kind: document crop
+  title: The customer the filing does not name
+  why: shows what a document leaves out
+  line: v7.44
+  scene: p51.2.0
+  where: visuals/SCENES.yaml p51.2, picture 0; film 14:36
+  still: visuals/backgrounds/v5_p56_02.jpg
+  plan: document; headline "If that customer left"; key phrase "Not named in the filing" at left third, arrives on "name it"; graphic "SpaceX 10-Q, third quarter 2026"; credit ILLUSTRATION
+- id: quote-low
+  kind: 'quote card: low band'
+  title: Turn a large fortune into a small one
+  why: an empty hearing room stands for the moment; words light as they are spoken
+  line: v7.42
+  scene: p06.3.1
+  where: visuals/SCENES.yaml p06.3, picture 1; film 1:26
+  still: visuals/backgrounds/v6_p06_mics.jpg
+  plan: photo; headline "What some friends thought"; quote "turn a large fortune into a small one" at bottom left, arrives on "turn a large"; design lower, Elon Musk, 5 May 2004, To a US Senate committee; credit ILLUSTRATION
+- id: quote-side
+  kind: 'quote card: side'
+  title: Come hell or high water
+  why: dawn on the beach after the crash carries the mood; the words fill the dark half
+  line: v7.42
+  scene: p08.2.1
+  where: visuals/SCENES.yaml p08.2, picture 1; film 1:55
+  still: visuals/backgrounds/v6_p08_dawn.jpg
+  plan: photo; headline "The morning after"; quote "come hell or high water, we are going to make this work" at right third, arrives on "come hell or"; design side, Elon Musk, 25 March 2006, His statement after the failure; credit ILLUSTRATION
+- id: quote-note
+  kind: 'quote card: note'
+  title: 'His note to the staff: I will never give up'
+  why: a written message is shown as a note beside a laptop, not as speech
+  line: v7.43
+  scene: p13.2.1
+  where: visuals/SCENES.yaml p13.2, picture 1; film 3:09
+  still: visuals/backgrounds/v6_p13_desk.jpg
+  plan: photo; headline "His note to the staff"; quote "For my part, I will never give up and I mean never" at left third, arrives on "For my part"; design note, Elon Musk, 2 August 2008, To SpaceX staff; credit ILLUSTRATION
+- id: quote-big
+  kind: 'quote card: big'
+  title: Would have been absolutely game over
+  why: the film's highest stake gets the largest words and an almost black scene
+  line: v7.43
+  scene: p14.1.3
+  where: visuals/SCENES.yaml p14.1, picture 3; film 3:23
+  still: visuals/backgrounds/v6_p14_mount.jpg
+  plan: photo; headline "The fourth try"; quote "would have been absolutely game over" at lower band, full width, arrives on "would have been"; design big, Elon Musk, 30 March 2014, Looking back, on CBS 60 Minutes; credit ILLUSTRATION
+- id: quote-phone
+  kind: 'quote card: side'
+  title: Couldn't even hold the phone
+  why: a black telephone is the scene; no likeness is put in the moment
+  line: v7.42
+  scene: p17.2.0
+  where: visuals/SCENES.yaml p17.2, picture 0; film 4:08
+  still: visuals/backgrounds/v6_p17_desk.jpg
+  plan: photo; headline "The call from NASA"; quote "couldn't even hold the phone" at left third, arrives on "couldn't even hold"; design side, Elon Musk, CBS, 2014, On the call, Christmas week 2008; credit ILLUSTRATION
+- id: portrait-young
+  kind: portrait
+  title: The founder, painted, on the founding date
+  why: clearly a painting, in the right age for the year
+  line: v7.40
+  scene: p06.2.0
+  where: visuals/SCENES.yaml p06.2, picture 0; film 1:15
+  still: visuals/backgrounds/v6_p06_portrait.jpg
+  plan: photo; headline "SpaceX is founded"; date "14 March 2002" at bottom left, arrives on "14 March 2002"; credit PAINTED PORTRAIT
+- id: portrait
+  kind: portrait
+  title: The founder, painted, arms folded
+  why: strong painted ground in crimson and gold; dignified, no caricature
+  line: v7.40
+  scene: p52.1.0
+  where: visuals/SCENES.yaml p52.1, picture 0; film 14:49
+  still: visuals/backgrounds/v5_musk4.jpg
+  plan: 'photo; headline "Depending on Musk: a named risk"; name "Musk" at left third, arrives on "Musk"; credit PAINTED PORTRAIT'
+- id: portrait-second
+  kind: portrait
+  title: Gwynne Shotwell, painted
+  why: the second person gets the same treatment as the lead, with name and job
+  line: v7.40
+  scene: p12.1.0
+  where: visuals/SCENES.yaml p12.1, picture 0; film 2:35
+  still: visuals/backgrounds/v5_shotwell_r5.jpg
+  plan: photo; headline "Raising it was hard"; name "Gwynne Shotwell, SpaceX's president" at bottom right, arrives on "president"; credit PAINTED PORTRAIT
+- id: bridge-2-3
+  kind: chapter bridge
+  title: From reused rockets to Starlink
+  why: 'first picture of chapter 3: chapter name over the headline as the picture fades up; the line picks up "fly that often"'
+  line: v7.57
+  scene: p22.1.0
+  where: visuals/SCENES.yaml p22.1, picture 0; film 5:17
+  still: visuals/archive/nasa_ksc_20180418_ph_awg01_0015.jpg
+  plan: 'photo; headline "Satellites to help fund Mars"; key phrase "Something to carry" at bottom left, arrives on "something to carry"; credit Photo: NASA, an earlier Falcon 9 launch, April 2018'
+- id: ending
+  kind: ending
+  title: A boy pointing at an empty sky
+  why: the last question stands, then 8 quiet seconds with room for the end screen
+  line: v7.1
+  scene: p61.1.1
+  where: visuals/SCENES.yaml p61.1, picture 1; film 17:14
+  still: visuals/backgrounds/v5_p61_02.jpg
+  plan: photo; headline "Sources and our question"; key phrase "Who will pay for SpaceX's next step?" at bottom left, arrives on "next step"; credit ILLUSTRATION
+- id: hook-45s
+  kind: 'hook: first 45 seconds as a scene list'
+  title: The opening of v7, picture by picture
+  why: figure, what it exceeds, the first failure, how we know, the question, then the three businesses
+  line: v7.70
+  where: visuals/SCENES.yaml p00.1 to p04.1; film 0:00 to 0:45
+  words: 0:00 photo, nasa_nhq20260829_admin_0003.jpg, "SpaceX spent $19.6bn on building", "Three months to September 2026" | 0:02 photo, nasa_ksc_2012_5656.jpg, "SpaceX spent $19.6bn on building", "$19.6 billion, July to September 2026" | 0:05 photo, v5_p00_04.jpg, "Data centres, rockets, satellites", "Data centres" | 0:08 chart, v5_p00_01.jpg, "More than its sales", "$19.6bn built, $14.6bn sales" | 0:12 sum, v5p_p00_02.jpg, "More than its sales", "Some had to come from elsewhere" | 0:15 map, v5q_p01_c01.jpg, "A rocket fails in 2006", "March 2006, a Pacific atoll" | 0:20 photo, v5p_p01_21.jpg, "A rocket fails in 2006", "Failed about 30 seconds after lift-off" | 0:22 photo, v6_p02_01.jpg, "We follow the money", "Its own filings" | 0:25 photo, nasa_jsc2002e23113.jpg, "We follow the money", "Records from NASA and the FAA" | 0:27 photo, v5t_p02.jpg, "We follow the money", "Follow the money" | 0:30 sum, v5_p6a_street.jpg, "Who has paid for SpaceX?", "At each step since its first days" | 0:33
+    photo, v5r_p03_03.jpg, "Who has paid for SpaceX?", "What is it building?" | 0:37 photo, nasa_ksc_20190302_ph_awg05_0009.jpg, "Three businesses today", "1. Rockets" | 0:41 photo, v6_p04_01.jpg, "Three businesses today", "2. Starlink internet service" | 0:43 photo, v5_p04_03.jpg, "Three businesses today", "3. Artificial intelligence"
+- id: thumbnail-a
+  kind: thumbnail
+  title: 'Thumbnail A, concept 3: MUSK''S / PROFIT ENGINE'
+  why: a satellite over blue Earth lit by the sun; the name small in white, the promise huge in yellow; the painted face fills the right half and looks to the words
+  line: v7.81
+  where: thumbnail/thumbnail.png on branch video/spacex-v7-prep (in git there, not on the store); made by thumbnail/make_concepts.py, concept3-a
+- id: thumbnail-b
+  kind: thumbnail
+  title: 'Thumbnail B, concept 3: MUSK''S / AI BILL'
+  why: 'dark server racks and red light on the founder''s hair: the bill feels like a warning; the painted face fills the right half and looks to the words'
+  line: v7.81
+  where: thumbnail/thumbnail-b.png on branch video/spacex-v7-prep (in git there, not on the store); made by thumbnail/make_concepts.py, concept3-b
+- id: script-hook
+  kind: 'script paragraph: hook'
+  title: The figure and what it exceeds
+  why: period, figure, what it bought, then the gap that raises the question
+  line: v7.3
+  where: script.md p0 (voice/lines.json p=0)
+  words: In the three months to September 2026, SpaceX spent 19.6 billion dollars building data centres, rockets and satellites. That was more than its 14.6 billion dollars of sales, so some of the money had to come from somewhere else.
+- id: script-question
+  kind: 'script paragraph: question'
+  title: The question of the film
+  why: one plain question with two halves, both answered at the end
+  line: v7.73
+  where: script.md p3 (voice/lines.json p=3)
+  words: So who has paid for SpaceX at each step since its first days, and what is it building with all that money?
+- id: script-promise
+  kind: 'script paragraph: promise'
+  title: What each business sells
+  why: fractions an ear can hold, then a second question to carry the listener on
+  line: v7.9
+  where: script.md p5 (voice/lines.json p=5)
+  words: 'Of the sales in those three months, the rockets brought in about one dollar in every eight. Starlink brought in more than a third and the AI business about half. The newest of the three businesses was already the biggest seller, and that raises another question: which of the three pays for the others?'
+- id: script-founder
+  kind: 'script paragraph: founder turn'
+  title: The fourth launch
+  why: stake, his own money, his words, what happened, how it felt, dated
+  line: v7.7
+  where: script.md p14 (voice/lines.json p=14)
+  words: Then came the fourth try. By his own estimate, Musk had put about 100 million dollars of his own into Falcon 1. Another failure, he told the American network CBS in 2014, "would have been absolutely game over". This time, it worked. Musk said he felt much more relief than joy when, on 28 September 2008, Falcon 1 reached orbit.
+- id: script-quote
+  kind: 'script paragraph: quote lead-in'
+  title: The morning after the first crash
+  why: failure, cause, then his words with the moment they were said
+  line: v7.8
+  where: script.md p8 (voice/lines.json p=8)
+  words: Its first rocket was Falcon 1, the one that failed in March 2006. The FAA thought a fuel leak had caused it. The morning after, Musk's statement said that "come hell or high water, we are going to make this work".
+- id: script-deal
+  kind: 'script paragraph: turning point with a figure'
+  title: The NASA contract
+  why: date, sum and flights first; then the call, in his words
+  line: v7.7
+  where: script.md p17 (voice/lines.json p=17)
+  words: On 23 December 2008, NASA gave SpaceX a contract worth 1.6 billion dollars for 12 cargo flights to the space station, using Dragon, the company's capsule. Musk later told CBS that when NASA called with the news, he "couldn't even hold the phone". He just blurted out, "I love you guys".
+- id: script-bridge
+  kind: 'script paragraph: chapter bridge'
+  title: Into Starlink
+  why: '"still needs something to carry" turns the last chapter into the next'
+  line: v7.10
+  where: script.md p22 (voice/lines.json p=22)
+  words: A rocket that can fly that often still needs something to carry. Back in January 2015, Musk had told an audience in Seattle that internet satellites could "help fund a city on Mars". Starting in 2019, SpaceX launched cargo of its own, the first Starlink satellites, which beam internet down from space.
+- id: script-figures
+  kind: 'script paragraph: figures explained'
+  title: Building per dollar of sales
+  why: three figures on one yardstick, then the plain meaning in six words
+  line: v7.9
+  where: script.md p44 (voice/lines.json p=44)
+  words: Now set that building against what each business sells. For every dollar of AI sales that quarter, SpaceX spent about 2 dollars and 18 cents building for AI. For the rockets it was about 91 cents, and for Starlink only about 29 cents. AI took most of the building money.
+- id: script-otherside
+  kind: 'script paragraph: risk and the other side'
+  title: One customer
+  why: says what the filing says, what is only reported, and what would follow
+  line: v7.9
+  where: script.md p51 (voice/lines.json p=51)
+  words: The filings also set out what could go wrong. A single customer of the AI business accounted for 34.5 percent of SpaceX's sales in that same quarter. The filing doesn't name it. In October 2026, Bloomberg, citing one anonymous source, reported that it was Anthropic. But if that one customer left, about a third of the company's sales would go with it.
+- id: script-payoff
+  kind: 'script paragraph: payoff'
+  title: So who has paid for SpaceX?
+  why: answers the hook payer by payer and labels our own reading
+  line: v7.11
+  where: script.md p57 (voice/lines.json p=57)
+  words: So who has paid for SpaceX? First it was its founder and private investors. Next came NASA, milestone by milestone and later delivery by delivery. After that came the millions of people paying for Starlink. Since June 2026, the new money has come from the buyers of its shares and its bonds. Most of what it is building is for AI, and all that building now costs more than the cash the business itself produces. On our reading of the figures, that new money is paying the difference.
+- id: script-close
+  kind: 'script paragraph: close'
+  title: Sources, no advice, one question
+  why: three short sentences; the last one is for the viewer
+  line: v7.11
+  where: script.md p61 (voice/lines.json p=61)
+  words: Every figure here comes from a dated source shown on screen, most of them SpaceX's own filings. This video is for education only, not investment advice. Who do you think will pay for SpaceX's next step?
