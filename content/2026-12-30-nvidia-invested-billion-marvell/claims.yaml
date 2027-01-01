@@ -4824,3 +4824,31 @@ claims:
   retrieved: '2026-12-31'
   saved: research/sources/cfa-institute-price-multiples-excerpt.txt
   note: "OUR PLAIN WORDS for the analyst's \"multiple\" (c258). He does not say which multiple he means."
+- id: c319
+  fact: "STATUS ONLY, not in the script: NVIDIA announced on 12 November 2026 that Jensen Huang had resigned as President, Chief Executive Officer and director."
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-12'
+  source: "NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 11 Nov 2026, filed 12 Nov 2026, accession 0001045810-26-000082 (Items 5.02 and 9.01), Exhibit 99.1, \"NVIDIA Announces CEO Transition\""
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm
+  kind: primary
+  quote: "Jensen Huang has resigned as President, Chief Executive Officer, and a member of the Board, effective immediately."
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2026-11-12-ceo-transition.htm
+  sensitive: true
+  note: "Saved copy taken from video 2's sources (row c144 there); the same words read on NVIDIA's newsroom 1 Jan 2027. The release gives no reason: say none. From then until c320 Colette Kress was interim chief executive. Never call him chief executive for a date between the two."
+- id: c320
+  fact: "STATUS ONLY, not in the script: NVIDIA announced on 23 November 2026 that Jensen Huang was reinstated as President, Chief Executive Officer and director."
+  says: []
+  used_in:
+  - outline
+  as_of: '2026-11-23'
+  source: "NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 22 Nov 2026, filed 23 Nov 2026, accession 0001045810-26-000090 (Items 5.02 and 9.01), Exhibit 99.1, \"NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director\""
+  url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm
+  kind: primary
+  quote: "effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer, and as a member of the Board."
+  retrieved: '2026-12-14'
+  saved: research/sources/nvidia-8k-2026-11-23-reinstatement.htm
+  sensitive: true
+  note: "Supports the present tense of \"who runs Nvidia\" (hook). The 10-Q of 9 Dec 2026 dates the board's act 22 Nov 2026. Check EDGAR again before upload; the 8-K filed 9 Dec 2026 (Item 5.02, accession 0001045810-26-000100) was not opened."

@@ -1,0 +1,23 @@
+# 31 source-researcher -> showrunner (1 Jan 2027): the reported change of chief executive at Nvidia
+1. **Done:** CONFIRMED. Jensen Huang resigned and was reinstated; he is chief executive today. No line of this film is wrong. Rows c319 and c320 added to `claims.yaml` (status only, `says: []`), with the two SEC exhibits saved in `research/sources/`. Script and screens untouched.
+   | Event | NVIDIA's filing (CIK 0001045810) | Exact words |
+   |---|---|---|
+   | Out | 8-K, report date 11 Nov 2026, filed 12 Nov, Items 5.02 and 9.01, 0001045810-26-000082, Exhibit 99.1: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm | "Jensen Huang has resigned as President, Chief Executive Officer, and a member of the Board, effective immediately." |
+   | Back | 8-K, report date 22 Nov 2026, filed 23 Nov, Items 5.02 and 9.01, 0001045810-26-000090, Exhibit 99.1: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm | "effective immediately, Jensen Huang has been reinstated as President and Chief Executive Officer, and as a member of the Board." |
+   | Both dates again | 10-Q signed 9 Dec 2026, 0001045810-26-000101, MD&A | "accepted Mr. Huang's resignation" (11 Nov); "our Board of Directors reinstated Mr. Huang" (22 Nov) |
+
+   Second sources read 1 Jan 2027: NVIDIA's own newsroom carries both releases (https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition and https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) and its bio page calls him "Founder, President and CEO"; the Associated Press reported the return on 23 Nov 2026 (https://www.12onyourside.com/2026/11/23/nvidia-board-unanimously-reinstates-jensen-huang-ceo-chairman/).
+   | Place | Words | Verdict | Smallest fix |
+   |---|---|---|---|
+   | script.md hook (Sources line 82); SCENES.yaml 226, 232, 236; parts/00_hook.yaml 122 | "Jensen Huang, who runs Nvidia" | true on 31 March 2026 and true now | none |
+   | script.md 44, screen direction | JENSEN HUANG, CHIEF EXECUTIVE, NVIDIA; scene dated 31 MARCH 2026 | true on that date | none |
+   | script.md 45, screen direction | JENSEN HUANG, CHIEF EXECUTIVE, NVIDIA; scene dated 2 JUNE 2026 | true on that date | none |
+   | SCENES.yaml quote labels 3416, 3510, 3645, 3669, 6307 | name, date and place, no title | right | none |
+   | outline.md 28 | "Nvidia's chief gave a reason" (31 March 2026) | true on that date | none |
+
+   Other videos: Credo names him in two ledger rows (16 March 2026) and its outline, not in the script; Oracle in one ledger row (press, 14 Sep 2024, "Nvidia CEO", true then) and its outline; Anthropic only in two rival-video titles in `research/winners.csv`; SpaceX nowhere (v6, v7-prep and main). Nothing to fix. Video 2 (NVIDIA) already tells it, rows c142 to c153. The helper was right that this film and its ledger did not mention it; leaving it out is not an error, because every Huang line here is from March or June 2026.
+2. **Checks run:** `contract_check.py --stage script`: 0 FAIL before and after, WARN 24 to 25 (LEDGER-CHANGED and REVIEWED-VERSION: the fact-checker must open c319 and c320). `evidence_check.py --stamp`: 2 files stamped. `quote_ground.py`: 0 FAIL. Rows on primary sources: 249 of 301.
+3. **Open doubts:** (a) Form type, items and dates were read 1 Jan 2027 on EDGAR's own index (data.sec.gov). The documents on www.sec.gov answered 403: it wants contact details in the User-Agent, and I did not send the e-mail address in `data/sources.yaml`. The exhibits and the 10-Q were read from the SEC copies saved for video 2 on 14 Dec 2026; the 8-K cover pages were not opened. (b) A third 8-K, Item 5.02, report date 7 Dec, filed 9 Dec 2026 (0001045810-26-000100), was NOT opened: its subject is unknown here. NVIDIA's index lists no 8-K after it.
+4. **For the next stage:** open that third 8-K in a browser before upload, and check EDGAR again that day, because "who runs Nvidia" is in the present tense. If a title is ever added for 11 to 22 Nov 2026, he was not chief executive: Colette Kress was interim. The filings also carry the board's reasons and an open investigation; they are deliberately not in these rows and should not enter this film without Albert.
+5. **Definition of done met:** yes for the question asked; the third 8-K is open (line 3b).
+6. **Suggestion:** NEW: a check that lists each named person's job title with the scene's date, against dated status rows such as c319 and c320. Evidence: this change was in video 2's ledger on 14 Dec 2026 and nothing carried it to the four films that name or might name him.
