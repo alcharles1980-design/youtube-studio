@@ -1,20 +1,4 @@
 {
- "cr_p00_cables": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "rack ports close"
- },
- "cr_p00_reels": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "hands at a server"
- },
  "cr_p00_hall": {
   "framing": "wide",
   "place": "outside",
@@ -23,22 +7,6 @@
   "tone": "warm",
   "setting": "data centre from the air"
  },
- "cr_p00_boxes": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "boxes in a shipping bay"
- },
- "cr_p01_report": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "aerial",
-  "kind": "document",
-  "tone": "warm",
-  "setting": "closed report on a desk"
- },
  "cr_p01_hall": {
   "framing": "wide",
   "place": "inside",
@@ -46,14 +14,6 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "long server aisle"
- },
- "cr_p02_office": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "empty office at dusk"
  },
  "cr_p02_bay": {
   "framing": "wide",
@@ -79,13 +39,53 @@
   "tone": "cool",
   "setting": "glowing glass fibres"
  },
- "cr_p03_copper": {
+ "cr_p00_plug": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a hand plugging a cable into a switch"
+ },
+ "cr_p00_link": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two server racks joined by one cable"
+ },
+ "cr_p00_ports": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a switch full of purple cables"
+ },
+ "cr_p01_filing": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "stapled paper filing on a desk"
+ },
+ "cr_p02_boxed": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "cables left boxed in a warehouse"
+ },
+ "cr_p03_plugin": {
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "cut copper cable"
+  "setting": "one plug at a server port"
  },
  "cr_p03_pair": {
   "framing": "wide",
@@ -93,7 +93,7 @@
   "angle": "aerial",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two cables side by side"
+  "setting": "glowing fibre beside copper cable"
  },
  "cr_p03_glow": {
   "framing": "close",
@@ -101,6 +101,6 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "one glowing cable close up"
+  "setting": "light cables entering a rack"
  }
 }

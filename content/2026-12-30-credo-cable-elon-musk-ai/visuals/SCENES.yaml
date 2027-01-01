@@ -11,7 +11,7 @@ scenes:
   t0: 0.0
   dur: 11.6
   pictures:
-  - file: visuals/backgrounds/cr_p00_cables.jpg
+  - file: visuals/backgrounds/cr_p00_plug.jpg
     from_words: In the three months
     words: In the three months to October 2026,
     seconds: 3.01
@@ -20,11 +20,11 @@ scenes:
     rows: [c45]
     credit: ILLUSTRATION
     shot: {framing: close, place: inside, angle: ground, kind: photo, tone: cool}
-  - file: visuals/backgrounds/cr_p00_reels.jpg
+  - file: visuals/backgrounds/cr_p00_link.jpg
     from_words: the cable company
     words: the cable company Credo made
     seconds: 1.81
-    text: {type: label, words: Credo sells cables for data centres, arrives_on: cable company, place: top right, at_about_s: 3.3}
+    text: {type: label, words: Credo sells cables that link servers, arrives_on: cable company, place: top right, at_about_s: 3.3}
     layout: photo
     rows: [c60, c62]
     credit: ILLUSTRATION
@@ -33,7 +33,7 @@ scenes:
     from_words: about 275 million
     words: about 275 million dollars of sales to one customer.
     seconds: 4.71
-    text: {number_style: B, type: figure, words: More than all year-earlier sales, arrives_on: of sales, place: top right, at_about_s: 8.5}
+    text: {number_style: B, type: figure, words: More than year-earlier sales, arrives_on: of sales, place: top right, at_about_s: 8.5}
     layout: bars
     rows: [c45, c38]
     credit: ILLUSTRATION
@@ -41,9 +41,9 @@ scenes:
       design: compare
       bars:
       - {id: c45, label: 'One buyer, Aug-Oct 2026', places: 0, about: true, 'on': about 275}
-      - {id: c38, label: 'All sales, Aug-Oct 2025', places: 0, 'on': of sales}
+      - {id: c38, label: 'All Credo sales, Aug-Oct 2025', places: 0, 'on': of sales}
     shot: {framing: wide, place: outside, angle: aerial, kind: chart, tone: warm}
-  - file: visuals/backgrounds/cr_p00_boxes.jpg
+  - file: visuals/backgrounds/cr_p00_ports.jpg
     from_words: That's about half
     words: That's about half its total.
     seconds: 2.07
@@ -63,7 +63,7 @@ scenes:
   t0: 11.6
   dur: 6.24
   pictures:
-  - file: visuals/backgrounds/cr_p01_report.jpg
+  - file: visuals/backgrounds/cr_p01_filing.jpg
     from_words: Its official report
     words: Its official report gives no name.
     seconds: 2.56
@@ -93,7 +93,7 @@ scenes:
   t0: 17.84
   dur: 8.79
   pictures:
-  - file: visuals/backgrounds/cr_p02_office.jpg
+  - file: visuals/backgrounds/cr_p02_boxed.jpg
     from_words: In 2023
     words: In 2023 Credo's chief, Bill Brennan,
     seconds: 3.43
@@ -104,20 +104,20 @@ scenes:
     shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
   - file: visuals/backgrounds/cr_p02_bay.jpg
     from_words: saw his largest customer
-    words: saw his largest customer cut its
-    seconds: 1.68
-    text: {number_style: U, type: key phrase, words: 'Credo reports customer''s cut', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
+    words: saw his largest customer cut its forecast,
+    seconds: 2.68
+    text: {number_style: U, type: key phrase, words: 'Biggest customer cuts its forecast', arrives_on: largest customer, place: bottom left, at_about_s: 21.7}
     layout: timeline
     rows: [c101]
     graphic:
       points:
-      - {when: 14 Feb, what: Credo reports customer's cut, claim: c101, 'on': largest customer, state: 'on'}
+      - {when: Reported 14 Feb, what: Biggest customer cuts its forecast, claim: c101, 'on': largest customer, state: 'on'}
     credit: ILLUSTRATION
     shot: {framing: wide, place: inside, angle: ground, kind: chart, tone: cool}
   - file: visuals/backgrounds/cr_p02_desk.jpg
-    from_words: forecast, and sales
-    words: forecast, and sales fell by about two fifths in a quarter.
-    seconds: 3.68
+    from_words: and sales fell
+    words: and sales fell by about two fifths in a quarter.
+    seconds: 2.68
     text: {number_style: B, type: figure, words: Credo blamed economy too, arrives_on: and sales, place: bottom left, at_about_s: 25.2}
     layout: bars
     rows: [c105, c106, c107, c227]
@@ -125,13 +125,13 @@ scenes:
     graphic:
       design: compare
       bars:
-      - {id: c105, label: 'Quarter to January', places: 1}
-      - {id: c106, label: 'Quarter to April', places: 1}
+      - {id: c105, label: 'January quarter', places: 1}
+      - {id: c106, label: 'April quarter', places: 1}
     shot: {framing: medium, place: inside, angle: ground, kind: chart, tone: warm}
   source_line: 'Credo Forms 8-K, 14 February and 31 May 2023.'
 - paragraph: 3
   scene: h03
-  headline: From light to copper
+  headline: Light to copper
   spoken: So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.
   t0: 26.63
   dur: 11.17
@@ -145,7 +145,7 @@ scenes:
     rows: [c06]
     credit: ILLUSTRATION
     shot: {framing: close, place: inside, angle: ground, kind: photo, tone: cool}
-  - file: visuals/backgrounds/cr_p03_copper.jpg
+  - file: visuals/backgrounds/cr_p03_plugin.jpg
     from_words: for Brennan's copper
     words: for Brennan's copper ones,
     seconds: 2.34
@@ -162,8 +162,8 @@ scenes:
     layout: card
     graphic:
       list:
-      - {n: '1', text: 'Why copper?', 'on': and how}
-      - {n: '2', text: 'How safe?', 'on': how safe}
+      - {n: '1', text: 'Why copper cables?', 'on': and how}
+      - {n: '2', text: 'How safe is Credo?', 'on': how safe}
     credit: ILLUSTRATION
     shot: {framing: wide, place: inside, angle: aerial, kind: chart, tone: cool}
   - file: visuals/backgrounds/cr_p03_glow.jpg
@@ -174,8 +174,8 @@ scenes:
     layout: card
     graphic:
       list:
-      - {n: '1', text: 'Why copper?', 'on': and what}
-      - {n: '2', text: 'How safe?', 'on': and what}
+      - {n: '1', text: 'Why copper cables?', 'on': and what}
+      - {n: '2', text: 'How safe is Credo?', 'on': and what}
       - {n: '3', text: 'What could bring light back?', 'on': what could}
     credit: ILLUSTRATION
     shot: {framing: close, place: inside, angle: ground, kind: chart, tone: warm}

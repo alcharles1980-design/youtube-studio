@@ -1,46 +1,16 @@
 images:
-  cr_p00_cables:
-    p: 0
-    w: 1920
-    h: 1088
-    setting: thick cables on a rack tray
-    note: very close view of a thick bundle of round purple-jacketed data centre cables, each as thick as a finger and smooth, running diagonally along a black metal cable tray beside a server rack, every cable entering and leaving the frame at the edges so that no end, plug or connector is anywhere in view, small green server lights behind, no labels, filling the whole frame.
-  cr_p00_reels:
-    p: 0
-    w: 1920
-    h: 1088
-    setting: cable reels in a factory
-    note: a bright cable factory hall, three huge wooden reels wound full with thick purple cable standing on a clean concrete floor, machines far behind, daylight from high windows, wide medium view, plain blank wood and walls, no signs.
   cr_p00_hall:
     p: 0
     w: 1920
     h: 1088
     setting: data centre from the air
     note: one very large data centre building with completely plain blank grey walls, no windows, no signs and no plates, seen from high above at golden sunset, long rows of white cooling fans on its flat roof, flat green and brown land around it, orange sky.
-  cr_p00_boxes:
-    p: 0
-    w: 1920
-    h: 1088
-    setting: boxes in a shipping bay
-    note: two equal stacks of plain brown cardboard boxes on wooden pallets side by side in a warehouse, the left stack lit bright warm orange and the right stack in deep blue shadow, every box completely blank, seen straight on.
-  cr_p01_report:
-    p: 1
-    w: 1920
-    h: 1088
-    setting: closed report on a desk
-    note: a thick bound report with a completely plain dark blue cover lying closed on a wooden desk beside a pair of reading glasses and a brass desk lamp, warm lamp light, dark room.
   cr_p01_hall:
     p: 1
     w: 1920
     h: 1088
     setting: long server aisle
     note: a long aisle inside a huge new data hall, tall black server racks on both sides with many small blue and green lights, thick orange and purple cable bundles running overhead, deep perspective, polished floor.
-  cr_p02_office:
-    p: 2
-    w: 1920
-    h: 1088
-    setting: empty office at dusk
-    note: an empty open-plan office at dusk with nobody in it, rows of clean empty desks and pushed-in chairs, dark blank monitor screens, tall windows with a deep blue sky and orange city lights, wide view from the back of the room, no people, no figures, no signs.
   cr_p02_bay:
     p: 2
     w: 1920
@@ -59,21 +29,52 @@ images:
     h: 1088
     setting: glowing glass fibres
     note: extreme close view of many hair-thin glass optical fibres whose tips glow with bright blue and white light, against a black background.
-  cr_p03_copper:
+  cr_p00_plug:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: a hand plugging a cable into a switch
+    note: very close view of a technician's hand pushing a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack into one of a row of narrow rectangular slots on the front of a flat server network switch in a data centre rack, several more of the same thin purple cables already plugged in beside it, small green lights, no labels, no lettering.
+    people: true
+  cr_p00_link:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: two server racks joined by one cable
+    note: 'two open server racks in a bright data centre side by side, and in the foreground one single a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack at both of its ends: one plug seated in a server of the left rack, the other plug seated in the switch of the right rack, the thin cable sagging in one clean loop between them, no labels.'
+  cr_p00_ports:
+    p: 0
+    w: 1920
+    h: 1088
+    setting: a switch full of purple cables
+    note: front view of a server rack switch with two rows of narrow metal slots, the left half of the slots filled with slim silver metal plugs on thin purple cables hanging down neatly, the right half of the slots empty and dark, cool blue light, no labels, no lettering.
+  cr_p01_filing:
+    p: 1
+    w: 1920
+    h: 1088
+    setting: stapled paper filing on a desk
+    note: a stapled stack of plain white printed paper lying on a wooden desk seen from above, the pages showing only faint soft grey unreadable lines, one line near the middle left completely blank, a black pen beside it, warm desk lamp, no readable words, no logos.
+  cr_p02_boxed:
+    p: 2
+    w: 1920
+    h: 1088
+    setting: cables left boxed in a warehouse
+    note: open brown cardboard boxes full of coiled thin purple cables, each coil with slim silver metal plugs, stacked and left waiting on a warehouse shelf, dim evening light, close medium view, completely blank boxes, no labels.
+  cr_p03_plugin:
     p: 3
     w: 1920
     h: 1088
-    setting: cut copper cable
-    note: extreme close view of the cut end of one very thick round purple data centre cable on a dark slate workbench, the cut face showing several separate pairs of copper conductors, each pair wrapped in its own shiny silver foil, all inside a braided metal shield, sharp detail.
+    setting: one plug at a server port
+    note: extreme close view of the silver metal plug of a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack sliding into a narrow rectangular slot on a black server, warm orange side light, shallow background of rack metal, no labels.
   cr_p03_pair:
     p: 3
     w: 1920
     h: 1088
-    setting: two cables side by side
-    note: two thick data centre cables lying side by side across a dark glossy floor in the lower half of the frame, seen from above at an angle, the first a translucent light-carrying cable glowing brilliant electric blue from inside along its whole length, the second a plain solid purple copper cable with no light, both running from edge to edge of the frame with no ends and no plugs anywhere, dim dark background above.
+    setting: glowing fibre beside copper cable
+    note: 'two thin cables lying side by side across a dark glossy desk in the lower half of the frame seen from above: one a thin translucent glass fibre cable glowing bright electric blue along its length, the other a thin flexible purple cable, only as thick as a pencil, ending in a flat slim rectangular silver metal module plug about as big as a finger, with a small black pull tab, not an ethernet jack, unlit, dim dark background above, no labels.'
   cr_p03_glow:
     p: 3
     w: 1920
     h: 1088
-    setting: one glowing cable close up
-    note: close view of one thick clear cable sweeping in a wide curve from the lower left edge of the frame to the upper right edge, both ends far outside the frame, blazing from inside with intense warm golden and white light that spills onto a glossy black surface, small sparkles of light, deep black background, the cable uninterrupted with nothing attached to it.
+    setting: light cables entering a rack
+    note: several thin bright glowing amber and white optical fibre cables, each ending in a small metal plug seated in a row of ports on a black server rack, seen close from a low angle, the cables and rack filling the lower half of the frame, the upper half plain deep darkness, no labels.
