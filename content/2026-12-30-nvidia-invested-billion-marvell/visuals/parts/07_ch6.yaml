@@ -469,8 +469,8 @@ scenes:
     k: figure
     at: TR
     sh: c i g p w
-    set: one silver coin and a row of gold coins
-    s: one single large silver coin on the left and a short row of small gold coins on the right, on a plain dark table with a wide gap between them, seen from above, warm light
+    set: molten gold poured into small moulds
+    s: close side view of glowing molten gold being poured from one dark crucible into a row of small plain iron moulds on a workshop bench, bright orange glow, dark background, no person
     rows: [c48]
   - f: Marvell shares,
     'on': 12.9 million

@@ -1284,10 +1284,10 @@ images:
     people: true
   mv_p35_02:
     p: 35
-    note: one single large silver coin on the left and a short row of small gold coins on the right, on a plain dark table with a wide gap between them, seen from above, warm light.
+    note: close side view of glowing molten gold being poured from one dark crucible into a row of small plain iron moulds on a workshop bench, bright orange glow, dark background, no person.
     w: 1920
     h: 1088
-    setting: one silver coin and a row of gold coins
+    setting: molten gold poured into small moulds
   mv_p35_03:
     p: 35
     note: a medium heap of coins on a blank ledger page.

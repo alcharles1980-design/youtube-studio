@@ -1,5 +1,5 @@
 Picture look, 31 Dec 2026 to 1 Jan 2027, art-director (art-marvell-look). Every picture was looked at beside its headline, label and spoken words.
-OK 160, REMADE 86, SWAP 11, FAULTY 1; total 258
+OK 160, REMADE 87, SWAP 11, FAULTY 0; total 258
 id | verdict | reason or note
 
 mv_p00_01 | REMADE | made-up banknotes with faces and gibberish read as dollars
@@ -206,7 +206,7 @@ mv_p33_09 | OK |
 mv_p34_01 | OK | 
 mv_p34_02 | OK | 
 mv_p35_01 | OK | 
-mv_p35_02 | FAULTY | invented lettering on the coins, eleven coins instead of 4.5 for 1; two remakes used, a third needs a go
+mv_p35_02 | REMADE | three times; coins with invented lettering twice; now: molten gold poured into small moulds
 mv_p35_03 | OK | 
 mv_p35_04 | REMADE | one stream; the sum adds two
 mv_p35_05 | REMADE | numbers on the dials, both conditions not clear
