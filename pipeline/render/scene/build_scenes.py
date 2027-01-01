@@ -183,10 +183,11 @@ def balance():
     for x, t_ in zip(shots, ideal): x['t'] = t_
     cum = [0.0]
     for m_ in M[:-1]: cum.append(cum[-1] + m_)
-    cuts = [0] + [i for i, x in enumerate(shots) if x['pi'] == 0 and x['p'] == HOOK_N and i] + [len(shots)]
+    cuts = [0] + [i for i, x in enumerate(shots) if i and x['p'] == HOOK_N and shots[i - 1]['p'] < HOOK_N] + [len(shots)]      # one cut, even when that paragraph holds two scenes
     for n_, (a_, b_) in enumerate(zip(cuts, cuts[1:])):
         t_a = 0.0 if a_ == 0 else HOOK_END
         t_b = HOOK_END if b_ < len(shots) else END
+        if mode == 'body' and t_b == HOOK_END: continue      # the body page holds no hook picture: a hook only its own builder can plan does not stop it
         low, high = t_a - cum[a_], t_b - sum(M[a_:b_]) - cum[a_]
         if high < low - 1e-6: raise OverflowError(f'{b_ - a_} pictures need {sum(M[a_:b_]):.1f} s and have {t_b - t_a:.1f} s')
         blocks = []

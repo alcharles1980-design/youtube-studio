@@ -18,7 +18,7 @@ norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 lines = json.load(open(video / 'voice/lines.json'))
 # 30 Dec 2026: the hook is voiced before the body (the opening test, gate 9). With no body.wav yet, --hook reads voice/hook_words.json and plans the hook's pictures alone
-HOOK_ONLY = mode == 'hook' and not (video / 'voice/body.wav').exists()
+HOOK_ONLY = mode == 'hook' and (video / 'voice/hook_words.json').exists()      # 1 Jan: also with the body voiced, so the opening films exactly as approved
 W = json.load(open(video / ('voice/hook_words.json' if HOOK_ONLY else 'voice/narration_words.json'))); W = W['words'] if isinstance(W, dict) else W
 DOC = yaml.safe_load(open(video / 'visuals/SCENES.yaml'))
 SCENES, why_ = scene_check.load_scenes(video / 'visuals/SCENES.yaml')      # ledger designs arrive as finished figures
