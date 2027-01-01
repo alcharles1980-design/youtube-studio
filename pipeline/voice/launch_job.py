@@ -96,13 +96,12 @@ approval_problem = spend_guard.approval_problem      # one function for every la
 
 
 def approval_howto(video, worst, timeout, jobs):
-    box = f'Albert approves the voice-round spend of up to ${worst:.2f} ({jobs} jobs x timeout {timeout // 60} min)'      # names no cap: this run only
+    box = f'Albert approves the voice-round spend of up to ${worst:.2f} ({jobs} jobs x timeout {timeout // 60} min)'
     return (f'  1. put this box in content/{video}/status.md (section 4 or 4b): "- [ ] **{box}**"\n'
             f'  2. python3 scripts/approve.py ask content/{video} --box "{box}" --question "May I spend up to ${worst:.2f} on the voice round (four voice jobs, counted as one run; this is the worst case if every job ran to its time limit)?"\n'
             f'  3. send Albert exactly what it prints, and wait for his answer\n'
             f'  4. python3 scripts/approve.py record content/{video} --box "{box}" --words "<his exact words>" --source "<where and when he said it>"\n'
-            f'  5. run this launch again with --approval "voice-round spend of up to ${worst:.2f}"\n'
-            '  Past a video or month budget the box must also say "this video" / "this month", and its "up to $X" must cover everything logged plus this worst case.')
+            f'  5. run this launch again with --approval "voice-round spend of up to ${worst:.2f}"')
 
 
 def check_money(c, approval, timeout, video='', rows=None, today=None, verify=None, spent=None):

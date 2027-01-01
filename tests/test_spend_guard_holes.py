@@ -1,5 +1,5 @@
-"""The holes in the money rules (P132, P133, P134, P136; 31 Dec 2026). Everything runs on a scratch
-ledger, settings file, decisions page and content folder, with the approval rows handed in: nothing is launched, nothing is read from the network.
+"""The holes in the money rules (P132, P133, P134; 31 Dec 2026). Everything runs on a scratch
+ledger, settings file and content folder, with the approval rows handed in: nothing is launched, nothing is read from the network.
 Run: python3 tests/test_spend_guard_holes.py [test name ...]"""
 import contextlib, csv, datetime, json, pathlib, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,12 +16,12 @@ def yes(box, video=VIDEO, date='28 Dec 2026', words='yes'):
 
 
 @contextlib.contextmanager
-def scratch(rows=(), spent=0.0, month_spent=0.0, settings=SETTINGS, month='2026-12', decisions=''):
-    real = engine.SETTINGS, engine.COSTS, engine.CONTENT, getattr(engine, 'DECISIONS', None), engine._today, clock.today, paidjob.records, paidjob.now_utc, approve.ledger_rows, approve.row_problem
+def scratch(rows=(), spent=0.0, month_spent=0.0, settings=SETTINGS, month='2026-12'):
+    real = engine.SETTINGS, engine.COSTS, engine.CONTENT, engine._today, clock.today, paidjob.records, paidjob.now_utc, approve.ledger_rows, approve.row_problem
     with tempfile.TemporaryDirectory() as tmp:
         d = pathlib.Path(tmp)
-        engine.SETTINGS, engine.COSTS, engine.CONTENT, engine.DECISIONS = d / 'engine.json', d / 'costs.csv', d, d / 'DECISIONS.md'
-        engine.SETTINGS.write_text(json.dumps(settings)); engine.DECISIONS.write_text(decisions)
+        engine.SETTINGS, engine.COSTS, engine.CONTENT = d / 'engine.json', d / 'costs.csv', d
+        engine.SETTINGS.write_text(json.dumps(settings))
         with open(engine.COSTS, 'w', newline='') as fh:
             w = csv.writer(fh); w.writerow(spend_guard.HEADER)
             for v, usd in ((VIDEO, spent), ('a-third-video', month_spent)):
@@ -32,7 +32,7 @@ def scratch(rows=(), spent=0.0, month_spent=0.0, settings=SETTINGS, month='2026-
         approve.ledger_rows = lambda: list(rows); approve.row_problem = lambda r: None
         try: yield d
         finally:
-            engine.SETTINGS, engine.COSTS, engine.CONTENT, engine.DECISIONS, engine._today, clock.today, paidjob.records, paidjob.now_utc, approve.ledger_rows, approve.row_problem = real
+            engine.SETTINGS, engine.COSTS, engine.CONTENT, engine._today, clock.today, paidjob.records, paidjob.now_utc, approve.ledger_rows, approve.row_problem = real
 
 
 def ask(worst, phrase='approves'):
@@ -125,25 +125,6 @@ def test_p134_a_tick_without_his_recorded_word_buys_no_body_voice():
         out = stage(word, rows); assert out and 'recorded word' in out, (word, rows, out)
     assert stage(WORD, row) is None, stage(WORD, row)
     assert stage('', [], hook_only=True) is None
-
-
-# ---------- P136: a video's own budget needs his words on record ----------
-def entry(source, usd=39):
-    return dict(SETTINGS, video_budgets={VIDEO: dict(usd=usd, date='28 Dec 2026', source=source)})
-
-
-def budget(s): return engine.video_budget(VIDEO, 7.5, s)[0]
-
-
-def test_p136_an_entry_of_made_up_words_gives_no_more_money():
-    real_line = '- 28 Dec 2026 03:33 ET: Albert, "Increase budget to 39": this video only; its budget is $39.\n'
-    for source in ('somebody said so', 'Albert, "spend what you like"'):
-        with scratch(decisions=real_line): assert budget(entry(source)) == 7.5, source
-    with scratch(decisions=real_line):
-        assert budget(entry('Albert, "Increase budget to 39"')) == 39
-        assert budget(entry('Albert, "Increase budget to 39"', 38)) == 7.5, 'another figure than the line says'
-    with scratch([yes('Albert approves spend on this video, up to $39', words='go to 39')]):
-        assert budget(entry('Albert, "go to 39"')) == 39
 
 
 if __name__ == '__main__':

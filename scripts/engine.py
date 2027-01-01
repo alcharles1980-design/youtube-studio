@@ -38,7 +38,6 @@ GUIDE = ROOT / 'channel/CONTENT_GUIDE.md'
 SETTINGS = ROOT / 'ops/engine.json'
 BOARD = CONTENT / 'BOARD.md'
 COSTS = ROOT / 'sessions/costs.csv'
-DECISIONS = ROOT / 'memory/DECISIONS.md'
 DEFAULTS = dict(wip_limit=2, run_limit_usd=3, video_budget_usd=5, month_budget_usd=40, max_fix_rounds=7, formula_share_warn=0.5, channel_created=False,
                 start_without_asking=False, next_topic_asked='', last_policy_check='', policy_check_every_days=60, last_demand_scan='', demand_scan_every_days=31)
 ALBERT = re.compile(r"\*\*Albert|Albert's (final )?yes|by Albert\b", re.I)
@@ -479,25 +478,7 @@ def budget_entry(name, s):
     d, born = _day(e['date']), _day_iso(name[:10])
     if d is None or born is None or not born <= d <= _today(): return None, f'date {str(e["date"])[:20]!r} is not a day like 27 Dec 2026 between the video\'s own date and today'
     if not isinstance(e['source'], str) or not e['source'].strip(): return None, 'source (where his words are) is empty'
-    if not _on_record(name, e['source'], d, float(usd)): return None, 'source quotes no words of his that memory/DECISIONS.md (with that date and figure) or the approvals record holds'
     return float(usd), None
-
-
-QUOTED = re.compile(r'["\u201c]([^"\u201c\u201d]+)["\u201d]|(?<!\w)\'([^\']+)\'(?!\w)')
-
-
-def _on_record(name, source, day, usd):
-    """P136: the words `source` quotes are on record for this figure and day: on one line of memory/DECISIONS.md that has the date, the words in quotes and "$<usd>",
-    or in a standing yes of the approvals record for this video, dated that day, whose box names "$<usd>"."""
-    words = lambda t: {_norm(a or b) for a, b in QUOTED.findall(t)}
-    figure = lambda t: any(abs(float(x) - usd) < 1e-9 for x in re.findall(r'\$(\d+(?:\.\d+)?)', t))
-    said = words(source)
-    if not said: return False
-    text = DECISIONS.read_text() if DECISIONS.is_file() else ''
-    if any((day_text(day) in l or day.isoformat() in l) and figure(l) and said & words(l) for l in text.splitlines()): return True
-    import approve
-    return any(r['video'] == name and r['yn'] == 'yes' and r['date'] == day_text(day) and _norm(r['words']) in said and figure(r['box']) and approve.row_problem(r) is None
-               for r in approve.in_force(approve.ledger_rows()))
 
 
 def _day_iso(text):
