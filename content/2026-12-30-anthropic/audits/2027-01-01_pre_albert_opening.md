@@ -1,4 +1,4 @@
-# pre_albert opening: FAIL (2027-01-01 08:20 ET)
+# pre_albert opening: PASS (2027-01-01 08:24 ET)
 
 - video: /home/claude/wt/anthropic-art/WORK/anthropic-hook/opening-test.mp4
 - sha256: 87bc9b093a8a3b55e8a0e4620d906d7b56776df72443e05c651cafd390fdac4e
@@ -249,9 +249,8 @@ NOTE NUMBER HOLDS: 11 declared, all hold 2.5 s+ with no undeclared scene change 
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: pasted-like (flaw V13: a sentence-by-sentence read; voice whole passages in one generation, pipeline/voice/assemble_joined.py). A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
 NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-anthropic/previews/opening-v10-hook.mp4 with the same sha256
-FAIL STATE: state files are stale: run python3 scripts/state.py write
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
-PRE-ALBERT: FAIL - do not send
+PRE-ALBERT: PASS
 
 ```
