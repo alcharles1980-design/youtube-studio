@@ -50,6 +50,7 @@ claims:
   - scene c4j
   - scene c4jb
   - scene c4kb
+  - scene c5a
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -518,7 +519,7 @@ claims:
   fact: Marvell shares closed at 149.16 dollars on 15 December 2026 (a price Marvell's own prospectus states).
   says: []
   used_in:
-  - outline
+  - scene c5h
   value: 149.16
   unit: USD per share
   as_of: '2026-12-15'
@@ -841,6 +842,7 @@ claims:
   - In August 2026
   used_in:
   - script
+  - scene c5a
   as_of: '2026-07-29'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -858,6 +860,9 @@ claims:
   - an "expanded partnership"
   used_in:
   - script
+  - scene c5b
+  - scene c5bb
+  - scene c5c
   as_of: '2026-07-29'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -874,6 +879,7 @@ claims:
   - Broadcom says it has a long-term agreement to develop and supply future versions of that
   used_in:
   - script
+  - scene c5b
   as_of: '2026-04-06'
   source: Broadcom Inc., Form 8-K dated 6 Apr 2026, accession 0001193125-26-144028
   url: https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm
@@ -890,6 +896,9 @@ claims:
   - Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares
   used_in:
   - script
+  - scene c5a
+  - scene c5d
+  - scene c5i
   value: 58970907
   unit: shares
   as_of: '2026-08-18'
@@ -906,7 +915,9 @@ claims:
   fact: At 206.58 dollars a share.
   says: []
   used_in:
-  - outline
+  - scene c5d
+  - scene c5h
+  - scene c5i
   value: 206.58
   unit: USD per share
   as_of: '2026-08-18'
@@ -924,6 +935,8 @@ claims:
   - there are 240 batches
   used_in:
   - script
+  - scene c5e
+  - scene c5f
   value: 240
   unit: steps
   as_of: '2026-08-18'
@@ -941,6 +954,8 @@ claims:
   - For each 500 million dollars' worth of these chips it buys, Google earns the right to one more batch of shares
   used_in:
   - script
+  - scene c5e
+  - scene c5f
   value: 500000000
   unit: USD per step
   as_of: '2026-08-18'
@@ -958,6 +973,7 @@ claims:
   - The filing calls the purchases "discretionary"
   used_in:
   - script
+  - scene c5g
   as_of: '2026-08-18'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -1005,6 +1021,7 @@ claims:
   - The accounts valued the right at 8.1 billion dollars the day it was given
   used_in:
   - script
+  - scene c5i
   value: 8100000000
   unit: USD
   as_of: '2026-08-18'
@@ -1023,6 +1040,8 @@ claims:
   - take that off sales as Google buys
   used_in:
   - script
+  - scene c5h
+  - scene c5i
   note: 'The filing uses the same words for the warrant of August 2026, the one with Google''s size and price (59.0 million shares, 206.58 dollars), and for the one of fiscal 2025.'
   as_of: '2026-10-31'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
@@ -1039,6 +1058,7 @@ claims:
   - by the end of October 2026 none of the right had been earned
   used_in:
   - script
+  - scene c5g
   as_of: '2026-10-31'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -1056,6 +1076,7 @@ claims:
   - To fill the whole card, Google would have to buy 120 billion dollars' worth
   used_in:
   - script
+  - scene c5f
   value: 120000000000
   unit: USD
   as_of: '2026-08-18'
@@ -1079,7 +1100,7 @@ claims:
   fact: OUR SUM. The warrant's booked value is about 7 dollars for each 100 of purchases, if Google buys the whole 120 billion.
   says: []
   used_in:
-  - outline
+  - scene c5h
   value: 6.75
   unit: USD per 100 USD
   as_of: '2026-08-18'
@@ -1091,7 +1112,7 @@ claims:
   fact: 'OUR SUM. At 15 December''s close the right was "under water": the market price was about 28 percent below Google''s price.'
   says: []
   used_in:
-  - outline
+  - scene c5h
   value: 27.8
   unit: percent
   as_of: '2026-12-15'
@@ -1106,6 +1127,7 @@ claims:
   - which would be about 6 percent of the company
   used_in:
   - script
+  - scene c5d
   value: 6.29
   unit: percent
   as_of: '2026-11-24'
@@ -1118,7 +1140,7 @@ claims:
   fact: 'Marvell ordinary shares at 24 November 2026: 878.2 million.'
   says: []
   used_in:
-  - outline
+  - scene c5d
   value: 878200000
   unit: shares
   as_of: '2026-11-24'
@@ -1150,6 +1172,7 @@ claims:
   - By December 2026, Murphy said, work like this reached all four of the biggest US cloud companies
   used_in:
   - script
+  - scene c5c
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accession 0001104659-26-133817
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
@@ -1167,6 +1190,7 @@ claims:
   - Amazon and Google got rights to buy in, mostly earned by ordering chips
   used_in:
   - script
+  - scene c5j
   value: 4180683
   unit: shares
   as_of: '2024-12-02'
@@ -1220,6 +1244,7 @@ claims:
   - later so did a customer Marvell doesn't name
   used_in:
   - script
+  - scene c5j
   value: 1000000
   unit: shares
   as_of: '2026-10-31'
@@ -2001,6 +2026,7 @@ claims:
   - script
   - scene h01
   - scene c3i
+  - scene c5fb
   value: 8194600000
   unit: USD
   as_of: '2026-01-31'
@@ -4576,6 +4602,7 @@ claims:
   - by the end of January 2033
   used_in:
   - script
+  - scene c5f
   as_of: '2026-08-18'
   quote: means the period beginning on August 1, 2026 and ending on January 29, 2033
   note: Six and a half years. A date row.
@@ -4585,6 +4612,7 @@ claims:
   - Spread evenly, that's about 18 billion a year
   used_in:
   - script
+  - scene c5fb
   value: 18461538462
   unit: USD a year
   as_of: '2026-08-18'
@@ -4598,6 +4626,7 @@ claims:
   - more than twice what Marvell sold to everyone in its last full year
   used_in:
   - script
+  - scene c5fb
   value: 2.253
   unit: times
   as_of: '2026-08-18'
@@ -4633,6 +4662,7 @@ claims:
   - By mid-December 2026, the shares had won back some of the lost ground
   used_in:
   - script
+  - scene c5h
   as_of: '2026-12-15'
   quote: December 15, 2026 $ 149.16
   note: A date row for the voice; the figures are c32, c64, c76, c197 and c199.

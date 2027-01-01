@@ -157,3 +157,37 @@ Result: 29 screens, 17 PASS, 12 FAIL.
 - mv_p27_04 (c4kb.2) PASS "Just buy something from us." | c16 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - mv_p27_05 (c4kb.3) FAIL "Not about the $2bn, but it fits" | TEXT: "Not about the $2bn, but it fits" -> Our reading: not about the $2bn, but it fits (it is our reading (c16, c274)) | SOURCE LINE: "Facts: Marvell's keynote video, 2 Jun 2026; Marvell Form 8-K, 31 Mar 2026." -> Facts: Marvell's keynote video, 2 Jun 2026; CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our reading. ("it fits" is measured against CNBC (c274)) | rows c16 marvell-2026-06-02-computex-keynote-captions-excerpt.txt; c274 cnbc-2026-03-31-huang-murphy-interview-captions-excerpt.txt; c02 marvell-2026-03-31-8k-nvidia-preferred.txt [rows: c16 c02 -> c16 c274 c02]
 Result: 39 screens, 23 PASS, 16 FAIL.
+
+## Chapter 5 (p28 to p30)
+- mv_p28_01 (c5a.1) PASS "Nvidia paid for its stake" | c02 marvell-2026-03-31-8k-nvidia-preferred.txt
+- mv_p28_02 (c5a.2) PASS "Google: a right to buy Marvell shares" | c63 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p28_03 (c5a.3) FAIL "July 2026: a deal for custom chips" | SOURCE LINE: "Facts: Marvell Form 8-K, 19 Aug 2026." -> Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026. ("Nvidia paid" is the 8-K of 31 Mar (c02)) | rows c60 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p28_04 (c5b.1) PASS "Not the TPU, Google’s own AI chip" | c61 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p28_05 (c5b.2) FAIL "Broadcom: to develop and supply the TPU" | TEXT: "Broadcom: to develop and supply the TPU" -> Broadcom: to develop and supply future TPUs ("future generations of TPUs" (c62)) | rows c62 broadcom-2026-04-06-8k-google-tpu.txt
+- mv_p28_06 (c5bb.1) PASS "Marvell’s chips work beside it" | c61 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p28_07 (c5bb.2) PASS "“AI inference accelerators”: run trained AI" | c61 marvell-2026-08-19-8k-google-warrant.txt; c316 nvidia-glossary-ai-inference-excerpt.txt [rows: c61 -> c61 c316]
+- mv_p28_08 (c5bb.3) FAIL "Others handle storage and memory" | SOURCE LINE: "Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026." -> Facts: Marvell Form 8-K, 19 Aug 2026; Nvidia glossary, read 31 Dec 2026. (the plain words on inference rest on c316 (new); Broadcom holds nothing on this scene) | rows c61 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p28_09 (c5c.1) PASS "An “expanded partnership”" | c61 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p28_10 (c5c.2) FAIL "All four of the biggest US cloud firms" | TEXT: "All four of the biggest US cloud firms" -> All four big US cloud firms, Murphy says (his claim, and about programs like this one (c80)) | rows c80 marvell-2026-12-01-earnings-call-transcript-425.txt
+- mv_p29_01 (c5d.1) FAIL "A warrant: a right to buy shares" | HEADLINE: "A warrant for 59 million shares" -> A warrant: up to 59 million shares ("up to" (c63)) | rows c63 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_02 (c5d.2) FAIL "Up to 59 million Marvell shares" | GRAPHIC: "Up to 59m Marvell shares, at a fixed price" -> figure: Up to about 59m (58,970,907 (c63)) | rows c63 marvell-2026-08-19-8k-google-warrant.txt; c64 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_03 (c5d.3) PASS "About 6% of the company" | c77 our sum: c63 / (c78 + c63) * 100; c78 marvell-2026-12-01-10q.txt
+- mv_p29_04 (c5e.1) PASS "It works like a loyalty card" | c65 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_05 (c5e.2) PASS "Each step: $500m of these chips" | c66 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_06 (c5e.3) PASS "240 steps, one batch of shares each" | c65 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_07 (c5f.1) PASS "We multiplied that out" | c73 our sum: c65 * c66
+- mv_p29_08 (c5f.2) PASS "$120bn of chips to fill the card" | c65 marvell-2026-08-19-8k-google-warrant.txt; c66 marvell-2026-08-19-8k-google-warrant.txt; c73 our sum: c65 * c66; c309 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_09 (c5f.3) FAIL "By 29 January 2033" | SOURCE LINE: "Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums." -> Facts: Marvell Form 8-K, 19 Aug 2026; our sum. (the 10-K holds nothing on this scene) | rows c309 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p29_10 (c5fb.1) FAIL "About $18bn a year, our sum" | HEADLINE: "More each year than all its sales" -> A year of that beats all its sales (it is the sum's yearly part, not what Google buys now) | rows c310 our sum: c73 / 6.5
+- mv_p29_11 (c5fb.2) FAIL "More than twice all sales last year" | GRAPHIC: "$18bn Needed a year (our sum); $8.19bn All Marvell's sales, year to Jan 2026" -> bar 1: About $18bn (exact 18.46 (c310)) | SOURCE LINE: "Facts: Marvell Form 8-K, 19 Aug 2026; Forms 10-K, 11 Mar 2026; our sums." -> Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-K, 11 Mar 2026; our sums. (one 10-K, not several (c140)) | rows c310 our sum: c73 / 6.5; c140 marvell-2026-03-11-10k.txt; c311 our sum: c310 / c140
+- mv_p30_01 (c5g.1) PASS "The purchases are “discretionary”" | c67 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p30_02 (c5g.2) PASS "Google does not have to buy" | c67 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p30_03 (c5g.3) PASS "None earned by 31 October 2026" | c72 marvell-2026-12-01-10q.txt
+- mv_p30_04 (c5h.1) PASS "Mid-December 2026: price below $206.58" | c313 marvell-2026-12-22-424b3-lumentum-excerpt.txt; c32 marvell-2026-12-22-424b3-lumentum-excerpt.txt; c64 marvell-2026-08-19-8k-google-warrant.txt
+- mv_p30_05 (c5h.2) PASS "It pays only if the shares rise" | c76 our sum: (1 - c32 / c64) * 100
+- mv_p30_06 (c5h.3) FAIL "Our view: a discount, paid in rights" | SOURCE LINE: "Facts: Marvell joint prospectus, 22 Dec 2026; our sum." -> Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our view. ($206.58 is in the 8-K of 19 Aug (c64); the discount reading rests on the 10-Q (c71)) | rows c71 marvell-2026-12-01-10q.txt; c75 our sum: c70 / c73 * 100 [rows: c75 -> c71 c75]
+- mv_p30_07 (c5i.1) FAIL "Booked at $8.1bn on the day" | HEADLINE: "What the accounts say it’s worth" -> What the accounts valued it at (the value of one day, 18 Aug 2026, not today's worth) | TEXT: "Booked at $8.1bn on the day" -> Valued at $8.1bn on the day (a "grant date fair value": nothing was booked that day (c70, c71)) | rows c70 marvell-2026-12-01-10q.txt; c63 marvell-2026-08-19-8k-google-warrant.txt; c64 marvell-2026-08-19-8k-google-warrant.txt [rows: c70 -> c70 c63 c64]
+- mv_p30_08 (c5i.2) FAIL "Taken off sales as Google buys" | SOURCE LINE: "Facts: Marvell Form 10-Q, 1 Dec 2026." -> Facts: Marvell Form 10-Q, 1 Dec 2026; Form 8-K, 19 Aug 2026. (the 10-Q says only "a customer"; size, price and date in the 8-K show it is Google (c63, c64)) | rows c71 marvell-2026-12-01-10q.txt
+- mv_p30_09 (c5j.1) PASS "Amazon got one in 2024" | c81 marvell-2024-12-02-8k-aws-warrant.txt
+- mv_p30_10 (c5j.2) PASS "Later, one Marvell does not name" | c84 marvell-2026-12-01-10q.txt
+Result: 31 screens, 19 PASS, 12 FAIL.
