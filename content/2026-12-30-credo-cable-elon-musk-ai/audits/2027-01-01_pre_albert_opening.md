@@ -1,8 +1,8 @@
-# pre_albert opening: FAIL (2027-01-01 03:26 ET)
+# pre_albert opening: PASS (2027-01-01 03:45 ET)
 
-- video: /home/claude/wt/credo/WORK/credo/opening-test.mp4
-- sha256: 9e2faec09e50031d281588ea10642d947a02fe28b0fed1259cb7d804520fb8f7
-- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v2-hook.mp4
+- video: /home/claude/wt/credo/WORK/credo/opening-test-phone.mp4
+- sha256: bc43b618e99251c14e616643361ef214b4894a625b82ccbb5ec964319ef1f2b1
+- stored: Hugging Face Greattests/youtube-studio-media videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v3-phone.mp4
 - contact sheet: /home/claude/wt/credo/WORK/credo/opening-test-contact.jpg
 - input README.md: c63aee3dea97c7443fc310d1bb42663286cd055802e09a9c7bdf6f4660151490
 - input UPLOAD.md: e2db2e22f7eb6c1f8690ff3d446550f2e7182ae624625007ae4ae1df25b2d448
@@ -130,13 +130,13 @@
 - input visuals/imagery.json: fb41aa54e0bf6e030cacda992140a924728c6858a164b39d9fc016644dcdc158
 - input visuals/jobs.yaml: 44bc4ad7851ca9d0af087369896e78e01589796705d7912066ac1781423deb65
 - input visuals/media_manifest.json: d60d7cd91115dbc5b63db0d41a339337a7ae5475a12927402f4c86701db67cb4
-- input visuals/shots.json: 86bdb3dc2a3ec9c9e695c42f550edcb43c3f465d6c5e10b88467541947f13383
+- input visuals/shots.json: 52810ec21386c19613aa88a54aeec867026d50cd154bf4c1409c391ed66a26d5
 - input visuals/spec.py: a44276be306facb7c51462f71aa24b649e41aa058ea5fa1e7ab65fb490c3d3c6
-- input visuals/v5/build_scenes.py: 45aad1d7a6128f9390e07cfe457a719dd7cc4638aacac2e6d8c8c05be5bb6beb
+- input visuals/v5/build_scenes.py: c313afa2f204206dd83134fb947996a7e755ddd108d4a1dd1fdfc83f5b5dfaa2
 - input visuals/v5/chapters.py: 3176554febc55eec946a7a1fe12c353ea0269290f2b4e87d9a99bf61ba73464e
-- input visuals/v5/graphics.yaml: 2756e12f07e94c6f6ee43f7408fea5140be9f9571c5e202a9ed1b9282cd2ca05
+- input visuals/v5/graphics.yaml: ea9827a7da59e4de9560a33774682e481cb210cf1d46b2afcacde53d3fe849a9
 - input visuals/v5/holds.py: 7a4dfe1e547939959aa664b3379158d064b7eea56b7faed1165e15a462599121
-- input visuals/v5/page2.html: e42a45e000378efdbc5636f645485623a3b52ac8f1e55f132b6b6cdd10931e76
+- input visuals/v5/page2.html: ecd44fdf489ec2de69161336cfda259d576af81e5b39072a147ee60a863529e1
 - input visuals/v5/stops.py: f3ddb96bff6c5c3c38db9408c00998e005b79354ac12ef1e9603de2c3dc2301b
 - input voice/.keep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 - input voice/hook.wav: cd981b6d4dff955f526876282eb51bdb371b43e40ccb45226f46f542b680c2b3
@@ -158,19 +158,19 @@
 - stamp Script sha: d1334e1da33d
 - stamp Claims sha: 369c825ee570
 - stamp Spoken sha: c3d6e5237d68
-- stamp Screen sha: a41489645418
+- stamp Screen sha: 26c34746f45d
 - stamp Brief sha: 2ac61b26ac15
 
 ```
-21 visible changes in 33.4 s = 37.8 a minute (target 25+; a change counts when 25%+ of the pixels move)
-longest stretch without a change: 4.6 s (target <= 4 s)
-  SLOW: 4.6 s from 5.0 s
-PACE: FAIL
+24 visible changes in 33.4 s = 43.1 a minute (target 25+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 3.2 s (target <= 4 s)
+PACE: PASS
 loudness -16.2 LUFS (-0.2 from -16)
 
 NOTE hook voice compared with the 6 hook lines by content and spoken form: same
 NOTE narration used for the hook: hook_mix.wav (sha256 cd981b6d4dff), from the video folder (voice/)
-NOTE opening-test.mp4 was made from exactly the current 13 input files (by sha256, opening-test.mp4.inputs.json)
+NOTE opening-test-phone.mp4 was made from exactly the current 13 input files (by sha256, opening-test-phone.mp4.inputs.json)
+NOTE SCORECARD: 2026-12-31_scorecard_draft14.md is not a pass (score 83, fact integrity PASS), but Albert accepted the work as it stands on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
 NOTE Scorecard review file 2026-12-31_scorecard_draft14.md accepted on the full Script sha d1334e1da33d
 NOTE Viewer-test review file 2026-12-31_value_review_draft14.md accepted on the full Script sha d1334e1da33d
 NOTE PASS hook voice matches the current script (6 lines, by text and by spoken form where the voiced rows record it)
@@ -179,11 +179,9 @@ NOTE PASS hook pictures (sum of hook_durs.json): narration 33.37 s, timings end 
 NOTE NUMBER HOLDS: 6 declared, all hold 2.5 s+ with no undeclared scene change inside: PASS
 NOTE NOTE scene film: the hold times are typed by hand in visuals/hook_page.py, which this film is not built from. Each was tested for a cut on the film; whether they are the stretches that show a number is NOT JUDGED (compare them with the hook graphics of visuals/SCENES.yaml).
 NOTE WARN join_check: joined-like. A warning only: Albert has not set a standard for V13; the references are two files of one video (NVIDIA hook, 14 Dec 2026), one voice, measured by this tool on 15 Dec 2026: a thin basis, to be widened with every new hook
-NOTE opening-test.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v2-hook.mp4 with the same sha256
-FAIL SCORECARD: 2026-12-31_scorecard_draft14.md is not a pass (score 83, fact integrity PASS)
-FAIL PACE: FAIL (see above)
+NOTE opening-test-phone.mp4 is on Hugging Face as videos/2026-12-30-credo-cable-elon-musk-ai/previews/opening-v3-phone.mp4 with the same sha256
 Still to do by eye and ear before sending (no script can): stills every 1-2 s looked at (to scale, in frame,
 nothing clipped, right people); listen to the whole piece once (joined-up, natural, no misreads).
-PRE-ALBERT: FAIL - do not send
+PRE-ALBERT: PASS
 
 ```

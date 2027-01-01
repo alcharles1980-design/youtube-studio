@@ -77,6 +77,16 @@
       "what": "opening test v2, hook only, 33.4 s (phone-720p), filmed on Hugging Face; not sent",
       "sha256": "b57b689c187db3e88748d831fc115023477d84a594f8934854a2f8a4d5d4b2ae",
       "size": 2281656
+    },
+    "previews/opening-v3-hook.mp4": {
+      "what": "opening test v3, hook only, 33.4 s (hook-1080p), filmed on Hugging Face; not sent",
+      "sha256": "a76922e0751e4225a54783d030854174d25fba15a38853f7e4a1c8cfb13a4190",
+      "size": 30214920
+    },
+    "previews/opening-v3-phone.mp4": {
+      "what": "opening test v3, hook only, 33.4 s (phone-720p), filmed on Hugging Face; not sent",
+      "sha256": "bc43b618e99251c14e616643361ef214b4894a625b82ccbb5ec964319ef1f2b1",
+      "size": 2364926
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
