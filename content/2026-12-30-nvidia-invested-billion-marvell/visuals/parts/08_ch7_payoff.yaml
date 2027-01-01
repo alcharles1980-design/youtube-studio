@@ -168,7 +168,7 @@ scenes:
     s: a long data centre building at night with a few lights fading into fog
     rows: [c238]
     g:
-      title: EARNINGS CALL, 1 DECEMBER 2026
+      title: THE EARNINGS CALL
       lines:
       - {text: Murphy took the worry head on, 'on': Murphy}
       - {text: 'Will AI spending last?', 'on': worry}

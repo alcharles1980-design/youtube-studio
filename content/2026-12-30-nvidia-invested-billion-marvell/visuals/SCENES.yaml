@@ -6127,13 +6127,12 @@ scenes:
       arrives_on: worry that
       place: top right
       at_about_s: 920.63
-      number_style: T
     layout: chart
     rows:
     - c238
     credit: ILLUSTRATION
     graphic:
-      title: EARNINGS CALL, 1 DECEMBER 2026
+      title: THE EARNINGS CALL
       lines:
       - text: Murphy took the worry head on
         'on': Murphy
