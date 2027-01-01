@@ -2,7 +2,8 @@
 render could overlap with really refuse. Run: python3 tests/test_heavy_wiring.py"""
 import os, pathlib, re, shutil, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LIGHT = {'.claude/skills/capital-unwrapped-brand/scripts/voice.py': 'audio only: one wav to mp3',
+LIGHT = {'pipeline/render/engine/voice_sound.py': 'audio only: the narration wav, a few seconds; its callers in the render hold the lock',
+         '.claude/skills/capital-unwrapped-brand/scripts/voice.py': 'audio only: one wav to mp3',
          'pipeline/audio/sfx.py': 'audio only',
          'pipeline/cloudjobs/run_check.py': 'runs only inside the Hugging Face job container, never on this machine',
          'pipeline/qa/listen_check.py': 'audio only',

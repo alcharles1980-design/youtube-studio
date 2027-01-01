@@ -55,7 +55,7 @@ Examples: `python3 scripts/style.py find "<words>"`.
 
 ### voice-producer at voice
 - v7.60 -> the voice as the engine made it, one gain, no equaliser, compressor or stretch
-- v7.60b -> in the film the voice is finished as voice 3 (`pipeline/render/engine/voice_sound.py`, by itself at the render); a voice sample for Albert goes through it too
+- v7.86 -> in the film the voice is finished as voice 3, by itself at the render (pipeline/render/engine/voice_sound.py); a sample for Albert goes through it too
 - v7.65 -> no scrap of voice before a first word or at a join
 - v7.61 -> five tones, never more than three paragraphs alike in a row
 - v7.62 -> whole passages, about six tries each, picked as passages
