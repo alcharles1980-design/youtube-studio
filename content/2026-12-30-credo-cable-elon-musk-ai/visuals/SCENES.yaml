@@ -6068,7 +6068,7 @@ scenes:
       type: key phrase
       words: The other side of this story
       arrives_on: other side
-      place: top right
+      place: bottom left
       at_about_s: 893.14
     layout: photo
     rows:
@@ -6283,7 +6283,7 @@ scenes:
         shown: $600M+
         colour: cyan
         claim: c140
-        'on': 600 million
+        'on': On a call
       - label: All sales, year to May 2025
         value: 436.8
         shown: $436.8M

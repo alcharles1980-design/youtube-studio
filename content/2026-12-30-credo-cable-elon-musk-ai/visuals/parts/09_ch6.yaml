@@ -213,7 +213,7 @@ scenes:
     'on': other side
     t: The other side of this story
     k: key phrase
-    at: TR
+    at: BL
     sh: m o g p c
     set: a wide river with
     s: a wide river with two banks, a modern plain building on the far bank at blue hour
@@ -330,7 +330,7 @@ scenes:
         shown: $600M+
         colour: cyan
         claim: c140
-        'on': 600 million
+        'on': On a call
       - label: All sales, year to May 2025
         value: 436.8
         shown: $436.8M
