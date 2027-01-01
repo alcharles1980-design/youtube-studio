@@ -1,0 +1,8 @@
+# 62: render-engineer -> showrunner (31 Dec 2026, opening v8 filmed)
+
+1. **Done:** opening test v8 filmed on Hugging Face from e0fa0ab0: `WORK/anthropic/opening-test-v8.mp4` and `opening-test-phone-v8.mp4` (69.8 s). Actual $0.0049, worst case $0.18. Both stored on the private dataset and listed in media.json (`previews/opening-v8-hook.mp4`, `previews/opening-v8-phone.mp4`). Nothing sent.
+2. **Checks run:** `audits/2026-12-31_opening_v8_checks.md`: pace PASS (37.8 a minute, longest still 3.8 s); -16.2 LUFS PASS; number holds 10 of 10; text fit 0 FAIL; review 5's 2 REAL gone on the frames (dates complete 2.67 s; no blank coins). pre_albert FAIL (VIEWER-TEST only). contract_check --stage render 14 FAIL (body not built; no dictionary here). Boxes to tick: none.
+3. **Open doubts:** the new slot picture (22.5 to 24.6 s) has a drawing fault: banknote ends show below the slot and two seals are cut off. Three years list complete 1.47 s only, without a source line. About 0.2 s of empty ground at 12.6 s. Film ends 0.31 s after "lot."
+4. **For the next stage:** your call: art-director repairs the slot picture first, or the fresh opening review looks at v8 as it is; fresh viewer test on the current script; rerun pre_albert on `WORK/anthropic/opening-test.mp4` (the inputs record belongs to that name, not to the -v8 copy). The merge is the main chat's (`bash scripts/ship.sh`).
+5. **Definition of done met:** no: pre_albert FAILs and the fresh opening review is not run.
+6. **Suggestion:** NEW: look at every drawn ground at full size before filming (the slot picture's fault is visible on the still).
