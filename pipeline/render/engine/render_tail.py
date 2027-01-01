@@ -28,6 +28,7 @@ def finish(video, work, hook_wav, body_wav, draft=False, py=sys.executable, prog
     frames = sum(media_safe.nframes(p) for p in parts)
     media_safe.make(work / 'all_v.mp4', ['-f', 'concat', '-safe', '0', '-i', work / 'parts.txt', '-c', 'copy'], parts, frames=frames)
     hd = dur(work / 'hook_v.mp4'); total = dur(work / 'all_v.mp4')
+    import voice_sound; hook_wav, body_wav = (voice_sound.sound(w, work, video) for w in (hook_wav, body_wav))      # the narrator's finished sound
     media_safe.make(work / 'all_a.wav', ['-i', hook_wav, '-i', body_wav, '-filter_complex',
         f'[0:a]aresample=48000,apad,atrim=0:{hd}[h];[1:a]aresample=48000,apad[b];[h][b]concat=n=2:v=0:a=1,atrim=0:{total}[a]', '-map', '[a]'], [hook_wav, body_wav])
     def mux(name, rate, decode):
