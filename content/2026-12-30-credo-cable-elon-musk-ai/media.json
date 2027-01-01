@@ -212,6 +212,51 @@
    "what": "narration v6: narration_words.json",
    "sha256": "330da09d95cc7fd6b9f0cd321b76873ee7e928c75a26ebf9fa164fc5072e50b4",
    "size": 88185
+  },
+  "voice/v7/final/hook.wav": {
+   "what": "narration v7: hook.wav (hook unchanged from v5)",
+   "sha256": "d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147",
+   "size": 3629358
+  },
+  "voice/v7/final/hook_mix.wav": {
+   "what": "narration v7: hook_mix.wav (hook unchanged from v5)",
+   "sha256": "d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147",
+   "size": 3629358
+  },
+  "voice/v7/final/hook_sentences.json": {
+   "what": "narration v7: hook_sentences.json (hook unchanged from v5)",
+   "sha256": "3665870d2ced81836328e397d640b4efb9f1060b885ed8044e2eba2750595a4e",
+   "size": 4252
+  },
+  "voice/v7/final/hook_durs.json": {
+   "what": "narration v7: hook_durs.json (hook unchanged from v5)",
+   "sha256": "e77fa86dbcae314b2ffebecba7fab208236227067b2deccb31bd88cedba24b5c",
+   "size": 686
+  },
+  "voice/v7/final/body.wav": {
+   "what": "narration v7: body.wav",
+   "sha256": "030f4d3fb141b6d71b8f5af4fea2dd82579ca0e1b56b548c4235239b759d6186",
+   "size": 89107698
+  },
+  "voice/v7/final/narration.wav": {
+   "what": "narration v7: narration.wav",
+   "sha256": "61655253fa5e22033d36426243cb35dcec48fdd2712b2037d992a9b39233d542",
+   "size": 92736944
+  },
+  "voice/v7/final/body_sentences.json": {
+   "what": "narration v7: body_sentences.json",
+   "sha256": "97046f82239a8b1a4ee74cff483a9d1efa70f7ebdc1f29dc564580b75fc74efd",
+   "size": 132092
+  },
+  "voice/v7/final/sentences.json": {
+   "what": "narration v7: sentences.json",
+   "sha256": "aad626c093fa6d9f1193be0ed96aa995edee8da298f0fe3d327d50d084465152",
+   "size": 136342
+  },
+  "voice/v7/final/narration_words.json": {
+   "what": "narration v7: narration_words.json",
+   "sha256": "0da4234c9875272f66cb24c7c41b3d02b31b3dbeee4353be9b0c04e0e0ad31dd",
+   "size": 88101
   }
  },
  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

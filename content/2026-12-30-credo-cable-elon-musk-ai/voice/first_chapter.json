@@ -1,0 +1,32 @@
+{
+ "voice": "839b537e34bb",
+ "result": "INSIDE",
+ "why": [],
+ "blocking": false,
+ "metrics": {
+  "clarity_db": 8.72,
+  "fade_ms": 45,
+  "breaths_before_words_per_min": 2.71,
+  "pitch_within_st": 9.29,
+  "pitch_level_sd_st": 1.404,
+  "pitch_step_median_st": 1.116,
+  "rate_cv": 0.112,
+  "loudness_sd_db": 0.622,
+  "long_pause_share": 0.0
+ },
+ "sentences": 36,
+ "seconds": 199.4,
+ "breaths_at_s": [
+  92.63,
+  96.62,
+  107.45,
+  118.64,
+  179.27,
+  182.39,
+  205.82,
+  225.81,
+  238.57
+ ],
+ "when": "2027-01-01T17:09Z",
+ "continued": null
+}

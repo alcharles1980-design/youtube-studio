@@ -1,0 +1,119 @@
+# Listen-back check: 38 of 166 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 c7db02f652bd8824; model small.en; mode full; sound body.wav sha256 c6f6a3383a8a6fb90c8f9e993f060f0c7fa63306f3d837a191508fea21681017
+30 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 1:45.8 (0.00)
+  - script: NUMBER? | At worst, that's 30 hours of every 100 gone.
+  - heard:  At  worst,  that's  30  hours  of  every  hundred  gone.
+- 11:50.8 (0.89)
+  - script: UNCLEAR? links | On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.
+  - heard:  On  the  13th  of  April  2026,  months  before  that  day  on  stage,  Credo  announced  it  was  buying  Dust  Photonics,  which  develops  chips  for  links  made  of  light.
+- 3:14.2 (0.91)
+  - script: UNCLEAR? seven | On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper.
+  - heard:  On  the  10th  of  October  2024,  Credo  launched  its  new  family  of  seven -meter  cables.  XAI  changed  over  wholesale,  Brennan  says,  from  light  to  copper.
+- 12:52.8 (0.93)
+  - script: RUSHED END? "kilometers." 0.42s | On 1 September 2026, Brennan wrote about Credo: "Our portfolio now spans connectivity from millimeters to kilometers".
+  - heard:  On  the  1st  of  September  2026,  Brennan  wrote  about  Credo.  Our  portfolio  now  spans  connectivity  from  millimeters  to  kilometers.
+- 10:19.4 (0.94)
+  - script: UNCLEAR? seven | By December 2026 he was speaking of seven metres or six for that next speed.
+  - heard:  By  December  2026,  he  was  speaking  of  seven  meters  or  six  for  that  next  speed.
+- 10:11.6 (0.94)
+  - script: UNCLEAR? seven | In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.
+  - heard:  In  September  2025,  Brennan  thought  seven  meters  would  be  the  maximum,  and  that  at  the  next  speed  up,  it  would  probably  drop  to  five.  By
+- 10:48.9 (0.95)
+  - script: UNCLEAR? Hawk RUSHED END? "another." 0.30s | In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.
+  - heard:  In  March  2026,  its  chief,  Hawk  Tan,  said  Broadcom  was  fine  with  light  for  linking  one  rack  to  another.
+- 11:17.9 (0.95)
+  - script: UNCLEAR? rows | So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.
+  - heard:  So  far,  it's  only  sending  out  samples.  But  if  those  lengths  hold  up,  Marvel's  cable  would  reach  rows  that  Credo's  can't.
+- 15:03.5 (0.96)
+  - script: UNCLEAR? seven | What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough.
+  - heard:  What  XAI  asked  for,  Brennan  says,  was  a  copper  cable,  seven  meters  long,  and  for  a  row  of  six  racks  that  was  enough.
+- 2:36.4 (0.96)
+  - script: UNCLEAR? seven | Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.
+  - heard:  Brennan  says  some  of  his  customers  were  moving  away  from  rows  with  links  longer  than  seven  meters,  and  we  take  XAI  to  be  one  of  them.
+- 4:27.4 (0.97)
+  - script: UNCLEAR? Credo | So, in about 2017 or 2018, Brennan and his team made a bet.
+  - heard:  So,  in  about  2017  or  2018,  Brennan  and  his  team  made  a  bet.  Credo
+- 0:25.9 (0.97)
+  - script: UNCLEAR? Picture | Picture a runner at each end, who reads a smudged note and writes it out fresh.
+  - heard:  signal.  Picture  a  runner  at  each  end  who  reads  a  smudged  note  and  writes  it  out  fresh.
+- 0:52.7 (0.97)
+  - script: UNCLEAR? Plain | Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power.
+  - heard:  that.  Plain  copper  cable  is  short  and  thick,  as  Credo  describes  it,  while  light  costs  more  and  uses  more  power.
+- 7:44.6 (0.98)
+  - script: ENDS RISING? pitch +3% | And it was still going in the latest quarter, to October 2026, when Credo's sales doubled on the same quarter a year before.
+  - heard:  it  was  still  going  in  the  latest  quarter  to  October  2026,  when  Credo's  sales  doubled  on  the  same  quarter  a  year  before.
+- 2:01.8 (1.00)
+  - script: ENDS RISING? pitch +26% | Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.
+  - heard:  Steve  Manley,  a  network  engineer  at  Oracle,  says  what  wasn't  a  problem  in  one  system  becomes  a  very  big  one  at  ten  times  the  size.
+- 3:36.2 (1.00)
+  - script: ENDS RISING? pitch +27% | We found no figure for how much of xAI runs on these cables, and no words from Musk about them.
+  - heard:  We  found  no  figure  for  how  much  of  XAI  runs  on  these  cables,  and  no  words  from  Musk  about  them.
+- 4:42.3 (1.00)
+  - script: ENDS RISING? pitch +10% | People laughed at them, and even friendly rivals suggested it might not be the smartest move.
+  - heard:  People  laughed  at  them,  and  even  friendly  rivals  suggested  it  might  not  be  the  smartest  move.
+- 9:26.6 (1.00)
+  - script: ENDS RISING? pitch +25% | It's the big buyer whose purchases fell in the comparison just now.
+  - heard:  It's  the  big  buyer  whose  purchases  fell  in  the  comparison  just  now.
+- 9:47.8 (1.00)
+  - script: ENDS RISING? pitch +7% | But Brennan was talking about customers who speed up, and in February 2023 one had slowed down.
+  - heard:  But  Brennan  was  talking  about  customers  who  speed  up,  and  in  February  2023,  one  had  slowed  down.
+- 10:24.4 (1.00)
+  - script: ENDS RISING? pitch +5% | Neither is further than today.
+  - heard:  Neither  is  further  than  today.
+- 11:00.2 (1.00)
+  - script: ENDS RISING? pitch +18% | Then came a longer copper cable, from a company Brennan knows well.
+  - heard:  Then  came  a  longer  copper  cable  from  a  company  Brennan  knows  well.
+- 14:44.7 (1.00)
+  - script: ENDS RISING? pitch +25% | Two things should tell us more.
+  - heard:  Two  things  should  tell  us  more.
+- 0:59.1 (1.00)
+  - script: UNCLEAR? optics. | This row ran on light, known in the trade as optics.
+  - heard:  This  row  ran  on  light,  known  in  the  trade  as  optics.
+- 1:16.9 (1.00)
+  - script: UNCLEAR? call | Again and again a link would let go for a moment and come straight back, which engineers call a flap.
+  - heard:  Again  and  again  a  link  would  let  go  for  a  moment  and  come  straight  back,  which  engineers  call  a  flap.
+- 2:33.7 (1.00)
+  - script: UNCLEAR? links | That changed how far the links had to run.
+  - heard:  That  changed  how  far  the  links  had  to  run.
+- 8:49.2 (1.00)
+  - script: UNCLEAR? though. | That buyer's jump begins at a low point, though.
+  - heard:  That  buyer's  jump  begins  at  a  low  point  though.
+- 8:59.9 (1.00)
+  - script: UNCLEAR? starts | The quarter the jump starts from was the smallest of the six, at about 43 million dollars.
+  - heard:  The  quarter  the  jump  starts  from  was  the  smallest  of  the  six,  at  about  $43  million.
+- 11:25.5 (1.00)
+  - script: UNCLEAR? conference, | The next day, Brennan was back on stage at the Barclays conference.
+  - heard:  The  next  day,  Brennan  was  back  on  stage  at  the  Barclays  conference,
+- 12:15.7 (1.00)
+  - script: UNCLEAR? light, | Credo already sold some parts for light, and now it would own the maker of the chips too.
+  - heard:  Credo  already  sold  some  parts  for  light,  and  now  it  would  own  the  maker  of  the  chips  too.
+- 5:28.3 (1.00)
+  - script: RUSHED END? "revenue." 0.38s | In November 2022 Brennan put it in his own words, for the full financial year: "we continue to expect we will achieve at least $200 million in revenue".
+  - heard:  In  November  2022,  Brennan  put  it  in  his  own  words,  For  the  full  financial  year,  we  continue  to  expect  we  will  achieve  at  least  $200  million  in  revenue.
+- 6:00.5 (1.00)
+  - script: RUSHED END? "performance." 0.36s | Its largest customer had cut its forecast for some Credo products, "for reasons Credo understands are unrelated to Credo's performance".
+  - heard:  Its  largest  customer  had  cut  its  forecast  for  some  Credo  products,  for  reasons  Credo  understands  are  unrelated  to  Credo's  performance.
+- 6:14.2 (1.00)
+  - script: RUSHED END? "disappointed." 0.46s | About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed.
+  - heard:  About  two  weeks  later,  Brennan  had  to  face  analysts  on  a  call,  and  he  told  them  he  was  disappointed.
+- 8:52.0 (1.00)
+  - script: RUSHED END? "filings." 0.26s | We followed the buyer back through six quarters of filings.
+  - heard:  We  followed  the  buyer  back  through  six  quarters  of  filings.
+- 9:33.4 (1.00)
+  - script: RUSHED END? "machines." 0.32s | On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines.
+  - heard:  On  the  December  2026  call,  he  said  they're  nothing  new,  and  that  they  come  when  a  customer  is  racing  to  switch  on  a  big  batch  of  machines.
+- 12:06.0 (1.00)
+  - script: RUSHED END? "efficiency." 0.46s | It was there to solve "the two constraints that matter most at scale: reliability and power efficiency".
+  - heard:  It  was  there  to  solve  the  two  constraints  that  matter  most  at  scale,  reliability  and  power  efficiency.
+- 13:31.7 (1.00)
+  - script: RUSHED END? "together." 0.40s | But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.
+  - heard:  But  designs  can  change,  he  added,  and  connections  can  become  longer,  which  was  why  he  was  so  upbeat  about  the  range  of  products  Credo  had  put  together.
+- 14:23.5 (1.00)
+  - script: RUSHED END? "quarter." 0.22s | When Credo's largest customer cut its forecast in 2023, in a weaker economy too, sales fell by about two fifths in a quarter.
+  - heard:  When  Credo's  largest  customer  cut  its  forecast  in  2023,  in  a  weaker  economy  too,  sales  fell  by  about  two -fifths  in  a  quarter.
+- 14:39.2 (1.00)
+  - script: RUSHED END? "company." 0.40s | But if that day comes, the man with the copper cable already has a light company.
+  - heard:  But  if  that  day  comes,  the  man  with  the  copper  cable  already  has  a  light  company.

@@ -1,0 +1,268 @@
+[
+ {
+  "t0": 105.75,
+  "sim": 0.0,
+  "flags": "NUMBER?",
+  "text": "At worst, that's 30 hours of every 100 gone.",
+  "heard": "At  worst,  that's  30  hours  of  every  hundred  gone."
+ },
+ {
+  "t0": 710.83,
+  "sim": 0.893,
+  "flags": "UNCLEAR? links",
+  "text": "On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhotonics, which develops chips for links made of light.",
+  "heard": "On  the  13th  of  April  2026,  months  before  that  day  on  stage,  Credo  announced  it  was  buying  Dust  Photonics,  which  develops  chips  for  links  made  of  light."
+ },
+ {
+  "t0": 194.19,
+  "sim": 0.906,
+  "flags": "UNCLEAR? seven",
+  "text": "On 10 October 2024, Credo launched its new family of seven-metre cables. xAI changed over wholesale, Brennan says, from light to copper.",
+  "heard": "On  the  10th  of  October  2024,  Credo  launched  its  new  family  of  seven -meter  cables.  XAI  changed  over  wholesale,  Brennan  says,  from  light  to  copper."
+ },
+ {
+  "t0": 772.79,
+  "sim": 0.927,
+  "flags": "RUSHED END? \"kilometers.\" 0.42s",
+  "text": "On 1 September 2026, Brennan wrote about Credo: \"Our portfolio now spans connectivity from millimeters to kilometers\".",
+  "heard": "On  the  1st  of  September  2026,  Brennan  wrote  about  Credo.  Our  portfolio  now  spans  connectivity  from  millimeters  to  kilometers."
+ },
+ {
+  "t0": 619.38,
+  "sim": 0.941,
+  "flags": "UNCLEAR? seven",
+  "text": "By December 2026 he was speaking of seven metres or six for that next speed.",
+  "heard": "By  December  2026,  he  was  speaking  of  seven  meters  or  six  for  that  next  speed."
+ },
+ {
+  "t0": 611.61,
+  "sim": 0.943,
+  "flags": "UNCLEAR? seven",
+  "text": "In September 2025, Brennan thought seven metres would be the maximum, and that at the next speed up it would probably drop to five.",
+  "heard": "In  September  2025,  Brennan  thought  seven  meters  would  be  the  maximum,  and  that  at  the  next  speed  up,  it  would  probably  drop  to  five.  By"
+ },
+ {
+  "t0": 648.86,
+  "sim": 0.952,
+  "flags": "UNCLEAR? Hawk RUSHED END? \"another.\" 0.30s",
+  "text": "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack to another.",
+  "heard": "In  March  2026,  its  chief,  Hawk  Tan,  said  Broadcom  was  fine  with  light  for  linking  one  rack  to  another."
+ },
+ {
+  "t0": 677.91,
+  "sim": 0.952,
+  "flags": "UNCLEAR? rows",
+  "text": "So far it's only sending out samples, but if those lengths hold up, Marvell's cable would reach rows that Credo's can't.",
+  "heard": "So  far,  it's  only  sending  out  samples.  But  if  those  lengths  hold  up,  Marvel's  cable  would  reach  rows  that  Credo's  can't."
+ },
+ {
+  "t0": 903.5,
+  "sim": 0.957,
+  "flags": "UNCLEAR? seven",
+  "text": "What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six racks that was enough.",
+  "heard": "What  XAI  asked  for,  Brennan  says,  was  a  copper  cable,  seven  meters  long,  and  for  a  row  of  six  racks  that  was  enough."
+ },
+ {
+  "t0": 156.38,
+  "sim": 0.962,
+  "flags": "UNCLEAR? seven",
+  "text": "Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them.",
+  "heard": "Brennan  says  some  of  his  customers  were  moving  away  from  rows  with  links  longer  than  seven  meters,  and  we  take  XAI  to  be  one  of  them."
+ },
+ {
+  "t0": 267.39,
+  "sim": 0.968,
+  "flags": "UNCLEAR? Credo",
+  "text": "So, in about 2017 or 2018, Brennan and his team made a bet.",
+  "heard": "So,  in  about  2017  or  2018,  Brennan  and  his  team  made  a  bet.  Credo"
+ },
+ {
+  "t0": 25.87,
+  "sim": 0.97,
+  "flags": "UNCLEAR? Picture",
+  "text": "Picture a runner at each end, who reads a smudged note and writes it out fresh.",
+  "heard": "signal.  Picture  a  runner  at  each  end  who  reads  a  smudged  note  and  writes  it  out  fresh."
+ },
+ {
+  "t0": 52.72,
+  "sim": 0.974,
+  "flags": "UNCLEAR? Plain",
+  "text": "Plain copper cable is short and thick, as Credo describes it, while light costs more and uses more power.",
+  "heard": "that.  Plain  copper  cable  is  short  and  thick,  as  Credo  describes  it,  while  light  costs  more  and  uses  more  power."
+ },
+ {
+  "t0": 464.62,
+  "sim": 0.98,
+  "flags": "ENDS RISING? pitch +3%",
+  "text": "And it was still going in the latest quarter, to October 2026, when Credo's sales doubled on the same quarter a year before.",
+  "heard": "it  was  still  going  in  the  latest  quarter  to  October  2026,  when  Credo's  sales  doubled  on  the  same  quarter  a  year  before."
+ },
+ {
+  "t0": 121.82,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +26%",
+  "text": "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becomes a very big one at ten times the size.",
+  "heard": "Steve  Manley,  a  network  engineer  at  Oracle,  says  what  wasn't  a  problem  in  one  system  becomes  a  very  big  one  at  ten  times  the  size."
+ },
+ {
+  "t0": 216.16,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +27%",
+  "text": "We found no figure for how much of xAI runs on these cables, and no words from Musk about them.",
+  "heard": "We  found  no  figure  for  how  much  of  XAI  runs  on  these  cables,  and  no  words  from  Musk  about  them."
+ },
+ {
+  "t0": 282.32,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +10%",
+  "text": "People laughed at them, and even friendly rivals suggested it might not be the smartest move.",
+  "heard": "People  laughed  at  them,  and  even  friendly  rivals  suggested  it  might  not  be  the  smartest  move."
+ },
+ {
+  "t0": 566.58,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +25%",
+  "text": "It's the big buyer whose purchases fell in the comparison just now.",
+  "heard": "It's  the  big  buyer  whose  purchases  fell  in  the  comparison  just  now."
+ },
+ {
+  "t0": 587.83,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +7%",
+  "text": "But Brennan was talking about customers who speed up, and in February 2023 one had slowed down.",
+  "heard": "But  Brennan  was  talking  about  customers  who  speed  up,  and  in  February  2023,  one  had  slowed  down."
+ },
+ {
+  "t0": 624.35,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +5%",
+  "text": "Neither is further than today.",
+  "heard": "Neither  is  further  than  today."
+ },
+ {
+  "t0": 660.22,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +18%",
+  "text": "Then came a longer copper cable, from a company Brennan knows well.",
+  "heard": "Then  came  a  longer  copper  cable  from  a  company  Brennan  knows  well."
+ },
+ {
+  "t0": 884.73,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +25%",
+  "text": "Two things should tell us more.",
+  "heard": "Two  things  should  tell  us  more."
+ },
+ {
+  "t0": 59.12,
+  "sim": 1.0,
+  "flags": "UNCLEAR? optics.",
+  "text": "This row ran on light, known in the trade as optics.",
+  "heard": "This  row  ran  on  light,  known  in  the  trade  as  optics."
+ },
+ {
+  "t0": 76.89,
+  "sim": 1.0,
+  "flags": "UNCLEAR? call",
+  "text": "Again and again a link would let go for a moment and come straight back, which engineers call a flap.",
+  "heard": "Again  and  again  a  link  would  let  go  for  a  moment  and  come  straight  back,  which  engineers  call  a  flap."
+ },
+ {
+  "t0": 153.68,
+  "sim": 1.0,
+  "flags": "UNCLEAR? links",
+  "text": "That changed how far the links had to run.",
+  "heard": "That  changed  how  far  the  links  had  to  run."
+ },
+ {
+  "t0": 529.24,
+  "sim": 1.0,
+  "flags": "UNCLEAR? though.",
+  "text": "That buyer's jump begins at a low point, though.",
+  "heard": "That  buyer's  jump  begins  at  a  low  point  though."
+ },
+ {
+  "t0": 539.94,
+  "sim": 1.0,
+  "flags": "UNCLEAR? starts",
+  "text": "The quarter the jump starts from was the smallest of the six, at about 43 million dollars.",
+  "heard": "The  quarter  the  jump  starts  from  was  the  smallest  of  the  six,  at  about  $43  million."
+ },
+ {
+  "t0": 685.51,
+  "sim": 1.0,
+  "flags": "UNCLEAR? conference,",
+  "text": "The next day, Brennan was back on stage at the Barclays conference.",
+  "heard": "The  next  day,  Brennan  was  back  on  stage  at  the  Barclays  conference,"
+ },
+ {
+  "t0": 735.73,
+  "sim": 1.0,
+  "flags": "UNCLEAR? light,",
+  "text": "Credo already sold some parts for light, and now it would own the maker of the chips too.",
+  "heard": "Credo  already  sold  some  parts  for  light,  and  now  it  would  own  the  maker  of  the  chips  too."
+ },
+ {
+  "t0": 328.32,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"revenue.\" 0.38s",
+  "text": "In November 2022 Brennan put it in his own words, for the full financial year: \"we continue to expect we will achieve at least $200 million in revenue\".",
+  "heard": "In  November  2022,  Brennan  put  it  in  his  own  words,  For  the  full  financial  year,  we  continue  to  expect  we  will  achieve  at  least  $200  million  in  revenue."
+ },
+ {
+  "t0": 360.52,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"performance.\" 0.36s",
+  "text": "Its largest customer had cut its forecast for some Credo products, \"for reasons Credo understands are unrelated to Credo's performance\".",
+  "heard": "Its  largest  customer  had  cut  its  forecast  for  some  Credo  products,  for  reasons  Credo  understands  are  unrelated  to  Credo's  performance."
+ },
+ {
+  "t0": 374.23,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"disappointed.\" 0.46s",
+  "text": "About two weeks later, Brennan had to face analysts on a call, and he told them he was disappointed.",
+  "heard": "About  two  weeks  later,  Brennan  had  to  face  analysts  on  a  call,  and  he  told  them  he  was  disappointed."
+ },
+ {
+  "t0": 531.95,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"filings.\" 0.26s",
+  "text": "We followed the buyer back through six quarters of filings.",
+  "heard": "We  followed  the  buyer  back  through  six  quarters  of  filings."
+ },
+ {
+  "t0": 573.37,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"machines.\" 0.32s",
+  "text": "On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines.",
+  "heard": "On  the  December  2026  call,  he  said  they're  nothing  new,  and  that  they  come  when  a  customer  is  racing  to  switch  on  a  big  batch  of  machines."
+ },
+ {
+  "t0": 726.05,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"efficiency.\" 0.46s",
+  "text": "It was there to solve \"the two constraints that matter most at scale: reliability and power efficiency\".",
+  "heard": "It  was  there  to  solve  the  two  constraints  that  matter  most  at  scale,  reliability  and  power  efficiency."
+ },
+ {
+  "t0": 811.72,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"together.\" 0.40s",
+  "text": "But designs can change, he added, and connections can become longer, which was why he was so upbeat about the range of products Credo had put together.",
+  "heard": "But  designs  can  change,  he  added,  and  connections  can  become  longer,  which  was  why  he  was  so  upbeat  about  the  range  of  products  Credo  had  put  together."
+ },
+ {
+  "t0": 863.53,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"quarter.\" 0.22s",
+  "text": "When Credo's largest customer cut its forecast in 2023, in a weaker economy too, sales fell by about two fifths in a quarter.",
+  "heard": "When  Credo's  largest  customer  cut  its  forecast  in  2023,  in  a  weaker  economy  too,  sales  fell  by  about  two -fifths  in  a  quarter."
+ },
+ {
+  "t0": 879.2,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"company.\" 0.40s",
+  "text": "But if that day comes, the man with the copper cable already has a light company.",
+  "heard": "But  if  that  day  comes,  the  man  with  the  copper  cable  already  has  a  light  company."
+ }
+]
