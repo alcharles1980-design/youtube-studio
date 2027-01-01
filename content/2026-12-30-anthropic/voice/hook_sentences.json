@@ -3,24 +3,48 @@
 "p": 0,
 "s": 0,
 "sec": "Hook",
-"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
-"text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.",
-"say": "Anthropic sold seventeen billion dollars' worth of its AI, Claude, in the three months to September twenty twenty-six, in subscriptions and usage fees.",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude.",
+"say": "In the three months to September twenty twenty-six, Anthropic sold seventeen billion dollars' worth of its AI software, called Claude.",
 "t0": 0.0,
-"dur": 8.92,
-"take": "000_00",
+"dur": 6.92,
+"take": "000_02r5",
 "passage": 0
 },
 {
 "p": 0,
 "s": 1,
 "sec": "Hook",
-"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code.",
+"say": "You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code.",
+"t0": 6.92,
+"dur": 6.963,
+"take": "000_02r5",
+"passage": 0
+},
+{
+"p": 0,
+"s": 2,
+"sec": "Hook",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "People and companies pay for it through subscriptions and usage fees.",
+"say": "People and companies pay for it through subscriptions and usage fees.",
+"t0": 13.883,
+"dur": 4.097,
+"take": "000_02r5",
+"passage": 0
+},
+{
+"p": 0,
+"s": 3,
+"sec": "Hook",
+"vis": "First picture, full screen: a real person at a laptop or phone, hands on the keys, the screen facing us, typing; plain-word card CLAUDE: ANTHROPIC'S AI SOFTWARE (our own lettering, no logo; never a shop or a counter; c352); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); then the chat screen fills the frame, in our own lettering, large enough to read on a phone, small print EXAMPLE, OUR OWN DRAWING: the question types itself in, HOW DO I THANK MY NEIGHBOUR FOR HER HELP?, and as \"writes the answer\" is spoken a short answer appears under it, TRY A SHORT NOTE: \"THANK YOU FOR YOUR HELP THIS WEEK. IT MEANT A LOT.\"; on \"the document\" a finished page slides in, on \"computer code\" a few lines of code (c352); then two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50), one picture at a time; then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
 "text": "But running the business day to day cost about 17.5 billion, so it still made a loss.",
 "say": "But running the business day to day cost about seventeen and a half billion, so it still made a loss.",
-"t0": 8.92,
-"dur": 5.81,
-"take": "000_00",
+"t0": 17.98,
+"dur": 5.865,
+"take": "000_02r5",
 "passage": 0
 },
 {
@@ -30,7 +54,7 @@
 "vis": "Question card, full screen: WHO ENDS UP WITH THE MONEY?; then three short lines arrive one by one as they are spoken, and stay together: 1 A CUSTOMER'S DOLLAR, 2 AN INVESTOR'S DOLLAR, 3 WHO COULD BE LEFT WITH THE BILL.",
 "text": "So when money goes into Anthropic, who ends up with it?",
 "say": "So when money goes into Anthropic, who ends up with it?",
-"t0": 14.73,
+"t0": 23.845,
 "dur": 3.06,
 "take": "001_00",
 "passage": 1
@@ -42,7 +66,7 @@
 "vis": "Question card, full screen: WHO ENDS UP WITH THE MONEY?; then three short lines arrive one by one as they are spoken, and stay together: 1 A CUSTOMER'S DOLLAR, 2 AN INVESTOR'S DOLLAR, 3 WHO COULD BE LEFT WITH THE BILL.",
 "text": "By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
 "say": "By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
-"t0": 17.79,
+"t0": 26.905,
 "dur": 6.27,
 "take": "001_00",
 "passage": 1
@@ -54,7 +78,7 @@
 "vis": "A stock exchange floor on a listing morning, no later share price anywhere; tag NOVEMBER 2026; card ABOUT 1.1 BILLION SHARES x $83, THE LISTING PRICE (exact: 1,103,351,354 sold by the company, 23,648,646 by holders; c110, c111, c107); then two bars to scale, RAISED, THE FOUNDERS' SHARES INCLUDED: ABOUT $119.5B, and the earlier picture's SALES IN THREE MONTHS: $17B (c109, c48), small print OF IT: PRIVATE SALE $26B, FOUNDERS' OWN SHARES ABOUT $2B (c115, c182). Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026; our sum.",
 "text": "Investors put in even more than customers did.",
 "say": "Investors put in even more than customers did.",
-"t0": 24.06,
+"t0": 33.175,
 "dur": 3.14,
 "take": "002_01r2",
 "passage": 2
@@ -66,7 +90,7 @@
 "vis": "A stock exchange floor on a listing morning, no later share price anywhere; tag NOVEMBER 2026; card ABOUT 1.1 BILLION SHARES x $83, THE LISTING PRICE (exact: 1,103,351,354 sold by the company, 23,648,646 by holders; c110, c111, c107); then two bars to scale, RAISED, THE FOUNDERS' SHARES INCLUDED: ABOUT $119.5B, and the earlier picture's SALES IN THREE MONTHS: $17B (c109, c48), small print OF IT: PRIVATE SALE $26B, FOUNDERS' OWN SHARES ABOUT $2B (c115, c182). Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026; our sum.",
 "text": "In November 2026, Anthropic sold about 1.1 billion shares.",
 "say": "In November twenty twenty-six, Anthropic sold about one point one billion shares.",
-"t0": 27.2,
+"t0": 36.315,
 "dur": 4.84,
 "take": "002_01r2",
 "passage": 2
@@ -78,7 +102,7 @@
 "vis": "A stock exchange floor on a listing morning, no later share price anywhere; tag NOVEMBER 2026; card ABOUT 1.1 BILLION SHARES x $83, THE LISTING PRICE (exact: 1,103,351,354 sold by the company, 23,648,646 by holders; c110, c111, c107); then two bars to scale, RAISED, THE FOUNDERS' SHARES INCLUDED: ABOUT $119.5B, and the earlier picture's SALES IN THREE MONTHS: $17B (c109, c48), small print OF IT: PRIVATE SALE $26B, FOUNDERS' OWN SHARES ABOUT $2B (c115, c182). Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026; our sum.",
 "text": "With a private sale and the founders' shares, that raised almost 120 billion.",
 "say": "With a private sale and the founders' shares, that raised almost a hundred and twenty billion.",
-"t0": 32.04,
+"t0": 41.155,
 "dur": 5.23,
 "take": "002_01r2",
 "passage": 2
@@ -90,7 +114,7 @@
 "vis": "The painted portrait, name card DARIO AMODEI, CHIEF EXECUTIVE (c219), card SOLD 3,378,378 OF HIS OWN SHARES, ABOUT $280M (c112, c184), small print BEFORE FEE AND TAX. Source: Anthropic 424B4, 18 Nov 2026; our sum.",
 "text": "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.",
 "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars.",
-"t0": 37.27,
+"t0": 46.385,
 "dur": 7.67,
 "take": "003_03",
 "passage": 3
@@ -102,7 +126,7 @@
 "vis": "Rows of open server racks, close, running away into the dark; tag PROMISED SPENDING: ABOUT $900 BILLION (exact: $900.9B, c81); three bars to scale, SALES IN THREE MONTHS $17B, RAISED $119.5B, PROMISED $900.9B (c48, c109, c81), small print PROMISED OVER MANY YEARS; small print \"COMMITTED SPEND\", THE PROSPECTUS CALLS IT. Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026.",
 "text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
 "say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers.",
-"t0": 44.94,
+"t0": 54.055,
 "dur": 7.645,
 "take": "004_04r2",
 "passage": 4
@@ -114,7 +138,7 @@
 "vis": "A podcast studio at night, two microphones, no drawn person; tag DWARKESH PODCAST, 13 FEBRUARY 2026; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG (c350); small print HE WAS SAYING WHY HE WOULDN'T BUY THAT MUCH (c335); then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
 "text": "Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year.",
 "say": "Back in February twenty twenty-six, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year.",
-"t0": 52.585,
+"t0": 61.7,
 "dur": 7.9,
 "take": "005_04r2",
 "passage": 5
@@ -126,7 +150,7 @@
 "vis": "A podcast studio at night, two microphones, no drawn person; tag DWARKESH PODCAST, 13 FEBRUARY 2026; card A SUPPOSED CASE: $1 TRILLION A YEAR OF COMPUTERS, SALES OF $800 BILLION; small print COMPUTE = THE COMPUTERS THAT RUN AI; small print HEDGE = PROTECTION IF A BET GOES WRONG (c350); small print HE WAS SAYING WHY HE WOULDN'T BUY THAT MUCH (c335); then his words across the scene, \"THERE'S NO FORCE ON EARTH, THERE'S NO HEDGE ON EARTH THAT COULD STOP ME FROM GOING BANKRUPT IF I BUY THAT MUCH COMPUTE\", DARIO AMODEI (c28). The words SUPPOSED CASE stay on screen with the quote. Source: Dwarkesh Podcast transcript, 13 Feb 2026.",
 "text": "If sales came to only 800 billion, \"there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.\"",
 "say": "If sales came to only eight hundred billion, there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute.",
-"t0": 60.485,
+"t0": 69.6,
 "dur": 9.12,
 "take": "005_04r2",
 "passage": 5

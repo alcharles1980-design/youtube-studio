@@ -114,6 +114,6 @@
  "chain": "raw",
  "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain. Left out on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.",
  "next_steps": [
-  "Script draft 15 (1 Jan 2027): the whole hook voiced again (voice/hook_d15_1.json to _3.json; 6 passages; takes picked: 000_00, 001_00, 002_01r2, 003_03, 004_04r2, 005_04r2). Body not voiced: after the opening is approved, handoff/71."
+  "Script draft 16 (1 Jan 2027): only the hook's first passage (four sentences) voiced again (voice/hook_d16_1.json and _2.json, take 000_02r5); passages 1-5 are the draft 15 takes 001_00, 002_01r2, 003_03, 004_04r2, 005_04r2. Body not voiced: after the opening is approved, handoff/77."
  ]
 }
