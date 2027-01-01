@@ -322,8 +322,8 @@ scenes:
     k: "sum"
     at: "TR"
     sh: w i g p w
-    set: "one short and one tall pallet stack"
-    s: "in a bright warehouse one short stack of cardboard boxes on a pallet stands beside a much taller stack of boxes on a pallet, warm light, no lettering."
+    set: "small sapling beside a tall young tree"
+    s: "a small sapling in a clay pot standing beside a much taller young tree in a larger clay pot, against a plain blue wall in bright sunlight, no lettering."
     rows: ["c139", "c140", "c141"]
   - f: "in his first year"
     'on': "in his first"
