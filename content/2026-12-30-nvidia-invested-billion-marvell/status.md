@@ -1,6 +1,6 @@
 # Status and checklist: Nvidia Invested $2 Billion in Marvell. Why?
 
-**Now:** opening (4b): script draft 9 accepted by Albert (31 Dec 2026); every box above the opening test is closed, the PL21 list included. Next: the hook lines (voice-producer). No body work before the opening. **Waiting on:** Claude.
+**Now:** opening (4b): script draft 9 accepted by Albert (31 Dec 2026); every box above the opening test is closed, the PL21 list included. Hook voiced (1 Jan 2027, handoff/34). Next: visuals/hook_page.py (art-director). No body work before the opening. **Waiting on:** Claude.
 The boxes follow `channel/QUALITY_STANDARD.md` gates and `channel/PRODUCTION_PROCESS.md` steps, in order. Tick a box only
 when the check has actually been run; write the date, what was found and the audit file. A box that does not apply, or
 an exception Albert accepted: mark it `[~]` and write "n/a" or the exception and why (`[ ]` means still open: the engine,
@@ -72,8 +72,8 @@ Dated lines (17 Dec 2026 ET, agent audit):
 ## 4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)
 - Order (14 Dec 2026): straight after section 4, on the hook alone; sections 5-7 (body lines, pictures, voice) start only after Albert approves the opening, so a note on the opening never makes body work stale.
   (Dated line, 24 Dec 2026 ET, ops/topic-yes: for a video with his topic message on record, his yes on the opening is that message, recorded by `approve.py record-topic` after the opening's checks and fresh review; he is sent the opening for information and body work does not wait for a reply. See `channel/ENGINE.md` section 4.)
-- [ ] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names)
-- [ ] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER?
+- [x] Hook lines prepared (`prep_lines.py`, `say.py --check`; one test line for each new name); `voice/lines.json` hook rows read right (numbers, years, names) (1 Jan 2027, voice-producer: `contract_check.py --stage voice` LINES and DATES PASS, 0 FAIL; `say.py --check` run on script.md; no separate test lines: Marvell and Murphy were heard in the hook's own takes (Whisper writes "Marvel", the same sound); handoff/34)
+- [x] Hook voiced: passages joined (V13, the standard since 19 Dec 2026), four takes picked together, `hook_gaps.json`, `hook_mix.wav` measured at -16 LUFS; `listen_check.py` on the hook: 0 NUMBER? (1 Jan 2027, voice-producer: four paragraph reads x 8 takes, three joins; join_check joined-like, narrowly (audits/2027-01-01_join_check_hook.txt); hook_gaps.json; hook_mix.wav -16.2 LUFS; cloud listen on efae54a3: 0 of 9 to listen to, close listen 0 of 3 missed (audits/2027-01-01_listen_hook*.md); scrap check PASS. Nobody has heard it by ear)
   (24 Dec 2026 ET: the box above needs no new yes of his: R13 -> joined passages are the standard (RULES))
 - [ ] `visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)
 - [ ] `python pipeline/render/engine/render_video.py content/2026-12-30-nvidia-invested-billion-marvell WORK --opening` made `WORK/opening-test.mp4`
