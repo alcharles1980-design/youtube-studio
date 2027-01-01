@@ -23,6 +23,8 @@ claims:
   - scene c3j
   - scene c4e
   - scene c6h
+  - scene c7h
+  - scene c7hb
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -53,6 +55,7 @@ claims:
   - scene c4kb
   - scene c5a
   - scene c6f
+  - scene c7e
   value: 2000000000
   unit: USD
   as_of: '2026-03-31'
@@ -185,6 +188,7 @@ claims:
   used_in:
   - script
   - scene c4g
+  - scene c7ec
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -240,6 +244,7 @@ claims:
   used_in:
   - script
   - scene c4h
+  - scene c7f
   as_of: '2026-03-31'
   source: Marvell Technology, Inc., Form 8-K dated and filed 31 Mar 2026, accession 0001193125-26-134462 (Items 3.02 and 5.03; Exhibit 3.1 Certificate of Designation; Exhibit 99.1 joint press release with NVIDIA)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526134462/0001193125-26-134462.txt
@@ -286,6 +291,7 @@ claims:
   - script
   - scene c4k
   - scene c4kb
+  - scene c7ec
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -395,6 +401,8 @@ claims:
   - scene h03
   - scene c6g
   - scene c6h
+  - scene c7e
+  - scene c7hb
   as_of: '2026-02-25'
   source: NVIDIA Corporation, Form 10-K for the year to 25 Jan 2026, filed 25 Feb 2026, accession 0001045810-26-000021, Item 1, "Our current competitors include"
   url: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm
@@ -461,6 +469,7 @@ claims:
   - scene c4c
   - scene c4cb
   - scene c4d
+  - scene c7eb
   as_of: '2026-04-02'
   source: Luke James, "Why Nvidia just poured $2 billion into AI ASIC competitor Marvell", Tom's Hardware, about 1 Apr 2026
   url: https://www.tomshardware.com/tech-industry/nvidia-invests-2-billion-in-marvell-whose-biggest-clients-are-trying-to-replace-nvidia-chips
@@ -475,6 +484,8 @@ claims:
   - one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip
   used_in:
   - script
+  - scene c7eb
+  - scene c7fb
   as_of: '2026-04-02'
   source: Luke James, "Why Nvidia just poured $2 billion into AI ASIC competitor Marvell", Tom's Hardware, about 1 Apr 2026
   url: https://www.tomshardware.com/tech-industry/nvidia-invests-2-billion-in-marvell-whose-biggest-clients-are-trying-to-replace-nvidia-chips
@@ -597,6 +608,7 @@ claims:
   - script
   - scene c6f
   - scene c6h
+  - scene c7f
   value: 2876415
   unit: preferred shares
   as_of: '2026-03-02'
@@ -635,6 +647,7 @@ claims:
   - scene c6a
   - scene c6b
   - scene c6g
+  - scene c7f
   as_of: '2026-03-02'
   source: Lumentum Holdings Inc., Form 8-K dated 2 Mar 2026, accession 0001193125-26-085412 (sale of Series A preferred stock to NVIDIA; Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1633978/000119312526085412/0001193125-26-085412.txt
@@ -865,6 +878,7 @@ claims:
   used_in:
   - script
   - scene c5a
+  - scene c7gb
   as_of: '2026-07-29'
   source: Marvell Technology, Inc., Form 8-K dated 18 Aug 2026, filed 19 Aug 2026, accession 0001193125-26-356217 (Item 1.01; Exhibit 4.1 Warrant Agreement with Google LLC)
   url: https://www.sec.gov/Archives/edgar/data/1835632/000119312526356217/0001193125-26-356217.txt
@@ -921,6 +935,7 @@ claims:
   - scene c5a
   - scene c5d
   - scene c5i
+  - scene c7hb
   value: 58970907
   unit: shares
   as_of: '2026-08-18'
@@ -1213,6 +1228,7 @@ claims:
   used_in:
   - script
   - scene c5j
+  - scene c7hb
   value: 4180683
   unit: shares
   as_of: '2024-12-02'
@@ -1248,6 +1264,7 @@ claims:
   used_in:
   - script
   - scene c4b
+  - scene c7gb
   value: 5
   unit: years
   as_of: '2024-12-02'
@@ -1282,7 +1299,7 @@ claims:
   fact: OUR SUM. In all, customers hold rights to up to about 64 million Marvell shares.
   says: []
   used_in:
-  - outline
+  - scene c7h
   value: 64151590
   unit: shares
   as_of: '2026-10-31'
@@ -1891,6 +1908,7 @@ claims:
   used_in:
   - script
   - scene c2db
+  - scene c7g
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -1976,6 +1994,7 @@ claims:
   - script
   - scene c2e
   - scene c2g
+  - scene c7gb
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -2049,6 +2068,7 @@ claims:
   - scene h01
   - scene c3i
   - scene c5fb
+  - scene c7ab
   value: 8194600000
   unit: USD
   as_of: '2026-01-31'
@@ -2196,6 +2216,7 @@ claims:
   - script
   - scene c3db
   - scene c3e
+  - scene c7hb
   as_of: '2020-10-29'
   source: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
@@ -2527,6 +2548,7 @@ claims:
   used_in:
   - script
   - scene pr1
+  - scene c7a
   value: 3155200000
   unit: USD
   as_of: '2026-10-31'
@@ -2764,6 +2786,7 @@ claims:
   - he'd raised his forecast for the year to January 2028 to over 22 billion dollars
   used_in:
   - script
+  - scene c7ab
   value: 22000000000
   unit: USD (company forecast, "over")
   as_of: '2028-01-31'
@@ -3399,6 +3422,7 @@ claims:
   - In that same record quarter, one unnamed customer made up 22 percent of its sales
   used_in:
   - script
+  - scene c7b
   value: 22
   unit: percent of sales
   as_of: '2026-10-31'
@@ -3416,6 +3440,8 @@ claims:
   - one unnamed distributor, which sells on to others, made up another 46 percent
   used_in:
   - script
+  - scene c7b
+  - scene c7bb
   value: 46
   unit: percent of sales
   as_of: '2026-10-31'
@@ -3433,6 +3459,7 @@ claims:
   - about two thirds of everything it sold
   used_in:
   - script
+  - scene c7bb
   value: 68
   unit: percent of sales
   as_of: '2026-10-31'
@@ -3462,6 +3489,7 @@ claims:
   - The report also warns that large customers may start making their own chips
   used_in:
   - script
+  - scene c7c
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -3476,6 +3504,7 @@ claims:
   - many orders can be cancelled at relatively short notice
   used_in:
   - script
+  - scene c7c
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., Form 10-Q for the quarter to 31 Oct 2026, filed 1 Dec 2026, accession 0001835632-26-000034
   url: https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm
@@ -3518,6 +3547,7 @@ claims:
   - Murphy spoke to investors' worry that AI spending won't last
   used_in:
   - script
+  - scene c7d
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accession 0001104659-26-133817
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
@@ -3534,6 +3564,7 @@ claims:
   - '"We think we''ve got it captured in terms of the risks", he said, "but you never know"'
   used_in:
   - script
+  - scene c7d
   as_of: '2026-12-01'
   source: Marvell Technology, Inc., transcript of the 1 Dec 2026 earnings call, filed by Marvell under Rule 425 on 2 Dec 2026, accession 0001104659-26-133817
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/0001104659-26-133817.txt
@@ -3877,6 +3908,7 @@ claims:
   used_in:
   - script
   - scene c3b
+  - scene c7hb
   value: 2.1757
   unit: Marvell shares per Cavium share, plus 40.00 USD in cash
   as_of: '2017-11-20'
@@ -4073,6 +4105,7 @@ claims:
   - script
   - scene c4ib
   - scene c4kb
+  - scene c7e
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -4111,6 +4144,8 @@ claims:
   used_in:
   - script
   - scene c4j
+  - scene c7e
+  - scene c7fb
   as_of: '2026-03-31'
   url: https://archive.org/details/CNBC_20260331_130000_Squawk_on_the_Street
   source: CNBC, "Squawk on the Street", 31 Mar 2026, 9:00am-11:00am EDT, live interview with Jensen Huang and Matt Murphy from about 9:13 (broadcast captions kept by the Internet Archive TV library)
@@ -4479,6 +4514,7 @@ claims:
   - more than two and a half times what it sold in its last full year
   used_in:
   - script
+  - scene c7ab
   value: 2.685
   unit: times
   as_of: '2026-12-01'
