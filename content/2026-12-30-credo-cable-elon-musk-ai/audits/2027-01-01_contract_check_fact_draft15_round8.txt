@@ -1,0 +1,160 @@
+WARN  CLAIMS: c04 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c05 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c06 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c07 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c08 rests on a secondary source (Credo, fourth-quarter fiscal 2025 earnings call, 2): find the primary one
+WARN  CLAIMS: c09 rests on a secondary source (Credo, fourth-quarter fiscal 2026 earnings call, 1): find the primary one
+WARN  CLAIMS: c10 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c11 rests on a secondary source (Needham Growth Conference, 14 Jan 2026, Bill Brenn): find the primary one
+WARN  CLAIMS: c12 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c13 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c14 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c15 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c16 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c17 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c18 rests on a secondary source (BofA Global Technology Conference, 4 Jun 2026, Bil): find the primary one
+WARN  CLAIMS: c19 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c20 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c24 rests on a secondary source (Barclays Global Technology Conference, 11 Dec 2024): find the primary one
+WARN  CLAIMS: c25 rests on a secondary source (Needham Growth Conference, 14 Jan 2026, Bill Brenn): find the primary one
+WARN  CLAIMS: c34 rests on a secondary source (Credo, third-quarter fiscal 2026 earnings call, 2 ): find the primary one
+WARN  CLAIMS: c69 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c70 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c74 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c75 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c76 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c89 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c90 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c91 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c92 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c93 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c94 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c99 rests on a secondary source (Barclays Global Technology Conference, 11 Dec 2024): find the primary one
+WARN  CLAIMS: c109 rests on a secondary source (Credo, third-quarter fiscal 2023 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c110 rests on a secondary source (Credo, third-quarter fiscal 2023 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c111 rests on a secondary source (Credo, third-quarter fiscal 2023 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c116 rests on a secondary source (Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar): find the primary one
+WARN  CLAIMS: c117 rests on a secondary source (Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar): find the primary one
+WARN  CLAIMS: c119 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c120 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c121 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c122 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c123 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c124 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c140 rests on a secondary source (Credo, first-quarter fiscal 2027 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c141 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c147 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c216 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c217 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c228 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c229 rests on a secondary source (phoenixNAP, "What Is a Computer Rack or Server Rac): find the primary one
+WARN  CLAIMS: c230 rests on a secondary source (IBM, "What is a hyperscale data center?"): find the primary one
+WARN  CLAIMS: c234 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c241 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c246 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c257 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c259 rests on a secondary source (BofA Global Technology Conference, 4 Jun 2026, Bil): find the primary one
+PASS  CLAIMS: c45 worked out again: 2.755e+08 (stated 2.75496e+08)
+PASS  CLAIMS: c46 worked out again: 1.028 (stated 1.028)
+PASS  CLAIMS: c47 worked out again: 2.647e+08 (stated 2.64693e+08)
+PASS  CLAIMS: c48 worked out again: 2.251e+08 (stated 2.25143e+08)
+PASS  CLAIMS: c49 worked out again: 17.57 (stated 17.57)
+PASS  CLAIMS: c50 worked out again: 3.449e+08 (stated 3.44882e+08)
+PASS  CLAIMS: c51 worked out again: -23.25 (stated -23.25)
+PASS  CLAIMS: c52 worked out again: 1.581e+08 (stated 1.58071e+08)
+PASS  CLAIMS: c53 worked out again: 6.482e+07 (stated 6.48227e+07)
+PASS  CLAIMS: c54 worked out again: 7.808e+07 (stated 7.80759e+07)
+PASS  CLAIMS: c55 worked out again: 4.288e+07 (stated 4.28843e+07)
+PASS  CLAIMS: c56 worked out again: 1.587e+08 (stated 1.58735e+08)
+PASS  CLAIMS: c57 worked out again: 1.475e+08 (stated 1.47542e+08)
+PASS  CLAIMS: c58 worked out again: 1.341e+08 (stated 1.34121e+08)
+PASS  CLAIMS: c59 worked out again: 6.424 (stated 6.42)
+PASS  CLAIMS: c77 worked out again: 22.97 (stated 22.97)
+PASS  CLAIMS: c78 worked out again: 540.2 (stated 540.19)
+PASS  CLAIMS: c100 worked out again: 12.54 (stated 12.54)
+PASS  CLAIMS: c107 worked out again: -40.87 (stated -40.87)
+PASS  CLAIMS: c143 worked out again: 97.37 (stated 97.4)
+PASS  CLAIMS: c155 worked out again: 3.745 (stated 3.745)
+PASS  CLAIMS: c175 worked out again: 819.7 (stated 819.67)
+PASS  CLAIMS: c189 worked out again: 1.999e+08 (stated 1.9987e+08)
+PASS  CLAIMS: c190 worked out again: 1.126e+08 (stated 1.12571e+08)
+PASS  CLAIMS: c191 worked out again: 77.55 (stated 77.55)
+PASS  CLAIMS: c192 worked out again: 1.126e+08 (stated 1.12571e+08)
+PASS  CLAIMS: c193 worked out again: -42.42 (stated -42.42)
+PASS  CLAIMS: c194 worked out again: 1.868e+08 (stated 1.86811e+08)
+PASS  CLAIMS: c195 worked out again: 6.99 (stated 6.99)
+PASS  CLAIMS: c196 worked out again: 6.482e+07 (stated 6.48227e+07)
+PASS  CLAIMS: c197 worked out again: 6.433e+07 (stated 6.43265e+07)
+PASS  CLAIMS: c198 worked out again: 2.722e+08 (stated 2.72162e+08)
+PASS  CLAIMS: c199 worked out again: 2.326e+08 (stated 2.32612e+08)
+PASS  CLAIMS: c200 worked out again: -4.775e+07 (stated -4.77487e+07)
+PASS  CLAIMS: c201 worked out again: 8.73e+07 (stated 8.72986e+07)
+PASS  CLAIMS: c202 worked out again: 85.47 (stated 85.47)
+PASS  CLAIMS: c215 worked out again: 6.919 (stated 6.919)
+PASS  CLAIMS: c222 worked out again: 6 (stated 6)
+PASS  CLAIMS: c223 worked out again: 0.1971 (stated 0.1971)
+PASS  CLAIMS: c224 worked out again: 1.374 (stated 1.374)
+PASS  CLAIMS: c225 worked out again: 2 (stated 2)
+PASS  CLAIMS: c233 worked out again: 5.571 (stated 5.571)
+PASS  CLAIMS: c235 worked out again: 10 (stated 10)
+PASS  CLAIMS: c252 worked out again: 1.008e+07 (stated 1.008e+07)
+PASS  CLAIMS: c253 worked out again: 2.752e+08 (stated 2.75168e+08)
+PASS  CLAIMS: c255 worked out again: 4.406e+08 (stated 4.40588e+08)
+PASS  CLAIMS: c261 worked out again: 1.503 (stated 1.503)
+WARN  CLAIMS: 2 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     seven: "For some, seven is already too short. Oracle, the company with the buckets, came to Credo wanting it"
+WARN     two: "Two things should tell us more. Marvell expects its cables to be on general sale in the first three "
+PASS  QUOTES: 13 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 82 of 82 spoken numbers are in the ledger (scope: all); 261 rows, 158 on primary sources
+WARN  QUOTE-GROUND: 1 finding(s), first: c136 value 650,000,000 is not written in its own quote: "Revenue is expected to be between $645.0 million and $655.0 mil (python3 pipeline/qa/quote_ground.py content/2026-12-30-credo-cable-elon-musk-ai)
+PASS  XBRL-MATCH: 5 row(s) equal to the saved XBRL facts; 88 filing or source number(s) with no XBRL behind them (not checked here); 1 XBRL file(s) saved
+PASS  EVIDENCE: 214 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  COUNTERPARTY: 13 exception(s), each to be read by the fact-checker:
+WARN     c05: not a deal: one unnamed customer's share of a quarter, reviewed by source-researcher, 2026-12-31
+WARN     c131: closed 2026-07-06
+WARN     c142: closed 2026-05-28
+WARN     c144: closed 2025-09-29
+WARN     c145: closed 2026-02-25
+WARN     c151: closed 2026-05-02
+WARN     c152: closed 2026-05-02
+WARN     c153: closed 2026-05-02
+WARN     c162: not a deal: a supplier named in the annual report, reviewed by source-researcher, 2026-12-30
+WARN     c182: closed 2026-02-02
+WARN     c206: closed 2026-05-28
+WARN     c245: closed 2026-05-28
+WARN     c258: closed 2026-05-28
+PASS  COUNTERPARTY: 11 deal row(s), each with a current look at the other party's filings
+PASS  SOURCES-ROWS: every ledger row the script speaks (229 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 44 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 214 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 8 quote moments of Bill Brennan, first at word 284, longest stretch 852 words of 2825
+WARN  NAMES: 22 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "We think it's xAI, Elon Musk's AI company."
+WARN     Barclays: "The next day, Brennan was back on stage at the Barclays conference."
+WARN     Bill: "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales "
+WARN     Brennan: "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales "
+WARN     Broadcom: "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack "
+WARN     Cheng: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Credo: "In the three months to October 2026, the cable company Credo made about 275 million dollar"
+WARN     Customer: "He didn't name it there, and the filing says only Customer A."
+WARN     DustPhotonics: "On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhoto"
+WARN     Elon: "We think it's xAI, Elon Musk's AI company."
+WARN     Hock: "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack "
+WARN     Lam: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Lawrence: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Manley: "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becom"
+WARN     Marvell: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Merzouk: "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the"
+WARN     Mesh: "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for"
+WARN     Musk: "We think it's xAI, Elon Musk's AI company."
+WARN     Nasdaq: "In between, in January 2022, its shares started trading on the Nasdaq stock market."
+WARN     Optical: "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for"
+WARN     Oracle: "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becom"
+WARN     Tan: "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack "
+PASS  FIX-QUOTES: 1 changed sentence(s) since the reviewed script, each with a quoted source line found in research/sources
+PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
+WARN  REVIEWED-VERSION: 2027-01-01_fact_review_draft14_r3.md read script d1334e1da33d, but the script now is c8aafff98fad: the latest draft has no fact review (a fresh fact-checker, then a new review file)
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob f5ec9473f13e47f70db843a052bd6bb1726bd29b)
+
+0 FAIL, 61 WARN  (stage: script)
