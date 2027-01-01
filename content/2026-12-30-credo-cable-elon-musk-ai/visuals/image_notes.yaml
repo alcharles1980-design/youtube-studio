@@ -505,10 +505,10 @@ images:
     setting: a single glass of
   cr_p13_04:
     p: 13
-    note: a blank paper note being passed from one hand to another over a dim table.
+    note: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above.
     w: 1920
     h: 1088
-    setting: a blank paper note
+    setting: a bright yellow cord
   cr_p13_05:
     p: 13
     note: six server racks all lit with steady green lights in a bright clean hall.
@@ -886,10 +886,10 @@ images:
     setting: a nearly empty storeroom
   cr_p22_01:
     p: 22
-    note: a sunrise over a dark industrial park with one building window lit.
+    note: a forklift carrying a tall stack of plain cardboard boxes seen from a gantry above.
     w: 1920
     h: 1088
-    setting: a sunrise over a
+    setting: a forklift carrying a
   cr_p22_02:
     p: 22
     note: a dark data hall, one far row of racks lighting up with tiny round blue points of light, deep perspective.
@@ -1756,10 +1756,10 @@ images:
     setting: rows of tiny glass
   cr_p46_01:
     p: 46
-    note: two separate paths leading over green hills toward a bright morning sky.
+    note: a warehouse worker's empty hand trolley beside a half empty pallet of plain boxes, cold light.
     w: 1920
     h: 1088
-    setting: two separate paths leading
+    setting: a warehouse workers empty
   cr_p46_02:
     p: 46
     note: new plain cartons stacked at an open loading dock on a frosty winter morning.

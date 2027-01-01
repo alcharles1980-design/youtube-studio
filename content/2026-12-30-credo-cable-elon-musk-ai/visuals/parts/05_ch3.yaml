@@ -393,8 +393,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p w
-    set: a sunrise over a
-    s: a sunrise over a dark industrial park with one building window lit
+    set: a forklift carrying a
+    s: a forklift carrying a tall stack of plain cardboard boxes seen from a gantry above
     g:
       list:
       - n: •

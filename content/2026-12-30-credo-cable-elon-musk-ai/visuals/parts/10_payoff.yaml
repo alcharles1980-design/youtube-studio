@@ -309,8 +309,8 @@ scenes:
     k: label
     at: TL
     sh: w o g p w
-    set: two separate paths leading
-    s: two separate paths leading over green hills toward a bright morning sky
+    set: a warehouse workers empty
+    s: a warehouse worker's empty hand trolley beside a half empty pallet of plain boxes, cold light
     g:
       list:
       - n: •
