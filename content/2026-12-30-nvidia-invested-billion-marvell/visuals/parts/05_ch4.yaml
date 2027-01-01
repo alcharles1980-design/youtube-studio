@@ -77,168 +77,180 @@ scenes:
   headline: A five-year deal with Amazon
   src: 'Facts: Marvell Form 8-K, 2 Dec 2024.'
   pics:
-  - f: In December 2024
-    'on': 5-year agreement
-    t: A 5-year deal with Amazon Web Services
-    k: date
-    at: BL
+  - f: "In December 2024"
+    'on': "announced"
+    t: "A 5-year deal with Amazon Web Services"
+    k: "date"
+    at: "BL"
     sh: w i g p c
-    set: bright server rack row
-    s: a clean bright server hall row with orange cable bundles and a single technician far away
-    rows: [c83]
+    set: "bright server rack row"
+    s: "a clean bright server hall row with orange cable bundles and a single technician far away"
+    rows: ["c83"]
     people: true
-    g:
-      points:
-      - {when: December 2024, what: 'Announced: five-year agreement with AWS, custom AI products', claim: c83, state: 'on', 'on': 5-year agreement}
+    g: {"points": [{"when": "December 2024", "what": "Announced: five-year agreement with AWS, custom AI products", "claim": "c83", "state": "on", "on": "announced"}]}
+    id: "mv_p23_01"
+  - f: "includes custom"
+    id: "mv_p23_31"
+    'on': "custom"
+    t: "It includes custom AI products"
+    k: "key phrase"
+    at: "TR"
+    sh: c i g p w
+    set: "key cutting machine"
+    s: "a brass key being cut on a small key cutting machine, bright metal shavings, warm workshop light, close."
+    rows: ["c83"]
 - p: 23
   id: c4c
   headline: One outside view
   src: 'Facts: Tom''s Hardware, 2 Apr 2026.'
   pics:
-  - f: And just after
-    'on': news site
-    t: The news site Tom's Hardware, April 2026
-    k: name
-    at: TR
+  - f: "And just after"
+    'on': "news site"
+    t: "The news site Tom's Hardware, April 2026"
+    k: "name"
+    at: "TR"
     sh: m i g p w
-    set: reporter typing in a newsroom
-    s: a journalist seen from behind typing in a busy bright newsroom, screens turned away from view, warm light
-    rows: [c27]
+    set: "reporter typing in a newsroom"
+    s: "a journalist seen from behind typing in a busy bright newsroom, screens turned away from view, warm light"
+    rows: ["c27"]
     people: true
-  - f: of why companies
-    'on': of why
-    t: Why cloud firms use Marvell’s designs
-    k: key phrase
-    at: BL
+    id: "mv_p23_02"
+  - f: "of why companies"
+    'on': "of why"
+    t: "Why cloud firms use Marvell\u2019s designs"
+    k: "key phrase"
+    at: "BL"
     sh: w o a p w
-    set: three cloud campuses
-    s: three separate large white data centre campuses seen from high up across green farmland
-    rows: [c27]
+    set: "three cloud campuses"
+    s: "three separate large white data centre campuses seen from high up across green farmland"
+    rows: ["c27"]
+    id: "mv_p23_03"
   - f: "use the AI chips"
     'on': "AI chips"
-    id: mv_p23_30
+    id: "mv_p23_30"
     t: "The AI chips Marvell designs"
-    k: label
-    at: TR
+    k: "label"
+    at: "TR"
     sh: c i g p c
     set: "silicon wafer in a stand"
     s: "one round silicon wafer held upright in a clear stand in a clean room, its surface a shimmering grid of tiny squares reflecting blue and violet light, no lettering anywhere."
-    rows: [c27]
+    rows: ["c27"]
 - p: 23
   id: c4cb
   headline: Less reliance on Nvidia
   src: 'Facts: Tom''s Hardware, 2 Apr 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - f: It's "to reduce
-    id: mv_p23_04
-    'on': dependence
-    t: '"to reduce their dependence on Nvidia GPUs"'
-    k: quote
-    at: R
+  - f: "It's \"to reduce"
+    id: "mv_p23_04"
+    'on': "dependence"
+    t: "\"to reduce their dependence on Nvidia GPUs\""
+    k: "quote"
+    at: "R"
     sh: c i g p c
-    set: green graphics chip board
-    s: a large graphics processor card with a green lit fan on a dark bench, the right half dark
-    rows: [c27, c282]
-    q: {who: Tom's Hardware, when: April 2026, where: 'news site, its view'}
-    small: 'GPUs: the AI chips Nvidia sells'
+    set: "green graphics chip board"
+    s: "a large graphics processor card with a green lit fan on a dark bench, the right half dark"
+    rows: ["c27", "c282"]
+    q: {"who": "Tom's Hardware", "when": "April 2026", "where": "news site, its view"}
+    small: "GPUs: the AI chips Nvidia sells"
 - p: 23
   id: c4d
   headline: So Nvidia helps its buyers?
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
   pics:
-  - f: So on that reading
-    id: mv_p23_05
-    'on': put 2
-    t: 'On that reading: $2bn to its buyers'' helper'
-    k: figure
-    at: TR
+  - f: "So on that reading"
+    id: "mv_p23_05"
+    'on': "put 2"
+    t: "On that reading: $2bn to its buyers' helper"
+    k: "figure"
+    at: "TR"
     sh: w i g p w
-    set: hand giving coins to a market stall
-    s: one hand pouring a stream of gold coins into another person’s open cupped hands, dark background, warm side light
-    rows: [c02, c27]
+    set: "hand giving coins to a market stall"
+    s: "one hand pouring a stream of gold coins into another person\u2019s open cupped hands, dark background, warm side light"
+    rows: ["c02", "c27"]
     people: true
-  - f: that helps
-    id: mv_p23_06
-    'on': helps Nvidia's
-    t: On that view, it helps buyers buy less
-    k: key phrase
-    at: BL
+  - f: "that helps"
+    id: "mv_p23_06"
+    'on': "helps Nvidia's"
+    t: "On that view, it helps buyers buy less"
+    k: "key phrase"
+    at: "BL"
     sh: m i g p c
-    set: half filled shopping trolley
-    s: a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light
-    rows: [c27]
+    set: "half filled shopping trolley"
+    s: "a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light"
+    rows: ["c27"]
 - p: 24
   id: c4e
   headline: What Nvidia got for $2 billion
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
-  - f: For its 2 billion
-    'on': billion dollars
-    t: $2bn bought preferred shares
-    k: figure
-    at: TR
+  - f: "For its 2 billion"
+    'on': "billion dollars"
+    t: "$2bn bought preferred shares"
+    k: "figure"
+    at: "TR"
     sh: c i g p c
-    set: wax sealed certificate
-    s: one sheet of thick plain cream paper with a red ribbon and a smooth blank red wax seal, a black fountain pen beside it, warm light, close
-    rows: [c01, c02]
-  - f: a special kind
-    'on': 22 million
-    t: Up to 21.8 million ordinary shares
-    k: figure
-    at: LB
+    set: "wax sealed certificate"
+    s: "one sheet of thick plain cream paper with a red ribbon and a smooth blank red wax seal, a black fountain pen beside it, warm light, close"
+    rows: ["c01", "c02"]
+    id: "mv_p24_01"
+  - f: "a special kind"
+    'on': "22 million"
+    t: "Up to 21.8 million ordinary shares"
+    k: "figure"
+    at: "LB"
     sh: w i g p w
-    set: vault shelves of documents
-    s: an open bank vault with shelves of plain document boxes, warm light
-    rows: [c03]
-    g:
-      terms:
-      - {big: Up to 21.8m, small: 'ordinary shares, if converted', claim: c03, 'on': 22 million, colour: yellow}
-      title: WHAT $2BN CAN BECOME
-  - f: ordinary ones,
-    'on': 2.4 percent
-    t: About 2.4% of Marvell’s shares
-    k: figure
-    at: LB
+    set: "vault shelves of documents"
+    s: "an open bank vault with shelves of plain document boxes, warm light"
+    rows: ["c03"]
+    g: {"terms": [{"big": "Up to 21.8m", "small": "ordinary shares, if converted", "claim": "c03", "on": "22 million", "colour": "yellow"}], "title": "WHAT $2BN CAN BECOME"}
+    id: "mv_p24_02"
+  - f: "ordinary ones,"
+    'on': "2.4 percent"
+    t: "About 2.4% of Marvell\u2019s shares"
+    k: "figure"
+    at: "LB"
     sh: c i g p w
-    set: tiny slice of a cake
-    s: a large round cake with one very thin slice pulled out, seen from above
-    rows: [c45, c43]
-    g:
-      rings:
-      - {share: 0.024, shown: About 2.4%, label: 'of Marvell''s shares if converted, mid-Dec 2026 (our sum)', claim: c45, 'on': 2.4 percent, colour: yellow}
+    set: "tiny slice of a cake"
+    s: "a large round cake with one very thin slice pulled out, seen from above"
+    rows: ["c45", "c43"]
+    g: {"rings": [{"share": 0.024, "shown": "About 2.4%", "label": "of Marvell, mid-Dec 2026, if converted (our sum)", "claim": "c45", "on": "2.4 percent", "colour": "yellow"}]}
+    id: "mv_p24_03"
 - p: 24
   id: c4f
   headline: Not a loan, not control
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
-  - f: It isn't a loan
-    'on': because Nvidia
-    t: 'Not a loan: no right to the money back'
-    k: label
-    at: BL
+  - f: "It isn't a loan"
+    'on': "because Nvidia"
+    t: "Not a loan: no right to the money back"
+    k: "label"
+    at: "BL"
     sh: m i g p c
-    set: closed round vault door
-    s: a massive round steel bank vault door firmly shut, polished spokes and bolts, cool light
-    rows: [c08]
-  - f: Nor does it
-    'on': These shares
-    t: Votes on other matters, not control
-    k: key phrase
-    at: TR
+    set: "closed round vault door"
+    s: "a massive round steel bank vault door firmly shut, polished spokes and bolts, cool light"
+    rows: ["c08"]
+    id: "mv_p24_04"
+  - f: "Nor does it"
+    'on': "These shares"
+    t: "Votes on other matters, not control"
+    k: "key phrase"
+    at: "TR"
     sh: m i g p w
-    set: ballot slip over a box
-    s: a hand dropping a plain folded paper into a wooden ballot box, soft light
-    rows: [c42, c06]
+    set: "ballot slip over a box"
+    s: "a hand dropping a plain folded paper into a wooden ballot box, soft light"
+    rows: ["c42", "c06"]
     people: true
-  - f: but not in the one
-    'on': in the
-    t: No vote for Marvell’s board of directors
-    k: label
-    at: BL
+    id: "mv_p24_05"
+  - f: "but not in the one"
+    'on': "in the"
+    t: "No vote for Marvell\u2019s board of directors"
+    k: "label"
+    at: "BL"
     sh: w i g p c
-    set: locked heavy wooden door
-    s: a closed heavy wooden door with a brass lock in a quiet corridor, cool light
-    rows: [c06]
+    set: "locked heavy wooden door"
+    s: "a closed heavy wooden door with a brass lock in a quiet corridor, cool light"
+    rows: ["c06"]
+    id: "mv_p24_06"
 - p: 25
   id: c4g
   headline: 'Partnership: who brings what'

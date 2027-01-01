@@ -175,6 +175,14 @@
   "tone": "cool",
   "setting": "chip layout on a large monitor"
  },
+ "mv_p01_31": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "autumn leaves on a quiet road"
+ },
  "mv_p04_02": {
   "framing": "wide",
   "place": "inside",
@@ -351,6 +359,14 @@
   "tone": "warm",
   "setting": "university hall of stone"
  },
+ "mv_p09_31": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty university lecture hall"
+ },
  "mv_p09_05": {
   "framing": "close",
   "place": "inside",
@@ -411,9 +427,17 @@
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "cool",
   "setting": "stone government building steps"
+ },
+ "mv_p10_31": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "magnifying glass on a paper line graph"
  },
  "mv_p10_08": {
   "framing": "close",
@@ -755,9 +779,17 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "expanding factory with cranes"
+ },
+ "mv_p20_31": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one short and one tall pallet stack"
  },
  "mv_p21_02": {
   "framing": "medium",
@@ -862,6 +894,14 @@
   "kind": "chart",
   "tone": "cool",
   "setting": "bright server rack row"
+ },
+ "mv_p23_31": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "key cutting machine"
  },
  "mv_p23_02": {
   "framing": "medium",
@@ -1755,9 +1795,17 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "distribution warehouse trucks"
+ },
+ "mv_p37_31": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "boxes on a conveyor belt"
  },
  "mv_p37_04": {
   "framing": "wide",

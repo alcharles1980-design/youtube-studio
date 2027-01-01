@@ -6,52 +6,64 @@ scenes:
   headline: Marvell designs, others make
   src: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: Marvell designs
-    'on': designs chips
-    t: Marvell designs chips, others make them
-    k: key phrase
-    at: BL
+  - f: "Marvell designs"
+    'on': "designs chips"
+    t: "Marvell designs chips, others make them"
+    k: "key phrase"
+    at: "BL"
     sh: m i g d c
-    set: chip layout on a large monitor
-    s: an engineer seen from behind at a desk studying a huge monitor filled with a dense colourful microchip layout of tiny blocks and lines, dark room, blue and orange glow
-    rows: [c182]
+    set: "chip layout on a large monitor"
+    s: "an engineer seen from behind at a desk studying a huge monitor filled with a dense colourful microchip layout of tiny blocks and lines, dark room, blue and orange glow"
+    rows: ["c182"]
     people: true
-  - f: In the three
-    'on': 3.16 billion
-    t: $3.16bn of sales, Aug to Oct 2026
-    k: figure
-    at: TR
+    id: "mv_p04_01"
+  - f: "In the three"
+    id: "mv_p01_31"
+    'on': "In the three"
+    t: "August to October 2026"
+    k: "date"
+    at: "BL"
+    sh: w o g p w
+    set: "autumn leaves on a quiet road"
+    s: "a quiet country road covered in orange autumn leaves between bare trees, low morning sun, nobody there."
+    rows: ["c170"]
+  - f: "it sold"
+    'on': "3.16 billion"
+    t: "$3.16bn of sales, Aug to Oct 2026"
+    k: "figure"
+    at: "TR"
     sh: w i g p c
-    set: wafer factory clean room
-    s: a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off
-    rows: [c170]
-    g: {design: number, id: c170, label: 'of sales, three months to 31 October 2026', places: 2, about: true}
+    set: "wafer factory clean room"
+    s: "a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off"
+    rows: ["c170"]
+    g: {"design": "number", "id": "c170", "label": "of sales, three months to 31 October 2026", "places": 2, "about": true}
+    id: "mv_p04_02"
 - p: 4
   id: pr2
   headline: Mostly from data centres
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Nvidia release, 11 Mar 2019.'
   pics:
-  - f: Out of
-    'on': '84'
-    t: '$84 of every $100: data centres'
-    k: figure
-    at: LB
+  - f: "Out of"
+    'on': "84"
+    t: "$84 of every $100: data centres"
+    k: "figure"
+    at: "LB"
     sh: c i g p w
-    set: coins in two piles
-    s: one large heap and one small heap of gold coins on a dark wooden table seen from above
-    rows: [c175]
-    g:
-      rings:
-      - {share: 0.84, shown: 84%, label: 'of sales, Aug to Oct 2026: data centres', claim: c175, 'on': '84', colour: yellow}
-  - f: halls of
-    'on': halls of computers
-    t: 'Data centres: huge halls of computers'
-    k: key phrase
-    at: TR
+    set: "coins in two piles"
+    s: "one large heap and one small heap of gold coins on a dark wooden table seen from above"
+    rows: ["c175"]
+    g: {"rings": [{"share": 0.84, "shown": "84%", "label": "of sales, Aug to Oct 2026: data centres", "claim": "c175", "on": "84", "colour": "yellow"}]}
+    id: "mv_p04_03"
+  - f: "halls of"
+    'on': "halls of computers"
+    t: "Data centres: huge halls of computers"
+    k: "key phrase"
+    at: "TR"
     sh: w o a p w
-    set: desert data centre from above
-    s: drone view of several huge white data centre buildings with rows of rooftop cooling fans in a golden desert at sunset
-    rows: [c280]
+    set: "desert data centre from above"
+    s: "drone view of several huge white data centre buildings with rows of rooftop cooling fans in a golden desert at sunset"
+    rows: ["c280"]
+    id: "mv_p04_04"
 - p: 5
   id: pr3
   headline: Not mainly AI chips, he says

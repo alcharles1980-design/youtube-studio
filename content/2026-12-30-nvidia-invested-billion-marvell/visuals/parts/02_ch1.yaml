@@ -93,203 +93,215 @@ scenes:
   headline: Trouble from two directions
   src: 'Facts: US District Court judgments, 14 Jan 2013 (jury verdict, 26 Dec 2012) and 7 May 2014; Marvell 8-K, 17 Feb 2016; 10-K, 28 Mar 2017.'
   pics:
-  - f: Marvell grew
-    'on': grew to
-    t: Sales grew into the billions
-    k: key phrase
-    at: BL
+  - f: "Marvell grew"
+    'on': "grew to"
+    t: "Sales grew into the billions"
+    k: "key phrase"
+    at: "BL"
     sh: w o a p c
-    set: technology park aerial
-    s: aerial view of a large modern technology office park with car parks in clear midday light
-    rows: [c269]
-  - f: but by early
-    'on': trouble was
-    t: 'Early 2016: trouble from two sides'
-    k: date
-    at: TR
+    set: "technology park aerial"
+    s: "aerial view of a large modern technology office park with car parks in clear midday light"
+    rows: ["c269"]
+    id: "mv_p09_01"
+  - f: "but by early"
+    'on': "trouble was"
+    t: "Early 2016: trouble from two sides"
+    k: "date"
+    at: "TR"
     sh: w o g p c
-    set: storm clouds over two roads
-    s: a road forking in open country under two heavy dark storm fronts, dramatic light
-    rows: [c112]
-  - f: A jury
-    'on': jury
-    t: A jury had already found against it
-    k: label
-    at: BL
+    set: "storm clouds over two roads"
+    s: "a road forking in open country under two heavy dark storm fronts, dramatic light"
+    rows: ["c112"]
+    id: "mv_p09_02"
+  - f: "A jury"
+    'on': "jury"
+    t: "A jury had already found against it"
+    k: "label"
+    at: "BL"
     sh: m i g p w
-    set: empty courtroom bench
-    s: an empty wood panelled American courtroom, judge bench and jury box, late sun through tall windows
-    rows: [c111, c315]
-  - f: in a patent
-    'on': case brought
-    t: 'A patent case: Carnegie Mellon University'
-    k: name
-    at: TR
+    set: "empty courtroom bench"
+    s: "an empty wood panelled American courtroom, judge bench and jury box, late sun through tall windows"
+    rows: ["c111", "c315"]
+    id: "mv_p09_03"
+  - f: "in a patent"
+    'on': "case brought"
+    t: "A patent case: Carnegie Mellon University"
+    k: "name"
+    at: "TR"
     sh: m o g p w
-    set: university hall of stone
-    s: a grand stone university hall with columns and autumn trees, no lettering
-    rows: [c111]
+    set: "university hall of stone"
+    s: "a grand stone university hall with columns and autumn trees, no lettering"
+    rows: ["c111"]
+    id: "mv_p09_04"
 - p: 9
   id: c1e
   headline: $750 million to settle
   src: 'Facts: Marvell Form 8-K, 17 Feb 2016; Form 10-K, 28 Mar 2017; our sum.'
   pics:
-  - f: In February 2016
-    'on': 750 million
-    t: $750m to settle, February 2016
-    k: figure
-    at: TR
-    sh: c i g p c
-    set: signing at a dark desk
-    s: close view of a hand in a suit sleeve holding a black fountain pen just above a completely blank white sheet on a dark leather desk pad, cool light
-    rows:
-    - c112
-    g:
-      design: number
-      id: c112
-      label: paid to settle, agreed February 2016
-      places: 0
-    people: true
-  - f: That was more
-    'on': quarter
-    t: 'More than a quarter: our sum'
-    k: sum
-    at: LB
+  - f: "In February 2016"
+    id: "mv_p09_31"
+    'on': "In February 2016"
+    t: "February 2016"
+    k: "date"
+    at: "BL"
     sh: w i g p c
-    set: half empty warehouse shelves
-    s: long warehouse shelves only half filled with plain boxes, grey light
-    rows: [c306, c112, c285]
-    g:
-      bars:
-      - {label: Settlement, value: 750000000, shown: $750m, claim: c112, 'on': That was, colour: orange}
-      - {label: 'Sales, year to Jan 2016', value: 2649216000, shown: $2.65bn, claim: c285, 'on': quarter, colour: cyan}
+    set: "empty university lecture hall"
+    s: "an empty university lecture hall with curved rows of wooden seats and a bare chalkboard, cool daylight from tall windows."
+    rows: ["c112"]
+  - f: "to pay"
+    'on': "750 million"
+    t: "$750m to settle, February 2016"
+    k: "figure"
+    at: "TR"
+    sh: c i g p c
+    set: "signing at a dark desk"
+    s: "close view of a hand in a suit sleeve holding a black fountain pen just above a completely blank white sheet on a dark leather desk pad, cool light"
+    rows: ["c112"]
+    g: {"design": "number", "id": "c112", "label": "paid to settle, agreed February 2016", "places": 0}
+    people: true
+    id: "mv_p09_05"
+  - f: "That was more"
+    'on': "quarter"
+    t: "More than a quarter: our sum"
+    k: "sum"
+    at: "LB"
+    sh: w i g p c
+    set: "half empty warehouse shelves"
+    s: "long warehouse shelves only half filled with plain boxes, grey light"
+    rows: ["c306", "c112", "c285"]
+    g: {"bars": [{"label": "Settlement", "value": 750000000, "shown": "$750m", "claim": "c112", "on": "That was", "colour": "orange"}, {"label": "Sales, year to Jan 2016", "value": 2649216000, "shown": "$2.65bn", "claim": "c285", "on": "quarter", "colour": "cyan"}]}
+    id: "mv_p09_06"
 - p: 10
   id: c1f
   headline: The inquiry into some sales ends
   src: 'Facts: Marvell release, 1 Mar 2016.'
   pics:
-  - f: Two weeks
-    id: mv_p10_01
-    'on': board committee
-    t: '1 March 2016: board committee reports'
-    k: date
-    at: BL
+  - f: "Two weeks"
+    id: "mv_p10_01"
+    'on': "board committee"
+    t: "1 March 2016: board committee reports"
+    k: "date"
+    at: "BL"
     sh: w i g p w
-    set: closed file on a long table
-    s: a single closed grey file on a long polished meeting table in an empty meeting room, morning light
-    rows: [c113]
-  - f: how some sales
-    id: mv_p10_02
-    'on': how some
-    t: 'The question: how some sales were recorded'
-    k: key phrase
-    at: TR
+    set: "closed file on a long table"
+    s: "a single closed grey file on a long polished meeting table in an empty meeting room, morning light"
+    rows: ["c113"]
+  - f: "how some sales"
+    id: "mv_p10_02"
+    'on': "how some"
+    t: "The question: how some sales were recorded"
+    k: "key phrase"
+    at: "TR"
     sh: c i g p c
-    set: ledger books being checked
-    s: a tall leaning stack of plain manila folders tied with string beside a desk calculator with a dark screen on a finance desk, side light
-    rows: [c113]
+    set: "ledger books being checked"
+    s: "a tall leaning stack of plain manila folders tied with string beside a desk calculator with a dark screen on a finance desk, side light"
+    rows: ["c113"]
 - p: 10
   id: c1fb
   headline: What the committee found
   src: 'Facts: Marvell release, 1 Mar 2016.'
   pics:
-  - f: The committee
-    id: mv_p10_03
-    'on': identified no fraudulent
-    t: '"identified no fraudulent activity"'
-    k: quote
-    at: R
+  - f: "The committee"
+    id: "mv_p10_03"
+    'on': "identified no fraudulent"
+    t: "\"identified no fraudulent activity\""
+    k: "quote"
+    at: "R"
     sh: m i g d c
-    set: magnifier over ledger pages
-    s: a brass magnifying glass resting on blank ruled accounting paper, cool light, the right half plain
-    rows: [c113]
-    q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
-  - f: But it did
-    id: mv_p10_04
-    'on': find some
-    t: 'But: some sales booked too early'
-    k: label
-    at: BL
+    set: "magnifier over ledger pages"
+    s: "a brass magnifying glass resting on blank ruled accounting paper, cool light, the right half plain"
+    rows: ["c113"]
+    q: {"who": "Marvell board committee", "when": "1 March 2016", "where": "company statement"}
+  - f: "But it did"
+    id: "mv_p10_04"
+    'on': "find some"
+    t: "But: some sales booked too early"
+    k: "label"
+    at: "BL"
     sh: c i g p w
-    set: clock hands pushed forward
-    s: a hand pushing forward the minute hand of a large old wall clock with plain marks instead of numbers, close, warm light
-    rows: [c114]
+    set: "clock hands pushed forward"
+    s: "a hand pushing forward the minute hand of a large old wall clock with plain marks instead of numbers, close, warm light"
+    rows: ["c114"]
     people: true
-  - f: and "significant
-    id: mv_p10_05
-    'on': significant pressure
-    t: '"significant pressure on sales and finance personnel to meet revenue targets"'
-    k: quote
-    at: R
+  - f: "and \"significant"
+    id: "mv_p10_05"
+    'on': "significant pressure"
+    t: "\"significant pressure on sales and finance personnel to meet revenue targets\""
+    k: "quote"
+    at: "R"
     sh: m i g p c
-    set: late night finance office worker
-    s: one tired office worker seen from behind alone at a desk late at night, head in hands, towers of plain folders on both sides, one lamp, dark window on the right
-    rows: [c114]
-    q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
+    set: "late night finance office worker"
+    s: "one tired office worker seen from behind alone at a desk late at night, head in hands, towers of plain folders on both sides, one lamp, dark window on the right"
+    rows: ["c114"]
+    q: {"who": "Marvell board committee", "when": "1 March 2016", "where": "company statement"}
     people: true
 - p: 10
   id: c1g
   headline: The regulator’s charge
   src: 'Facts: SEC press release 2019-175, 16 Sep 2019.'
   pics:
-  - f: In 2019
-    id: mv_p10_06
-    'on': regulator
-    t: '2019: $5.5m settlement with the SEC'
-    k: figure
-    at: TR
+  - f: "In 2019"
+    id: "mv_p10_06"
+    'on': "regulator"
+    t: "2019: $5.5m settlement with the SEC"
+    k: "figure"
+    at: "TR"
     sh: w o g p c
-    set: stone government building steps
-    s: wide stone steps and tall plain columns of a grand American government building in Washington seen from low down, overcast sky, bare walls
-    rows:
-    - c118
-    g:
-      design: number
-      id: c118
-      label: penalty Marvell agreed to pay the SEC, September 2019
-      places: 1
-  - f: It neither
-    id: mv_p10_08
-    'on': It neither
-    t: Neither admitted nor denied
-    k: key phrase
-    at: TR
+    set: "stone government building steps"
+    s: "wide stone steps and tall plain columns of a grand American government building in Washington seen from low down, overcast sky, bare walls"
+    rows: ["c118"]
+  - f: "it had misled"
+    id: "mv_p10_31"
+    'on': "misled"
+    t: "The charge: misled investors on forecasts"
+    k: "key phrase"
+    at: "BL"
+    sh: m i g p c
+    set: "magnifying glass on a paper line graph"
+    s: "a brass magnifying glass lying on a printed line graph with a rising blue line on plain paper, no lettering or numbers, cool desk light."
+    rows: ["c118"]
+  - f: "It neither"
+    id: "mv_p10_08"
+    'on': "It neither"
+    t: "Neither admitted nor denied"
+    k: "key phrase"
+    at: "TR"
     sh: c i g p w
-    set: gavel on a block
-    s: a wooden gavel resting on its block on a dark bench, warm light, close
-    rows: [c118]
+    set: "gavel on a block"
+    s: "a wooden gavel resting on its block on a dark bench, warm light, close"
+    rows: ["c118"]
 - p: 11
   id: c1h
   headline: Two founders lose their jobs
   src: 'Facts: Marvell Form 8-K, 5 Apr 2016.'
   pics:
-  - f: Back on
-    id: mv_p11_01
-    'on': board ended
-    t: '1 April 2016: the board ends their jobs'
-    k: date
-    at: BL
+  - f: "Back on"
+    id: "mv_p11_01"
+    'on': "board ended"
+    t: "1 April 2016: the board ends their jobs"
+    k: "date"
+    at: "BL"
     sh: w i g p c
-    set: two empty head chairs
-    s: two empty leather chairs at the head of a long table in evening light, turned away
-    rows: [c115]
-  - f: Sehat Sutardja and
-    id: mv_p11_03
-    'on': Sehat Sutardja
-    t: Sehat Sutardja and Weili Dai
-    k: name
-    at: TR
+    set: "two empty head chairs"
+    s: "two empty leather chairs at the head of a long table in evening light, turned away"
+    rows: ["c115"]
+  - f: "both founders"
+    id: "mv_p11_03"
+    'on': "Sehat Sutardja"
+    t: "Sehat Sutardja and Weili Dai"
+    k: "name"
+    at: "TR"
     sh: m i g p c
     set: "two empty chairs and a box"
     s: "two identical empty black office chairs pushed back side by side behind one cleared desk, a single closed cardboard box on the desk, bare white walls, grey morning light."
-    rows: [c115]
-  - f: The filing
-    id: mv_p11_04
-    'on': The filing
-    t: The filing gave no cause
-    k: key phrase
-    at: BL
+    rows: ["c115"]
+  - f: "The filing"
+    id: "mv_p11_04"
+    'on': "The filing"
+    t: "The filing gave no cause"
+    k: "key phrase"
+    at: "BL"
     sh: c i g d c
-    set: blank filed form
-    s: a plain blank official form in a grey folder on a desk, shallow focus, cool light
-    rows: [c115]
+    set: "blank filed form"
+    s: "a plain blank official form in a grey folder on a desk, shallow focus, cool light"
+    rows: ["c115"]

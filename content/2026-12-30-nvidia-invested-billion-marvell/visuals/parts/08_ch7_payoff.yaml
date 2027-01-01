@@ -70,96 +70,89 @@ scenes:
   headline: A few names do the buying
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: Marvell's report from
-    'on': Marvell's report
+  - f: "Marvell's report from"
+    'on': "Marvell's report"
     t: "Its report that day"
-    k: label
-    at: TR
+    k: "label"
+    at: "TR"
     sh: m i g p w
-    set: two large keys on ring
-    s: two large old keys on a thin ring, on dark slate
-    rows: [c230, c231]
-  - f: In that same
-    'on': 22 percent
-    t: 'One unnamed customer: 22% of sales'
-    k: figure
-    at: LB
+    set: "two large keys on ring"
+    s: "two large old keys on a thin ring, on dark slate"
+    rows: ["c230", "c231"]
+    id: "mv_p37_01"
+  - f: "In that same"
+    'on': "22 percent"
+    t: "One unnamed customer: 22% of sales"
+    k: "figure"
+    at: "LB"
     sh: c i g p w
-    set: one big box among many small ones
-    s: one enormous plain cardboard box standing among many tiny plain boxes on a warehouse floor, warm light, wide
-    rows:
-    - c230
-    g:
-      rings:
-      - share: 0.22
-        shown: 22%
-        label: one customer, not named, Aug to Oct 2026
-        claim: c230
-        'on': 22 percent
-        colour: yellow
-      title: SALES BY BUYER
+    set: "one big box among many small ones"
+    s: "one enormous plain cardboard box standing among many tiny plain boxes on a warehouse floor, warm light, wide"
+    rows: ["c230"]
+    g: {"rings": [{"share": 0.22, "shown": "22%", "label": "one customer, not named, Aug to Oct 2026", "claim": "c230", "on": "22 percent", "colour": "yellow"}], "title": "SALES BY BUYER"}
+    id: "mv_p37_02"
 - p: 37
   id: c7bb
   headline: A distributor is nearly half
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.'
   pics:
-  - f: of its
-    'on': 46 percent
-    t: 'One unnamed distributor: 46%'
-    k: figure
-    at: LB
+  - f: "of its"
+    'on': "unnamed distributor"
+    t: "One unnamed distributor, which sells on"
+    k: "key phrase"
+    at: "LB"
     sh: m i g p w
-    set: distribution warehouse trucks
-    s: a large distribution warehouse with many loading bays and trucks in afternoon light
-    rows: [c231]
-    g:
-      terms:
-      - {big: 46%, small: 'of sales, Aug to Oct 2026: one distributor, not named', claim: c231, 'on': 46 percent, colour: cyan}
-  - f: Together
-    'on': two thirds
-    t: 68% of sales from two names
-    k: figure
-    at: LB
+    set: "distribution warehouse trucks"
+    s: "a large distribution warehouse with many loading bays and trucks in afternoon light"
+    rows: ["c231"]
+    id: "mv_p37_03"
+  - f: "made up"
+    id: "mv_p37_31"
+    'on': "46 percent"
+    t: "46% of sales, Aug to Oct 2026"
+    k: "figure"
+    at: "LB"
+    sh: c o g p c
+    set: "boxes on a conveyor belt"
+    s: "plain cardboard boxes moving along a roller conveyor belt in a sorting hall, shallow focus, cool light, no labels or lettering."
+    rows: ["c231"]
+  - f: "Together"
+    'on': "two thirds"
+    t: "68% of sales from two names"
+    k: "figure"
+    at: "LB"
     sh: w i g p c
-    set: two towers over low houses
-    s: two enormous glass towers rising side by side far above a town of small low houses, clear light, wide view
-    rows:
-    - c232
-    g:
-      rings:
-      - share: 0.68
-        shown: 68%
-        label: 'of sales: two names, Aug to Oct 2026 (our sum)'
-        claim: c232
-        'on': two thirds
-        colour: orange
+    set: "two towers over low houses"
+    s: "two enormous glass towers rising side by side far above a town of small low houses, clear light, wide view"
+    rows: ["c232"]
+    g: {"rings": [{"share": 0.68, "shown": "68%", "label": "of sales: two names, Aug to Oct 2026 (our sum)", "claim": "c232", "on": "two thirds", "colour": "orange"}]}
+    id: "mv_p37_04"
 - p: 37
   id: c7c
   headline: The report's warnings
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: The report also
-    'on': their own chips
-    t: Big customers may make their own chips
-    k: label
-    at: TR
+  - f: "The report also"
+    'on': "their own chips"
+    t: "Big customers may make their own chips"
+    k: "label"
+    at: "TR"
     sh: m i g d c
-    set: orange slip on report
-    s: a thick report with a plain orange slip clipped to it, cool light
-    rows: [c234]
-    g:
-      title: 'MARVELL''S FORM 10-Q, 1 DEC 2026'
-      lines:
-      - {text: some large customers may begin developing and making their own semiconductor solutions, 'on': their own chips}
-  - f: be cancelled
-    'on': be cancelled
-    t: Many orders cancellable at short notice
-    k: label
-    at: BL
+    set: "orange slip on report"
+    s: "a thick report with a plain orange slip clipped to it, cool light"
+    rows: ["c234"]
+    g: {"title": "MARVELL'S FORM 10-Q, 1 DEC 2026", "lines": [{"text": "some large customers may begin developing and making their own semiconductor solutions", "on": "their own chips"}]}
+    id: "mv_p37_05"
+  - f: "be cancelled"
+    'on': "be cancelled"
+    t: "Many orders cancellable at short notice"
+    k: "label"
+    at: "BL"
     sh: c i g d c
-    set: torn blank sheet on a dark table
-    s: one blank white sheet of paper torn clean into two halves lying apart on a dark table, cool light, seen from above
-    rows: [c235]
+    set: "torn blank sheet on a dark table"
+    s: "one blank white sheet of paper torn clean into two halves lying apart on a dark table, cool light, seen from above"
+    rows: ["c235"]
+    id: "mv_p37_06"
 - p: 38
   id: c7d
   headline: “But you never know”

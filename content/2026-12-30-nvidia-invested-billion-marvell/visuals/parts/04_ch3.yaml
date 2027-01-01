@@ -305,88 +305,95 @@ scenes:
   headline: Sales up, then a profit
   src: 'Facts: Marvell Forms 10-K, 28 Mar 2017, 28 Mar 2019 and 11 Mar 2026; our sum.'
   pics:
-  - f: By the year to January 2026
-    'on': three and a half
-    t: About 3.5 times his first year’s sales
-    k: sum
-    at: LB
+  - f: "By the year to January 2026"
+    'on': "January 2026"
+    t: "Year to January 2026"
+    k: "date"
+    at: "LB"
     sh: w o a p w
-    set: expanding factory with cranes
-    s: an aerial view of a chip campus with new buildings rising and tall cranes, bright morning
-    rows: [c139, c140, c141]
-    g:
-      terms:
-      - {big: 3.5x, small: 'his first year''s sales, by January 2026 (our sum)', claim: c141, 'on': three and a half, colour: yellow}
-      title: SALES GROWTH
-  - f: in his first year
-    'on': in his first
-    t: 'Partly bought: Cavium added $487.1m of sales by Feb 2019'
-    k: label
-    at: TR
+    set: "expanding factory with cranes"
+    s: "an aerial view of a chip campus with new buildings rising and tall cranes, bright morning"
+    rows: ["c139", "c140", "c141"]
+    id: "mv_p21_01"
+  - f: "yearly sales"
+    id: "mv_p20_31"
+    'on': "three and a half"
+    t: "About 3.5x his first year\u2019s sales (our sum)"
+    k: "sum"
+    at: "TR"
+    sh: w i g p w
+    set: "one short and one tall pallet stack"
+    s: "in a bright warehouse one short stack of cardboard boxes on a pallet stands beside a much taller stack of boxes on a pallet, warm light, no lettering."
+    rows: ["c139", "c140", "c141"]
+  - f: "in his first year"
+    'on': "in his first"
+    t: "Partly bought: Cavium added $487.1m of sales by Feb 2019"
+    k: "label"
+    at: "TR"
     sh: m i g p w
-    set: puzzle pieces joining
-    s: large wooden puzzle pieces being pushed together on a table by two hands, warm light
-    rows: [c291]
+    set: "puzzle pieces joining"
+    s: "large wooden puzzle pieces being pushed together on a table by two hands, warm light"
+    rows: ["c291"]
     people: true
+    id: "mv_p21_02"
 - p: 21
   id: c3ib
   headline: A profit, with a one-off inside
   src: 'Facts: Marvell Form 10-K, 11 Mar 2026.'
   pics:
-  - f: That same year
-    'on': 2.67 billion
-    t: $2.67bn net profit that year
-    k: figure
-    at: TR
+  - f: "That same year"
+    'on': "2.67 billion"
+    t: "$2.67bn net profit that year"
+    k: "figure"
+    at: "TR"
     sh: w i g p c
-    set: gold coins filling a glass vase
-    s: a tall clear glass vase filled to the brim with gold coins on a bright sunlit office desk, warm morning light
-    rows:
-    - c164
-    g:
-      design: number
-      id: c164
-      label: net profit, year to January 2026
-      places: 2
-      about: true
-  - f: much of
-    'on': business in
-    t: '$1.8bn pre-tax gain: car chip business sold'
-    k: figure
-    at: BL
+    set: "gold coins filling a glass vase"
+    s: "a tall clear glass vase filled to the brim with gold coins on a bright sunlit office desk, warm morning light"
+    rows: ["c164"]
+    g: {"design": "number", "id": "c164", "label": "net profit, year to January 2026", "places": 2, "about": true}
+    id: "mv_p21_03"
+  - f: "much of"
+    'on': "business in"
+    t: "$1.8bn pre-tax gain: car chip business sold"
+    k: "figure"
+    at: "BL"
     sh: c i a p c
     set: "car wiring harness and side mirror"
     s: "a bundled car wiring harness with white plastic connectors laid out on a white workbench beside one detached car side mirror, seen from above, cool daylight, no lettering anywhere."
-    rows: [c165, c152]
+    rows: ["c165", "c152"]
+    id: "mv_p21_04"
 - p: 21
   id: c3j
   headline: 'Our view: profit not yet steady'
   pics:
-  - f: To us
-    'on': had brought
-    t: 'Our view: far more sales'
-    k: key phrase
-    at: TR
+  - f: "To us"
+    'on': "had brought"
+    t: "Our view: far more sales"
+    k: "key phrase"
+    at: "TR"
     sh: w o g p w
-    set: tall stacks of boxes at a dock
-    s: tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind
-    rows: [c141]
-  - f: but hadn't yet
-    'on': hadn't yet
-    t: But not yet a steady profit
-    k: key phrase
-    at: BL
+    set: "tall stacks of boxes at a dock"
+    s: "tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind"
+    rows: ["c141"]
+    id: "mv_p21_05"
+  - f: "but hadn't yet"
+    'on': "hadn't yet"
+    t: "But not yet a steady profit"
+    k: "key phrase"
+    at: "BL"
     sh: c i g p c
-    set: wobbling stack of coins
-    s: a tall slightly leaning stack of coins on a windowsill about to tip, cool light
-    rows: [c163, c164, c165]
-  - f: So why would
-    'on': Nvidia want
-    t: So why would Nvidia want in?
-    k: key phrase
-    at: TR
+    set: "wobbling stack of coins"
+    s: "a tall slightly leaning stack of coins on a windowsill about to tip, cool light"
+    rows: ["c163", "c164", "c165"]
+    id: "mv_p21_06"
+  - f: "So why would"
+    'on': "Nvidia want"
+    t: "So why would Nvidia want in?"
+    k: "key phrase"
+    at: "TR"
     sh: c i g p c
     set: "graphics card facing a small chip"
     s: "a large black graphics processor card with two fans and a glowing green edge lying on the left of a dark table, facing one small silver computer chip standing alone on the right, a gap between them, spotlight."
-    rows: [c01]
+    rows: ["c01"]
+    id: "mv_p21_07"
   src: 'Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; Form 8-K, 31 Mar 2026; our view.'

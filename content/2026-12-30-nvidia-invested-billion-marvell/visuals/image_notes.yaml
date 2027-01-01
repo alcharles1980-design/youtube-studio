@@ -145,6 +145,12 @@ images:
     h: 1088
     setting: chip layout on a large monitor
     people: true
+  mv_p01_31:
+    p: 4
+    note: a quiet country road covered in orange autumn leaves between bare trees, low morning sun, nobody there..
+    w: 1920
+    h: 1088
+    setting: autumn leaves on a quiet road
   mv_p04_02:
     p: 4
     note: a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off.
@@ -280,6 +286,12 @@ images:
     w: 1920
     h: 1088
     setting: university hall of stone
+  mv_p09_31:
+    p: 9
+    note: an empty university lecture hall with curved rows of wooden seats and a bare chalkboard, cool daylight from tall windows..
+    w: 1920
+    h: 1088
+    setting: empty university lecture hall
   mv_p09_05:
     p: 9
     note: close view of a hand in a suit sleeve holding a black fountain pen just above a completely blank white sheet on a dark leather desk pad, cool light.
@@ -331,6 +343,12 @@ images:
     w: 1920
     h: 1088
     setting: stone government building steps
+  mv_p10_31:
+    p: 10
+    note: a brass magnifying glass lying on a printed line graph with a rising blue line on plain paper, no lettering or numbers, cool desk light..
+    w: 1920
+    h: 1088
+    setting: magnifying glass on a paper line graph
   mv_p10_08:
     p: 10
     note: a wooden gavel resting on its block on a dark bench, warm light, close.
@@ -593,6 +611,12 @@ images:
     w: 1920
     h: 1088
     setting: expanding factory with cranes
+  mv_p20_31:
+    p: 21
+    note: in a bright warehouse one short stack of cardboard boxes on a pallet stands beside a much taller stack of boxes on a pallet, warm light, no lettering..
+    w: 1920
+    h: 1088
+    setting: one short and one tall pallet stack
   mv_p21_02:
     p: 21
     note: large wooden puzzle pieces being pushed together on a table by two hands, warm light.
@@ -676,6 +700,12 @@ images:
     h: 1088
     setting: bright server rack row
     people: true
+  mv_p23_31:
+    p: 23
+    note: a brass key being cut on a small key cutting machine, bright metal shavings, warm workshop light, close..
+    w: 1920
+    h: 1088
+    setting: key cutting machine
   mv_p23_02:
     p: 23
     note: a journalist seen from behind typing in a busy bright newsroom, screens turned away from view, warm light.
@@ -1366,6 +1396,12 @@ images:
     w: 1920
     h: 1088
     setting: distribution warehouse trucks
+  mv_p37_31:
+    p: 37
+    note: plain cardboard boxes moving along a roller conveyor belt in a sorting hall, shallow focus, cool light, no labels or lettering..
+    w: 1920
+    h: 1088
+    setting: boxes on a conveyor belt
   mv_p37_04:
     p: 37
     note: two enormous glass towers rising side by side far above a town of small low houses, clear light, wide view.
