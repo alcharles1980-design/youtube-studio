@@ -8,5 +8,5 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i772 NEW -> Two readers of the same yes disagreed: a rule about Albert's word is read... -> no check yet
 - i792 NEW -> A fix for one case of a fault kept opening the next: give the... -> no check yet
 - i802 NEW -> A fix commit whose test also passes on the old code stops the ship... -> no check yet
-- i031 NEW -> check: test:tests/test_brief_rules.py
-- ... and 10 more caught by a check: `evals/INBOX.md`
+- i856 NEW -> When the sound or the picture of a film changes, grep every path that... -> no check yet
+- ... and 11 more caught by a check: `evals/INBOX.md`
