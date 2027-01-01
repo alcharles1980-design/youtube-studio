@@ -95,9 +95,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (30 Dec 2026):** "Yes, okay, go ahead and link to Elon Musk AI company, etc. So angle 1." (his topic message; standing decisions of 23 Dec 2026)
 
 ## 5. Lines (gate 5)
-- [ ] `python pipeline/voice/prep_lines.py content/2026-12-30-credo-cable-elon-musk-ai/script.md content/2026-12-30-credo-cable-elon-musk-ai/voice/lines.json`
-- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-30-credo-cable-elon-musk-ai --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
-- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-credo-cable-elon-musk-ai/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+- [x] `python pipeline/voice/prep_lines.py content/2026-12-30-credo-cable-elon-musk-ai/script.md content/2026-12-30-credo-cable-elon-musk-ai/voice/lines.json` (1 Jan 2027, voice-producer: re-run on draft 15: 173 rows, identical to the committed voice/lines.json)
+- [x] `python3 pipeline/qa/contract_check.py content/2026-12-30-credo-cable-elon-musk-ai --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says) (1 Jan 2027, voice-producer: `--stage voice` 0 FAIL, 61 WARN, LINES PASS, DATES PASS, before every paid job)
+- [x] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-credo-cable-elon-musk-ai/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10) (1 Jan 2027, voice-producer: say.py --check read; every body line whose spoken form differs from the script read back: numbers, years, dates and amounts right; quote marks dropped in `say`)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/2026-12-30-credo-cable-elon-musk-ai --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
