@@ -154,7 +154,15 @@ scenes:
   headline: Where he wanted to go
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - {f: What he wanted, 'on': data centres, t: 'Goal: chips for big data centres', k: key phrase, at: BL, sh: w o a p w, set: data hall campus at golden hour, s: aerial golden hour view of a huge data centre campus with long white halls and substations}
+  - f: What he wanted
+    'on': data centres
+    t: 'Goal: chips for big data centres'
+    k: key phrase
+    at: BL
+    sh: w o a p w
+    set: data hall campus at golden hour
+    s: aerial golden hour view of a huge data centre campus with long white halls and substations
+    rows: [c136, c137]
   - f: that companies like
     'on': Google
     t: 'As named: Google, Amazon, Microsoft, Meta'
@@ -184,8 +192,8 @@ scenes:
       title: WHEN HE STARTED
 - p: 16
   id: c2f
-  headline: About 900 jobs cut
-  src: 'Facts: Marvell Form 8-K, 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
+  headline: A plan to cut about 900 jobs
+  src: 'Facts: Marvell Forms 8-K, 20 Jun and 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
   pics:
   - f: In November 2016
     'on': November 2016
@@ -195,7 +203,7 @@ scenes:
     sh: w o g p c
     set: grey autumn business park
     s: a grey autumn morning over an office park, bare trees and empty car park
-    rows: [c143]
+    rows: [c143, c125]
   - f: Marvell announced a plan
     'on': '900'
     t: About 900 jobs, roughly one in six
@@ -205,7 +213,7 @@ scenes:
     set: engineering desk lamps off
     s: rows of desk lamps in an engineering office, many switched off, a few still lit, evening
     rows: [c143, c307, c308]
-    g: {design: number, id: c143, label: 'jobs announced, roughly one in six (our sum)'}
+    g: {design: number, id: c143, label: 'in the plan, roughly one in six of January 2016 staff (our sum)', about: true}
 - p: 16
   id: c2g
   headline: 'His bet: the data centre'

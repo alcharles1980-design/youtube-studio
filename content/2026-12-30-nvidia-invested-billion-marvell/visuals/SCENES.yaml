@@ -1697,6 +1697,9 @@ scenes:
       place: bottom left
       at_about_s: 249.36
     layout: photo
+    rows:
+    - c136
+    - c137
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -1765,7 +1768,7 @@ scenes:
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 16
   scene: c2f
-  headline: About 900 jobs cut
+  headline: A plan to cut about 900 jobs
   spoken: In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six.
   t0: 260.25
   dur: 7.03
@@ -1784,6 +1787,7 @@ scenes:
     layout: photo
     rows:
     - c143
+    - c125
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -1811,14 +1815,15 @@ scenes:
     graphic:
       design: number
       id: c143
-      label: jobs announced, roughly one in six (our sum)
+      label: in the plan, roughly one in six of January 2016 staff (our sum)
+      about: true
     shot:
       framing: wide
       place: inside
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Marvell Form 8-K, 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
+  source_line: 'Facts: Marvell Forms 8-K, 20 Jun and 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
 - paragraph: 16
   scene: c2g
   headline: 'His bet: the data centre'
