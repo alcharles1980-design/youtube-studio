@@ -66,6 +66,11 @@ try:
     c = T / 'c'; git('add', '-A', 'learning/live', cwd=b); git('commit', '-qm', 'lessons', '--no-verify', cwd=b); git('worktree', 'add', '-q', '-b', 'work/c', str(c), 'work/b', cwd=a); kb(c, 'lock', i, '--once', 'it was a one time power cut'); (c / 'learning/live/work-c.jsonl').unlink()
     r = kb(c, 'learn', w); ok((c / 'learning/live/work-c.jsonl').is_file() and i in kb(c, 'open', '--here').stdout, f'back on a later branch: open there, so its ship gate sees it: {r.stdout}')
     for x in (a, c): r = kb(x, 'find', w); ls = [l for l in r.stdout.splitlines() if 'tapir' in l]; ok(len(ls) == 1 and 'OPEN' in ls[0] and 'one-off' not in ls[0], f'search shows the lesson once, as it stands now: {r.stdout}')
+    # back again on a branch whose work copy is gone: main holds the newest row
+    w2 = 'the heron stood in the wrong pond all day'; j = kb(b, 'learn', w2, '--fix', 'shut the gate').stdout.split()[0]; kb(b, 'lock', j, '--by', 'channel/RULES.md'); d = T / 'd'; git('worktree', 'add', '-q', '-b', 'zz/d', str(d), 'origin/main', cwd=a)
+    kb(d, 'learn', w2, '--fix', 'bolt the gate twice'); git('add', '-A', 'learning/live', cwd=d); git('commit', '-qm', 'back', '--no-verify', cwd=d); git('push', '-q', '--no-verify', 'origin', 'zz/d:refs/heads/zz/d', cwd=d); git('fetch', '-q', cwd=a); git('worktree', 'remove', '--force', str(d), cwd=a); git('branch', '-D', 'zz/d', cwd=a)
+    for q in (w2, 'bolt the gate twice'): r = kb(b, 'find', q); ls = [l for l in r.stdout.splitlines() if 'heron' in l]; ok(len(ls) == 1 and 'OPEN' in ls[0] and 'bolt the gate twice' in ls[0], f'the newest row wins wherever it is ({q}): {r.stdout}')
+    ok(j in kb(b, 'open').stdout, 'and it is listed as open')
     os.rename(c / 'learning/live/work-c.jsonl', c / 'learning/live/a-first.jsonl'); ok(i in kb(c, 'open').stdout, 'joined by time, not by file name'); os.rename(c / 'learning/live/a-first.jsonl', c / 'learning/live/work-c.jsonl')
     key = 'hf' + '_' + 'AbCdEfGhIjKlMnOpQrStUvWxYz01234567'; n = (b / 'learning/live/work-b.jsonl').read_text()
     ok(kb(b, 'lock', i, '--once', f'the key was {key} that day').returncode == 2 and kb(b, 'learn', 'a full line of what went wrong', '--agent', key).returncode == 2 and (b / 'learning/live/work-b.jsonl').read_text() == n, 'no value may carry a key')
