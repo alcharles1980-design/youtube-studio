@@ -3065,12 +3065,11 @@ scenes:
     graphic:
       rings:
       - share: 0.024
-        shown: 2.4%
-        label: of Marvell's votes, counted 15 December 2026 (our sum)
+        shown: About 2.4%
+        label: of Marvell's votes if converted, mid-Dec 2026 (our sum)
         claim: c45
         'on': 2.4 percent
         colour: yellow
-      title: NVIDIA’S STAKE IF CONVERTED
     shot:
       framing: close
       place: inside
@@ -3297,7 +3296,7 @@ scenes:
   source_line: 'Facts: joint release, 31 Mar 2026.'
 - paragraph: 25
   scene: c4hb
-  headline: What the papers say, and do not
+  headline: Said, and left unsaid
   spoken: Murphy worked on the partnership personally, Marvell's board later said. But the announcement gives no reason for the cash.
   t0: 494.98
   dur: 7.04
@@ -3318,8 +3317,7 @@ scenes:
     - c25
     credit: ILLUSTRATION
     graphic:
-      title: MARVELL'S 2026 PROXY STATEMENT
-      note: 13 May 2026
+      title: MARVELL'S PROXY STATEMENT, 13 MAY 2026
       lines:
       - text: personally working with his counterpart at Nvidia
         'on': personally

@@ -176,8 +176,7 @@ scenes:
     rows: [c45, c43]
     g:
       rings:
-      - {share: 0.024, shown: 2.4%, label: 'of Marvell''s votes, counted 15 December 2026 (our sum)', claim: c45, 'on': 2.4 percent, colour: yellow}
-      title: NVIDIA’S STAKE IF CONVERTED
+      - {share: 0.024, shown: About 2.4%, label: 'of Marvell''s votes if converted, mid-Dec 2026 (our sum)', claim: c45, 'on': 2.4 percent, colour: yellow}
 - p: 24
   id: c4f
   headline: Not a loan, not control
@@ -283,7 +282,7 @@ scenes:
     rows: [c13]
 - p: 25
   id: c4hb
-  headline: What the papers say, and do not
+  headline: Said, and left unsaid
   src: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
   pics:
   - f: Murphy worked
@@ -296,8 +295,7 @@ scenes:
     s: a thick plain printed booklet open flat under a reading lamp
     rows: [c25]
     g:
-      title: MARVELL'S 2026 PROXY STATEMENT
-      note: 13 May 2026
+      title: 'MARVELL''S PROXY STATEMENT, 13 MAY 2026'
       lines:
       - {text: personally working with his counterpart at Nvidia, 'on': personally}
   - f: no reason
