@@ -1,11 +1,11 @@
 {
- "an_p00_11": {
-  "framing": "close",
+ "an_p00_18": {
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "phone held in the living room"
+  "setting": "laptop typing by a window"
  },
  "an_p00_12": {
   "framing": "wide",
@@ -15,21 +15,29 @@
   "tone": "warm",
   "setting": "busy office of laptops"
  },
- "an_p00_13": {
-  "framing": "medium",
+ "an_p00_11": {
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "laptop on a kitchen table"
+  "setting": "phone held in the living room"
  },
- "an_p00_16": {
+ "an_p00_19": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "laptop screen close, evening desk"
+ },
+ "an_p00_20": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "technician with a monitor cart in a server aisle"
+  "tone": "warm",
+  "setting": "two colleagues at a workshop bench"
  },
  "dr_p00_quarter": {
   "framing": "medium",

@@ -8,7 +8,8 @@ ops:
 # ---- the opening, draft 15 (1 Jan 2027) ----
 # the first picture: the words are on the phone itself, set by the page in our own type; no card over it
 screens:
-  an_p00_11: [{kind: claude, box: [769, 124, 414, 862], r: 52, t: CLAUDE, s: MADE BY ANTHROPIC}]
+  an_p00_18: [{kind: word, box: [752, 320, 770, 260], bg: transparent, t: CLAUDE, size: 210}]
+  an_p00_11: [{kind: claude, box: [769, 124, 414, 862], r: 52, t: CLAUDE, s: AI SOFTWARE}]
   an_p00_16: [{kind: word, box: [456, 180, 958, 556], bg: transparent, t: ANTHROPIC, size: 180}]
   an_p00_17: [{kind: word, box: [392, 140, 1144, 596], bg: transparent, t: ANTHROPIC, size: 190}]
   an_p02_19: [{kind: claude, box: [871, 118, 355, 780], r: 42, t: CLAUDE, s: SUBSCRIPTION}]
@@ -18,7 +19,7 @@ screens:
   an_p03_11: [{kind: word, box: [180, 560, 760, 150], bg: transparent, t: ANTHROPIC, size: 110, col: '#14532d'}]
   an_p03_13: [{kind: word, box: [282, 304, 1370, 636], bg: transparent, t: DARIO AMODEI, size: 190, col: '#241a06'}]
   an_p03_14: [{kind: word, box: [110, 110, 1120, 400], bg: transparent, t: ANTHROPIC, size: 180}]
-no_tag: [h00.0]
+no_tag: [h00.0, h00.2, h00.3, h00.4]
 layout:
   an_p00_13: {blur: 3}
   an_p02_11: {blur: 3}
@@ -30,18 +31,33 @@ layout:
   an_p04_05: {blur: 3}
 hold_tag: []
 # a number card comes with its picture, so it is read for the picture's whole 2.5 s (P27)
-with_picture: [h00.1, h00b.2, h06.1, h06.2, h03.1, h03b.0, h04.1, h04.2]
+with_picture: [h00.1, h00b.1, h06.1, h06.2, h03.1, h03b.0, h04.1, h04.2]
 cut_in: {an_p04_07: cut}
 source_all: [h06c]      # the quotation's source line stands under both of its pictures
 hook_test_tail_s: 0.75
-at_once: [h05.1, h00b.1]      # the three bars are up with their picture: no bare baseline
+at_once: [h05.1]      # the three bars are up with their picture: no bare baseline
 # a second framing of one picture on a word, so that nothing stands still for long (1 Jan 2027: no still over 3.5 s in the opening)
 reframe:
-  h00.1: {"on": three months, z: 1.7, fx: 20, fy: 60}
   h03.0: {"on": customers, z: 1.45, fx: 70, fy: 70}
   h06c.1: {"on": compute, z: 1.8, fx: 30, fy: 60}
 
-min_s: {h00.1: 3.9, h00.2: 3.0, h06.1: 2.5, h06.2: 2.66, h00b.2: 2.66, h03.1: 2.66, h03b.0: 2.66, h04.1: 2.66, h04.2: 2.66}      # a number card that comes with its picture: 2.5 s after the dissolve (P27)
+min_s: {h00.4: 3.4, h00b.0: 3.85, h00.1: 2.7, h06.1: 2.5, h06.2: 2.66, h00b.1: 2.66, h03.1: 2.66, h03b.0: 2.66, h04.1: 2.66, h04.2: 2.66}      # a number card that comes with its picture: 2.5 s after the dissolve (P27)
 # lists of plain words, read at a glance (no figure: P27 does not apply)
-hold: {h02.0: 0.9, h02.1: 0.9, h02.2: 0.9, h00.2: 1.0}
-max_s: {h00b.0: 1.75, h05.1: 3.3, h00b.1: 2.66}      # three bars and no new movement: never past 3.5 s without a change
+hold: {h00b.0: 1.85, h02.0: 0.9, h02.1: 0.9, h02.2: 0.9}
+max_s: {h05.1: 3.3}      # three bars and no new movement: never past 3.5 s without a change
+
+# ---- the opening, draft 16 (1 Jan 2027): what Claude is. An example question and answer in our own lettering, on the laptop's own screen; real code; no app copied, no number ----
+chat:
+  an_p00_19:
+    box: [332, 180, 1280, 646]
+    'on': {question: type in, answer: writes, document: the document, code: even the computer}
+    q: How do I thank my neighbour for her help?
+    type_s: 2.2
+    answer: "Try a short note: \u201cThank you for your help this week. It meant a lot.\u201d"
+    doc_title: Street lunch
+    doc_lines: ['Dear neighbours,', 'come to lunch on', 'Saturday. All welcome.']
+    code_lines: ['names = ["Ana", "Ben"]', 'for name in names:', '    print("Thank you,", name)']
+cards:
+  an_p00_20:
+  - {'on': subscriptions, t: Subscriptions, x: 160, y: 850, w: 760, c: cyan, size: 88}
+  - {'on': usage fees, t: Usage fees, lead: 0.75, x: 1120, y: 850, w: 700, c: yellow, size: 88}

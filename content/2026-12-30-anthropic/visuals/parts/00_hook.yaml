@@ -1,4 +1,4 @@
-# Hook, draft 15 (1 Jan 2027): first picture is Claude on a phone; no shop anywhere in the opening (Albert, 1 Jan 2027).
+# Hook, draft 16 (1 Jan 2027): what Claude is, shown phrase by phrase (a laptop, the figure, a phone, a chat in our own lettering, people at work); no shop anywhere.
 chapter: Hook
 paragraphs:
 - 0
@@ -6,22 +6,23 @@ paragraphs:
 scenes:
 - p: 0
   id: h00
-  headline: What it sells
+  headline: "Claude: Anthropic's AI software"
   src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
   pics:
-  - id: an_p00_11
-    f: Anthropic sold
-    'on': Anthropic
-    t: CLAUDE, made by Anthropic
-    k: name
+  - id: an_p00_18
+    f: In the three months
+    'on': September
+    t: Claude
+    k: key phrase
     at: BL
-    sh: c i g p w
-    set: phone held in the living room
-    s: a hand holding a large modern smartphone upright, close to the camera and exactly facing it in the middle of the frame, the whole phone screen completely blank flat dark navy glass with no reflections, a thumb on the side of the phone, a soft blurred
-      warm living room with a lamp behind
+    rows:
+    - c352
+    sh: m i g p w
+    set: laptop typing by a window
+    s: over the shoulder view of a woman in a mustard sweater typing on a laptop at a table by a bright window, both hands on the keyboard, the laptop screen exactly facing the camera, large, completely blank flat dark navy with no reflections, a soft blurred green garden outside
     people: true
   - id: an_p00_12
-    f: 17 billion dollars
+    f: Anthropic sold
     'on': 17 billion
     t: $17 billion of Claude sales
     k: figure
@@ -33,46 +34,51 @@ scenes:
     rows:
     - c48
     small: July to September 2026
-  - id: an_p00_13
-    f: in subscriptions
+  - id: an_p00_11
+    f: of its AI software
+    'on': Claude
+    t: Claude, AI software
+    k: name
+    at: BL
+    rows:
+    - c352
+    sh: c i g p w
+    set: phone held in the living room
+    s: a hand holding a large modern smartphone upright, close to the camera and exactly facing it in the middle of the frame, the whole phone screen completely blank flat dark navy glass with no reflections,
+      a thumb on the side of the phone, a soft blurred warm living room with a lamp behind
+    people: true
+  - id: an_p00_19
+    f: You type in
+    'on': question
+    t: 'Example: a question, its answer, a document and code'
+    k: key phrase
+    at: BL
+    rows:
+    - c352
+    sh: c i g d c
+    set: laptop screen close, evening desk
+    s: very close straight-on view of an open laptop on a dark wooden desk in the evening, its very large screen filling most of the frame, exactly facing the camera, completely blank flat dark navy with no reflections, two hands resting on the keyboard at the bottom edge, warm lamp glow at the side
+    people: true
+  - id: an_p00_20
+    f: companies pay
     'on': subscriptions
     t: Subscriptions and usage fees
     k: key phrase
-    at: TR
-    sh: m i g c w
-    set: laptop on a kitchen table
-    s: an open laptop with a completely blank dark screen on a wooden kitchen table beside a white cup of coffee and a green plant, morning light through a window
+    at: LB
     rows:
     - c49
     - c50
-    g:
-      title: HOW CLAUDE CUSTOMERS PAID
-      list:
-      - n: ''
-        'on': subscriptions
-        text: Subscriptions
-        claim: c50
-      - n: ''
-        'on': usage fees
-        text: Usage fees
-        claim: c49
+    sh: w i g p w
+    set: two colleagues at a workshop bench
+    s: two people at work in a small bright design studio, one woman and one man in casual clothes sitting side by side at a long wooden table with open laptops, seen from the front and talking, shelves with plants behind, daylight
+    people: true
 - p: 0
   id: h00b
   headline: Sales, not profit
   src: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
   pics:
-  - id: an_p00_16
-    f: But running the business
-    'on': running the business
-    t: "Running the business, day to day"
-    k: key phrase
-    at: BL
-    sh: w i g p c
-    set: technician with a monitor cart in a server aisle
-    s: a technician seen from behind standing beside a rolling cart in a narrow aisle between tall server racks with blue lights, on the cart one large monitor facing the camera exactly, its screen completely blank flat dark navy, the monitor large in the frame
-    people: true
   - id: dr_p00_quarter
-    f: cost about
+    f: But running the business
     'on': cost about
     t: Costs a bit above sales
     k: sum
@@ -91,12 +97,12 @@ scenes:
       - id: c48
         label: Sales
         places: 0
-        'on': cost about
+        'on': running the business
       - id: c351
         label: Cost of running the business
         places: 1
         about: true
-        'on': 17.5 billion
+        'on': cost about
   - id: an_p00_17
     f: so it still made
     'on': a loss

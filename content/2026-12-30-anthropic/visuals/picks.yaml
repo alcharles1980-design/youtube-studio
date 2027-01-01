@@ -6,6 +6,15 @@ picks:
   an_p00_12:
     sha256: 7f580540de12f3479826794a31ff1187f467c1001cc38b4a52c2099b78fbeb7a
     version: 2
+  an_p00_18:
+    sha256: 48ad5d590e0ef9075f21eb3ab2b4ee0a38fcf322bd0e7ed0b471faba89f882ed
+    version: 1
+  an_p00_19:
+    sha256: 501d2c2643fcae0f37491356f8e74d1a2da3736f8e729b7de24f60d402ac4fc5
+    version: 2
+  an_p00_20:
+    sha256: f83f70a137171e07edd6b3fb029d7b3452eecf286e8d58ebbbc941e8df599df0
+    version: 3
   an_p02_11:
     sha256: b5a5d296c34310605224c6edc02c3e9fd47d8e0d9b86fd49a1ab0313bed936ef
     version: 2

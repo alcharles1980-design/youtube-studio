@@ -5,39 +5,42 @@ end:
 scenes:
 - paragraph: 0
   scene: h00
-  headline: What it sells
-  spoken: Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.
+  headline: 'Claude: Anthropic''s AI software'
+  spoken: In the three months to September 2026, Anthropic sold 17 billion dollars' worth of its AI software, called Claude. You type in a question or a task in plain language, and Claude writes the answer,
+    the document or even the computer code. People and companies pay for it through subscriptions and usage fees.
   t0: 0.0
-  dur: 8.91
+  dur: 19.62
   pictures:
-  - file: visuals/backgrounds/an_p00_11.jpg
-    from_words: Anthropic sold
-    words: Anthropic sold
-    seconds: 1.5
+  - file: visuals/backgrounds/an_p00_18.jpg
+    from_words: In the three months
+    words: In the three months to September 2026,
+    seconds: 2.59
     text:
-      type: name
-      words: CLAUDE, made by Anthropic
-      arrives_on: Anthropic
+      type: key phrase
+      words: Claude
+      arrives_on: September
       place: bottom left
-      at_about_s: 0.0
+      at_about_s: 1.61
     layout: photo
+    rows:
+    - c352
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: photo
       tone: warm
   - file: visuals/backgrounds/an_p00_12.jpg
-    from_words: 17 billion dollars
-    words: 17 billion dollars' worth of its AI, Claude, in the three months to September 2026,
-    seconds: 5.56
+    from_words: Anthropic sold
+    words: Anthropic sold 17 billion dollars' worth
+    seconds: 2.22
     text:
       type: figure
       words: $17 billion of Claude sales
       arrives_on: 17 billion
       place: top right
-      at_about_s: 1.5
+      at_about_s: 3.44
       small: July to September 2026
       number_style: C
     layout: photo
@@ -50,74 +53,85 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/an_p00_13.jpg
-    from_words: in subscriptions
-    words: in subscriptions and usage fees.
-    seconds: 1.85
+  - file: visuals/backgrounds/an_p00_11.jpg
+    from_words: of its AI software
+    words: of its AI software, called Claude.
+    seconds: 2.22
+    text:
+      type: name
+      words: Claude, AI software
+      arrives_on: Claude
+      place: bottom left
+      at_about_s: 6.61
+    layout: photo
+    rows:
+    - c352
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/an_p00_19.jpg
+    from_words: You type in
+    words: You type in a question or a task in plain language, and Claude writes the answer, the document or even the computer code. People and
+    seconds: 9.26
+    text:
+      type: key phrase
+      words: 'Example: a question, its answer, a document and code'
+      arrives_on: question
+      place: bottom left
+      at_about_s: 8.03
+    layout: photo
+    rows:
+    - c352
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: document
+      tone: cool
+  - file: visuals/backgrounds/an_p00_20.jpg
+    from_words: companies pay
+    words: companies pay for it through subscriptions and usage fees.
+    seconds: 3.33
     text:
       type: key phrase
       words: Subscriptions and usage fees
       arrives_on: subscriptions
-      place: top right
-      at_about_s: 7.24
-    layout: chart
+      place: lower band, full width
+      at_about_s: 17.98
+    layout: photo
     rows:
     - c49
     - c50
-    credit: ILLUSTRATION
-    graphic:
-      title: HOW CLAUDE CUSTOMERS PAID
-      list:
-      - n: ''
-        'on': subscriptions
-        text: Subscriptions
-        claim: c50
-      - n: ''
-        'on': usage fees
-        text: Usage fees
-        claim: c49
-    shot:
-      framing: medium
-      place: inside
-      angle: ground
-      kind: chart
-      tone: warm
-  source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
-- paragraph: 0
-  scene: h00b
-  headline: Sales, not profit
-  spoken: But running the business day to day cost about 17.5 billion, so it still made a loss.
-  t0: 8.91
-  dur: 6.31
-  pictures:
-  - file: visuals/backgrounds/an_p00_16.jpg
-    from_words: But running the business
-    words: But running the business day to day
-    seconds: 2.59
-    text:
-      type: key phrase
-      words: Running the business, day to day
-      arrives_on: running the business
-      place: bottom left
-      at_about_s: 9.21
-    layout: photo
     credit: ILLUSTRATION
     shot:
       framing: wide
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
+  source_line: 'Facts: Anthropic final prospectus (424B4), 18 Nov 2026.'
+- paragraph: 0
+  scene: h00b
+  headline: Sales, not profit
+  spoken: But running the business day to day cost about 17.5 billion, so it still made a loss.
+  t0: 19.62
+  dur: 6.29
+  pictures:
   - file: visuals/backgrounds/dr_p00_quarter.jpg
-    from_words: cost about
-    words: cost about 17.5 billion,
-    seconds: 1.5
+    from_words: But running the business
+    words: But running the business day to day cost about 17.5 billion,
+    seconds: 4.07
     text:
       type: sum
       words: Costs a bit above sales
       arrives_on: cost about
       place: lower band, full width
-      at_about_s: 11.5
+      at_about_s: 22.15
       small: 'Costs as booked. Facts: 424B4'
     layout: photo
     rows:
@@ -131,12 +145,12 @@ scenes:
       - id: c48
         label: Sales
         places: 0
-        'on': cost about
+        'on': running the business
       - id: c351
         label: Cost of running the business
         places: 1
         about: true
-        'on': 17.5 billion
+        'on': cost about
     shot:
       framing: medium
       place: inside
@@ -152,7 +166,7 @@ scenes:
       words: 'Loss on running the business: $567 million'
       arrives_on: a loss
       place: bottom left
-      at_about_s: 14.64
+      at_about_s: 25.33
       small: July to September 2026
       number_style: T
     layout: photo
@@ -170,7 +184,7 @@ scenes:
   scene: h01
   headline: Who ends up with the money?
   spoken: So when money goes into Anthropic, who ends up with it?
-  t0: 15.22
+  t0: 25.91
   dur: 4.07
   pictures:
   - file: visuals/backgrounds/an_p02_19.jpg
@@ -182,7 +196,7 @@ scenes:
       words: Money goes into Anthropic
       arrives_on: into Anthropic
       place: bottom left
-      at_about_s: 16.68
+      at_about_s: 27.37
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -195,7 +209,7 @@ scenes:
   scene: h02
   headline: By the end, you'll know
   spoken: By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.
-  t0: 19.29
+  t0: 29.98
   dur: 8.16
   pictures:
   - file: visuals/backgrounds/an_p02_11.jpg
@@ -207,7 +221,7 @@ scenes:
       words: A customer's dollar
       arrives_on: customer's dollar
       place: lower band, full width
-      at_about_s: 21.47
+      at_about_s: 32.16
     layout: chart
     credit: ILLUSTRATION
     graphic:
@@ -230,7 +244,7 @@ scenes:
       words: An investor's dollar
       arrives_on: investor's
       place: lower band, full width
-      at_about_s: 23.58
+      at_about_s: 34.27
     layout: chart
     credit: ILLUSTRATION
     graphic:
@@ -256,7 +270,7 @@ scenes:
       words: Who could be left with the bill
       arrives_on: with the bill
       place: lower band, full width
-      at_about_s: 26.35
+      at_about_s: 37.04
     layout: chart
     credit: ILLUSTRATION
     graphic:
@@ -280,7 +294,7 @@ scenes:
   scene: h03
   headline: Anthropic's listing
   spoken: Investors put in even more than customers did. In November 2026, Anthropic sold about 1.1 billion shares. With a
-  t0: 27.45
+  t0: 38.14
   dur: 7.03
   pictures:
   - file: visuals/backgrounds/an_p02_14.jpg
@@ -292,7 +306,7 @@ scenes:
       words: Investors put in even more
       arrives_on: more than customers
       place: top left, under the headline
-      at_about_s: 28.81
+      at_about_s: 39.5
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -310,7 +324,7 @@ scenes:
       words: About 1.1 billion shares x $83
       arrives_on: 1.1 billion
       place: bottom left
-      at_about_s: 32.7
+      at_about_s: 43.39
       small: November 2026, listing price $83
       number_style: C
     layout: photo
@@ -329,7 +343,7 @@ scenes:
   scene: h03b
   headline: What the sale raised
   spoken: private sale and the founders' shares, that raised almost 120 billion.
-  t0: 34.48
+  t0: 45.17
   dur: 4.07
   pictures:
   - file: visuals/backgrounds/an_p02_21.jpg
@@ -341,7 +355,7 @@ scenes:
       words: Private sale $26bn; founders' shares about $2bn
       arrives_on: private sale
       place: lower band, full width
-      at_about_s: 34.48
+      at_about_s: 45.17
       number_style: T
     layout: photo
     rows:
@@ -363,7 +377,7 @@ scenes:
       words: Founders' shares included
       arrives_on: 120 billion
       place: lower band, full width
-      at_about_s: 37.87
+      at_about_s: 48.56
     layout: photo
     rows:
     - c109
@@ -393,7 +407,7 @@ scenes:
   scene: h04
   headline: Its chief sold shares
   spoken: Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.
-  t0: 38.55
+  t0: 49.24
   dur: 5.94
   pictures:
   - file: visuals/backgrounds/an_p03_14.jpg
@@ -405,7 +419,7 @@ scenes:
       words: Dario Amodei, chief executive
       arrives_on: Dario Amodei
       place: left third
-      at_about_s: 39.75
+      at_about_s: 50.44
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -423,7 +437,7 @@ scenes:
       words: Sold 3,378,378 of his own shares
       arrives_on: 3.4 million
       place: lower band, full width
-      at_about_s: 41.26
+      at_about_s: 51.95
       number_style: C
     layout: photo
     rows:
@@ -444,7 +458,7 @@ scenes:
       words: About $280m, before fee and tax
       arrives_on: 280 million
       place: top right
-      at_about_s: 43.25
+      at_about_s: 53.94
       number_style: T
     layout: photo
     rows:
@@ -461,7 +475,7 @@ scenes:
   scene: h05
   headline: Promised, years ahead
   spoken: But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.
-  t0: 44.49
+  t0: 55.18
   dur: 7.44
   pictures:
   - file: visuals/backgrounds/an_p04_11.jpg
@@ -473,7 +487,7 @@ scenes:
       words: Anthropic's promise to spend far more
       arrives_on: promised
       place: bottom left
-      at_about_s: 45.76
+      at_about_s: 56.45
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -491,7 +505,7 @@ scenes:
       words: Committed spend, over many years
       arrives_on: 900 billion
       place: lower band, full width
-      at_about_s: 49.46
+      at_about_s: 60.15
       number_style: B
     layout: chart
     rows:
@@ -535,7 +549,7 @@ scenes:
       words: Nearly all for computers
       arrives_on: computers
       place: right third
-      at_about_s: 51.34
+      at_about_s: 62.03
     layout: photo
     rows:
     - c81
@@ -551,7 +565,7 @@ scenes:
   scene: h06
   headline: Why he wouldn't buy that much
   spoken: Back in February 2026, Amodei told the Dwarkesh Podcast why he wouldn't order a trillion dollars of computers a year.
-  t0: 51.93
+  t0: 62.62
   dur: 7.42
   pictures:
   - file: visuals/backgrounds/an_p04_01.jpg
@@ -563,7 +577,7 @@ scenes:
       words: Dwarkesh Podcast, February 2026
       arrives_on: February
       place: bottom left
-      at_about_s: 52.42
+      at_about_s: 63.11
       number_style: O
     layout: photo
     rows:
@@ -584,7 +598,7 @@ scenes:
       words: 'Compute: the computers that run AI'
       arrives_on: why
       place: bottom left
-      at_about_s: 55.26
+      at_about_s: 65.95
     layout: photo
     rows:
     - c28
@@ -604,7 +618,7 @@ scenes:
       words: 'Supposed: a trillion dollars of computers a year'
       arrives_on: a trillion
       place: top right
-      at_about_s: 56.76
+      at_about_s: 67.45
     layout: photo
     rows:
     - c28
@@ -620,7 +634,7 @@ scenes:
   scene: h06b
   headline: A supposed case
   spoken: If sales came to only 800 billion, "
-  t0: 59.35
+  t0: 70.04
   dur: 2.96
   pictures:
   - file: visuals/backgrounds/an_p04_05.jpg
@@ -632,7 +646,7 @@ scenes:
       words: 'Supposed: sales of only $800 billion'
       arrives_on: 800 billion
       place: lower band, full width
-      at_about_s: 61.32
+      at_about_s: 72.01
       number_style: B
     layout: chart
     rows:
@@ -664,7 +678,7 @@ scenes:
   scene: h06c
   headline: Dario Amodei's warning
   spoken: there's no force on earth, there's no hedge on earth that could stop me from going bankrupt if I buy that much compute."
-  t0: 62.31
+  t0: 73.0
   dur: 8.52
   pictures:
   - file: visuals/backgrounds/an_p04_06.jpg
@@ -676,7 +690,7 @@ scenes:
       words: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
       arrives_on: no force on earth
       place: right third
-      at_about_s: 62.81
+      at_about_s: 73.5
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
@@ -701,7 +715,7 @@ scenes:
       words: '"There''s no force on earth, there''s no hedge on earth that could stop me from going bankrupt if I buy that much compute"'
       arrives_on: if I buy
       place: right third
-      at_about_s: 68.61
+      at_about_s: 79.3
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
@@ -723,7 +737,7 @@ scenes:
   headline: Picture a shop
   spoken: Picture Anthropic as a shop. Customers come in at the front door, paying by use or by subscription, and investors come in at the side. At the back door are the people it has to pay. Inside, there's
     a till for the cash and a long receipt for everything it has promised.
-  t0: 70.83
+  t0: 81.52
   dur: 19.24
   pictures:
   - file: visuals/backgrounds/an_p06_01.jpg
@@ -735,7 +749,7 @@ scenes:
       words: Picture Anthropic as a shop
       arrives_on: as a shop
       place: top right
-      at_about_s: 72.06
+      at_about_s: 82.75
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -753,7 +767,7 @@ scenes:
       words: 'Front door: customers'
       arrives_on: front door
       place: bottom left
-      at_about_s: 74.53
+      at_about_s: 85.22
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -771,7 +785,7 @@ scenes:
       words: 'Jan to Sep 2026: by use $26.3bn, by subscription $6.9bn'
       arrives_on: subscription
       place: lower band, full width
-      at_about_s: 76.66
+      at_about_s: 87.35
       number_style: C
     layout: photo
     rows:
@@ -793,7 +807,7 @@ scenes:
       words: 'Side door: investors'
       arrives_on: at the side
       place: bottom left
-      at_about_s: 79.22
+      at_about_s: 89.91
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -811,7 +825,7 @@ scenes:
       words: The people it has to pay
       arrives_on: has to pay
       place: top right
-      at_about_s: 83.25
+      at_about_s: 93.94
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -829,7 +843,7 @@ scenes:
       words: 'The till: cash'
       arrives_on: till for the cash
       place: bottom left
-      at_about_s: 85.41
+      at_about_s: 96.1
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -847,7 +861,7 @@ scenes:
       words: 'The receipt: everything promised'
       arrives_on: everything it has promised
       place: top right
-      at_about_s: 88.3
+      at_about_s: 98.99
     layout: photo
     rows:
     - c81
@@ -863,10 +877,10 @@ scenes:
   scene: c1b
   headline: '2025: a big loss'
   spoken: This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold. That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over
-    seven million pirated copies of books. In its prospectus, the company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. "We could be profitable in 2026 if the
-    revenue grows fast enough."
-  t0: 90.07
-  dur: 26.66
+    seven million pirated copies of books. The company says it disputes any wrongdoing. For the next year, Amodei gave a condition, not a promise. "We could be profitable in 2026 if the revenue grows fast
+    enough."
+  t0: 100.76
+  dur: 25.55
   pictures:
   - file: visuals/backgrounds/an_p07_01.jpg
     from_words: This shop lost
@@ -877,7 +891,7 @@ scenes:
       words: '2025: lost $8.1bn running the business'
       arrives_on: 8.1 billion
       place: top right
-      at_about_s: 91.05
+      at_about_s: 101.74
       number_style: B
     layout: photo
     rows:
@@ -908,7 +922,7 @@ scenes:
       words: $1.5bn to settle with authors
       arrives_on: 1.5 billion
       place: top right
-      at_about_s: 96.88
+      at_about_s: 107.57
       number_style: C
     layout: photo
     rows:
@@ -929,7 +943,7 @@ scenes:
       words: 'Judge: over 7 million pirated copies; training itself ruled fair use'
       arrives_on: pirated copies
       place: bottom left
-      at_about_s: 103.02
+      at_about_s: 113.71
       number_style: O
     layout: photo
     rows:
@@ -943,15 +957,15 @@ scenes:
       kind: photo
       tone: warm
   - file: visuals/backgrounds/an_p07_05.jpg
-    from_words: In its prospectus, the company
-    words: In its prospectus, the company says it disputes any wrongdoing.
-    seconds: 3.7
+    from_words: The company says it
+    words: The company says it disputes any wrongdoing.
+    seconds: 2.59
     text:
       type: label
-      words: In its prospectus, the company says it disputes any wrongdoing
+      words: The company says it disputes any wrongdoing
       arrives_on: disputes
       place: top right
-      at_about_s: 106.82
+      at_about_s: 116.41
     layout: photo
     rows:
     - c155
@@ -971,7 +985,7 @@ scenes:
       words: A condition, not a promise
       arrives_on: condition, not a promise
       place: bottom left
-      at_about_s: 110.59
+      at_about_s: 120.17
     layout: photo
     rows:
     - c31
@@ -991,7 +1005,7 @@ scenes:
       words: '"We could be profitable in 2026 if the revenue grows fast enough."'
       arrives_on: could be profitable
       place: right third
-      at_about_s: 112.5
+      at_about_s: 122.08
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
@@ -1013,7 +1027,7 @@ scenes:
   headline: Profit, then loss again
   spoken: Revenue just means sales, and they did grow fast. Day-to-day running even made a profit in the second quarter of 2026. The next quarter, it slipped back into a loss, for two main reasons. About
     half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.
-  t0: 116.73
+  t0: 126.31
   dur: 23.31
   pictures:
   - file: visuals/backgrounds/an_p08_01.jpg
@@ -1025,7 +1039,7 @@ scenes:
       words: Sales by quarter, 2026
       arrives_on: did grow fast
       place: lower band, full width
-      at_about_s: 119.14
+      at_about_s: 128.72
       number_style: B
     layout: chart
     rows:
@@ -1069,7 +1083,7 @@ scenes:
       words: 'April to June: a $974m profit from running the business'
       arrives_on: made a profit
       place: top right
-      at_about_s: 121.65
+      at_about_s: 131.23
       number_style: C
     layout: photo
     rows:
@@ -1090,7 +1104,7 @@ scenes:
       words: 'July to September: a $567m loss from running the business'
       arrives_on: back into a loss
       place: top right
-      at_about_s: 126.57
+      at_about_s: 136.15
       number_style: T
     layout: photo
     rows:
@@ -1111,7 +1125,7 @@ scenes:
       words: 'About half that quarter''s computer bill: short deals, higher prices (our sum)'
       arrives_on: short deals
       place: top right
-      at_about_s: 132.14
+      at_about_s: 141.72
     layout: photo
     rows:
     - c63
@@ -1132,7 +1146,7 @@ scenes:
       words: $2.0bn booked that quarter, not cash
       arrives_on: 2 billion
       place: top right
-      at_about_s: 135.2
+      at_about_s: 144.78
       number_style: C
     layout: photo
     rows:
@@ -1153,7 +1167,7 @@ scenes:
       words: To match its staff's gifts to charity
       arrives_on: staff's gifts
       place: top right
-      at_about_s: 138.39
+      at_about_s: 147.97
     layout: photo
     rows:
     - c62
@@ -1170,7 +1184,7 @@ scenes:
   headline: Where each dollar went
   spoken: Here's how that 17 billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took 58 cents of that, more than everything
     else put together. Selling took about 14 cents, and that includes fees to partners. Staff took about 10, and everything else about 21. Not all of that was cash, though.
-  t0: 140.04
+  t0: 149.62
   dur: 24.43
   pictures:
   - file: visuals/backgrounds/an_p09_01.jpg
@@ -1182,7 +1196,7 @@ scenes:
       words: Split up the $17bn
       arrives_on: 17 billion
       place: top right
-      at_about_s: 141.01
+      at_about_s: 150.59
       number_style: O
     layout: photo
     rows:
@@ -1203,7 +1217,7 @@ scenes:
       words: 'Costs: about $1 and 3 cents for each $1 of sales (our sum)'
       arrives_on: a dollar and three cents
       place: top right
-      at_about_s: 148.01
+      at_about_s: 157.59
       number_style: C
     layout: photo
     rows:
@@ -1224,7 +1238,7 @@ scenes:
       words: Of each $1 of sales, Jul to Sep 2026
       arrives_on: 58 cents
       place: lower band, full width
-      at_about_s: 150.99
+      at_about_s: 160.57
       number_style: B
     layout: chart
     rows:
@@ -1275,7 +1289,7 @@ scenes:
       words: 'Selling: about 14c, partner fees included'
       arrives_on: fees to partners
       place: bottom left
-      at_about_s: 157.5
+      at_about_s: 167.08
       number_style: O
     layout: photo
     rows:
@@ -1296,7 +1310,7 @@ scenes:
       words: Staff about 10c; everything else about 21c
       arrives_on: about 10
       place: top right
-      at_about_s: 159.31
+      at_about_s: 168.89
       number_style: T
     layout: photo
     rows:
@@ -1318,7 +1332,7 @@ scenes:
       words: Not all of that was cash
       arrives_on: was cash
       place: top right
-      at_about_s: 163.22
+      at_about_s: 172.8
     layout: photo
     rows:
     - c62
@@ -1334,9 +1348,9 @@ scenes:
   scene: c1e
   headline: What the computers did
   spoken: You might think those computers are busy answering customers. But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who
-    pay. Most of the rest went on building models, on research and on the company's own use.
-  t0: 164.47
-  dur: 19.62
+    pay. Most of the rest went on building models, the engines behind Claude, on research and on the company's own use.
+  t0: 174.05
+  dur: 21.11
   pictures:
   - file: visuals/backgrounds/an_p10_01.jpg
     from_words: You might think those
@@ -1347,7 +1361,7 @@ scenes:
       words: Busy answering customers?
       arrives_on: answering customers
       place: top right
-      at_about_s: 166.75
+      at_about_s: 176.33
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -1365,7 +1379,7 @@ scenes:
       words: January to September 2026 (our sum)
       arrives_on: nine months of 2026
       place: bottom left
-      at_about_s: 169.38
+      at_about_s: 178.96
       number_style: L
     layout: photo
     rows:
@@ -1386,7 +1400,7 @@ scenes:
       words: At most about a quarter of the computer bill served paying customers
       arrives_on: about a quarter
       place: lower band, full width
-      at_about_s: 172.87
+      at_about_s: 182.45
       number_style: B
     layout: sum
     rows:
@@ -1420,14 +1434,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/an_p10_04.jpg
     from_words: Most of the rest
-    words: Most of the rest went on building models, on research
-    seconds: 3.7
+    words: Most of the rest went on building models, the engines behind Claude, on research
+    seconds: 5.19
     text:
       type: figure
       words: 'At least about 65 in 100: models, research, own use (our sum)'
       arrives_on: building models
       place: top right
-      at_about_s: 179.95
+      at_about_s: 189.41
       small: Assumes no computers in general costs
       number_style: C
     layout: photo
@@ -1449,7 +1463,7 @@ scenes:
       words: 'Free users: about 1% of computer costs (2025 only)'
       arrives_on: own use
       place: top right
-      at_about_s: 183.51
+      at_about_s: 194.58
       number_style: T
     layout: photo
     rows:
@@ -1467,7 +1481,7 @@ scenes:
   headline: Two clouds, not named
   spoken: As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online. The letter
     doesn't name them.
-  t0: 184.09
+  t0: 195.16
   dur: 14.08
   pictures:
   - file: visuals/backgrounds/an_p11_01.jpg
@@ -1479,7 +1493,7 @@ scenes:
       words: Its letter to the SEC, the US markets regulator
       arrives_on: told the SEC
       place: bottom left
-      at_about_s: 186.65
+      at_about_s: 197.72
     layout: photo
     rows:
     - c216
@@ -1499,7 +1513,7 @@ scenes:
       words: 'Up to June 2026: mostly from two cloud companies'
       arrives_on: up to June 2026
       place: top right
-      at_about_s: 191.23
+      at_about_s: 202.3
       number_style: O
     layout: photo
     rows:
@@ -1520,7 +1534,7 @@ scenes:
       words: Cloud companies; the letter doesn't name them
       arrives_on: rent out computers
       place: top right
-      at_about_s: 194.85
+      at_about_s: 205.92
     layout: photo
     rows:
     - c290
@@ -1536,7 +1550,7 @@ scenes:
   scene: c1g
   headline: Now, and back in 2023
   spoken: So that's where a customer's dollar goes in 2026. But in the whole of 2023, Anthropic sold only 41 million dollars of AI. Who was paying for the computers back then?
-  t0: 198.17
+  t0: 209.24
   dur: 11.48
   pictures:
   - file: visuals/backgrounds/an_p12_01.jpg
@@ -1548,7 +1562,7 @@ scenes:
       words: Where a customer's dollar goes in 2026
       arrives_on: customer's dollar
       place: bottom left
-      at_about_s: 199.4
+      at_about_s: 210.47
       number_style: T
     layout: photo
     rows:
@@ -1569,7 +1583,7 @@ scenes:
       words: '2023: $41m of sales'
       arrives_on: 41 million
       place: top right
-      at_about_s: 204.88
+      at_about_s: 215.95
       number_style: B
     layout: chart
     rows:
@@ -1605,7 +1619,7 @@ scenes:
       words: So who was paying back then?
       arrives_on: back then
       place: bottom left
-      at_about_s: 209.02
+      at_about_s: 220.09
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -1620,7 +1634,7 @@ scenes:
   headline: Under oath, 2023
   spoken: One answer came out in the US Senate. Amodei was under oath, on 25 July 2023, when a senator asked him about Google. "They don't control any board seats," he said, "but yes, Google is an investor
     in Anthropic."
-  t0: 209.65
+  t0: 220.72
   dur: 14.44
   pictures:
   - file: visuals/archive/doc_p13_cover.jpg
@@ -1632,7 +1646,7 @@ scenes:
       words: Out in the US Senate
       arrives_on: US Senate
       place: right third
-      at_about_s: 211.87
+      at_about_s: 222.94
     layout: photo
     credit: 'Photo: page only, US Senate, S. Hrg. 118-108'
     archive_wanted: cover of the Senate hearing record
@@ -1651,7 +1665,7 @@ scenes:
       words: '25 July 2023: Amodei, under oath'
       arrives_on: under oath
       place: bottom left
-      at_about_s: 213.43
+      at_about_s: 224.5
       number_style: L
     layout: photo
     rows:
@@ -1672,7 +1686,7 @@ scenes:
       words: '"They don''t control any board seats"'
       arrives_on: board seats
       place: right third
-      at_about_s: 219.76
+      at_about_s: 230.83
       who: Dario Amodei
       when: 25 July 2023
       where: US Senate, under oath
@@ -1697,7 +1711,7 @@ scenes:
       words: '"but yes, Google is an investor in Anthropic."'
       arrives_on: Google is an investor
       place: right third
-      at_about_s: 221.69
+      at_about_s: 232.76
       who: Dario Amodei
       when: 25 July 2023
       where: US Senate, under oath
@@ -1719,7 +1733,7 @@ scenes:
   spoken: Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then
     he told the senators something else. "This investment came with a commitment to spend on the cloud." Google rents out cloud computers. So its money came in at the side door with a string tied to it,
     leading to the back.
-  t0: 224.09
+  t0: 235.16
   dur: 27.79
   pictures:
   - file: visuals/backgrounds/an_p14_01.jpg
@@ -1731,7 +1745,7 @@ scenes:
       words: 'Senator Josh Hawley: the press''s figure'
       arrives_on: Josh Hawley
       place: bottom left
-      at_about_s: 224.64
+      at_about_s: 235.71
     layout: photo
     rows:
     - c15
@@ -1751,7 +1765,7 @@ scenes:
       words: 'In 2023, reported: $300m, for at least 10 percent'
       arrives_on: 300 million
       place: top right
-      at_about_s: 228.1
+      at_about_s: 239.17
       number_style: C
     layout: photo
     rows:
@@ -1772,7 +1786,7 @@ scenes:
       words: 'Amodei agreed: that sounded broadly right'
       arrives_on: broadly right
       place: bottom left
-      at_about_s: 231.09
+      at_about_s: 242.16
     layout: photo
     rows:
     - c15
@@ -1792,7 +1806,7 @@ scenes:
       words: Far more than its sales in all of 2023
       arrives_on: in that whole year
       place: lower band, full width
-      at_about_s: 234.79
+      at_about_s: 245.86
       number_style: B
     layout: chart
     rows:
@@ -1829,7 +1843,7 @@ scenes:
       words: '"This investment came with a commitment to spend on the cloud."'
       arrives_on: commitment to spend
       place: right third
-      at_about_s: 240.8
+      at_about_s: 251.87
       who: Dario Amodei
       when: 25 July 2023
       where: US Senate, under oath
@@ -1853,7 +1867,7 @@ scenes:
       words: Google rents out cloud computers
       arrives_on: rents out cloud
       place: bottom left
-      at_about_s: 243.37
+      at_about_s: 254.44
     layout: photo
     rows:
     - c88
@@ -1873,7 +1887,7 @@ scenes:
       words: In at the side door
       arrives_on: side door
       place: top right
-      at_about_s: 247.33
+      at_about_s: 258.4
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -1891,7 +1905,7 @@ scenes:
       words: Out by the back door
       arrives_on: to the back
       place: bottom left
-      at_about_s: 251.01
+      at_about_s: 262.08
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -1904,22 +1918,22 @@ scenes:
 - paragraph: 15
   scene: c2c
   headline: Why he needed money
-  spoken: Why did he need money like that? He had left the AI company OpenAI, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela. They
-    were betting, he explained in March 2022, on making AI much bigger, and safe. "It would be great to have an organization like top to bottom was just focused on this bet." But bigger AI needs more computers,
-    which cost money.
-  t0: 251.88
-  dur: 28.14
+  spoken: Why did he need money like that? He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his
+    sister Daniela. They were betting, he explained in March 2022, on making AI much bigger, and safe. "It would be great to have an organization like top to bottom was just focused on this bet." But bigger
+    AI needs more computers, which cost money.
+  t0: 262.95
+  dur: 29.62
   pictures:
   - file: visuals/backgrounds/an_p15_01.jpg
     from_words: Why did he need
-    words: Why did he need money like that? He had left the AI company OpenAI,
-    seconds: 5.19
+    words: Why did he need money like that? He had left the AI company OpenAI, the maker of ChatGPT,
+    seconds: 6.67
     text:
       type: key phrase
       words: Why did he need money like that?
       arrives_on: money like that
       place: left third
-      at_about_s: 253.16
+      at_about_s: 264.19
     layout: photo
     rows:
     - c14
@@ -1939,7 +1953,7 @@ scenes:
       words: He had helped lead the research there
       arrives_on: lead the research
       place: top right
-      at_about_s: 258.14
+      at_about_s: 270.69
     layout: photo
     rows:
     - c02
@@ -1959,7 +1973,7 @@ scenes:
       words: 'January 2021: Anthropic starts'
       arrives_on: found Anthropic
       place: bottom left
-      at_about_s: 261.1
+      at_about_s: 273.65
       number_style: L
     layout: photo
     rows:
@@ -1980,7 +1994,7 @@ scenes:
       words: 'March 2022: the bet, bigger and safe'
       arrives_on: March 2022
       place: top right
-      at_about_s: 266.89
+      at_about_s: 279.44
       number_style: O
     layout: photo
     rows:
@@ -2001,7 +2015,7 @@ scenes:
       words: '"It would be great to have an organization like top to bottom"'
       arrives_on: like top to bottom
       place: right third
-      at_about_s: 273.14
+      at_about_s: 285.69
       who: Dario Amodei
       when: 4 March 2022
       where: Future of Life Institute Podcast
@@ -2025,7 +2039,7 @@ scenes:
       words: '"was just focused on this bet."'
       arrives_on: this bet
       place: right third
-      at_about_s: 276.06
+      at_about_s: 288.61
       who: Dario Amodei
       when: 4 March 2022
       where: Future of Life Institute Podcast
@@ -2049,7 +2063,7 @@ scenes:
       words: Bigger AI needs more computers
       arrives_on: more computers
       place: right third
-      at_about_s: 278.0
+      at_about_s: 290.55
       small: 'Shown: NASA''s Discover supercomputer, 2010'
     layout: photo
     credit: 'Photo: NASA, May 2010'
@@ -2064,21 +2078,21 @@ scenes:
 - paragraph: 16
   scene: c2d
   headline: The FTX money
-  spoken: One big funding round, 580 million dollars in April 2022, came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud and sentenced to 25 years in prison. FTX went bankrupt,
-    and its Anthropic shares were sold for more than double what it had paid, The Block reported.
-  t0: 280.02
-  dur: 19.25
+  spoken: One big funding round, 580 million dollars of new money in April 2022, came from investors led by Sam Bankman-Fried of the crypto exchange FTX. He was later convicted of fraud and sentenced to
+    25 years in prison. FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, the news site The Block reported.
+  t0: 292.57
+  dur: 22.59
   pictures:
   - file: visuals/backgrounds/an_p16_01.jpg
     from_words: One big funding round,
-    words: One big funding round, 580 million dollars in April 2022,
-    seconds: 3.7
+    words: One big funding round, 580 million dollars of new money in April 2022,
+    seconds: 4.81
     text:
       type: figure
       words: 'April 2022: $580m'
       arrives_on: 580 million
       place: top right
-      at_about_s: 281.5
+      at_about_s: 294.13
       number_style: T
     layout: photo
     rows:
@@ -2097,14 +2111,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/an_p16_02.jpg
     from_words: came from investors led
-    words: came from investors led by Sam Bankman-Fried of FTX. He was later convicted of fraud
-    seconds: 5.56
+    words: came from investors led by Sam Bankman-Fried of the crypto exchange FTX. He was later convicted of fraud
+    seconds: 6.67
     text:
       type: name
       words: Led by Sam Bankman-Fried of FTX
       arrives_on: Sam Bankman-Fried
       place: bottom left
-      at_about_s: 285.53
+      at_about_s: 299.13
     layout: photo
     rows:
     - c11
@@ -2124,7 +2138,7 @@ scenes:
       words: 'Fraud: sentenced to 25 years, 28 March 2024'
       arrives_on: 25 years
       place: bottom left
-      at_about_s: 290.54
+      at_about_s: 305.31
       number_style: C
     layout: photo
     rows:
@@ -2146,7 +2160,7 @@ scenes:
       words: Sold for about $1.3bn, The Block reported; FTX had paid $500m
       arrives_on: were sold
       place: top right
-      at_about_s: 294.62
+      at_about_s: 309.39
       number_style: T
     layout: photo
     rows:
@@ -2160,14 +2174,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/an_p16_07.jpg
     from_words: for more than double
-    words: for more than double what it had paid, The Block reported.
-    seconds: 4.07
+    words: for more than double what it had paid, the news site The Block reported.
+    seconds: 5.19
     text:
       type: sum
       words: More than double what FTX paid
       arrives_on: more than double
       place: lower band, full width
-      at_about_s: 295.49
+      at_about_s: 310.27
       number_style: B
     layout: chart
     rows:
@@ -2200,7 +2214,7 @@ scenes:
   headline: Find a way
   spoken: Two weeks after the Senate hearing, in August 2023, an interview with him came out on the Dwarkesh Podcast. If staying in front cost too much, Amodei said, one choice was to stop trying. He leaned
     towards the other, "you just find a way. You just accept the trade offs." But who could write cheques big enough?
-  t0: 299.27
+  t0: 315.16
   dur: 21.09
   pictures:
   - file: visuals/backgrounds/an_p17_01.jpg
@@ -2212,7 +2226,7 @@ scenes:
       words: 'August 2023: two weeks after the Senate'
       arrives_on: two weeks after
       place: bottom left
-      at_about_s: 299.27
+      at_about_s: 315.16
       number_style: L
     layout: photo
     rows:
@@ -2233,7 +2247,7 @@ scenes:
       words: An interview with him comes out
       arrives_on: came out
       place: top right
-      at_about_s: 304.11
+      at_about_s: 320.0
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -2251,7 +2265,7 @@ scenes:
       words: If staying in front cost too much?
       arrives_on: cost too much
       place: top right
-      at_about_s: 307.78
+      at_about_s: 323.67
     layout: photo
     rows:
     - c16
@@ -2271,7 +2285,7 @@ scenes:
       words: 'One choice: stop trying'
       arrives_on: stop trying
       place: bottom left
-      at_about_s: 310.92
+      at_about_s: 326.81
     layout: photo
     rows:
     - c16
@@ -2291,7 +2305,7 @@ scenes:
       words: '"you just find a way. You just accept the trade offs."'
       arrives_on: find a way
       place: right third
-      at_about_s: 314.43
+      at_about_s: 330.32
       who: Dario Amodei
       when: Published 8 August 2023
       where: Dwarkesh Podcast
@@ -2315,7 +2329,7 @@ scenes:
       words: Who could write cheques big enough?
       arrives_on: cheques big enough
       place: bottom left
-      at_about_s: 319.13
+      at_about_s: 335.02
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -2331,7 +2345,7 @@ scenes:
   spoken: Amazon could, and it started investing that same year. Other money was harder to accept. Amodei wrote to his staff in July 2025 about taking it from the Middle East. WIRED magazine got hold of
     the note, which we haven't seen in full. By its account, he granted that this would probably enrich "dictators", his own word. "This is a real downside and I'm not thrilled about it," he wrote. "Unfortunately,
     I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on."
-  t0: 320.36
+  t0: 336.25
   dur: 34.06
   pictures:
   - file: visuals/backgrounds/an_p18_09.jpg
@@ -2343,7 +2357,7 @@ scenes:
       words: 'Amazon: investing since the third quarter of 2023'
       arrives_on: started investing
       place: top right
-      at_about_s: 321.64
+      at_about_s: 337.53
       number_style: O
     layout: photo
     rows:
@@ -2364,7 +2378,7 @@ scenes:
       words: Other money was harder to accept
       arrives_on: harder to accept
       place: bottom left
-      at_about_s: 324.8
+      at_about_s: 340.69
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -2382,7 +2396,7 @@ scenes:
       words: 'July 2025: Amodei writes to staff'
       arrives_on: wrote to his staff
       place: left third
-      at_about_s: 326.43
+      at_about_s: 342.32
       number_style: L
     layout: photo
     rows:
@@ -2403,7 +2417,7 @@ scenes:
       words: Obtained by WIRED. We have not seen all
       arrives_on: seen in full
       place: top right
-      at_about_s: 335.38
+      at_about_s: 351.27
     layout: photo
     rows:
     - c267
@@ -2423,7 +2437,7 @@ scenes:
       words: 'By WIRED''s account: "dictators", his word'
       arrives_on: dictators
       place: bottom left
-      at_about_s: 340.04
+      at_about_s: 355.93
     layout: photo
     rows:
     - c267
@@ -2443,7 +2457,7 @@ scenes:
       words: '"This is a real downside and I''m not thrilled about it"'
       arrives_on: real downside
       place: right third
-      at_about_s: 342.26
+      at_about_s: 358.15
       who: Dario Amodei
       when: July 2025
       where: Note to staff, as published by WIRED
@@ -2467,7 +2481,7 @@ scenes:
       words: '"Unfortunately, I think ‘No bad person should ever benefit from our success’"'
       arrives_on: No bad person
       place: left third
-      at_about_s: 347.64
+      at_about_s: 363.53
       who: Dario Amodei
       when: July 2025
       where: Note to staff, as published by WIRED
@@ -2491,7 +2505,7 @@ scenes:
       words: '"is a pretty difficult principle to run a business on"'
       arrives_on: difficult principle
       place: right third
-      at_about_s: 351.57
+      at_about_s: 367.46
       who: Dario Amodei
       when: July 2025
       where: Note to staff, as published by WIRED
@@ -2512,7 +2526,7 @@ scenes:
   headline: Two new names at the side door
   spoken: About six weeks later, Anthropic listed Qatar's state investment fund among its investors. MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February
     2026. Amodei had named the downside, and the company had taken the money.
-  t0: 354.42
+  t0: 370.31
   dur: 16.65
   pictures:
   - file: visuals/backgrounds/an_p19_01.jpg
@@ -2524,7 +2538,7 @@ scenes:
       words: 'September 2025: Qatar''s fund, amount not given'
       arrives_on: Qatar's state investment fund
       place: bottom left
-      at_about_s: 356.58
+      at_about_s: 372.47
       number_style: O
     layout: photo
     rows:
@@ -2545,7 +2559,7 @@ scenes:
       words: 'MGX: owned by the Emirati state, WIRED says'
       arrives_on: MGX
       place: top right
-      at_about_s: 359.23
+      at_about_s: 375.12
     layout: photo
     rows:
     - c251
@@ -2566,7 +2580,7 @@ scenes:
       words: Among the leaders, February 2026
       arrives_on: February 2026
       place: top right
-      at_about_s: 365.76
+      at_about_s: 381.65
       number_style: T
     layout: photo
     rows:
@@ -2587,7 +2601,7 @@ scenes:
       words: Downside named. Money taken.
       arrives_on: taken the money
       place: top right
-      at_about_s: 370.05
+      at_about_s: 385.94
     layout: photo
     rows:
     - c23
@@ -2607,7 +2621,7 @@ scenes:
   spoken: Let's follow Amazon round the shop. At the side door, it had put in 18 billion dollars by September 2026. It also sells Claude in its own cloud store, where it bills the customer, keeps a fee
     and passes on the rest. So do Google and Microsoft. And at the back door, Anthropic has promised to spend at least 110 billion dollars with it over ten years. That's about six times what Amazon put
     in, although Amazon has to supply the computing.
-  t0: 371.07
+  t0: 386.96
   dur: 30.37
   pictures:
   - file: visuals/backgrounds/an_p20_01.jpg
@@ -2619,7 +2633,7 @@ scenes:
       words: 'Follow one big investor: Amazon'
       arrives_on: Amazon
       place: bottom left
-      at_about_s: 371.88
+      at_about_s: 387.77
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -2637,7 +2651,7 @@ scenes:
       words: 'Side door: $18bn in, by September 2026'
       arrives_on: 18 billion
       place: top right
-      at_about_s: 375.69
+      at_about_s: 391.58
       number_style: C
     layout: photo
     rows:
@@ -2658,7 +2672,7 @@ scenes:
       words: 'Amazon''s own counter: it sells Claude there'
       arrives_on: cloud store
       place: right third
-      at_about_s: 380.96
+      at_about_s: 396.85
     layout: photo
     rows:
     - c57
@@ -2679,7 +2693,7 @@ scenes:
       words: It bills, keeps a fee, passes on
       arrives_on: keeps a fee
       place: bottom left
-      at_about_s: 383.98
+      at_about_s: 399.87
     layout: photo
     rows:
     - c57
@@ -2699,7 +2713,7 @@ scenes:
       words: Google and Microsoft do too
       arrives_on: Google and Microsoft
       place: top right
-      at_about_s: 387.05
+      at_about_s: 402.94
     layout: photo
     rows:
     - c57
@@ -2720,7 +2734,7 @@ scenes:
       words: 'Promised back: at least $110bn'
       arrives_on: 110 billion
       place: top right
-      at_about_s: 392.89
+      at_about_s: 408.78
       number_style: T
     layout: photo
     rows:
@@ -2746,7 +2760,7 @@ scenes:
       words: About 6 times what it put in
       arrives_on: six times
       place: lower band, full width
-      at_about_s: 396.67
+      at_about_s: 412.56
       number_style: B
     layout: chart
     rows:
@@ -2780,7 +2794,7 @@ scenes:
   scene: c3d
   headline: Worth far more, on paper
   spoken: On paper, Amazon has done very well. At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid. But that's an estimate, not cash.
-  t0: 401.44
+  t0: 417.33
   dur: 12.96
   pictures:
   - file: visuals/backgrounds/an_p21_04.jpg
@@ -2792,7 +2806,7 @@ scenes:
       words: On paper, Amazon has done very well
       arrives_on: done very well
       place: top right
-      at_about_s: 402.96
+      at_about_s: 418.85
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -2810,7 +2824,7 @@ scenes:
       words: 'On Amazon''s books: about $239bn'
       arrives_on: 239 billion
       place: top right
-      at_about_s: 409.2
+      at_about_s: 425.09
       number_style: T
     layout: photo
     rows:
@@ -2837,7 +2851,7 @@ scenes:
       words: Roughly 13 times what it paid
       arrives_on: 13 times
       place: lower band, full width
-      at_about_s: 410.57
+      at_about_s: 426.46
       number_style: B
     layout: sum
     rows:
@@ -2882,7 +2896,7 @@ scenes:
       words: An estimate on paper, not cash
       arrives_on: not cash
       place: top right
-      at_about_s: 413.81
+      at_about_s: 429.7
     layout: photo
     rows:
     - c191
@@ -2899,7 +2913,7 @@ scenes:
   headline: What went on fees
   spoken: Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew. By our sum, about a third of each dollar sold through those stores went on fees in the first
     nine months of 2026, roughly double the year before. Some may have gone to other partners. Either way, it's gone before Anthropic pays for a single computer.
-  t0: 414.4
+  t0: 430.29
   dur: 24.05
   pictures:
   - file: visuals/backgrounds/an_p22_01.jpg
@@ -2911,7 +2925,7 @@ scenes:
       words: 'The stores'' fee: rate not published'
       arrives_on: publish the stores' fee
       place: top right
-      at_about_s: 415.37
+      at_about_s: 431.26
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -2929,7 +2943,7 @@ scenes:
       words: 'Our sum: worked out from its fees to partners'
       arrives_on: fees to partners
       place: lower band, full width
-      at_about_s: 419.72
+      at_about_s: 435.61
     layout: photo
     rows:
     - c55
@@ -2949,7 +2963,7 @@ scenes:
       words: 'Of each dollar sold there: fees, inside selling costs'
       arrives_on: a third of each dollar
       place: top right
-      at_about_s: 422.69
+      at_about_s: 438.58
       small: Latest quarter may be lower
       number_style: G
     layout: chart
@@ -2983,7 +2997,7 @@ scenes:
       words: January to September 2026
       arrives_on: nine months of 2026
       place: bottom left
-      at_about_s: 428.38
+      at_about_s: 444.27
       number_style: L
     layout: photo
     rows:
@@ -3004,7 +3018,7 @@ scenes:
       words: Roughly double 2025. Reuters also found about 16¢ for 2025
       arrives_on: double
       place: lower band, full width
-      at_about_s: 430.47
+      at_about_s: 446.36
       small: Latest quarter may be lower
       number_style: B
     layout: chart
@@ -3044,7 +3058,7 @@ scenes:
       words: Gone before a single computer is paid for
       arrives_on: single computer
       place: top right
-      at_about_s: 437.48
+      at_about_s: 453.37
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -3059,7 +3073,7 @@ scenes:
   headline: The same faces at every door
   spoken: So the same faces are at every door. Anthropic says so itself in its prospectus, the document a company publishes before selling its shares. It writes that Amazon, Google and Microsoft "simultaneously
     serve as our investors, customers, distribution partners, and competitors". The ones who bring money in are also waiting to be paid. So how did the promises get this big?
-  t0: 438.45
+  t0: 454.34
   dur: 22.58
   pictures:
   - file: visuals/backgrounds/an_p23_01.jpg
@@ -3071,7 +3085,7 @@ scenes:
       words: The same faces at every door
       arrives_on: every door
       place: top right
-      at_about_s: 440.23
+      at_about_s: 456.12
     layout: photo
     rows:
     - c136
@@ -3091,7 +3105,7 @@ scenes:
       words: 'Prospectus: published before selling shares'
       arrives_on: selling its shares
       place: top right
-      at_about_s: 446.31
+      at_about_s: 462.2
     layout: photo
     rows:
     - c136
@@ -3111,7 +3125,7 @@ scenes:
       words: Amazon, Google and Microsoft
       arrives_on: Amazon, Google and Microsoft
       place: bottom left
-      at_about_s: 448.26
+      at_about_s: 464.15
     layout: photo
     rows:
     - c136
@@ -3131,7 +3145,7 @@ scenes:
       words: '"simultaneously serve as our investors, customers, distribution partners, and competitors"'
       arrives_on: investors, customers
       place: right third
-      at_about_s: 451.15
+      at_about_s: 467.04
       who: Anthropic
       when: 18 November 2026
       where: Its prospectus
@@ -3155,7 +3169,7 @@ scenes:
       words: Money in one door, paid at another
       arrives_on: to be paid
       place: top right
-      at_about_s: 457.26
+      at_about_s: 473.15
     layout: photo
     rows:
     - c136
@@ -3175,7 +3189,7 @@ scenes:
       words: How did the promises get this big?
       arrives_on: promises get this big
       place: bottom left
-      at_about_s: 459.3
+      at_about_s: 475.19
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -3188,10 +3202,10 @@ scenes:
 - paragraph: 24
   scene: c4a
   headline: The careful one?
-  spoken: It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit in December 2025, he said some players in AI "pull the risk dial too far". About himself
-    he said, "I try to plan in a conservative way, so I plan for the lower side of it."
-  t0: 461.03
-  dur: 21.46
+  spoken: It comes down to a bet, and to hear Amodei tell it, he's the careful one. On stage at the DealBook Summit, a New York Times event, in December 2025, he said some players in AI "pull the risk dial
+    too far". About himself he said, "I try to plan in a conservative way, so I plan for the lower side of it."
+  t0: 476.92
+  dur: 23.32
   pictures:
   - file: visuals/backgrounds/an_p24_09.jpg
     from_words: It comes down to
@@ -3202,7 +3216,7 @@ scenes:
       words: It comes down to a bet
       arrives_on: a bet
       place: top right
-      at_about_s: 462.72
+      at_about_s: 478.61
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -3220,7 +3234,7 @@ scenes:
       words: 'His account: he is the careful one'
       arrives_on: careful one
       place: left third
-      at_about_s: 466.08
+      at_about_s: 481.97
     layout: photo
     rows:
     - c25
@@ -3233,14 +3247,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/an_p24_02.jpg
     from_words: On stage at the
-    words: On stage at the DealBook Summit in December 2025,
-    seconds: 3.33
+    words: On stage at the DealBook Summit, a New York Times event, in December 2025,
+    seconds: 5.19
     text:
       type: date
       words: 'December 2025: the DealBook Summit'
       arrives_on: DealBook Summit
       place: bottom left
-      at_about_s: 468.06
+      at_about_s: 484.01
       number_style: L
     layout: photo
     rows:
@@ -3261,7 +3275,7 @@ scenes:
       words: '"pull the risk dial too far"'
       arrives_on: risk dial too far
       place: right third
-      at_about_s: 473.3
+      at_about_s: 491.05
       who: Dario Amodei
       when: 3 December 2025
       where: DealBook Summit, naming no one
@@ -3285,7 +3299,7 @@ scenes:
       words: '"I try to plan in a conservative way"'
       arrives_on: conservative way
       place: left third
-      at_about_s: 477.91
+      at_about_s: 495.66
       who: Dario Amodei
       when: 3 December 2025
       where: DealBook Summit
@@ -3309,7 +3323,7 @@ scenes:
       words: '"so I plan for the lower side of it."'
       arrives_on: lower side
       place: right third
-      at_about_s: 480.92
+      at_about_s: 498.67
       who: Dario Amodei
       when: 3 December 2025
       where: DealBook Summit
@@ -3330,7 +3344,7 @@ scenes:
   headline: Order a year or more ahead
   spoken: But the computers typically have to be bought a year or more ahead. "I have to decide now, literally now," he told the same audience. If he orders too few, customers go without. If he orders too
     many, the bills arrive without them. In February 2026 he put it this way. "If you're off by a couple years, that can be ruinous."
-  t0: 482.49
+  t0: 500.24
   dur: 22.95
   pictures:
   - file: visuals/archive/doc_p25_centre.jpg
@@ -3342,7 +3356,7 @@ scenes:
       words: 'Anthropic''s prospectus: it typically buys 12 to 18 months ahead'
       arrives_on: have to be bought
       place: right third
-      at_about_s: 484.53
+      at_about_s: 502.28
       small: 'Page shown: a Congressional Research Service paper'
       number_style: C
     layout: photo
@@ -3365,7 +3379,7 @@ scenes:
       words: '"I have to decide now, literally now"'
       arrives_on: decide now
       place: right third
-      at_about_s: 488.04
+      at_about_s: 505.79
       who: Dario Amodei
       when: 3 December 2025
       where: DealBook Summit
@@ -3389,7 +3403,7 @@ scenes:
       words: 'Too few: customers go without'
       arrives_on: customers go without
       place: top right
-      at_about_s: 493.26
+      at_about_s: 511.01
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -3407,7 +3421,7 @@ scenes:
       words: 'Too many: bills, and maybe not enough sales to pay them'
       arrives_on: the bills arrive
       place: bottom left
-      at_about_s: 496.39
+      at_about_s: 514.14
     layout: photo
     rows:
     - c327
@@ -3427,7 +3441,7 @@ scenes:
       words: '"if you''re off by a couple years, that can be ruinous"'
       arrives_on: couple years
       place: right third
-      at_about_s: 502.84
+      at_about_s: 520.59
       who: Dario Amodei
       when: 13 February 2026
       where: Dwarkesh Podcast
@@ -3448,7 +3462,7 @@ scenes:
   headline: It signed the contracts
   spoken: In 2026, those decisions turned into contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed lease after lease, mostly for computing. The ones that hadn't
     started yet came to about 50 billion dollars at the end of 2025. Nine months later, they came to about 451 billion, about nine times as much, and about half of everything on the receipt.
-  t0: 505.44
+  t0: 523.19
   dur: 24.07
   pictures:
   - file: visuals/backgrounds/an_p26_09.jpg
@@ -3460,7 +3474,7 @@ scenes:
       words: In the accounts, Dario and Daniela Amodei decide where money goes
       arrives_on: those decisions
       place: top right
-      at_about_s: 505.9
+      at_about_s: 523.65
     layout: photo
     rows:
     - c310
@@ -3480,7 +3494,7 @@ scenes:
       words: Demand it could not meet
       arrives_on: climbing every quarter
       place: lower band, full width
-      at_about_s: 508.66
+      at_about_s: 526.41
       number_style: B
     layout: chart
     rows:
@@ -3525,7 +3539,7 @@ scenes:
       words: 'Leases only: Google and Amazon service deals apart'
       arrives_on: signed
       place: top right
-      at_about_s: 512.28
+      at_about_s: 530.03
       small: 'Apart too: $105.7bn signed after Sep 2026'
     layout: photo
     rows:
@@ -3548,7 +3562,7 @@ scenes:
       words: 'End of 2025: about $50bn of leases'
       arrives_on: 50 billion
       place: top right
-      at_about_s: 518.55
+      at_about_s: 536.3
       number_style: T
     layout: photo
     rows:
@@ -3575,7 +3589,7 @@ scenes:
       words: '30 September 2026: about $451bn'
       arrives_on: 451 billion
       place: lower band, full width
-      at_about_s: 523.99
+      at_about_s: 541.74
       number_style: B
     layout: photo
     rows:
@@ -3610,7 +3624,7 @@ scenes:
       words: 'Leases not started: about half of the $900bn (our sum)'
       arrives_on: about half
       place: top right
-      at_about_s: 526.83
+      at_about_s: 544.58
       number_style: C
     layout: photo
     rows:
@@ -3628,7 +3642,7 @@ scenes:
   scene: c4d
   headline: Bold but sane
   spoken: All seven founders signed a letter inside the prospectus, dated 18 November 2026. Some investments, they wrote, "may seem irresponsibly large at first glance". Their aim was to be "bold but sane".
-  t0: 529.51
+  t0: 547.26
   dur: 11.84
   pictures:
   - file: visuals/backgrounds/an_p27_01.jpg
@@ -3640,7 +3654,7 @@ scenes:
       words: Letter from all seven founders, in the prospectus of 18 November 2026
       arrives_on: seven founders
       place: bottom left
-      at_about_s: 529.75
+      at_about_s: 547.5
       number_style: L
     layout: photo
     rows:
@@ -3661,7 +3675,7 @@ scenes:
       words: '"may seem irresponsibly large at first glance"'
       arrives_on: irresponsibly large
       place: right third
-      at_about_s: 536.41
+      at_about_s: 554.16
       who: All seven founders
       when: 18 November 2026
       where: Letter in the prospectus
@@ -3685,7 +3699,7 @@ scenes:
       words: '"bold but sane"'
       arrives_on: bold but sane
       place: right third
-      at_about_s: 540.18
+      at_about_s: 557.93
       who: All seven founders
       when: 18 November 2026
       where: Letter in the prospectus
@@ -3704,10 +3718,11 @@ scenes:
 - paragraph: 28
   scene: c4e
   headline: Read the receipt
-  spoken: So let's read the receipt. Google is promised at least about 121 billion by July 2033. Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent. SpaceX, the
-    rocket company, gets paid for computing too. One critic, Matt Scherer, argues that the promises Anthropic can't cancel are "effectively debts in a legal and practical sense".
-  t0: 541.35
-  dur: 22.96
+  spoken: So let's read the receipt. Google is promised at least about 121 billion by July 2033. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the
+    rent. SpaceX, the rocket company, gets paid for computing too. One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are "effectively
+    debts in a legal and practical sense".
+  t0: 559.1
+  dur: 27.05
   pictures:
   - file: visuals/backgrounds/an_p28_01.jpg
     from_words: So let's read the
@@ -3718,7 +3733,7 @@ scenes:
       words: 'The receipt: about $900bn'
       arrives_on: the receipt
       place: top right
-      at_about_s: 542.35
+      at_about_s: 560.1
       number_style: C
     layout: photo
     rows:
@@ -3732,14 +3747,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/an_p28_02.jpg
     from_words: Google is promised at
-    words: Google is promised at least about 121 billion by July 2033.
-    seconds: 4.07
+    words: Google is promised at least about 121 billion by July 2033. The chip company
+    seconds: 5.19
     text:
       type: figure
       words: 'Google: at least about $121bn by July 2033'
       arrives_on: 121 billion
       place: top right
-      at_about_s: 545.59
+      at_about_s: 563.3
       number_style: T
     layout: photo
     rows:
@@ -3766,7 +3781,7 @@ scenes:
       words: 'Broadcom leases: about $161bn of rent'
       arrives_on: Anthropic equipment
       place: top right
-      at_about_s: 547.96
+      at_about_s: 566.83
       small: Part passed to financing firms
       number_style: C
     layout: photo
@@ -3788,7 +3803,7 @@ scenes:
       words: Broadcom may lend up to $42bn, only for its 2026 lease rent
       arrives_on: lend it money
       place: top right
-      at_about_s: 550.71
+      at_about_s: 569.58
       small: None drawn by 30 September 2026
       number_style: T
     layout: photo
@@ -3811,7 +3826,7 @@ scenes:
       words: 'SpaceX: up to about $120bn; how much is in the $900bn: not stated'
       arrives_on: gets paid for computing
       place: top right
-      at_about_s: 555.21
+      at_about_s: 574.08
       number_style: C
     layout: photo
     rows:
@@ -3826,14 +3841,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/an_p28_06.jpg
     from_words: One critic, Matt Scherer,
-    words: One critic, Matt Scherer, argues that the promises Anthropic can't cancel are
-    seconds: 4.44
+    words: One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are
+    seconds: 7.41
     text:
       type: figure
       words: Critic Matt Scherer counts at least $582bn as not cancellable
       arrives_on: Matt Scherer
       place: bottom left
-      at_about_s: 557.57
+      at_about_s: 576.46
       number_style: T
     layout: photo
     rows:
@@ -3855,7 +3870,7 @@ scenes:
       words: 'His argument: "effectively debts in a legal and practical sense"'
       arrives_on: effectively debts
       place: right third
-      at_about_s: 561.35
+      at_about_s: 583.19
       who: Matt Scherer
       when: 2 November 2026
       where: Tech Policy Press, his argument
@@ -3875,7 +3890,7 @@ scenes:
   scene: c4f
   headline: Half after 2030
   spoken: About half of the 900 billion isn't expected to be spent until after 2030, and about a fifth can still be ended or depends on conditions.
-  t0: 564.31
+  t0: 586.15
   dur: 9.63
   pictures:
   - file: visuals/backgrounds/an_p29_01.jpg
@@ -3887,7 +3902,7 @@ scenes:
       words: 'About half: not expected to be spent until after 2030 (our sum)'
       arrives_on: half
       place: top right
-      at_about_s: 564.74
+      at_about_s: 586.58
       number_style: C
     layout: photo
     rows:
@@ -3908,7 +3923,7 @@ scenes:
       words: 'About a fifth: can be ended or depends on conditions (our sum)'
       arrives_on: ended
       place: top right
-      at_about_s: 571.76
+      at_about_s: 593.6
       small: 'Which contracts: no full list'
     layout: photo
     rows:
@@ -3928,7 +3943,7 @@ scenes:
   headline: A year of sales, already promised
   spoken: The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026. Suppose Anthropic sells the 17 billion we started with every quarter for a year.
     That makes about 68 billion. So at that pace, about a whole year of sales is already promised before anyone's salary is paid. It's a pace, not a forecast, and sales have been growing.
-  t0: 573.94
+  t0: 595.78
   dur: 25.55
   pictures:
   - file: visuals/backgrounds/an_p30_01.jpg
@@ -3940,7 +3955,7 @@ scenes:
       words: 'Due in 12 months: about $71bn'
       arrives_on: 71 billion
       place: top right
-      at_about_s: 577.14
+      at_about_s: 598.98
       number_style: T
     layout: photo
     rows:
@@ -3967,7 +3982,7 @@ scenes:
       words: 'A year at that pace: about $68bn'
       arrives_on: 68 billion
       place: lower band, full width
-      at_about_s: 588.1
+      at_about_s: 609.94
       number_style: B
     layout: chart
     rows:
@@ -4005,7 +4020,7 @@ scenes:
       words: About a whole year of sales (our sum)
       arrives_on: a whole year
       place: top right
-      at_about_s: 590.44
+      at_about_s: 612.28
       small: '$4.2bn of it: conditional or can be ended'
     layout: photo
     rows:
@@ -4027,7 +4042,7 @@ scenes:
       words: Before anyone's salary is paid
       arrives_on: salary is paid
       place: bottom left
-      at_about_s: 594.53
+      at_about_s: 616.37
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4045,7 +4060,7 @@ scenes:
       words: A pace, not a forecast
       arrives_on: not a forecast
       place: top right
-      at_about_s: 596.26
+      at_about_s: 618.1
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4058,21 +4073,21 @@ scenes:
 - paragraph: 31
   scene: c4h
   headline: Enough for 12 months, it says
-  spoken: The company said in November 2026 that its cash, its sales and its credit line together were enough for at least the next 12 months. But part of that is sales it hasn't made yet, which is the
-    same bet again. If customers can't cover it alone, where does the rest come from?
-  t0: 599.49
-  dur: 19.62
+  spoken: The company said in November 2026 that its cash, its sales and its credit line, a loan it can draw on when it needs to, together were enough for at least the next 12 months. But part of that is
+    sales it hasn't made yet, which is the same bet again. If customers can't cover it alone, where does the rest come from?
+  t0: 621.33
+  dur: 23.32
   pictures:
   - file: visuals/backgrounds/an_p31_01.jpg
     from_words: The company said in
-    words: The company said in November 2026 that its cash, its sales and its credit line
-    seconds: 5.56
+    words: The company said in November 2026 that its cash, its sales and its credit line, a loan it can draw on when it needs to,
+    seconds: 9.26
     text:
       type: key phrase
       words: 'The company''s answer: cash, sales and a credit line'
       arrives_on: credit line
       place: top right
-      at_about_s: 604.26
+      at_about_s: 626.6
     layout: photo
     rows:
     - c241
@@ -4092,7 +4107,7 @@ scenes:
       words: Enough for at least 12 months, it said on 18 November 2026
       arrives_on: next 12 months
       place: bottom left
-      at_about_s: 607.75
+      at_about_s: 633.29
       number_style: C
     layout: photo
     rows:
@@ -4113,7 +4128,7 @@ scenes:
       words: 'Part of that: sales not yet made'
       arrives_on: hasn't made yet
       place: top right
-      at_about_s: 611.25
+      at_about_s: 636.79
     layout: photo
     rows:
     - c241
@@ -4133,7 +4148,7 @@ scenes:
       words: The same bet again
       arrives_on: same bet
       place: top right
-      at_about_s: 613.52
+      at_about_s: 639.06
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4151,7 +4166,7 @@ scenes:
       words: Where does the rest come from?
       arrives_on: rest come from
       place: bottom left
-      at_about_s: 618.11
+      at_about_s: 643.65
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4164,10 +4179,10 @@ scenes:
 - paragraph: 32
   scene: c5a
   headline: Why list now?
-  spoken: It comes from the side door, which Anthropic was about to open to everyone. On 13 November 2026, Jamie Dimon, the head of JPMorgan, asked Amodei why now. The biggest reason, he said, "goes back
-    to these compute bets", and he added that "the more cash we have on hand, the more buffer we have".
-  t0: 619.11
-  dur: 20.39
+  spoken: It comes from the side door, which Anthropic was about to open to everyone. On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now. The biggest reason, he said,
+    "goes back to these compute bets", and he added that "the more cash we have on hand, the more buffer we have".
+  t0: 644.65
+  dur: 21.13
   pictures:
   - file: visuals/backgrounds/an_p32_01.jpg
     from_words: It comes from the
@@ -4178,7 +4193,7 @@ scenes:
       words: It comes from the side door
       arrives_on: side door
       place: bottom left
-      at_about_s: 620.39
+      at_about_s: 645.93
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4196,7 +4211,7 @@ scenes:
       words: '13 November 2026: a JPMorgan event'
       arrives_on: 13 November 2026
       place: top right
-      at_about_s: 624.54
+      at_about_s: 650.08
       number_style: L
     layout: photo
     rows:
@@ -4210,14 +4225,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/an_p33_02.jpg
     from_words: Jamie Dimon, the head
-    words: Jamie Dimon, the head of JPMorgan, asked Amodei why now.
-    seconds: 3.7
+    words: Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now.
+    seconds: 4.44
     text:
       type: name
       words: Jamie Dimon, head of JPMorgan
       arrives_on: Jamie Dimon
       place: bottom left
-      at_about_s: 625.8
+      at_about_s: 651.34
       small: JPMorgan was one of the banks selling the shares
     layout: photo
     rows:
@@ -4239,7 +4254,7 @@ scenes:
       words: '"goes back to these compute bets"'
       arrives_on: compute bets
       place: right third
-      at_about_s: 632.87
+      at_about_s: 659.15
       who: Dario Amodei
       when: 13 November 2026
       where: JPMorgan event
@@ -4263,7 +4278,7 @@ scenes:
       words: '"the more cash we have on hand, the more buffer we have"'
       arrives_on: more buffer
       place: right third
-      at_about_s: 637.91
+      at_about_s: 664.19
       who: Dario Amodei
       when: 13 November 2026
       where: JPMorgan event
@@ -4282,23 +4297,23 @@ scenes:
 - paragraph: 33
   scene: c5b
   headline: A $104bn loss, mostly on paper
-  spoken: Six days later, its shares began trading on the Nasdaq. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom
-    among them. So even at the listing, some of the new money came from companies that Anthropic pays. Its prospectus showed a loss of 104 billion in the first nine months of 2026, but about nine tenths
-    of that was only a change in value on paper. Investors such as Amazon held notes that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes
-    as a loss. After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.
-  t0: 639.5
-  dur: 48.52
+  spoken: Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft
+    and Broadcom among them. So even at the listing, some of the new money came from companies that Anthropic pays. Its prospectus showed a loss of 104 billion in the first nine months of 2026, but about
+    nine tenths of that was only a change in value on paper. Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to
+    book the rise in those notes as a loss. After its day-to-day bills, it was left with 6.6 billion dollars of real cash over the same months.
+  t0: 665.78
+  dur: 50.75
   pictures:
   - file: visuals/backgrounds/an_p33_01.jpg
     from_words: Six days later, its
-    words: Six days later, its shares began trading on the Nasdaq.
-    seconds: 3.7
+    words: Six days later, its shares began trading on the Nasdaq stock exchange.
+    seconds: 4.44
     text:
       type: date
       words: '19 November 2026: trading starts on the Nasdaq'
       arrives_on: six days later
       place: bottom left
-      at_about_s: 639.5
+      at_about_s: 665.78
       number_style: O
     layout: photo
     rows:
@@ -4319,7 +4334,7 @@ scenes:
       words: 'Raised at the listing, in all: about $119.5bn'
       arrives_on: 119.5 billion
       place: top right
-      at_about_s: 644.56
+      at_about_s: 671.58
       number_style: C
     layout: photo
     rows:
@@ -4340,7 +4355,7 @@ scenes:
       words: 'About $26bn privately: seven companies, Google, Microsoft, Broadcom among them'
       arrives_on: seven companies
       place: top right
-      at_about_s: 648.72
+      at_about_s: 675.74
       number_style: T
     layout: photo
     rows:
@@ -4361,7 +4376,7 @@ scenes:
       words: Some new money came from companies Anthropic pays
       arrives_on: Anthropic pays
       place: bottom left
-      at_about_s: 657.4
+      at_about_s: 684.42
     layout: photo
     rows:
     - c115
@@ -4384,7 +4399,7 @@ scenes:
       words: 'Net loss, Jan to Sep 2026: $104bn'
       arrives_on: 104 billion
       place: top right
-      at_about_s: 660.73
+      at_about_s: 687.75
       number_style: C
     layout: photo
     rows:
@@ -4406,7 +4421,7 @@ scenes:
       words: 'About nine tenths: a change in paper value'
       arrives_on: nine tenths
       place: lower band, full width
-      at_about_s: 664.75
+      at_about_s: 691.77
       number_style: G
     layout: chart
     rows:
@@ -4431,14 +4446,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/an_p32_04.jpg
     from_words: Investors such as Amazon
-    words: Investors such as Amazon held notes that could be turned into shares,
-    seconds: 4.44
+    words: Investors such as Amazon held notes, a kind of loan that could be turned into shares,
+    seconds: 5.93
     text:
       type: label
       words: Amazon held notes that could become shares
       arrives_on: held notes
       place: top right
-      at_about_s: 670.77
+      at_about_s: 697.95
     layout: photo
     rows:
     - c132
@@ -4459,7 +4474,7 @@ scenes:
       words: Company worth more, notes worth more
       arrives_on: worth more
       place: bottom left
-      at_about_s: 676.15
+      at_about_s: 704.66
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4477,7 +4492,7 @@ scenes:
       words: The rise is booked as a loss
       arrives_on: as a loss
       place: top right
-      at_about_s: 680.52
+      at_about_s: 709.03
     layout: photo
     rows:
     - c68
@@ -4497,7 +4512,7 @@ scenes:
       words: 'Cash left after day-to-day bills: $6.6bn'
       arrives_on: 6.6 billion
       place: top right
-      at_about_s: 684.41
+      at_about_s: 712.92
       number_style: T
     layout: chart
     rows:
@@ -4529,10 +4544,10 @@ scenes:
   scene: c5c
   headline: Founders sold too
   spoken: Not all the money from share sales goes to the company, though. Three times, founders have sold shares of their own. Anthropic itself was the buyer in June 2025, when Amodei and his sister, its
-    president, both sold. It paid each of them over a million dollars more than their shares' fair value. They sold again in April 2026, this time to a group of shareholders. How much each sold those two
-    times isn't given. Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.
-  t0: 688.02
-  dur: 33.68
+    president, both sold. It paid each of them over a million dollars more than their shares' fair value, an estimate of what they were worth. They sold again in April 2026, this time to a group of shareholders.
+    How much each sold those two times isn't given. Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.
+  t0: 716.53
+  dur: 36.27
   pictures:
   - file: visuals/backgrounds/an_p34_01.jpg
     from_words: Not all the money
@@ -4543,7 +4558,7 @@ scenes:
       words: Not all of it goes to the company
       arrives_on: goes to the company
       place: top right
-      at_about_s: 690.57
+      at_about_s: 719.08
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4561,7 +4576,7 @@ scenes:
       words: 'Founders sold: three times'
       arrives_on: Three times
       place: top right
-      at_about_s: 692.46
+      at_about_s: 720.97
     layout: photo
     rows:
     - c227
@@ -4583,7 +4598,7 @@ scenes:
       words: 'June 2025: the company buys shares back'
       arrives_on: June 2025
       place: bottom left
-      at_about_s: 698.13
+      at_about_s: 726.64
       number_style: L
     layout: photo
     rows:
@@ -4604,7 +4619,7 @@ scenes:
       words: 'Dario Amodei, CEO, and Daniela Amodei, President: both sold'
       arrives_on: sister
       place: bottom left
-      at_about_s: 700.08
+      at_about_s: 728.59
     layout: photo
     rows:
     - c227
@@ -4618,14 +4633,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/an_p34_05.jpg
     from_words: It paid each of
-    words: It paid each of them over a million dollars more than their shares' fair value.
-    seconds: 5.56
+    words: It paid each of them over a million dollars more than their shares' fair value, an estimate of what they were worth.
+    seconds: 8.15
     text:
       type: figure
       words: 'June 2025: $1,153,087 above fair value, to each'
       arrives_on: over a million
       place: top right
-      at_about_s: 703.6
+      at_about_s: 732.1
       number_style: C
     layout: photo
     rows:
@@ -4646,7 +4661,7 @@ scenes:
       words: 'April 2026: both sold again'
       arrives_on: April 2026
       place: bottom left
-      at_about_s: 709.02
+      at_about_s: 740.12
       number_style: L
     layout: photo
     rows:
@@ -4668,7 +4683,7 @@ scenes:
       words: 'How much each sold those two times: not given'
       arrives_on: isn't given
       place: top right
-      at_about_s: 715.04
+      at_about_s: 746.14
     layout: photo
     rows:
     - c227
@@ -4689,7 +4704,7 @@ scenes:
       words: At listing, all seven founders sold equal amounts
       arrives_on: seven founders
       place: bottom left
-      at_about_s: 717.34
+      at_about_s: 748.44
     layout: photo
     rows:
     - c182
@@ -4710,7 +4725,7 @@ scenes:
       words: 'About $1.96bn together: about $280m each'
       arrives_on: almost 2 billion
       place: lower band, full width
-      at_about_s: 719.82
+      at_about_s: 750.92
       number_style: B
     layout: sum
     rows:
@@ -4742,7 +4757,7 @@ scenes:
   headline: A pledge they can take back
   spoken: Amodei wrote in January 2026, "All of Anthropic's co-founders have pledged to donate 80% of our wealth." The prospectus adds that the pledge covers their Anthropic shares, and that they can take
     it back.
-  t0: 721.7
+  t0: 752.8
   dur: 12.58
   pictures:
   - file: visuals/backgrounds/an_p18_08.jpg
@@ -4754,7 +4769,7 @@ scenes:
       words: 'January 2026: he wrote this'
       arrives_on: January 2026
       place: bottom left
-      at_about_s: 722.76
+      at_about_s: 753.86
       number_style: L
     layout: photo
     rows:
@@ -4775,7 +4790,7 @@ scenes:
       words: '"All of Anthropic''s co-founders have pledged to donate 80% of our wealth."'
       arrives_on: 80%
       place: right third
-      at_about_s: 726.96
+      at_about_s: 758.06
       who: Dario Amodei
       when: January 2026
       where: His own essay
@@ -4800,7 +4815,7 @@ scenes:
       words: The pledge covers their Anthropic shares
       arrives_on: Anthropic shares
       place: right third
-      at_about_s: 730.78
+      at_about_s: 761.88
       small: '"voluntary, revocable" (prospectus)'
     layout: photo
     rows:
@@ -4821,7 +4836,7 @@ scenes:
       words: They can take the pledge back
       arrives_on: take it back
       place: top right
-      at_about_s: 733.24
+      at_about_s: 764.34
     layout: photo
     rows:
     - c131
@@ -4838,7 +4853,7 @@ scenes:
   headline: What's in the till
   spoken: The company's own till was already well filled before the listing. At the end of September 2026, it had about 132 billion dollars on hand. That's nearly as much as its investors had paid in, although
     some of it came from customers and loans. So on our reading, much of the investors' money was still in the till.
-  t0: 734.28
+  t0: 765.38
   dur: 21.48
   pictures:
   - file: visuals/backgrounds/an_p36_02.jpg
@@ -4850,7 +4865,7 @@ scenes:
       words: 'On hand, 30 Sep 2026: about $132bn'
       arrives_on: already well filled
       place: lower band, full width
-      at_about_s: 736.08
+      at_about_s: 767.18
       number_style: B
     layout: chart
     rows:
@@ -4888,7 +4903,7 @@ scenes:
       words: 'Paid in by investors before listing: about $137bn'
       arrives_on: investors had paid in
       place: top right
-      at_about_s: 745.65
+      at_about_s: 776.75
       number_style: C
     layout: photo
     rows:
@@ -4909,7 +4924,7 @@ scenes:
       words: '$132bn: some from customers and loans'
       arrives_on: customers and loans
       place: top right
-      at_about_s: 749.28
+      at_about_s: 780.38
       number_style: T
     layout: photo
     rows:
@@ -4930,7 +4945,7 @@ scenes:
       words: 'Our reading: much of it still in the till'
       arrives_on: still in the till
       place: bottom left
-      at_about_s: 754.44
+      at_about_s: 785.54
       small: 'As if listed 30 Sep 2026: about $245bn (filing''s estimate)'
     layout: photo
     rows:
@@ -4950,7 +4965,7 @@ scenes:
   headline: Who has the votes
   spoken: The new owners don't get the last word on spending it. One special share, held by the founders, carries just over half the votes on most matters. Buyers have also been told not to expect a dividend,
     a cash payout to shareholders, any time soon. So they gain only if the share price rises, and in our view that rests on the customers. What happens if they leave?
-  t0: 755.76
+  t0: 786.86
   dur: 25.17
   pictures:
   - file: visuals/backgrounds/an_p37_01.jpg
@@ -4962,7 +4977,7 @@ scenes:
       words: 'New owners: not the last word'
       arrives_on: last word
       place: top right
-      at_about_s: 757.95
+      at_about_s: 789.05
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -4980,7 +4995,7 @@ scenes:
       words: One special share, held by the founders
       arrives_on: special share
       place: top right
-      at_about_s: 760.1
+      at_about_s: 791.2
     layout: photo
     rows:
     - c127
@@ -5000,7 +5015,7 @@ scenes:
       words: 50.1% of the votes on most matters
       arrives_on: half the votes
       place: top right
-      at_about_s: 763.67
+      at_about_s: 794.77
       number_style: C
     layout: photo
     rows:
@@ -5021,7 +5036,7 @@ scenes:
       words: No dividend expected any time soon
       arrives_on: dividend
       place: bottom left
-      at_about_s: 768.87
+      at_about_s: 799.97
     layout: photo
     rows:
     - c129
@@ -5041,7 +5056,7 @@ scenes:
       words: 'A dividend: a cash payout to shareholders'
       arrives_on: cash payout
       place: top right
-      at_about_s: 769.59
+      at_about_s: 800.69
     layout: photo
     rows:
     - c129
@@ -5061,7 +5076,7 @@ scenes:
       words: They gain only if the share price rises
       arrives_on: share price rises
       place: bottom left
-      at_about_s: 774.39
+      at_about_s: 805.49
     layout: photo
     rows:
     - c300
@@ -5081,7 +5096,7 @@ scenes:
       words: 'Our view: it rests on the customers'
       arrives_on: rests on the customers
       place: top right
-      at_about_s: 777.3
+      at_about_s: 808.4
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -5097,7 +5112,7 @@ scenes:
   spoken: One very powerful user, the US military, has already ordered Claude out. The military had been using Claude since 2024, through its contractors. Amodei met the Secretary of War, Pete Hegseth,
     on 24 February 2026. Hegseth praised Claude and then gave him three days to accept that the military could put it to "all lawful uses". Amodei held on to two limits, no mass surveillance at home and
     no fully autonomous weapons. His answer came two days later. "We cannot in good conscience accede to their request."
-  t0: 780.93
+  t0: 812.03
   dur: 32.19
   pictures:
   - file: visuals/backgrounds/an_p38_01.jpg
@@ -5109,7 +5124,7 @@ scenes:
       words: The US military has ordered Claude out
       arrives_on: ordered
       place: top right
-      at_about_s: 784.21
+      at_about_s: 815.31
     layout: photo
     rows:
     - c264
@@ -5129,7 +5144,7 @@ scenes:
       words: Used since 2024, through contractors
       arrives_on: since 2024
       place: bottom left
-      at_about_s: 787.43
+      at_about_s: 818.53
       number_style: O
     layout: photo
     rows:
@@ -5150,7 +5165,7 @@ scenes:
       words: '24 February 2026: Secretary of War Pete Hegseth'
       arrives_on: Pete Hegseth
       place: bottom left
-      at_about_s: 791.66
+      at_about_s: 822.76
       number_style: T
     layout: photo
     rows:
@@ -5172,7 +5187,7 @@ scenes:
       words: Three days to answer
       arrives_on: three days
       place: top right
-      at_about_s: 796.56
+      at_about_s: 827.66
     layout: photo
     rows:
     - c247
@@ -5192,7 +5207,7 @@ scenes:
       words: Accept all lawful uses of it
       arrives_on: all lawful uses
       place: top right
-      at_about_s: 800.52
+      at_about_s: 831.62
     layout: photo
     rows:
     - c247
@@ -5212,7 +5227,7 @@ scenes:
       words: 'One limit: no mass surveillance at home'
       arrives_on: two limits
       place: bottom left
-      at_about_s: 802.94
+      at_about_s: 834.04
     layout: photo
     rows:
     - c245
@@ -5232,7 +5247,7 @@ scenes:
       words: And no fully autonomous weapons
       arrives_on: autonomous weapons
       place: top right
-      at_about_s: 806.57
+      at_about_s: 837.67
     layout: photo
     rows:
     - c245
@@ -5252,7 +5267,7 @@ scenes:
       words: '"We cannot in good conscience accede to their request."'
       arrives_on: good conscience
       place: right third
-      at_about_s: 810.62
+      at_about_s: 841.72
       who: Dario Amodei
       when: 26 February 2026
       where: Anthropic's statement
@@ -5272,11 +5287,11 @@ scenes:
   scene: c6b
   headline: Two courts, two rulings
   spoken: The government had its reasons too. A dispute over those limits, as a court later put it, had left the department unsure "whether Claude would perform as needed and intended". Hegseth directed
-    it in February 2026 to name Anthropic a supply-chain risk. In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for
-    it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed. In Washington, an appeals court ruled 2 to 1 against Anthropic,
-    which has asked for the case to be heard again.
-  t0: 813.12
-  dur: 40.33
+    it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security. In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors
+    from using Anthropic's products in their work for it. Anthropic went to court under two different laws. A California court ruled largely in its favour, and the government has appealed. In Washington,
+    an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.
+  t0: 844.22
+  dur: 43.67
   pictures:
   - file: visuals/backgrounds/an_p39_01.jpg
     from_words: The government had its
@@ -5287,7 +5302,7 @@ scenes:
       words: The government had its reasons
       arrives_on: reasons too
       place: top right
-      at_about_s: 814.62
+      at_about_s: 845.72
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -5305,7 +5320,7 @@ scenes:
       words: The government's concern, as the court put it
       arrives_on: as a court later put it
       place: bottom left
-      at_about_s: 817.57
+      at_about_s: 848.67
     layout: photo
     rows:
     - c248
@@ -5325,7 +5340,7 @@ scenes:
       words: '"whether Claude would perform as needed and intended"'
       arrives_on: as needed and intended
       place: right third
-      at_about_s: 822.93
+      at_about_s: 854.03
       who: Appeals court
       when: 25 September 2026
       where: The government's concern, as the court put it
@@ -5342,14 +5357,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/an_p39_04.jpg
     from_words: Hegseth directed it
-    words: Hegseth directed it in February 2026 to name Anthropic a supply-chain risk.
-    seconds: 4.44
+    words: Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security.
+    seconds: 7.78
     text:
       type: label
       words: 'February 2026: to be named a supply-chain risk'
       arrives_on: supply-chain risk
       place: top right
-      at_about_s: 827.64
+      at_about_s: 858.93
       number_style: O
     layout: photo
     rows:
@@ -5370,7 +5385,7 @@ scenes:
       words: '6 March 2026: remove within 180 days'
       arrives_on: 180 days
       place: top right
-      at_about_s: 832.54
+      at_about_s: 866.98
       number_style: C
     layout: photo
     rows:
@@ -5391,7 +5406,7 @@ scenes:
       words: 'Contractors: not in their work for the department'
       arrives_on: barred its contractors
       place: top right
-      at_about_s: 833.35
+      at_about_s: 867.79
     layout: photo
     rows:
     - c328
@@ -5411,7 +5426,7 @@ scenes:
       words: Two courts, two different laws
       arrives_on: two different laws
       place: bottom left
-      at_about_s: 839.76
+      at_about_s: 874.2
     layout: photo
     rows:
     - c160
@@ -5432,7 +5447,7 @@ scenes:
       words: 'California, 27 August 2026: largely for Anthropic'
       arrives_on: in its favour
       place: bottom left
-      at_about_s: 842.99
+      at_about_s: 877.43
       small: 'Prospectus: "retaliatory acts meant to punish us for speech"'
       number_style: O
     layout: photo
@@ -5455,7 +5470,7 @@ scenes:
       words: 'California: the government has appealed the final judgment'
       arrives_on: appealed
       place: top right
-      at_about_s: 845.2
+      at_about_s: 879.64
     layout: photo
     rows:
     - c160
@@ -5475,7 +5490,7 @@ scenes:
       words: 'Washington, 25 September 2026: 2 to 1 against it'
       arrives_on: 2 to 1
       place: top right
-      at_about_s: 848.15
+      at_about_s: 882.59
       small: 'No retaliation found: a contract term'
       number_style: C
     layout: photo
@@ -5498,7 +5513,7 @@ scenes:
       words: Anthropic has asked for a rehearing
       arrives_on: heard again
       place: top right
-      at_about_s: 852.57
+      at_about_s: 887.01
     layout: photo
     rows:
     - c222
@@ -5515,7 +5530,7 @@ scenes:
   headline: Fairly small, then a warning
   spoken: The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small". Sales more than doubled after that, from 4.7 billion dollars that quarter to
     11.6 billion the next. Yet the company's prospectus still warned in November 2026 that it "may experience material revenue losses".
-  t0: 853.45
+  t0: 887.89
   dur: 19.62
   pictures:
   - file: visuals/backgrounds/an_p40_01.jpg
@@ -5527,7 +5542,7 @@ scenes:
       words: 'Published 28 February 2026: CBS News'
       arrives_on: CBS
       place: bottom left
-      at_about_s: 857.32
+      at_about_s: 891.76
       number_style: L
     layout: photo
     rows:
@@ -5548,7 +5563,7 @@ scenes:
       words: '"impact of this designation is fairly small"'
       arrives_on: fairly small
       place: right third
-      at_about_s: 860.07
+      at_about_s: 894.51
       who: Dario Amodei
       when: Published 28 February 2026
       where: CBS News
@@ -5572,7 +5587,7 @@ scenes:
       words: 'Sales: $4.7bn that quarter, $11.6bn the next'
       arrives_on: 11.6 billion
       place: lower band, full width
-      at_about_s: 865.82
+      at_about_s: 900.26
       number_style: B
     layout: chart
     rows:
@@ -5609,7 +5624,7 @@ scenes:
       words: 'November 2026: the prospectus still warned'
       arrives_on: November 2026
       place: bottom left
-      at_about_s: 869.72
+      at_about_s: 904.16
       number_style: L
     layout: photo
     rows:
@@ -5630,7 +5645,7 @@ scenes:
       words: '"may experience material revenue losses"'
       arrives_on: material revenue losses
       place: right third
-      at_about_s: 871.77
+      at_about_s: 906.21
       who: Anthropic prospectus
       when: 18 November 2026
       where: The company's own warning
@@ -5651,7 +5666,7 @@ scenes:
   headline: A few customers matter a lot
   spoken: The five biggest customers brought in about a quarter of all sales in the first nine months of 2026. Many of the top ones can cut back whenever they like, and some can stop. By the company's own
     estimate, 5 to 7 percent of sales in those nine months came from customers who were breaking its rules, a share it expects to shrink as it catches them.
-  t0: 873.07
+  t0: 907.51
   dur: 24.82
   pictures:
   - file: visuals/backgrounds/an_p41_02.jpg
@@ -5663,7 +5678,7 @@ scenes:
       words: 'Top five customers: about 25% of sales'
       arrives_on: a quarter
       place: top right
-      at_about_s: 876.2
+      at_about_s: 910.64
       number_style: B
     layout: chart
     rows:
@@ -5707,7 +5722,7 @@ scenes:
       words: Many can cut back, some can stop
       arrives_on: whenever they like
       place: bottom left
-      at_about_s: 882.81
+      at_about_s: 917.25
     layout: photo
     rows:
     - c53
@@ -5727,7 +5742,7 @@ scenes:
       words: 'Breaking its rules: about 5% to 7% of sales (its estimate)'
       arrives_on: 5 to 7 percent
       place: top right
-      at_about_s: 887.88
+      at_about_s: 922.32
       number_style: C
     layout: photo
     rows:
@@ -5748,7 +5763,7 @@ scenes:
       words: Rule-breakers, January to September 2026
       arrives_on: breaking its rules
       place: bottom left
-      at_about_s: 893.06
+      at_about_s: 927.5
       number_style: L
     layout: photo
     rows:
@@ -5769,7 +5784,7 @@ scenes:
       words: Expected to shrink, with an "uncertain" effect on sales
       arrives_on: expects to shrink
       place: top right
-      at_about_s: 895.06
+      at_about_s: 929.5
     layout: photo
     rows:
     - c321
@@ -5785,9 +5800,9 @@ scenes:
   scene: c6e
   headline: In court
   spoken: Claude's own behaviour is another risk. The prospectus says its models have misbehaved in the past, including by "taking harmful actions that no user or third party directed". Then there are the
-    courts. The company is being sued over how it sells its subscriptions, and by music publishers, Reddit and four US states. Anthropic disputes the claims, and they remain unproven.
-  t0: 897.89
-  dur: 22.58
+    courts. The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states. Anthropic disputes the claims, and they remain unproven.
+  t0: 932.33
+  dur: 23.32
   pictures:
   - file: visuals/backgrounds/an_p42_06.jpg
     from_words: Claude's own behaviour is
@@ -5798,7 +5813,7 @@ scenes:
       words: Claude's own behaviour is another risk
       arrives_on: another risk
       place: bottom left
-      at_about_s: 899.39
+      at_about_s: 933.83
     layout: photo
     rows:
     - c165
@@ -5818,7 +5833,7 @@ scenes:
       words: Its models have misbehaved in the past
       arrives_on: misbehaved in the past
       place: bottom left
-      at_about_s: 902.41
+      at_about_s: 936.85
     layout: photo
     rows:
     - c165
@@ -5838,7 +5853,7 @@ scenes:
       words: '"taking harmful actions that no user or third party directed"'
       arrives_on: harmful actions
       place: right third
-      at_about_s: 905.04
+      at_about_s: 939.48
       who: Anthropic prospectus
       when: 18 November 2026
       where: The company's own words
@@ -5862,7 +5877,7 @@ scenes:
       words: 'Subscription sales, music publishers, Reddit: alleged'
       arrives_on: subscriptions
       place: bottom left
-      at_about_s: 913.29
+      at_about_s: 947.73
     layout: photo
     rows:
     - c157
@@ -5877,14 +5892,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/an_p42_04.jpg
     from_words: and by music publishers,
-    words: and by music publishers, Reddit and four US states.
-    seconds: 3.33
+    words: and by music publishers, the website Reddit and four US states.
+    seconds: 4.07
     text:
       type: figure
       words: '16 December 2026: 4 states sue 9 AI companies'
       arrives_on: four US states
       place: top right
-      at_about_s: 916.56
+      at_about_s: 951.76
       number_style: C
     layout: photo
     rows:
@@ -5905,7 +5920,7 @@ scenes:
       words: Disputed by the company; unproven
       arrives_on: remain unproven
       place: bottom left
-      at_about_s: 919.65
+      at_about_s: 954.83
     layout: photo
     rows:
     - c221
@@ -5922,7 +5937,7 @@ scenes:
   headline: Who is left with the bill?
   spoken: Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill. Before the listing, he wrote that if Anthropic went public,
     "workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due".
-  t0: 920.47
+  t0: 955.65
   dur: 19.24
   pictures:
   - file: visuals/backgrounds/an_p43_10.jpg
@@ -5934,7 +5949,7 @@ scenes:
       words: 'Stay or leave: most spending promises remain'
       arrives_on: promises to spend
       place: top right
-      at_about_s: 923.34
+      at_about_s: 958.52
     layout: photo
     rows:
     - c83
@@ -5955,7 +5970,7 @@ scenes:
       words: Matt Scherer, a critic of the deals
       arrives_on: left with the bill
       place: bottom left
-      at_about_s: 928.32
+      at_about_s: 963.5
     layout: photo
     rows:
     - c149
@@ -5975,7 +5990,7 @@ scenes:
       words: Written before the listing
       arrives_on: went public
       place: bottom left
-      at_about_s: 932.71
+      at_about_s: 967.89
     layout: photo
     rows:
     - c149
@@ -5995,7 +6010,7 @@ scenes:
       words: '"workers, retail investors, and retirees will increasingly be left holding the bag"'
       arrives_on: holding the bag
       place: right third
-      at_about_s: 937.02
+      at_about_s: 972.2
       who: Matt Scherer
       when: 2 November 2026
       where: His argument, in Tech Policy Press
@@ -6019,7 +6034,7 @@ scenes:
       words: '"when Anthropic''s bills come due"'
       arrives_on: bills come due
       place: right third
-      at_about_s: 938.85
+      at_about_s: 974.03
       who: Matt Scherer
       when: 2 November 2026
       where: Tech Policy Press
@@ -6041,7 +6056,7 @@ scenes:
   spoken: He also says Anthropic and six of its suppliers "are essentially passing the same money back and forth". Anthropic's letter to the regulator covers one part of that, the clouds as customers. Up
     to June 2026, its two main computer suppliers bought too little from it to matter, though another cloud company was a meaningful customer. The part of the letter we can read doesn't deal with investors'
     money coming back as spending on computers. And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore".
-  t0: 939.71
+  t0: 974.89
   dur: 34.79
   pictures:
   - file: visuals/backgrounds/an_p44_10.jpg
@@ -6053,7 +6068,7 @@ scenes:
       words: Scherer on Anthropic and six suppliers
       arrives_on: six of its suppliers
       place: top right
-      at_about_s: 941.62
+      at_about_s: 976.8
       small: '"...to help mask the deteriorating state of their finances"'
     layout: photo
     rows:
@@ -6074,7 +6089,7 @@ scenes:
       words: '"are essentially passing the same money back and forth"'
       arrives_on: same money
       place: right third
-      at_about_s: 944.8
+      at_about_s: 979.98
       who: Matt Scherer
       when: 3 December 2026
       where: His view of Anthropic and six of its suppliers
@@ -6098,7 +6113,7 @@ scenes:
       words: 'The letter to the SEC: clouds as customers'
       arrives_on: to the regulator
       place: bottom left
-      at_about_s: 947.51
+      at_about_s: 982.69
     layout: photo
     rows:
     - c216
@@ -6118,7 +6133,7 @@ scenes:
       words: Its two main computer suppliers, to June 2026
       arrives_on: computer suppliers
       place: right third
-      at_about_s: 953.61
+      at_about_s: 988.79
       number_style: O
     layout: photo
     rows:
@@ -6139,7 +6154,7 @@ scenes:
       words: They bought too little from it to matter
       arrives_on: too little from it
       place: top right
-      at_about_s: 955.41
+      at_about_s: 990.59
     layout: photo
     rows:
     - c216
@@ -6159,7 +6174,7 @@ scenes:
       words: 'Another, unnamed cloud: a meaningful customer'
       arrives_on: meaningful customer
       place: bottom left
-      at_about_s: 959.4
+      at_about_s: 994.58
       small: It sold Anthropic an insignificant amount of computing
     layout: photo
     rows:
@@ -6181,7 +6196,7 @@ scenes:
       words: In the letter, some figures and one sentence are blacked out
       arrives_on: we can read
       place: bottom left
-      at_about_s: 962.44
+      at_about_s: 997.62
     layout: photo
     rows:
     - c290
@@ -6201,7 +6216,7 @@ scenes:
       words: 'Not in the part we can read: investors'' money coming back as computer spending'
       arrives_on: coming back
       place: top right
-      at_about_s: 965.35
+      at_about_s: 1000.53
     layout: photo
     rows:
     - c333
@@ -6221,7 +6236,7 @@ scenes:
       words: Joey Brookhart, analyst
       arrives_on: Joey Brookhart
       place: bottom left
-      at_about_s: 968.46
+      at_about_s: 1003.64
     layout: photo
     rows:
     - c154
@@ -6241,7 +6256,7 @@ scenes:
       words: '"Amazon doesn''t need to prop them up anymore"'
       arrives_on: prop them up
       place: right third
-      at_about_s: 973.08
+      at_about_s: 1008.26
       who: Joey Brookhart
       when: 19 November 2026
       where: To TechCrunch
@@ -6262,7 +6277,7 @@ scenes:
   headline: If the shop closed
   spoken: Another analyst, Gil Luria, looked at who would be hurt if everyone switched to other companies' AI. Anthropic, he said, would be "worth nothing". But "for Amazon and Google, the risk isn't actually
     that high because in that scenario, we're using other models". On his view, the shop could close and those two would serve somebody else. So who does end up with the money?
-  t0: 974.5
+  t0: 1009.68
   dur: 24.08
   pictures:
   - file: visuals/backgrounds/an_p45_01.jpg
@@ -6274,7 +6289,7 @@ scenes:
       words: 'Analyst Gil Luria: his opinion'
       arrives_on: Gil Luria
       place: bottom left
-      at_about_s: 975.46
+      at_about_s: 1010.64
     layout: photo
     rows:
     - c152
@@ -6295,7 +6310,7 @@ scenes:
       words: Who would be hurt if everyone switched?
       arrives_on: would be hurt
       place: top right
-      at_about_s: 976.96
+      at_about_s: 1012.14
     layout: photo
     rows:
     - c152
@@ -6315,7 +6330,7 @@ scenes:
       words: '"worth nothing"'
       arrives_on: worth nothing
       place: right third
-      at_about_s: 982.56
+      at_about_s: 1017.74
       who: Gil Luria
       when: 19 November 2026
       where: His opinion, if everyone switched
@@ -6339,7 +6354,7 @@ scenes:
       words: '"for Amazon and Google, the risk isn''t actually that high"'
       arrives_on: isn't actually that high
       place: left third
-      at_about_s: 985.86
+      at_about_s: 1021.04
       who: Gil Luria
       when: 19 November 2026
       where: To TechCrunch
@@ -6363,7 +6378,7 @@ scenes:
       words: '"we''re using other models"'
       arrives_on: other models
       place: right third
-      at_about_s: 989.69
+      at_about_s: 1024.87
       who: Gil Luria
       when: 19 November 2026
       where: His opinion
@@ -6387,7 +6402,7 @@ scenes:
       words: 'On his view: the shop could close'
       arrives_on: shop could close
       place: top right
-      at_about_s: 991.58
+      at_about_s: 1026.76
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6405,7 +6420,7 @@ scenes:
       words: So who ends up with the money?
       arrives_on: end up with the money
       place: bottom left
-      at_about_s: 996.7
+      at_about_s: 1031.88
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6420,7 +6435,7 @@ scenes:
   headline: Back to 2023
   spoken: Amodei half answered that in the Senate in July 2023, when he said Google's investment "came with a commitment to spend on the cloud". It was reported to be 300 million dollars then. Google has
     put in far more since, and has been promised at least about 121 billion.
-  t0: 998.58
+  t0: 1033.76
   dur: 18.14
   pictures:
   - file: visuals/backgrounds/an_p46_01.jpg
@@ -6432,7 +6447,7 @@ scenes:
       words: July 2023, in the Senate
       arrives_on: July 2023
       place: bottom left
-      at_about_s: 1001.64
+      at_about_s: 1036.82
       number_style: L
     layout: photo
     rows:
@@ -6453,7 +6468,7 @@ scenes:
       words: '"came with a commitment to spend on the cloud"'
       arrives_on: commitment to spend on the cloud
       place: left third
-      at_about_s: 1005.28
+      at_about_s: 1040.46
       who: Dario Amodei
       when: 25 July 2023
       where: US Senate, under oath
@@ -6477,7 +6492,7 @@ scenes:
       words: '2023, reported: $300m'
       arrives_on: 300 million
       place: right third
-      at_about_s: 1009.06
+      at_about_s: 1044.24
       number_style: C
     layout: photo
     rows:
@@ -6499,7 +6514,7 @@ scenes:
       words: 'Put in, November 2026 alone: $10bn'
       arrives_on: far more since
       place: top right
-      at_about_s: 1012.26
+      at_about_s: 1047.44
       number_style: T
     layout: photo
     rows:
@@ -6520,7 +6535,7 @@ scenes:
       words: 'Promised to Google: at least $121bn'
       arrives_on: 121 billion
       place: lower band, full width
-      at_about_s: 1015.96
+      at_about_s: 1051.14
       number_style: B
     layout: chart
     rows:
@@ -6560,7 +6575,7 @@ scenes:
   scene: p2
   headline: Our reading
   spoken: Here is our reading. Whoever puts the money in, most of it is on its way to the companies that own the computers.
-  t0: 1016.72
+  t0: 1051.9
   dur: 8.53
   pictures:
   - file: visuals/backgrounds/an_p47_01.jpg
@@ -6572,7 +6587,7 @@ scenes:
       words: Our reading
       arrives_on: our reading
       place: top right
-      at_about_s: 1017.35
+      at_about_s: 1052.53
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6590,7 +6605,7 @@ scenes:
       words: Whoever puts the money in
       arrives_on: most of it
       place: top right
-      at_about_s: 1020.53
+      at_about_s: 1055.71
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6608,7 +6623,7 @@ scenes:
       words: Most is on its way to the companies that own the computers
       arrives_on: own the computers
       place: top right
-      at_about_s: 1024.12
+      at_about_s: 1059.3
     layout: photo
     rows:
     - c168
@@ -6626,7 +6641,7 @@ scenes:
   headline: Follow one dollar
   spoken: For every dollar of sales in the first nine months of 2026, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that,
     even counting the listing money, covered only a bit over a quarter of what's been promised. And some of the new shareholders' money went to founders, for shares they sold.
-  t0: 1025.25
+  t0: 1060.43
   dur: 23.71
   pictures:
   - file: visuals/backgrounds/an_p48_01.jpg
@@ -6638,7 +6653,7 @@ scenes:
       words: 'The biggest cost: computers, January to September 2026'
       arrives_on: computers
       place: top right
-      at_about_s: 1030.91
+      at_about_s: 1066.09
       number_style: C
     layout: photo
     rows:
@@ -6661,7 +6676,7 @@ scenes:
       words: Mostly not serving customers, January to September 2026 (our sum)
       arrives_on: for serving customers
       place: bottom left
-      at_about_s: 1033.59
+      at_about_s: 1068.77
       number_style: O
     layout: photo
     rows:
@@ -6682,7 +6697,7 @@ scenes:
       words: An investor's dollar goes into a till
       arrives_on: into a till
       place: top right
-      at_about_s: 1036.68
+      at_about_s: 1071.86
     layout: photo
     rows:
     - c238
@@ -6702,7 +6717,7 @@ scenes:
       words: A bit over a quarter of the promises covered
       arrives_on: over a quarter
       place: lower band, full width
-      at_about_s: 1041.26
+      at_about_s: 1076.44
       number_style: G
     layout: chart
     rows:
@@ -6734,7 +6749,7 @@ scenes:
       words: Some new money went to the founders
       arrives_on: new shareholders' money
       place: bottom left
-      at_about_s: 1044.86
+      at_about_s: 1080.04
     layout: photo
     rows:
     - c182
@@ -6751,7 +6766,7 @@ scenes:
   headline: Two unknowns
   spoken: Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far. Anthropic says what it has promised the biggest of them,
     not what it has paid them.
-  t0: 1048.96
+  t0: 1084.14
   dur: 15.17
   pictures:
   - file: visuals/backgrounds/an_p49_01.jpg
@@ -6763,7 +6778,7 @@ scenes:
       words: Will the customers keep paying?
       arrives_on: keep paying
       place: top right
-      at_about_s: 1053.06
+      at_about_s: 1088.24
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6781,7 +6796,7 @@ scenes:
       words: Paid so far? Not published by Anthropic
       arrives_on: paid so far
       place: bottom left
-      at_about_s: 1057.38
+      at_about_s: 1092.56
     layout: photo
     rows:
     - c320
@@ -6803,7 +6818,7 @@ scenes:
       words: It says what it has promised the biggest of them
       arrives_on: has promised
       place: top right
-      at_about_s: 1059.76
+      at_about_s: 1094.94
     layout: photo
     rows:
     - c320
@@ -6823,7 +6838,7 @@ scenes:
       words: It does not say what it has paid
       arrives_on: what it has paid
       place: bottom left
-      at_about_s: 1062.27
+      at_about_s: 1097.45
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6838,7 +6853,7 @@ scenes:
   headline: Two dates to watch
   spoken: SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029. By the end of March 2027, their fixed periods will be over, and either side can then walk away on 90
     days' notice. Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.
-  t0: 1064.13
+  t0: 1099.31
   dur: 23.7
   pictures:
   - file: visuals/backgrounds/an_p50_05.jpg
@@ -6850,7 +6865,7 @@ scenes:
       words: 'SpaceX: up to about $120bn, into 2029'
       arrives_on: 120 billion
       place: top right
-      at_about_s: 1067.35
+      at_about_s: 1102.53
       number_style: C
     layout: photo
     rows:
@@ -6872,7 +6887,7 @@ scenes:
       words: By the end of March 2027
       arrives_on: March 2027
       place: bottom left
-      at_about_s: 1070.78
+      at_about_s: 1105.96
       number_style: L
     layout: photo
     rows:
@@ -6893,7 +6908,7 @@ scenes:
       words: Then either side can leave on 90 days' notice
       arrives_on: 90 days
       place: top right
-      at_about_s: 1077.1
+      at_about_s: 1112.28
       number_style: C
     layout: photo
     rows:
@@ -6914,7 +6929,7 @@ scenes:
       words: 'Full-year 2026 results: date not announced'
       arrives_on: results for the whole
       place: bottom left
-      at_about_s: 1079.0
+      at_about_s: 1114.18
       number_style: O
     layout: photo
     rows:
@@ -6935,7 +6950,7 @@ scenes:
       words: 'Watch: sales against the promises'
       arrives_on: kept up with the promises
       place: top right
-      at_about_s: 1086.15
+      at_about_s: 1121.33
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6950,7 +6965,7 @@ scenes:
   headline: Your turn
   spoken: This video is for education only, not investment advice. In that Senate room in 2023, the string on Google's money led to the back door. If you'd been the senator, what would you have asked Amodei
     next?
-  t0: 1087.83
+  t0: 1123.01
   dur: 13.7
   pictures:
   - file: visuals/backgrounds/an_p51_01.jpg
@@ -6962,7 +6977,7 @@ scenes:
       words: Education only, not investment advice
       arrives_on: not investment advice
       place: bottom left
-      at_about_s: 1089.87
+      at_about_s: 1125.05
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6980,7 +6995,7 @@ scenes:
       words: '2023: Google''s string led to the back door'
       arrives_on: back door
       place: right third
-      at_about_s: 1096.39
+      at_about_s: 1131.57
       number_style: T
     layout: photo
     rows:
@@ -7002,7 +7017,7 @@ scenes:
       words: What would you have asked him?
       arrives_on: asked Amodei next
       place: left third
-      at_about_s: 1100.31
+      at_about_s: 1135.49
     layout: photo
     credit: PAINTED PORTRAIT
     shot:
