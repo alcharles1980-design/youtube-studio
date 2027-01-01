@@ -1,5 +1,9 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 11 (1 Jan 2027): draft 10 with one sentence of the Hook (paragraph 3, last sentence) rewritten after Albert's note on another video's opening, that it does not say what the viewer will gain. No other spoken word, card or note changed.
+- "By the end, you'll know what Nvidia got for its money, why we think it paid, and what Marvell's boss gives up in deals like this." (ours or narration; it promises what these rows back: c01, c261) <- (research/sources/marvell-2026-03-31-8k-nvidia-preferred.txt): "completed the issuance and sale of 2,000,000 shares of the Company’s Series A Convertible Preferred Stock, par value $0.002 per share (the"; (research/sources/marvell-2017-11-20-8k-cavium.txt): "Marvell will pay Cavium shareholders $40.00 in cash and 2.1757 Marvell common shares for each share of Cavium common stock."
+  It replaces "We'll set his answer against the filings, and the story of the man who runs Marvell." Where it is taught: what Nvidia got, chapter 4; why we think it paid, chapter 4 and Payoff; what Murphy gives up, chapters 3, 5, 6 and Payoff.
+
 Draft 10 (1 Jan 2027): draft 9 plus one sentence in chapter 6, approved by Albert word for word ("Yes add", 1 Jan 2027, memory/DECISIONS.md). No other spoken word changed. The paragraph's picture note gains two dated filings and their source.
 - "In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026." (c319, c320, c322) <- (research/sources/nvidia-8k-2026-11-23-cover-and-exhibit.txt): "On November 22, 2026, the Board of Directors of NVIDIA Corporation reinstated Jen-Hsun Huang as NVIDIA’s President, Chief Executive Officer and member of the Board of Directors, effective immediately."
 

@@ -2,6 +2,8 @@
 
 **Corrected 31 Dec 2026, after script draft 9 was frozen, so that this page matches the script** (late fresh read: `audits/2026-12-31_outline_fresh_read.md`; answers: `audits/2026-12-31_outline_read_answers.md`; `handoff/16`): the unnamed customer's right came after Amazon's; no "test" is promised; "a fantastic investment for us" is placed; Google's sum is per year, not 14 times; the jury card shows no sum. Other parts still show the plan for draft 4: where they differ from `script.md`, the script is right.
 
+**Changed 1 Jan 2027 (script draft 11):** the opening's line at 20-32 s no longer says that his answer is set against the filings. It says what the viewer will know by the end: what Nvidia got (chapter 4), why we think it paid (chapter 4, ending), and what Marvell's boss gives up in deals like this (chapters 3, 5, 6, ending).
+
 **Added 1 Jan 2027 (script draft 10, Albert: "Yes add"):** one spoken sentence in chapter 6, beat 3b, on Nvidia's own chief executive (c319, c320, c322).
 
 Built only from `claims.yaml` (c01-c286, c309 to c311 added 31 Dec 2026, and c319 to c322 added 1 Jan 2027); a row id stands beside every number. A line marked REQUEST has no row yet and may not be spoken or shown until it has one. Company, angle and both titles approved by Albert, 30 Dec 2026.
