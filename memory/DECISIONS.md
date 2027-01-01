@@ -234,3 +234,4 @@
 
 ## Albert, 1 Jan 2027 03:06 ET: Marvell, one line added to chapter 6
 - Asked: "Should we add this line to chapter 6? *In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026.*" Albert (source: chat): "Yes add". Rows c319 and c320. It names no cause and no link to Marvell's price.
+- 1 Jan 2027 04:43 ET: Albert, told that Nvidia's 8-K of 9 Dec 2026 gives a reason for its chief executive's resignation (its code of conduct and conflict of interest policy) and shown a wording with it, on the chapter 6 line: "For nvdia line keep as is". The approved line stays; the reason is not spoken.
