@@ -1,0 +1,376 @@
+chapter: "Chapter 7: You never know"
+paragraphs: [36, 41]
+scenes:
+- p: 36
+  id: c7a
+  headline: Better news the day before
+  src: 'Facts: Marvell results and earnings call, 1 Dec 2026; our sum.'
+  pics:
+  - f: The day before
+    'on': better news
+    t: 'The day before: better business news'
+    k: date
+    at: BL
+    sh: w o g p w
+    set: sunrise over office tower
+    s: sunrise gleaming on a modern glass office tower seen from below
+    rows: [c170]
+  - f: Marvell had just
+    'on': record quarter
+    t: 'A record quarter: $3.16bn of sales'
+    k: figure
+    at: TR
+    sh: m i g p c
+    set: trophy on a shelf
+    s: a plain silver cup on a wooden shelf lit from above
+    rows: [c170]
+  - f: and he'd raised
+    'on': 22 billion
+    t: 'Forecast to January 2028: over $22bn'
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: stone path up a hill
+    s: a winding stone path climbing a steep hill toward a bright summit
+    rows: [c185]
+    g: {design: number, id: c185, label: of sales forecast for the year to January 2028, places: 0}
+  - f: That would be
+    'on': two and a half times
+    t: 2.7 times last year, if it happens
+    k: sum
+    at: LB
+    sh: c i g p w
+    set: short and tall glass
+    s: a short glass and a very tall glass of water on a counter side by side
+    rows: [c185, c140, c299]
+    g:
+      title: 'SALES: REAL AND FORECAST'
+      bars:
+      - {label: 'Sold, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': That would, colour: cyan}
+      - {label: 'Forecast, year to Jan 2028', value: 22000000000, shown: over $22bn, claim: c185, 'on': two and a half, colour: yellow}
+  - f: It's only
+    'on': forecast
+    t: A forecast; buyers still have to come
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: compass on chart table
+    s: a brass compass on a blank chart table, soft light
+    rows: [c185]
+- p: 37
+  id: c7b
+  headline: A few names do the buying
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.'
+  pics:
+  - f: Marvell's report from
+    'on': few names
+    t: Few names do the buying
+    k: label
+    at: TR
+    sh: m i g p c
+    set: two large keys on ring
+    s: two large old keys on a thin ring, on dark slate
+    rows: [c230, c231]
+  - f: In that same
+    'on': 22 percent
+    t: 'One unnamed customer: 22% of sales'
+    k: figure
+    at: LB
+    sh: c i g p w
+    set: scoop out of chip mound
+    s: a warehouse bin with one large empty scoop taken out of a mound of chips
+    rows: [c230]
+    g:
+      rings:
+      - {share: 0.22, shown: 22%, label: 'one customer, not named, Aug to Oct 2026', claim: c230, 'on': 22 percent, colour: yellow}
+      title: SALES BY BUYER
+  - f: and one unnamed
+    'on': 46 percent
+    t: 'One unnamed distributor: 46%'
+    k: figure
+    at: LB
+    sh: m i g p w
+    set: distribution warehouse trucks
+    s: a large distribution warehouse with many loading bays and trucks in afternoon light
+    rows: [c231]
+    g:
+      rings:
+      - {share: 0.46, shown: 46%, label: one distributor (it sells on to others), claim: c231, 'on': 46 percent, colour: cyan}
+      title: SALES THROUGH A DISTRIBUTOR
+  - f: Together
+    'on': two thirds
+    t: 'Together: 68%, about two thirds'
+    k: figure
+    at: LB
+    sh: w i g p c
+    set: two thick pipes into tank
+    s: two very thick pipes and a few thin ones feeding a large tank in a plant
+    rows: [c232]
+    g:
+      rings:
+      - {share: 0.68, shown: 68%, label: from those two names (our sum), claim: c232, 'on': two thirds, colour: orange}
+      title: TWO NAMES
+- p: 37
+  id: c7c
+  headline: What the report warns
+  src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
+  pics:
+  - f: The report also
+    'on': their own chips
+    t: Big customers may make their own chips
+    k: label
+    at: TR
+    sh: m i g d c
+    set: orange slip on report
+    s: a thick report with a plain orange slip clipped to it, cool light
+    rows: [c234]
+    g:
+      title: MARVELL'S OWN WARNING
+      note: Form 10-Q, 1 December 2026
+      lines:
+      - {text: some large customers may begin developing and making their own semiconductor solutions, 'on': their own chips}
+  - f: and that many
+    'on': cancelled
+    t: Orders can be cancelled at short notice
+    k: label
+    at: BL
+    sh: c i g d c
+    set: torn order form
+    s: a plain torn paper order form on a metal desk, close
+    rows: [c235]
+    g:
+      title: AND ITS ORDERS
+      note: Form 10-Q, 1 December 2026
+      lines:
+      - {text: 'cancel, change or delay product purchase commitments with relatively short notice to us', 'on': cancelled}
+- p: 38
+  id: c7d
+  headline: “But you never know”
+  src: 'Facts: Marvell earnings call transcript, 1 Dec 2026.'
+  pics:
+  - f: On that day's
+    'on': AI spending
+    t: 'The worry: will AI spending last?'
+    k: key phrase
+    at: TR
+    sh: w o g p c
+    set: data hall fading into fog
+    s: a long data centre building at night with a few lights fading into fog
+    rows: [c238]
+  - f: '"We think'
+    'on': never know
+    t: '"We think we''ve got it captured in terms of the risks, but you never know"'
+    k: quote
+    at: R
+    sh: m i g p w
+    set: conference speaker telephone
+    s: a conference speaker telephone on a dark table, one lamp, the right half plain dark
+    rows: [c239]
+    q: {who: Matt Murphy, when: 1 December 2026, where: earnings call}
+- p: 39
+  id: c7e
+  headline: So why did Nvidia pay?
+  src: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026.'
+  pics:
+  - f: So why
+    'on': competitor
+    t: So why pay a competitor $2bn?
+    k: key phrase
+    at: LB
+    sh: m i g p c
+    set: magnifier over two reports
+    s: a brass magnifying glass lying across two bound reports on a dark desk
+    rows: [c02]
+  - f: Huang's own
+    'on': ecosystem
+    t: 'Huang''s answer: it grows Nvidia''s ecosystem'
+    k: label
+    at: TR
+    sh: w o a p w
+    set: garden of branching paths
+    s: a large formal garden with many paths branching from one centre, seen from above in sun
+    rows: [c274]
+  - f: and that he wanted
+    'on': stake
+    t: And he wanted a stake
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: small flag on hill
+    s: a small plain flag planted on a green hill at morning
+    rows: [c276]
+  - f: The reading
+    'on': fits best
+    t: Our reading, shared by Tom's Hardware
+    k: label
+    at: TR
+    sh: c o g p c
+    set: two readers at a table
+    s: two people seen from behind reading printed pages at a wooden table by a window
+    rows: [c27]
+    people: true
+  - f: is that Nvidia
+    'on': data centre
+    t: 'Our reading: stay in the data centre'
+    k: key phrase
+    at: BL
+    sh: c i g p w
+    set: one green module in rack
+    s: one single green lit module among grey ones in a tall rack, close
+    rows: [c28, c27]
+  - f: even when a
+    'on': its own chip
+    t: Even when the customer designs the chip
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: hand sketching chip square
+    s: a hand sketching a square layout with coloured pencils on graph paper
+    rows: [c28]
+    people: true
+  - f: It fits what
+    'on': agreed to build
+    t: It fits the deal and Taipei
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: bridge halves nearly meeting
+    s: a bridge under construction with both halves nearly meeting, warm light
+    rows: [c10, c16]
+  - {f: That still, 'on': proof, t: 'It fits, but that is not proof', k: key phrase, at: BL, sh: m i g p c, set: jigsaw with one gap, s: 'a nearly finished plain jigsaw with one piece missing, cool light'}
+- p: 40
+  id: c7f
+  headline: Two more readings
+  src: 'Facts: CNBC, 31 Mar 2026; joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
+  pics:
+  - f: A second reading
+    'on': light
+    t: 'Reading two: light'
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: prism splitting light
+    s: a glass prism splitting a white beam into colours on a dark table
+    rows: [c13]
+  - f: Nvidia and Marvell agreed
+    'on': work on it
+    t: They agreed to work on light together
+    k: label
+    at: BL
+    sh: m i g p c
+    set: hands adjusting lens mount
+    s: two researchers’ hands adjusting a lens mount on an optics table
+    rows: [c13]
+    people: true
+  - f: and Nvidia bought
+    'on': laser maker
+    t: And bought into a laser maker in March
+    k: date
+    at: TR
+    sh: c i g p w
+    set: calendar with two squares
+    s: a blank month calendar with two circled squares and a red marker on a desk
+    rows: [c37, c01]
+  - f: The third
+    'on': make money
+    t: 'Reading three: plain money-making'
+    k: key phrase
+    at: BL
+    sh: m i g p w
+    set: savings jar with sprout
+    s: a glass jar nearly full of coins with a little green plant growing from it
+    rows: [c276]
+  - f: Huang himself
+    'on': fantastic
+    t: '"A fantastic investment for us"'
+    k: quote
+    at: R
+    sh: c i g p c
+    set: morning window with coffee
+    s: a warm morning window with a coffee cup and a newspaper with blank pages, the right half soft
+    rows: [c276]
+    q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
+  - f: Nothing we read
+    'on': rules
+    t: Nothing we read rules any out
+    k: key phrase
+    at: TR
+    sh: m i g p c
+    set: three closed doors in row
+    s: three identical closed wooden doors side by side in a pale corridor
+    rows: [c27]
+- p: 41
+  id: c7g
+  headline: 'The other half: Murphy'
+  src: 'Facts: Marvell''s keynote video, 2 Jun 2026; Forms 8-K, 2 Dec 2024 and 19 Aug 2026.'
+  pics:
+  - {f: That's Nvidia, 'on': Murphy, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: head chair by window, s: an empty leather chair at the head of a long table by a sunlit window}
+  - f: He took over
+    'on': toy
+    t: 'Big win at the start: a toy'
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: toy house in corner
+    s: a small pink toy house forgotten in a dusty corner with a shaft of light
+    rows: [c131]
+  - f: and he bet
+    'on': data centre
+    t: He bet its future on data centres
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: data campus from a hill
+    s: a vast data centre campus at night with thousands of small blue lights seen from a hill
+    rows: [c136]
+  - f: By 2026
+    'on': custom chip agreements
+    t: 'By 2026: Amazon and Google deals'
+    k: date
+    at: TR
+    sh: w o a p w
+    set: two halls linked by road
+    s: two huge data halls linked by one long straight road seen from above at dusk
+    rows: [c83, c60]
+- p: 41
+  id: c7h
+  headline: Pieces of Marvell
+  src: 'Facts: Marvell Forms 8-K, 2017 to 2026; Form 10-Q, 1 Dec 2026.'
+  pics:
+  - {f: So whichever, 'on': buy into, t: 'Our view: the bet gave something to buy', k: key phrase, at: LB, sh: m i g p w, set: young tree in empty lot, s: 'a sturdy young tree grown in a former empty lot, golden light'}
+  - f: and that to keep
+    'on': piece of Marvell
+    t: He keeps handing over pieces of Marvell
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: tart slices on plates
+    s: a round tart with several slices already lifted onto small plates, side light
+    rows: [c85]
+  - f: Cavium's and
+    'on': shares
+    t: 'Cavium''s and Inphi''s owners: paid in shares'
+    k: label
+    at: BL
+    sh: m i g p c
+    set: share papers in a fan
+    s: several plain share certificates fanned out on a dark table
+    rows: [c261, c298]
+  - f: Amazon and Google got
+    'on': buy in
+    t: 'Amazon and Google: rights to buy in'
+    k: label
+    at: TR
+    sh: c i g p w
+    set: two keys on two hooks
+    s: two brass keys hanging on two separate hooks on a dark wood board
+    rows: [c81, c63]
+  - f: And a competitor
+    'on': stake
+    t: And a competitor got a stake
+    k: key phrase
+    at: BL
+    sh: w o g p c
+    set: fox beside a henhouse
+    s: a wooden henhouse at dusk with a quiet fox shadow nearby in the field
+    rows: [c01]

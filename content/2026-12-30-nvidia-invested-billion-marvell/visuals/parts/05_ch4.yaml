@@ -242,13 +242,22 @@ scenes:
   src: 'Facts: joint release, 31 Mar 2026; proxy statement, 13 May 2026.'
   pics:
   - f: So a customer
-    'on': parts all around
-    t: Own chip inside, Nvidia parts around
+    'on': own AI chip
+    t: A customer’s own chip, made with Marvell
     k: key phrase
     at: BL
     sh: m i g p c
     set: chip socket surrounded by parts
     s: a single empty square socket on a large board ringed by many small components, overhead view
+    rows: [c304]
+  - f: and still have
+    'on': Nvidia parts
+    t: And still with Nvidia parts around it
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: green chips around gold one
+    s: one gold coloured chip surrounded by several green lit chips on a board, close
     rows: [c304]
   - f: They'll also work
     'on': light

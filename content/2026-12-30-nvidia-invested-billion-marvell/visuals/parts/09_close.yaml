@@ -1,0 +1,103 @@
+chapter: "Close"
+paragraphs: [42, 43]
+scenes:
+- p: 42
+  id: cz1
+  headline: Two dates to watch
+  src: 'Facts: joint prospectus, 22 Dec 2026; Marvell investor calendar, read 30 Dec 2026.'
+  pics:
+  - f: Two moments
+    'on': tell us more
+    t: Two moments will tell us more
+    k: key phrase
+    at: BL
+    sh: m i g p c
+    set: two wall clocks
+    s: two identical wall clocks on a plain wall showing different times
+    rows: [c52]
+  - f: One is
+    'on': 9 February 2027
+    t: '9 February 2027: votes on Lumentum'
+    k: date
+    at: TR
+    sh: c i g p c
+    set: circled calendar square
+    s: a close view of a blank calendar page with one square circled in red
+    rows: [c52]
+  - f: The other
+    'on': next set of results
+    t: 'Next results: no date yet'
+    k: date
+    at: BL
+    sh: m i g p w
+    set: empty speaker podium
+    s: an empty speaker podium with a microphone in a bright hall
+    rows: [c245]
+  - f: They'll show
+    'on': so few names
+    t: Do sales still run through a few names?
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: crowded small boat harbour
+    s: a harbour crowded with many small boats under a bright sky
+    rows: [c232]
+- p: 43
+  id: cz2
+  headline: Still the Switzerland?
+  src: 'Facts: Marvell Forms 8-K, 2 Dec 2024, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
+  pics:
+  - f: Nvidia's stake
+    'on': working with others
+    t: Nvidia's stake hasn't stopped other work
+    k: key phrase
+    at: BL
+    sh: w o a p w
+    set: ships leaving harbour
+    s: a busy harbour with ships leaving in many directions seen from above at morning
+    rows: [c60]
+  - f: Four months
+    'on': agreement with Google
+    t: 'Four months later: the Google deal'
+    k: date
+    at: TR
+    sh: m i g p c
+    set: handshake in bright lobby
+    s: two people seen from behind shaking hands in a bright modern lobby
+    rows: [c60]
+    people: true
+  - f: But Nvidia is now
+    'on': all at once
+    t: Part-owner, partner and competitor
+    k: sum
+    at: LB
+    sh: m i g p w
+    set: three coloured threads
+    s: three coloured threads twisted into one cord on a wooden table
+    rows: [c01, c10, c23]
+    g:
+      list:
+      - {n: 1, text: 'Part-owner: preferred shares', 'on': part-owner}
+      - {n: 2, text: 'Partner: NVLink Fusion', 'on': partner}
+      - {n: 3, text: 'Competitor: its annual report', 'on': competitor}
+      title: NVIDIA, ALL AT ONCE
+  - {f: This video is, 'on': not investment advice, t: Education only. Not investment advice., k: label, at: BL, sh: c i g p c, set: open notebook and pen, s: 'an open blank notebook with a pen on a quiet desk, soft lamp'}
+  - f: In Taipei
+    'on': everybody
+    t: '"We work with everybody"'
+    k: quote
+    at: R
+    sh: w o a p w
+    set: mountain pass road
+    s: a road through a high Alpine pass seen from above on a clear morning, the right half sky
+    rows: [c286]
+    q: {who: Matt Murphy, when: 2 June 2026, where: Taipei}
+  - f: Do you think
+    'on': Switzerland
+    t: Can Marvell stay the Switzerland of its industry?
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: lake village at sunset
+    s: a quiet lake village below snow mountains at warm sunset
+    rows: [c286]

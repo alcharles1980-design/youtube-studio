@@ -8,13 +8,22 @@ scenes:
   pics:
   - {f: To get there, 'on': shopping, t: 'To get there, he bought companies', k: key phrase, at: BL, sh: m i g p w, set: shop window of circuit boards, s: 'a lit shop window at night displaying assorted circuit boards on stands, no signs'}
   - f: In December 2016
-    'on': 4 names
+    'on': a slide
     t: 'December 2016: a slide with 4 names'
     k: date
     at: TR
     sh: c i g d c
     set: blank slide on a screen
     s: a projected slide of four blank pale boxes glowing on a dark meeting room wall, winter window
+    rows: [c138]
+  - f: with 4 names
+    'on': 4 names
+    t: Four companies on one slide
+    k: key phrase
+    at: BL
+    sh: m o g p c
+    set: winter board window snow
+    s: snow falling outside the tall window of a quiet meeting room at dusk
     rows: [c138]
   - f: and Marvell went
     'on': 3 of them

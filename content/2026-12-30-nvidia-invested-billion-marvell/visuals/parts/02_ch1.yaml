@@ -159,6 +159,15 @@ scenes:
     set: closed file in a meeting room
     s: a single closed grey file on a long polished meeting table in an empty meeting room, morning light
     rows: [c113]
+  - f: how some sales
+    'on': recorded
+    t: 'The question: how sales were recorded'
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: stacked invoices with clips
+    s: a tall stack of plain invoices held with metal clips on a finance desk
+    rows: [c113]
   - f: The committee
     'on': identified no fraudulent
     t: '"Identified no fraudulent activity"'
@@ -235,6 +244,15 @@ scenes:
     sh: w i g p c
     set: two empty head chairs
     s: two empty leather chairs at the head of a long table in evening light, turned away
+    rows: [c115]
+  - f: who ran the company
+    'on': the company
+    t: The two founders who ran it
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: founders parking spaces empty
+    s: two empty reserved parking spaces outside a low office building at sunset, no lettering
     rows: [c115]
   - f: Sehat Sutardja and
     'on': Weili Dai

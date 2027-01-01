@@ -48,6 +48,14 @@
   "setting": "two runners on a track"
  },
  "mv_p02_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "marked line in a report"
+ },
+ "mv_p02_03": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -55,7 +63,7 @@
   "tone": "warm",
   "setting": "single press sheet on a lectern"
  },
- "mv_p02_03": {
+ "mv_p02_04": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
@@ -63,7 +71,7 @@
   "tone": "warm",
   "setting": "television studio behind cameras"
  },
- "mv_p02_04": {
+ "mv_p02_05": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -71,7 +79,7 @@
   "tone": "cool",
   "setting": "studio camera lens"
  },
- "mv_p02_05": {
+ "mv_p02_06": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -79,7 +87,7 @@
   "tone": "warm",
   "setting": "stack of filing folders"
  },
- "mv_p02_06": {
+ "mv_p02_07": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
@@ -96,6 +104,14 @@
   "setting": "conference hall stage spotlight"
  },
  "mv_p03_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "Taipei skyline morning"
+ },
+ "mv_p03_03": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -103,7 +119,7 @@
   "tone": "warm",
   "setting": "Alpine valley at morning"
  },
- "mv_p03_03": {
+ "mv_p03_04": {
   "framing": "close",
   "place": "outside",
   "angle": "ground",
@@ -320,6 +336,14 @@
   "setting": "closed file in a meeting room"
  },
  "mv_p10_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "stacked invoices with clips"
+ },
+ "mv_p10_03": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -327,7 +351,7 @@
   "tone": "cool",
   "setting": "magnifier over ledger pages"
  },
- "mv_p10_03": {
+ "mv_p10_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -335,7 +359,7 @@
   "tone": "warm",
   "setting": "calendar page and rubber stamp"
  },
- "mv_p10_04": {
+ "mv_p10_05": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -343,7 +367,7 @@
   "tone": "cool",
   "setting": "tired desk at night"
  },
- "mv_p10_05": {
+ "mv_p10_06": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
@@ -351,7 +375,7 @@
   "tone": "cool",
   "setting": "Washington agency building"
  },
- "mv_p10_06": {
+ "mv_p10_07": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -359,7 +383,7 @@
   "tone": "warm",
   "setting": "investor reading at a window"
  },
- "mv_p10_07": {
+ "mv_p10_08": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -376,6 +400,14 @@
   "setting": "two empty head chairs"
  },
  "mv_p11_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "founders parking spaces empty"
+ },
+ "mv_p11_03": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -383,7 +415,7 @@
   "tone": "warm",
   "setting": "box of desk belongings"
  },
- "mv_p11_03": {
+ "mv_p11_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -391,7 +423,7 @@
   "tone": "cool",
   "setting": "blank filed form"
  },
- "mv_p11_04": {
+ "mv_p11_05": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -568,6 +600,14 @@
   "setting": "blank slide on a screen"
  },
  "mv_p17_03": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "winter board window snow"
+ },
+ "mv_p17_04": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
@@ -949,9 +989,17 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "laser beam across bench"
+  "setting": "green chips around gold one"
  },
  "mv_p25_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "laser beam across bench"
+ },
+ "mv_p25_07": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -959,7 +1007,7 @@
   "tone": "cool",
   "setting": "filed proxy statement page"
  },
- "mv_p25_07": {
+ "mv_p25_08": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -1326,5 +1374,701 @@
   "kind": "photo",
   "tone": "cool",
   "setting": "covered shape under cloth"
+ },
+ "mv_p31_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "restaurant table for two"
+ },
+ "mv_p31_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two wine glasses and candle"
+ },
+ "mv_p31_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "red laser on optics bench"
+ },
+ "mv_p31_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "laser factory exterior"
+ },
+ "mv_p31_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "five tokens four and half"
+ },
+ "mv_p31_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "fibre bundle glowing"
+ },
+ "mv_p31_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "laser diodes in a tray"
+ },
+ "mv_p31_08": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "long table two chair colours"
+ },
+ "mv_p31_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "poker chips pushed forward"
+ },
+ "mv_p32_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty trading floor at dawn"
+ },
+ "mv_p32_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "mountain cliff drop"
+ },
+ "mv_p32_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "wrapped parcel on scales"
+ },
+ "mv_p32_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "conference hotel entrance"
+ },
+ "mv_p32_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "stage with two chairs angled"
+ },
+ "mv_p32_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "speaker chair and glass"
+ },
+ "mv_p32_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "tide pulling back beach"
+ },
+ "mv_p32_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "weighing coin against gear"
+ },
+ "mv_p32_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two anchors one deeper"
+ },
+ "mv_p32_10": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "engineers choosing a design"
+ },
+ "mv_p32_11": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "hourglass on a desk"
+ },
+ "mv_p32_12": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "seedling in cracked earth"
+ },
+ "mv_p33_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "bridge between two banks"
+ },
+ "mv_p33_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "two identical cash bundles"
+ },
+ "mv_p33_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "two bookmarks in one report"
+ },
+ "mv_p33_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "new factory under construction"
+ },
+ "mv_p33_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "signed purchase order"
+ },
+ "mv_p33_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two calendar sheets"
+ },
+ "mv_p33_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "big fish and small fish sculpture"
+ },
+ "mv_p33_08": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two hands clasped over table"
+ },
+ "mv_p33_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two jars with coins"
+ },
+ "mv_p34_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two ballot boxes side"
+ },
+ "mv_p34_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "auditorium few seats lit"
+ },
+ "mv_p35_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "hand with pencil on sheet"
+ },
+ "mv_p35_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "brass tokens swapping"
+ },
+ "mv_p35_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "coins heaped on ledger"
+ },
+ "mv_p35_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "two streams joining"
+ },
+ "mv_p35_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two brass switches on"
+ },
+ "mv_p35_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "filled grain silo"
+ },
+ "mv_p35_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "banknotes in two bags"
+ },
+ "mv_p35_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "one seed on spoon"
+ },
+ "mv_p35_09": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty captain chair at wheel"
+ },
+ "mv_p36_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "sunrise over office tower"
+ },
+ "mv_p36_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "trophy on a shelf"
+ },
+ "mv_p36_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "stone path up a hill"
+ },
+ "mv_p36_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "short and tall glass"
+ },
+ "mv_p36_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "compass on chart table"
+ },
+ "mv_p37_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two large keys on ring"
+ },
+ "mv_p37_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "scoop out of chip mound"
+ },
+ "mv_p37_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "distribution warehouse trucks"
+ },
+ "mv_p37_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "two thick pipes into tank"
+ },
+ "mv_p37_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "orange slip on report"
+ },
+ "mv_p37_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "torn order form"
+ },
+ "mv_p38_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "data hall fading into fog"
+ },
+ "mv_p38_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "conference speaker telephone"
+ },
+ "mv_p39_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "magnifier over two reports"
+ },
+ "mv_p39_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "garden of branching paths"
+ },
+ "mv_p39_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "small flag on hill"
+ },
+ "mv_p39_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two readers at a table"
+ },
+ "mv_p39_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one green module in rack"
+ },
+ "mv_p39_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "hand sketching chip square"
+ },
+ "mv_p39_07": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "bridge halves nearly meeting"
+ },
+ "mv_p39_08": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "jigsaw with one gap"
+ },
+ "mv_p40_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "prism splitting light"
+ },
+ "mv_p40_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "hands adjusting lens mount"
+ },
+ "mv_p40_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "calendar with two squares"
+ },
+ "mv_p40_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "savings jar with sprout"
+ },
+ "mv_p40_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "morning window with coffee"
+ },
+ "mv_p40_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "three closed doors in row"
+ },
+ "mv_p41_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "head chair by window"
+ },
+ "mv_p41_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "toy house in corner"
+ },
+ "mv_p41_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "data campus from a hill"
+ },
+ "mv_p41_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two halls linked by road"
+ },
+ "mv_p41_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "young tree in empty lot"
+ },
+ "mv_p41_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "tart slices on plates"
+ },
+ "mv_p41_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "share papers in a fan"
+ },
+ "mv_p41_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two keys on two hooks"
+ },
+ "mv_p41_09": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "fox beside a henhouse"
+ },
+ "mv_p42_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two wall clocks"
+ },
+ "mv_p42_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "circled calendar square"
+ },
+ "mv_p42_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "empty speaker podium"
+ },
+ "mv_p42_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "crowded small boat harbour"
+ },
+ "mv_p43_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "ships leaving harbour"
+ },
+ "mv_p43_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "handshake in bright lobby"
+ },
+ "mv_p43_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "three coloured threads"
+ },
+ "mv_p43_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "open notebook and pen"
+ },
+ "mv_p43_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "mountain pass road"
+ },
+ "mv_p43_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "lake village at sunset"
  }
 }

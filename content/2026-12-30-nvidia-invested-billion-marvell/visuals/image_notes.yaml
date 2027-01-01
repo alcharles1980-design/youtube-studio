@@ -39,29 +39,35 @@ images:
     people: true
   mv_p02_02:
     p: 2
+    note: an open thick report with one line under a yellow highlighter, the print too soft to read, lamp.
+    w: 1920
+    h: 1088
+    setting: marked line in a report
+  mv_p02_03:
+    p: 2
     note: a single plain white sheet on a wooden lectern in an empty press room, soft light.
     w: 1920
     h: 1088
     setting: single press sheet on a lectern
-  mv_p02_03:
+  mv_p02_04:
     p: 2
     note: a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue lights.
     w: 1920
     h: 1088
     setting: television studio behind cameras
-  mv_p02_04:
+  mv_p02_05:
     p: 2
     note: very close view of a television camera lens with a red lamp lit, blurred studio lights behind.
     w: 1920
     h: 1088
     setting: studio camera lens
-  mv_p02_05:
+  mv_p02_06:
     p: 2
     note: a tall stack of plain card filing folders and binders on a long library table, warm lamp.
     w: 1920
     h: 1088
     setting: stack of filing folders
-  mv_p02_06:
+  mv_p02_07:
     p: 2
     note: a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement.
     w: 1920
@@ -76,11 +82,17 @@ images:
     setting: conference hall stage spotlight
   mv_p03_02:
     p: 3
+    note: the city of Taipei with its tall tower and green hills in clear morning light seen from above.
+    w: 1920
+    h: 1088
+    setting: Taipei skyline morning
+  mv_p03_03:
+    p: 3
     note: a green Alpine valley with snowy peaks under a clear morning sky, the right half open sky.
     w: 1920
     h: 1088
     setting: Alpine valley at morning
-  mv_p03_03:
+  mv_p03_04:
     p: 3
     note: a brass balance scale perfectly level on a stone sill against a deep blue evening sky, close.
     w: 1920
@@ -249,36 +261,42 @@ images:
     setting: closed file in a meeting room
   mv_p10_02:
     p: 10
+    note: a tall stack of plain invoices held with metal clips on a finance desk.
+    w: 1920
+    h: 1088
+    setting: stacked invoices with clips
+  mv_p10_03:
+    p: 10
     note: a brass magnifying glass resting on blank ruled accounting paper, cool light, the right half plain.
     w: 1920
     h: 1088
     setting: magnifier over ledger pages
-  mv_p10_03:
+  mv_p10_04:
     p: 10
     note: a wooden rubber date stamp and an ink pad on a desk beside a torn off calendar page with plain squares.
     w: 1920
     h: 1088
     setting: calendar page and rubber stamp
-  mv_p10_04:
+  mv_p10_05:
     p: 10
     note: a cluttered finance desk late at night, calculator, cold coffee, one lamp, dark window on the right.
     w: 1920
     h: 1088
     setting: tired desk at night
-  mv_p10_05:
+  mv_p10_06:
     p: 10
     note: a large modern government office building in Washington with flags, overcast sky.
     w: 1920
     h: 1088
     setting: Washington agency building
-  mv_p10_06:
+  mv_p10_07:
     p: 10
     note: an older investor seen from behind reading a printed report by a tall window.
     w: 1920
     h: 1088
     setting: investor reading at a window
     people: true
-  mv_p10_07:
+  mv_p10_08:
     p: 10
     note: a wooden gavel resting on its block on a dark bench, warm light, close.
     w: 1920
@@ -292,17 +310,23 @@ images:
     setting: two empty head chairs
   mv_p11_02:
     p: 11
+    note: two empty reserved parking spaces outside a low office building at sunset, no lettering.
+    w: 1920
+    h: 1088
+    setting: founders parking spaces empty
+  mv_p11_03:
+    p: 11
     note: a cardboard box with a desk lamp, framed picture turned away and a plant on an office desk, late sun.
     w: 1920
     h: 1088
     setting: box of desk belongings
-  mv_p11_03:
+  mv_p11_04:
     p: 11
     note: a plain blank official form in a grey folder on a desk, shallow focus, cool light.
     w: 1920
     h: 1088
     setting: blank filed form
-  mv_p11_04:
+  mv_p11_05:
     p: 11
     note: an open door into an empty corner office, warm evening light falling across the floor.
     w: 1920
@@ -436,6 +460,12 @@ images:
     h: 1088
     setting: blank slide on a screen
   mv_p17_03:
+    p: 17
+    note: snow falling outside the tall window of a quiet meeting room at dusk.
+    w: 1920
+    h: 1088
+    setting: winter board window snow
+  mv_p17_04:
     p: 17
     note: three plain wrapped cartons side by side on a long table and a fourth outline of dust beside them.
     w: 1920
@@ -727,17 +757,23 @@ images:
     setting: chip socket surrounded by parts
   mv_p25_05:
     p: 25
+    note: one gold coloured chip surrounded by several green lit chips on a board, close.
+    w: 1920
+    h: 1088
+    setting: green chips around gold one
+  mv_p25_06:
+    p: 25
     note: a thin red laser beam crossing an optics bench past small lenses and mounts.
     w: 1920
     h: 1088
     setting: laser beam across bench
-  mv_p25_06:
+  mv_p25_07:
     p: 25
     note: a thick plain printed booklet open flat under a reading lamp.
     w: 1920
     h: 1088
     setting: filed proxy statement page
-  mv_p25_07:
+  mv_p25_08:
     p: 25
     note: an opened empty plain envelope on a dark desk, single cool lamp.
     w: 1920
@@ -1018,3 +1054,533 @@ images:
     w: 1920
     h: 1088
     setting: covered shape under cloth
+  mv_p31_01:
+    p: 31
+    note: a small restaurant table for two at night with two closed menus and a candle.
+    w: 1920
+    h: 1088
+    setting: restaurant table for two
+  mv_p31_02:
+    p: 31
+    note: two wine glasses and a lit candle on a white tablecloth, warm close view.
+    w: 1920
+    h: 1088
+    setting: two wine glasses and candle
+  mv_p31_03:
+    p: 31
+    note: a precise laser assembly on a black optics table with a sharp red beam.
+    w: 1920
+    h: 1088
+    setting: red laser on optics bench
+  mv_p31_04:
+    p: 31
+    note: a modern optics factory with tall windows under a clear evening sky.
+    w: 1920
+    h: 1088
+    setting: laser factory exterior
+  mv_p31_05:
+    p: 31
+    note: four whole brass tokens and one half token in a row on a wooden counter.
+    w: 1920
+    h: 1088
+    setting: five tokens four and half
+  mv_p31_06:
+    p: 31
+    note: a thick bundle of optical fibre glowing bright white blue in a dark server rack.
+    w: 1920
+    h: 1088
+    setting: fibre bundle glowing
+  mv_p31_07:
+    p: 31
+    note: rows of tiny laser components in a clean tray under a lamp, red points of light.
+    w: 1920
+    h: 1088
+    setting: laser diodes in a tray
+  mv_p31_08:
+    p: 31
+    note: a long meeting table with chairs of two colours, one third blue and two thirds grey.
+    w: 1920
+    h: 1088
+    setting: long table two chair colours
+  mv_p31_09:
+    p: 31
+    note: a large pile of plain chips pushed to the middle of a green table, low light.
+    w: 1920
+    h: 1088
+    setting: poker chips pushed forward
+  mv_p32_01:
+    p: 32
+    note: an empty trading floor at dawn with dark screens and rows of chairs.
+    w: 1920
+    h: 1088
+    setting: empty trading floor at dawn
+  mv_p32_02:
+    p: 32
+    note: a sharp mountain ridge dropping steeply into deep shadow, cold light.
+    w: 1920
+    h: 1088
+    setting: mountain cliff drop
+  mv_p32_03:
+    p: 32
+    note: a plain wrapped parcel sitting on a brass weighing scale, cool light.
+    w: 1920
+    h: 1088
+    setting: wrapped parcel on scales
+  mv_p32_04:
+    p: 32
+    note: the glass entrance of a grand conference hotel in cool rain.
+    w: 1920
+    h: 1088
+    setting: conference hotel entrance
+  mv_p32_05:
+    p: 32
+    note: two stage chairs angled toward each other with a small table, warm spotlights.
+    w: 1920
+    h: 1088
+    setting: stage with two chairs angled
+  mv_p32_06:
+    p: 32
+    note: a single empty stage chair with a water glass on a side table, the right half dark curtain.
+    w: 1920
+    h: 1088
+    setting: speaker chair and glass
+  mv_p32_07:
+    p: 32
+    note: a sandy beach as the tide pulls back leaving wet ridges, grey sky.
+    w: 1920
+    h: 1088
+    setting: tide pulling back beach
+  mv_p32_08:
+    p: 32
+    note: a small brass balance with a coin in one pan and a steel gear in the other.
+    w: 1920
+    h: 1088
+    setting: weighing coin against gear
+  mv_p32_09:
+    p: 32
+    note: two iron anchors lying on a harbour floor seen through clear water, one much deeper.
+    w: 1920
+    h: 1088
+    setting: two anchors one deeper
+  mv_p32_10:
+    p: 32
+    note: engineers seen from behind looking at two boards on a table in a lab, cool light.
+    w: 1920
+    h: 1088
+    setting: engineers choosing a design
+    people: true
+  mv_p32_11:
+    p: 32
+    note: a large wooden hourglass on a desk with sand running, warm light, the right half plain.
+    w: 1920
+    h: 1088
+    setting: hourglass on a desk
+  mv_p32_12:
+    p: 32
+    note: a small green shoot pushing through dry cracked earth, morning light.
+    w: 1920
+    h: 1088
+    setting: seedling in cracked earth
+  mv_p33_01:
+    p: 33
+    note: a single steel footbridge joining two river banks at dusk, cool light.
+    w: 1920
+    h: 1088
+    setting: bridge between two banks
+  mv_p33_02:
+    p: 33
+    note: two identical thick stacks of banknotes side by side on a steel table.
+    w: 1920
+    h: 1088
+    setting: two identical cash bundles
+  mv_p33_03:
+    p: 33
+    note: an open thick report with two coloured bookmarks side by side, lamp.
+    w: 1920
+    h: 1088
+    setting: two bookmarks in one report
+  mv_p33_04:
+    p: 33
+    note: steel frame of a new factory rising with cranes under a clear sky.
+    w: 1920
+    h: 1088
+    setting: new factory under construction
+  mv_p33_05:
+    p: 33
+    note: a hand signing a plain thick order form with a fountain pen.
+    w: 1920
+    h: 1088
+    setting: signed purchase order
+    people: true
+  mv_p33_06:
+    p: 33
+    note: two torn off calendar sheets lying on a dark desk side by side.
+    w: 1920
+    h: 1088
+    setting: two calendar sheets
+  mv_p33_07:
+    p: 33
+    note: two carved wooden fish on a shelf, the larger one facing the smaller.
+    w: 1920
+    h: 1088
+    setting: big fish and small fish sculpture
+  mv_p33_08:
+    p: 33
+    note: two hands clasped over a small table in warm light, the right half dark.
+    w: 1920
+    h: 1088
+    setting: two hands clasped over table
+    people: true
+  mv_p33_09:
+    p: 33
+    note: two glass jars each receiving a coin, cool light, the right half soft.
+    w: 1920
+    h: 1088
+    setting: two jars with coins
+  mv_p34_01:
+    p: 34
+    note: two identical wooden ballot boxes side by side on a table, soft light.
+    w: 1920
+    h: 1088
+    setting: two ballot boxes side
+  mv_p34_02:
+    p: 34
+    note: a big dark auditorium with thousands of seats and only a few lit from above.
+    w: 1920
+    h: 1088
+    setting: auditorium few seats lit
+  mv_p35_01:
+    p: 35
+    note: a hand with a pencil working figures on squared paper on a desk.
+    w: 1920
+    h: 1088
+    setting: hand with pencil on sheet
+    people: true
+  mv_p35_02:
+    p: 35
+    note: brass tokens being exchanged one for several across a counter, warm light.
+    w: 1920
+    h: 1088
+    setting: brass tokens swapping
+  mv_p35_03:
+    p: 35
+    note: a medium heap of coins on a blank ledger page.
+    w: 1920
+    h: 1088
+    setting: coins heaped on ledger
+  mv_p35_04:
+    p: 35
+    note: two small streams meeting to form one river in a green valley, overcast.
+    w: 1920
+    h: 1088
+    setting: two streams joining
+  mv_p35_05:
+    p: 35
+    note: two large old fashioned switches on a brass panel, both up, close.
+    w: 1920
+    h: 1088
+    setting: two brass switches on
+  mv_p35_06:
+    p: 35
+    note: a tall grain silo with a pyramid of grain at its foot under a warm sky.
+    w: 1920
+    h: 1088
+    setting: filled grain silo
+  mv_p35_07:
+    p: 35
+    note: two canvas bank bags full of banknotes on a table.
+    w: 1920
+    h: 1088
+    setting: banknotes in two bags
+  mv_p35_08:
+    p: 35
+    note: a single tiny seed on a wide white porcelain spoon, macro.
+    w: 1920
+    h: 1088
+    setting: one seed on spoon
+  mv_p35_09:
+    p: 35
+    note: an empty captain chair at a ship wheel on a bright bridge.
+    w: 1920
+    h: 1088
+    setting: empty captain chair at wheel
+  mv_p36_01:
+    p: 36
+    note: sunrise gleaming on a modern glass office tower seen from below.
+    w: 1920
+    h: 1088
+    setting: sunrise over office tower
+  mv_p36_02:
+    p: 36
+    note: a plain silver cup on a wooden shelf lit from above.
+    w: 1920
+    h: 1088
+    setting: trophy on a shelf
+  mv_p36_03:
+    p: 36
+    note: a winding stone path climbing a steep hill toward a bright summit.
+    w: 1920
+    h: 1088
+    setting: stone path up a hill
+  mv_p36_04:
+    p: 36
+    note: a short glass and a very tall glass of water on a counter side by side.
+    w: 1920
+    h: 1088
+    setting: short and tall glass
+  mv_p36_05:
+    p: 36
+    note: a brass compass on a blank chart table, soft light.
+    w: 1920
+    h: 1088
+    setting: compass on chart table
+  mv_p37_01:
+    p: 37
+    note: two large old keys on a thin ring, on dark slate.
+    w: 1920
+    h: 1088
+    setting: two large keys on ring
+  mv_p37_02:
+    p: 37
+    note: a warehouse bin with one large empty scoop taken out of a mound of chips.
+    w: 1920
+    h: 1088
+    setting: scoop out of chip mound
+  mv_p37_03:
+    p: 37
+    note: a large distribution warehouse with many loading bays and trucks in afternoon light.
+    w: 1920
+    h: 1088
+    setting: distribution warehouse trucks
+  mv_p37_04:
+    p: 37
+    note: two very thick pipes and a few thin ones feeding a large tank in a plant.
+    w: 1920
+    h: 1088
+    setting: two thick pipes into tank
+  mv_p37_05:
+    p: 37
+    note: a thick report with a plain orange slip clipped to it, cool light.
+    w: 1920
+    h: 1088
+    setting: orange slip on report
+  mv_p37_06:
+    p: 37
+    note: a plain torn paper order form on a metal desk, close.
+    w: 1920
+    h: 1088
+    setting: torn order form
+  mv_p38_01:
+    p: 38
+    note: a long data centre building at night with a few lights fading into fog.
+    w: 1920
+    h: 1088
+    setting: data hall fading into fog
+  mv_p38_02:
+    p: 38
+    note: a conference speaker telephone on a dark table, one lamp, the right half plain dark.
+    w: 1920
+    h: 1088
+    setting: conference speaker telephone
+  mv_p39_01:
+    p: 39
+    note: a brass magnifying glass lying across two bound reports on a dark desk.
+    w: 1920
+    h: 1088
+    setting: magnifier over two reports
+  mv_p39_02:
+    p: 39
+    note: a large formal garden with many paths branching from one centre, seen from above in sun.
+    w: 1920
+    h: 1088
+    setting: garden of branching paths
+  mv_p39_03:
+    p: 39
+    note: a small plain flag planted on a green hill at morning.
+    w: 1920
+    h: 1088
+    setting: small flag on hill
+  mv_p39_04:
+    p: 39
+    note: two people seen from behind reading printed pages at a wooden table by a window.
+    w: 1920
+    h: 1088
+    setting: two readers at a table
+    people: true
+  mv_p39_05:
+    p: 39
+    note: one single green lit module among grey ones in a tall rack, close.
+    w: 1920
+    h: 1088
+    setting: one green module in rack
+  mv_p39_06:
+    p: 39
+    note: a hand sketching a square layout with coloured pencils on graph paper.
+    w: 1920
+    h: 1088
+    setting: hand sketching chip square
+    people: true
+  mv_p39_07:
+    p: 39
+    note: a bridge under construction with both halves nearly meeting, warm light.
+    w: 1920
+    h: 1088
+    setting: bridge halves nearly meeting
+  mv_p39_08:
+    p: 39
+    note: a nearly finished plain jigsaw with one piece missing, cool light.
+    w: 1920
+    h: 1088
+    setting: jigsaw with one gap
+  mv_p40_01:
+    p: 40
+    note: a glass prism splitting a white beam into colours on a dark table.
+    w: 1920
+    h: 1088
+    setting: prism splitting light
+  mv_p40_02:
+    p: 40
+    note: two researchers’ hands adjusting a lens mount on an optics table.
+    w: 1920
+    h: 1088
+    setting: hands adjusting lens mount
+    people: true
+  mv_p40_03:
+    p: 40
+    note: a blank month calendar with two circled squares and a red marker on a desk.
+    w: 1920
+    h: 1088
+    setting: calendar with two squares
+  mv_p40_04:
+    p: 40
+    note: a glass jar nearly full of coins with a little green plant growing from it.
+    w: 1920
+    h: 1088
+    setting: savings jar with sprout
+  mv_p40_05:
+    p: 40
+    note: a warm morning window with a coffee cup and a newspaper with blank pages, the right half soft.
+    w: 1920
+    h: 1088
+    setting: morning window with coffee
+  mv_p40_06:
+    p: 40
+    note: three identical closed wooden doors side by side in a pale corridor.
+    w: 1920
+    h: 1088
+    setting: three closed doors in row
+  mv_p41_01:
+    p: 41
+    note: an empty leather chair at the head of a long table by a sunlit window.
+    w: 1920
+    h: 1088
+    setting: head chair by window
+  mv_p41_02:
+    p: 41
+    note: a small pink toy house forgotten in a dusty corner with a shaft of light.
+    w: 1920
+    h: 1088
+    setting: toy house in corner
+  mv_p41_03:
+    p: 41
+    note: a vast data centre campus at night with thousands of small blue lights seen from a hill.
+    w: 1920
+    h: 1088
+    setting: data campus from a hill
+  mv_p41_04:
+    p: 41
+    note: two huge data halls linked by one long straight road seen from above at dusk.
+    w: 1920
+    h: 1088
+    setting: two halls linked by road
+  mv_p41_05:
+    p: 41
+    note: a sturdy young tree grown in a former empty lot, golden light.
+    w: 1920
+    h: 1088
+    setting: young tree in empty lot
+  mv_p41_06:
+    p: 41
+    note: a round tart with several slices already lifted onto small plates, side light.
+    w: 1920
+    h: 1088
+    setting: tart slices on plates
+  mv_p41_07:
+    p: 41
+    note: several plain share certificates fanned out on a dark table.
+    w: 1920
+    h: 1088
+    setting: share papers in a fan
+  mv_p41_08:
+    p: 41
+    note: two brass keys hanging on two separate hooks on a dark wood board.
+    w: 1920
+    h: 1088
+    setting: two keys on two hooks
+  mv_p41_09:
+    p: 41
+    note: a wooden henhouse at dusk with a quiet fox shadow nearby in the field.
+    w: 1920
+    h: 1088
+    setting: fox beside a henhouse
+  mv_p42_01:
+    p: 42
+    note: two identical wall clocks on a plain wall showing different times.
+    w: 1920
+    h: 1088
+    setting: two wall clocks
+  mv_p42_02:
+    p: 42
+    note: a close view of a blank calendar page with one square circled in red.
+    w: 1920
+    h: 1088
+    setting: circled calendar square
+  mv_p42_03:
+    p: 42
+    note: an empty speaker podium with a microphone in a bright hall.
+    w: 1920
+    h: 1088
+    setting: empty speaker podium
+  mv_p42_04:
+    p: 42
+    note: a harbour crowded with many small boats under a bright sky.
+    w: 1920
+    h: 1088
+    setting: crowded small boat harbour
+  mv_p43_01:
+    p: 43
+    note: a busy harbour with ships leaving in many directions seen from above at morning.
+    w: 1920
+    h: 1088
+    setting: ships leaving harbour
+  mv_p43_02:
+    p: 43
+    note: two people seen from behind shaking hands in a bright modern lobby.
+    w: 1920
+    h: 1088
+    setting: handshake in bright lobby
+    people: true
+  mv_p43_03:
+    p: 43
+    note: three coloured threads twisted into one cord on a wooden table.
+    w: 1920
+    h: 1088
+    setting: three coloured threads
+  mv_p43_04:
+    p: 43
+    note: an open blank notebook with a pen on a quiet desk, soft lamp.
+    w: 1920
+    h: 1088
+    setting: open notebook and pen
+  mv_p43_05:
+    p: 43
+    note: a road through a high Alpine pass seen from above on a clear morning, the right half sky.
+    w: 1920
+    h: 1088
+    setting: mountain pass road
+  mv_p43_06:
+    p: 43
+    note: a quiet lake village below snow mountains at warm sunset.
+    w: 1920
+    h: 1088
+    setting: lake village at sunset

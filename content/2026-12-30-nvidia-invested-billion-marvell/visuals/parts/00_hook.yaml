@@ -78,6 +78,15 @@ scenes:
   src: 'Facts: joint release, 31 Mar 2026.'
   pics:
   - {f: So why, 'on': money, t: 'Why pay a competitor?', k: key phrase, at: LB, sh: w o g p w, set: two runners on a track, s: 'two runners in plain kit side by side on a red athletics track seen from behind, low evening sun', people: true}
+  - f: into a company
+    'on': competitor
+    t: A company its own report calls a competitor
+    k: label
+    at: TR
+    sh: c i g d c
+    set: marked line in a report
+    s: an open thick report with one line under a yellow highlighter, the print too soft to read, lamp
+    rows: [c23]
   - f: The announcement
     'on': no reason
     t: The announcement gives no reason
@@ -122,6 +131,15 @@ scenes:
     sh: w i g p c
     set: conference hall stage spotlight
     s: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats
+    rows: [c286]
+  - f: On 2 June
+    'on': Taipei
+    t: 2 June 2026, on a stage in Taipei
+    k: date
+    at: TR
+    sh: c i g p w
+    set: Taipei skyline morning
+    s: the city of Taipei with its tall tower and green hills in clear morning light seen from above
     rows: [c286]
   - f: in many ways
     'on': Switzerland
