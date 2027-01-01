@@ -5742,7 +5742,7 @@ scenes:
     - c299
     credit: ILLUSTRATION
     graphic:
-      title: 'SALES: REAL AND FORECAST'
+      title: SALES
       bars:
       - label: Sold, year to Jan 2026
         value: 8194600000
@@ -5871,7 +5871,6 @@ scenes:
         claim: c231
         'on': 46 percent
         colour: cyan
-      title: SALES THROUGH A DISTRIBUTOR
     shot:
       framing: medium
       place: inside
@@ -5884,7 +5883,7 @@ scenes:
     seconds: 3.33
     text:
       type: figure
-      words: 'Together: 68%, about two thirds'
+      words: 68% of sales from two names
       arrives_on: two thirds
       place: lower band, full width
       at_about_s: 896.98
@@ -5897,7 +5896,7 @@ scenes:
       rings:
       - share: 0.68
         shown: 68%
-        label: from those two names, Aug to Oct 2026 (our sum)
+        label: 'of sales: two names, Aug to Oct 2026 (our sum)'
         claim: c232
         'on': two thirds
         colour: orange
@@ -5910,7 +5909,7 @@ scenes:
   source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.'
 - paragraph: 37
   scene: c7c
-  headline: What the report warns
+  headline: The report's warnings
   spoken: The report also warns that large customers may start making their own chips, and that many orders can be cancelled at relatively short notice.
   t0: 898.99
   dur: 8.89
@@ -5931,8 +5930,7 @@ scenes:
     - c234
     credit: ILLUSTRATION
     graphic:
-      title: MARVELL'S OWN WARNING
-      note: Form 10-Q, 1 December 2026
+      title: MARVELL'S FORM 10-Q, 1 DEC 2026
       lines:
       - text: some large customers may begin developing and making their own semiconductor solutions
         'on': their own chips

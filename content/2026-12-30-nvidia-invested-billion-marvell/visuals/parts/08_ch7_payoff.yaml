@@ -52,7 +52,7 @@ scenes:
     s: a short glass and a very tall glass of water on a counter side by side
     rows: [c185, c140, c299]
     g:
-      title: 'SALES: REAL AND FORECAST'
+      title: SALES
       bars:
       - {label: 'Sold, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': That would, colour: cyan}
       - {label: 'Forecast, year to Jan 2028', value: 22000000000, shown: over $22bn, claim: c185, 'on': two and a half, colour: yellow}
@@ -109,10 +109,9 @@ scenes:
     g:
       terms:
       - {big: 46%, small: 'of sales, Aug to Oct 2026: one distributor, not named', claim: c231, 'on': 46 percent, colour: cyan}
-      title: SALES THROUGH A DISTRIBUTOR
   - f: Together
     'on': two thirds
-    t: 'Together: 68%, about two thirds'
+    t: 68% of sales from two names
     k: figure
     at: LB
     sh: w i g p c
@@ -121,10 +120,10 @@ scenes:
     rows: [c232]
     g:
       rings:
-      - {share: 0.68, shown: 68%, label: 'from those two names, Aug to Oct 2026 (our sum)', claim: c232, 'on': two thirds, colour: orange}
+      - {share: 0.68, shown: 68%, label: 'of sales: two names, Aug to Oct 2026 (our sum)', claim: c232, 'on': two thirds, colour: orange}
 - p: 37
   id: c7c
-  headline: What the report warns
+  headline: The report's warnings
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: The report also
@@ -137,8 +136,7 @@ scenes:
     s: a thick report with a plain orange slip clipped to it, cool light
     rows: [c234]
     g:
-      title: MARVELL'S OWN WARNING
-      note: Form 10-Q, 1 December 2026
+      title: 'MARVELL''S FORM 10-Q, 1 DEC 2026'
       lines:
       - {text: some large customers may begin developing and making their own semiconductor solutions, 'on': their own chips}
   - f: be cancelled
