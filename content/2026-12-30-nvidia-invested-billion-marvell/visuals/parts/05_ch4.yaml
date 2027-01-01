@@ -12,8 +12,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: archery target with arrow
-    s: a single arrow near the centre of a straw archery target, cool morning light
+    set: arrow in the centre of a target
+    s: one straight wooden arrow with red feathers stuck firmly in the exact centre of a round straw archery target, side view, the whole arrow shaft visible, cool morning light
     rows: [c247]
   - f: By 2017
     'on': colleague had
@@ -44,8 +44,8 @@ scenes:
     k: label
     at: BL
     sh: m i g p w
-    set: tailor measuring cloth
-    s: a tailor’s hands chalking a fine cloth next to a square chip on the cutting table, warm light
+    set: tailor fitting a jacket
+    s: a tailor’s hands pinning the shoulder of a dark blue suit jacket onto one customer seen from behind, fitting room, warm light, close
     rows: [c181, c248]
     people: true
   - f: In 2019
@@ -86,8 +86,8 @@ scenes:
     k: name
     at: TR
     sh: m i g p w
-    set: reporter at a laptop
-    s: a journalist seen from behind typing at a laptop in a bright café
+    set: reporter typing in a newsroom
+    s: a journalist seen from behind typing in a busy bright newsroom, screens turned away from view, warm light
     rows: [c27]
     people: true
   - f: of why companies
@@ -126,9 +126,10 @@ scenes:
     k: figure
     at: TR
     sh: w i g p w
-    set: seesaw with weights
-    s: a wooden playground seesaw at sunset with a small box on one end and a heavy box on the other
+    set: hand giving coins to a market stall
+    s: one hand pouring a stream of gold coins into another person’s open cupped hands, dark background, warm side light
     rows: [c02, c27]
+    people: true
   - f: that helps
     'on': helps Nvidia's
     t: On that view, it helps buyers buy less
@@ -149,8 +150,8 @@ scenes:
     k: figure
     at: TR
     sh: c i g p c
-    set: embossed share certificate
-    s: a plain cream share certificate with an embossed seal and no lettering beside a fountain pen
+    set: wax sealed certificate
+    s: one sheet of thick plain cream paper with a red ribbon and a smooth blank red wax seal, a black fountain pen beside it, warm light, close
     rows: [c01, c02]
   - f: a special kind
     'on': 22 million
@@ -188,8 +189,8 @@ scenes:
     k: label
     at: BL
     sh: m i g p c
-    set: bank teller window closed
-    s: a closed bank teller window with brass bars and a plain shutter, cool light
+    set: closed round vault door
+    s: a massive round steel bank vault door firmly shut, polished spokes and bolts, cool light
     rows: [c08]
   - f: Nor does it
     'on': These shares
@@ -231,13 +232,18 @@ scenes:
     k: sum
     at: LB
     sh: c i g p c
-    set: modules laid on a bench
-    s: several separate computer modules and cables laid out neatly on a clean lab bench
-    rows: [c12]
+    set: open server with its parts laid out
+    s: parts of one server laid out neatly on a clean white lab bench, green circuit boards, silver heat sinks, black fans and coiled cables, seen from above
+    rows:
+    - c12
     g:
       list:
-      - {n: 1, text: 'Marvell: custom chips and networking', 'on': Marvell brings}
-      - {n: 2, text: 'Nvidia: processors, network cards, switches', 'on': Nvidia brings}
+      - n: 1
+        text: 'Marvell: custom chips and networking'
+        'on': Marvell brings
+      - n: 2
+        text: 'Nvidia: processors, network cards, switches'
+        'on': Nvidia brings
       title: ONE AI SYSTEM
   - f: and an Nvidia technology
     'on': called NVLink
@@ -245,8 +251,8 @@ scenes:
     k: name
     at: TR
     sh: c i g p c
-    set: golden connector between boards
-    s: macro of a gold plated high speed connector bridging two circuit boards, cool light
+    set: two circuit boards joined by gold connector
+    s: two green circuit boards pushed edge to edge and joined by one wide row of gold contacts glowing where they meet, macro, cool light
     rows: [c304, c10]
 - p: 25
   id: c4h
@@ -259,8 +265,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: chip socket surrounded by parts
-    s: a single empty square socket on a large board ringed by many small components, overhead view
+    set: empty chip socket on a board
+    s: one empty square black processor socket with hundreds of tiny gold pins in the middle of a green computer circuit board, seen straight from above
     rows: [c304]
   - f: and still have
     'on': have Nvidia
@@ -362,8 +368,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: key being cut
-    s: a key cutting machine shaping one brass key, sparks, warm light
+    set: robot tool making one microchip
+    s: a precise machine tool placing one gold microchip onto a green circuit board, a small bright light at its tip, close, warm light
     rows: [c275]
 - p: 26
   id: c4j
@@ -376,8 +382,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: microphone and coffee mug
-    s: a studio microphone beside a plain coffee mug on a dark desk
+    set: interview chairs under studio lights
+    s: two empty armchairs facing each other under bright studio lights in a television interview set, a boom microphone hanging above, dark surroundings
     rows: [c276, c02]
   - f: '"We want'
     'on': stake
@@ -386,7 +392,7 @@ scenes:
     at: R
     sh: c i g i w
     set: painted portrait c4j
-    s: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, speaking with one raised hand on the left third, copper and teal painted background
+    s: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows, narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin, wearing a black leather jacket over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt blue
     rows: [c276]
     q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
     portrait: true
@@ -412,9 +418,10 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: two chairs facing mirrors
-    s: two empty chairs opposite a large mirror in a studio dressing room, cool light
+    set: two hands at a chess board
+    s: only the hands and dark suit sleeves of two people on opposite sides of a chess board, each holding one piece, no heads, cool light, close
     rows: [c02, c273]
+    people: true
 - p: 27
   id: c4k
   headline: Huang walks on in Taipei
@@ -450,7 +457,7 @@ scenes:
     at: R
     sh: c i g i w
     set: painted portrait c4kb
-    s: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted background
+    s: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows, narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin, wearing a black leather jacket over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt blue
     rows: [c16]
     q: {who: Jensen Huang, when: 2 June 2026, where: 'Taipei, on Marvell''s stage'}
     portrait: true
@@ -472,6 +479,6 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: two puzzle pieces matching
-    s: two large plain puzzle pieces about to click together on a dark table
+    set: round peg fitting a round hole
+    s: a wooden board with one round hole and a round wooden peg sliding exactly into it, close, warm light
     rows: [c16, c274, c02]

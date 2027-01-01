@@ -12,8 +12,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g d c
-    set: printed chip layout plan
-    s: a large printed chip layout plan with coloured blocks and no lettering spread on a drafting table, an engineer’s hands holding a pencil over it
+    set: chip layout on a large monitor
+    s: an engineer seen from behind at a desk studying a huge monitor filled with a dense colourful microchip layout of tiny blocks and lines, dark room, blue and orange glow
     rows: [c182]
     people: true
   - f: In the three
@@ -62,8 +62,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: single processor in a socket
-    s: extreme close view of one large square processor with a blank silver lid seated in a socket, cool blue light
+    set: processor lowered into its socket
+    s: extreme close view of one large square processor with a mirror smooth blank silver lid sitting in a black socket, gold pins around it, cool blue light
     rows: [c180]
   - f: but Murphy
     'on': Murphy
@@ -71,8 +71,8 @@ scenes:
     k: name
     at: TR
     sh: m o g p w
-    set: fibre trench along a road
-    s: a freshly dug trench along a country road with bundles of orange cable conduit, workers in high visibility vests far away
+    set: data centre hall with a walking engineer
+    s: a bright modern data centre hall with long rows of tall server cabinets, one engineer with a laptop walking away down the aisle, warm light
     rows: [c180]
     people: true
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
@@ -96,9 +96,10 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: optical plug into a port
-    s: a hand holding a small metal optical transceiver plug next to an open port on network hardware, shallow focus
+    set: glowing fibre cable into a switch
+    s: close view of a hand plugging one thin yellow fibre optic cable into a row of glowing square ports on a black network switch, shallow focus
     rows: [c272]
+    people: true
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026; NIST glossary.'
 - p: 6
   id: pr4

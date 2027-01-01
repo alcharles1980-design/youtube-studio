@@ -2,28 +2,29 @@
 images:
   mv_p00_01:
     p: 0
-    note: thick bundles of plain banknotes with blank paper bands stacked high on a brushed steel table, warm side light, close.
+    note: a high wall of tightly banded cash bundles seen edge on from the side so only the cut paper edges show, pale green paper edges with blank white paper bands, filling the whole frame, warm side
+      light, close.
     w: 1920
     h: 1088
-    setting: thick banknote bundles
+    setting: cash bundles edge on
   mv_p00_02:
     p: 0
-    note: a low glass and white concrete chip company building at dawn with empty lawn and cool blue sky, plain walls.
+    note: a striking modern glass headquarters of a silicon valley technology company at dawn, reflecting pool and lawn in front, glowing lobby, plain walls.
     w: 1920
     h: 1088
-    setting: chip company campus at dawn
+    setting: glass chip company headquarters at dawn
   mv_p00_03:
     p: 0
-    note: rows of plastic trays holding square chips on warehouse shelves, warm light.
+    note: long rows of black trays filled with identical square silver computer processors, electronic microchips with gold pins, on warehouse racking, warm light, wide view.
     w: 1920
     h: 1088
-    setting: finished chip trays in a warehouse
+    setting: trays of processors in a warehouse
   mv_p01_01:
     p: 1
-    note: a thick bound company report lying closed on a dark desk beside reading glasses, cool window light.
+    note: a thick bound report with a completely plain dark green leather cover lying closed on a dark desk beside folded reading glasses, cool window light.
     w: 1920
     h: 1088
-    setting: thick bound report on a desk
+    setting: thick blank report on a desk
   mv_p01_02:
     p: 1
     note: tight view of hundreds of bright coloured network cables plugged into dark switches, small green lights.
@@ -39,10 +40,11 @@ images:
     people: true
   mv_p02_02:
     p: 2
-    note: an open thick report with one line under a yellow highlighter, the print too soft to read, lamp.
+    note: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light.
     w: 1920
     h: 1088
-    setting: marked line in a report
+    setting: finger on one name in a list
+    people: true
   mv_p02_03:
     p: 2
     note: a single plain white sheet on a wooden lectern in an empty press room, soft light.
@@ -51,7 +53,9 @@ images:
     setting: single press sheet on a lectern
   mv_p02_04:
     p: 2
-    note: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, head and shoulders, three quarter view looking left, deep jade green painted background.
+    note: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
+      narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin,
+      wearing a black leather jacket over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green.
     w: 1920
     h: 1088
     setting: painted portrait h04
@@ -61,10 +65,10 @@ images:
     hard_why: painted likeness, must match the other portraits
   mv_p02_05:
     p: 2
-    note: very close view of a television camera lens with a red lamp lit, blurred studio lights behind.
+    note: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond.
     w: 1920
     h: 1088
-    setting: studio camera lens
+    setting: television studio camera and lights
   mv_p02_06:
     p: 2
     note: a tall stack of plain card filing folders and binders on a long library table, warm lamp.
@@ -80,7 +84,9 @@ images:
     people: true
   mv_p03_01:
     p: 3
-    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders, three quarter view looking right, deep cobalt blue painted background.
+    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
+      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
+      suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground of deep cobalt blue and light blue.
     w: 1920
     h: 1088
     setting: painted portrait h05
@@ -108,10 +114,10 @@ images:
     setting: brass balance scale level
   mv_p04_01:
     p: 4
-    note: a large printed chip layout plan with coloured blocks and no lettering spread on a drafting table, an engineer’s hands holding a pencil over it.
+    note: an engineer seen from behind at a desk studying a huge monitor filled with a dense colourful microchip layout of tiny blocks and lines, dark room, blue and orange glow.
     w: 1920
     h: 1088
-    setting: printed chip layout plan
+    setting: chip layout on a large monitor
     people: true
   mv_p04_02:
     p: 4
@@ -133,16 +139,16 @@ images:
     setting: desert data centre from above
   mv_p05_01:
     p: 5
-    note: extreme close view of one large square processor with a blank silver lid seated in a socket, cool blue light.
+    note: extreme close view of one large square processor with a mirror smooth blank silver lid sitting in a black socket, gold pins around it, cool blue light.
     w: 1920
     h: 1088
-    setting: single processor in a socket
+    setting: processor lowered into its socket
   mv_p05_02:
     p: 5
-    note: a freshly dug trench along a country road with bundles of orange cable conduit, workers in high visibility vests far away.
+    note: a bright modern data centre hall with long rows of tall server cabinets, one engineer with a laptop walking away down the aisle, warm light.
     w: 1920
     h: 1088
-    setting: fibre trench along a road
+    setting: data centre hall with a walking engineer
     people: true
   mv_p05_03:
     p: 5
@@ -152,10 +158,11 @@ images:
     setting: aisle of glowing fibre cables
   mv_p05_04:
     p: 5
-    note: a hand holding a small metal optical transceiver plug next to an open port on network hardware, shallow focus.
+    note: close view of a hand plugging one thin yellow fibre optic cable into a row of glowing square ports on a black network switch, shallow focus.
     w: 1920
     h: 1088
-    setting: optical plug into a port
+    setting: glowing fibre cable into a switch
+    people: true
   mv_p06_01:
     p: 6
     note: a wooden chess board mid game, one tall piece pushed far forward, warm low light.
@@ -177,7 +184,10 @@ images:
     setting: family kitchen at night lit
   mv_p07_01:
     p: 7
-    note: Sehat Sutardja, co-founder of Marvell, a man in his forties, glasses, business shirt, head and shoulders, relaxed front view, warm ochre and terracotta painted background.
+    note: Sehat Sutardja, a stocky man in his late forties with a round full face, broad cheeks and a soft double chin, very short black hair standing up like a brush on top and slightly grey at the sides,
+      a high rounded hairline, a large bare forehead, thin faint eyebrows, narrow dark eyes behind thin rimless oval glasses with fine metal arms, a short broad nose, full lips in a small closed smile,
+      clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and
+      terracotta.
     w: 1920
     h: 1088
     setting: painted portrait c1a
@@ -194,16 +204,17 @@ images:
     people: true
   mv_p07_03:
     p: 7
-    note: a kitchen table at night seen at an angle with three coffee mugs, pencil circuit sketches on graph paper and a chequebook, warm lamp.
+    note: exactly three coffee mugs standing in a row on a wooden kitchen table at night, in front of them one sheet of graph paper with a pencil circuit diagram and a few small microchips, warm lamp.
     w: 1920
     h: 1088
-    setting: mugs and sketches on a table
+    setting: three mugs and a pencil circuit
   mv_p07_04:
     p: 7
-    note: three young engineers seen from behind leaning over a kitchen table of papers in 1990s clothes, warm light.
+    note: view from directly behind three people sitting side by side on kitchen chairs, only the backs of their heads and shoulders visible, a woman with long black hair in the middle and a man with short
+      black hair on each side, facing a table covered in circuit boards, 1990s kitchen, warm lamp light.
     w: 1920
     h: 1088
-    setting: three people round a table
+    setting: three founders from behind at a table
     people: true
   mv_p08_01:
     p: 8
@@ -213,7 +224,9 @@ images:
     setting: chip beside a small tree
   mv_p08_02:
     p: 8
-    note: Weili Dai, co-founder of Marvell, a woman in her thirties, 1990s business jacket, head and shoulders, three quarter view, rose and plum painted background.
+    note: Weili Dai, a woman in her forties with a soft oval face and full cheeks, very long dark brown hair in masses of tight small corkscrew curls falling well past her shoulders, a thick curly fringe
+      covering her forehead, thin eyebrows, narrow dark eyes, a small rounded nose, full lips with deep pink lipstick in a small smile, no glasses, fair skin, wearing a plain black long sleeved round neck
+      top. Head and shoulders, turned slightly to the left, plain two colour painted ground of rose and plum.
     w: 1920
     h: 1088
     setting: painted portrait c1c
@@ -259,10 +272,11 @@ images:
     setting: university hall of stone
   mv_p09_05:
     p: 9
-    note: a blank cheque book and a black fountain pen on a dark leather desk pad, cool light.
+    note: close view of a hand in a suit sleeve holding a black fountain pen just above a completely blank white sheet on a dark leather desk pad, cool light.
     w: 1920
     h: 1088
-    setting: cheque book and fountain pen
+    setting: signing at a dark desk
+    people: true
   mv_p09_06:
     p: 9
     note: long warehouse shelves only half filled with plain boxes, grey light.
@@ -277,10 +291,10 @@ images:
     setting: closed file on a long table
   mv_p10_02:
     p: 10
-    note: a tall stack of plain invoices held with metal clips on a finance desk.
+    note: a tall leaning stack of plain manila folders tied with string beside a desk calculator with a dark screen on a finance desk, side light.
     w: 1920
     h: 1088
-    setting: stacked invoices with clips
+    setting: ledger books being checked
   mv_p10_03:
     p: 10
     note: a brass magnifying glass resting on blank ruled accounting paper, cool light, the right half plain.
@@ -289,28 +303,30 @@ images:
     setting: magnifier over ledger pages
   mv_p10_04:
     p: 10
-    note: a wooden rubber date stamp and an ink pad on a desk beside a torn off calendar page with plain squares.
+    note: a hand pushing forward the minute hand of a large old wall clock with plain marks instead of numbers, close, warm light.
     w: 1920
     h: 1088
-    setting: calendar page and rubber stamp
+    setting: clock hands pushed forward
+    people: true
   mv_p10_05:
     p: 10
-    note: a cluttered finance desk late at night, calculator, cold coffee, one lamp, dark window on the right.
+    note: one tired office worker seen from behind alone at a desk late at night, head in hands, towers of plain folders on both sides, one lamp, dark window on the right.
     w: 1920
     h: 1088
-    setting: tired desk at night
+    setting: late night finance office worker
+    people: true
   mv_p10_06:
     p: 10
-    note: a large modern government office building in Washington with flags, overcast sky.
+    note: wide stone steps and tall plain columns of a grand American government building in Washington seen from low down, overcast sky, bare walls.
     w: 1920
     h: 1088
-    setting: Washington agency building
+    setting: stone government building steps
   mv_p10_07:
     p: 10
-    note: an older investor seen from behind reading a printed report by a tall window.
+    note: an older investor in a suit seen from behind at a tall office window, holding a thin plain folder at his side, looking out at a city under grey cloud.
     w: 1920
     h: 1088
-    setting: investor reading at a window
+    setting: older investor at a window
     people: true
   mv_p10_08:
     p: 10
@@ -399,10 +415,11 @@ images:
     setting: pie with a slice missing
   mv_p14_01:
     p: 14
-    note: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back.
+    note: a small team seen from behind sitting round a table in a dim meeting room, looking at a large blank glowing white screen, one person standing beside it.
     w: 1920
     h: 1088
-    setting: projector beam over a table
+    setting: team briefing in a dim meeting room
+    people: true
   mv_p14_02:
     p: 14
     note: a pink plastic toy dollhouse standing alone on a boardroom table under a warm projector beam.
@@ -459,8 +476,9 @@ images:
     setting: server rack key in lock
   mv_p16_04:
     p: 16
-    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders on the left third, looking straight ahead, electric violet and
-      amber painted background.
+    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
+      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
+      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of violet and amber.
     w: 1920
     h: 1088
     setting: painted portrait c2g
@@ -476,16 +494,16 @@ images:
     setting: shop window of circuit boards
   mv_p17_02:
     p: 17
-    note: a projected slide of four blank pale boxes glowing on a dark meeting room wall, winter window.
+    note: exactly four large blank white cards pinned in one single row on a dark blue meeting room wall, each lit by its own small spotlight, wide view.
     w: 1920
     h: 1088
-    setting: blank slide on a screen
+    setting: four white cards on a dark wall
   mv_p17_03:
     p: 17
-    note: snow falling outside the tall window of a quiet meeting room at dusk.
+    note: exactly four identical small wooden boxes standing in one row on a dark boardroom table, snow falling outside the window behind, evening.
     w: 1920
     h: 1088
-    setting: snow outside a tall window
+    setting: four identical small boxes in a row
   mv_p17_04:
     p: 17
     note: three plain wrapped cartons side by side on a long table and a fourth outline of dust beside them.
@@ -500,10 +518,10 @@ images:
     setting: two chip buildings side by side
   mv_p18_02:
     p: 18
-    note: a stack of plain share certificates next to stacked banknotes on a steel desk.
+    note: a heavy grey armoured cash truck parked outside a bank vault entrance with its back doors open and plain canvas bags inside, cool morning light, blank panels.
     w: 1920
     h: 1088
-    setting: two stacks of share papers
+    setting: armoured cash truck
   mv_p18_03:
     p: 18
     note: a long table where most coins have been pushed into one big pile at the far side leaving a thin row behind.
@@ -512,16 +530,17 @@ images:
     setting: coins almost all moved
   mv_p18_04:
     p: 18
-    note: a small house model beside a loan folder and a bundle of cash on a kitchen table.
+    note: a small model factory building on a wooden table between a heavy black iron weight on its left and a small pile of gold coins on its right, clean side light.
     w: 1920
     h: 1088
-    setting: house with mortgage papers
+    setting: model factory, weights and coins
   mv_p18_05:
     p: 18
-    note: a thin steel cable stretched between two rooftops above a night city street, no person.
+    note: close side view of the feet of a tightrope walker in soft shoes standing on one thick steel cable high above a blurred city street far below, dusk.
     w: 1920
     h: 1088
-    setting: tightrope between two rooftops
+    setting: tightrope walker on a cable
+    people: true
   mv_p18_06:
     p: 18
     note: a wicker basket holding all of many eggs on a narrow ledge, cool light.
@@ -543,10 +562,11 @@ images:
     setting: wifi router on a shelf
   mv_p19_03:
     p: 19
-    note: a small research lab building with glowing windows at blue hour.
+    note: a sleek modern glass research laboratory at blue hour, every floor glowing, scientists in white coats visible inside.
     w: 1920
     h: 1088
-    setting: lab building at dusk
+    setting: optics laboratory building at night
+    people: true
   mv_p19_04:
     p: 19
     note: extreme macro of thin glass optical fibres with bright points of coloured light at their tips.
@@ -561,7 +581,9 @@ images:
     setting: ship loaded with crates
   mv_p20_01:
     p: 20
-    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, half length, seated at ease on the left third, crimson and gold painted background.
+    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
+      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
+      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, turned slightly to the left, plain two colour painted ground of crimson and gold.
     w: 1920
     h: 1088
     setting: painted portrait c3f
@@ -571,10 +593,10 @@ images:
     hard_why: painted likeness, must match the other portraits
   mv_p20_02:
     p: 20
-    note: an open accounting ledger with blank ruled columns and a pencil, cool window light.
+    note: a large wooden hourglass with red sand running slowly on a dark office desk, cool window light, close.
     w: 1920
     h: 1088
-    setting: ledger book open at desk
+    setting: hourglass with slow sand
   mv_p20_03:
     p: 20
     note: a laptop with a blank glowing screen beside tall printed filing stacks and sticky tabs on a desk, lamp light.
@@ -595,10 +617,10 @@ images:
     setting: coins draining through a funnel
   mv_p20_06:
     p: 20
-    note: a yellowing paper blueprint with faded ink lines under glass on a wooden table.
+    note: one big red party balloon half deflated and wrinkled lying on a dark wooden table, cool side light, close.
     w: 1920
     h: 1088
-    setting: fading old blueprint
+    setting: half deflated red balloon
   mv_p20_07:
     p: 20
     note: a crumpled sheet of paper beside a neatly closed full leather wallet on a desk.
@@ -620,10 +642,10 @@ images:
     people: true
   mv_p21_03:
     p: 21
-    note: a bright sunlit open office with coffee cups and a single green plant on the desks, morning.
+    note: a tall clear glass vase filled to the brim with gold coins on a bright sunlit office desk, warm morning light.
     w: 1920
     h: 1088
-    setting: bright sunlit workroom
+    setting: gold coins filling a glass vase
   mv_p21_04:
     p: 21
     note: a cutaway car dashboard showing green circuit boards behind it in a workshop.
@@ -651,10 +673,10 @@ images:
     people: true
   mv_p22_01:
     p: 22
-    note: a single arrow near the centre of a straw archery target, cool morning light.
+    note: one straight wooden arrow with red feathers stuck firmly in the exact centre of a round straw archery target, side view, the whole arrow shaft visible, cool morning light.
     w: 1920
     h: 1088
-    setting: archery target with arrow
+    setting: arrow in the centre of a target
   mv_p22_02:
     p: 22
     note: a whiteboard with a large simple drawn cloud shape around a plain square, marker on the tray.
@@ -669,10 +691,10 @@ images:
     setting: huge cloud data halls at dawn
   mv_p22_04:
     p: 22
-    note: a tailor’s hands chalking a fine cloth next to a square chip on the cutting table, warm light.
+    note: a tailor’s hands pinning the shoulder of a dark blue suit jacket onto one customer seen from behind, fitting room, warm light, close.
     w: 1920
     h: 1088
-    setting: tailor measuring cloth
+    setting: tailor fitting a jacket
     people: true
   mv_p22_05:
     p: 22
@@ -689,10 +711,10 @@ images:
     people: true
   mv_p23_02:
     p: 23
-    note: a journalist seen from behind typing at a laptop in a bright café.
+    note: a journalist seen from behind typing in a busy bright newsroom, screens turned away from view, warm light.
     w: 1920
     h: 1088
-    setting: reporter at a laptop
+    setting: reporter typing in a newsroom
     people: true
   mv_p23_03:
     p: 23
@@ -708,10 +730,11 @@ images:
     setting: green graphics chip board
   mv_p23_05:
     p: 23
-    note: a wooden playground seesaw at sunset with a small box on one end and a heavy box on the other.
+    note: one hand pouring a stream of gold coins into another person’s open cupped hands, dark background, warm side light.
     w: 1920
     h: 1088
-    setting: seesaw with weights
+    setting: hand giving coins to a market stall
+    people: true
   mv_p23_06:
     p: 23
     note: a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light.
@@ -720,10 +743,10 @@ images:
     setting: half filled shopping trolley
   mv_p24_01:
     p: 24
-    note: a plain cream share certificate with an embossed seal and no lettering beside a fountain pen.
+    note: one sheet of thick plain cream paper with a red ribbon and a smooth blank red wax seal, a black fountain pen beside it, warm light, close.
     w: 1920
     h: 1088
-    setting: embossed share certificate
+    setting: wax sealed certificate
   mv_p24_02:
     p: 24
     note: an open bank vault with shelves of plain document boxes, warm light.
@@ -738,10 +761,10 @@ images:
     setting: tiny slice of a cake
   mv_p24_04:
     p: 24
-    note: a closed bank teller window with brass bars and a plain shutter, cool light.
+    note: a massive round steel bank vault door firmly shut, polished spokes and bolts, cool light.
     w: 1920
     h: 1088
-    setting: bank teller window closed
+    setting: closed round vault door
   mv_p24_05:
     p: 24
     note: a hand dropping a plain folded paper into a wooden ballot box, soft light.
@@ -764,22 +787,22 @@ images:
     people: true
   mv_p25_02:
     p: 25
-    note: several separate computer modules and cables laid out neatly on a clean lab bench.
+    note: parts of one server laid out neatly on a clean white lab bench, green circuit boards, silver heat sinks, black fans and coiled cables, seen from above.
     w: 1920
     h: 1088
-    setting: modules laid on a bench
+    setting: open server with its parts laid out
   mv_p25_03:
     p: 25
-    note: macro of a gold plated high speed connector bridging two circuit boards, cool light.
+    note: two green circuit boards pushed edge to edge and joined by one wide row of gold contacts glowing where they meet, macro, cool light.
     w: 1920
     h: 1088
-    setting: golden connector between boards
+    setting: two circuit boards joined by gold connector
   mv_p25_04:
     p: 25
-    note: a single empty square socket on a large board ringed by many small components, overhead view.
+    note: one empty square black processor socket with hundreds of tiny gold pins in the middle of a green computer circuit board, seen straight from above.
     w: 1920
     h: 1088
-    setting: chip socket surrounded by parts
+    setting: empty chip socket on a board
   mv_p25_05:
     p: 25
     note: one gold coloured chip surrounded by several green lit chips on a board, close.
@@ -832,19 +855,21 @@ images:
     people: true
   mv_p26_05:
     p: 26
-    note: a key cutting machine shaping one brass key, sparks, warm light.
+    note: a precise machine tool placing one gold microchip onto a green circuit board, a small bright light at its tip, close, warm light.
     w: 1920
     h: 1088
-    setting: key being cut
+    setting: robot tool making one microchip
   mv_p26_06:
     p: 26
-    note: a studio microphone beside a plain coffee mug on a dark desk.
+    note: two empty armchairs facing each other under bright studio lights in a television interview set, a boom microphone hanging above, dark surroundings.
     w: 1920
     h: 1088
-    setting: microphone and coffee mug
+    setting: interview chairs under studio lights
   mv_p26_07:
     p: 26
-    note: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, speaking with one raised hand on the left third, copper and teal painted background.
+    note: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
+      narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin,
+      wearing a black leather jacket over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt blue.
     w: 1920
     h: 1088
     setting: painted portrait c4j
@@ -860,10 +885,11 @@ images:
     setting: water poured on a sapling
   mv_p26_09:
     p: 26
-    note: two empty chairs opposite a large mirror in a studio dressing room, cool light.
+    note: only the hands and dark suit sleeves of two people on opposite sides of a chess board, each holding one piece, no heads, cool light, close.
     w: 1920
     h: 1088
-    setting: two chairs facing mirrors
+    setting: two hands at a chess board
+    people: true
   mv_p27_01:
     p: 27
     note: a large conference stage with two bright spotlights and a packed dim audience seen from behind.
@@ -878,8 +904,9 @@ images:
     setting: rack of many maker boxes
   mv_p27_03:
     p: 27
-    note: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, relaxed half smile, head and shoulders on the left third, lemon yellow and cobalt painted
-      background.
+    note: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
+      narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin,
+      wearing a black leather jacket over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt blue.
     w: 1920
     h: 1088
     setting: painted portrait c4kb
@@ -896,22 +923,24 @@ images:
     people: true
   mv_p27_05:
     p: 27
-    note: two large plain puzzle pieces about to click together on a dark table.
+    note: a wooden board with one round hole and a round wooden peg sliding exactly into it, close, warm light.
     w: 1920
     h: 1088
-    setting: two puzzle pieces matching
+    setting: round peg fitting a round hole
   mv_p28_01:
     p: 28
-    note: a long plain paper receipt on a shop counter beside a stack of banknotes.
+    note: a hand sliding one tall stack of gold coins across a dark polished counter toward the viewer, warm light, close.
     w: 1920
     h: 1088
-    setting: receipt on a counter
+    setting: hand putting last coin on a counter
+    people: true
   mv_p28_02:
     p: 28
-    note: a lit vintage ticket booth with a roll of plain tickets at night.
+    note: a hand holding up one plain shiny golden ticket with empty surface in front of a closed glass door at night, warm glow behind.
     w: 1920
     h: 1088
-    setting: ticket booth at night
+    setting: hand holding a plain golden ticket
+    people: true
   mv_p28_03:
     p: 28
     note: aerial view of a modern glass technology campus surrounded by trees, overcast.
@@ -926,10 +955,11 @@ images:
     setting: one large processor on a board
   mv_p28_05:
     p: 28
-    note: a large chip fabrication plant with pipes and towers under a grey sky.
+    note: a clean room worker in a full white suit, mask and goggles looking closely at a large thin round mirror plate covered in a fine grid of tiny square microchips, yellow light.
     w: 1920
     h: 1088
-    setting: fabrication plant exterior
+    setting: clean room worker with a mirror disc
+    people: true
   mv_p28_06:
     p: 28
     note: one large chip surrounded by a ring of small chips on a board, warm light.
@@ -945,10 +975,10 @@ images:
     people: true
   mv_p28_08:
     p: 28
-    note: several computer memory modules and small storage drives in a clean antistatic tray.
+    note: close view inside an open server, a neat row of identical green memory modules standing in their slots beside silver storage drives, cool light.
     w: 1920
     h: 1088
-    setting: memory sticks in a tray
+    setting: storage drives and memory sticks in a server
   mv_p28_09:
     p: 28
     note: stacked contract pages with coloured tab markers and a pen, warm light.
@@ -957,16 +987,17 @@ images:
     setting: contract pages with tabs
   mv_p28_10:
     p: 28
-    note: four huge identical data halls in a row from above with bright rooftop lights at twilight.
+    note: aerial view of exactly four enormous identical white data centre buildings side by side in a row at twilight, bright lights on their roofs, dark fields around.
     w: 1920
     h: 1088
-    setting: four halls in a row
+    setting: four data halls from above at twilight
   mv_p29_01:
     p: 29
-    note: a single plain gilded ticket with a torn stub on dark wood, close.
+    note: a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close.
     w: 1920
     h: 1088
-    setting: gilded ticket with stub
+    setting: sealed envelope on dark wood
+    people: true
   mv_p29_02:
     p: 29
     note: a very tall warehouse full of uniform crates receding into the distance, warm light.
@@ -981,10 +1012,10 @@ images:
     setting: one slice of a loaf
   mv_p29_04:
     p: 29
-    note: a plain paper loyalty card with rows of round empty boxes on a café counter beside a hole punch.
+    note: a small cream card with two rows of round coffee brown ink dots, half the circles still empty, beside a cup of coffee and a wooden stamp on a café counter, close.
     w: 1920
     h: 1088
-    setting: stamped coffee card
+    setting: stamp card on a café counter
   mv_p29_05:
     p: 29
     note: one shrink wrapped pallet of sealed plain boxes on a factory floor, warm light.
@@ -999,10 +1030,11 @@ images:
     setting: long staircase of steps
   mv_p29_07:
     p: 29
-    note: a desktop adding machine with a long paper tape and a pencil, lamp light.
+    note: a hand moving the beads of a large wooden abacus on a desk, lamp light, close.
     w: 1920
     h: 1088
-    setting: calculator on a desk
+    setting: hand on an abacus
+    people: true
   mv_p29_08:
     p: 29
     note: a very long factory conveyor with small boxes stretching far away.
@@ -1011,29 +1043,30 @@ images:
     setting: endless production line
   mv_p29_09:
     p: 29
-    note: a wall covered in many blank calendar pages in cool light, one page curling.
+    note: a dead straight empty road running through snow covered plains to a far distant horizon, January morning light, wide view.
     w: 1920
     h: 1088
-    setting: calendar wall of years
+    setting: long empty road to a far horizon
   mv_p29_10:
     p: 29
-    note: a large shipping container beside a much smaller one on a dock, morning.
+    note: a gigantic container ship towering over one tiny fishing boat beside it in a harbour, morning, clear difference in size, plain hulls.
     w: 1920
     h: 1088
-    setting: two containers different size
+    setting: giant container ship beside a small boat
   mv_p30_01:
     p: 30
-    note: an open empty hand held over a stack of sealed boxes, cool light.
+    note: a shopper seen from behind standing still with an empty basket in front of long shelves of plain white boxes, hands at sides, undecided, cool light.
     w: 1920
     h: 1088
-    setting: open hand over boxes
+    setting: shopper passing full shelves
     people: true
   mv_p30_02:
     p: 30
-    note: an open wooden farm gate leading to an empty sunlit field.
+    note: a walker seen from behind standing at a fork where one path splits into two in a sunny wood, wide view.
     w: 1920
     h: 1088
-    setting: open gate into a field
+    setting: fork in a woodland path
+    people: true
   mv_p30_03:
     p: 30
     note: a plain card of empty round boxes lying untouched on a dusty counter, cool light.
@@ -1048,10 +1081,10 @@ images:
     setting: ladder against a wall
   mv_p30_05:
     p: 30
-    note: a red kite barely lifting off a windy grassy hill under a grey sky.
+    note: one bright red hot air balloon just lifting off a green field under a cloudy morning sky, burner flame glowing, plain cloth.
     w: 1920
     h: 1088
-    setting: kite just off ground
+    setting: hot air balloon leaving the ground
   mv_p30_06:
     p: 30
     note: a blank price tag with a string tied around a plain box on a shop shelf.
@@ -1078,19 +1111,22 @@ images:
     setting: delivery vans at a depot
   mv_p30_10:
     p: 30
-    note: an object hidden under a dark cloth on a plinth, single cool spotlight.
+    note: the blurred dark silhouette of one unknown person standing behind a frosted glass door, cool light.
     w: 1920
     h: 1088
-    setting: covered shape under cloth
+    setting: unknown person behind frosted glass
+    people: true
   mv_p31_01:
     p: 31
-    note: a small restaurant table for two at night with two closed menus and a candle.
+    note: a small restaurant table for two at night, white tablecloth, two wine glasses, two empty plates and one candle, rain on the window.
     w: 1920
     h: 1088
-    setting: restaurant table for two
+    setting: candle lit dinner table for two
   mv_p31_02:
     p: 31
-    note: Michael Hurlston, chief executive of Lumentum, a man in his fifties, navy jacket, head and shoulders, three quarter view looking left, slate blue and orange painted background.
+    note: Michael Hurlston, a lean broad shouldered man in his fifties with a long lean face, a strong jaw and lined hollow cheeks, short thick salt and pepper grey hair brushed forward to one side with
+      a full straight hairline, low straight eyebrows, deep set pale blue green eyes, a long straight strong nose, thin closed lips with almost no smile, clean shaven, no glasses, tanned skin, wearing a
+      navy suit jacket, a pale blue shirt and a dark grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of slate blue and orange.
     w: 1920
     h: 1088
     setting: painted portrait c6a
@@ -1112,10 +1148,11 @@ images:
     setting: laser factory exterior
   mv_p31_05:
     p: 31
-    note: four whole brass tokens and one half token in a row on a wooden counter.
+    note: a hand passing a thick stack of plain blank cream certificates tied with a red ribbon to another hand over a polished table, close.
     w: 1920
     h: 1088
-    setting: five tokens four and half
+    setting: stack of share certificates handed over
+    people: true
   mv_p31_06:
     p: 31
     note: a thick bundle of optical fibre glowing bright white blue in a dark server rack.
@@ -1124,10 +1161,10 @@ images:
     setting: fibre bundle glowing
   mv_p31_07:
     p: 31
-    note: rows of tiny laser components in a clean tray under a lamp, red points of light.
+    note: five thin bright parallel laser beams in red and green crossing a dark laboratory above small metal mounts, light haze, wide.
     w: 1920
     h: 1088
-    setting: laser diodes in a tray
+    setting: row of laser beams in the dark
   mv_p31_08:
     p: 31
     note: a long meeting table with chairs of two colours, one third blue and two thirds grey.
@@ -1136,10 +1173,11 @@ images:
     setting: long table two chair colours
   mv_p31_09:
     p: 31
-    note: a large pile of plain chips pushed to the middle of a green table, low light.
+    note: two hands pushing tall stacks of round red, blue and black casino tokens to the middle of a green felt poker table, low light.
     w: 1920
     h: 1088
-    setting: poker chips pushed forward
+    setting: stack of casino tokens pushed in
+    people: true
   mv_p32_01:
     p: 32
     note: an empty trading floor at dawn with dark screens and rows of chairs.
@@ -1148,10 +1186,10 @@ images:
     setting: empty trading floor at dawn
   mv_p32_02:
     p: 32
-    note: a sharp mountain ridge dropping steeply into deep shadow, cold light.
+    note: a sheer sea cliff dropping straight down into dark water far below, seen along the edge from the side, cold light, clear height.
     w: 1920
     h: 1088
-    setting: mountain cliff drop
+    setting: sheer cliff dropping to the sea
   mv_p32_03:
     p: 32
     note: a plain wrapped parcel sitting on a brass weighing scale, cool light.
@@ -1160,10 +1198,11 @@ images:
     setting: wrapped parcel on scales
   mv_p32_04:
     p: 32
-    note: the glass entrance of a grand conference hotel in cool rain.
+    note: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide.
     w: 1920
     h: 1088
-    setting: grand hotel entrance
+    setting: conference hall filling up
+    people: true
   mv_p32_05:
     p: 32
     note: two stage chairs angled toward each other with a small table, warm spotlights.
@@ -1184,10 +1223,11 @@ images:
     setting: tide pulling back beach
   mv_p32_08:
     p: 32
-    note: a small brass balance with a coin in one pan and a steel gear in the other.
+    note: a jeweller’s hand holding a small magnifying loupe over one clear cut gemstone on black velvet, bright light, close.
     w: 1920
     h: 1088
-    setting: weighing coin against gear
+    setting: jeweller valuing a gem
+    people: true
   mv_p32_09:
     p: 32
     note: two iron anchors lying on a harbour floor seen through clear water, one much deeper.
@@ -1196,15 +1236,16 @@ images:
     setting: two anchors one deeper
   mv_p32_10:
     p: 32
-    note: engineers seen from behind looking at two boards on a table in a lab, cool light.
+    note: three business people seen from behind standing at a table and pointing at two different circuit boards, bright office.
     w: 1920
     h: 1088
-    setting: engineers choosing a design
+    setting: group choosing at a table of circuit boards
     people: true
   mv_p32_11:
     p: 32
-    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, looking down thoughtfully on the left third, close head study, olive and sand painted
-      background.
+    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
+      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
+      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive green and sand.
     w: 1920
     h: 1088
     setting: painted portrait c6eb
@@ -1214,10 +1255,10 @@ images:
     hard_why: painted likeness, must match the other portraits
   mv_p32_12:
     p: 32
-    note: a small green shoot pushing through dry cracked earth, morning light.
+    note: one fresh bright green seedling growing out of a crack in dry brown earth, very close, morning light.
     w: 1920
     h: 1088
-    setting: seedling in cracked earth
+    setting: green shoot in cracked earth
   mv_p33_01:
     p: 33
     note: a single steel footbridge joining two river banks at dusk, cool light.
@@ -1226,16 +1267,16 @@ images:
     setting: bridge between two banks
   mv_p33_02:
     p: 33
-    note: two identical thick stacks of banknotes side by side on a steel table.
+    note: two identical closed silver metal briefcases standing side by side on a steel table, cool light.
     w: 1920
     h: 1088
-    setting: two identical cash bundles
+    setting: two identical silver cases
   mv_p33_03:
     p: 33
-    note: an open thick report with two coloured bookmarks side by side, lamp.
+    note: one very thick plain closed report seen from its page edge with two bright tabs, one green and one red, sticking out side by side, lamp light, close.
     w: 1920
     h: 1088
-    setting: two bookmarks in one report
+    setting: two coloured tabs in a closed report
   mv_p33_04:
     p: 33
     note: steel frame of a new factory rising with cranes under a clear sky.
@@ -1244,17 +1285,16 @@ images:
     setting: new factory under construction
   mv_p33_05:
     p: 33
-    note: a hand signing a plain thick order form with a fountain pen.
+    note: a forklift loading a pallet of plain sealed crates into the first of a long line of waiting trucks, morning light.
     w: 1920
     h: 1088
-    setting: signed purchase order
-    people: true
+    setting: forklift loading crates into a truck
   mv_p33_06:
     p: 33
-    note: two torn off calendar sheets lying on a dark desk side by side.
+    note: exactly two white chess knights standing side by side alone on a plain dark table, nothing else, cool light, close.
     w: 1920
     h: 1088
-    setting: two calendar sheets
+    setting: two white chess knights
   mv_p33_07:
     p: 33
     note: two carved wooden fish on a shelf, the larger one facing the smaller.
@@ -1263,10 +1303,10 @@ images:
     setting: big fish and small fish sculpture
   mv_p33_08:
     p: 33
-    note: two hands clasped over a small table in warm light, the right half dark.
+    note: two people shaking hands across a small round table, one clear handshake of two right hands, warm light, the right half dark.
     w: 1920
     h: 1088
-    setting: two hands clasped over table
+    setting: handshake over a small table
     people: true
   mv_p33_09:
     p: 33
@@ -1295,10 +1335,10 @@ images:
     people: true
   mv_p35_02:
     p: 35
-    note: brass tokens being exchanged one for several across a counter, warm light.
+    note: one single large silver coin on the left and a short row of small gold coins on the right, on a plain dark table with a wide gap between them, seen from above, warm light.
     w: 1920
     h: 1088
-    setting: brass tokens swapping
+    setting: one silver coin and a row of gold coins
   mv_p35_03:
     p: 35
     note: a medium heap of coins on a blank ledger page.
@@ -1307,16 +1347,16 @@ images:
     setting: coins heaped on ledger
   mv_p35_04:
     p: 35
-    note: two small streams meeting to form one river in a green valley, overcast.
+    note: aerial view of two rivers of different colours, one blue and one brown, meeting in a clear letter Y shape and flowing on as one wide river, green land.
     w: 1920
     h: 1088
-    setting: two streams joining
+    setting: two rivers joining into one
   mv_p35_05:
     p: 35
-    note: two large old fashioned switches on a brass panel, both up, close.
+    note: two heavy brass padlocks side by side closing one steel gate, close, cool light.
     w: 1920
     h: 1088
-    setting: two brass switches on
+    setting: two padlocks on one gate
   mv_p35_06:
     p: 35
     note: a tall grain silo with a pyramid of grain at its foot under a warm sky.
@@ -1325,10 +1365,10 @@ images:
     setting: filled grain silo
   mv_p35_07:
     p: 35
-    note: two canvas bank bags full of banknotes on a table.
+    note: four full plain canvas money bags tied shut with rope in one row on a stone floor, warm light.
     w: 1920
     h: 1088
-    setting: banknotes in two bags
+    setting: four tied canvas bank bags
   mv_p35_08:
     p: 35
     note: a single tiny seed on a wide white porcelain spoon, macro.
@@ -1349,10 +1389,10 @@ images:
     setting: sunrise on a glass tower
   mv_p36_02:
     p: 36
-    note: a plain silver cup on a wooden shelf lit from above.
+    note: one large shining gold trophy cup with two handles on a dark wooden shelf, bright light from above, plain surface.
     w: 1920
     h: 1088
-    setting: trophy on a shelf
+    setting: gold trophy cup on a shelf
   mv_p36_03:
     p: 36
     note: a winding stone path climbing a steep hill toward a bright summit.
@@ -1367,10 +1407,10 @@ images:
     setting: short and tall glass
   mv_p36_05:
     p: 36
-    note: a brass compass on an old sea chart with coastlines and no lettering, soft light.
+    note: a road running ahead into thick morning fog seen from inside a car through the windscreen, soft light.
     w: 1920
     h: 1088
-    setting: compass on an old sea chart
+    setting: foggy road ahead
   mv_p37_01:
     p: 37
     note: two large old keys on a thin ring, on dark slate.
@@ -1379,10 +1419,10 @@ images:
     setting: two large keys on ring
   mv_p37_02:
     p: 37
-    note: a warehouse bin with one large empty scoop taken out of a mound of chips.
+    note: one enormous plain cardboard box standing among many tiny plain boxes on a warehouse floor, warm light, wide.
     w: 1920
     h: 1088
-    setting: scoop out of chip mound
+    setting: one big box among many small ones
   mv_p37_03:
     p: 37
     note: a large distribution warehouse with many loading bays and trucks in afternoon light.
@@ -1391,10 +1431,10 @@ images:
     setting: distribution warehouse trucks
   mv_p37_04:
     p: 37
-    note: two very thick pipes and a few thin ones feeding a large tank in a plant.
+    note: two enormous glass towers rising side by side far above a town of small low houses, clear light, wide view.
     w: 1920
     h: 1088
-    setting: two thick pipes into tank
+    setting: two towers over low houses
   mv_p37_05:
     p: 37
     note: a thick report with a plain orange slip clipped to it, cool light.
@@ -1403,10 +1443,10 @@ images:
     setting: orange slip on report
   mv_p37_06:
     p: 37
-    note: a plain torn paper order form on a metal desk, close.
+    note: one blank white sheet of paper torn clean into two halves lying apart on a dark table, cool light, seen from above.
     w: 1920
     h: 1088
-    setting: torn order form
+    setting: torn blank sheet on a dark table
   mv_p38_01:
     p: 38
     note: a long data centre building at night with a few lights fading into fog.
@@ -1415,16 +1455,17 @@ images:
     setting: data hall fading into fog
   mv_p38_02:
     p: 38
-    note: a conference speaker telephone on a dark table, one lamp, the right half plain dark.
+    note: a black star shaped conference speaker telephone in the middle of a long dark meeting table, small green lights, empty chairs, the right half plain dark.
     w: 1920
     h: 1088
-    setting: speaker telephone on dark table
+    setting: conference speaker phone on a dark table
   mv_p39_01:
     p: 39
-    note: a brass magnifying glass lying across two bound reports on a dark desk.
+    note: a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close.
     w: 1920
     h: 1088
-    setting: magnifier over two reports
+    setting: chess king handed across the board
+    people: true
   mv_p39_02:
     p: 39
     note: a large formal garden with many paths branching from one centre, seen from above in sun.
@@ -1477,17 +1518,17 @@ images:
     setting: prism splitting light
   mv_p40_02:
     p: 40
-    note: two researchers’ hands adjusting a lens mount on an optics table.
+    note: two researchers in white coats and safety goggles seen from the side leaning over a green laser beam on an optics table, dark room.
     w: 1920
     h: 1088
-    setting: hands adjusting lens mount
+    setting: two researchers with a laser
     people: true
   mv_p40_03:
     p: 40
-    note: a blank month calendar with two circled squares and a red marker on a desk.
+    note: a bright laser head cutting a steel plate with a shower of orange sparks in a dark factory, close.
     w: 1920
     h: 1088
-    setting: calendar with two squares
+    setting: laser cutting steel with sparks
   mv_p40_04:
     p: 40
     note: a glass jar nearly full of coins with a little green plant growing from it.
@@ -1496,10 +1537,10 @@ images:
     setting: savings jar with sprout
   mv_p40_05:
     p: 40
-    note: a warm morning window with a coffee cup and a newspaper with blank pages, the right half soft.
+    note: a golden wheat field ready for harvest glowing at sunrise, ripe ears close in front, the right half soft.
     w: 1920
     h: 1088
-    setting: morning window with coffee
+    setting: sunrise over a field of gold wheat
   mv_p40_06:
     p: 40
     note: three identical closed wooden doors side by side in a pale corridor.
@@ -1508,10 +1549,11 @@ images:
     setting: three closed doors in row
   mv_p41_01:
     p: 41
-    note: an empty leather chair at the head of a long table by a sunlit window.
+    note: one man in a dark suit seen from behind standing at the head of an empty boardroom table, looking out of a sunlit window.
     w: 1920
     h: 1088
-    setting: head chair by window
+    setting: executive at the window seen from behind
+    people: true
   mv_p41_02:
     p: 41
     note: a small pink toy house forgotten in a dusty corner with a shaft of light.
@@ -1556,10 +1598,11 @@ images:
     setting: two keys on two hooks
   mv_p41_09:
     p: 41
-    note: a wooden henhouse at dusk with a quiet fox shadow nearby in the field.
+    note: two runners in different coloured plain kit, one hand passing a baton to the other, close on the hands and baton, athletics track, sunlight.
     w: 1920
     h: 1088
-    setting: fox beside a henhouse
+    setting: rival runner taking the baton
+    people: true
   mv_p42_01:
     p: 42
     note: two identical wall clocks on a plain wall showing different times.
@@ -1568,10 +1611,11 @@ images:
     setting: two wall clocks
   mv_p42_02:
     p: 42
-    note: a close view of a blank calendar page with one square circled in red.
+    note: a large hall of seated shareholders seen from behind, many people raising one hand to vote, bright light.
     w: 1920
     h: 1088
-    setting: circled calendar square
+    setting: shareholders raising hands to vote
+    people: true
   mv_p42_03:
     p: 42
     note: an empty speaker podium with a microphone in a bright hall.
@@ -1580,10 +1624,10 @@ images:
     setting: empty speaker podium
   mv_p42_04:
     p: 42
-    note: a harbour crowded with many small boats under a bright sky.
+    note: a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light.
     w: 1920
     h: 1088
-    setting: crowded small boat harbour
+    setting: river through a few dam gates
   mv_p43_01:
     p: 43
     note: a busy harbour with ships leaving in many directions seen from above at morning.
@@ -1611,8 +1655,9 @@ images:
     setting: open notebook and pen
   mv_p43_05:
     p: 43
-    note: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, seen slightly from below with arms folded on the left third, indigo and coral painted
-      background.
+    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
+      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
+      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of indigo and coral.
     w: 1920
     h: 1088
     setting: painted portrait cz2c

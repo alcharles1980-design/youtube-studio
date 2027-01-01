@@ -111,9 +111,10 @@ scenes:
     k: date
     at: BL
     sh: m i g p c
-    set: projector beam over a table
-    s: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back
+    set: team briefing in a dim meeting room
+    s: a small team seen from behind sitting round a table in a dim meeting room, looking at a large blank glowing white screen, one person standing beside it
     rows: [c133]
+    people: true
   - f: the team briefed
     'on': success, and
     t: 'Their big success: a toy'
@@ -234,7 +235,7 @@ scenes:
     at: R
     sh: c i g i c
     set: painted portrait c2g
-    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders on the left third, looking straight ahead, electric violet and amber painted background
+    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of violet and amber
     rows: [c136]
     q: {who: Matt Murphy, when: '2 June 2026, looking back', where: Taipei}
     portrait: true

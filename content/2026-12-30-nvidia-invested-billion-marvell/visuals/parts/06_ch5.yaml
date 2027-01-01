@@ -12,18 +12,20 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g d w
-    set: receipt on a counter
-    s: a long plain paper receipt on a shop counter beside a stack of banknotes
+    set: hand putting last coin on a counter
+    s: a hand sliding one tall stack of gold coins across a dark polished counter toward the viewer, warm light, close
     rows: [c02]
+    people: true
   - f: Google was offered
     'on': Marvell shares
     t: 'Google: a right to buy Marvell shares'
     k: figure
     at: TR
     sh: w i g p w
-    set: ticket booth at night
-    s: a lit vintage ticket booth with a roll of plain tickets at night
+    set: hand holding a plain golden ticket
+    s: a hand holding up one plain shiny golden ticket with empty surface in front of a closed glass door at night, warm glow behind
     rows: [c63]
+    people: true
   - f: In July 2026
     'on': a commercial
     t: 'July 2026: a deal for custom chips'
@@ -53,9 +55,10 @@ scenes:
     k: name
     at: BL
     sh: m i g p c
-    set: fabrication plant exterior
-    s: a large chip fabrication plant with pipes and towers under a grey sky
+    set: clean room worker with a mirror disc
+    s: a clean room worker in a full white suit, mask and goggles looking closely at a large thin round mirror plate covered in a fine grid of tiny square microchips, yellow light
     rows: [c62]
+    people: true
 - p: 28
   id: c5bb
   headline: What Marvell’s chips do
@@ -86,8 +89,8 @@ scenes:
     k: label
     at: TR
     sh: c i g p c
-    set: memory sticks in a tray
-    s: several computer memory modules and small storage drives in a clean antistatic tray
+    set: storage drives and memory sticks in a server
+    s: close view inside an open server, a neat row of identical green memory modules standing in their slots beside silver storage drives, cool light
     rows: [c61]
 - p: 28
   id: c5c
@@ -109,8 +112,8 @@ scenes:
     k: figure
     at: BL
     sh: w o a p w
-    set: four halls in a row
-    s: four huge identical data halls in a row from above with bright rooftop lights at twilight
+    set: four data halls from above at twilight
+    s: aerial view of exactly four enormous identical white data centre buildings side by side in a row at twilight, bright lights on their roofs, dark fields around
     rows: [c80]
 - p: 29
   id: c5d
@@ -123,9 +126,10 @@ scenes:
     k: date
     at: TR
     sh: c i g p c
-    set: gilded ticket with stub
-    s: a single plain gilded ticket with a torn stub on dark wood, close
+    set: sealed envelope on dark wood
+    s: a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close
     rows: [c63]
+    people: true
   - f: a right to buy
     'on': 59 million
     t: Up to 59 million Marvell shares
@@ -162,8 +166,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g d c
-    set: stamped coffee card
-    s: a plain paper loyalty card with rows of round empty boxes on a café counter beside a hole punch
+    set: stamp card on a café counter
+    s: a small cream card with two rows of round coffee brown ink dots, half the circles still empty, beside a cup of coffee and a wooden stamp on a café counter, close
     rows: [c65]
   - f: For each 500
     'on': 500 million
@@ -194,9 +198,10 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: calculator on a desk
-    s: a desktop adding machine with a long paper tape and a pencil, lamp light
+    set: hand on an abacus
+    s: a hand moving the beads of a large wooden abacus on a desk, lamp light, close
     rows: [c73]
+    people: true
   - f: To fill
     'on': 120 billion
     t: $120bn of chips to fill the card
@@ -219,8 +224,8 @@ scenes:
     k: date
     at: TR
     sh: c o g p c
-    set: calendar wall of years
-    s: a wall covered in many blank calendar pages in cool light, one page curling
+    set: long empty road to a far horizon
+    s: a dead straight empty road running through snow covered plains to a far distant horizon, January morning light, wide view
     rows: [c309]
 - p: 29
   id: c5fb
@@ -233,13 +238,26 @@ scenes:
     k: sum
     at: LB
     sh: c i g p c
-    set: two containers different size
-    s: a large shipping container beside a much smaller one on a dock, morning
-    rows: [c310, c140, c311]
+    set: giant container ship beside a small boat
+    s: a gigantic container ship towering over one tiny fishing boat beside it in a harbour, morning, clear difference in size, plain hulls
+    rows:
+    - c310
+    - c140
+    - c311
     g:
       bars:
-      - {label: Needed a year (our sum), value: 18461538462, shown: About $18bn, claim: c310, 'on': 18 billion, colour: yellow}
-      - {label: 'Sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': everyone, colour: cyan}
+      - label: Needed a year (our sum)
+        value: 18461538462
+        shown: About $18bn
+        claim: c310
+        'on': 18 billion
+        colour: yellow
+      - label: Sales, year to Jan 2026
+        value: 8194600000
+        shown: $8.19bn
+        claim: c140
+        'on': everyone
+        colour: cyan
 - p: 30
   id: c5g
   headline: A ceiling, not a promise
@@ -251,8 +269,8 @@ scenes:
     k: label
     at: TR
     sh: m i g p c
-    set: open hand over boxes
-    s: an open empty hand held over a stack of sealed boxes, cool light
+    set: shopper passing full shelves
+    s: a shopper seen from behind standing still with an empty basket in front of long shelves of plain white boxes, hands at sides, undecided, cool light
     rows: [c67]
     people: true
   - f: so Google
@@ -261,9 +279,10 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p w
-    set: open gate into a field
-    s: an open wooden farm gate leading to an empty sunlit field
+    set: fork in a woodland path
+    s: a walker seen from behind standing at a fork where one path splits into two in a sunny wood, wide view
     rows: [c67]
+    people: true
   - f: and by the end
     'on': none
     t: None earned by 31 October 2026
@@ -298,8 +317,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p c
-    set: kite just off ground
-    s: a red kite barely lifting off a windy grassy hill under a grey sky
+    set: hot air balloon leaving the ground
+    s: one bright red hot air balloon just lifting off a green field under a cloudy morning sky, burner flame glowing, plain cloth
     rows: [c76]
   - f: Even so
     'on': discount
@@ -354,6 +373,7 @@ scenes:
     k: label
     at: BL
     sh: m i g p c
-    set: covered shape under cloth
-    s: an object hidden under a dark cloth on a plinth, single cool spotlight
+    set: unknown person behind frosted glass
+    s: the blurred dark silhouette of one unknown person standing behind a frosted glass door, cool light
     rows: [c84]
+    people: true

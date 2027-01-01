@@ -21,8 +21,8 @@ scenes:
     k: date
     at: TR
     sh: c i g d c
-    set: blank slide on a screen
-    s: a projected slide of four blank pale boxes glowing on a dark meeting room wall, winter window
+    set: four white cards on a dark wall
+    s: exactly four large blank white cards pinned in one single row on a dark blue meeting room wall, each lit by its own small spotlight, wide view
     rows: [c138]
   - f: with 4 names
     'on': with 4
@@ -30,8 +30,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m o g p c
-    set: snow outside a tall window
-    s: snow falling outside the tall window of a quiet meeting room at dusk
+    set: four identical small boxes in a row
+    s: exactly four identical small wooden boxes standing in one row on a dark boardroom table, snow falling outside the window behind, evening
     rows: [c138]
   - f: and Marvell went
     'on': and Marvell
@@ -62,10 +62,16 @@ scenes:
     k: figure
     at: TR
     sh: m i g p c
-    set: two stacks of share papers
-    s: a stack of plain share certificates next to stacked banknotes on a steel desk
-    rows: [c144]
-    g: {design: number, id: c144, label: 'for Cavium, announced November 2017', places: 0, about: true}
+    set: armoured cash truck
+    s: a heavy grey armoured cash truck parked outside a bank vault entrance with its back doors open and plain canvas bags inside, cool morning light, blank panels
+    rows:
+    - c144
+    g:
+      design: number
+      id: c144
+      label: for Cavium, announced November 2017
+      places: 0
+      about: true
 - p: 18
   id: c3c
   headline: 85% of the company, he says
@@ -89,8 +95,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: house with mortgage papers
-    s: a small house model beside a loan folder and a bundle of cash on a kitchen table
+    set: model factory, weights and coins
+    s: a small model factory building on a wooden table between a heavy black iron weight on its left and a small pile of gold coins on its right, clean side light
     rows: [c145, c317]
 - p: 18
   id: c3cb
@@ -103,9 +109,10 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p w
-    set: tightrope between two rooftops
-    s: a thin steel cable stretched between two rooftops above a night city street, no person
+    set: tightrope walker on a cable
+    s: close side view of the feet of a tightrope walker in soft shoes standing on one thick steel cable high above a blurred city street far below, dusk
     rows: [c146]
+    people: true
   - f: and says nobody
     'on': nobody spends
     t: Most of the company on one deal
@@ -150,9 +157,10 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: lab building at dusk
-    s: a small research lab building with glowing windows at blue hour
+    set: optics laboratory building at night
+    s: a sleek modern glass research laboratory at blue hour, every floor glowing, scientists in white coats visible inside
     rows: [c149]
+    people: true
   - f: whose parts help
     'on': carry data
     t: Parts that help carry data as light
@@ -191,7 +199,7 @@ scenes:
     at: R
     sh: c i g i w
     set: painted portrait c3f
-    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, half length, seated at ease on the left third, crimson and gold painted background
+    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, turned slightly to the left, plain two colour painted ground of crimson and gold
     rows: [c288]
     q: {who: Matt Murphy, when: 2 December 2026, where: 'UBS conference, on Cavium and Inphi'}
     portrait: true
@@ -207,8 +215,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g d c
-    set: ledger book open at desk
-    s: an open accounting ledger with blank ruled columns and a pencil, cool window light
+    set: hourglass with slow sand
+    s: a large wooden hourglass with red sand running slowly on a dark office desk, cool window light, close
     rows: [c158, c159, c160, c161, c162]
   - f: We pulled
     'on': We pulled
@@ -262,16 +270,39 @@ scenes:
     k: sum
     at: LB
     sh: c i g p w
-    set: fading old blueprint
-    s: a yellowing paper blueprint with faded ink lines under glass on a wooden table
-    rows: [c246, c161, c162]
+    set: half deflated red balloon
+    s: one big red party balloon half deflated and wrinkled lying on a dark wooden table, cool side light, close
+    rows:
+    - c246
+    - c161
+    - c162
     g:
       title: YEARS TO FEBRUARY
       bars:
-      - {label: 'Write-down, 2024', value: 1097900000, shown: '$1,097.9m', claim: c246, 'on': writing down, colour: yellow}
-      - {label: 'Net loss, 2024', value: 933400000, shown: $933.4m, claim: c161, 'on': bought, colour: orange}
-      - {label: 'Write-down, 2025', value: 1052600000, shown: '$1,052.6m', claim: c246, 'on': more than, colour: yellow}
-      - {label: 'Net loss, 2025', value: 885000000, shown: $885.0m, claim: c162, 'on': whole loss, colour: orange}
+      - label: Write-down, 2024
+        value: 1097900000
+        shown: $1,097.9m
+        claim: c246
+        'on': writing down
+        colour: yellow
+      - label: Net loss, 2024
+        value: 933400000
+        shown: $933.4m
+        claim: c161
+        'on': bought
+        colour: orange
+      - label: Write-down, 2025
+        value: 1052600000
+        shown: $1,052.6m
+        claim: c246
+        'on': more than
+        colour: yellow
+      - label: Net loss, 2025
+        value: 885000000
+        shown: $885.0m
+        claim: c162
+        'on': whole loss
+        colour: orange
   - f: charge on
     'on': charge on paper
     t: 'A charge on paper: no cash goes out'
@@ -320,10 +351,16 @@ scenes:
     k: figure
     at: TR
     sh: w i g p c
-    set: bright sunlit workroom
-    s: a bright sunlit open office with coffee cups and a single green plant on the desks, morning
-    rows: [c164]
-    g: {design: number, id: c164, label: 'net profit, year to January 2026', places: 2, about: true}
+    set: gold coins filling a glass vase
+    s: a tall clear glass vase filled to the brim with gold coins on a bright sunlit office desk, warm morning light
+    rows:
+    - c164
+    g:
+      design: number
+      id: c164
+      label: net profit, year to January 2026
+      places: 2
+      about: true
   - f: much of
     'on': business in
     t: '$1.8bn pre-tax gain: car chips sold'

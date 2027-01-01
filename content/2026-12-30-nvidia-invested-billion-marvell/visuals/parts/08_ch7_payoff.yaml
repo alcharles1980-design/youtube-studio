@@ -21,8 +21,8 @@ scenes:
     k: figure
     at: TR
     sh: m i g p c
-    set: trophy on a shelf
-    s: a plain silver cup on a wooden shelf lit from above
+    set: gold trophy cup on a shelf
+    s: one large shining gold trophy cup with two handles on a dark wooden shelf, bright light from above, plain surface
     rows: [c170]
 - p: 36
   id: c7ab
@@ -62,8 +62,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g m c
-    set: compass on an old sea chart
-    s: a brass compass on an old sea chart with coastlines and no lettering, soft light
+    set: foggy road ahead
+    s: a road running ahead into thick morning fog seen from inside a car through the windscreen, soft light
     rows: [c185]
 - p: 37
   id: c7b
@@ -85,12 +85,18 @@ scenes:
     k: figure
     at: LB
     sh: c i g p w
-    set: scoop out of chip mound
-    s: a warehouse bin with one large empty scoop taken out of a mound of chips
-    rows: [c230]
+    set: one big box among many small ones
+    s: one enormous plain cardboard box standing among many tiny plain boxes on a warehouse floor, warm light, wide
+    rows:
+    - c230
     g:
       rings:
-      - {share: 0.22, shown: 22%, label: 'one customer, not named, Aug to Oct 2026', claim: c230, 'on': 22 percent, colour: yellow}
+      - share: 0.22
+        shown: 22%
+        label: one customer, not named, Aug to Oct 2026
+        claim: c230
+        'on': 22 percent
+        colour: yellow
       title: SALES BY BUYER
 - p: 37
   id: c7bb
@@ -115,12 +121,18 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: two thick pipes into tank
-    s: two very thick pipes and a few thin ones feeding a large tank in a plant
-    rows: [c232]
+    set: two towers over low houses
+    s: two enormous glass towers rising side by side far above a town of small low houses, clear light, wide view
+    rows:
+    - c232
     g:
       rings:
-      - {share: 0.68, shown: 68%, label: 'of sales: two names, Aug to Oct 2026 (our sum)', claim: c232, 'on': two thirds, colour: orange}
+      - share: 0.68
+        shown: 68%
+        label: 'of sales: two names, Aug to Oct 2026 (our sum)'
+        claim: c232
+        'on': two thirds
+        colour: orange
 - p: 37
   id: c7c
   headline: The report's warnings
@@ -145,8 +157,8 @@ scenes:
     k: label
     at: BL
     sh: c i g d c
-    set: torn order form
-    s: a plain torn paper order form on a metal desk, close
+    set: torn blank sheet on a dark table
+    s: one blank white sheet of paper torn clean into two halves lying apart on a dark table, cool light, seen from above
     rows: [c235]
 - p: 38
   id: c7d
@@ -168,8 +180,8 @@ scenes:
     k: quote
     at: R
     sh: m i g p w
-    set: speaker telephone on dark table
-    s: a conference speaker telephone on a dark table, one lamp, the right half plain dark
+    set: conference speaker phone on a dark table
+    s: a black star shaped conference speaker telephone in the middle of a long dark meeting table, small green lights, empty chairs, the right half plain dark
     rows: [c239]
     q: {who: Matt Murphy, when: 1 December 2026, where: earnings call}
 - p: 39
@@ -183,9 +195,10 @@ scenes:
     k: key phrase
     at: LB
     sh: m i g d c
-    set: magnifier over two reports
-    s: a brass magnifying glass lying across two bound reports on a dark desk
+    set: chess king handed across the board
+    s: a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close
     rows: [c02, c23]
+    people: true
   - f: Huang's own
     'on': is that
     t: 'Huang''s answer: it grows Nvidia''s ecosystem'
@@ -273,8 +286,8 @@ scenes:
     k: label
     at: BL
     sh: m i g p c
-    set: hands adjusting lens mount
-    s: two researchers’ hands adjusting a lens mount on an optics table
+    set: two researchers with a laser
+    s: two researchers in white coats and safety goggles seen from the side leaning over a green laser beam on an optics table, dark room
     rows: [c13]
     people: true
   - f: and Nvidia bought
@@ -283,8 +296,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p w
-    set: calendar with two squares
-    s: a blank month calendar with two circled squares and a red marker on a desk
+    set: laser cutting steel with sparks
+    s: a bright laser head cutting a steel plate with a shower of orange sparks in a dark factory, close
     rows: [c37, c39]
 - p: 40
   id: c7fb
@@ -306,8 +319,8 @@ scenes:
     k: quote
     at: R
     sh: c i g p c
-    set: morning window with coffee
-    s: a warm morning window with a coffee cup and a newspaper with blank pages, the right half soft
+    set: sunrise over a field of gold wheat
+    s: a golden wheat field ready for harvest glowing at sunrise, ripe ears close in front, the right half soft
     rows: [c276]
     q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
   - f: Nothing we read
@@ -324,7 +337,7 @@ scenes:
   headline: 'The other half: Murphy'
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
-  - {f: That's Nvidia's side, 'on': That's Nvidia's, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: head chair by window, s: an empty leather chair at the head of a long table by a sunlit window}
+  - {f: That's Nvidia's side, 'on': That's Nvidia's, t: 'The other half of the answer: Murphy', k: name, at: BL, sh: m i g p w, set: executive at the window seen from behind, s: 'one man in a dark suit seen from behind standing at the head of an empty boardroom table, looking out of a sunlit window', people: true}
   - f: He took over
     'on': big win
     t: 'Big win at the start, he says: a toy'
@@ -409,6 +422,7 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p c
-    set: fox beside a henhouse
-    s: a wooden henhouse at dusk with a quiet fox shadow nearby in the field
+    set: rival runner taking the baton
+    s: two runners in different coloured plain kit, one hand passing a baton to the other, close on the hands and baton, athletics track, sunlight
     rows: [c01, c23]
+    people: true

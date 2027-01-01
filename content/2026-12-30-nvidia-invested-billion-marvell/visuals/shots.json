@@ -5,7 +5,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "thick banknote bundles"
+  "setting": "cash bundles edge on"
  },
  "mv_p00_02": {
   "framing": "wide",
@@ -13,7 +13,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "chip company campus at dawn"
+  "setting": "glass chip company headquarters at dawn"
  },
  "mv_p00_03": {
   "framing": "wide",
@@ -21,7 +21,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "finished chip trays in a warehouse"
+  "setting": "trays of processors in a warehouse"
  },
  "mv_p01_01": {
   "framing": "close",
@@ -29,7 +29,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "thick bound report on a desk"
+  "setting": "thick blank report on a desk"
  },
  "mv_p01_02": {
   "framing": "close",
@@ -53,7 +53,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "marked line in a report"
+  "setting": "finger on one name in a list"
  },
  "mv_p02_03": {
   "framing": "medium",
@@ -77,7 +77,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "studio camera lens"
+  "setting": "television studio camera and lights"
  },
  "mv_p02_06": {
   "framing": "medium",
@@ -133,7 +133,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "printed chip layout plan"
+  "setting": "chip layout on a large monitor"
  },
  "mv_p04_02": {
   "framing": "wide",
@@ -165,7 +165,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "single processor in a socket"
+  "setting": "processor lowered into its socket"
  },
  "mv_p05_02": {
   "framing": "medium",
@@ -173,7 +173,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "fibre trench along a road"
+  "setting": "data centre hall with a walking engineer"
  },
  "mv_p05_03": {
   "framing": "wide",
@@ -189,7 +189,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "optical plug into a port"
+  "setting": "glowing fibre cable into a switch"
  },
  "mv_p06_01": {
   "framing": "medium",
@@ -237,7 +237,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "mugs and sketches on a table"
+  "setting": "three mugs and a pencil circuit"
  },
  "mv_p07_04": {
   "framing": "wide",
@@ -245,7 +245,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "three people round a table"
+  "setting": "three founders from behind at a table"
  },
  "mv_p08_01": {
   "framing": "close",
@@ -317,7 +317,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "cheque book and fountain pen"
+  "setting": "signing at a dark desk"
  },
  "mv_p09_06": {
   "framing": "wide",
@@ -341,7 +341,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "stacked invoices with clips"
+  "setting": "ledger books being checked"
  },
  "mv_p10_03": {
   "framing": "medium",
@@ -357,7 +357,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "calendar page and rubber stamp"
+  "setting": "clock hands pushed forward"
  },
  "mv_p10_05": {
   "framing": "medium",
@@ -365,7 +365,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "tired desk at night"
+  "setting": "late night finance office worker"
  },
  "mv_p10_06": {
   "framing": "wide",
@@ -373,7 +373,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "Washington agency building"
+  "setting": "stone government building steps"
  },
  "mv_p10_07": {
   "framing": "medium",
@@ -381,7 +381,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "investor reading at a window"
+  "setting": "older investor at a window"
  },
  "mv_p10_08": {
   "framing": "close",
@@ -501,7 +501,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "projector beam over a table"
+  "setting": "team briefing in a dim meeting room"
  },
  "mv_p14_02": {
   "framing": "close",
@@ -597,7 +597,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "blank slide on a screen"
+  "setting": "four white cards on a dark wall"
  },
  "mv_p17_03": {
   "framing": "medium",
@@ -605,7 +605,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "snow outside a tall window"
+  "setting": "four identical small boxes in a row"
  },
  "mv_p17_04": {
   "framing": "wide",
@@ -629,7 +629,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two stacks of share papers"
+  "setting": "armoured cash truck"
  },
  "mv_p18_03": {
   "framing": "close",
@@ -645,7 +645,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "house with mortgage papers"
+  "setting": "model factory, weights and coins"
  },
  "mv_p18_05": {
   "framing": "wide",
@@ -653,7 +653,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "tightrope between two rooftops"
+  "setting": "tightrope walker on a cable"
  },
  "mv_p18_06": {
   "framing": "close",
@@ -685,7 +685,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "lab building at dusk"
+  "setting": "optics laboratory building at night"
  },
  "mv_p19_04": {
   "framing": "close",
@@ -717,7 +717,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "ledger book open at desk"
+  "setting": "hourglass with slow sand"
  },
  "mv_p20_03": {
   "framing": "medium",
@@ -749,7 +749,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "fading old blueprint"
+  "setting": "half deflated red balloon"
  },
  "mv_p20_07": {
   "framing": "medium",
@@ -781,7 +781,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "bright sunlit workroom"
+  "setting": "gold coins filling a glass vase"
  },
  "mv_p21_04": {
   "framing": "medium",
@@ -821,7 +821,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "archery target with arrow"
+  "setting": "arrow in the centre of a target"
  },
  "mv_p22_02": {
   "framing": "close",
@@ -845,7 +845,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "tailor measuring cloth"
+  "setting": "tailor fitting a jacket"
  },
  "mv_p22_05": {
   "framing": "close",
@@ -869,7 +869,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "reporter at a laptop"
+  "setting": "reporter typing in a newsroom"
  },
  "mv_p23_03": {
   "framing": "wide",
@@ -893,7 +893,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "seesaw with weights"
+  "setting": "hand giving coins to a market stall"
  },
  "mv_p23_06": {
   "framing": "medium",
@@ -909,7 +909,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "embossed share certificate"
+  "setting": "wax sealed certificate"
  },
  "mv_p24_02": {
   "framing": "wide",
@@ -933,7 +933,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "bank teller window closed"
+  "setting": "closed round vault door"
  },
  "mv_p24_05": {
   "framing": "medium",
@@ -965,7 +965,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "modules laid on a bench"
+  "setting": "open server with its parts laid out"
  },
  "mv_p25_03": {
   "framing": "close",
@@ -973,7 +973,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "golden connector between boards"
+  "setting": "two circuit boards joined by gold connector"
  },
  "mv_p25_04": {
   "framing": "medium",
@@ -981,7 +981,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "chip socket surrounded by parts"
+  "setting": "empty chip socket on a board"
  },
  "mv_p25_05": {
   "framing": "close",
@@ -1053,7 +1053,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "key being cut"
+  "setting": "robot tool making one microchip"
  },
  "mv_p26_06": {
   "framing": "medium",
@@ -1061,7 +1061,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "microphone and coffee mug"
+  "setting": "interview chairs under studio lights"
  },
  "mv_p26_07": {
   "framing": "close",
@@ -1085,7 +1085,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two chairs facing mirrors"
+  "setting": "two hands at a chess board"
  },
  "mv_p27_01": {
   "framing": "wide",
@@ -1125,7 +1125,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two puzzle pieces matching"
+  "setting": "round peg fitting a round hole"
  },
  "mv_p28_01": {
   "framing": "medium",
@@ -1133,7 +1133,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "warm",
-  "setting": "receipt on a counter"
+  "setting": "hand putting last coin on a counter"
  },
  "mv_p28_02": {
   "framing": "wide",
@@ -1141,7 +1141,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "ticket booth at night"
+  "setting": "hand holding a plain golden ticket"
  },
  "mv_p28_03": {
   "framing": "wide",
@@ -1165,7 +1165,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "fabrication plant exterior"
+  "setting": "clean room worker with a mirror disc"
  },
  "mv_p28_06": {
   "framing": "close",
@@ -1189,7 +1189,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "memory sticks in a tray"
+  "setting": "storage drives and memory sticks in a server"
  },
  "mv_p28_09": {
   "framing": "medium",
@@ -1205,7 +1205,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "four halls in a row"
+  "setting": "four data halls from above at twilight"
  },
  "mv_p29_01": {
   "framing": "close",
@@ -1213,7 +1213,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "gilded ticket with stub"
+  "setting": "sealed envelope on dark wood"
  },
  "mv_p29_02": {
   "framing": "wide",
@@ -1237,7 +1237,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "stamped coffee card"
+  "setting": "stamp card on a caf\u00e9 counter"
  },
  "mv_p29_05": {
   "framing": "medium",
@@ -1261,7 +1261,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "calculator on a desk"
+  "setting": "hand on an abacus"
  },
  "mv_p29_08": {
   "framing": "wide",
@@ -1277,7 +1277,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "calendar wall of years"
+  "setting": "long empty road to a far horizon"
  },
  "mv_p29_10": {
   "framing": "close",
@@ -1285,7 +1285,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two containers different size"
+  "setting": "giant container ship beside a small boat"
  },
  "mv_p30_01": {
   "framing": "medium",
@@ -1293,7 +1293,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "open hand over boxes"
+  "setting": "shopper passing full shelves"
  },
  "mv_p30_02": {
   "framing": "wide",
@@ -1301,7 +1301,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "open gate into a field"
+  "setting": "fork in a woodland path"
  },
  "mv_p30_03": {
   "framing": "close",
@@ -1325,7 +1325,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "kite just off ground"
+  "setting": "hot air balloon leaving the ground"
  },
  "mv_p30_06": {
   "framing": "medium",
@@ -1365,7 +1365,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "covered shape under cloth"
+  "setting": "unknown person behind frosted glass"
  },
  "mv_p31_01": {
   "framing": "medium",
@@ -1373,7 +1373,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "restaurant table for two"
+  "setting": "candle lit dinner table for two"
  },
  "mv_p31_02": {
   "framing": "close",
@@ -1405,7 +1405,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "five tokens four and half"
+  "setting": "stack of share certificates handed over"
  },
  "mv_p31_06": {
   "framing": "medium",
@@ -1421,7 +1421,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "laser diodes in a tray"
+  "setting": "row of laser beams in the dark"
  },
  "mv_p31_08": {
   "framing": "wide",
@@ -1437,7 +1437,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "poker chips pushed forward"
+  "setting": "stack of casino tokens pushed in"
  },
  "mv_p32_01": {
   "framing": "medium",
@@ -1453,7 +1453,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "mountain cliff drop"
+  "setting": "sheer cliff dropping to the sea"
  },
  "mv_p32_03": {
   "framing": "close",
@@ -1469,7 +1469,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "grand hotel entrance"
+  "setting": "conference hall filling up"
  },
  "mv_p32_05": {
   "framing": "medium",
@@ -1501,7 +1501,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "weighing coin against gear"
+  "setting": "jeweller valuing a gem"
  },
  "mv_p32_09": {
   "framing": "medium",
@@ -1517,7 +1517,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "engineers choosing a design"
+  "setting": "group choosing at a table of circuit boards"
  },
  "mv_p32_11": {
   "framing": "close",
@@ -1533,7 +1533,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "seedling in cracked earth"
+  "setting": "green shoot in cracked earth"
  },
  "mv_p33_01": {
   "framing": "medium",
@@ -1549,7 +1549,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "two identical cash bundles"
+  "setting": "two identical silver cases"
  },
  "mv_p33_03": {
   "framing": "close",
@@ -1557,7 +1557,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two bookmarks in one report"
+  "setting": "two coloured tabs in a closed report"
  },
  "mv_p33_04": {
   "framing": "medium",
@@ -1573,7 +1573,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "signed purchase order"
+  "setting": "forklift loading crates into a truck"
  },
  "mv_p33_06": {
   "framing": "close",
@@ -1581,7 +1581,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "two calendar sheets"
+  "setting": "two white chess knights"
  },
  "mv_p33_07": {
   "framing": "medium",
@@ -1597,7 +1597,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "two hands clasped over table"
+  "setting": "handshake over a small table"
  },
  "mv_p33_09": {
   "framing": "close",
@@ -1637,7 +1637,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "brass tokens swapping"
+  "setting": "one silver coin and a row of gold coins"
  },
  "mv_p35_03": {
   "framing": "medium",
@@ -1653,7 +1653,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two streams joining"
+  "setting": "two rivers joining into one"
  },
  "mv_p35_05": {
   "framing": "close",
@@ -1661,7 +1661,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two brass switches on"
+  "setting": "two padlocks on one gate"
  },
  "mv_p35_06": {
   "framing": "wide",
@@ -1677,7 +1677,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "banknotes in two bags"
+  "setting": "four tied canvas bank bags"
  },
  "mv_p35_08": {
   "framing": "close",
@@ -1709,7 +1709,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "trophy on a shelf"
+  "setting": "gold trophy cup on a shelf"
  },
  "mv_p36_03": {
   "framing": "wide",
@@ -1733,7 +1733,7 @@
   "angle": "ground",
   "kind": "map",
   "tone": "cool",
-  "setting": "compass on an old sea chart"
+  "setting": "foggy road ahead"
  },
  "mv_p37_01": {
   "framing": "medium",
@@ -1749,7 +1749,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "scoop out of chip mound"
+  "setting": "one big box among many small ones"
  },
  "mv_p37_03": {
   "framing": "medium",
@@ -1765,7 +1765,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two thick pipes into tank"
+  "setting": "two towers over low houses"
  },
  "mv_p37_05": {
   "framing": "medium",
@@ -1781,7 +1781,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "torn order form"
+  "setting": "torn blank sheet on a dark table"
  },
  "mv_p38_01": {
   "framing": "wide",
@@ -1797,7 +1797,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "speaker telephone on dark table"
+  "setting": "conference speaker phone on a dark table"
  },
  "mv_p39_01": {
   "framing": "medium",
@@ -1805,7 +1805,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "magnifier over two reports"
+  "setting": "chess king handed across the board"
  },
  "mv_p39_02": {
   "framing": "wide",
@@ -1877,7 +1877,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "hands adjusting lens mount"
+  "setting": "two researchers with a laser"
  },
  "mv_p40_03": {
   "framing": "close",
@@ -1885,7 +1885,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "calendar with two squares"
+  "setting": "laser cutting steel with sparks"
  },
  "mv_p40_04": {
   "framing": "medium",
@@ -1901,7 +1901,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "morning window with coffee"
+  "setting": "sunrise over a field of gold wheat"
  },
  "mv_p40_06": {
   "framing": "medium",
@@ -1917,7 +1917,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "head chair by window"
+  "setting": "executive at the window seen from behind"
  },
  "mv_p41_02": {
   "framing": "close",
@@ -1981,7 +1981,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "fox beside a henhouse"
+  "setting": "rival runner taking the baton"
  },
  "mv_p42_01": {
   "framing": "medium",
@@ -1997,7 +1997,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "circled calendar square"
+  "setting": "shareholders raising hands to vote"
  },
  "mv_p42_03": {
   "framing": "medium",
@@ -2013,7 +2013,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "crowded small boat harbour"
+  "setting": "river through a few dam gates"
  },
  "mv_p43_01": {
   "framing": "wide",

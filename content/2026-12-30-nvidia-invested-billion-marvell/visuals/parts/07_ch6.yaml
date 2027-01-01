@@ -12,8 +12,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p w
-    set: restaurant table for two
-    s: a small restaurant table for two at night with two closed menus and a candle
+    set: candle lit dinner table for two
+    s: a small restaurant table for two at night, white tablecloth, two wine glasses, two empty plates and one candle, rain on the window
     rows: [c210]
   - f: A week before
     'on': he'd had
@@ -22,7 +22,7 @@ scenes:
     at: TR
     sh: c i g i w
     set: painted portrait c6a
-    s: Michael Hurlston, chief executive of Lumentum, a man in his fifties, navy jacket, head and shoulders, three quarter view looking left, slate blue and orange painted background
+    s: Michael Hurlston, a lean broad shouldered man in his fifties with a long lean face, a strong jaw and lined hollow cheeks, short thick salt and pepper grey hair brushed forward to one side with a full straight hairline, low straight eyebrows, deep set pale blue green eyes, a long straight strong nose, thin closed lips with almost no smile, clean shaven, no glasses, tanned skin, wearing a navy suit jacket, a pale blue shirt and a dark grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of slate blue and orange
     rows: [c210]
     portrait: true
     people: true
@@ -55,9 +55,10 @@ scenes:
     k: figure
     at: LB
     sh: c i g p w
-    set: five tokens four and half
-    s: four whole brass tokens and one half token in a row on a wooden counter
+    set: stack of share certificates handed over
+    s: a hand passing a thick stack of plain blank cream certificates tied with a red ribbon to another hand over a polished table, close
     rows: [c48]
+    people: true
 - p: 31
   id: c6b
   headline: 'His case: AI is moving to light'
@@ -78,8 +79,8 @@ scenes:
     k: label
     at: TR
     sh: c i g p w
-    set: laser diodes in a tray
-    s: rows of tiny laser components in a clean tray under a lamp, red points of light
+    set: row of laser beams in the dark
+    s: five thin bright parallel laser beams in red and green crossing a dark laboratory above small metal mounts, light haze, wide
     rows: [c39]
 - p: 31
   id: c6bb
@@ -104,14 +105,27 @@ scenes:
     k: sum
     at: LB
     sh: c i g p w
-    set: poker chips pushed forward
-    s: a large pile of plain chips pushed to the middle of a green table, low light
-    rows: [c262, c200]
+    set: stack of casino tokens pushed in
+    s: two hands pushing tall stacks of round red, blue and black casino tokens to the middle of a green felt poker table, low light
+    rows:
+    - c262
+    - c200
     g:
       title: OWNERS' SHARE OF JOINED COMPANY
       bars:
-      - {label: 'Cavium, 2017 (expected)', value: 0.25, shown: About 25%, claim: c262, 'on': betting, colour: cyan}
-      - {label: 'Lumentum, 2026', value: 0.33, shown: About 33%, claim: c200, 'on': Cavium, colour: yellow}
+      - label: Cavium, 2017 (expected)
+        value: 0.25
+        shown: About 25%
+        claim: c262
+        'on': betting
+        colour: cyan
+      - label: Lumentum, 2026
+        value: 0.33
+        shown: About 33%
+        claim: c200
+        'on': Cavium
+        colour: yellow
+    people: true
 - p: 32
   id: c6c
   headline: The shares halved
@@ -132,14 +146,27 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: mountain cliff drop
-    s: a sharp mountain ridge dropping steeply into deep shadow, cold light
-    rows: [c35, c197, c198]
+    set: sheer cliff dropping to the sea
+    s: a sheer sea cliff dropping straight down into dark water far below, seen along the edge from the side, cold light, clear height
+    rows:
+    - c35
+    - c197
+    - c198
     g:
       title: MARVELL'S SHARE PRICE
       bars:
-      - {label: 28 October 2026, value: 251.65, shown: $251.65, claim: c35, 'on': to 20, colour: cyan}
-      - {label: 20 November 2026, value: 122.28, shown: $122.28, claim: c197, 'on': 51 percent, colour: orange}
+      - label: 28 October 2026
+        value: 251.65
+        shown: $251.65
+        claim: c35
+        'on': to 20
+        colour: cyan
+      - label: 20 November 2026
+        value: 122.28
+        shown: $122.28
+        claim: c197
+        'on': 51 percent
+        colour: orange
   - f: That put
     'on': 52 billion
     t: 'Lumentum''s price: about $52bn'
@@ -161,9 +188,10 @@ scenes:
     k: date
     at: TR
     sh: w o g p c
-    set: grand hotel entrance
-    s: the glass entrance of a grand conference hotel in cool rain
+    set: conference hall filling up
+    s: people in suits seen from behind walking into a large bright conference hall with rows of chairs and an empty lit stage, wide
     rows: [c203, c194]
+    people: true
   - f: on a stage
     'on': an analyst
     t: Facing an analyst from UBS
@@ -204,9 +232,10 @@ scenes:
     k: label
     at: TR
     sh: c i g p w
-    set: weighing coin against gear
-    s: a small brass balance with a coin in one pan and a steel gear in the other
+    set: jeweller valuing a gem
+    s: a jeweller’s hand holding a small magnifying loupe over one clear cut gemstone on black velvet, bright light, close
     rows: [c258, c318]
+    people: true
   - f: had come down
     'on': come down
     t: Fell about twice as much, he said
@@ -227,8 +256,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: engineers choosing a design
-    s: engineers seen from behind looking at two boards on a table in a lab, cool light
+    set: group choosing at a table of circuit boards
+    s: three business people seen from behind standing at a table and pointing at two different circuit boards, bright office
     rows: [c204, c302]
     people: true
   - f: I don't think
@@ -238,7 +267,7 @@ scenes:
     at: R
     sh: c i g i w
     set: painted portrait c6eb
-    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, looking down thoughtfully on the left third, close head study, olive and sand painted background
+    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive green and sand
     rows: [c204]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
     portrait: true
@@ -249,12 +278,19 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p w
-    set: seedling in cracked earth
-    s: a small green shoot pushing through dry cracked earth, morning light
-    rows: [c32, c197, c199]
+    set: green shoot in cracked earth
+    s: one fresh bright green seedling growing out of a crack in dry brown earth, very close, morning light
+    rows:
+    - c32
+    - c197
+    - c199
     g:
       terms:
-      - {big: $149.16, small: 'Marvell share price, 15 December 2026', claim: c32, 'on': won back, colour: yellow}
+      - big: $149.16
+        small: Marvell share price, 15 December 2026
+        claim: c32
+        'on': won back
+        colour: yellow
 - p: 33
   id: c6f
   headline: Nvidia on both sides
@@ -271,18 +307,31 @@ scenes:
     rows: [c42, c283]
   - f: Four weeks before
     'on': 2 billion
-    t: '$2bn each, in March 2026'
+    t: $2bn each, in March 2026
     k: sum
     at: LB
     sh: w i g p w
-    set: two identical cash bundles
-    s: two identical thick stacks of banknotes side by side on a steel table
-    rows: [c37, c38, c02]
+    set: two identical silver cases
+    s: two identical closed silver metal briefcases standing side by side on a steel table, cool light
+    rows:
+    - c37
+    - c38
+    - c02
     g:
       title: NVIDIA PAID THE SAME
       bars:
-      - {label: 'Lumentum, 2 March 2026', value: 2000000000, shown: $2bn, claim: c38, 'on': Four weeks, colour: cyan}
-      - {label: 'Marvell, 31 March 2026', value: 2000000000, shown: $2bn, claim: c02, 'on': 2 billion, colour: yellow}
+      - label: Lumentum, 2 March 2026
+        value: 2000000000
+        shown: $2bn
+        claim: c38
+        'on': Four weeks
+        colour: cyan
+      - label: Marvell, 31 March 2026
+        value: 2000000000
+        shown: $2bn
+        claim: c02
+        'on': 2 billion
+        colour: yellow
 - p: 33
   id: c6g
   headline: What Lumentum’s money was for
@@ -294,15 +343,18 @@ scenes:
     k: label
     at: TR
     sh: c i g d c
-    set: two bookmarks in one report
-    s: an open thick report with two coloured bookmarks side by side, lamp
-    rows: [c23]
+    set: two coloured tabs in a closed report
+    s: one very thick plain closed report seen from its page edge with two bright tabs, one green and one red, sticking out side by side, lamp light, close
+    rows:
+    - c23
     g:
       title: NVIDIA'S ANNUAL REPORT
       note: '25 February 2026: networking competitors'
       lines:
-      - {text: Lumentum Holdings Inc, 'on': same list}
-      - {text: 'Marvell Technology, Inc', 'on': networking competitors}
+      - text: Lumentum Holdings Inc
+        'on': same list
+      - text: Marvell Technology, Inc
+        'on': networking competitors
   - f: say what
     'on': for, including
     t: This time the announcement gave a purpose
@@ -318,10 +370,9 @@ scenes:
     k: figure
     at: TR
     sh: m i g p w
-    set: signed purchase order
-    s: a hand signing a plain thick order form with a fountain pen
+    set: forklift loading crates into a truck
+    s: a forklift loading a pallet of plain sealed crates into the first of a long line of waiting trucks, morning light
     rows: [c39]
-    people: true
 - p: 33
   id: c6h
   headline: Nvidia paid two on its own list
@@ -333,8 +384,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: two calendar sheets
-    s: two torn off calendar sheets lying on a dark desk side by side
+    set: two white chess knights
+    s: exactly two white chess knights standing side by side alone on a plain dark table, nothing else, cool light, close
     rows: [c01, c37, c23]
   - f: and now one
     'on': one wants
@@ -356,8 +407,8 @@ scenes:
     k: quote
     at: R
     sh: m i g p w
-    set: two hands clasped over table
-    s: two hands clasped over a small table in warm light, the right half dark
+    set: handshake over a small table
+    s: two people shaking hands across a small round table, one clear handshake of two right hands, warm light, the right half dark
     rows: [c51]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
     people: true
@@ -420,8 +471,8 @@ scenes:
     k: figure
     at: TR
     sh: c i g p w
-    set: brass tokens swapping
-    s: brass tokens being exchanged one for several across a counter, warm light
+    set: one silver coin and a row of gold coins
+    s: one single large silver coin on the left and a short row of small gold coins on the right, on a plain dark table with a wide gap between them, seen from above, warm light
     rows: [c48]
   - f: Marvell shares,
     'on': 12.9 million
@@ -444,14 +495,26 @@ scenes:
     k: sum
     at: LB
     sh: w i g p c
-    set: two streams joining
-    s: two small streams meeting to form one river in a green valley, overcast
-    rows: [c49, c03]
+    set: two rivers joining into one
+    s: aerial view of two rivers of different colours, one blue and one brown, meeting in a clear letter Y shape and flowing on as one wide river, green land
+    rows:
+    - c49
+    - c03
     g:
       terms:
-      - {big: About 12.9m, small: from Lumentum, claim: c49, 'on': Then add, colour: cyan}
-      - {big: Up to 21.8m, small: from Marvell, claim: c03, 'on': 22 million, colour: yellow}
-      ops: ['', +]
+      - big: About 12.9m
+        small: from Lumentum
+        claim: c49
+        'on': Then add
+        colour: cyan
+      - big: Up to 21.8m
+        small: from Marvell
+        claim: c03
+        'on': 22 million
+        colour: yellow
+      ops:
+      - ''
+      - +
       title: MARVELL SHARES (OUR SUM)
 - p: 35
   id: c6k
@@ -464,8 +527,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: two brass switches on
-    s: two large old fashioned switches on a brass panel, both up, close
+    set: two padlocks on one gate
+    s: two heavy brass padlocks side by side closing one steel gate, close, cool light
     rows: [c296]
   - f: Nvidia would hold
     'on': 34.7 million
@@ -483,8 +546,8 @@ scenes:
     k: figure
     at: TR
     sh: m i g p w
-    set: banknotes in two bags
-    s: two canvas bank bags full of banknotes on a table
+    set: four tied canvas bank bags
+    s: four full plain canvas money bags tied shut with rope in one row on a stone floor, warm light
     rows: [c257]
 - p: 35
   id: c6kb

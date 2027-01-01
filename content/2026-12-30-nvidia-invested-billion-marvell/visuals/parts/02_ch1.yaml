@@ -13,7 +13,7 @@ scenes:
     at: BL
     sh: c i g i c
     set: painted portrait c1a
-    s: Sehat Sutardja, co-founder of Marvell, a man in his forties, glasses, business shirt, head and shoulders, relaxed front view, warm ochre and terracotta painted background
+    s: Sehat Sutardja, a stocky man in his late forties with a round full face, broad cheeks and a soft double chin, very short black hair standing up like a brush on top and slightly grey at the sides, a high rounded hairline, a large bare forehead, thin faint eyebrows, narrow dark eyes behind thin rimless oval glasses with fine metal arms, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and terracotta
     rows: [c90]
     portrait: true
     people: true
@@ -38,8 +38,8 @@ scenes:
     k: date
     at: BL
     sh: m i g p w
-    set: mugs and sketches on a table
-    s: a kitchen table at night seen at an angle with three coffee mugs, pencil circuit sketches on graph paper and a chequebook, warm lamp
+    set: three mugs and a pencil circuit
+    s: exactly three coffee mugs standing in a row on a wooden kitchen table at night, in front of them one sheet of graph paper with a pencil circuit diagram and a few small microchips, warm lamp
     rows: [c93, c94]
   - f: with his wife
     'on': Weili Dai
@@ -47,8 +47,8 @@ scenes:
     k: name
     at: TR
     sh: w i g p w
-    set: three people round a table
-    s: three young engineers seen from behind leaning over a kitchen table of papers in 1990s clothes, warm light
+    set: three founders from behind at a table
+    s: view from directly behind three people sitting side by side on kitchen chairs, only the backs of their heads and shoulders visible, a woman with long black hair in the middle and a man with short black hair on each side, facing a table covered in circuit boards, 1990s kitchen, warm lamp light
     rows: [c93]
     people: true
 - p: 8
@@ -72,7 +72,7 @@ scenes:
     at: TR
     sh: c i g i c
     set: painted portrait c1c
-    s: Weili Dai, co-founder of Marvell, a woman in her thirties, 1990s business jacket, head and shoulders, three quarter view, rose and plum painted background
+    s: Weili Dai, a woman in her forties with a soft oval face and full cheeks, very long dark brown hair in masses of tight small corkscrew curls falling well past her shoulders, a thick curly fringe covering her forehead, thin eyebrows, narrow dark eyes, a small rounded nose, full lips with deep pink lipstick in a small smile, no glasses, fair skin, wearing a plain black long sleeved round neck top. Head and shoulders, turned slightly to the left, plain two colour painted ground of rose and plum
     rows: [c98]
     portrait: true
     people: true
@@ -146,10 +146,16 @@ scenes:
     k: figure
     at: TR
     sh: c i g p c
-    set: cheque book and fountain pen
-    s: a blank cheque book and a black fountain pen on a dark leather desk pad, cool light
-    rows: [c112]
-    g: {design: number, id: c112, label: 'paid to settle, agreed February 2016', places: 0}
+    set: signing at a dark desk
+    s: close view of a hand in a suit sleeve holding a black fountain pen just above a completely blank white sheet on a dark leather desk pad, cool light
+    rows:
+    - c112
+    g:
+      design: number
+      id: c112
+      label: paid to settle, agreed February 2016
+      places: 0
+    people: true
   - f: That was more
     'on': quarter
     t: 'More than a quarter: our sum'
@@ -183,8 +189,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p c
-    set: stacked invoices with clips
-    s: a tall stack of plain invoices held with metal clips on a finance desk
+    set: ledger books being checked
+    s: a tall leaning stack of plain manila folders tied with string beside a desk calculator with a dark screen on a finance desk, side light
     rows: [c113]
 - p: 10
   id: c1fb
@@ -207,19 +213,21 @@ scenes:
     k: label
     at: BL
     sh: c i g p w
-    set: calendar page and rubber stamp
-    s: a wooden rubber date stamp and an ink pad on a desk beside a torn off calendar page with plain squares
+    set: clock hands pushed forward
+    s: a hand pushing forward the minute hand of a large old wall clock with plain marks instead of numbers, close, warm light
     rows: [c114]
+    people: true
   - f: and "significant
     'on': significant pressure
     t: '"significant pressure on sales and finance personnel to meet revenue targets"'
     k: quote
     at: R
     sh: m i g p c
-    set: tired desk at night
-    s: a cluttered finance desk late at night, calculator, cold coffee, one lamp, dark window on the right
+    set: late night finance office worker
+    s: one tired office worker seen from behind alone at a desk late at night, head in hands, towers of plain folders on both sides, one lamp, dark window on the right
     rows: [c114]
     q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
+    people: true
 - p: 10
   id: c1g
   headline: The regulator’s charge
@@ -231,18 +239,23 @@ scenes:
     k: figure
     at: TR
     sh: w o g p c
-    set: Washington agency building
-    s: a large modern government office building in Washington with flags, overcast sky
-    rows: [c118]
-    g: {design: number, id: c118, label: 'penalty Marvell agreed to pay the SEC, September 2019', places: 1}
+    set: stone government building steps
+    s: wide stone steps and tall plain columns of a grand American government building in Washington seen from low down, overcast sky, bare walls
+    rows:
+    - c118
+    g:
+      design: number
+      id: c118
+      label: penalty Marvell agreed to pay the SEC, September 2019
+      places: 1
   - f: misled investors
     'on': misled
     t: 'The charge: investors were misled'
     k: label
     at: BL
     sh: m i g p w
-    set: investor reading at a window
-    s: an older investor seen from behind reading a printed report by a tall window
+    set: older investor at a window
+    s: an older investor in a suit seen from behind at a tall office window, holding a thin plain folder at his side, looking out at a city under grey cloud
     rows: [c119]
     people: true
   - f: It neither

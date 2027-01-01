@@ -21,9 +21,10 @@ scenes:
     k: date
     at: TR
     sh: c i g d c
-    set: circled calendar square
-    s: a close view of a blank calendar page with one square circled in red
+    set: shareholders raising hands to vote
+    s: a large hall of seated shareholders seen from behind, many people raising one hand to vote, bright light
     rows: [c52]
+    people: true
 - p: 42
   id: cz1b
   headline: What to look for
@@ -44,8 +45,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p w
-    set: crowded small boat harbour
-    s: a harbour crowded with many small boats under a bright sky
+    set: river through a few dam gates
+    s: a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light
     rows: [c232]
 - p: 43
   id: cz2
@@ -104,7 +105,7 @@ scenes:
     at: R
     sh: c i g i w
     set: painted portrait cz2c
-    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, seen slightly from below with arms folded on the left third, indigo and coral painted background
+    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of indigo and coral
     rows: [c286]
     q: {who: Matt Murphy, when: 2 June 2026, where: Taipei}
     portrait: true

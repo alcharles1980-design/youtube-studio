@@ -12,8 +12,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p w
-    set: thick banknote bundles
-    s: thick bundles of plain banknotes with blank paper bands stacked high on a brushed steel table, warm side light, close
+    set: cash bundles edge on
+    s: a high wall of tightly banded cash bundles seen edge on from the side so only the cut paper edges show, pale green paper edges with blank white paper bands, filling the whole frame, warm side light, close
     rows: [c02]
   - f: for a stake
     'on': company, Marvell
@@ -21,8 +21,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: chip company campus at dawn
-    s: a low glass and white concrete chip company building at dawn with empty lawn and cool blue sky, plain walls
+    set: glass chip company headquarters at dawn
+    s: a striking modern glass headquarters of a silicon valley technology company at dawn, reflecting pool and lawn in front, glowing lobby, plain walls
     rows: [c01]
 - p: 0
   id: h01
@@ -35,13 +35,26 @@ scenes:
     k: sum
     at: LB
     sh: w i g p w
-    set: finished chip trays in a warehouse
-    s: rows of plastic trays holding square chips on warehouse shelves, warm light
-    rows: [c02, c140, c290]
+    set: trays of processors in a warehouse
+    s: long rows of black trays filled with identical square silver computer processors, electronic microchips with gold pins, on warehouse racking, warm light, wide view
+    rows:
+    - c02
+    - c140
+    - c290
     g:
       bars:
-      - {label: 'Nvidia paid, 31 Mar 2026', value: 2000000000, shown: $2bn, claim: c02, 'on': That's about, colour: yellow}
-      - {label: 'Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': 8.2 billion, colour: cyan}
+      - label: Nvidia paid, 31 Mar 2026
+        value: 2000000000
+        shown: $2bn
+        claim: c02
+        'on': That's about
+        colour: yellow
+      - label: Marvell's sales, year to Jan 2026
+        value: 8194600000
+        shown: $8.19bn
+        claim: c140
+        'on': 8.2 billion
+        colour: cyan
 - p: 1
   id: h02
   headline: On Nvidia's own competitor list
@@ -53,15 +66,18 @@ scenes:
     k: date
     at: BL
     sh: c i g d c
-    set: thick bound report on a desk
-    s: a thick bound company report lying closed on a dark desk beside reading glasses, cool window light
-    rows: [c23]
+    set: thick blank report on a desk
+    s: a thick bound report with a completely plain dark green leather cover lying closed on a dark desk beside folded reading glasses, cool window light
+    rows:
+    - c23
     g:
       title: NVIDIA'S ANNUAL REPORT
       note: '25 February 2026: networking competitors'
       lines:
-      - {text: 'Our current competitors include:', 'on': five weeks}
-      - {text: 'Marvell Technology, Inc', 'on': Marvell}
+      - text: 'Our current competitors include:'
+        'on': five weeks
+      - text: Marvell Technology, Inc
+        'on': Marvell
   - f: networking, the
     'on': networking
     t: 'Networking: gear that links computers'
@@ -83,9 +99,10 @@ scenes:
     k: label
     at: TR
     sh: c i g d c
-    set: marked line in a report
-    s: an open thick report with one line under a yellow highlighter, the print too soft to read, lamp
+    set: finger on one name in a list
+    s: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light
     rows: [c23]
+    people: true
   - f: The announcement
     'on': The announcement
     t: 'The announcement: no reason for the cash'
@@ -107,7 +124,7 @@ scenes:
     at: BL
     sh: c i g i w
     set: painted portrait h04
-    s: Jensen Huang, chief executive of Nvidia, a man in his early sixties, short grey hair, black leather jacket, head and shoulders, three quarter view looking left, deep jade green painted background
+    s: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows, narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin, wearing a black leather jacket over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green
     portrait: true
     people: true
     rows: [c273]
@@ -117,8 +134,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p c
-    set: studio camera lens
-    s: very close view of a television camera lens with a red lamp lit, blurred studio lights behind
+    set: television studio camera and lights
+    s: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond
     rows: [c273]
   - {f: We'll set, 'on': set his, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
   - {f: and the story, 'on': of the, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
@@ -135,7 +152,7 @@ scenes:
     at: BL
     sh: c i g i w
     set: painted portrait h05
-    s: Matt Murphy, chief executive of Marvell Technology, a man in his early fifties, dark jacket, open collar shirt, head and shoulders, three quarter view looking right, deep cobalt blue painted background
+    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground of deep cobalt blue and light blue
     rows: [c286]
     portrait: true
     people: true
