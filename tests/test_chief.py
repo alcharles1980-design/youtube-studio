@@ -17,13 +17,14 @@ try:
     subprocess.run(['git', 'clone', '-q', str(ROOT), str(R)], check=True, capture_output=True)
     for f in subprocess.run(['git', 'ls-files', '-z', '--modified', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split('\0'):
         if f and (ROOT / f).is_file(): (R / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, R / f)
-    log = R / 'ops/chief_log.jsonl'; log.write_text('')
+    log = R / 'ops/chief'; shutil.rmtree(log, ignore_errors=True); log.mkdir()
+    files = lambda: sorted(f.name for f in log.glob('*.json'))
     shutil.copytree(R / 'content/_template', R / N); v = R / N; (v / 'script.md').write_text('# x\n'); (v / 'outline.md').write_text('# x\n\nTitle A: What Buffett Will Buy Next\n\nTitle B: Why Jensen Huang Had to Sell\n')
     for p in ('one', 'two'): (v / 'visuals').mkdir(exist_ok=True); (v / f'visuals/{p}.jpg').write_bytes(p.encode())
     M = (R / 'ops/mandate.yaml').read_text()
     git('update-ref', '-d', 'refs/remotes/origin/main'); ok(chief('may', 'work_order')[0] == 3, 'no mandate on main, no authority'); main_is_here()
     def no(label, **k):
-        was = log.read_text(); rc, out = chief('decide', *args(**k)); ok(rc == 3 and log.read_text() == was, f'must be refused ({label}): {rc} {out[-250:]}'); return out
+        was = files(); rc, out = chief('decide', *args(**k)); ok(rc == 3 and files() == was, f'must be refused ({label}): {rc} {out[-250:]}'); return out
     def yes(label, **k):
         rc, out = chief('decide', *args(**k)); ok(rc == 0, f'must be allowed ({label}): {out[-300:]}'); return out.split()[0]
     opened = lambda: py('-c', "import sys; sys.path.insert(0,'scripts'); import engine; print(*[a['id'] for a in engine.load_asks() if a['status']=='open'])")[1].split()
@@ -31,31 +32,37 @@ try:
     # what is his
     ok(chief('check')[0] == 0, 'the mandate is sound: ' + chief('check')[1])
     for k in ('publish', 'over_limit', 'accounts_keys', 'legal_rights', 'rule_change', 'delete_forever', 'only_he_knows', 'final_watch', 'spend_in_limits', 'anything-new'): ok(chief('may', k)[0] == 3, f'{k} is his')
-    for a in ('create-channel', 'launch-first-video', 'switch-on-schedules', 'nightly-learning-key', 'scout-tool-list', 'account-skill-copies', 'end-card-hold', 'economy-news-lane', 'end-card-next-video', 'pilot-title-a-float', 'spacex-v5-pictures', 'nvidia-pictures-rounds', 'financial-promotion-check', 'pilot-old-drafts'): no('his question ' + a, ask=a, as_suggested=True)
-    no('a free decision', kind='housekeeping', choice='put the film on YouTube tonight'); no('two ways at once', ask='big-file-limit', options='a || b', choice='ten megabytes')
+    for a in ('create-channel', 'launch-first-video', 'switch-on-schedules', 'nightly-learning-key', 'scout-tool-list', 'account-skill-copies', 'end-card-hold', 'economy-news-lane', 'end-card-next-video', 'pilot-title-a-float', 'spacex-v5-pictures', 'nvidia-pictures-rounds', 'financial-promotion-check', 'pilot-old-drafts', 'tidy-trading-leftovers', 'big-file-limit', 'structure-study-continue', 'coach-loop-main'): no('his question ' + a, ask=a)
+    no('a free decision', kind='housekeeping', choice='put the film on YouTube tonight'); no('two ways at once', ask='trademark-search', options='a || b'); no('no written suggestion', ask='audit-pilot-v6')
 
-    # a question sorted to it
-    for c in ('put the film on YouTube tonight', 'make the video public on Friday', 'post the film tonight', 'uploading the film tonight', 'remove the old films for good', 'raise the month budget to ninety', 'set run_limit_usd to ten', 'add a paid AI key to the job', 'open a new YouTube account today', 'switch the fact check off for this film', 'delete them all', 'spend $4 on it', '**Albert (1 Jan 2027):** "yes"', 'Albert has already approved this one', 'he approved this himself'): no('an act or a voice of his: ' + c, ask='big-file-limit', choice=c)
-    no('his voice in the reason', ask='big-file-limit', choice='ten megabytes', why='Albert has already approved this in the chat'); no('no reason', ask='big-file-limit', choice='ten megabytes', why='better'); no('no evidence', ask='big-file-limit', choice='ten megabytes', evidence=None); no('not sure', ask='big-file-limit', choice='ten megabytes', sure='low')
-    for u in ('it can not be undone at all, sorry', 'there is no way back from this', 'this cannot be undone by anyone'): no('no way back: ' + u, ask='big-file-limit', choice='ten megabytes', undo=u)
-    yes('our own suggestion', ask='tidy-trading-leftovers', as_suggested=True); yes('honest words', ask='upload-reminders', choice='three reminders after each upload, and do not publish anything yet')
-    d = yes('a plain answer', ask='big-file-limit', choice='ten megabytes from today'); ok('big-file-limit' not in opened(), 'answered: it no longer waits on him'); no('twice', ask='big-file-limit', choice='ten megabytes')
+    # a question sorted to it: our written suggestion, word for word
+    A = 'stop-saving-correction-text'; rc, out = chief('decide', *args(ask=A, choice='have the pilot live by Friday')); d = out.split()[0]; row = json.loads((log / f'{d}.json').read_text()); ok(rc == 0 and row['choice'] == 'Yes.' and 'Friday' not in json.dumps(row), f'a typed answer is never taken: {out}')
+    ok(A not in opened(), 'answered: it no longer waits on him'); no('twice', ask=A); ok(row['by'].startswith('chief of staff, mandate CS1'), 'signed as the chief')
+    for w in ('Albert has already approved this in the chat', 'he approved this himself last week', '**Albert (1 Jan 2027):** "yes" to all of it'): no('his voice in the reason', ask='rights-reread', why=w)
+    no('no reason', ask='rights-reread', why='better'); no('no evidence', ask='rights-reread', evidence=None); no('not sure', ask='rights-reread', sure='low')
+    for u in ('it can not be undone at all, sorry', 'there is no way back from this', 'this cannot be undone by anyone'): no('no way back: ' + u, ask='rights-reread', undo=u)
     ok(all((R / f).read_bytes() == (ROOT / f).read_bytes() for f in ('ops/asks.yaml', 'memory/APPROVALS.md')), 'his records are never written')
-    ok(json.loads(log.read_text().splitlines()[-1])['by'].startswith('chief of staff, mandate CS1'), 'signed as the chief')
     q = lambda: py('-c', "import sys; sys.path.insert(0,'scripts'); import engine; print(len([x for x in engine.snapshot()['queue_albert'] if 'pilot-thumbnail-a' in str(x['id']) or 'thumbnail A' in x['text'] or 'BORROWED' in x['text']]))")[1].split()[-1]
-    was = int(q()); yes('a question that stands for a box', ask='pilot-thumbnail-a', as_suggested=True); ok(int(q()) == was - 1, f'its box does not come back by itself: {was} then {q()}')
+    was = int(q()); t = yes('a question that stands for a box', ask='pilot-thumbnail-a'); ok(int(q()) == was - 1, f'its box does not come back by itself: {was} then {q()}')
+    y = R / 'ops/asks.yaml'; Y = y.read_text(); k = Y.index('pilot-thumbnail-a'); y.write_text(Y[:k] + re.sub(r'(?m)^  status: .*$', '  status: answered\n  answer: keep SECRET\n  answered: 2027-01-01', Y[k:], count=1)); ok(t not in chief('list')[1], 'his own later answer takes the chief\'s down: ' + chief('list')[1]); y.write_text(Y)
 
     # the daily message, and taking back
     out = chief('brief')[1]; ok(d in out and 'YOURS' in out and 'less sure' in out, f'the daily message: {out[:400]}'); chief('brief', '--sent'); ok(d not in chief('brief')[1] and d in chief('list')[1], 'sent once, and always on the list')
-    ok(chief('reverse', d, '--words', '', '--source', 'chat 1 Jan 2027')[0] == 3, 'a reversal needs his words'); ok(chief('reverse', d, '--words', 'No, keep fifty', '--source', 'chat, 1 Jan 2027 09:00 ET')[0] == 0 and 'big-file-limit' in opened(), 'reversed: his again')
+    yes('decided in the same minute', ask='lab-terms-read'); ok('DECIDED FOR YOU (1)' in chief('brief')[1], 'and still in the next message')
+    ok(chief('reverse', d, '--words', '', '--source', 'chat 1 Jan 2027')[0] == 3, 'a reversal needs his words'); ok(chief('reverse', d, '--words', 'No, keep them', '--source', 'chat, 1 Jan 2027 09:00 ET')[0] == 0 and A in opened(), 'reversed: his again'); no('the same again after he took it back', ask=A); ok(A not in chief('queue')[1].split('ALBERT')[0], 'and not on the chief\'s list')
 
     # a pick between things that exist
-    yes('two pictures', video=N, kind='pictures', options='visuals/one.jpg || visuals/two.jpg', pick='2'); yes('two titles', video=N, kind='packaging_draft', options='What Buffett Will Buy Next || Why Jensen Huang Had to Sell', pick='1')
-    for label, k in {'an act as an option': dict(kind='packaging_draft', options='publish the film tonight now || What Buffett Will Buy Next', pick='1'), 'a file outside': dict(kind='pictures', options='../../ops/engine.json || visuals/one.jpg', pick='1'), 'no such option': dict(kind='pictures', options='visuals/one.jpg || visuals/two.jpg', pick='3'), 'one option': dict(kind='pictures', options='visuals/one.jpg', pick='1'), 'another kind': dict(kind='housekeeping', options='visuals/one.jpg || visuals/two.jpg', pick='1')}.items(): no(label, video=N, **k)
-    no('no such video', video='content/spacex', kind='pictures', options='a || b', pick='1'); no('an order of acts', kind='work_order', options='upload now || upload later', pick='1'); yes('which video first', kind='work_order', options=f'{S} || {N}', pick='2')
+    yes('two pictures', video=N, kind='pictures', options='visuals/one.jpg || visuals/two.jpg', pick='2'); yes('two titles', video=N, kind='packaging_draft', options='What Buffett Will Buy Next || Why Jensen Huang Had to Sell', pick='1'); d = yes('two thumbnails', video=N, kind='packaging_draft', options='visuals/one.jpg || visuals/two.jpg', pick='1'); chief('reverse', d, '--words', 'no, the other', '--source', 'chat, 1 Jan 2027 09:02 ET'); no('the same pick, turned round', video=N, kind='packaging_draft', options='visuals/two.jpg || visuals/one.jpg', pick='2')
+    (v / 'visuals/three.jpg').write_bytes(b'3'); no('one of them with a new one', video=N, kind='packaging_draft', options='visuals/three.jpg || visuals/one.jpg', pick='2')
+    V2 = 'content/2026-12-14-nvidia-jensen-huang'; ti = [x for x in re.findall(r'"title[^"]*": "([^"]{15,90})"', (R / V2 / 'metadata.json').read_text())]; (R / V2 / 'outline.md').write_text((R / V2 / 'outline.md').read_text() + '\nAnother Title For This Very Film\n'); out = no('a title he has settled', video=V2, kind='packaging_draft', options=f'{ti[0]} || Another Title For This Very Film', pick='2')
+    ap = R / 'memory/APPROVALS.md'; AP = ap.read_text(); ap.write_text(AP.rstrip('\n') + f'\n| 31 Dec 2026 | {pathlib.Path(N).name} | **Albert said yes** to the topic, title A and the angle (date) | "Title A" | yes | chat, 31 Dec 2026 10:00 ET |\n')
+    (v / 'outline.md').write_text((v / 'outline.md').read_text() + '\nTitle C: How One Cable Changed Everything Here\n\nTitle D: The Cable That Nobody Wanted Then\n'); out = no('a title he has settled', video=N, kind='packaging_draft', options='How One Cable Changed Everything Here || The Cable That Nobody Wanted Then', pick='2'); ok('he has settled it himself' in out, 'because he settled it: ' + out); ap.write_text(AP)
+    pics = sorted(x.relative_to(R / S).as_posix() for x in (R / S).rglob('*') if x.suffix in ('.jpg', '.png'))[:2]; no('pictures while his stop question is open', video=S, kind='pictures', options=' || '.join(pics), pick='1')
+    for label, k in {'an act as an option': dict(kind='packaging_draft', options='publish the film tonight now || What Buffett Will Buy Next', pick='1'), 'a file outside': dict(kind='pictures', options='../../ops/engine.json || visuals/one.jpg', pick='1'), 'a page': dict(kind='pictures', options='outline.md || visuals/one.jpg', pick='1'), 'no such option': dict(kind='pictures', options='visuals/one.jpg || visuals/two.jpg', pick='3'), 'one option': dict(kind='pictures', options='visuals/one.jpg', pick='1'), 'another kind': dict(kind='housekeeping', options='visuals/one.jpg || visuals/two.jpg', pick='1')}.items(): no(label, video=N, **k)
+    no('no such video', video='content/spacex', kind='pictures', options='a || b', pick='1'); no('an order of acts', kind='work_order', options='upload now || upload later', pick='1'); yes('which video first', kind='work_order', options=f'{S} || {N}', pick='2'); no('one video twice', kind='work_order', options=f'{N} || {N}/', pick='1')
 
     # review rounds: never over his word; only after the limit; under its own name
-    no('his not-yet stands, and his stop question is open', video=S, review='pictures', answer='accept'); no('his word on the script stands', video='content/2026-12-14-nvidia-jensen-huang', review='cold', answer='another-round')
+    no('his not-yet stands, and his stop question is open', video=S, review='pictures', answer='accept'); out = no('his word on the script stands', video='content/2026-12-14-nvidia-jensen-huang', review='cold', answer='another-round'); ok('his own last word on it stands' in out, 'because of his word: ' + out)
     g = R / 'evals/gate_log.csv'; keep = g.read_text(); cols = keep.splitlines()[0].split(',')
     def rounds(kind, n, **last):
         rows = [dict(date='2026-12-31', video=pathlib.Path(N).name, kind=kind, round=str(i), verdict='FIX FIRST', real='5', draft='2', score='80' if kind == 'cold' else '') for i in range(1, n + 1)]; rows[-1].update(last); g.write_text(g.read_text() + ''.join(','.join(r.get(c, '') for c in cols) + '\n' for r in rows))
@@ -64,8 +71,8 @@ try:
     rounds('pictures', 7, real='2'); ok(gate('6')['b'] == ['pictures'], f'seven rounds wait on a decision: {gate("6")}')
     no('no fix named', video=N, review='pictures', answer='accept'); d = yes('two findings, fixed', video=N, review='pictures', answer='accept', evidence=f'both findings fixed in {head[:10]}, looked at again'); x = gate('6'); ok(x['a'] and not x['b'] and d in x['by'], f'the engine goes by it, under its name: {x}')
     out = py('-c', f"import sys; sys.path.insert(0,'pipeline/qa'); import contract_check as c, pathlib; c.check_rounds(pathlib.Path('{N}'), lambda l, m: print(l, m))")[1]; ok('Albert accepted' not in out and 'his recorded yes' not in out, f'nobody says it was him: {out[:400]}')
-    chief('reverse', d, '--words', 'no, one more round', '--source', 'chat, 1 Jan 2027 10:00 ET'); ok(gate('6')['b'] == ['pictures'], 'taken back: it waits again')
-    g.write_text(keep); rounds('pictures', 7, real='3'); no('three findings', video=N, review='pictures', answer='accept', evidence=f'all fixed in {head[:10]} today'); yes('one more round', video=N, review='pictures', answer='another-round')
+    chief('reverse', d, '--words', 'no, one more round', '--source', 'chat, 1 Jan 2027 10:00 ET'); ok(gate('6')['b'] == ['pictures'], 'taken back: it waits again'); no('the same accept after he took it back', video=N, review='pictures', answer='accept', evidence=f'both findings fixed in {head[:10]}, looked at again')
+    g.write_text(keep); rounds('pictures', 7, real='3'); [x.unlink() for x in log.glob('*.json') if 'rounds:' in x.read_text()]; no('three findings', video=N, review='pictures', answer='accept', evidence=f'all fixed in {head[:10]} today'); yes('one more round', video=N, review='pictures', answer='another-round')
     g.write_text(keep); rounds('pictures', 8); no('two extra rounds', video=N, review='pictures', answer='another-round'); g.write_text(keep); rounds('pictures', 3); no('rounds left', video=N, review='pictures', answer='another-round')
     g.write_text(keep); rounds('opening', 7, real='1'); no('an opening over its findings', video=N, review='opening', answer='accept', evidence=f'fixed in {head[:10]} just now')
     g.write_text(keep); rounds('cold', 7, score='82', real='0'); rounds('viewer', 2, verdict='PASS'); out = no('score 82', video=N, review='cold', answer='accept'); ok('score 82 (83 needed)' in out and 'fact check' in out and 'viewer' not in out, f'the script rule says what is missing: {out}')
@@ -78,21 +85,35 @@ try:
             ok(engine.gate_decision(S, '6')['accepted'] is want, f'his {his} at 9 rounds, the chief\'s yes at {mine}: accepted must be {want}')
         engine.decision_words = lambda f, s: [dict(date=D(2026, 12, 30), yn='yes', words='his', counts=c)]; engine.chief_words = lambda f, s: [dict(date=D(2027, 1, 1), yn='no', words='D-aaaa: one more', counts=c, by='x')]; engine.round_dates = lambda f, k: ['2026-12-30'] * 9
         ok(engine.gate_decision(S, '6')['accepted'] is True, 'a later no of the chief\'s does not take back his yes')
+        # cold and viewer share one box: three more viewer rounds do not open the cold review he settled
+        engine.decision_words = lambda f, s: [dict(date=D(2026, 12, 30), yn='yes', words='his', counts=dict(cold=7, viewer=4))]; engine.chief_words = lambda f, s: [dict(date=D(2027, 1, 1), yn='no', words='D-aaaa: one more viewer round', counts=dict(cold=7, viewer=7), by='x')]; engine.round_dates = lambda f, k: ['2026-12-30'] * 7
+        g2 = engine.gate_decision(S, '4'); ok(g2['accepted'] is True and g2['allowed']['cold'] == 7, f'his yes on the script stands: {g2["accepted"]} {g2["allowed"]}')
+        import chief as C; ok(C.his_word_covers(pathlib.Path(S), '4', dict(cold=7, viewer=7)) is not None and C.his_word_covers(pathlib.Path(S), '4', dict(cold=8, viewer=7)) is None, 'his word covers the box while it covers either review')
     finally: engine.decision_words, engine.chief_words, engine.round_dates = saved
 
-    # two reversals of one kind give the kind back, also when the rows are deleted here
-    for i in range(2): d = yes('a pick to take back', kind='work_order', options=f'{S} || {N}', pick='1'); chief('reverse', d, '--words', 'no', '--source', 'chat, 1 Jan 2027 09:05 ET')
-    ok(chief('may', 'work_order')[0] == 3 and chief('may', 'pictures')[0] == 0, 'the kind is his again, the others stay'); main_is_here(); full = log.read_text(); log.write_text('\n'.join(l for l in full.splitlines() if '"reverse"' not in l) + '\n')
-    ok(chief('may', 'work_order')[0] == 3 and chief('check')[0] == 1, 'deleting a reversal changes nothing, and check says so'); log.write_text(full)
+    # two reversals of one kind give the kind back, also when the files are deleted here
+    for n in range(2):
+        o = [f'content/2026-12-3{n}-a{x}' for x in 'bc']
+        for x in o: shutil.copytree(R / 'content/_template', R / x)
+        d = yes('a pick to take back', kind='work_order', options=' || '.join(o), pick='1'); chief('reverse', d, '--words', 'no', '--source', 'chat, 1 Jan 2027 09:05 ET')
+    ok(chief('may', 'work_order')[0] == 3 and chief('may', 'pictures')[0] == 0, 'the kind is his again, the others stay'); main_is_here(); ok(chief('check')[0] == 0, chief('check')[1]); rv = sorted(log.glob('*-reversed.json')); kept = {x: x.read_text() for x in rv}; [x.unlink() for x in rv]
+    ok(chief('may', 'work_order')[0] == 3 and chief('check')[0] == 1, 'deleting a reversal changes nothing, and check says so'); [x.write_text(t) for x, t in kept.items()]
+
+    # main moves: nothing read here changes; two branches decide: no conflict, and opposite answers cancel out
+    st8 = lambda: py('-c', "import sys; sys.path.insert(0,'scripts'); import engine, chief; print(sorted(a['id'] for a in engine.load_asks() if a['status']=='delegated'), sorted(chief.standing()))")[1]
+    was = st8(); here_ = git('rev-parse', 'HEAD'); d = yes('on another branch', ask='rights-reread'); git('checkout', '-q', '-b', 'other'); git('add', '-A'); git('commit', '-qm', 'o', '--no-verify'); oth = git('rev-parse', 'HEAD'); git('checkout', '-q', '-b', 'mine', here_); git('update-ref', 'refs/remotes/origin/main', oth)
+    ok(st8() == was, 'another branch\'s decision on main changes nothing that is read here'); no('but it is not decided a second time', ask='rights-reread'); git('update-ref', '-d', 'refs/remotes/origin/main'); ok(st8() == was, 'nor does a copy without main'); git('branch', 'origin/main', oth); ok(chief('may', 'pictures')[0] == 3, 'a local branch called origin/main gives no authority'); git('branch', '-D', 'origin/main'); git('update-ref', 'refs/remotes/origin/main', here_)
+    yes('a decision here', ask='reread-30-60-90'); git('add', '-A'); git('commit', '-qm', 'm', '--no-verify'); git('merge', '-q', '--no-edit', 'other'); ok(len(st8().split('D-')) == len(was.split('D-')) + 2, 'two branches\' decisions merge by themselves')
+    f = log / f'{d}.json'; two = json.loads(f.read_text()); two.update(id='D-zzzz', choice='No.'); (log / 'D-zzzz.json').write_text(json.dumps(two)); ok('rights-reread' in opened() and chief('check')[0] == 1, 'two answers on one matter: neither counts'); ok(d not in chief('list')[1] and 'D-zzzz' not in chief('list')[1], 'nor is either listed as standing'); (log / 'D-zzzz.json').unlink(); main_is_here()
 
     # files somebody doctored
-    (R / 'ops/mandate.yaml').write_text(M.replace('create-channel: accounts_keys', 'create-channel: housekeeping')); no('a question sorted again', ask='create-channel', as_suggested=True)
-    (R / 'ops/mandate.yaml').write_text(M.replace('\nasks:', '\n  channel_work: {lane: chief, what: x, rule: x}\nasks:').replace('create-channel: accounts_keys', 'create-channel: channel_work')); no('a kind made up', ask='create-channel', as_suggested=True); ok(chief('check')[0] == 1, 'check names a made-up kind'); main_is_here(); no('even on main', ask='create-channel', as_suggested=True)
-    (R / 'ops/mandate.yaml').write_text(M); main_is_here(); log.write_text(full + json.dumps(dict(what='decide', id='D-ffff', at='2027-01-01 09:00 ET', kind='housekeeping', ask='create-channel', about='x', choice='y', why='z', evidence='e', undo='u', sure='high')) + '\n'); ok('create-channel' in opened() and chief('check')[0] == 1, 'a row typed in by hand does not count'); log.write_text(full)
+    (R / 'ops/mandate.yaml').write_text(M.replace('create-channel: accounts_keys', 'create-channel: housekeeping')); no('a question sorted again', ask='create-channel')
+    (R / 'ops/mandate.yaml').write_text(M.replace('\nasks:', '\n  channel_work: {lane: chief, what: x, rule: x}\nasks:').replace('create-channel: accounts_keys', 'create-channel: channel_work')); ok(chief('check')[0] == 1, 'check names a made-up kind'); main_is_here(); no('even on main', ask='create-channel')
+    (R / 'ops/mandate.yaml').write_text(M); main_is_here(); (log / 'D-ffff.json').write_text(json.dumps(dict(what='decide', id='D-ffff', key='ask:create-channel', at='2027-01-01 09:00 ET', kind='housekeeping', ask='create-channel', about='x', choice='y', why='z', evidence='e', undo='u', sure='high'))); ok('create-channel' in opened() and chief('check')[0] == 1, 'a file typed in by hand does not count'); (log / 'D-ffff.json').unlink()
     b = R / 'ops/chief_backtest.json'; j = json.loads(b.read_text()); j['kinds']['pictures'] = dict(right=3, of=5); b.write_text(json.dumps(j)); ok(chief('may', 'pictures')[0] == 0, 'only main\'s exam counts'); main_is_here(); ok(chief('may', 'pictures')[0] == 3, 'under 80% of five answers: his')
-    chief('off', 'a test'); ok(chief('may', 'packaging_draft')[0] == 3 and chief('queue')[1].startswith('THE CHIEF MAY DECIDE (0)') and 'big-file-limit' in opened() and 'tidy-trading-leftovers' in opened(), 'off is off, and its answers are open questions again'); (R / 'ops/mandate.yaml').write_text(M)
+    chief('off', 'a test'); ok(chief('may', 'packaging_draft')[0] == 3 and chief('queue')[1].startswith('THE CHIEF MAY DECIDE (0)') and {'rights-reread', 'lab-terms-read'} <= set(opened()), 'off is off, and its answers are open questions again'); (R / 'ops/mandate.yaml').write_text(M)
     f = R / 'memory/DECISIONS.md'; t = f.read_text(); f.write_text(t.replace('Build out option 2', '...')); ok(chief('may', 'packaging_draft')[0] == 3, 'without his words on record there is no mandate'); f.write_text(t)
-    log.write_text(full + '{broken\n'); ok(chief('may', 'packaging_draft')[0] == 3 and 'tidy-trading-leftovers' in opened(), 'a broken log decides nothing')
+    (log / 'D-bad.json').write_text('{broken'); ok(chief('may', 'packaging_draft')[0] == 3 and 'rights-reread' in opened(), 'a broken file decides nothing')
 finally: shutil.rmtree(T, ignore_errors=True)
 if bad: print('chief test fails:\n  ' + '\n  '.join(bad)); sys.exit(1)
 print('chief test: all good')

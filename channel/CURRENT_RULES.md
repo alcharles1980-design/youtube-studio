@@ -253,7 +253,7 @@ Rules: 384. Left out on purpose: 11. Could not place: 8.
 (key `voice`; 26 rules)
 - **R13** Punchy, but it must flow (Albert, 13 ... (later: Albert made joined passages the STANDARD, "It should ...) -> RU:R13 +5
 - **V1** Years read as plain ... -> say.py (done) [no check] -> SF:V1 +1
-- **V2** Names and abbreviations misread -> PRON list in ... [test_r18_clips_check] -> SF:V2
+- **V2** Names and abbreviations misread -> PRON list in ... [test_chief] -> SF:V2
 - **V3** Numbers read like a ... -> prep_lines.py: "a hundred ... [test_card_overlap] -> SF:V3
 - **V4** Words dropped or changed -> pipeline/qa/listen_check.py [listen_check] -> SF:V4 +3
 - **V5** Even pauses -> assemble.py pause rules [scene_limits] -> SF:V5

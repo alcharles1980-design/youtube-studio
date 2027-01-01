@@ -5,9 +5,9 @@
   python3 scripts/chief.py may <ask-id | kind>       may it decide this? (exit 0 yes, 3 Albert's)
 
 Three ways to decide, and no other. Each also needs --why "..." --evidence "<a file or command, and what it says>" --undo "<how to take it back>" [--sure high|medium]
-  1. decide --ask ID (--as-suggested | --choice "...")                          a question of ops/asks.yaml that the mandate sorts to the chief
+  1. decide --ask ID                                                            a question of ops/asks.yaml that the mandate sorts to the chief: our written suggestion, word for word
   2. decide --video content/<folder> --review cold|viewer|pictures --answer accept|another-round       a review that used up its rounds (an opening: another-round only)
-  3. decide --video content/<folder> --kind pictures|packaging_draft --options "A || B" --pick 1       one of two or more things that exist: files of the video, or titles written in its pages
+  3. decide --video content/<folder> --kind pictures|packaging_draft --options "A || B" --pick 1       one of two or more things that exist: picture files of the video, or titles written in its pages
      decide --kind work_order --options "A || B" --pick 2                                              which branch or video folder goes first
 
   python3 scripts/chief.py reverse D-xxxx --words "<Albert's exact words>" --source "<where and when>"      his word wins; the matter is his again
@@ -16,22 +16,17 @@ Three ways to decide, and no other. Each also needs --why "..." --evidence "<a f
   python3 scripts/chief.py off "<why>"               every decision goes back to Albert at once in this copy, and everywhere once merged (only his words switch it on again)
 
 Where its authority comes from: ops/mandate.yaml AS IT STANDS ON origin/main, after a fresh review. An edit here can only take authority away. Spending is no decision here: the paid launcher
-holds the limits. ops/chief_log.jsonl only grows; each row says "decided under mandate", the reason, the evidence and the way back."""
+holds the limits. Each decision is one file, ops/chief/D-xxxx.json: "decided under mandate", the reason, the evidence and the way back. Files are only ever added. What is READ (by the engine, the
+pages, the guards) is this copy's own files, so a fetch changes nothing here; what is DECIDED is checked against main as well."""
 import hashlib, json, pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import clock
 
-MANDATE, LOG, BACKTEST, TRUSTED = 'ops/mandate.yaml', 'ops/chief_log.jsonl', 'ops/chief_backtest.json', 'origin/main'
+MANDATE, LOG, BACKTEST, TRUSTED = 'ops/mandate.yaml', 'ops/chief', 'ops/chief_backtest.json', 'refs/remotes/origin/main'
 WORDS = 'Build out option 2'                    # what he said; also in memory/DECISIONS.md, or there is no mandate
 CHIEF = ('review_round', 'script_accept', 'pictures', 'packaging_draft', 'work_order', 'housekeeping', 'process_fix')      # every other kind is Albert's, whatever a file says
 REVERSE_AFTER, EXAM_MIN, EXAM_OF = 2, .8, 5     # floors: two of a kind's last ten reversed, or under 80% of five or more past answers, and the kind is his again
-# The second net, on words a person typed. The first is that only the three ways above exist.
-_NOT = r"(?<!not )(?<!n't )(?<!never )(?<!after )(?<!after each )(?<!after every )(?<!before )(?<!before each )(?<!until )(?<!without )"
-HIS_ACTS = re.compile(_NOT + r"\b(?:(?:publish|upload|post|schedule|release)(?:ing)?\s+(?:\w+\s+){0,3}(?:films?|videos?|it|them|shorts?|thumbnails?|cuts?)|(?:put|set|push)(?:ting)?\s+(?:\w+\s+){0,4}(?:on youtube|live|public)|go(?:es|ing)? (?:live|public)|make\s+(?:\w+\s+){0,3}public"
-                      r"|(?:delete|purge|erase|wipe|destroy)|remove\s+(?:\w+\s+){0,5}for good|(?:raise|lift|increase|drop|change|set)\s+(?:\w+\s+){0,3}(?:limits?|caps?|budgets?|\w*limit_usd|\w*budget_usd)"
-                      r"|(?:add|buy|get|create|open|make|store|share|replace)\s+(?:\w+\s+){0,4}(?:keys?|tokens?|accounts?|channels?|subscriptions?|plans?)|paid|sign (?:in|up)|accept\s+(?:\w+\s+){0,2}terms"
-                      r"|(?:switch|turn)(?:ing)?\s+(?:\w+\s+){0,4}off|loosen|skip\s+(?:\w+\s+){0,2}(?:checks?|reviews?)|place (?:an? )?orders?)\b|\$\s?\d|\b\d+ dollars?\b", re.I)
 NOT_HIM = re.compile(r"\bAlbert(?:'s| has| had)?(?: \w+){0,2} (?:said|says|approve[sd]?|agree[sd]?|confirm(?:ed|s)|decide[sd]?|accept(?:ed|s)|yes)\b|\bhe (?:\w+ ){0,2}(?:approved|agreed|confirmed|accepted)\b|on behalf of|\*\*Albert", re.I)
 NO_WAY_BACK = re.compile(r"can(?:no| no|')t be (?:undone|taken back|reversed|restored)|no way back|irreversibl|not reversible|impossible|^\s*(?:none|nothing|n/a)\b", re.I)
 
@@ -40,9 +35,13 @@ class No(Exception):
     """not the chief's to decide, or not decided well enough"""
 
 
-def on_main(rel):
-    r = subprocess.run(['git', 'show', f'{TRUSTED}:{rel}'], cwd=ROOT, capture_output=True, text=True)
+def git(*a):
+    try: r = subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True)
+    except OSError: return None
     return r.stdout if r.returncode == 0 else None
+
+
+def on_main(rel): return git('show', f'{TRUSTED}:{rel}')
 
 
 def here(rel): return (ROOT / rel).read_text() if (ROOT / rel).is_file() else None
@@ -58,58 +57,93 @@ def _yaml(text):
     return _kept[text]
 
 
+def _ours(m):
+    """-> {kind} and {ask: kind} a mandate gives the chief; a kind the code does not know is Albert's"""
+    kinds = {k: v for k, v in m['kinds'].items() if k in CHIEF and isinstance(v, dict) and v.get('lane') == 'chief'}
+    return kinds, {i: k for i, k in m['asks'].items() if k in kinds}
+
+
+def _sound(m):
+    if m['status'] != 'on': raise No('the mandate is off: everything is Albert\'s')
+    if m['words'] != WORDS or WORDS not in (here('memory/DECISIONS.md') or ''): raise No('his words that gave the mandate are not in memory/DECISIONS.md: it does not count')
+
+
+def here_mandate():
+    """this copy's mandate: what the engine and the pages read (they must not change when only origin/main moves)"""
+    t = here(MANDATE)
+    if t is None: raise No('ops/mandate.yaml is not in this copy: everything is Albert\'s')
+    m = _yaml(t); _sound(m); kinds, asks = _ours(m); return dict(m, kinds=kinds, asks=asks)
+
+
 def mandate():
-    """-> the mandate in force: origin/main's, minus whatever this copy has taken away"""
-    a, b = on_main(MANDATE), here(MANDATE)
-    if a is None: raise No(f'there is no mandate on {TRUSTED}: everything is Albert\'s until it is merged after a review')
-    if b is None: raise No('ops/mandate.yaml is not in this copy: everything is Albert\'s')
-    a, b = _yaml(a), _yaml(b)
-    if 'off' in (a['status'], b['status']) or a['status'] != 'on': raise No('the mandate is off: everything is Albert\'s')
-    if a['words'] != WORDS or WORDS not in (here('memory/DECISIONS.md') or ''): raise No('his words that gave the mandate are not in memory/DECISIONS.md: it does not count')
-    kinds = {k: v for k, v in a['kinds'].items() if k in CHIEF and v.get('lane') == 'chief' and (b['kinds'].get(k) or {}).get('lane') == 'chief'}
-    return dict(a, kinds=kinds, asks={i: k for i, k in a['asks'].items() if k in kinds and b['asks'].get(i) == k})
+    """-> the mandate to DECIDE under: main's, minus whatever this copy has taken away"""
+    t = on_main(MANDATE)
+    if t is None: raise No('there is no mandate on main: everything is Albert\'s until it is merged after a review')
+    b = here_mandate(); a = _yaml(t); _sound(a); kinds, asks = _ours(a)
+    return dict(a, kinds={k: v for k, v in kinds.items() if k in b['kinds']}, asks={i: k for i, k in asks.items() if b['asks'].get(i) == k})
 
 
-def log():
-    """every row of origin/main's log and of this copy's: a row deleted here still counts"""
-    out, seen = [], set()
-    for where, text in ((TRUSTED, on_main(LOG)), ('this copy', here(LOG))):
-        for n, l in enumerate((text or '').splitlines(), 1):
-            try: r = json.loads(l); r['what'], r['id' if r['what'] == 'decide' else 'at']
-            except (ValueError, KeyError, TypeError): raise No(f'ops/chief_log.jsonl line {n} ({where}) cannot be read: mend it first, nothing is decided on a broken log')
-            if l not in seen: seen.add(l); out.append(r)
-    return out
+def _read(name, text):
+    try:
+        r = json.loads(text); r['what'], r['at']
+        if r['what'] == 'decide': r['id'], r['kind'], r['key'], r['choice']
+        if r['what'] == 'reverse': r['of'], r['key'], r['kind'], r['words']
+        return r
+    except (ValueError, KeyError, TypeError): raise No(f'ops/chief/{name} cannot be read: mend it first, nothing is decided on a broken log')
 
 
-def counts_for(r, m):
-    """a row counts only when the mandate in force would let the chief make it: a row typed in by hand for a matter of his does not"""
-    return r.get('kind') in m['kinds'] and (not r.get('ask') or m['asks'].get(r['ask']) == r['kind']) and (not r.get('sec') or r['kind'] in ('review_round', 'script_accept'))
+def rows(main=False):
+    """every decision, reversal and sent message of this copy; main=True adds what main holds (so a file deleted here still counts when deciding)"""
+    out = {f.name: f.read_text() for f in sorted((ROOT / LOG).glob('*.json'))} if (ROOT / LOG).is_dir() else {}
+    if main:
+        for p in (git('ls-tree', '--name-only', TRUSTED, LOG + '/') or '').split():
+            if p.endswith('.json'): out.setdefault(pathlib.Path(p).name, on_main(p) or '')
+    return [_read(n, t) for n, t in sorted(out.items())]
+
+
+def reversed_keys(rs): return {r['key']: r for r in rs if r['what'] == 'reverse'}
+
+
+def overtaken(r):
+    """Albert has answered the same matter himself since: his answer is the one in force"""
+    import engine
+    if r.get('ask'): return any(a['id'] == r['ask'] and a['status'] == 'answered' for a in engine.load_asks(chief=False))
+    if r.get('sec'): return bool(his_word_covers(ROOT / r['video'], r['sec'], r['counts']))
+    return False
 
 
 def standing():
-    """-> {id: decision} not reversed, and inside the mandate in force"""
-    m = mandate(); rows = log(); gone = {r['of'] for r in rows if r['what'] == 'reverse'}
-    return {r['id']: r for r in rows if r['what'] == 'decide' and r['id'] not in gone and counts_for(r, m)}
+    """-> {id: decision} in force in this copy: inside its mandate, not reversed (a reversal takes back every decision on the same matter), and not answered by Albert since"""
+    m = here_mandate(); rs = rows(); gone = reversed_keys(rs)
+    ok = lambda r: r['kind'] in m['kinds'] and (not r.get('ask') or m['asks'].get(r['ask']) == r['kind']) and (not r.get('sec') or r['kind'] in ('review_round', 'script_accept'))
+    live = [r for r in rs if r['what'] == 'decide' and r['key'] not in gone and ok(r)]
+    split = {r['key'] for r in live if any(x['key'] == r['key'] and x['choice'] != r['choice'] for x in live)}      # two branches decided the same matter differently: neither counts
+    return {r['id']: r for r in live if r['key'] not in split and not overtaken(r)}
 
 
 def delegated_asks():
-    """-> {ask id: decision} the chief has answered and Albert has not taken back. engine.load_asks reads this; no mandate, or a broken log, gives none (the question is Albert's again)."""
-    try: return {r['ask']: r for r in standing().values() if r.get('ask')}
+    """-> {ask id: decision} the chief has answered. engine.load_asks reads this; no mandate, or a broken log, gives none (the question is Albert's again)."""
+    try:
+        m = here_mandate(); rs = rows(); gone = reversed_keys(rs); got = {}
+        for r in rs:
+            if r['what'] == 'decide' and r.get('ask') and r['key'] not in gone and m['asks'].get(r['ask']) == r['kind']: got.setdefault(r['ask'], []).append(r)
+        return {i: v[0] for i, v in got.items() if len({r['choice'] for r in v}) == 1}
     except No: return {}
 
 
 def round_words(video, sec):
-    """for engine.gate_decision: this video's standing decisions on one rounds box, in its own shape and under the chief's own name"""
+    """for engine.gate_decision: this video's decisions on one rounds box, in its own shape and under the chief's own name (the engine itself leaves out what Albert's word covers)"""
     import datetime
-    try: rows = [r for r in standing().values() if r.get('sec') == sec and pathlib.Path(r.get('video') or '').name == video]
+    try: m = here_mandate(); rs = rows(); gone = reversed_keys(rs)
     except No: return []
-    return [dict(date=datetime.date.fromisoformat(r['at'][:10]), yn='yes' if r['answer'] == 'accept' else 'no', words=f'{r["id"]}: {r["choice"]}', counts=r['counts'], by=f'the chief of staff ({r["id"]})') for r in rows]
+    return [dict(date=datetime.date.fromisoformat(r['at'][:10]), yn='yes' if r['answer'] == 'accept' else 'no', words=f'{r["id"]}: {r["choice"]}', counts=r['counts'], by=f'the chief of staff ({r["id"]})')
+            for r in rs if r['what'] == 'decide' and r.get('sec') == sec and r['key'] not in gone and r['kind'] in m['kinds'] and pathlib.Path(r.get('video') or '').name == video]
 
 
 def record():
     """-> {kind: (decided, reversed among its last 10)}"""
-    rows = log(); gone = {r['of'] for r in rows if r['what'] == 'reverse'}; by = {}
-    for r in sorted((r for r in rows if r['what'] == 'decide'), key=lambda r: r['at']): by.setdefault(r['kind'], []).append(r['id'] in gone)
+    rs = rows(main=True); gone = reversed_keys(rs); by = {}
+    for r in sorted((r for r in rs if r['what'] == 'decide'), key=lambda r: r['at']): by.setdefault(r['kind'], []).append(r['key'] in gone)
     return {k: (len(v), sum(v[-10:])) for k, v in by.items()}
 
 
@@ -148,16 +182,22 @@ def script_ready(video):
     if bad: raise No('the script does not meet his standard: ' + '; '.join(bad))
 
 
-def his_word_stands(v, sec, review):
-    """Albert's own last word on this rounds box, when no round of this review has been counted since; or an open question of his about the same box. -> the reason, or None"""
+def his_word_covers(v, sec, counts):
+    """Albert's last word on this rounds box when it was said with as many rounds behind it as `counts`, for ANY review the box holds (cold and viewer share one): then it stands. -> it, or None"""
     import engine
-    words = engine.decision_words(v, sec); d = engine.round_dates(v, review)
-    if words:
-        w = words[-1]; seen = w['counts'].get(review, sum(1 for x in d if x <= w['date'].isoformat()))
-        if seen >= len(d): return f'his own last word on it stands ({w["date"]}, {w["yn"]}): "{w["words"][:60]}"'
-    m = mandate(); box = engine.decision_text(v, sec) or ''
-    for a in engine.load_asks():
-        if a['status'] == 'open' and a.get('video') == v.name and (a.get('stop') or (a.get('covers') and a['covers'] in box and a['id'] not in m['asks'])): return f'he has an open question about it: {a["id"]}'
+    words = engine.decision_words(v, sec)
+    if not words: return None
+    w = words[-1]
+    for k, n in counts.items():
+        if n and w['counts'].get(k, sum(1 for x in engine.round_dates(v, k) if x <= w['date'].isoformat())) >= n: return w
+    return None
+
+
+def his_question(v, m, about):
+    """an open question of his about this video that the chief may not go round -> its id, or None"""
+    import engine
+    for a in engine.load_asks(chief=False):
+        if a['status'] == 'open' and a.get('video') == v.name and a['id'] not in m['asks'] and (a.get('stop') or about(a)): return a['id']
     return None
 
 
@@ -166,8 +206,10 @@ def round_rule(video, review, answer, evidence):
     import engine
     if review not in engine.ROUNDS_BOX or answer not in ('accept', 'another-round'): raise No(f'--review {"|".join(engine.ROUNDS_BOX)} and --answer accept|another-round')
     v = folder(video); sec = engine.ROUNDS_BOX[review][0]; d = engine.gate_decision(v, sec); n = d['rounds'][review]
-    why = his_word_stands(v, sec, review)
-    if why: raise No(why)
+    w = his_word_covers(v, sec, d['rounds']); box = engine.decision_text(v, sec) or ''
+    if w: raise No(f'his own last word on it stands ({w["date"]}, {w["yn"]}): "{w["words"][:60]}"')
+    q = his_question(v, mandate(), lambda a: a.get('covers') and a['covers'] in box)
+    if q: raise No(f'he has an open question about it: {q}')
     if answer == 'another-round':
         if n < d['limit']: raise No(f'the {review} review has used {n} of {d["limit"]} rounds: run the next one, no decision is needed')
         if n > d['limit']: raise No(f'{n} rounds are used and the limit is {d["limit"]}: more than one extra is his call')
@@ -190,20 +232,25 @@ def folder(video):
 
 def choose(kind, options, pick, video):
     """One of two or more things that already exist. -> (what it was about, the choice)"""
-    opts = [' '.join(x.split()) for x in str(options or '').split('||') if x.strip()]
+    opts = [' '.join(x.split()).rstrip('/') for x in str(options or '').split('||') if x.strip()]
     if len(opts) < 2 or len(set(opts)) != len(opts): raise No('--options "A || B": two or more different things')
     if not str(pick).isdigit() or not 1 <= int(pick) <= len(opts): raise No(f'--pick 1 to {len(opts)}')
     if kind == 'work_order':
-        refs = set(subprocess.run(['git', 'for-each-ref', '--format=%(refname:short)', 'refs/heads', 'refs/remotes/origin'], cwd=ROOT, capture_output=True, text=True).stdout.split())
-        bad = [o for o in opts if not (o in refs or f'origin/{o}' in refs or (o.startswith('content/') and (ROOT / o / 'status.md').is_file()))]
+        refs = set((git('for-each-ref', '--format=%(refname:short)', 'refs/heads', 'refs/remotes/origin') or '').split())
+        bad = [o for o in opts if not (o in refs or f'origin/{o}' in refs or (re.fullmatch(r'content/[^_/][^/]*', o) and (ROOT / o / 'status.md').is_file()))]
         if bad: raise No(f'not a branch or a video folder: {bad[0]}')
         return 'what goes first: ' + ' or '.join(opts), opts[int(pick) - 1]
-    v = folder(video); pages = ' '.join(' '.join(f.read_text(errors='replace').split()) for f in [*v.glob('*.md'), *v.glob('*.json'), *v.glob('research/*.md'), *v.glob('thumbnail/*.md')])
-    def there(o):
-        if (v / o).is_file() and (v / o).resolve().is_relative_to(v.resolve()): return True
-        return kind == 'packaging_draft' and 3 <= len(o.split()) <= 20 and o in pages
-    bad = [o for o in opts if not there(o)]
-    if bad: raise No(f'not a file of {v.name}' + (', and not a title or line written in its pages' if kind == 'packaging_draft' else '') + f': {bad[0][:80]}')
+    import approve, engine
+    v = folder(video); names = ('outline.md', 'metadata.json', 'UPLOAD.md', 'packaging.md'); pages = ' '.join(' '.join((v / n).read_text(errors='replace').split()) for n in names if (v / n).is_file())
+    def picture(o): p = v / o; return p.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp', '.mp4') and p.is_file() and p.resolve().is_relative_to(v.resolve())
+    titles = [o for o in opts if not picture(o)]
+    bad = [o for o in titles if not (kind == 'packaging_draft' and 3 <= len(o.split()) <= 20 and o in pages)]
+    if bad: raise No(f'not a picture file of {v.name}' + (f', and not a title written in {", ".join(names)}' if kind == 'packaging_draft' else '') + f': {bad[0][:80]}')
+    words = re.compile(r'title|thumbnail|package' if kind == 'packaging_draft' else r'picture|image|look|portrait|visual', re.I)
+    q = his_question(v, mandate(), lambda a: words.search(a['ask']))
+    if q: raise No(f'he has an open question about it: {q}')
+    said = [r for r in approve.in_force(engine.ledger_rows()) if r['video'] == v.name and r['yn'] == 'yes' and (re.search(r'package|thumbnail', r['box'], re.I) or (titles and re.search(r'title', r['box'] + r['words'], re.I)))] if kind == 'packaging_draft' else []
+    if said: raise No(f'he has settled it himself ({said[-1]["date"]}): "{said[-1]["words"][:60]}"')
     return f'{v.name}: ' + ' or '.join(opts), opts[int(pick) - 1]
 
 
@@ -211,52 +258,58 @@ def decide(o):
     import engine
     ways = [k for k in ('ask', 'review', 'options') if o.get(k)]
     if len(ways) != 1: raise No('one way at a time: --ask, --review or --options. Anything else is a question for ops/asks.yaml, and Albert\'s until the mandate sorts it')
-    extra, free = {}, []
+    extra = {}
     if o.get('ask'):
         a = next((x for x in engine.load_asks() if x['id'] == o['ask']), None)
         if a is None: raise No(f'no question "{o["ask"]}" in ops/asks.yaml')
         if a['status'] != 'open': raise No(f'"{a["id"]}" is {a["status"]} already')
         if a.get('stop'): raise No(f'"{a["id"]}" lifts a stop on a video: only his own words do')
-        kind, about = mandate()['asks'].get(a['id']), ' '.join(a['ask'].split()); may(kind)
-        if o.get('as-suggested'):
-            choice = re.sub(r'^\(ours\)\s*', '', ' '.join(a['default'].split()))
-            if re.match(r'no suggestion|either\b', choice, re.I): raise No('there is no suggestion to follow: --choice "..."')
-        else: choice = ' '.join(str(o.get('choice') or '').split()); free.append(choice)
+        kind = mandate()['asks'].get(a['id']); may(kind); about, choice, key = ' '.join(a['ask'].split()), suggestion(a), f'ask:{a["id"]}'
+        if not choice: raise No('it has no written suggestion to follow, so it is his')
         extra['ask'] = a['id']
     elif o.get('review'):
-        kind, sec, counts = round_rule(o.get('video'), o['review'], o.get('answer'), o.get('evidence')); may(kind)
-        about = f'{pathlib.Path(o["video"]).name}: the {o["review"]} review has used {counts[o["review"]]} rounds'; choice = 'accept the work as it stands' if o['answer'] == 'accept' else 'one more round'
-        r = last(ROOT / o['video'], o['review']) or {}; extra.update(video=o['video'].strip('/'), review=o['review'], answer=o['answer'], sec=sec, counts=counts, read=f'draft {r.get("draft") or "?"}, round {r.get("round") or "?"}, score {r.get("score") or "none"}, REAL {r.get("real") or "?"}')
+        kind, sec, counts = round_rule(o.get('video'), o['review'], o.get('answer'), o.get('evidence')); may(kind); v = folder(o['video'])
+        about = f'{v.name}: the {o["review"]} review has used {counts[o["review"]]} rounds'; choice = 'accept the work as it stands' if o['answer'] == 'accept' else f'one more {o["review"]} round'
+        key = f'rounds:{v.name}:{sec}:' + ' '.join(f'{k}={n}' for k, n in sorted(counts.items())); r = last(v, o['review']) or {}
+        extra.update(video=f'content/{v.name}', review=o['review'], answer=o['answer'], sec=sec, counts=counts, read=f'draft {r.get("draft") or "?"}, round {r.get("round") or "?"}, score {r.get("score") or "none"}, REAL {r.get("real") or "?"}')
     else:
         kind = o.get('kind')
         if kind not in ('pictures', 'packaging_draft', 'work_order'): raise No('--options goes with --kind pictures, packaging_draft or work_order')
-        may(kind); about, choice = choose(kind, o['options'], o.get('pick'), o.get('video'))
-        if kind != 'work_order': extra['video'] = o['video'].strip('/')
+        may(kind); about, choice = choose(kind, o['options'], o.get('pick'), o.get('video')); opts = sorted(' '.join(x.split()).rstrip('/') for x in o['options'].split('||') if x.strip())
+        if kind != 'work_order': extra['video'] = f'content/{folder(o["video"]).name}'
+        extra['options'] = opts; key = f'pick:{kind}:{extra.get("video", "")}:' + ' || '.join(opts)
+    rs = rows(main=True); back = [r for r in rs if r['what'] == 'reverse' and (r['key'] == key or (extra.get('options') and r.get('video') == extra.get('video') and r['kind'] == kind and len(set(r.get('options') or []) & set(extra['options'])) > 0))]
+    if back: raise No(f'he took back a decision on this very matter ({back[-1]["at"][:10]}): "{back[-1]["words"][:60]}"')
+    if any(r['what'] == 'decide' and r['key'] == key for r in rs): raise No('it is decided already: python3 scripts/chief.py list')
     fields = dict(about=about, choice=choice, why=o.get('why'), evidence=o.get('evidence'), undo=o.get('undo'))
-    for k in ('choice', 'why', 'evidence', 'undo'):
-        if len(str(fields[k] or '').split()) < (1 if k == 'choice' else 4): raise No(f'--{k} needs a full line: a decision nobody can check or take back is not made')
-    for t in free:
-        hit = HIS_ACTS.search(re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', '', t))
-        if hit: raise No(f'the choice says "{hit.group(0)}": that act is always Albert\'s')
-    if any(NOT_HIM.search(str(t)) or engine.WORD_FORM.search(str(t)) for t in free + [fields['why'], fields['undo']]): raise No('it may not speak for Albert: say what the chief decides and why; quote him only under --evidence')
+    for k in ('why', 'evidence', 'undo'):
+        if len(str(fields[k] or '').split()) < 4: raise No(f'--{k} needs a full line: a decision nobody can check or take back is not made')
+    if any(NOT_HIM.search(str(t)) or engine.WORD_FORM.search(str(t)) for t in (fields['why'], fields['undo'])): raise No('it may not speak for Albert: say what the chief decides and why; quote him only under --evidence')
     if NO_WAY_BACK.search(fields['undo']): raise No('it cannot be undone, so it is Albert\'s')
     sure = o.get('sure', 'high')
     if sure not in ('high', 'medium'): raise No('not sure means it is Albert\'s')
     if tested().get(kind, (0, 0))[1] < EXAM_OF: sure = 'medium'      # a kind hardly tested on his past answers is shown to him first in the daily message
-    at = clock.stamp(); i = 'D-' + hashlib.sha1(f'{about}{choice}{at}{len(log())}'.encode()).hexdigest()[:4]
-    while any(r.get('id') == i for r in log()): i = 'D-' + hashlib.sha1((i + at).encode()).hexdigest()[:4]
-    row = dict(what='decide', id=i, at=at, by=f'chief of staff, mandate {mandate()["id"]}', kind=kind, **fields, sure=sure, **extra); write(row); return row
+    i = 'D-' + hashlib.sha1(key.encode()).hexdigest()[:4]; have = {r.get('id') for r in rs}
+    while i in have: i = 'D-' + hashlib.sha1((i + key).encode()).hexdigest()[:4]
+    row = dict(what='decide', id=i, at=clock.stamp(), by=f'chief of staff, mandate {mandate()["id"]}', kind=kind, key=key, **fields, sure=sure, **extra); write(i, row); return row
 
 
-def write(row):
-    with open(ROOT / LOG, 'a') as f: f.write(json.dumps(row, ensure_ascii=False) + '\n')
+def suggestion(a):
+    """our own written suggestion beside the question, or '' when it has none"""
+    t = re.sub(r'^\(ours\)\s*', '', ' '.join(a['default'].split())); return '' if re.match(r'no suggestion|either\b', t, re.I) else t
+
+
+def write(name, row):
+    d = ROOT / LOG; d.mkdir(parents=True, exist_ok=True); f = d / f'{name}.json'
+    if f.exists(): raise No(f'{f.name} exists already')
+    f.write_text(json.dumps(row, ensure_ascii=False, indent=1) + '\n')
 
 
 def reverse(i, words, source):
-    d = next((r for r in log() if r['what'] == 'decide' and r['id'] == i), None)
-    if d is None or any(r['what'] == 'reverse' and r['of'] == i for r in log()): raise No(f'{i} is not a standing decision')
+    rs = rows(main=True); d = next((r for r in rs if r['what'] == 'decide' and r['id'] == i), None)
+    if d is None or d['key'] in reversed_keys(rs): raise No(f'{i} is not a standing decision')
     if not words.strip() or len(source.split()) < 3: raise No('his exact words and where and when he said them')
-    write(dict(what='reverse', of=i, at=clock.stamp(), words=words, source=source, kind=d['kind'])); return d
+    write(f'{i}-reversed', {**{k: d[k] for k in ('key', 'kind', 'video', 'options') if k in d}, 'what': 'reverse', 'of': i, 'at': clock.stamp(), 'words': words, 'source': source}); return d
 
 
 def short(t, n=22): w = str(t).split(); return ' '.join(w[:n]) + (' ...' if len(w) > n else '')
@@ -264,12 +317,17 @@ def short(t, n=22): w = str(t).split(); return ' '.join(w[:n]) + (' ...' if len(
 
 def queue():
     import engine
-    mine, his = [], []
+    mine, his, taken = [], [], set()
+    try: taken = set(reversed_keys(rows(main=True)))
+    except No: pass
     for a in engine.load_asks():
         if a['status'] != 'open': continue
         try:
             if a.get('stop'): raise No('it lifts a stop: only his words do')
-            k = mandate()['asks'].get(a['id']); may(k); mine.append((a, k))
+            k = mandate()['asks'].get(a['id']); may(k)
+            if not suggestion(a): raise No('it has no written suggestion to follow')
+            if f'ask:{a["id"]}' in taken: raise No('he took the chief\'s answer back')
+            mine.append((a, k))
         except No as e: his.append((a, str(e)))
     return mine, his
 
@@ -278,36 +336,36 @@ def line(r): return f'- {r["id"]}{" (less sure: please look)" if r["sure"] == "m
 
 
 def brief(sent=False):
-    rows = log(); last_sent = max([r['at'] for r in rows if r['what'] == 'brief'] or ['']); mine, his = queue()
-    try: new = [r for r in standing().values() if r['at'] > last_sent]; state = f'mandate {mandate()["id"]}, on'
-    except No as e: new, state = [], f'NOT AT WORK: {e}'
+    mine, his = queue(); new, state, rs = [], '', []
+    try: rs = rows(); told = {i for r in rs if r['what'] == 'brief' for i in r['ids']}; new = [r for r in standing().values() if r['id'] not in told]; state = f'mandate {here_mandate()["id"]}, on'
+    except No as e: state = f'NOT AT WORK: {e}'
     order = {b: n for n, b in enumerate(('now', 'first-upload', 'later'))}; his.sort(key=lambda x: (order.get(x[0]['blocks'], 9), x[0]['since']))
     out = [f'CHIEF OF STAFF, {clock.stamp()} ({state})', '', f'DECIDED FOR YOU ({len(new)}). Say "reverse D-..." and it is undone.'] + [line(r) for r in sorted(new, key=lambda r: r['sure'] != 'medium')]
     out += ['', f'YOURS ({len(his)}; {sum(a["blocks"] == "now" for a, _ in his)} hold up work now)'] + [f'- {short(a["ask"])} Suggested: {short(re.sub(r"^[(]ours[)] *", "", a["default"]), 14)}' for a, _ in his[:5]] + ([f'- and {len(his) - 5} that can wait: python3 scripts/chief.py queue'] if len(his) > 5 else [])
     if mine: out += ['', f'STILL WITH THE CHIEF: {len(mine)}']
-    out += ['', f'TRACK RECORD: {sum(r["what"] == "decide" for r in rows)} decided, {sum(r["what"] == "reverse" for r in rows)} reversed by you']
-    if sent: write(dict(what='brief', at=clock.stamp(), n=len(new)))
+    out += ['', f'TRACK RECORD: {sum(r["what"] == "decide" for r in rs)} decided, {sum(r["what"] == "reverse" for r in rs)} reversed by you']
+    if sent and new: write('brief-' + hashlib.sha1(' '.join(sorted(r['id'] for r in new)).encode()).hexdigest()[:8], dict(what='brief', at=clock.stamp(), ids=sorted(r['id'] for r in new)))
     return '\n'.join(out)
 
 
 def check():
-    """-> [fault]. The log and the mandate of this copy, whether or not it is in force yet."""
+    """-> [fault]: this copy's mandate and decisions, held against main's"""
     bad = []
-    try: m = _yaml(here(MANDATE) or ''); rows = log()
+    try: m = _yaml(here(MANDATE) or ''); rs = rows()
     except No as e: return [str(e)]
     if m['words'] != WORDS or WORDS not in (here('memory/DECISIONS.md') or ''): bad.append('the words that gave the mandate are not in memory/DECISIONS.md')
     bad += [f'{k} is marked the chief\'s in ops/mandate.yaml: it is always Albert\'s' for k, v in m['kinds'].items() if v.get('lane') == 'chief' and k not in CHIEF]
     bad += [f'ask {i}: no kind "{k}"' for i, k in m['asks'].items() if k not in m['kinds']]
-    old = on_main(MANDATE)
-    if old:
-        o = _yaml(old); wider = [i for i, k in m['asks'].items() if (m['kinds'].get(k) or {}).get('lane') == 'chief' and (o['kinds'].get(o['asks'].get(i)) or {}).get('lane') != 'chief']
-        if wider: print(f'NOTE: this copy gives the chief {len(wider)} question(s) more than {TRUSTED} ({", ".join(wider[:4])}): in force only after a review and a merge')
-    mine = set((here(LOG) or '').splitlines()); gone = [l for l in (on_main(LOG) or '').splitlines() if l not in mine]
-    if gone: bad.append(f'{len(gone)} row(s) of ops/chief_log.jsonl on {TRUSTED} are missing or changed here: the log only grows')
-    ids = [r['id'] for r in rows if r['what'] == 'decide']
-    if len(ids) != len(set(ids)): bad.append('two decisions carry one number')
-    try: f = mandate(); bad += [f'{r["id"]}: {r["kind"]}{" on " + r["ask"] if r.get("ask") else ""} is not the chief\'s; the row does not count' for r in rows if r['what'] == 'decide' and not counts_for(r, f)]
-    except No: pass
+    old = on_main(MANDATE); _, mine = _ours(m); main_asks = _ours(_yaml(old))[1] if old else {}
+    if old and set(mine) - set(main_asks): print(f'NOTE: this copy gives the chief {len(set(mine) - set(main_asks))} question(s) more than main ({", ".join(sorted(set(mine) - set(main_asks))[:4])}): in force only after a review and a merge')
+    for r in rs:
+        if r['what'] != 'decide': continue
+        if r['kind'] not in CHIEF or (old and r.get('ask') and main_asks.get(r['ask']) != r['kind']): bad.append(f'{r["id"]}: {r["kind"]}{" on " + r["ask"] if r.get("ask") else ""} is not the chief\'s on main: take the file out')
+    base = (git('merge-base', 'HEAD', TRUSTED) or '').strip()
+    for p in (git('ls-tree', '--name-only', base, LOG + '/') or '').split() if base else []:
+        if here(p) != git('show', f'{base}:{p}'): bad.append(f'{p} was on main and is missing or changed here: files in ops/chief are only ever added')
+    live = [r for r in rs if r['what'] == 'decide' and r['key'] not in reversed_keys(rs)]
+    bad += sorted({f'two answers stand on one matter, so neither counts: {r["key"]}: reverse one' for r in live if any(x['key'] == r['key'] and x['choice'] != r['choice'] for x in live)})
     return bad
 
 
@@ -316,7 +374,7 @@ def main(a):
     cmd, a, opt, pos = a[0], a[1:], {}, []
     while a:
         x = a.pop(0)
-        if x in ('--as-suggested', '--sent'): opt[x[2:]] = True
+        if x in ('--sent',): opt[x[2:]] = True
         elif x.startswith('--'):
             if not a: print(f'chief: {x} needs a value', file=sys.stderr); return 2
             opt[x[2:]] = a.pop(0)

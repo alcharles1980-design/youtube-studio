@@ -192,3 +192,4 @@ date,area,event,real,findings,source,sha
 2027-01-01,review-gates,review,1,Placeholder next step,docs/reviews/kb_search_review1.md,5e308b95abb34b26f2486e315b339ce497efdb5ec6ecf5d1837444fec0dee8d0
 2027-01-01,review-gates,review,0,,docs/reviews/kb_search_review2.md,7cddd3958407b080b3d5a900ba32e2484df5e0bd67c07b16225146a08345f698
 2027-01-01,review-gates,review,9,c1-1;c1-2;c1-3;c1-4;c1-5;c1-6;c1-7;c1-8;c1-9,docs/reviews/chief_review1.md,bebacb8469db735d8090e0577a5d8cea86b52e6a903f3908adf143f93af7475d
+2027-01-01,review-gates,review,7,c2-1;c2-2;c2-3;c2-4;c2-5;c2-6;c2-7,docs/reviews/chief_review2.md,76b2887f83db21b05af2805aac53eb464f44e3fffa5a2e64095a1bd338116110

@@ -78,17 +78,17 @@ asks:      # every open question of ops/asks.yaml, sorted; a new one that is not
   end-card-hold: rule_change
   video-length-range: rule_change
   cost-per-video-target: over_limit
-  structure-study-continue: housekeeping
+  structure-study-continue: rule_change
   outside-ai-script-lines: rule_change
   bundle-private-detail: housekeeping
   nightly-learning-key: accounts_keys
-  coach-loop-main: housekeeping
+  coach-loop-main: rule_change
   account-skill-copies: accounts_keys
   feed-health-alert: housekeeping
   stop-saving-correction-text: housekeeping
-  big-file-limit: process_fix
+  big-file-limit: rule_change
   archive-old-decisions: housekeeping
-  tidy-trading-leftovers: work_order
+  tidy-trading-leftovers: rule_change
   housekeeping-monthly-yes: rule_change
   narrower-hf-token: accounts_keys
   template-sync-token: accounts_keys

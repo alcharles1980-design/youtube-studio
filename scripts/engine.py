@@ -286,7 +286,7 @@ def gate_decision(folder, sec, new_round=False):
     words = decision_words(folder, sec)
     def at(w, k): return w['counts'].get(k, sum(1 for x in dates[k] if x <= w['date'].isoformat()))
     if words: base = {k: max(at(w, k) for w in words) for k in kinds}      # the chief of staff's word counts only for rounds run AFTER Albert's own last one: it can never turn his yes, no or not-yet
-    words = words + [w for w in chief_words(folder, sec) if not words or sum(at(w, k) for k in kinds) > sum(base.values())]
+    words = words + [w for w in chief_words(folder, sec) if not words or all(w['counts'].get(k, 0) > base[k] for k in kinds if dates[k])]
     last = words[-1] if words else None
     # 18 Dec 2026: his yes decides the kinds that had reached the limit when he said it (`decided`); a kind of the same section still under its
     # limit (video 3: the viewer test had 0 rounds when he accepted the script after 5 cold rounds) runs as normal and does not undo his yes.
@@ -378,7 +378,7 @@ def load_records(path):
     return out
 
 
-def load_asks():
+def load_asks(chief=True):
     """ops/asks.yaml -> list of dicts. Fields (contract C7/C8): id, ask (one plain question), raised (the day the question first appears in a repo file),
     asked (OPTIONAL: the day it was really put to Albert; only questions truly sent carry it), why, unblocks, blocks (now | first-upload | later),
     default (what we suggest, marked "(ours)"), status (open | answered), answer (his words, when answered), source (a repo path), video and covers
@@ -403,7 +403,7 @@ def load_asks():
     ids = [a['id'] for a in out]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup: sys.exit('engine: ops/asks.yaml has a repeated id: ' + ', '.join(dup))
-    done = chief_answers()
+    done = chief_answers() if chief else {}
     for a in out:      # answered by the chief of staff under Albert's mandate, and not taken back: it no longer waits on him (docs/CHIEF_OF_STAFF.md). His own words replace it at any time.
         if a['status'] == 'open' and not a.get('stop') and a['id'] in done: a['status'] = 'delegated'; a['decision'] = done[a['id']]
     return out

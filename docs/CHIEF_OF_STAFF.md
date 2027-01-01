@@ -12,17 +12,20 @@ An agent settles routine matters in its own name under a written mandate, so wor
 Spending inside the limits needs no decision: the paid launcher (`pipeline/spend_guard.py`) holds the run, video and month limits by itself.
 
 ## Three ways to decide, and no other
-1. **A question of `ops/asks.yaml`** that the mandate sorts to the chief (19 of the 90 open on 1 Jan 2027). Every other question is his.
-2. **A review that used up its rounds:** accept the work, or allow one more round, never a second one. A script needs 83 or more, this draft's facts PASS and the viewer test PASS. Pictures: at most 2 REAL in the last review, and the commit that fixed them named. An opening is never accepted over its findings.
-3. **A pick between things that exist:** files of the video, titles written in its pages, branches, video folders.
-There is no free-form decision: a list of forbidden words was tried first, and a reviewer walked past it in plain English.
+1. **A question of `ops/asks.yaml`** that the mandate sorts to the chief (15 of the 90 open on 1 Jan 2027). Its answer is our own written suggestion beside the question, word for word; a question with no suggestion is his.
+2. **A review box:** accept the work, or allow one round past the limit, never a second. A script (at any round) needs 83 or more, this draft's facts PASS and the viewer test PASS. Pictures past the limit: at most 2 REAL in the last review, and the commit that fixed them named. An opening is never accepted over its findings.
+3. **A pick between things that exist:** picture files of the video, titles written in its pages, branches, video folders. A title he has settled with the topic, or a package he has answered, is his.
+Nothing is typed freely: two reviewers walked past a list of forbidden words in plain English, so there is no list and no free text.
 
 ## What makes a decision count
 - It names its reason, the evidence and the way back. No way back: his. Not sure: his.
-- **It never goes over his word.** His last yes, no or "not yet" on a review stands until a new round has run after it; an open question of his about the same box stops the chief too.
+- **It never goes over his word.** His last yes, no or "not yet" on a box stands until every review in that box has run again after it. An open question of his about the same matter stops the chief.
+- **What he takes back stays his.** The chief cannot decide that matter again, nor a pick with one of the same things in it.
+- **When he answers a matter himself, his answer is the one in force** and the chief's leaves the list.
 - It is signed "chief of staff, mandate CS1", in every message and check. It is never in the form of his word, and `memory/APPROVALS.md` is never touched.
-- **Its authority is read from `origin/main`,** where a change arrives only after a fresh review. Editing the mandate, the exam or the log in a work copy can take authority away, never add any. The seven kinds it may have are fixed in the code.
-- An answered question stops waiting on him (status `delegated`); the file keeps the question as it was, and `chief.py list` shows every standing answer.
+- **What it may decide is read from main,** where a change arrives only after a fresh review. Editing the mandate, the exam or the decisions in a work copy can take authority away, never add any; the seven kinds it may have are fixed in the code. What has been decided is read from this copy's own files, so a fetch changes no page.
+- Each decision is one file in `ops/chief/`, so branches merge by themselves. Two different answers on one matter: neither counts, and the repo check fails until one is reversed.
+- An answered question stops waiting on him; `chief.py list` shows every standing answer.
 
 ## How it earns the job, and loses it
 - **The exam, 1 Jan 2027: 27 of 31** of his past answers: review rounds 10 of 11, scripts 9 of 11, pictures 3 of 3, titles and thumbnails 3 of 4, and one each on fixes and the order of work. Always giving the commoner answer would have scored 8 of 11 on rounds and on scripts.

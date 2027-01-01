@@ -201,6 +201,8 @@ import yaml
 SPECIALISTS = ['showrunner', 'scout', 'source-researcher', 'story-editor', 'scriptwriter', 'fact-checker', 'cold-reviewer', 'art-director',
                'voice-producer', 'render-engineer', 'qc-inspector', 'packager', 'compliance-officer', 'analyst', 'coach', 'project-manager', 'chief-of-staff']
 READ_ONLY = {'fact-checker', 'cold-reviewer', 'compliance-officer', 'qc-inspector'}      # reviewers report; they never edit
+r_ = subprocess.run([sys.executable, 'scripts/chief.py', 'check'], cwd=ROOT, capture_output=True, text=True)      # the mandate and every decision under it (docs/CHIEF_OF_STAFF.md)
+if r_.returncode: fails.append('chief of staff: ' + (r_.stdout + r_.stderr).strip()[-600:])
 team = (ROOT / 'channel/TEAM.md').read_text()
 try: levels = (yaml.safe_load((ROOT / 'evals/levels.yaml').read_text()) or {}).get('agents') or {}
 except Exception as e_: levels = {}; fails.append(f'team: evals/levels.yaml does not load: {str(e_)[:80]}')

@@ -1311,7 +1311,7 @@ def _accepted_after(v, key, nm):
     word = info.get('word') or ('', '')
     if not (info.get('ok') and info.get('accepted') and nm[:10] and word[0] >= nm[:10]): return None
     e = versions.engine; import approve
-    if info.get('by'): return word if word[0] >= max(e.round_dates(v, kind), default='') else None      # the chief of staff's accept under Albert's mandate: kept in ops/chief_log.jsonl, not in his approvals
+    if info.get('by'): return word if word[0] >= max(e.round_dates(v, kind), default='') else None      # the chief of staff's accept under Albert's mandate: kept in ops/chief/, not in his approvals
     every = e.ledger_rows()
     def his(rows):
         return [r for r in rows if r['video'] == pathlib.Path(v).resolve().name and r['yn'] == 'yes' and e._norm(r['words']) == e._norm(word[1])

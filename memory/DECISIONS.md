@@ -235,4 +235,4 @@
 ## Albert, 31 Dec 2026 23:57 ET: a chief of staff that decides routine matters for him (mandate CS1)
 - Albert (source: chat): "I need any agent for overall management that acts like me on my behalf... research learn and suggest me the possible options" (23:49 ET), then, shown three options: "Build out option 2".
 - What option 2 said: decides alone: review rounds, scripts that meet the standard, pictures, titles, thumbnails, video order, fixes, spending inside the limits. Always his: publishing, going over a limit, accounts and keys, legal matters, changes to his rules. Never: pretend to be him; each call is logged as decided under his mandate, never as his words.
-- Ours, to carry it out: youtube-studio only (he named no scope); `ops/mandate.yaml`, `scripts/chief.py`, `ops/chief_log.jsonl`, `.claude/agents/chief-of-staff.md`, docs/CHIEF_OF_STAFF.md.
+- Ours, to carry it out: youtube-studio only (he named no scope); `ops/mandate.yaml`, `scripts/chief.py`, `ops/chief/`, `.claude/agents/chief-of-staff.md`, docs/CHIEF_OF_STAFF.md.
