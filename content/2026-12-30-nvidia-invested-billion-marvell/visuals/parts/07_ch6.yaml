@@ -83,7 +83,7 @@ scenes:
     rows: [c39]
 - p: 31
   id: c6bb
-  headline: About a third of the company
+  headline: Betting Marvell again
   src: 'Facts: joint prospectus, 22 Dec 2026; Marvell and Cavium joint release (Form 8-K), 20 Nov 2017.'
   pics:
   - f: If the deal closes
@@ -98,8 +98,7 @@ scenes:
     g:
       rings:
       - {share: 0.33, shown: About 33%, label: 'of the joined company to Lumentum''s owners, if it closes', claim: c200, 'on': third, colour: yellow}
-      title: WHO WOULD OWN IT
-  - f: Murphy was betting
+  - f: joined company
     'on': as he had on Cavium
     t: Betting Marvell again, as with Cavium
     k: sum
@@ -109,7 +108,7 @@ scenes:
     s: a large pile of plain chips pushed to the middle of a green table, low light
     rows: [c262, c200]
     g:
-      title: SHARE OF THE JOINED FIRM TO THE OTHER SIDE
+      title: OWNERS' SHARE OF JOINED COMPANY
       bars:
       - {label: 'Cavium, 2017 (expected)', value: 0.25, shown: About 25%, claim: c262, 'on': betting, colour: cyan}
       - {label: 'Lumentum, 2026', value: 0.33, shown: About 33%, claim: c200, 'on': Cavium, colour: yellow}
@@ -246,8 +245,8 @@ scenes:
     people: true
   - f: By mid-December
     'on': won back
-    t: 'Mid-December: $149.16, some ground won back'
-    k: figure
+    t: Some ground won back
+    k: key phrase
     at: TR
     sh: m i g p w
     set: seedling in cracked earth
@@ -255,8 +254,7 @@ scenes:
     rows: [c32, c197, c199]
     g:
       terms:
-      - {big: $149.16, small: 'share price, 15 December 2026', claim: c32, 'on': won back, colour: yellow}
-      title: MARVELL SHARE
+      - {big: $149.16, small: 'Marvell share price, 15 December 2026', claim: c32, 'on': won back, colour: yellow}
 - p: 33
   id: c6f
   headline: Nvidia on both sides
@@ -273,7 +271,7 @@ scenes:
     rows: [c42, c283]
   - f: Four weeks before
     'on': 2 billion
-    t: 'Four weeks earlier: $2bn into Lumentum'
+    t: '$2bn each, in March 2026'
     k: sum
     at: LB
     sh: w i g p w
@@ -281,7 +279,7 @@ scenes:
     s: two identical thick stacks of banknotes side by side on a steel table
     rows: [c37, c38, c02]
     g:
-      title: SAME AMOUNT, ONE MONTH APART
+      title: NVIDIA PAID THE SAME
       bars:
       - {label: 'Lumentum, 2 March 2026', value: 2000000000, shown: $2bn, claim: c38, 'on': Four weeks, colour: cyan}
       - {label: 'Marvell, 31 March 2026', value: 2000000000, shown: $2bn, claim: c02, 'on': 2 billion, colour: yellow}
@@ -292,7 +290,7 @@ scenes:
   pics:
   - f: dollars in
     'on': networking competitors
-    t: Lumentum was on the same competitor list
+    t: Lumentum Holdings and Marvell on Nvidia's list
     k: label
     at: TR
     sh: c i g d c
@@ -301,7 +299,7 @@ scenes:
     rows: [c23]
     g:
       title: NVIDIA'S ANNUAL REPORT
-      note: 25 February 2026
+      note: '25 February 2026: networking competitors'
       lines:
       - {text: Lumentum Holdings Inc, 'on': same list}
       - {text: 'Marvell Technology, Inc', 'on': networking competitors}
@@ -387,9 +385,9 @@ scenes:
     set: two ballot boxes side
     s: two identical wooden ballot boxes side by side on a table, soft light
     rows: [c42, c283]
-  - f: It's only two
+  - f: on the deal
     'on': control of neither
-    t: 'About 2.4% and 3.1%: control of neither'
+    t: 'Approximate: our sums. Control of neither'
     k: figure
     at: LB
     sh: w i g p c
@@ -398,9 +396,9 @@ scenes:
     rows: [c45, c47]
     g:
       rings:
-      - {share: 0.024, shown: 2.4%, label: of Marvell's votes (our sum), claim: c45, 'on': two, colour: yellow}
-      - {share: 0.031, shown: 3.1%, label: of Lumentum's votes (our sum), claim: c47, 'on': three, colour: cyan}
-      title: NVIDIA'S VOTES, 15 DECEMBER 2026
+      - {share: 0.024, shown: 2.4%, label: of Marvell's votes, claim: c45, 'on': two, colour: yellow}
+      - {share: 0.031, shown: 3.1%, label: of Lumentum's votes, claim: c47, 'on': three, colour: cyan}
+      title: NVIDIA'S VOTES, 15 DEC 2026
 - p: 35
   id: c6j
   headline: Adding the two stakes
@@ -448,14 +446,13 @@ scenes:
     sh: w i g p c
     set: two streams joining
     s: two small streams meeting to form one river in a green valley, overcast
-    rows: [c49, c03, c50]
+    rows: [c49, c03]
     g:
       terms:
-      - {big: 12.9m, small: shares from Lumentum, claim: c49, 'on': Then add, colour: cyan}
-      - {big: 21.8m, small: 'shares from Marvell, at most', claim: c03, 'on': 22 million, colour: yellow}
-      - {big: 34.7m, small: 'Marvell shares, at most', claim: c50, 'on': turn into, colour: lime}
-      ops: ['', +, '=']
-      title: OUR SUM
+      - {big: About 12.9m, small: from Lumentum, claim: c49, 'on': Then add, colour: cyan}
+      - {big: Up to 21.8m, small: from Marvell, claim: c03, 'on': 22 million, colour: yellow}
+      ops: ['', +]
+      title: MARVELL SHARES (OUR SUM)
 - p: 35
   id: c6k
   headline: Only if both things happen
