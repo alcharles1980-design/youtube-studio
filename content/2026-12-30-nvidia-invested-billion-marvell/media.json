@@ -2,6 +2,32 @@
   "storage": "Hugging Face dataset Greattests/youtube-studio-media (private)",
   "repo_id": "Greattests/youtube-studio-media",
   "folder": "videos/2026-12-30-nvidia-invested-billion-marvell/",
-  "files": {},
+  "files": {
+    "voice/v1/final/hook.wav": {
+      "what": "hook narration v1 (four long reads, joined-like)",
+      "sha256": "515ecc88d93250e00d9120dff04b934494c3eee6181620b083b0f9e5e1e2d211",
+      "size": 5538798
+    },
+    "voice/v1/final/hook_mix.wav": {
+      "what": "hook narration v1 (four long reads, joined-like)",
+      "sha256": "515ecc88d93250e00d9120dff04b934494c3eee6181620b083b0f9e5e1e2d211",
+      "size": 5538798
+    },
+    "voice/v1/final/hook_sentences.json": {
+      "what": "hook narration v1 (four long reads, joined-like)",
+      "sha256": "ee0a441da77c8d9dbf8f421aec4a3b831fc94a95419362f79a0891d1a6e3e0f4",
+      "size": 6650
+    },
+    "voice/v1/final/hook_durs.json": {
+      "what": "hook narration v1 (four long reads, joined-like)",
+      "sha256": "0443aad314731e4627079033372855a9c59810693fa196b583d0bfdda156311e",
+      "size": 1054
+    },
+    "voice/v1/takes/hook_takes.tar": {
+      "what": "hook takes: 4 reads x 8, rows, word times, analysis (the pick: voice/hook_takes.json)",
+      "sha256": "be309c853ef2ec94269bad951fa8daaf814eb42c191b21e8b17fa7564e32ede2",
+      "size": 42987520
+    }
+  },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
 }

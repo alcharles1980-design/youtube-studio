@@ -1,0 +1,48 @@
+[
+ {
+  "passage": 0,
+  "take": "000_04r1",
+  "acc": 0.927,
+  "clarity": 9.24,
+  "breaths": [
+   [
+    3.29,
+    -27
+   ]
+  ],
+  "level": -16.87,
+  "scraps": []
+ },
+ {
+  "passage": 1,
+  "take": "001_03r1",
+  "acc": 0.962,
+  "clarity": 9.11,
+  "breaths": [],
+  "level": -16.77,
+  "scraps": []
+ },
+ {
+  "passage": 2,
+  "take": "002_00r1",
+  "acc": 0.982,
+  "clarity": 9.23,
+  "breaths": [
+   [
+    16.36,
+    -28
+   ]
+  ],
+  "level": -16.6,
+  "scraps": []
+ },
+ {
+  "passage": 3,
+  "take": "003_07r1",
+  "acc": 0.979,
+  "clarity": 9.25,
+  "breaths": [],
+  "level": -17.05,
+  "scraps": []
+ }
+]
