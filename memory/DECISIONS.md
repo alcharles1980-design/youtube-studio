@@ -231,3 +231,6 @@
 
 ## Albert, 30 Dec 2026 03:24 ET: five videos in production at once
 - Albert (source: chat): "Raise the limit to 5". `ops/engine.json` `wip_limit` is 5 (was 2); `channel/ENGINE.md` says the same.
+
+## Albert, 1 Jan 2027 03:06 ET: Marvell, one line added to chapter 6
+- Asked: "Should we add this line to chapter 6? *In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026.*" Albert (source: chat): "Yes add". Rows c319 and c320. It names no cause and no link to Marvell's price.
