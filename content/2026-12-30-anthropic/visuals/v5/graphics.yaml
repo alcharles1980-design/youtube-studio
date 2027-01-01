@@ -29,6 +29,3 @@ layout:
   an_p03_02: {bright: 0.45}      # opening review 3, finding 13: the blurred server tray behind the share-sale timeline read as people
 # the longest a picture may ask for
 max_s: {}
-# 31 Dec 2026 (opening review 3): the closing quotation stands 4.6 s on one picture; at "hell" the picture moves in on the crates being lowered
-reframe:
-  h05b.0: {"on": "hell", z: 1.7, fx: 42, fy: 22}

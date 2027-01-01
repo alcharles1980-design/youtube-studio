@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The two drawn backdrops of the opening's graphics (31 Dec 2026, opening review 3, finding 6: no more server halls behind the figures, and no
+"""The drawn backdrops of the opening's graphics (31 Dec 2026, opening review 3, finding 6: no more server halls behind the figures, and no
 photograph left that is not already used elsewhere, the document pages' grounds included: visuals/docs.py GROUND). Free, the same file every run.
-  python3 content/2026-12-30-anthropic/visuals/drawn_hook.py   ->  visuals/backgrounds/dr_p03_months.jpg, dr_p03_till.jpg"""
+  python3 content/2026-12-30-anthropic/visuals/drawn_hook.py   ->  visuals/backgrounds/dr_p03_months.jpg, dr_p03_till.jpg, dr_p00_quarter.jpg"""
 import pathlib, random
 from PIL import Image, ImageDraw, ImageFilter
 OUT = pathlib.Path(__file__).resolve().parent / 'backgrounds'
@@ -22,6 +22,16 @@ def till():        # soft lamps over a shop counter, out of focus
     im = im.filter(ImageFilter.GaussianBlur(26)); d = ImageDraw.Draw(im)
     d.rectangle((0, 800, W, H), fill=(92, 52, 30)); d.rectangle((0, 800, W, 838), fill=(166, 106, 62))
     return im.filter(ImageFilter.GaussianBlur(5))
+def quarter():     # three month pages, July, August and September 2026: plain day squares on the right weekdays, bold enough to read through the soft blur
+    im = Image.new('RGB', (W, H), (14, 66, 50)); d = ImageDraw.Draw(im)
+    for i, (first, days) in enumerate([(2, 31), (5, 31), (1, 30)]):      # weekday of the 1st (Monday = 0)
+        x, y = 80 + i * 605, 170
+        d.rounded_rectangle((x, y, x + 550, y + 790), 30, fill=(244, 232, 205)); d.rounded_rectangle((x, y, x + 550, y + 170), 30, fill=(204, 74, 48)); d.rectangle((x, y + 120, x + 550, y + 170), fill=(204, 74, 48))
+        for rx in (x + 130, x + 420): d.rounded_rectangle((rx - 18, y - 60, rx + 18, y + 55), 18, fill=(214, 184, 110))
+        for n in range(days):
+            k = first + n; cx, cy = x + 30 + (k % 7) * 71, y + 215 + (k // 7) * 110
+            d.rounded_rectangle((cx, cy, cx + 55, cy + 82), 10, fill=(120, 92, 66))
+    return im.filter(ImageFilter.GaussianBlur(2))
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    months().save(OUT / 'dr_p03_months.jpg', quality=92); till().save(OUT / 'dr_p03_till.jpg', quality=92)
+    months().save(OUT / 'dr_p03_months.jpg', quality=92); till().save(OUT / 'dr_p03_till.jpg', quality=92); quarter().save(OUT / 'dr_p00_quarter.jpg', quality=92)

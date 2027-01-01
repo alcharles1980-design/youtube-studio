@@ -13,12 +13,12 @@ images:
     w: 1920
     h: 1088
     setting: coins on the counter
-  an_p00_03:
+  dr_p00_quarter:
     p: 0
-    note: a shop window seen from inside, a low golden late summer sun and one street tree just turning orange beyond the glass, a green window sill in front.
+    note: three drawn calendar pages side by side, one for each month of the quarter, plain day squares.
     w: 1920
     h: 1088
-    setting: shop window at summer's end
+    setting: drawn month pages
   an_p00_04:
     p: 0
     note: an open brass till drawer full of completely smooth plain polished gold discs seen straight from above, deep deep bottle green counter around it.
