@@ -396,19 +396,24 @@ def lessons_in(text):
 
 
 def all_lessons(here=False):
-    out = {}
-    roots = [ROOT] if here else [w for w, _ in worktrees()]
-    for w in roots:
+    """-> {id: (file of its newest row, the lesson as it stands)}. Rows are joined in the order they were WRITTEN (`t`), never by file name: a lesson closed on one branch and back on another is open."""
+    rows, n = [], 0
+    for w in ([ROOT] if here else [w for w, _ in worktrees()]):
         for f in sorted((w / LIVE).glob('*.jsonl')):
             if here and f != live_file(): continue
-            for i, (_, r) in lessons_in(f.read_text(errors='replace')).items(): out[i] = (f, {**out.get(i, (f, {}))[1], **r})
-    return out
+            for l in f.read_text(errors='replace').splitlines():
+                try: r = json.loads(l)
+                except ValueError: continue
+                if isinstance(r, dict) and r.get('id'): n += 1; rows.append((float(r.get('t') or 0), n, f, r))
+    out = {}
+    for _, _, f, r in sorted(rows, key=lambda x: x[:2]): out[r['id']] = (f, {**out.get(r['id'], (f, {}))[1], **r})
+    return {i: v for i, v in out.items() if v[1].get('what')}
 
 
 def append(f, row):
     if secret(' '.join(str(v) for v in row.values())): die('that looks like a key or token: nothing is saved')      # the one place that writes, so nothing gets past it
     f.parent.mkdir(parents=True, exist_ok=True)
-    with open(f, 'a') as h: h.write(json.dumps(row, ensure_ascii=False) + '\n')
+    with open(f, 'a') as h: h.write(json.dumps({**row, 't': round(time.time(), 3)}, ensure_ascii=False) + '\n')
 
 
 def secret(text):
@@ -438,7 +443,7 @@ def lock(i, by='', once=''):
         gone = [f for f in named if not (ROOT / f).is_file()]
         if gone: die(f'no such file here: {", ".join(gone)}')
     elif len(once.split()) < 4: die('--once needs the reason, in words')
-    append(live_file(), dict(had[1], **({'by': by} if by else {'once': once}), locked=now().date().isoformat())); print(f'{i} closed: {"held by " + by if by else "one-off: " + once}')
+    append(live_file(), dict(had[1], **({'by': by, 'once': ''} if by else {'once': once, 'by': ''}), locked=now().date().isoformat())); print(f'{i} closed: {"held by " + by if by else "one-off: " + once}')
 
 
 def open_lessons(here=False): return {i: r for i, (_, r) in all_lessons(here).items() if not r.get('by') and not r.get('once')}
