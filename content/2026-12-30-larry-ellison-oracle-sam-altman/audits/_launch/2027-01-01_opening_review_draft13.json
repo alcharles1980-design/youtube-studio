@@ -1,0 +1,183 @@
+{
+  "kind": "opening",
+  "key": "opening_review",
+  "video": "2026-12-30-larry-ellison-oracle-sam-altman",
+  "draft": "13",
+  "round": 1,
+  "scored_rounds_before": 0,
+  "report": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-01_opening_review_draft13.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "render-engineer",
+  "section": "4b. Opening",
+  "stamp": [
+    "Script sha: 5bb7cc6befa1",
+    "Claims sha: 6b34cdae5de5",
+    "Revision: 4f1b3783",
+    "Claims blob: c3a278e7c5db8395e83750e4c746c104131f3e68",
+    "Spoken sha: f993eba79e01",
+    "Screen sha: 72ef47dce0ee",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/content/2026-12-30-larry-ellison-oracle-sam-altman",
+  "script_sha": "5bb7cc6befa1",
+  "script_blob": "de8082c7d2b3dbce2b86e23d748d839c85d893f3",
+  "tools": {
+    "contract_voice": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-01_contract_check_voice_opening_draft13_round1.txt",
+    "pace_opening": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-01_pace_check_opening_opening_draft13_round1.txt"
+  },
+  "attach": [],
+  "cut": "/home/claude/wt/oracle/WORK/oracle/opening-test.mp4",
+  "head": "4f1b37838c20fbd82a4295cc8b66625b8fc74672",
+  "precheck": "SKIPPED by --skip-precheck (LAST PRECHECK IS NOT A PASS: none on record for this version). Reason given: only the opening exists: the body pictures are not made, so the whole-film picture checks cannot pass; the opening's own checks passed in pre_albert --opening",
+  "tree": {
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-01_contract_check_voice_opening_draft13_round1.txt": [
+      "??",
+      "ba9b051058d28909"
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-01_pace_check_opening_opening_draft13_round1.txt": [
+      "??",
+      "7cd10c866d7b335e"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_campus.jpg": [
+      805516,
+      1798820607641090655
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_frame.jpg": [
+      565478,
+      1798820758402558971
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_laptop.jpg": [
+      268724,
+      1798824148828569539
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_phone.jpg": [
+      355990,
+      1798820607641439288
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_hall.jpg": [
+      679371,
+      1798820607640215002
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_impact.jpg": [
+      429716,
+      1798823552017620582
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_office.jpg": [
+      465269,
+      1798820607641605049
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_stage.jpg": [
+      375777,
+      1798820607640714007
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_wall.jpg": [
+      558617,
+      1798822469169176267
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p02_man.jpg": [
+      839803,
+      1798824148828779461
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p02_pour.jpg": [
+      557562,
+      1798820607639606421
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p02_team.jpg": [
+      371454,
+      1798820758402880694
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_campus.png": [
+      144446,
+      1798820607643627054
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_frame.png": [
+      106005,
+      1798820758416969030
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_laptop.png": [
+      99272,
+      1798824148830496770
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_phone.png": [
+      135932,
+      1798820607643474718
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_hall.png": [
+      81492,
+      1798820607643307394
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_office.png": [
+      154555,
+      1798820607642869229
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_stage.png": [
+      115011,
+      1798820607643228078
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_wall.png": [
+      69366,
+      1798822469169550638
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p02_man.png": [
+      77716,
+      1798824148830024005
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p02_pour.png": [
+      144991,
+      1798820607642960302
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p02_team.png": [
+      125435,
+      1798820758414292934
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/depth/or_p01_wall__v1.png": [
+      102330,
+      1798822461393347572
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/depth/or_p01_wall__v2.png": [
+      69366,
+      1798822461393637360
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/or_p01_wall__v1.jpg": [
+      514470,
+      1798822461392143040
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/or_p01_wall__v2.jpg": [
+      558617,
+      1798822461392539255
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/hook.wav": [
+      3100390,
+      1798819838518729539
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/hook_assemble.py": [
+      9857,
+      1798819797031137262
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/hook_mix.wav": [
+      3100390,
+      1798819838531635542
+    ]
+  },
+  "launched": "2027-01-01 13:34 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [
+    "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/frames/cut_every_0.5s_00.jpg",
+    "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/frames/cut_every_0.5s_01.jpg",
+    "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/frames/cut_every_0.5s_02.jpg",
+    "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/frames/cut_every_0.5s_03.jpg",
+    "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/frames/cut_every_0.5s_04.jpg",
+    "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-01_opening_13/frames/cut_every_0.5s_05.jpg"
+  ],
+  "saved": "2027-01-01 13:38 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 3,
+  "report_sha256": "6f73eb8b80d21c62a928c5945b23cc6d1afde9f2a8d91289c17754ccca48d574"
+}
