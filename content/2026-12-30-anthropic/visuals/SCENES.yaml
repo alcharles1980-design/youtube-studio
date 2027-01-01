@@ -207,7 +207,7 @@ scenes:
     seconds: 2.22
     text:
       type: key phrase
-      words: Money going out
+      words: Promised spending
       arrives_on: promised to spend
       place: top right
       at_about_s: 15.0
