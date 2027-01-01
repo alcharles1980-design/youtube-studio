@@ -83,3 +83,35 @@ Result: 27 screens, 19 PASS, 8 FAIL.
 - mv_p16_03 (c2g.1) PASS "His chosen target: the data centre" | c136 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 - mv_p16_04 (c2g.2) PASS "So we decided to bet the whole future of Marvell on it." | c136 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
 Result: 19 screens, 17 PASS, 2 FAIL.
+
+## Chapter 3 (p17 to p21)
+- mv_p17_01 (c3a.1) PASS "To get there, he bought companies" | c138 abitpersonal-2026-02-20-murphy-captions-excerpt.txt [rows: none -> c138]
+- mv_p17_02 (c3a.2) FAIL "December 2016: a slide with 4 names" | TEXT: "December 2016: a slide with 4 names" -> December 2016, he says: 4 names on a slide (his account only; not checked against the recording (c138)) | rows c138 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p17_03 (c3a.3) PASS "Four companies on one slide" | c138 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p17_04 (c3a.4) FAIL "Marvell went on to buy 3" | TEXT: "Marvell went on to buy 3" -> Marvell went on to buy 3, he says (same) | rows c138 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p18_01 (c3b.1) PASS "November 2017: Marvell to buy Cavium" | c144 marvell-2017-11-20-8k-cavium.txt; c261 marvell-2017-11-20-8k-cavium.txt
+- mv_p18_02 (c3b.2) FAIL "About $6bn, cash and shares" | GRAPHIC: "for Cavium, announced November 2017" -> figure: About $6bn ("approximately" (c144)) | rows c144 marvell-2017-11-20-8k-cavium.txt
+- mv_p18_03 (c3c.1) PASS "85% of enterprise value, his figure" | c145 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p18_04 (c3c.2) FAIL "Enterprise value: debts added, cash off" | SOURCE LINE: "Facts: A Bit Personal podcast, 20 Feb 2026." -> Facts: A Bit Personal podcast, 20 Feb 2026; BDC glossary, 17 Sep 2024. (the plain words on enterprise value rest on c317 (new)) | rows c145 abitpersonal-2026-02-20-murphy-captions-excerpt.txt; c317 bdc-glossary-enterprise-value-2024-09-17-excerpt.txt [rows: c145 -> c145 c317]
+- mv_p18_05 (c3cb.1) PASS "He has called it a huge risk" | c146 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p18_06 (c3cb.2) PASS "Most of the company on one deal" | c146 abitpersonal-2026-02-20-murphy-captions-excerpt.txt
+- mv_p19_01 (c3d.1) PASS "July 2018: the Cavium deal closes" | c148 marvell-2019-03-28-10k-excerpt.txt
+- mv_p19_02 (c3d.2) FAIL "2019: the Wi-Fi business is sold" | SOURCE LINE: "Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026." -> Facts: Marvell Form 10-K, 28 Mar 2019; Marvell's keynote video, 2 Jun 2026. (the 8-K of 29 Oct 2020 holds nothing on this scene) | rows c151 marvell-2026-06-02-computex-keynote-captions-excerpt.txt
+- mv_p19_03 (c3db.1) PASS "October 2020: agreement to buy Inphi" | c149 marvell-2020-10-29-8k-inphi-excerpt.txt [rows: c149 c298 -> c149]
+- mv_p19_04 (c3db.2) FAIL "Parts that carry data as light" | TEXT: "Parts that carry data as light" -> Parts that help carry data as light (the voice and row c284 say "help") | SOURCE LINE: "Facts: Marvell Form 10-K, 28 Mar 2019; Form 8-K, 29 Oct 2020; keynote, 2 Jun 2026." -> Facts: joint release (Form 8-K), 29 Oct 2020. (only the joint release holds these two; c298 is a later 10-K and is not needed) | rows c284 marvell-2020-10-29-release-inphi-optics-excerpt.txt
+- mv_p19_05 (c3e.1) PASS "$10bn, his figure: partly in shares" | c150 marvell-2026-06-02-computex-keynote-captions-excerpt.txt; c149 marvell-2020-10-29-8k-inphi-excerpt.txt [rows: c150 c298 -> c150 c149]
+- mv_p20_01 (c3f.1) FAIL "Both worked out as homerun combinations for us" | TEXT: ""Both worked out as homerun combinations for us"" -> "both worked out as homerun combinations for us" (a fragment of his sentence: the source has it in small letters, mid-sentence (c288)) | rows c288 marvell-2026-12-02-ubs-fireside-transcript-425.txt
+- mv_p20_02 (c3g.1) PASS "The accounts tell a slower story" | c158 edgar_MRVL.csv; c159 edgar_MRVL.csv; c160 edgar_MRVL.csv; c161 edgar_MRVL.csv; c162 edgar_MRVL.csv [rows: none -> c158 c159 c160 c161 c162]
+- mv_p20_03 (c3g.2) PASS "Our sum, from Marvell’s filings" | c163 our sum: c158 + c159 + c160 + c161 + c162 [rows: none -> c163]
+- mv_p20_04 (c3gb.1) PASS "A net loss five years running" | c158 edgar_MRVL.csv; c159 edgar_MRVL.csv; c160 edgar_MRVL.csv; c161 edgar_MRVL.csv; c162 edgar_MRVL.csv
+- mv_p20_05 (c3gb.2) FAIL "About $2.68bn of losses, our sum" | GRAPHIC: "of net losses over five years (our sum)" -> figure: About $2.68bn (exact sum $2.6802bn (c256)) | rows c163 our sum: c158 + c159 + c160 + c161 + c162; c256 our sum: 0 - c163
+- mv_p20_06 (c3h.1) PASS "The charge for bought firms beat the loss" | c246 marvell-2026-03-11-10k.txt; c161 edgar_MRVL.csv; c162 edgar_MRVL.csv
+- mv_p20_07 (c3h.2) PASS "A charge on paper: no cash goes out" | c246 marvell-2026-03-11-10k.txt
+- mv_p21_01 (c3i.1) PASS "About 3.5 times his first year’s sales" | c139 marvell-2017-03-28-10k-excerpt.txt; c140 marvell-2026-03-11-10k.txt; c141 our sum: c140 / c139
+- mv_p21_02 (c3i.2) FAIL "Partly bought: Cavium brought $487.1m" | TEXT: "Partly bought: Cavium brought $487.1m" -> Partly bought: Cavium, $487.1m by Feb 2019 (the figure had no period (6 Jul 2018 to 2 Feb 2019, c291)) | SOURCE LINE: "Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum." -> Facts: Marvell Forms 10-K, 28 Mar 2017, 28 Mar 2019 and 11 Mar 2026; our sum. ($487.1m is in the 10-K of 28 Mar 2019 (c291)) | rows c291 marvell-2019-03-28-10k-cavium-revenue-excerpt.txt
+- mv_p21_03 (c3ib.1) FAIL "$2.67bn net profit that year" | GRAPHIC: "net profit, year to January 2026" -> figure: About $2.67bn (exact $2.6701bn (c164)) | rows c164 marvell-2026-03-11-10k.txt
+- mv_p21_04 (c3ib.2) FAIL "$1.8bn pre-tax gain: car chips sold" | SOURCE LINE: "Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; our sum." -> Facts: Marvell Form 10-K, 11 Mar 2026. (both figures are in this one filing; nothing here is our sum) | rows c165 marvell-2026-03-11-10k.txt; c152 marvell-2026-03-11-10k.txt
+- mv_p21_05 (c3j.1) PASS "Our view: far more sales" | c141 our sum: c140 / c139 [rows: none -> c141]
+- mv_p21_06 (c3j.2) PASS "But not yet a steady profit" | c163 our sum: c158 + c159 + c160 + c161 + c162; c164 marvell-2026-03-11-10k.txt; c165 marvell-2026-03-11-10k.txt [rows: none -> c163 c164 c165]
+- mv_p21_07 (c3j.3) FAIL "So why would Nvidia want in?" | SOURCE LINE: "none" -> Facts: Marvell Forms 10-K, 28 Mar 2017 and 11 Mar 2026; Form 8-K, 31 Mar 2026; our view. (no source line) | rows c01 marvell-2026-03-31-8k-nvidia-preferred.txt
+Result: 29 screens, 17 PASS, 12 FAIL.

@@ -20,6 +20,7 @@ claims:
   used_in:
   - script
   - scene h00
+  - scene c3j
   value: 2000000
   unit: preferred shares
   as_of: '2026-03-31'
@@ -1939,6 +1940,7 @@ claims:
   - In December 2016, he says, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them
   used_in:
   - script
+  - scene c3a
   value: 4
   unit: companies
   as_of: '2026-02-20'
@@ -1958,6 +1960,7 @@ claims:
   used_in:
   - script
   - scene c2c
+  - scene c3i
   value: 2317674000
   unit: USD
   as_of: '2017-01-28'
@@ -1975,6 +1978,7 @@ claims:
   used_in:
   - script
   - scene h01
+  - scene c3i
   value: 8194600000
   unit: USD
   as_of: '2026-01-31'
@@ -1992,6 +1996,8 @@ claims:
   - yearly sales had grown to about three and a half times what they were in his first year
   used_in:
   - script
+  - scene c3i
+  - scene c3j
   value: 3.536
   unit: times
   as_of: '2026-01-31'
@@ -2036,6 +2042,7 @@ claims:
   - In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars
   used_in:
   - script
+  - scene c3b
   value: 6000000000
   unit: USD
   as_of: '2017-11-20'
@@ -2052,6 +2059,7 @@ claims:
   - Murphy puts that at 85 percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash
   used_in:
   - script
+  - scene c3c
   value: 85
   unit: percent
   as_of: '2026-02-20'
@@ -2070,6 +2078,7 @@ claims:
   - He's called it a huge risk, and says nobody spends that much of their company on one thing
   used_in:
   - script
+  - scene c3cb
   as_of: '2026-02-20'
   source: 'A Bit Personal with Jodi Shelton, "The Endurance Mindset: Matt Murphy on Leading Marvell and the AI Infrastructure Race", published 20 Feb 2026 (automatic captions)'
   url: https://www.youtube.com/watch?v=gYJIZdmLMUI
@@ -2099,6 +2108,7 @@ claims:
   - Once that deal had closed, in July 2018
   used_in:
   - script
+  - scene c3d
   as_of: '2018-07-06'
   source: Marvell Technology Group Ltd., Form 10-K for the year to 2 Feb 2019 (fiscal 2019), filed 28 Mar 2019, accession 0001058057-19-000010
   url: https://www.sec.gov/Archives/edgar/data/1058057/000105805719000010/mrvl-2022019x10k.htm
@@ -2114,6 +2124,8 @@ claims:
   - In October 2020 it agreed to buy Inphi
   used_in:
   - script
+  - scene c3db
+  - scene c3e
   as_of: '2020-10-29'
   source: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
@@ -2129,6 +2141,7 @@ claims:
   - Murphy puts the price at 10 billion dollars, paid partly in Marvell shares
   used_in:
   - script
+  - scene c3e
   value: 10000000000
   unit: USD
   as_of: '2026-06-02'
@@ -2147,6 +2160,7 @@ claims:
   - The next year Marvell sold its Wi-Fi business
   used_in:
   - script
+  - scene c3d
   as_of: '2026-06-02'
   source: Marvell Technology, "Marvell CEO Matt Murphy Keynote at COMPUTEX 2026", Taipei, 2 Jun 2026 (captions of Marvell's own video, uploaded 10 Jun 2026)
   url: https://www.youtube.com/watch?v=DSnugwGCBrQ
@@ -2163,6 +2177,7 @@ claims:
   - selling its business in chips for car networks
   used_in:
   - script
+  - scene c3ib
   value: 2500000000
   unit: USD
   as_of: '2025-08-14'
@@ -2253,7 +2268,8 @@ claims:
   fact: 'THE COST OF THE BET: losses. Year to 30 January 2021.'
   says: []
   used_in:
-  - outline
+  - scene c3g
+  - scene c3gb
   value: -277300000
   unit: USD
   as_of: '2021-01-30'
@@ -2266,7 +2282,8 @@ claims:
   fact: Year to 29 January 2022.
   says: []
   used_in:
-  - outline
+  - scene c3g
+  - scene c3gb
   value: -421000000
   unit: USD
   as_of: '2022-01-29'
@@ -2279,7 +2296,8 @@ claims:
   fact: Year to 28 January 2023.
   says: []
   used_in:
-  - outline
+  - scene c3g
+  - scene c3gb
   value: -163500000
   unit: USD
   as_of: '2023-01-28'
@@ -2292,7 +2310,9 @@ claims:
   fact: Year to 3 February 2024.
   says: []
   used_in:
-  - outline
+  - scene c3g
+  - scene c3gb
+  - scene c3h
   value: -933400000
   unit: USD
   as_of: '2024-02-03'
@@ -2305,7 +2325,9 @@ claims:
   fact: Year to 1 February 2025.
   says: []
   used_in:
-  - outline
+  - scene c3g
+  - scene c3gb
+  - scene c3h
   value: -885000000
   unit: USD
   as_of: '2025-02-01'
@@ -2320,6 +2342,9 @@ claims:
   - added them up
   used_in:
   - script
+  - scene c3g
+  - scene c3gb
+  - scene c3j
   value: -2680200000
   unit: USD
   as_of: '2025-02-01'
@@ -2333,6 +2358,8 @@ claims:
   - That same year Marvell made a net profit of about 2.67 billion dollars
   used_in:
   - script
+  - scene c3ib
+  - scene c3j
   value: 2670100000
   unit: USD
   as_of: '2026-01-31'
@@ -2350,6 +2377,8 @@ claims:
   - much of that came from selling its business in chips for car networks
   used_in:
   - script
+  - scene c3ib
+  - scene c3j
   value: 1800000000
   unit: USD
   as_of: '2026-01-31'
@@ -3531,6 +3560,7 @@ claims:
   - In each of the last two of those years, writing down the value of what it had bought cost more than the whole loss
   used_in:
   - script
+  - scene c3h
   value: 1052600000
   unit: USD
   as_of: '2025-02-01'
@@ -3691,6 +3721,7 @@ claims:
   - It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all
   used_in:
   - script
+  - scene c3gb
 - id: c257
   fact: OUR SUM. Nvidia paid 4 billion dollars in all for its two stakes, 2 billion to Lumentum on 2 March 2026 and 2 billion to Marvell on 31 March 2026.
   value: 4000000000
@@ -3758,6 +3789,7 @@ claims:
   - Cavium's and Inphi's owners were paid partly in its shares
   used_in:
   - script
+  - scene c3b
   value: 2.1757
   unit: Marvell shares per Cavium share, plus 40.00 USD in cash
   as_of: '2017-11-20'
@@ -4106,6 +4138,7 @@ claims:
   - whose parts help carry data as light between computers
   used_in:
   - script
+  - scene c3db
   as_of: '2020-10-29'
   source: Marvell Technology Group Ltd. and Inphi Corporation, joint release, 29 Oct 2020 (Form 8-K, accession 0001193125-20-280437, Exhibit 99.1)
   url: https://www.sec.gov/Archives/edgar/data/1058057/000119312520280437/0001193125-20-280437.txt
@@ -4172,6 +4205,7 @@ claims:
   - Murphy later said Cavium and Inphi "both worked out as homerun combinations for us"
   used_in:
   - script
+  - scene c3f
   as_of: '2026-12-02'
   source: Marvell Technology, Inc., transcript of the UBS Global Technology and AI Conference fireside chat of 2 Dec 2026, filed by Marvell under Rule 425 on 3 Dec 2026, accession 0001104659-26-133996
   url: https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996.txt
@@ -4220,6 +4254,7 @@ claims:
   - helped by companies he bought
   used_in:
   - script
+  - scene c3i
   value: 487100000
   unit: USD
   as_of: '2019-02-02'
