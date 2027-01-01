@@ -3,7 +3,7 @@ new_rows:
 - id: c351
   fact: 'Q3 2026: total operating expenses, the day-to-day cost of running the business, of 17.523 billion dollars.'
   says:
-  - running the business day to day cost about 17 and a half billion
+  - running the business day to day cost about 17.5 billion
   used_in:
   - script
   value: 17523000000

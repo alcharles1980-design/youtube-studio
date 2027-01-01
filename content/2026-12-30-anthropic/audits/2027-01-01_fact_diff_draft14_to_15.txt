@@ -10,13 +10,13 @@
 
 ## New (in the new version, not the old)
 - **number** `14 cents`: Selling took about 14 cents, and that includes fees to partners.
-- **number** `17`: But running the business day to day cost about 17 and a half billion, so it still made a loss.
+- **number** `17.5 billion`: But running the business day to day cost about 17.5 billion, so it still made a loss.
 - **number** `58 cents`: Computers took 58 cents of that, more than everything else put together.
 
 ## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
 - added:   - "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 No
 - removed:   - "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers." <- c81 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "are
-- added:   - "But running the business day to day cost about 17 and a half billion, so it still made a loss." <- c66 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces:
+- added:   - "But running the business day to day cost about 17.5 billion, so it still made a loss." <- c66 (Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026, filed 19 Nov 2026, acces: "Operati
 - added:   - "Computers took 58 cents of that, more than everything else put together." <- c168 (ours: c58 / c48 * 100, = 58.2)
 - removed:   - "Computers took 58 of them, more than everything else put together." <- c168 (ours: c58 / c48 * 100, = 58.2)
 - removed:   - "For every dollar Anthropic sold that quarter, by our sum, it had costs of about 103 cents." <- c172 (ours: (c58 + c59 + c60 + c61) / c48 * 100, = 103.3)
