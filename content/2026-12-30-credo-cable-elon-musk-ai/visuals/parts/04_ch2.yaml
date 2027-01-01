@@ -242,8 +242,8 @@ scenes:
     k: date
     at: BL
     sh: m i a p c
-    set: one older thick dull
-    s: one older thick dull purple cable with a metal connector lying in an open plain drawer among small tools, seen from above
+    set: a tiny green seedling
+    s: a tiny green seedling sprouting from dark soil beside a small metal plug, cool morning light
     rows:
     - c237
     - c220
@@ -308,8 +308,8 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: a modest small warehouse
-    s: a modest small warehouse with a few pallets of plain boxes, cool light
+    set: an old brass cash
+    s: an old brass cash register with its empty drawer open on a shop counter, wide view, cool light
     g:
       bars:
       - label: Year to April 2022

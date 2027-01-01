@@ -53,8 +53,8 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: one giant block of
-    s: one giant block of boxes taking most of a warehouse floor, a few small boxes beside it
+    set: one very tall glass
+    s: one very tall glass cylinder almost full of golden sand beside a few nearly empty small ones on a dark shelf, cool light
     g:
       bars:
       - label: xAI, we think
@@ -240,8 +240,8 @@ scenes:
     k: figure
     at: LB
     sh: w i g p w
-    set: a warehouse where nearly
-    s: a warehouse where nearly two thirds of the floor is covered by one block of boxes
+    set: one large orange beach
+    s: one large orange beach ball beside a few tiny marbles on a blue painted floor, wide view, warm light
     g:
       rings:
       - share: 0.63

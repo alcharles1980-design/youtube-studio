@@ -149,7 +149,7 @@ scenes:
     k: figure
     at: LB
     sh: w i g p w
-    set: two stacks of plain 2
+    set: two stacks of plain
     s: two stacks of plain boxes in a warehouse, the right one twice as tall as the left
     g:
       bars:

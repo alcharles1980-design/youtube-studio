@@ -39,8 +39,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p w
-    set: a neat display of
-    s: a neat display of coiled thin flexible purple cable about as thick as a fingers on a plain wooden sales table under a warm spotlight, nobody there
+    set: a brass balance scale
+    s: a brass balance scale holding a small coil of thin purple cable in one pan, on a dark wooden desk, warm light
     small: weigh it that way
     rows:
     - c12
@@ -92,8 +92,8 @@ scenes:
     k: label
     at: BL
     sh: m i g p c
-    set: the top of a
-    s: the top of a row of server racks with many thin yellow and blue glowing fibre cables running along a metal tray, close perspective
+    set: thin glass fibres fanned
+    s: thin glass fibres fanned out in a dark room with bright points of blue light at their tips, medium view
     rows:
     - c12
   - f: '"They were using'
@@ -258,8 +258,8 @@ scenes:
     k: quote
     at: R
     sh: w i g p c
-    set: an idle dim server
-    s: an idle dim server hall with racks on the left, a single empty chair in the aisle, cool light, the right half dark
+    set: a row of domino
+    s: a row of domino tiles toppling one after another across a dark table, wide view, cool light
     q:
       who: Bill Brennan
       when: page dated 10 December 2025

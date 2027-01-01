@@ -54,8 +54,8 @@ scenes:
     k: label
     at: BL
     sh: c i a p c
-    set: a shiny silicon wafer
-    s: a shiny silicon wafer with a grid of tiny chips reflecting blue and violet light, seen from above
+    set: a scientist bench with
+    s: a scientist bench with a round silicon wafer shining with rainbow colours held in black tweezers, close view, cool light
     rows:
     - c142
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo release, 13 Apr 2026.'
@@ -357,8 +357,8 @@ scenes:
     k: figure
     at: BL
     sh: w i g p c
-    set: a bright storeroom with
-    s: a bright storeroom with shelves only half filled with plain boxes
+    set: a wide open loading
+    s: a wide open loading bay with a single small forklift and one pallet in a large empty warehouse, cool light
     rows:
     - c214
   - f: He expects his

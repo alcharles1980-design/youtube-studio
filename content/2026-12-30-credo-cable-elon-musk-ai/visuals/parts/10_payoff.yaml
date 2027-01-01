@@ -320,8 +320,8 @@ scenes:
     k: key phrase
     at: LB
     sh: w i g p c
-    set: a warehouse floor split
-    s: a warehouse floor split in the middle, one half full of one block of boxes, the other half mixed small stacks
+    set: an old balance beam
+    s: an old balance beam seesaw in an empty playground under a grey blue sky, wide view
     rows:
     - c26
     - c136
