@@ -1,0 +1,28 @@
+(compared with the script as the previous review (content/2026-12-30-nvidia-invested-billion-marvell/audits/2027-01-01_fact_review_draft9_r5.md) saw it)
+# Fact diff: /home/claude/wt/marvell/content/2026-12-30-nvidia-invested-billion-marvell/audits/_launch/old_script_d9348b003a.md -> /home/claude/wt/marvell/content/2026-12-30-nvidia-invested-billion-marvell/script.md
+
+0 fact mentions gone, 6 new. Each must be an intended change; numbers, dates, names and quotes may only change if the source says so.
+
+## Gone (in the old version, not the new)
+
+## New (in the new version, not the old)
+- **number** `2026`: Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 March 2026.
+- **number** `22`: When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated.
+- **date** `November 2026`: But from 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent.
+- **name** `November`: In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six.
+- **name** `Nvidia` x2: About five weeks before that deal, Nvidia's own annual report had put Marvell on its list of competitors in networking, the gear that links computers together.
+
+## Sources lines changed (a Sources note edited to match a rewrite is a warning sign: re-read the source, N12)
+- added:   - By the end, you'll know what Nvidia got for its money, why we think it paid, and what Marvell's boss gives up in deals like this. <- ours or narration
+- added:   - In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026. <- c319 (NVIDIA Corporation (CIK 0001045810), Form 8-K, date of report 11 Nov 2026, filed 12 
+- removed:   - We'll set his answer against the filings, and the story of the man who runs Marvell. <- ours or narration
+
+## SOURCES QUOTES NOT IN THE SCRIPT (WARN: a Sources note introduced as spoken ("said as", "now", "spoken") whose quoted words the narration does not say)
+- none
+
+## ON-SCREEN TEXT HOLDING WORDS THE SCRIPT NO LONGER SAYS (spec.py / hook_page.py; a card left behind after a rewrite, i006: read each, fix or answer)
+- SCENES.yaml:h04b.0 "His answer, set against the filings": holds the deleted words "against the filings"
+- SCENES.yaml:h04b.1 "The man who runs Marvell": holds the deleted words "man who runs"
+
+Note: a number can keep its value but change what it refers to ("$10,000 of savings" vs "$10,000 invested");
+this tool cannot see that. The reviewer reads every changed sentence that holds a number against Sources.
