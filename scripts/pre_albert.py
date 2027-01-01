@@ -207,6 +207,8 @@ def main():
         elif rec.get('mode') != ('opening' if opening else 'render'): bad.append(f"MADE-FROM: {recf.name} is a record of a {rec.get('mode')} film, not of this {'opening' if opening else 'render'}")
         elif rec.get('film') != video.name or rec.get('film_sha256') != voice_check.sha256(video): bad.append(f"MADE-FROM: {recf.name} describes another film ({rec.get('film')}, sha256 {str(rec.get('film_sha256'))[:12]}), not these bytes ({voice_check.sha256(video)[:12]}): film again")
         else:
+            sys.path.insert(0, str(ROOT / 'pipeline/render/engine')); import voice_sound
+            if rec.get('voice_sound', 'raw') != voice_sound.setting(folder): bad.append('MADE-FROM: the voice in this film does not have the sound in force (pipeline/render/engine/voice_sound.py): film it again')
             was = rec['inputs']; now = voice_check.input_record(folder, 'opening' if opening else 'render')
             for n in sorted(set(was) | set(now)):
                 if n not in was: bad.append(f'MADE-FROM: {n} exists now but the video was made without it: film again')
