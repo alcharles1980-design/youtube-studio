@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i858 NEW -> have ai_tells.py count caveat phrases and "conference" set-ups per 1,000 words, and warn above... -> no check yet
 - i859 NEW -> have a check compare the outline's "left out, and why" rows with the script's... -> no check yet
 - i860 NEW -> have fact_diff.py or contract_check.py print the rest of the source sentence whenever a ledger... -> no check yet
-- ... and 20 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 21 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
