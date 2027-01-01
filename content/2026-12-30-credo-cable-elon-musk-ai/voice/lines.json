@@ -43,9 +43,17 @@
 "p": 3,
 "s": 0,
 "sec": "Hook",
-"vis": "The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?",
+"vis": "The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?; then, with the new last sentence, a third line joins them, WHAT COULD BRING LIGHT BACK?, and the glowing cable brightens.",
 "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
 "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+},
+{
+"p": 3,
+"s": 1,
+"sec": "Hook",
+"vis": "The question card over two cables on a dark floor, one glowing with light, one plain: WHY COPPER? then HOW SAFE IS THE SELLER?; then, with the new last sentence, a third line joins them, WHAT COULD BRING LIGHT BACK?, and the glowing cable brightens.",
+"text": "By the end, you'll know both, and what could send AI builders back to light.",
+"say": "By the end, you'll know both, and what could send AI builders back to light."
 },
 {
 "p": 4,

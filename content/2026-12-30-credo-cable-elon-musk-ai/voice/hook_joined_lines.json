@@ -120,11 +120,12 @@
  },
  {
   "p": 3,
-  "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
+  "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.",
   "idx": [
-   5
+   5,
+   6
   ],
-  "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?",
+  "text": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light.",
   "sec": "Hook",
   "para": 3,
   "full_row": 3,
@@ -135,25 +136,25 @@
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light."
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light."
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light."
    },
    {
     "ver": "A",
     "exag": 0.7,
     "cfg": 0.38,
-    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo?"
+    "say": "So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? By the end, you'll know both, and what could send AI builders back to light."
    }
   ]
  },
@@ -161,9 +162,9 @@
   "p": 4,
   "say": "The story starts in the spring of twenty twenty-four, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about twenty-three feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
   "idx": [
-   6,
    7,
-   8
+   8,
+   9
   ],
   "text": "The story starts in the spring of 2024, when xAI came to Credo very frustrated. What it wanted, Brennan says, was a copper cable seven metres long, about 23 feet. That sounds like a step backwards, because you may have heard that light has already beaten copper in AI.",
   "sec": "Promise",

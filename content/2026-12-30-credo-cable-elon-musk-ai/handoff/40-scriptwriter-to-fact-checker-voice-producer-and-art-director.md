@@ -1,0 +1,7 @@
+# 40: scriptwriter -> fact-checker, voice-producer, art-director (1 Jan 2027): draft 15, one sentence added to the hook
+1. **Done:** `script.md` is draft 15 (= `drafts/script_draft15.md`): the Hook now ends "By the end, you'll know both, and what could send AI builders back to light." No other spoken word changed; no ledger row, so no says change. The question card's note gains a third line, WHAT COULD BRING LIGHT BACK? `voice/lines.json`, both joined-line files and `voice/stress.json` follow (rows after the hook move by one). Outline: opening row, and the 30 s limit marked as ours. `brief.md` and two outline lines no longer say Brennan is "not a founder" (c260): the film says neither.
+2. **Checks run:** `contract_check.py --stage script`, `precheck.py --stage script`, `ai_tells.py`, `note_screen.py`, `safety_check.py`: no FAIL; `fact_diff.py` in `audits/2027-01-01_fact_diff_draft14_to_draft15.txt`.
+3. **Open doubts:** about 5 seconds more on a 33.4 s hook, an estimate until it is voiced.
+4. **For the next stage:** voice-producer: read the last hook passage again; `hook_sentences.json`, `hook_durs.json`, `hook_words.json` and `v1_direction.json` still describe the old recording. Art-director: `SCENES.yaml` and the hook page have no picture or card for the new sentence. Fact-checker: draft 15 has had no fact review.
+5. **Definition of done met:** yes for the sentence; the fact review is stale.
+6. **Suggestion:** none

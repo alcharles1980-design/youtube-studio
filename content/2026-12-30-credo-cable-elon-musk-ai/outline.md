@@ -2,6 +2,8 @@
 
 Built only from `claims.yaml` (c01-c257); a row id stands beside every number. Four row requests are open (9 to 12, below) and each beat that needs one says so. Angle 1 and title A chosen by Albert, 30 Dec 2026, 22:47 ET; title B approved by him, 23:30 ET (`memory/DECISIONS.md`).
 
+**Changed 1 Jan 2027 (script draft 15):** the hook ends on one sentence saying what the viewer will know by the end. The limit of 30 seconds and 80 words for the hook was our own; Albert's note on the Anthropic opening, that an opening must tell the viewer what they will gain (given to us on 1 Jan 2027; filed as 31 Dec 2026, 22:04 ET, in `memory/CORRECTIONS.md` on branch video/anthropic-pics), outranks it. Later start times move by about 5 seconds.
+
 ## What changed in revision 5 (31 Dec 2026, answering `audits/2026-12-31_scorecard_draft6.md` and `audits/2026-12-31_fact_review_draft6.md`)
 The question, the three promises, the six chapters and their order are unchanged. The order of beats inside them changed. The full plan, line by line: `handoff/15-story-editor-to-scriptwriter.md`.
 | Problem in draft 6 | Change |
@@ -58,13 +60,14 @@ Not a change: the "history parallel" beat uses Credo's own past (one customer at
 2. ...say how one customer became half of Credo's sales in a quarter, and what happened in 2023 when the biggest customer cut back. -> chapters 3 and 4
 3. ...say what could send AI builders back from copper to light. -> chapters 5 and 6
 
-## Opening: the hook (0:00-0:30, at most 80 words)
+## Opening: the hook (planned 0:00-0:30, at most 80 words; about 95 words and 38 s since draft 15, see the note of 1 Jan 2027 at the top)
 | Time | Beat | What the viewer learns | Question opened |
 |---|---|---|---|
 | 0-9 s | One customer bought about **275 million dollars** of gear from Credo in the three months to October 2026 (c45, OURS), **half** of everything it sold (c26). Card: more than all of Credo sold in the same months of 2025 (c46). Small card: all its purchases, not only cables | One buyer, huge | Who? |
 | 9-14 s | The filing gives no name. We think it's xAI, Elon Musk's AI company (c26, c28; OURS, short marker) | The title is paid, with its limit | Are they right? |
 | 14-24 s | **The person and the danger.** Bill Brennan, Credo's chief, has leaned on one buyer before. In 2023 that buyer cut its forecast, and sales fell by about **two fifths** in a quarter (c104, c101, c107) | It has gone wrong once | Will it again? |
 | 24-30 s | **The question, out loud** (the switch: c06) | What the film answers | Why copper? How safe? |
+| last 5 s | **What the viewer will know by the end:** both answers, and what could send AI builders back to light (chapters 5 and 6) | What the film gives them | What could bring light back? |
 
 ## Promise (0:30-1:10, about 105 words): the story starts here
 1. **Scene and PLANT.** Spring 2024: xAI came to Brennan very frustrated, with a request for a copper cable **7 metres** long, about 23 feet (c12, c246, c18, c77). The cause of the frustration is held for chapter 1. Picture: the purple cable along a floor, its end in view.
@@ -111,7 +114,7 @@ Bridge out: we are already in spring 2024; chapter 1 steps inside the row.
 
 ### Chapter 2. Laughed at
 1. **The failure first (M20).** The first approach did not work, he says: they were not thinking of owning the complete product (c90, REPORTED). The record gives no date and no cost.
-2. **Who they were.** Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008 and both helped found Credo that year (c79, c80, c81). **No count of founders and no "both founders": no row gives one.** Brennan is not a founder; he had spent 11 years at Marvell too (c84) and took over in December 2013 (c83). Cards: first product contract and first licence, 2014 (c218); designs still 17 percent of sales in the year to April 2023 (c219).
+2. **Who they were.** Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008 and both helped found Credo that year (c79, c80, c81). **No count of founders and no "both founders": no row gives one.** Say neither that Brennan is a founder nor that he is not (c260: the IPO prospectus calls him one); he had spent 11 years at Marvell too (c84) and took over in December 2013 (c83). Cards: first product contract and first licence, 2014 (c218); designs still 17 percent of sales in the year to April 2023 (c219).
 3. **Decision.** Answer for the whole cable, not only the chip; otherwise, he says, the product might never have existed (c91, c217, REPORTED). Stop there: what that would have meant for xAI is our inference.
 4. **What it felt like.** They were laughed at, he said in December 2026 (c92, c234, c93, REPORTED, a look back).
 5. **Outcome.** First cables in 2018 (c220, c237): the only place the voice gives that year. About six years of work by the time xAI asked (c222). The stock market, 27 January 2022 (c96; card: 10 dollars a share, c97). Sales that year: **106 million dollars**, about a fifth of three months now (c98, c223). Last line c99.
@@ -151,7 +154,7 @@ In date order after one marked step back: April, May, July, September, December 
 
 ## The person the story is told through (RULES R27; channel/STORY_STANDARD.md)
 - Lead person (in `metadata.json` "lead"): Bill Brennan
-- Why him: chief executive since December 2013 (c83), present in every chapter, and the ledger holds more than 50 dated quotes of his, eleven of them in writing. The founders left no usable words in the ledger; Musk has none about Credo or its cables. He is not a founder, and he is paid on the outcome (c156): the film says both.
+- Why him: chief executive since December 2013 (c83), present in every chapter, and the ledger holds more than 50 dated quotes of his, eleven of them in writing. The founders left no usable words in the ledger; Musk has none about Credo or its cables. He is paid on the outcome (c156), and the film says so. The IPO prospectus calls him a founder (c260); the film says neither that he is nor that he is not.
 
 | Turning point (chapter) | At stake | What went wrong | What was decided | What came of it | Their quote (claims row) and its date and setting |
 |---|---|---|---|---|---|

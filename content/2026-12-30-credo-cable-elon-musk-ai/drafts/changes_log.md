@@ -1,5 +1,8 @@
 # Changes log for script.md (PILOT_LESSONS 100)
 
+Draft 15 (1 Jan 2027): draft 14 with one sentence added at the end of the Hook, after Albert's note of 1 Jan 2027 on openings, and its line in the question card's note. Nothing else changed:
+- By the end, you'll know both, and what could send AI builders back to light. <- (ours or narration; it promises what c121 backs in chapter 6) c121 (research/sources/credo-2026-12-01-call-transcripts-excerpt.txt): "I will say that architectures can change, and connections can become longer"
+
 Draft 14 (31 Dec 2026): draft 13 with line 21 corrected to handoff 29's wording. 2 spoken sentences reworded, nothing else:
 - Brennan says some of his customers were moving away from rows with links longer than seven metres, and we take xAI to be one of them. <- c259 (research/sources/credo-2026-06-04-bofa-transcript-excerpt.txt): "we had customers that were converting their rack architecture or a row architecture from connections that were longer than 7 m"; that xAI is one of them is our reading
 - His copper couldn't reach that far. <- c74 (research/sources/credo-2025-09-10-goldman-transcript-excerpt.txt): "I think 7 m is going to be the max."
