@@ -9,19 +9,19 @@
  },
  "mv_p00_02": {
   "framing": "wide",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "glass chip company headquarters at dawn"
+  "setting": "chip assembly line with robot arm"
  },
  "mv_p00_04": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "close",
+  "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "spring blossom walk"
+  "setting": "pen and agreement beside processors"
  },
  "mv_p00_03": {
   "framing": "wide",
@@ -37,7 +37,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "thick blank report on a desk"
+  "setting": "closed report beside a graphics card"
  },
  "mv_p02_02": {
   "framing": "close",
@@ -69,7 +69,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two racing sailboats"
+  "setting": "two rival network switches face to face"
  },
  "mv_p02_09": {
   "framing": "medium",
@@ -109,7 +109,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "stack of filing folders"
+  "setting": "magnifying glass over a chip on files"
  },
  "mv_p02_13": {
   "framing": "close",
@@ -117,7 +117,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "key pushed across a table"
+  "setting": "processor handed across a table"
  },
  "mv_p03_05": {
   "framing": "close",
@@ -157,7 +157,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "brass balance scale level"
+  "setting": "chips on a balance scale"
  },
  "mv_p03_07": {
   "framing": "close",
@@ -165,7 +165,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "one green block in a block tower"
+  "setting": "one green chip set into a blue board"
  },
  "mv_p04_01": {
   "framing": "medium",

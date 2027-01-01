@@ -8,8 +8,8 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - {f: Nvidia paid, id: mv_p00_01, 'on': paid 2, t: Paid in cash, k: key phrase, at: BL, sh: m i g p w, set: cash bundles edge on, s: 'a high wall of tightly banded cash bundles seen edge on from the side so only the cut paper edges show, pale green paper edges with blank white paper bands, filling the whole frame, warm side light, close', rows: [c02]}
-  - {f: for a stake, id: mv_p00_02, 'on': a stake, t: A stake in another chip company, k: key phrase, at: BL, sh: w o g p c, set: glass chip company headquarters at dawn, s: 'a striking modern glass headquarters of a silicon valley technology company at dawn, reflecting pool and lawn in front, glowing lobby, plain walls', rows: [c01]}
-  - {f: on 31, id: mv_p00_04, 'on': March, t: 31 March 2026, k: date, at: BL, sh: w o g p w, set: spring blossom walk, s: 'a walkway lined with cherry trees in full pink blossom beside a modern glass office building, bright early morning spring sun, petals drifting in the air, no people', rows: [c01]}
+  - {f: for a stake, id: mv_p00_02, 'on': a stake, t: A stake in another chip company, k: key phrase, at: BL, sh: w i g p c, set: chip assembly line with robot arm, s: 'a bright chip factory assembly line seen along its length, a white robotic arm lowering a large shining computer processor onto a long row of green circuit boards, vivid light, sharp, no signs, no writing, no people', rows: [c01]}
+  - {f: on 31, id: mv_p00_04, 'on': March, t: 31 March 2026, k: date, at: BL, sh: c i g p w, set: pen and agreement beside processors, s: 'close view of a black and gold fountain pen signing one simple curved ink flourish at the bottom of a completely blank cream sheet of paper, three shining square computer processors lined up beside the sheet on a dark wooden desk, warm bright light, absolutely no printed text and no letters anywhere', rows: [c01]}
 - p: 0
   id: h01
   headline: About a quarter of Marvell's yearly sales
@@ -34,7 +34,7 @@ scenes:
   headline: On Nvidia's own competitor list
   src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; NIST glossary.'
   pics:
-  - {f: About five, id: mv_p01_01, 'on': five weeks, t: About five weeks before the deal, k: label, at: BL, sh: c i g d c, set: thick blank report on a desk, s: 'a thick bound report with a completely plain dark green leather cover lying closed on a dark desk beside folded reading glasses, cool window light', rows: [c23]}
+  - {f: About five, id: mv_p01_01, 'on': five weeks, t: About five weeks before the deal, k: label, at: BL, sh: c i g d c, set: closed report beside a graphics card, s: 'a thick closed bound report with a completely plain dark blue cover lying on a white desk next to a large modern graphics processor card with two black cooling fans and glowing green edge light, bright daylight, no writing, no letters, no people', rows: [c23]}
   - f: Nvidia's own
     id: mv_p02_02
     'on': annual report
@@ -59,7 +59,7 @@ scenes:
   src: 'Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - {f: So why, id: mv_p02_08, 'on': would Nvidia, t: '$2 billion, to a competitor', k: figure, at: BL, sh: m i g p w, set: forklift with a pallet of cash bundles, s: 'a forklift carrying a wooden pallet piled high with tightly banded bundles of pale green banknotes with plain white paper bands, warm light, the notes softly out of focus, no people', rows: [c02, c23]}
-  - {f: into a company, id: mv_p02_01, 'on': company its, t: A company its own report calls a competitor, k: key phrase, at: BL, sh: w o g p c, set: two racing sailboats, s: 'two sleek racing sailboats leaning hard side by side on a bright blue sea, one with a plain solid green sail and one with a plain solid red sail, white spray, low sun, completely plain unmarked sails and hulls, no numbers', rows: [c23]}
+  - {f: into a company, id: mv_p02_01, 'on': company its, t: A company its own report calls a competitor, k: key phrase, at: BL, sh: w o g p c, set: two rival network switches face to face, s: 'two sleek black network switch boxes standing face to face on a dark laboratory bench like opponents, one lit with vivid green indicator lights and the other with vivid red lights, short plain cables, dramatic side light, completely unmarked cases, no writing, no logos', rows: [c23]}
   - {f: The announcement, id: mv_p02_09, 'on': The announcement, t: 'The announcement: no reason for the cash', k: label, at: BL, sh: m i g p c, set: cluster of press microphones, s: 'a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close', rows: [c11]}
 - p: 2
   id: h04
@@ -74,8 +74,8 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - {f: By the end, id: mv_p02_12, 'on': what Nvidia, t: What Nvidia got for its money, k: key phrase, at: BL, sh: m i g p c, set: certificate beside a processor, s: 'one single large plain blank cream share certificate with a dark green ornamental border and a red wax seal, lying on a dark walnut table next to one unmarked square computer processor, bright warm side light, close, absolutely no writing anywhere, no people', rows: [c01]}
-  - {f: why we think, id: mv_p02_06, 'on': why we, t: Why we think it paid, k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
-  - {f: and what Marvell's, id: mv_p02_13, 'on': boss gives, t: What Marvell's boss gives up in deals like this, k: key phrase, at: BL, sh: c i g p w, set: key pushed across a table, s: 'one hand in a dark suit sleeve sliding a single plain old brass key across a polished dark wooden table toward the far side, the key in sharp focus, warm low light, no face, no lettering', people: true, rows: [c01]}
+  - {f: why we think, id: mv_p02_06, 'on': why we, t: Why we think it paid, k: key phrase, at: BL, sh: m i g p w, set: magnifying glass over a chip on files, s: 'a large brass magnifying glass standing over one square computer processor that lies on a pile of plain blank cream paper files, warm desk lamp, deep shadow, close, no writing, no people'}
+  - {f: and what Marvell's, id: mv_p02_13, 'on': boss gives, t: What Marvell's boss gives up in deals like this, k: key phrase, at: BL, sh: c i g p w, set: processor handed across a table, s: 'one hand in a dark suit sleeve sliding one large shining square computer processor across a polished dark wooden table toward a second open hand at the far side, warm low light, close, no faces, no writing', people: true, rows: [c01]}
 - p: 3
   id: h05
   headline: His name is Matt Murphy
@@ -95,5 +95,5 @@ scenes:
   headline: The question for Marvell
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
-  - {f: But how neutral, id: mv_p03_04, 'on': neutral, t: 'How neutral can Marvell be now?', k: key phrase, at: BL, sh: c o g p c, set: brass balance scale level, s: 'a brass balance scale perfectly level on a stone sill against a deep blue evening sky, close'}
-  - {f: once a competitor, id: mv_p03_07, 'on': holds, t: A competitor holds a piece of it, k: key phrase, at: BL, sh: c i g p w, set: one green block in a block tower, s: 'a tall tower of pale wooden building blocks on a dark table with one single block painted bright green pushed into the middle of the tower, warm side light, close, no hands', rows: [c01]}
+  - {f: But how neutral, id: mv_p03_04, 'on': neutral, t: 'How neutral can Marvell be now?', k: key phrase, at: BL, sh: c o g p c, set: chips on a balance scale, s: 'a brass balance scale perfectly level with one large square computer processor lying in each of its two pans, deep blue background, warm rim light, close, no writing'}
+  - {f: once a competitor, id: mv_p03_07, 'on': holds, t: A competitor holds a piece of it, k: key phrase, at: BL, sh: c i g p w, set: one green chip set into a blue board, s: 'close view of fine steel tweezers placing one bright glowing green square chip into the middle of a large dark blue circuit board full of blue lit components, macro, vivid, no writing, no logos', rows: [c01]}

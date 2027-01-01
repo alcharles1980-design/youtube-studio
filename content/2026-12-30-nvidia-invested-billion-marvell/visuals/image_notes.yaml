@@ -9,16 +9,18 @@ images:
     setting: cash bundles edge on
   mv_p00_02:
     p: 0
-    note: a striking modern glass headquarters of a silicon valley technology company at dawn, reflecting pool and lawn in front, glowing lobby, plain walls.
+    note: a bright chip factory assembly line seen along its length, a white robotic arm lowering a large shining computer processor onto a long row of green circuit boards, vivid light, sharp, no signs,
+      no writing, no people.
     w: 1920
     h: 1088
-    setting: glass chip company headquarters at dawn
+    setting: chip assembly line with robot arm
   mv_p00_04:
     p: 0
-    note: a walkway lined with cherry trees in full pink blossom beside a modern glass office building, bright early morning spring sun, petals drifting in the air, no people.
+    note: close view of a black and gold fountain pen signing one simple curved ink flourish at the bottom of a completely blank cream sheet of paper, three shining square computer processors lined up beside
+      the sheet on a dark wooden desk, warm bright light, absolutely no printed text and no letters anywhere.
     w: 1920
     h: 1088
-    setting: spring blossom walk
+    setting: pen and agreement beside processors
   mv_p00_03:
     p: 0
     note: long rows of black trays filled with identical square silver computer processors, electronic microchips with gold pins, on warehouse racking, warm light, wide view.
@@ -27,10 +29,11 @@ images:
     setting: trays of processors in a warehouse
   mv_p01_01:
     p: 1
-    note: a thick bound report with a completely plain dark green leather cover lying closed on a dark desk beside folded reading glasses, cool window light.
+    note: a thick closed bound report with a completely plain dark blue cover lying on a white desk next to a large modern graphics processor card with two black cooling fans and glowing green edge light,
+      bright daylight, no writing, no letters, no people.
     w: 1920
     h: 1088
-    setting: thick blank report on a desk
+    setting: closed report beside a graphics card
   mv_p02_02:
     p: 1
     note: close side view of a hand drawing a yellow highlighter stroke across a sheet of blank ruled paper, one glowing yellow stripe, every line empty, lamp light.
@@ -52,11 +55,11 @@ images:
     setting: forklift with a pallet of cash bundles
   mv_p02_01:
     p: 2
-    note: two sleek racing sailboats leaning hard side by side on a bright blue sea, one with a plain solid green sail and one with a plain solid red sail, white spray, low sun, completely plain unmarked
-      sails and hulls, no numbers.
+    note: two sleek black network switch boxes standing face to face on a dark laboratory bench like opponents, one lit with vivid green indicator lights and the other with vivid red lights, short plain
+      cables, dramatic side light, completely unmarked cases, no writing, no logos.
     w: 1920
     h: 1088
-    setting: two racing sailboats
+    setting: two rival network switches face to face
   mv_p02_09:
     p: 2
     note: a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close.
@@ -85,16 +88,17 @@ images:
     setting: certificate beside a processor
   mv_p02_06:
     p: 2
-    note: a tall stack of plain card filing folders and binders on a long library table, warm lamp.
+    note: a large brass magnifying glass standing over one square computer processor that lies on a pile of plain blank cream paper files, warm desk lamp, deep shadow, close, no writing, no people.
     w: 1920
     h: 1088
-    setting: stack of filing folders
+    setting: magnifying glass over a chip on files
   mv_p02_13:
     p: 2
-    note: one hand in a dark suit sleeve sliding a single plain old brass key across a polished dark wooden table toward the far side, the key in sharp focus, warm low light, no face, no lettering.
+    note: one hand in a dark suit sleeve sliding one large shining square computer processor across a polished dark wooden table toward a second open hand at the far side, warm low light, close, no faces,
+      no writing.
     w: 1920
     h: 1088
-    setting: key pushed across a table
+    setting: processor handed across a table
     people: true
   mv_p03_05:
     p: 3
@@ -124,16 +128,16 @@ images:
     setting: Alpine valley at morning
   mv_p03_04:
     p: 3
-    note: a brass balance scale perfectly level on a stone sill against a deep blue evening sky, close.
+    note: a brass balance scale perfectly level with one large square computer processor lying in each of its two pans, deep blue background, warm rim light, close, no writing.
     w: 1920
     h: 1088
-    setting: brass balance scale level
+    setting: chips on a balance scale
   mv_p03_07:
     p: 3
-    note: a tall tower of pale wooden building blocks on a dark table with one single block painted bright green pushed into the middle of the tower, warm side light, close, no hands.
+    note: close view of fine steel tweezers placing one bright glowing green square chip into the middle of a large dark blue circuit board full of blue lit components, macro, vivid, no writing, no logos.
     w: 1920
     h: 1088
-    setting: one green block in a block tower
+    setting: one green chip set into a blue board
   mv_p04_01:
     p: 4
     note: an engineer seen from behind at a desk studying a huge monitor filled with a dense colourful microchip layout of tiny blocks and lines, dark room, blue and orange glow.

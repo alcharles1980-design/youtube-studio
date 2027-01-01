@@ -4,4 +4,5 @@
 3. **Open doubts:** nobody has heard it; 0.31 s tail after the last word; the chart screen reads fast (22 words in 5.2 s).
 4. **For the next stage:** the fact round on the screens if due, then `python3 scripts/review.py launch opening content/2026-12-30-nvidia-invested-billion-marvell --cut WORK/mv/opening-test.mp4`.
 5. **Definition of done met:** film and its checks yes; the opening review and the listen are still to run.
+Later the same day, v2: eight opening pictures replaced for relevance (audit, section v2); listed as `previews/opening-v2-*.mp4`.
 6. **Suggestion:** NEW: `render_video.py --opening` needs a cloud path (copy, cloud run and join are done by hand on two videos now).

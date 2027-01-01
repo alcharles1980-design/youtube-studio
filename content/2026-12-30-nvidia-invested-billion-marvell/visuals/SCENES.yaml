@@ -46,7 +46,7 @@ scenes:
     credit: ILLUSTRATION
     shot:
       framing: wide
-      place: outside
+      place: inside
       angle: ground
       kind: photo
       tone: cool
@@ -66,8 +66,8 @@ scenes:
     - c01
     credit: ILLUSTRATION
     shot:
-      framing: wide
-      place: outside
+      framing: close
+      place: inside
       angle: ground
       kind: photo
       tone: warm
