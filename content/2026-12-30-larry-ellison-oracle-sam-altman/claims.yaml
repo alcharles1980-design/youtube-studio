@@ -1896,7 +1896,7 @@ claims:
 - id: c121
   fact: '23 September 2025: OpenAI states the size of its partnership with Oracle, more than 300 billion dollars over five years.'
   says:
-  - In September 2025, OpenAI, the company behind ChatGPT, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years
+  - 'In September 2025, ChatGPT''s maker, OpenAI, said its partnership with Larry Ellison''s Oracle was worth more than 300 billion dollars over five years'
   - made the agreement behind the 300 billion
   - OpenAI made public its own number for July's agreement, more than 300 billion dollars
   - the size of a partnership between the two companies
@@ -1938,7 +1938,7 @@ claims:
 - id: c123
   fact: Oracle itself does name OpenAI as a customer, in a release of 1 February 2026.
   says:
-  - This time, OpenAI is the customer
+  - 'Now OpenAI is the customer'
   - OpenAI, which Sam Altman runs, is the customer that pays to use them
   - The terms aren't public, so we can't say who pays how much, or when
   used_in:
@@ -2050,7 +2050,7 @@ claims:
 - id: c130
   fact: 'Oracle''s whole sales in the year to 31 May 2026: 67.4 billion dollars.'
   says:
-  - everything Oracle sold
+  - 'Oracle''s last full year of sales'
   used_in:
   - script
   value: 67357000000
@@ -2066,7 +2066,7 @@ claims:
 - id: c131
   fact: OUR SUM. OpenAI's stated partnership, spread evenly over five years, is about 89 cents a year for every dollar Oracle sold in all of last year.
   says:
-  - that's nearly as much in a year
+  - 'an average year of it nearly matches Oracle''s last full year of sales'
   used_in:
   - script
   value: 0.891
@@ -2074,7 +2074,7 @@ claims:
   as_of: '2026-05-31'
   kind: own
   calc: (c121 / 5) / c130
-  note: 'An announcement set against audited sales: say both labels.'
+  note: 'An announcement set against audited sales: say both labels. Draft 13 hook: "an average year of it" is our division (c129 = c121 / 5), set against c130: 60 / 67.4 = 0.89. Always "by our sum"; it is not a schedule of OpenAI''s or Oracle''s, and the card says so.'
 - id: c132
   fact: OUR SUM. Spread evenly, the stated partnership is about three times a year what OpenAI itself was selling, by its own pace at the end of 2025.
   says:
@@ -3881,7 +3881,7 @@ claims:
 - id: c253
   fact: 'Ellison took the blame: he drove the company into a brick wall.'
   says:
-  - In 2007, reporters heard him tell a conference that he "drove the company into a brick wall at 150 miles per hour"
+  - 'Ellison told a 2007 conference how he''d nearly lost Oracle, when he "drove the company into a brick wall at 150 miles per hour"'
   - He took the blame, too, as the man who had driven it into that wall
   used_in:
   - script
@@ -3903,7 +3903,7 @@ claims:
   says:
   - That's how one reporter heard him tell it, at that 2007 conference
   - Ellison's own finance chief told him the company was teetering on bankruptcy
-  - By his own account, Ellison had already come close to losing that company once
+  - 'how he''d nearly lost Oracle'
   used_in:
   - script
   as_of: '2007-11-11'
@@ -3913,7 +3913,7 @@ claims:
   quote: Ellison was told by his CFO that company teetered on bankruptcy.
   retrieved: '2026-12-31'
   saved: research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt
-  note: 'CARRIES "NEAR BANKRUPTCY" IN THE LEAD TITLE. The reporter''s words for what Ellison said on stage, not a quotation. The CFO is not named. The report says 1991. Searched in full, 31 Dec 2026: 0 hits for "bankrupt" or "insolven" in Oracle''s 1994 10-K (accession 0000891618-94-000150). The 10-K of 2026 has the word twice, not about 1991: say "about 1991" beside "no filing we have seen uses that word".'
+  note: 'CARRIES "NEAR BANKRUPTCY" IN THE LEAD TITLE. The reporter''s words for what Ellison said on stage, not a quotation. The CFO is not named. The report says 1991. Searched in full, 31 Dec 2026: 0 hits for "bankrupt" or "insolven" in Oracle''s 1994 10-K (accession 0000891618-94-000150). The 10-K of 2026 has the word twice, not about 1991: say "about 1991" beside "no filing we have seen uses that word". Draft 13 hook: "nearly lost Oracle" rests on this report''s "took blame for Oracle''s near-demise in 1991"; the card at that moment must name Network World.'
 - id: c255
   fact: '"It was a disaster." And he asked for a second chance.'
   says: []
@@ -4071,7 +4071,7 @@ claims:
   fact: OpenAI makes ChatGPT, and ChatGPT runs on a language model.
   says:
   - That's the kind of software behind ChatGPT
-  - the company behind ChatGPT
+  - 'ChatGPT''s maker, OpenAI'
   used_in:
   - script
   as_of: '2023-03-14'
@@ -4410,7 +4410,7 @@ claims:
 - id: c288
   fact: 'Oracle''s sales of the year to 31 May 2026 (c130 without its value: the figure is on the card).'
   says:
-  - everything Oracle sold in the year to May 2026
+  - 'Oracle''s last full year of sales'
   used_in:
   - script
   as_of: '2026-05-31'
