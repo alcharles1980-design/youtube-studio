@@ -55,7 +55,7 @@ scenes:
   source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
 - paragraph: 0
   scene: h01
-  headline: A quarter of a year of sales
+  headline: About a quarter of yearly sales
   spoken: That's about a quarter of the 8.2 billion dollars' worth Marvell sold in its last full year.
   t0: 7.03
   dur: 6.3
@@ -78,7 +78,6 @@ scenes:
     - c290
     credit: ILLUSTRATION
     graphic:
-      title: ONE CASH PAYMENT, ONE YEAR OF SALES
       bars:
       - label: Nvidia paid, 31 Mar 2026
         value: 2000000000
@@ -487,11 +486,10 @@ scenes:
       rings:
       - share: 0.84
         shown: 84%
-        label: of sales came from data centres
+        label: 'of sales, Aug to Oct 2026: data centres'
         claim: c175
         'on': '84'
         colour: yellow
-      title: EVERY $100 OF SALES, AUG TO OCT 2026
     shot:
       framing: close
       place: inside

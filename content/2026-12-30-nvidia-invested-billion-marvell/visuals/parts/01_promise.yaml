@@ -42,8 +42,7 @@ scenes:
     rows: [c175]
     g:
       rings:
-      - {share: 0.84, shown: 84%, label: of sales came from data centres, claim: c175, 'on': '84', colour: yellow}
-      title: EVERY $100 OF SALES, AUG TO OCT 2026
+      - {share: 0.84, shown: 84%, label: 'of sales, Aug to Oct 2026: data centres', claim: c175, 'on': '84', colour: yellow}
   - f: halls of
     'on': halls of computers
     t: 'Data centres: huge halls of computers'

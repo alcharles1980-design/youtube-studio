@@ -26,7 +26,7 @@ scenes:
     rows: [c01]
 - p: 0
   id: h01
-  headline: A quarter of a year of sales
+  headline: About a quarter of yearly sales
   src: 'Facts: Marvell Form 10-K, 11 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our sum.'
   pics:
   - f: That's about
@@ -39,7 +39,6 @@ scenes:
     s: rows of plastic trays holding square chips on warehouse shelves, warm light
     rows: [c02, c140, c290]
     g:
-      title: ONE CASH PAYMENT, ONE YEAR OF SALES
       bars:
       - {label: 'Nvidia paid, 31 Mar 2026', value: 2000000000, shown: $2bn, claim: c02, 'on': That's about, colour: yellow}
       - {label: 'Marvell''s sales, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': 8.2 billion, colour: cyan}
