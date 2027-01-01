@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The HOOK alone from its takes (opening, gate 9), with directed.py's own functions: the same pick and the same raw join as the film.
   python3 content/2026-12-30-anthropic/voice/hook_assemble.py TAKES_DIR [--force passage=take,...]
-TAKES_DIR/j*/{rows.json, words.json, wav/PPP_TT.wav} = the hook-only jobs (the first rows of hook_d15_1.json and _2.json; draft 15, 1 Jan 2027).
+TAKES_DIR/j*/{rows.json, words.json, wav/PPP_TT.wav} = the hook-only jobs (rows.json = voice/hook_d15_1.json to _3.json; draft 15, 1 Jan 2027).
 Writes hook.wav, hook_mix.wav (the same raw take: no punches or effects yet), hook_sentences.json, hook_durs.json, hook_gaps.json
 (silence measured after each sentence) and hook_takes.json and hook_words.json
 ([word as heard, start s, end s, passage], for the scene builder) into this folder."""
