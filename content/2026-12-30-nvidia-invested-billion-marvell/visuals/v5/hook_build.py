@@ -442,7 +442,7 @@ for j, i in enumerate(use):
     if rf:
         at_ = word_at(s, rf['on'])
         if at_ is None: sys.exit(f'V5 BUILD FAIL: {key} reframe: "{rf["on"]}" is not said in its paragraph')
-        add.append(dict(shot, t0=round(at_ - T0, 3), tr='wipe', z=rf['z'], fx=rf['fx'], fy=rf['fy']))
+        add.append(dict(shot, t0=round(at_ - T0, 3), tr=rf.get('tr', 'wipe'), z=rf['z'], fx=rf['fx'], fy=rf['fy'], **{k_: rf[k_] for k_ in ('soft', 'bright') if k_ in rf}))
     hy = 0
     if s['scene_first'] or j == 0:
         head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - 0.02, 3))      # -0.6: the film's first frame carries its headline
@@ -481,8 +481,8 @@ for j, i in enumerate(use):
     # how long a card stands before the cut (31 Dec 2026, opening v2: cards of 1.0 s were full for 0.5 s): full for 0.25 s a word, never under 1.3 s,
     # plus the 0.52 s it takes to fade in and out; a card whose word comes later than that arrives before its word
     read_ = max(1.3, 0.25 * len(pic['text']['words'].split())) + 0.52
-    el['t0'] = round(min(max(at, t + 0.3), max(t + 0.02, end - read_, at - 0.9)), 3); el['t1'] = round(end - 0.02, 3)      # early for reading, never more than 1 s before its word
-    if key in HOLD_TAG or key in GRAPH.get('with_picture', []): el['t0'] = round(t + 0.02, 3)               # not on its word: too late to be read for HOLD s (or says what the photograph is)
+    el['t0'] = round(min(max(at, t + 0.3), max(t + 0.28, end - read_, at - 0.9)), 3); el['t1'] = round(end - 0.02, 3)      # early for reading, never more than 1 s before its word
+    if key in HOLD_TAG or key in GRAPH.get('with_picture', []): el['t0'] = round(t + 0.28, 3)               # not on its word: too late to be read for HOLD s (or says what the photograph is)
     if el['k'] == 'say': el['t0'] = el.pop('quote_start')              # the card with name, date and setting is up at once; the words light as they are said
     if has_kick and el.get('y', 999) < 300: el['y'] += 60
     point = None if isfull or side else GRAPH.get('points', {}).get(stem)

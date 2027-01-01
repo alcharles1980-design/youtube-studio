@@ -5,5 +5,7 @@ quote_after: 0.8
 first_at_once: [h01.0]      # the $2bn bar is drawn from the chart's first frame
 # graphic boxes, clear of the source line
 gbox: {h01.0: [140, 215, 1640, 690], h02.1: [120, 250, 1680, 560]}
-with_picture: [h00.2, h03.0, h05.1]      # short pictures: the words come with the picture, so there is time to read them
+with_picture: [h05.1]      # short pictures: the words come with the picture, so there is time to read them
 min_s: {h02.0: 2.55, h04b.0: 2.3, h05.0: 2.3}      # the cards over them have time to be read
+# film v1 (1 Jan 2027): the chart and the report lines stood still 5.0 s and 4.0 s; on "Marvell" the photograph behind comes sharp (no new word)
+reframe: {h01.0: {'on': worth, z: 1.45, fx: 65, fy: 45, soft: 0, bright: 0.85, tr: dis}, h02.1: {'on': Marvell, z: 1.4, fx: 50, fy: 50, soft: 0, bright: 0.9, tr: dis}}

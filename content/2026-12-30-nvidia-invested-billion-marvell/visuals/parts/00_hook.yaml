@@ -58,7 +58,7 @@ scenes:
   headline: Why pay a competitor?
   src: 'Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - {f: So why, id: mv_p02_08, 'on': much money, t: '$2 billion, to a competitor', k: figure, at: BL, sh: m i g p w, set: forklift with a pallet of cash bundles, s: 'a forklift carrying a wooden pallet piled high with tightly banded bundles of pale green banknotes with plain white paper bands, warm light, the notes softly out of focus, no people', rows: [c02, c23]}
+  - {f: So why, id: mv_p02_08, 'on': would Nvidia, t: '$2 billion, to a competitor', k: figure, at: BL, sh: m i g p w, set: forklift with a pallet of cash bundles, s: 'a forklift carrying a wooden pallet piled high with tightly banded bundles of pale green banknotes with plain white paper bands, warm light, the notes softly out of focus, no people', rows: [c02, c23]}
   - {f: into a company, id: mv_p02_01, 'on': company its, t: A company its own report calls a competitor, k: key phrase, at: BL, sh: w o g p c, set: two racing sailboats, s: 'two sleek racing sailboats leaning hard side by side on a bright blue sea, one with a plain solid green sail and one with a plain solid red sail, white spray, low sun, completely plain unmarked sails and hulls, no numbers', rows: [c23]}
   - {f: The announcement, id: mv_p02_09, 'on': The announcement, t: 'The announcement: no reason for the cash', k: label, at: BL, sh: m i g p c, set: cluster of press microphones, s: 'a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close', rows: [c11]}
 - p: 2

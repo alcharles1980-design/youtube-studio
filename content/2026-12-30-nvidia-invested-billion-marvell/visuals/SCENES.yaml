@@ -208,9 +208,9 @@ scenes:
     text:
       type: figure
       words: $2 billion, to a competitor
-      arrives_on: much money
+      arrives_on: would Nvidia
       place: bottom left
-      at_about_s: 25.17
+      at_about_s: 23.5
       number_style: C
     layout: photo
     rows:
