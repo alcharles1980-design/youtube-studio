@@ -24,5 +24,6 @@ Albert, 31 Dec 2026 22:12 ET: "We need to be able to RAG easily all of these rul
 ## What the first fresh review changed (1 Jan 2027)
 - Its own 20 unseen questions: 15 in the first 8 (words alone 16). Ask with the page's likely words when a plain question finds nothing.
 - A section under a SUPERSEDED heading, and every line `scripts/rules.py` takes out, is marked NOT IN FORCE and never shown on the card.
+- Lessons have one reader (`all_lessons`): every branch on GitHub and every work copy, joined by the time each row was written.
 - `from-review` goes by the report's own count of REAL: 0 files nothing, more is never filed, and a difference is printed with the way to file the rest.
 - A lesson that comes back is OPEN again, with what had held it written beside it. No value of a lesson may carry a key. A damaged index builds itself again.

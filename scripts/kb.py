@@ -303,6 +303,13 @@ class KB:
         gone = {h for _, cid, _, line, _, _, h, _, _ in rows if (cid, line) in out}      # what rules.py takes out is out in every other branch's copy of the page too
         for r in self.rows.values():
             if r['hash'] in gone: r['dead'] = 1
+        one = {}      # a lesson is one row, as all_lessons() says it stands now, however many branches hold an older row of it
+        cur = {i: pieces('x.jsonl', 'lesson', json.dumps(r))[0][2] for i, (_, r) in all_lessons().items()}
+        for i, r in list(self.rows.items()):
+            k = r['body'].split()[0] if r['kind'] == 'lesson' else None
+            if k not in cur: continue
+            if k in one: self.rows[one[k]]['places'] |= r['places']; del self.rows[i]; by[r['hash']] = one[k]
+            else: one[k] = i; r['body'] = cur[k]
         self.alias = {i: by[h] for i, _, _, _, _, _, h, _, _ in rows if by.get(h) in self.rows}
         self.vec_ids = [i for i, r in self.rows.items() if r['vec']]
         self.mat = np.frombuffer(b''.join(self.rows[i]['vec'] for i in self.vec_ids), dtype='float32').reshape(len(self.vec_ids), -1) if self.vec_ids and np else None
@@ -396,15 +403,25 @@ def lessons_in(text):
 
 
 def all_lessons(here=False):
-    """-> {id: (file of its newest row, the lesson as it stands)}. Rows are joined in the order they were WRITTEN (`t`), never by file name: a lesson closed on one branch and back on another is open."""
-    rows, n = [], 0
-    for w in ([ROOT] if here else [w for w, _ in worktrees()]):
-        for f in sorted((w / LIVE).glob('*.jsonl')):
-            if here and f != live_file(): continue
-            for l in f.read_text(errors='replace').splitlines():
-                try: r = json.loads(l)
-                except ValueError: continue
-                if isinstance(r, dict) and r.get('id'): n += 1; rows.append((float(r.get('t') or 0), n, f, r))
+    """-> {id: (file of its newest row, the lesson as it stands)}. THE one reader of lessons (search, open, learn, lock): every branch on GitHub and every work copy. Rows are joined in the order they were WRITTEN (`t`), never by file name: a lesson closed on one branch and back on another is open."""
+    rows, n, texts = [], 0, []
+    if here: texts = [(live_file(), live_file().read_text(errors='replace'))] if live_file().is_file() else []
+    else:
+        blobs = {}      # what main and every branch on GitHub hold: a lesson may have come back in a work copy that is gone
+        for ref in git('for-each-ref', '--format=%(refname)', 'refs/remotes/origin').decode().split():
+            for e in git('ls-tree', '-r', ref, '--', LIVE).decode(errors='replace').splitlines():
+                m = re.match(r'\d+ blob ([0-9a-f]+)\t(.*\.jsonl)$', e)
+                if m: blobs.setdefault(m.group(1), ROOT / m.group(2))
+        texts = [(f, git('cat-file', 'blob', b).decode(errors='replace')) for b, f in blobs.items()]
+        for w, _ in worktrees():
+            for f in sorted((w / LIVE).glob('*.jsonl')):
+                try: texts.append((f, f.read_text(errors='replace')))
+                except OSError: pass
+    for f, text in texts:
+        for l in text.splitlines():
+            try: r = json.loads(l)
+            except ValueError: continue
+            if isinstance(r, dict) and r.get('id'): n += 1; rows.append((float(r.get('t') or 0), n, f, r))
     out = {}
     for _, _, f, r in sorted(rows, key=lambda x: x[:2]): out[r['id']] = (f, {**out.get(r['id'], (f, {}))[1], **r})
     return {i: v for i, v in out.items() if v[1].get('what')}
@@ -436,7 +453,7 @@ def learn(what, fix='', agent='', stage='', cost='', source=''):
 
 def lock(i, by='', once=''):
     had = all_lessons().get(i)
-    if not had: die(f'no lesson {i} on this machine')
+    if not had: die(f'no lesson {i} on any branch or work copy')
     if by:
         named = re.findall(r'[\w./-]+\.(?:py|md|sh|yaml|json)', by)
         if not named: die('--by names the file that holds it: a check or test (pipeline/qa/x.py, tests/test_x.py), or a page with the line')
