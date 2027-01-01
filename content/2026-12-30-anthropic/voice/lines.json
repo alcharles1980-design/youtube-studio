@@ -3,7 +3,7 @@
 "p": 0,
 "s": 0,
 "sec": "Hook",
-"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $1.00 and COSTS ABOUT $1.03 (c172), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
 "text": "Anthropic sold 17 billion dollars' worth of its AI, Claude, in the three months to September 2026, in subscriptions and usage fees.",
 "say": "Anthropic sold seventeen billion dollars' worth of its AI, Claude, in the three months to September twenty twenty-six, in subscriptions and usage fees."
 },
@@ -11,9 +11,9 @@
 "p": 0,
 "s": 1,
 "sec": "Hook",
-"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $1.00 and COSTS ABOUT $1.03 (c172), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
-"text": "It still made a loss on day-to-day running, because by our sum every dollar of sales cost about 103 cents.",
-"say": "It still made a loss on day-to-day running, because by our sum every dollar of sales cost about a hundred and three cents."
+"vis": "First picture, full screen: a phone in a hand with a chat open on it, large plain type CLAUDE, MADE BY ANTHROPIC (our own lettering, no logo; never a shop or a counter); as the figure is spoken, $17 BILLION OF SALES fills the screen, tag JULY TO SEPTEMBER 2026 (exact: $16.956B, c48); two short cards, SUBSCRIPTIONS and USAGE FEES (c49, c50); then two bars side by side, to scale: SALES $17.0B and COST OF RUNNING IT ABOUT $17.5B (exact: $16.956B, c48, and $17.523B, c58 to c61 added), stamp SALES, NOT PROFIT; stamp OUR SUM; small print COSTS AS BOOKED, NOT ALL CASH; tag LOSS ON DAY-TO-DAY RUNNING: $567M (c66), small print BEFORE THE RE-VALUING OF NOTES; MEANS line: \"MEANS: RUNNING IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4, 18 Nov 2026; our sum.",
+"text": "But running the business day to day cost about 17 and a half billion, so it still made a loss.",
+"say": "But running the business day to day cost about seventeen and a half billion, so it still made a loss."
 },
 {
 "p": 1,
@@ -68,8 +68,8 @@
 "s": 0,
 "sec": "Hook",
 "vis": "Rows of open server racks, close, running away into the dark; tag PROMISED SPENDING: ABOUT $900 BILLION (exact: $900.9B, c81); three bars to scale, SALES IN THREE MONTHS $17B, RAISED $119.5B, PROMISED $900.9B (c48, c109, c81), small print PROMISED OVER MANY YEARS; small print \"COMMITTED SPEND\", THE PROSPECTUS CALLS IT. Source: Anthropic 424B4, 18 Nov 2026; 8-K, 25 Nov 2026.",
-"text": "But Anthropic has promised to spend far more, about 900 billion, nearly all on computers.",
-"say": "But Anthropic has promised to spend far more, about nine hundred billion, nearly all on computers."
+"text": "But Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers.",
+"say": "But Anthropic has promised to spend far more in the years ahead, about nine hundred billion, nearly all on computers."
 },
 {
 "p": 5,
@@ -195,7 +195,7 @@
 "p": 9,
 "s": 0,
 "sec": "Chapter 1: What the dollar buys",
-"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
+"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT $1.03 OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
 "text": "Here's how that 17 billion splits up.",
 "say": "Here's how that seventeen billion splits up."
 },
@@ -203,31 +203,31 @@
 "p": 9,
 "s": 1,
 "sec": "Chapter 1: What the dollar buys",
-"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
-"text": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about 103 cents.",
-"say": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about a hundred and three cents."
+"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT $1.03 OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
+"text": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents.",
+"say": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents."
 },
 {
 "p": 9,
 "s": 2,
 "sec": "Chapter 1: What the dollar buys",
-"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
-"text": "Computers took 58 of them, more than everything else put together.",
-"say": "Computers took fifty-eight of them, more than everything else put together."
+"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT $1.03 OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
+"text": "Computers took 58 cents of that, more than everything else put together.",
+"say": "Computers took fifty-eight cents of that, more than everything else put together."
 },
 {
 "p": 9,
 "s": 3,
 "sec": "Chapter 1: What the dollar buys",
-"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
-"text": "Selling took about 14, and that includes fees to partners.",
-"say": "Selling took about fourteen, and that includes fees to partners."
+"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT $1.03 OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
+"text": "Selling took about 14 cents, and that includes fees to partners.",
+"say": "Selling took about fourteen cents, and that includes fees to partners."
 },
 {
 "p": 9,
 "s": 4,
 "sec": "Chapter 1: What the dollar buys",
-"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
+"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT $1.03 OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
 "text": "Staff took about 10, and everything else about 21.",
 "say": "Staff took about ten, and everything else about twenty-one."
 },
@@ -235,7 +235,7 @@
 "p": 9,
 "s": 5,
 "sec": "Chapter 1: What the dollar buys",
-"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT 103c OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
+"vis": "The dollar splits into four glass jars on the counter: COMPUTERS 58c, SELLING, PARTNER FEES INCLUDED 14c, STAFF 10c, EVERYTHING ELSE 21c (c168, c170, c171, c169); under them ABOUT $1.03 OF COSTS FOR EACH $1 OF SALES (c172); stamp OUR SUM; stamp COSTS AS BOOKED, NOT ALL CASH; tag JULY TO SEPTEMBER 2026; MEANS line: \"MEANS: IT COST SLIGHTLY MORE THAN IT SOLD\". Source: Anthropic 424B4; our sums.",
 "text": "Not all of that was cash, though.",
 "say": "Not all of that was cash, though."
 },

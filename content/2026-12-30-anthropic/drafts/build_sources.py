@@ -47,6 +47,7 @@ EXTRA = {
     'Not all the money from share sales': {'rows': ['c182']},
     'Amodei had named the downside': {'rows': ['c23', 'c250', 'c251']},
     'The ones who bring money in': {'rows': ['c89', 'c88', 'c87']},
+    'But running the business day to day': {'rows': ['c48', 'c58', 'c59', 'c60', 'c61']},
     'Investors put in even more': {'rows': ['c109', 'c240', 'c48']},
     'With a private sale and the founders': {'rows': ['c111', 'c182'], 'also': ('anthropic-2026-11-25-8k-closing.txt', 'at a price per share equal to the IPO Price')},
     'By the end, you': {'note': 'what the film answers, no figure: the customer\'s dollar (c168, c256), the investor\'s dollar (c259), who could be left with the bill (c149, one critic\'s view; c153)'},

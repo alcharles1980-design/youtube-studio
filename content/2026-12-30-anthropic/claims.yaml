@@ -1014,7 +1014,7 @@ claims:
   fact: 'Q3 2026: an operating loss of 567 million dollars.'
   says:
   - The next quarter, it slipped back into a loss
-  - It still made a loss on day-to-day running
+  - so it still made a loss
   used_in:
   - script
   value: -567000000
@@ -1246,7 +1246,7 @@ claims:
 - id: c81
   fact: 'Total promised spending: about 900.9 billion dollars.'
   says:
-  - Anthropic has promised to spend far more, about 900 billion, nearly all on computers
+  - Anthropic has promised to spend far more in the years ahead, about 900 billion, nearly all on computers
   - About half of the 900 billion isn't expected
   used_in:
   - script
@@ -2629,7 +2629,7 @@ claims:
 - id: c168
   fact: Of each dollar of Q3 2026 sales, computers cost about 58 cents.
   says:
-  - Computers took 58 of them, more than everything else put together
+  - Computers took 58 cents of that, more than everything else put together
   used_in:
   - script
   value: 58.2
@@ -2653,7 +2653,7 @@ claims:
 - id: c170
   fact: Selling and partner fees took about 14 cents.
   says:
-  - Selling took about 14, and that includes fees to partners
+  - Selling took about 14 cents, and that includes fees to partners
   used_in:
   - script
   value: 13.9
@@ -2677,8 +2677,7 @@ claims:
 - id: c172
   fact: Together about 103 cents out for each dollar in.
   says:
-  - it had costs of about 103 cents
-  - every dollar of sales cost about 103 cents
+  - it had costs of about a dollar and three cents
   used_in:
   - script
   value: 103.3
