@@ -1,0 +1,60 @@
+{
+  "kind": "fact",
+  "key": "fact_review",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "9",
+  "round": 9,
+  "scored_rounds_before": 8,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_review_draft9_r4.md",
+  "prompt": "pipeline/qa/fact_review_prompt.md",
+  "agent": "fact-checker",
+  "log_agent": "fact-checker",
+  "section": "4. Script cold review",
+  "stamp": [
+    "Script sha: f894065269b9",
+    "Claims sha: 2d6424793317",
+    "Revision: cc762556",
+    "Claims blob: 2f5b8bcc3105ef3801c36859f50d61171da01d3a",
+    "Spoken sha: 8eccbdf35dae",
+    "Screen sha: 123d57fac2c2",
+    "Scope: changed-lines of 2026-12-31_fact_review_draft9_r2.md"
+  ],
+  "scope": "changed-lines",
+  "parent": "2026-12-31_fact_review_draft9_r2.md",
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2026-12-31_fact_9/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "f894065269b9",
+  "script_blob": "d9348b003a76cc906c8b013d746c5feadad2c540",
+  "tools": {
+    "ai_tells": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_fact_draft9_round9.txt",
+    "fact_diff": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_fact_draft9_round9.txt",
+    "contract_script": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_contract_check_fact_draft9_round9.txt",
+    "facts_check": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_facts_check_fact_draft9_round9.txt"
+  },
+  "attach": [],
+  "cut": null,
+  "head": "cc76255613df8739b1406e6fc691b39edc243200",
+  "precheck": "precheck script PASS at cf803edf (2026-12-31 22:01 ET)",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_ai_tells_fact_draft9_round9.txt": [
+      "??",
+      "b3abb59812b57057"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_contract_check_fact_draft9_round9.txt": [
+      "??",
+      "a7fc260028e0c95c"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_fact_diff_fact_draft9_round9.txt": [
+      "??",
+      "9ffbdfc7095d5edd"
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2026-12-31_facts_check_fact_draft9_round9.txt": [
+      "??",
+      "844ef17e8e0f0327"
+    ]
+  },
+  "ignored": {},
+  "launched": "2026-12-31 22:01 ET",
+  "state": "launched",
+  "albert_word": null,
+  "frames": []
+}
