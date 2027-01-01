@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: joint prospectus, 22 Dec 2026.'
   pics:
   - f: Two moments
-    'on': tell us more
+    'on': Two moments
     t: Two moments should tell us more
     k: key phrase
     at: BL
@@ -39,7 +39,7 @@ scenes:
     s: an empty speaker podium with a microphone in a bright hall
     rows: [c245]
   - f: They'll show
-    'on': so few names
+    'on': sales still
     t: Do sales still run through a few names?
     k: key phrase
     at: TR
@@ -53,7 +53,7 @@ scenes:
   src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026; Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Nvidia's stake
-    'on': working with others
+    'on': stopped Marvell
     t: Nvidia's stake hasn't stopped other work
     k: key phrase
     at: BL
@@ -62,7 +62,7 @@ scenes:
     s: a busy harbour with ships leaving in many directions seen from above at morning
     rows: [c01, c60]
   - f: Four months
-    'on': agreement with Google
+    'on': it made
     t: 'Four months later: the Google deal'
     k: date
     at: TR
@@ -91,7 +91,7 @@ scenes:
       - {n: 2, text: 'Partner: NVLink Fusion', 'on': partner}
       - {n: 3, text: 'Competitor: its annual report', 'on': competitor}
       title: NVIDIA, ALL AT ONCE
-  - {f: This video is, 'on': not investment advice, t: Education only. Not investment advice., k: label, at: BL, sh: c i g d c, set: open notebook and pen, s: 'an open blank notebook with a pen on a quiet desk, soft lamp'}
+  - {f: for education, 'on': for education, t: Education only. Not investment advice., k: label, at: BL, sh: c i g d c, set: open notebook and pen, s: 'an open blank notebook with a pen on a quiet desk, soft lamp'}
 - p: 43
   id: cz2c
   headline: His words, our question
@@ -108,7 +108,7 @@ scenes:
     rows: [c286]
     q: {who: Matt Murphy, when: 2 June 2026, where: Taipei}
   - f: Do you think
-    'on': Switzerland
+    'on': still be
     t: Can Marvell stay the Switzerland of its industry?
     k: key phrase
     at: TR

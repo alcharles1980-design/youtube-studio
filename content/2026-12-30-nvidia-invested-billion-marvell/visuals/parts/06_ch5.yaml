@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026.'
   pics:
   - f: Nvidia had paid
-    'on': paid
+    'on': Nvidia had
     t: Nvidia paid for its stake
     k: key phrase
     at: BL
@@ -25,7 +25,7 @@ scenes:
     s: a lit vintage ticket booth with a roll of plain tickets at night
     rows: [c63]
   - f: In July 2026
-    'on': custom chips
+    'on': a commercial
     t: 'July 2026: a deal for custom chips'
     k: date
     at: BL
@@ -39,7 +39,7 @@ scenes:
   src: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
   pics:
   - f: Those chips aren't
-    'on': TPU
+    'on': aren't Google's
     t: Not the TPU, Google’s own AI chip
     k: label
     at: TR
@@ -62,7 +62,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Nvidia glossary, read 31 Dec 2026.'
   pics:
   - f: Marvell's chips work
-    'on': alongside
+    'on': Marvell's chips
     t: Marvell’s chips work beside it
     k: key phrase
     at: TR
@@ -71,7 +71,7 @@ scenes:
     s: one large chip surrounded by a ring of small chips on a board, warm light
     rows: [c61]
   - f: Some run AI
-    'on': AI
+    'on': Some run
     t: '“AI inference accelerators”: run trained AI'
     k: label
     at: BL
@@ -81,7 +81,7 @@ scenes:
     rows: [c61, c316]
     people: true
   - f: and others handle
-    'on': storage
+    'on': and others
     t: Others handle storage and memory
     k: label
     at: TR
@@ -118,7 +118,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026; our sum.'
   pics:
   - f: In August 2026
-    'on': warrant
+    'on': 2026, Marvell
     t: 'A warrant: a right to buy shares'
     k: date
     at: TR
@@ -139,7 +139,7 @@ scenes:
       terms:
       - {big: Up to about 59m, small: 'Marvell shares, at a fixed price', claim: c63, 'on': 59 million, colour: yellow}
       title: GOOGLE'S WARRANT
-  - f: which would be
+  - f: shares, which
     'on': 6 percent
     t: About 6% of the company
     k: figure
@@ -158,7 +158,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
   pics:
   - f: It works a bit
-    'on': loyalty card
+    'on': a bit
     t: It works like a loyalty card
     k: key phrase
     at: TR
@@ -176,7 +176,7 @@ scenes:
     s: one shrink wrapped pallet of sealed plain boxes on a factory floor, warm light
     rows: [c66]
   - f: Google earns
-    'on': '240'
+    'on': shares, and
     t: 240 steps, one batch of shares each
     k: figure
     at: TR
@@ -190,7 +190,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; our sum.'
   pics:
   - f: We multiplied
-    'on': multiplied
+    'on': We multiplied
     t: We multiplied that out
     k: key phrase
     at: BL
@@ -215,7 +215,7 @@ scenes:
       ops: ['', ×, '=']
       title: OUR SUM
   - f: by the end of January
-    'on': January 2033
+    'on': by the
     t: By 29 January 2033
     k: date
     at: TR
@@ -240,8 +240,7 @@ scenes:
     g:
       terms:
       - {big: About $18bn, small: 'a year, spread evenly (our sum)', claim: c310, 'on': 18 billion, colour: yellow}
-      title: PER YEAR
-  - f: more than twice
+  - f: a year,
     'on': more than twice
     t: More than twice all sales last year
     k: sum
@@ -261,7 +260,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 19 Aug 2026; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: That's a ceiling
-    'on': discretionary
+    'on': The filing
     t: The purchases are “discretionary”
     k: label
     at: TR
@@ -271,7 +270,7 @@ scenes:
     rows: [c67]
     people: true
   - f: so Google
-    'on': have to make
+    'on': Google doesn't
     t: Google does not have to buy
     k: key phrase
     at: BL
@@ -307,8 +306,8 @@ scenes:
       bars:
       - {label: Google's fixed price, value: 206.58, shown: $206.58, claim: c64, 'on': Google's fixed, colour: yellow}
       - {label: 'Market, 15 Dec 2026', value: 149.16, shown: $149.16, claim: c32, 'on': market price, colour: cyan}
-  - f: so the right
-    'on': rise
+  - f: off if
+    'on': off if
     t: It pays only if the shares rise
     k: key phrase
     at: TR
@@ -340,8 +339,8 @@ scenes:
     s: a warm accountant’s study with stacked ledgers and a brass lamp
     rows: [c70, c63, c64]
     g: {design: number, id: c70, label: 'Marvell''s own value for the right, 18 August 2026', places: 1}
-  - f: and take that off
-    'on': off sales
+  - f: that off
+    'on': that off
     t: Taken off sales as Google buys
     k: label
     at: BL
@@ -355,7 +354,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 2 Dec 2024; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Amazon got
-    'on': '2024'
+    'on': a right
     t: Amazon got one in 2024
     k: date
     at: TR
@@ -364,7 +363,7 @@ scenes:
     s: a row of plain delivery vans at a large depot in morning light
     rows: [c81]
   - f: and later
-    'on': doesn't name
+    'on': did a
     t: Later, one Marvell does not name
     k: label
     at: BL

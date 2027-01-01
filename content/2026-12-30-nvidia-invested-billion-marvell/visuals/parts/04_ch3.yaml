@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
   - f: To get there
-    'on': shopping
+    'on': there, he
     t: To get there, he bought companies
     k: key phrase
     at: BL
@@ -16,7 +16,7 @@ scenes:
     s: a lit shop window at night displaying assorted circuit boards on stands, no signs
     rows: [c138]
   - f: In December 2016
-    'on': a slide
+    'on': says, he
     t: 'December 2016, he says: 4 names on a slide'
     k: date
     at: TR
@@ -25,7 +25,7 @@ scenes:
     s: a projected slide of four blank pale boxes glowing on a dark meeting room wall, winter window
     rows: [c138]
   - f: with 4 names
-    'on': 4 names
+    'on': with 4
     t: Four companies on one slide
     k: key phrase
     at: BL
@@ -34,7 +34,7 @@ scenes:
     s: snow falling outside the tall window of a quiet meeting room at dusk
     rows: [c138]
   - f: and Marvell went
-    'on': 3 of them
+    'on': went on
     t: Marvell went on to buy 3, he says
     k: figure
     at: BL
@@ -48,7 +48,7 @@ scenes:
   src: 'Facts: Marvell and Cavium joint release, Form 8-K, 20 Nov 2017.'
   pics:
   - f: In November 2017
-    'on': Cavium
+    'on': announced that
     t: 'November 2017: Marvell to buy Cavium'
     k: date
     at: BL
@@ -84,7 +84,7 @@ scenes:
       rings:
       - {share: 0.85, shown: 85%, label: 'of Marvell''s enterprise value, by his account', claim: c145, 'on': '85', colour: yellow}
       title: THE SIZE OF THE BET
-  - f: That's what a whole
+  - f: whole company
     'on': whole company
     t: 'Enterprise value: debts added, cash off'
     k: key phrase
@@ -99,7 +99,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
   - f: He's called it
-    'on': huge risk
+    'on': He's called
     t: He has called it a huge risk
     k: key phrase
     at: TR
@@ -132,7 +132,7 @@ scenes:
     rows: [c148]
     people: true
   - f: The next year
-    'on': Wi-Fi
+    'on': year Marvell
     t: '2019: the Wi-Fi business is sold'
     k: label
     at: TR
@@ -146,7 +146,7 @@ scenes:
   src: 'Facts: joint release (Form 8-K), 29 Oct 2020.'
   pics:
   - f: In October 2020
-    'on': Inphi
+    'on': 2020 it
     t: 'October 2020: agreement to buy Inphi'
     k: date
     at: BL
@@ -155,7 +155,7 @@ scenes:
     s: a small research lab building with glowing windows at blue hour
     rows: [c149]
   - f: whose parts help
-    'on': light
+    'on': carry data
     t: Parts that help carry data as light
     k: key phrase
     at: TR
@@ -180,7 +180,6 @@ scenes:
     g:
       terms:
       - {big: $10bn, small: 'Murphy''s figure for Inphi, paid partly in Marvell shares', claim: c150, 'on': 10 billion, colour: yellow}
-      title: THE PRICE
 - p: 20
   id: c3f
   headline: 'His verdict: home runs'
@@ -202,7 +201,7 @@ scenes:
   src: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
   pics:
   - f: The accounts tell
-    'on': slower story
+    'on': The accounts
     t: The accounts tell a slower story
     k: key phrase
     at: BL
@@ -211,7 +210,7 @@ scenes:
     s: an open accounting ledger with blank ruled columns and a pencil, cool window light
     rows: [c158, c159, c160, c161, c162]
   - f: We pulled
-    'on': filings
+    'on': its filings
     t: Our sum, from Marvell’s filings
     k: key phrase
     at: TR
@@ -241,7 +240,7 @@ scenes:
       - {label: Jan 2023, value: -163500000, shown: -$163.5m, claim: c160, 'on': from the year, colour: orange}
       - {label: Feb 2024, value: -933400000, shown: -$933.4m, claim: c161, 'on': through, colour: orange}
       - {label: Feb 2025, value: -885000000, shown: -$885.0m, claim: c162, 'on': February 2025, colour: orange}
-  - f: about 2.68
+  - f: 2.68 billion
     'on': 2.68 billion
     t: About $2.68bn of losses, our sum
     k: figure
@@ -272,7 +271,7 @@ scenes:
       - {label: 'Net loss, Feb 2024', value: 933400000, shown: $933.4m, claim: c161, 'on': bought, colour: orange}
       - {label: 'Write-down, Feb 2025', value: 1052600000, shown: '$1,052.6m', claim: c246, 'on': more than, colour: yellow}
       - {label: 'Net loss, Feb 2025', value: 885000000, shown: $885.0m, claim: c162, 'on': whole loss, colour: orange}
-  - f: That's a charge
+  - f: charge on
     'on': charge on paper
     t: 'A charge on paper: no cash goes out'
     k: key phrase
@@ -300,7 +299,7 @@ scenes:
       - {big: 3.5x, small: 'his first year''s sales, by January 2026 (our sum)', claim: c141, 'on': three and a half, colour: yellow}
       title: SALES GROWTH
   - f: helped by companies
-    'on': he bought
+    'on': helped by
     t: 'Partly bought: Cavium, $487.1m by Feb 2019'
     k: label
     at: TR
@@ -324,8 +323,8 @@ scenes:
     s: a bright sunlit open office with coffee cups and a single green plant on the desks, morning
     rows: [c164]
     g: {design: number, id: c164, label: 'net profit, year to January 2026', places: 2, about: true}
-  - f: But much of that
-    'on': car networks
+  - f: much of
+    'on': business in
     t: '$1.8bn pre-tax gain: car chips sold'
     k: figure
     at: BL
@@ -338,7 +337,7 @@ scenes:
   headline: 'Our view: profit not yet steady'
   pics:
   - f: To us
-    'on': far more sales
+    'on': had brought
     t: 'Our view: far more sales'
     k: key phrase
     at: TR
@@ -347,7 +346,7 @@ scenes:
     s: tall stacks of plain cardboard boxes on a loading dock at sunrise, many trucks behind
     rows: [c141]
   - f: but hadn't yet
-    'on': steady profit
+    'on': hadn't yet
     t: But not yet a steady profit
     k: key phrase
     at: BL
@@ -356,7 +355,7 @@ scenes:
     s: a tall slightly leaning stack of coins on a windowsill about to tip, cool light
     rows: [c163, c164, c165]
   - f: So why would
-    'on': part of it
+    'on': Nvidia want
     t: So why would Nvidia want in?
     k: key phrase
     at: TR

@@ -54,7 +54,7 @@ scenes:
     s: two office buildings at dusk, one brightly lit and one with many dark windows
     rows: [c129]
   - f: and that he
-    'on': betting on himself
+    'on': that he
     t: 'His account: a bet on himself'
     k: key phrase
     at: BL
@@ -68,7 +68,7 @@ scenes:
   src: 'Facts: Marvell Form 10-K, 28 Mar 2017; our sum.'
   pics:
   - f: In the year to January 2017
-    'on': 2.3 billion
+    'on': 2017, Marvell
     t: $2.3bn of chips, year to January 2017
     k: figure
     at: TR
@@ -77,7 +77,7 @@ scenes:
     s: a warehouse worker seen from behind pushing a trolley of small cardboard boxes, cool light
     rows: [c139]
     people: true
-  - f: down from about
+  - f: dollars' worth
     'on': 3.6 billion
     t: Down from $3.6bn two years before
     k: sum
@@ -87,12 +87,11 @@ scenes:
     s: a quiet electronics assembly hall with half the benches unused and dim lamps
     rows: [c269, c285, c139]
     g:
-      title: YEARLY SALES
       bars:
       - {label: Year to Jan 2015, value: 3637206000, shown: $3.6bn, claim: c269, 'on': down from, colour: cyan}
       - {label: Year to Jan 2016, value: 2649216000, shown: $2.65bn, claim: c285, 'on': 3.6 billion, colour: cyan}
       - {label: Year to Jan 2017, value: 2317674000, shown: $2.3bn, claim: c139, 'on': two years, colour: yellow}
-  - f: More than a third
+  - f: third of
     'on': third
     t: More than a third had gone
     k: figure
@@ -107,7 +106,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: In his first
-    'on': first week
+    'on': In his
     t: His first week, by his account
     k: date
     at: BL
@@ -116,7 +115,7 @@ scenes:
     s: a dim meeting room with a projector beam falling across a table with papers, team chairs pushed back
     rows: [c133]
   - f: the team briefed
-    'on': toy
+    'on': success, and
     t: 'Their big success: a toy'
     k: key phrase
     at: TR
@@ -155,7 +154,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: What he wanted
-    'on': data centres
+    'on': chips for
     t: 'Goal: chips for big data centres'
     k: key phrase
     at: BL
@@ -196,7 +195,7 @@ scenes:
   src: 'Facts: Marvell Forms 8-K, 20 Jun and 2 Nov 2016; Form 10-K, 28 Mar 2019; our sum.'
   pics:
   - f: In November 2016
-    'on': November 2016
+    'on': In November
     t: November 2016, four months in
     k: date
     at: BL
@@ -204,7 +203,7 @@ scenes:
     set: grey autumn business park
     s: a grey autumn morning over an office park, bare trees and empty car park
     rows: [c143, c125]
-  - f: Marvell announced a plan
+  - f: in, Marvell
     'on': '900'
     t: About 900 jobs, roughly one in six
     k: figure
@@ -220,7 +219,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Murphy also chose
-    'on': the data centre
+    'on': would go
     t: 'His chosen target: the data centre'
     k: key phrase
     at: BL

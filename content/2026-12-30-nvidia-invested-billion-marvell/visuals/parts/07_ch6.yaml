@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: joint prospectus, 22 Dec 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: Murphy, meanwhile
-    'on': bigger piece
+    'on': him offering
     t: 'Meanwhile: talks on a far bigger piece'
     k: key phrase
     at: BL
@@ -16,7 +16,7 @@ scenes:
     s: a small restaurant table for two at night with two closed menus and a candle
     rows: [c210]
   - f: A week before
-    'on': dinner
+    'on': he'd had
     t: '11 August 2026: dinner with Michael Hurlston'
     k: date
     at: TR
@@ -39,7 +39,7 @@ scenes:
   src: 'Facts: Marvell Form 10-Q, 1 Dec 2026.'
   pics:
   - f: Less than three
-    'on': buy the whole
+    'on': to buy
     t: '1 November 2026: agrees to buy Lumentum'
     k: date
     at: TR
@@ -48,7 +48,7 @@ scenes:
     s: a modern optics factory with tall windows under a clear evening sky
     rows: [c194]
   - f: and pay for it
-    'on': Marvell shares
+    'on': pay for
     t: 'Each Lumentum share: 4.5 Marvell shares'
     k: figure
     at: LB
@@ -62,7 +62,7 @@ scenes:
   src: 'Facts: Marvell release, 2 Nov 2026; Lumentum Form 8-K, 2 Mar 2026.'
   pics:
   - f: Murphy's case
-    'on': light
+    'on': that AI
     t: 'His case: AI is moving to light'
     k: key phrase
     at: BL
@@ -71,7 +71,7 @@ scenes:
     s: a thick bundle of optical fibre glowing bright white blue in a dark server rack
     rows: [c312]
   - f: to connect its computers
-    'on': Lumentum
+    'on': computers, and
     t: Lumentum makes the lasers
     k: label
     at: TR
@@ -164,7 +164,7 @@ scenes:
     s: the glass entrance of a grand conference hotel in cool rain
     rows: [c203, c194]
   - f: facing an analyst
-    'on': UBS
+    'on': an analyst
     t: Facing an analyst from the bank UBS
     k: name
     at: BL
@@ -207,7 +207,7 @@ scenes:
     s: a small brass balance with a coin in one pan and a steel gear in the other
     rows: [c258, c318]
   - f: had come down
-    'on': twice as much
+    'on': come down
     t: Fell about twice as much, he said
     k: figure
     at: TR
@@ -259,7 +259,7 @@ scenes:
   src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026.'
   pics:
   - f: But one investor
-    'on': Nvidia
+    'on': both sides
     t: 'One investor on both sides: Nvidia'
     k: key phrase
     at: LB
@@ -286,7 +286,7 @@ scenes:
   headline: What Lumentum’s money was for
   src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - f: on that same list
+  - f: dollars in
     'on': networking competitors
     t: Lumentum was on the same competitor list
     k: label
@@ -301,8 +301,8 @@ scenes:
       lines:
       - {text: Lumentum Holdings Inc, 'on': same list}
       - {text: 'Marvell Technology, Inc', 'on': networking competitors}
-  - f: That time
-    'on': research
+  - f: say what
+    'on': for, including
     t: This time the announcement gave a purpose
     k: label
     at: BL
@@ -326,7 +326,7 @@ scenes:
   src: 'Facts: Nvidia Form 10-K, 25 Feb 2026; Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; Form 10-Q, 1 Dec 2026.'
   pics:
   - f: So Nvidia had paid
-    'on': within a month
+    'on': on its
     t: Two companies on its list, within a month
     k: key phrase
     at: BL
@@ -335,7 +335,7 @@ scenes:
     s: two torn off calendar sheets lying on a dark desk side by side
     rows: [c01, c37, c23]
   - f: and now one
-    'on': buy the other
+    'on': one wants
     t: Now one wants to buy the other
     k: key phrase
     at: TR
@@ -403,7 +403,7 @@ scenes:
   src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
   - f: No filing
-    'on': ourselves
+    'on': two stakes
     t: No filing we read adds them, so we did
     k: key phrase
     at: BL
@@ -413,7 +413,7 @@ scenes:
     rows: [c49]
     people: true
   - f: Take Nvidia's shares
-    'on': '4.5'
+    'on': Lumentum, swap
     t: Each Lumentum share becomes 4.5 Marvell
     k: figure
     at: TR
@@ -421,7 +421,7 @@ scenes:
     set: brass tokens swapping
     s: brass tokens being exchanged one for several across a counter, warm light
     rows: [c48]
-  - f: and they become
+  - f: Marvell shares,
     'on': 12.9 million
     t: About 12.9m Marvell shares
     k: figure
@@ -447,8 +447,8 @@ scenes:
     rows: [c49, c03, c50]
     g:
       terms:
-      - {big: 12.9m, small: from Lumentum, claim: c49, 'on': Then add, colour: cyan}
-      - {big: 21.8m, small: 'from Marvell, at most', claim: c03, 'on': 22 million, colour: yellow}
+      - {big: 12.9m, small: shares from Lumentum, claim: c49, 'on': Then add, colour: cyan}
+      - {big: 21.8m, small: 'shares from Marvell, at most', claim: c03, 'on': 22 million, colour: yellow}
       - {big: 34.7m, small: 'Marvell shares, at most', claim: c50, 'on': turn into, colour: lime}
       ops: ['', +, '=']
       title: OUR SUM
@@ -503,8 +503,8 @@ scenes:
       rings:
       - {share: 0.026, shown: 2.6%, label: of the joined company's ordinary shares (our sum), claim: c296, 'on': 2.6 percent, colour: yellow}
       title: NVIDIA’S SLICE
-  - f: So Nvidia would
-    'on': running it
+  - f: more of
+    'on': a long
     t: More of Marvell, far from running it
     k: key phrase
     at: BL

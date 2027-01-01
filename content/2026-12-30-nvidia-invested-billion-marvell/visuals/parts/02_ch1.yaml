@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024; IEEE Spectrum, 29 Oct 2010.'
   pics:
   - f: Sehat Sutardja
-    'on': Indonesia
+    'on': Sehat Sutardja
     t: Sehat Sutardja, born in Indonesia
     k: name
     at: BL
@@ -31,7 +31,7 @@ scenes:
   src: 'Facts: IEEE Spectrum, 29 Oct 2010; Marvell, 18 Sep 2024.'
   pics:
   - f: In February
-    'on': February 1995
+    'on': In February
     t: February 1995
     k: date
     at: BL
@@ -64,7 +64,7 @@ scenes:
     s: one small black microchip on a wooden table beside a tiny lit Christmas tree, warm bokeh
     rows: [c97]
   - f: So Dai
-    'on': directory
+    'on': So Dai
     t: Dai phoned directory information
     k: label
     at: TR
@@ -82,7 +82,7 @@ scenes:
     s: several opened 1990s hard disk drives with shiny platters and arms laid out on a bench
     rows: [c98]
   - f: Seagate became
-    'on': first customer
+    'on': Seagate became
     t: 'First customer: Seagate'
     k: name
     at: TR
@@ -96,7 +96,7 @@ scenes:
   src: 'Facts: US District Court judgments, 14 Jan 2013 (jury verdict, 26 Dec 2012) and 7 May 2014; Marvell 8-K, 17 Feb 2016; 10-K, 28 Mar 2017.'
   pics:
   - f: Marvell grew
-    'on': billions
+    'on': grew to
     t: Sales grew into the billions
     k: key phrase
     at: BL
@@ -105,7 +105,7 @@ scenes:
     s: aerial view of a large modern technology office park with car parks in clear midday light
     rows: [c269]
   - f: but by early
-    'on': two directions
+    'on': trouble was
     t: 'Early 2016: trouble from two sides'
     k: date
     at: TR
@@ -123,7 +123,7 @@ scenes:
     s: an empty wood panelled American courtroom, judge bench and jury box, late sun through tall windows
     rows: [c111, c315]
   - f: in a patent
-    'on': Carnegie Mellon
+    'on': case brought
     t: 'A patent case: Carnegie Mellon University'
     k: name
     at: TR
@@ -176,7 +176,7 @@ scenes:
     s: a single closed grey file on a long polished meeting table in an empty meeting room, morning light
     rows: [c113]
   - f: how some sales
-    'on': recorded
+    'on': how some
     t: 'The question: how some sales were recorded'
     k: key phrase
     at: TR
@@ -200,7 +200,7 @@ scenes:
     rows: [c113]
     q: {who: Marvell board committee, when: 1 March 2016, where: company statement}
   - f: But it did
-    'on': too early
+    'on': find some
     t: 'But: some sales booked too early'
     k: label
     at: BL
@@ -233,7 +233,7 @@ scenes:
     s: a large modern government office building in Washington with flags, overcast sky
     rows: [c118]
     g: {design: number, id: c118, label: 'penalty Marvell agreed to pay the SEC, September 2019', places: 1}
-  - f: that it had
+  - f: misled investors
     'on': misled
     t: 'The charge: investors were misled'
     k: label
@@ -244,7 +244,7 @@ scenes:
     rows: [c119]
     people: true
   - f: It neither
-    'on': neither
+    'on': It neither
     t: Neither admitted nor denied
     k: key phrase
     at: TR
@@ -267,7 +267,7 @@ scenes:
     s: two empty leather chairs at the head of a long table in evening light, turned away
     rows: [c115]
   - f: who ran the company
-    'on': the company
+    'on': who ran
     t: The two founders who ran it
     k: key phrase
     at: TR
@@ -276,7 +276,7 @@ scenes:
     s: two empty reserved parking spaces outside a low office building at sunset, no lettering
     rows: [c115]
   - f: Sehat Sutardja and
-    'on': Weili Dai
+    'on': Sehat Sutardja
     t: Sehat Sutardja and Weili Dai
     k: name
     at: TR
@@ -285,7 +285,7 @@ scenes:
     s: a cardboard box with a desk lamp, framed picture turned away and a plant on an office desk, late sun
     rows: [c115]
   - f: The filing
-    'on': no cause
+    'on': The filing
     t: The filing gave no cause
     k: key phrase
     at: BL

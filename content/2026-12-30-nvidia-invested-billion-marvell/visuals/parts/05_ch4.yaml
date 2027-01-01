@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026.'
   pics:
   - f: One part
-    'on': Nvidia's own
+    'on': pointed straight
     t: One part aimed at Nvidia’s customers
     k: key phrase
     at: TR
@@ -16,7 +16,7 @@ scenes:
     s: a single arrow near the centre of a straw archery target, cool morning light
     rows: [c247]
   - f: By 2017
-    'on': AI was coming
+    'on': colleague had
     t: '2017 or 2018, by his account: AI coming'
     k: date
     at: BL
@@ -25,7 +25,7 @@ scenes:
     s: a whiteboard with a large simple drawn cloud shape around a plain square, marker on the tray
     rows: [c247]
   - f: and that the biggest
-    'on': their own
+    'on': companies would
     t: Cloud giants would build their own, he says
     k: key phrase
     at: TR
@@ -49,7 +49,7 @@ scenes:
     rows: [c181, c248]
     people: true
   - f: In 2019
-    'on': Avera
+    'on': called Avera
     t: '2019: Marvell buys Avera'
     k: date
     at: TR
@@ -75,14 +75,13 @@ scenes:
     g:
       points:
       - {when: December 2024, what: 'Announced: five-year agreement with AWS, custom AI products', claim: c83, state: 'on', 'on': 5-year agreement}
-      title: AMAZON
 - p: 23
   id: c4c
   headline: One outside view
   src: 'Facts: Tom''s Hardware, 2 Apr 2026.'
   pics:
   - f: And just after
-    'on': Hardware
+    'on': news site
     t: The news site Tom's Hardware, April 2026
     k: name
     at: TR
@@ -122,7 +121,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
   pics:
   - f: So on that reading
-    'on': 2 billion
+    'on': put 2
     t: 'On that reading: $2bn to its buyers'' helper'
     k: figure
     at: TR
@@ -131,7 +130,7 @@ scenes:
     s: a wooden playground seesaw at sunset with a small box on one end and a heavy box on the other
     rows: [c02, c27]
   - f: that helps
-    'on': buy less
+    'on': helps Nvidia's
     t: On that view, it helps buyers buy less
     k: key phrase
     at: BL
@@ -145,7 +144,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
   pics:
   - f: For its 2 billion
-    'on': preferred shares
+    'on': billion dollars
     t: $2bn bought preferred shares
     k: figure
     at: TR
@@ -166,7 +165,7 @@ scenes:
       terms:
       - {big: Up to 21.8m, small: 'ordinary shares, if converted', claim: c03, 'on': 22 million, colour: yellow}
       title: WHAT $2BN CAN BECOME
-  - f: or about 2.4
+  - f: ordinary ones,
     'on': 2.4 percent
     t: About 2.4% of Marvell’s shares
     k: figure
@@ -185,7 +184,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: It isn't a loan
-    'on': money back
+    'on': because Nvidia
     t: 'Not a loan: no right to the money back'
     k: label
     at: BL
@@ -194,7 +193,7 @@ scenes:
     s: a closed bank teller window with brass bars and a plain shutter, cool light
     rows: [c08]
   - f: Nor does it
-    'on': votes
+    'on': These shares
     t: Votes on some matters, not control
     k: key phrase
     at: TR
@@ -204,7 +203,7 @@ scenes:
     rows: [c42, c06]
     people: true
   - f: but not in the one
-    'on': board
+    'on': in the
     t: No vote for Marvell’s board of directors
     k: label
     at: BL
@@ -218,7 +217,7 @@ scenes:
   src: 'Facts: joint release, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: The two also
-    'on': partnership
+    'on': The two
     t: '31 March 2026: a partnership too'
     k: date
     at: BL
@@ -242,7 +241,7 @@ scenes:
       - {n: 2, text: 'Nvidia: processors, network cards, switches', 'on': Nvidia brings}
       title: ONE AI SYSTEM
   - f: and an Nvidia technology
-    'on': NVLink Fusion
+    'on': called NVLink
     t: NVLink Fusion links the two
     k: name
     at: TR
@@ -256,7 +255,7 @@ scenes:
   src: 'Facts: joint release, 31 Mar 2026.'
   pics:
   - f: So a customer
-    'on': own AI chip
+    'on': design its
     t: A customer’s own chip, made with Marvell
     k: key phrase
     at: BL
@@ -265,7 +264,7 @@ scenes:
     s: a single empty square socket on a large board ringed by many small components, overhead view
     rows: [c304]
   - f: and still have
-    'on': Nvidia parts
+    'on': have Nvidia
     t: And still with Nvidia parts around it
     k: key phrase
     at: TR
@@ -274,7 +273,7 @@ scenes:
     s: one gold coloured chip surrounded by several green lit chips on a board, close
     rows: [c304]
   - f: They'll also work
-    'on': light
+    'on': also work
     t: They will also work on data by light
     k: label
     at: TR
@@ -301,7 +300,7 @@ scenes:
       note: 13 May 2026
       lines:
       - {text: personally working with his counterpart at Nvidia, 'on': personally}
-  - f: But the announcement
+  - f: no reason
     'on': no reason
     t: The release gives no reason for the cash
     k: key phrase
@@ -350,7 +349,7 @@ scenes:
     rows: [c274]
     q: {who: Jensen Huang, when: 31 March 2026, where: CNBC}
   - f: the circle of
-    'on': building on
+    'on': of companies
     t: 'Ecosystem: firms building on Nvidia tech'
     k: label
     at: BL
@@ -360,7 +359,7 @@ scenes:
     rows: [c314]
     people: true
   - f: With Marvell
-    'on': needs
+    'on': made to
     t: 'With Marvell: chips made to buyers'' needs'
     k: key phrase
     at: TR
@@ -374,7 +373,7 @@ scenes:
   src: 'Facts: CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: Asked about
-    'on': investor
+    'on': Nvidia wanted
     t: Asked about the $2bn of stock
     k: key phrase
     at: BL
@@ -408,7 +407,7 @@ scenes:
     rows: [c277]
     q: {who: Matt Murphy, when: 31 March 2026, where: CNBC}
   - f: Both men
-    'on': interest
+    'on': an interest
     t: Both men have an interest in the story
     k: key phrase
     at: TR
@@ -422,7 +421,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: Two months later
-    'on': Taipei
+    'on': Huang joined
     t: '2 June 2026: Huang joins Murphy on stage'
     k: date
     at: BL
@@ -431,7 +430,7 @@ scenes:
     s: a large conference stage with two bright spotlights and a packed dim audience seen from behind
     rows: [c21, c16]
   - f: and spoke about
-    'on': their own chips
+    'on': want to
     t: Customers who design their own chips
     k: key phrase
     at: TR
@@ -466,7 +465,7 @@ scenes:
     q: {who: Jensen Huang, when: 2 June 2026, where: Taipei}
     people: true
   - f: He wasn't
-    'on': CNBC answer
+    'on': investment there
     t: 'Our reading: not about the $2bn, but it fits'
     k: key phrase
     at: BL

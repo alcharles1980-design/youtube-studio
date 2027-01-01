@@ -7,7 +7,7 @@ scenes:
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026.'
   pics:
   - f: Nvidia paid
-    'on': 2 billion
+    'on': paid 2
     t: $2 billion, in cash
     k: figure
     at: TR
@@ -16,7 +16,7 @@ scenes:
     s: thick bundles of plain banknotes with blank paper bands stacked high on a brushed steel table, warm side light, close
     rows: [c02]
   - f: for a stake
-    'on': Marvell
+    'on': company, Marvell
     t: A stake in Marvell, 31 March 2026
     k: date
     at: BL
@@ -63,7 +63,7 @@ scenes:
       lines:
       - {text: 'Our current competitors include:', 'on': five weeks}
       - {text: 'Marvell Technology, Inc', 'on': Marvell}
-  - f: in networking
+  - f: networking, the
     'on': networking
     t: 'Networking: gear that links computers'
     k: key phrase
@@ -77,9 +77,9 @@ scenes:
   headline: Why pay a competitor?
   src: 'Facts: joint release, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - {f: So why, 'on': money, t: 'Why pay a competitor?', k: key phrase, at: LB, sh: w o g p w, set: two runners on a track, s: 'two runners in plain kit side by side on a red athletics track seen from behind, low evening sun', people: true}
+  - {f: So why, 'on': would Nvidia, t: 'Why pay a competitor?', k: key phrase, at: LB, sh: w o g p w, set: two runners on a track, s: 'two runners in plain kit side by side on a red athletics track seen from behind, low evening sun', people: true}
   - f: into a company
-    'on': competitor
+    'on': company its
     t: A company its own report calls a competitor
     k: label
     at: TR
@@ -88,7 +88,7 @@ scenes:
     s: an open thick report with one line under a yellow highlighter, the print too soft to read, lamp
     rows: [c23]
   - f: The announcement
-    'on': no reason
+    'on': gave no
     t: 'The announcement: no reason for the cash'
     k: label
     at: TR
@@ -101,10 +101,9 @@ scenes:
   headline: Huang was asked that morning
   src: 'Facts: CNBC, 31 Mar 2026.'
   pics:
-  - {f: But Jensen, 'on': Jensen Huang, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: w i g p w, set: television studio behind cameras, s: 'a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue
-      lights'}
+  - {f: But Jensen, 'on': But Jensen, t: 'Jensen Huang, who runs Nvidia', k: name, at: BL, sh: w i g p w, set: television studio behind cameras, s: 'a bright television studio seen from behind two large cameras, an empty anchor desk, orange and blue lights'}
   - f: was asked
-    'on': television
+    'on': it on
     t: Asked on CNBC, 31 March 2026
     k: date
     at: TR
@@ -112,8 +111,8 @@ scenes:
     set: studio camera lens
     s: very close view of a television camera lens with a red lamp lit, blurred studio lights behind
     rows: [c273]
-  - {f: We'll set, 'on': the filings, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
-  - {f: and the story, 'on': the man, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
+  - {f: We'll set, 'on': set his, t: 'His answer, set against the filings', k: key phrase, at: BL, sh: m i g p w, set: stack of filing folders, s: 'a tall stack of plain card filing folders and binders on a long library table, warm lamp'}
+  - {f: and the story, 'on': of the, t: The man who runs Marvell, k: key phrase, at: TR, sh: w o g p c, set: man walking to an office at dusk, s: 'a lone man in a dark jacket seen from behind walking toward a lit office building at dusk, wet pavement',
     people: true}
 - p: 3
   id: h05
@@ -121,7 +120,7 @@ scenes:
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
   pics:
   - f: His name
-    'on': Matt Murphy
+    'on': His name
     t: Matt Murphy, chief executive, Marvell
     k: name
     at: BL
@@ -130,7 +129,7 @@ scenes:
     s: a wide empty conference stage seen from the back of a dark hall, one small white spotlight, rows of seats
     rows: [c286]
   - f: On 2 June
-    'on': Taipei
+    'on': a stage
     t: 2 June 2026, on a stage in Taipei
     k: date
     at: TR

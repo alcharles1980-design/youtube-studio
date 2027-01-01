@@ -44,7 +44,7 @@ scenes:
       rings:
       - {share: 0.84, shown: 84%, label: of sales came from data centres, claim: c175, 'on': '84', colour: yellow}
       title: EVERY $100 OF SALES, AUG TO OCT 2026
-  - f: the huge halls
+  - f: halls of
     'on': halls of computers
     t: 'Data centres: huge halls of computers'
     k: key phrase
@@ -58,7 +58,7 @@ scenes:
   headline: Not mainly AI chips, he says
   pics:
   - f: You might
-    'on': AI chips
+    'on': might guess
     t: You might guess AI chips
     k: key phrase
     at: BL
@@ -105,10 +105,10 @@ scenes:
   id: pr4
   headline: What he bet, what he gave up
   pics:
-  - {f: To see, 'on': bet on, t: 'What did Murphy bet on?', k: key phrase, at: TR, sh: m i g p w, set: chess board mid game, s: 'a wooden chess board mid game, one tall piece pushed far forward, warm low light'}
+  - {f: To see, 'on': we'll follow, t: 'What did Murphy bet on?', k: key phrase, at: TR, sh: m i g p w, set: chess board mid game, s: 'a wooden chess board mid game, one tall piece pushed far forward, warm low light'}
   - {f: and what he, 'on': handed over, t: 'And what did he hand over?', k: key phrase, at: BL, sh: c i g p w, set: keys passed between hands, s: 'two hands passing a ring of plain brass keys across a dark wooden counter, close', people: true}
   - f: The company he
-    'on': kitchen table
+    'on': over began
     t: It began at a kitchen table
     k: key phrase
     at: TR
