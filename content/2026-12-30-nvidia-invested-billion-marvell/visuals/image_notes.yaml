@@ -53,9 +53,10 @@ images:
     setting: single press sheet on a lectern
   mv_p02_04:
     p: 2
-    note: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
-      narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin,
-      wearing a black leather jacket over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green.
+    note: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
+      and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin
+      narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing
+      a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green.
     w: 1920
     h: 1088
     setting: painted portrait h04
@@ -84,9 +85,11 @@ images:
     people: true
   mv_p03_01:
     p: 3
-    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
-      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
-      suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground of deep cobalt blue and light blue.
+    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
+      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
+      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
+      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground
+      of deep cobalt blue and light blue.
     w: 1920
     h: 1088
     setting: painted portrait h05
@@ -184,10 +187,10 @@ images:
     setting: family kitchen at night lit
   mv_p07_01:
     p: 7
-    note: Sehat Sutardja, a stocky man in his late forties with a round full face, broad cheeks and a soft double chin, very short black hair standing up like a brush on top and slightly grey at the sides,
-      a high rounded hairline, a large bare forehead, thin faint eyebrows, narrow dark eyes behind thin rimless oval glasses with fine metal arms, a short broad nose, full lips in a small closed smile,
-      clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and
-      terracotta.
+    note: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and creases from nose to mouth, black hair cropped very
+      short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval
+      rimless glasses, only thin silver metal arms and a thin silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a
+      black shirt and a dark grey tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and terracotta.
     w: 1920
     h: 1088
     setting: painted portrait c1a
@@ -224,9 +227,10 @@ images:
     setting: chip beside a small tree
   mv_p08_02:
     p: 8
-    note: Weili Dai, a woman in her forties with a soft oval face and full cheeks, very long dark brown hair in masses of tight small corkscrew curls falling well past her shoulders, a thick curly fringe
-      covering her forehead, thin eyebrows, narrow dark eyes, a small rounded nose, full lips with deep pink lipstick in a small smile, no glasses, fair skin, wearing a plain black long sleeved round neck
-      top. Head and shoulders, turned slightly to the left, plain two colour painted ground of rose and plum.
+    note: Weili Dai, an older woman of fifty five, a senior company chairwoman, with a soft oval face, full cheeks beginning to sag, deep smile lines from nose to mouth, wrinkles under and beside the eyes,
+      a soft chin and a lined neck, very long dark brown hair in masses of tight small frizzy corkscrew curls, tightly permed from the roots, falling well past the shoulders, a thick tightly curled fringe
+      covering the forehead, narrow dark eyes, a small rounded nose, full lips with pink lipstick in a small smile, matt pale skin, wearing a plain black long sleeved round neck top. Head and shoulders,
+      turned slightly to the left, plain two colour painted ground of rose and plum.
     w: 1920
     h: 1088
     setting: painted portrait c1c
@@ -476,9 +480,11 @@ images:
     setting: server rack key in lock
   mv_p16_04:
     p: 16
-    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
-      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
-      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of violet and amber.
+    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
+      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
+      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
+      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted
+      ground of violet and amber.
     w: 1920
     h: 1088
     setting: painted portrait c2g
@@ -581,9 +587,11 @@ images:
     setting: ship loaded with crates
   mv_p20_01:
     p: 20
-    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
-      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
-      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, turned slightly to the left, plain two colour painted ground of crimson and gold.
+    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
+      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
+      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
+      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, turned slightly to the left, plain two colour
+      painted ground of crimson and gold.
     w: 1920
     h: 1088
     setting: painted portrait c3f
@@ -867,9 +875,10 @@ images:
     setting: interview chairs under studio lights
   mv_p26_07:
     p: 26
-    note: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
-      narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin,
-      wearing a black leather jacket over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt blue.
+    note: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
+      and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin
+      narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing
+      a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of copper and teal.
     w: 1920
     h: 1088
     setting: painted portrait c4j
@@ -904,9 +913,11 @@ images:
     setting: rack of many maker boxes
   mv_p27_03:
     p: 27
-    note: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
-      narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin,
-      wearing a black leather jacket over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt blue.
+    note: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
+      and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin
+      narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing
+      a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders on the left third, turned slightly to the right, plain two colour painted ground of lemon yellow and cobalt
+      blue.
     w: 1920
     h: 1088
     setting: painted portrait c4kb
@@ -1124,9 +1135,11 @@ images:
     setting: candle lit dinner table for two
   mv_p31_02:
     p: 31
-    note: Michael Hurlston, a lean broad shouldered man in his fifties with a long lean face, a strong jaw and lined hollow cheeks, short thick salt and pepper grey hair brushed forward to one side with
-      a full straight hairline, low straight eyebrows, deep set pale blue green eyes, a long straight strong nose, thin closed lips with almost no smile, clean shaven, no glasses, tanned skin, wearing a
-      navy suit jacket, a pale blue shirt and a dark grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of slate blue and orange.
+    note: Michael Hurlston, a lean broad shouldered American business executive in his late fifties with a long narrow lean face, high cheekbones, a strong jaw, hollow cheeks with a vertical crease on each
+      side of the mouth, thick salt and pepper hair in a short classic executive haircut, four centimetres long on top with texture, combed forward and to the side, dark grey on top and silver at the sides,
+      a full straight hairline, low straight light brown eyebrows, small deep set pale grey green eyes, a long straight narrow nose, thin closed lips with a faint calm smile, clean shaven, no glasses, even
+      golden tanned skin, relaxed brow, wearing a navy pinstripe suit jacket, a light blue shirt and a grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of
+      slate blue and orange.
     w: 1920
     h: 1088
     setting: painted portrait c6a
@@ -1243,9 +1256,11 @@ images:
     people: true
   mv_p32_11:
     p: 32
-    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
-      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
-      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive green and sand.
+    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
+      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
+      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
+      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive
+      green and sand.
     w: 1920
     h: 1088
     setting: painted portrait c6eb
@@ -1655,9 +1670,11 @@ images:
     setting: open notebook and pen
   mv_p43_05:
     p: 43
-    note: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
-      light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
-      suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted ground of indigo and coral.
+    note: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
+      a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat
+      dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean
+      shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, looking straight ahead, plain two colour painted
+      ground of indigo and coral.
     w: 1920
     h: 1088
     setting: painted portrait cz2c

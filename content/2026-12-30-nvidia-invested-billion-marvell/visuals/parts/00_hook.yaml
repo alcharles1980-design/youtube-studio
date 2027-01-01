@@ -124,7 +124,7 @@ scenes:
     at: BL
     sh: c i g i w
     set: painted portrait h04
-    s: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows, narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin, wearing a black leather jacket over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green
+    s: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin narrow rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing a black leather jacket with the collar up over a black crew neck shirt. Head and shoulders, turned slightly to the left, plain two colour painted ground of jade green and dark green
     portrait: true
     people: true
     rows: [c273]
@@ -152,7 +152,7 @@ scenes:
     at: BL
     sh: c i g i w
     set: painted portrait h05
-    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground of deep cobalt blue and light blue
+    s: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead, a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders, turned slightly to the right, plain two colour painted ground of deep cobalt blue and light blue
     rows: [c286]
     portrait: true
     people: true

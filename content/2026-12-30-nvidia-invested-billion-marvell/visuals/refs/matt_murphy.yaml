@@ -22,7 +22,93 @@ features:
   mouth: thin lips, small smile showing the upper teeth
   ears: large, stand out from the head
   build: slim; dark charcoal jacket over an open collared light blue shirt
-description: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows,
-  light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal
-  suit jacket over an open collared light blue shirt
-looks: {}
+description: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead,
+  a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat dark
+  brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean shaven,
+  no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt
+looks:
+  mv_p03_01:
+    round: 2
+    features:
+      hair: miss
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: near
+      brows: near
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 3effa150b0edbf595c76b999234e056f3096a62c67cd1d81f66a4deed71ac2e7
+    result: REPAINT
+  mv_p16_04:
+    round: 2
+    features:
+      hair: miss
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: near
+      brows: near
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 748395f94cde86008c79b8f7932112a3b4b6be9a9d2eccfa096c31ca304192b7
+    result: REPAINT
+  mv_p20_01:
+    round: 2
+    features:
+      hair: miss
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: near
+      brows: near
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: f3edce67ab615c37bb70578b6cc806afd1f39693c308ca1859082bae4f14d6b2
+    result: REPAINT
+  mv_p32_11:
+    round: 2
+    features:
+      hair: miss
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: near
+      brows: near
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 3783931ee83f2c597c4608e241dd2a0bcfb6de1e35d66873a428d18e54a8afa5
+    result: REPAINT
+  mv_p43_05:
+    round: 2
+    features:
+      hair: miss
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: near
+      brows: near
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 33e27e31b9d986ce418a3d0d7370df9334a910cf7be1655cffcb48bcb17afc8a
+    result: REPAINT

@@ -22,7 +22,24 @@ features:
   mouth: full lips, small closed smile
   ears: medium, close to the head
   build: stocky; black shirt, dark patterned tie, grey jacket
-description: Sehat Sutardja, a stocky man in his late forties with a round full face, broad cheeks and a soft double chin, very short black hair standing up like a brush on top and slightly grey at the
-  sides, a high rounded hairline, a large bare forehead, thin faint eyebrows, narrow dark eyes behind thin rimless oval glasses with fine metal arms, a short broad nose, full lips in a small closed smile,
-  clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark patterned tie
-looks: {}
+description: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and creases from nose to mouth, black hair cropped very
+  short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval rimless
+  glasses, only thin silver metal arms and a thin silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt
+  and a dark grey tie
+looks:
+  mv_p07_01:
+    round: 2
+    features:
+      hair: match
+      hairline: match
+      face: near
+      glasses: near
+      facial_hair: match
+      age: near
+      brows: near
+      eyes: match
+      nose: match
+      mouth: match
+      build: match
+    sha256: 8e77815e044d528871960c1bdf8fa8fe081c0898edc9d6508d4753a07be6d088
+    result: REPAINT

@@ -22,7 +22,59 @@ features:
   mouth: wide smile showing the upper teeth
   ears: large, long lobes
   build: solid; black leather jacket over a black crew neck shirt
-description: Jensen Huang, a solid man of about sixty with a broad rounded square face and full cheeks, thick silver grey hair swept back to one side from a side parting, a high forehead, thin pale eyebrows,
-  narrow smiling dark brown eyes behind thin rectangular glasses with black upper rims, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven, warm tan skin, wearing
-  a black leather jacket over a black crew neck shirt
-looks: {}
+description: Jensen Huang, a man of about sixty with a broad face, high wide cheekbones, firm cheeks and a jaw narrowing to a rounded chin, thick wavy silver grey hair medium short, parted high on one side
+  and swept up and back off the forehead, full at the sides, a tall fully bare forehead with an arched hairline, very sparse pale grey eyebrows that hardly show, narrow smiling dark brown eyes, thin narrow
+  rectangular half rim glasses with a black upper rim, a broad nose with a rounded tip, a wide smile showing the upper teeth, large ears, clean shaven smooth upper lip, warm tan skin, wearing a black leather
+  jacket with the collar up over a black crew neck shirt
+looks:
+  mv_p02_04:
+    round: 2
+    features:
+      hair: near
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: match
+      brows: miss
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 2e82cf8a49ea5075268d3505ff5b2251f518a03f9c5c5df76e3125c5e92c475d
+    result: REPAINT
+  mv_p26_07:
+    round: 2
+    features:
+      hair: near
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: match
+      brows: miss
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 0628adf61bd467e56787212de71bac03d7c59bf5aca58b82b1632bd8e119b519
+    result: REPAINT
+  mv_p27_03:
+    round: 2
+    features:
+      hair: near
+      hairline: near
+      face: near
+      glasses: match
+      facial_hair: match
+      age: match
+      brows: miss
+      eyes: match
+      nose: match
+      mouth: near
+      ears: match
+      build: match
+    sha256: 40705ca306e94aa6791b441792fdfa6c8cb6451949a6c963c7b2fae18b0fe743
+    result: REPAINT

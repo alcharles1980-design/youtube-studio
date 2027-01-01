@@ -13,7 +13,7 @@ scenes:
     at: BL
     sh: c i g i c
     set: painted portrait c1a
-    s: Sehat Sutardja, a stocky man in his late forties with a round full face, broad cheeks and a soft double chin, very short black hair standing up like a brush on top and slightly grey at the sides, a high rounded hairline, a large bare forehead, thin faint eyebrows, narrow dark eyes behind thin rimless oval glasses with fine metal arms, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and terracotta
+    s: Sehat Sutardja, a stocky man in his early fifties with a large rounded square face, broad cheeks, a firm heavy jaw, lines under the eyes and creases from nose to mouth, black hair cropped very short all over like a crew cut, bristly on top, grey at the sides, a receding high rounded hairline and a very large bare forehead, faint sparse eyebrows, narrow dark eyes behind small narrow oval rimless glasses, only thin silver metal arms and a thin silver bridge, a short broad nose, full lips in a small closed smile, clean shaven, light tan skin, wearing a silver grey suit jacket over a black shirt and a dark grey tie. Head and shoulders, looking straight ahead, plain two colour painted ground of ochre and terracotta
     rows: [c90]
     portrait: true
     people: true
@@ -72,7 +72,7 @@ scenes:
     at: TR
     sh: c i g i c
     set: painted portrait c1c
-    s: Weili Dai, a woman in her forties with a soft oval face and full cheeks, very long dark brown hair in masses of tight small corkscrew curls falling well past her shoulders, a thick curly fringe covering her forehead, thin eyebrows, narrow dark eyes, a small rounded nose, full lips with deep pink lipstick in a small smile, no glasses, fair skin, wearing a plain black long sleeved round neck top. Head and shoulders, turned slightly to the left, plain two colour painted ground of rose and plum
+    s: Weili Dai, an older woman of fifty five, a senior company chairwoman, with a soft oval face, full cheeks beginning to sag, deep smile lines from nose to mouth, wrinkles under and beside the eyes, a soft chin and a lined neck, very long dark brown hair in masses of tight small frizzy corkscrew curls, tightly permed from the roots, falling well past the shoulders, a thick tightly curled fringe covering the forehead, narrow dark eyes, a small rounded nose, full lips with pink lipstick in a small smile, matt pale skin, wearing a plain black long sleeved round neck top. Head and shoulders, turned slightly to the left, plain two colour painted ground of rose and plum
     rows: [c98]
     portrait: true
     people: true

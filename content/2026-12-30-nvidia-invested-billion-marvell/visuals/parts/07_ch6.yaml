@@ -22,7 +22,7 @@ scenes:
     at: TR
     sh: c i g i w
     set: painted portrait c6a
-    s: Michael Hurlston, a lean broad shouldered man in his fifties with a long lean face, a strong jaw and lined hollow cheeks, short thick salt and pepper grey hair brushed forward to one side with a full straight hairline, low straight eyebrows, deep set pale blue green eyes, a long straight strong nose, thin closed lips with almost no smile, clean shaven, no glasses, tanned skin, wearing a navy suit jacket, a pale blue shirt and a dark grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of slate blue and orange
+    s: Michael Hurlston, a lean broad shouldered American business executive in his late fifties with a long narrow lean face, high cheekbones, a strong jaw, hollow cheeks with a vertical crease on each side of the mouth, thick salt and pepper hair in a short classic executive haircut, four centimetres long on top with texture, combed forward and to the side, dark grey on top and silver at the sides, a full straight hairline, low straight light brown eyebrows, small deep set pale grey green eyes, a long straight narrow nose, thin closed lips with a faint calm smile, clean shaven, no glasses, even golden tanned skin, relaxed brow, wearing a navy pinstripe suit jacket, a light blue shirt and a grey patterned tie. Head and shoulders, looking straight ahead, plain two colour painted ground of slate blue and orange
     rows: [c210]
     portrait: true
     people: true
@@ -267,7 +267,7 @@ scenes:
     at: R
     sh: c i g i w
     set: painted portrait c6eb
-    s: Matt Murphy, a slim man of about fifty with a long narrow lean face, a high forehead, very short neat dark brown hair combed flat to one side and grey at the temples, straight flat dark eyebrows, light hazel green eyes, a long straight narrow nose, thin lips in a small friendly smile, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive green and sand
+    s: Matt Murphy, a slim American business executive in his middle fifties, a long narrow oval face with lean cheeks and smooth skin, crow's feet and light creases from nose to mouth, a high forehead, a classic short neat executive haircut, dark brown hair about four centimetres long on top combed smoothly to the side from a side parting, grey at the temples and short grey sides, straight flat dark brown eyebrows, small light hazel green eyes, a long straight narrow nose, very thin lips in a friendly half open smile showing the upper teeth, large ears that stand out from the head, clean shaven, no glasses, light tanned skin, wearing a dark charcoal suit jacket over an open collared light blue shirt. Head and shoulders on the left third, close, plain two colour painted ground of olive green and sand
     rows: [c204]
     q: {who: Matt Murphy, when: 2 December 2026, where: UBS conference}
     portrait: true

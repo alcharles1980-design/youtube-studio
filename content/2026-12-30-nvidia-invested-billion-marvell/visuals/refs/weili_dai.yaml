@@ -22,6 +22,23 @@ features:
   mouth: full lips, deep pink lipstick
   ears: hidden by the hair
   build: medium; plain black top with long sleeves
-description: Weili Dai, a woman in her forties with a soft oval face and full cheeks, very long dark brown hair in masses of tight small corkscrew curls falling well past her shoulders, a thick curly fringe
-  covering her forehead, thin eyebrows, narrow dark eyes, a small rounded nose, full lips with deep pink lipstick in a small smile, no glasses, fair skin, wearing a plain black long sleeved round neck top
-looks: {}
+description: Weili Dai, an older woman of fifty five, a senior company chairwoman, with a soft oval face, full cheeks beginning to sag, deep smile lines from nose to mouth, wrinkles under and beside the
+  eyes, a soft chin and a lined neck, very long dark brown hair in masses of tight small frizzy corkscrew curls, tightly permed from the roots, falling well past the shoulders, a thick tightly curled fringe
+  covering the forehead, narrow dark eyes, a small rounded nose, full lips with pink lipstick in a small smile, matt pale skin, wearing a plain black long sleeved round neck top
+looks:
+  mv_p08_02:
+    round: 2
+    features:
+      hair: near
+      hairline: match
+      face: near
+      glasses: match
+      facial_hair: match
+      age: miss
+      brows: match
+      eyes: near
+      nose: match
+      mouth: match
+      build: match
+    sha256: cc2899607671000bd42e8a0800a8425081140eafc3d4d196b9716bd3e4e79f91
+    result: REPAINT
