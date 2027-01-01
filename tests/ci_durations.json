@@ -214,6 +214,7 @@
  "test_scene_facts.py": 1.1,
  "test_scene_limits.py": 4.1,
  "test_scene_seams.py": 6.5,
+ "test_accept_early.py": 0.3,
  "test_scorecard_accepted.py": 0.1,
  "test_screen_sha.py": 0.1,
  "test_screen_words.py": 0.3,
