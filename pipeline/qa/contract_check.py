@@ -977,7 +977,7 @@ def script_accepted(v):
     v = pathlib.Path(v).resolve()
     try:
         d = engine.gate_decision(v, '4')
-        if d.get('accepted'): return True, f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
+        if d.get('accepted'): return True, f"{d['word']['by']} accepted the script ({d['word']['date']}, under Albert's mandate)" if d['word'].get('by') else f"Albert accepted the script ({d['word']['date']}, his recorded yes on the gate-4 rounds box)"
     except Exception: pass
     out = []; check_cold_viewer(v, lambda l, m: out.append((l, m)), 'render')
     bad = [m for l, m in out if l == 'FAIL']
@@ -1311,6 +1311,7 @@ def _accepted_after(v, key, nm):
     word = info.get('word') or ('', '')
     if not (info.get('ok') and info.get('accepted') and nm[:10] and word[0] >= nm[:10]): return None
     e = versions.engine; import approve
+    if info.get('by'): return word if word[0] >= max(e.round_dates(v, kind), default='') else None      # the chief of staff's accept under Albert's mandate: kept in ops/chief_log.jsonl, not in his approvals
     every = e.ledger_rows()
     def his(rows):
         return [r for r in rows if r['video'] == pathlib.Path(v).resolve().name and r['yn'] == 'yes' and e._norm(r['words']) == e._norm(word[1])

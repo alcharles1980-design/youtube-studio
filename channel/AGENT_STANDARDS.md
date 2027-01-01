@@ -36,6 +36,7 @@ template and the agent files it touches.
 | Package (packager), safety (compliance-officer) | PACKAGING.md, POLICY.md | package_check; safety_check |
 | Showrunner | ENGINE.md, TEAM.md, this page | every agent brief starts "Read channel/AGENT_STANDARDS.md and your agent file first"; `python3 scripts/pre_albert.py content/<folder> --opening|--render <video>` PASS, then stills looked at and the piece listened to, before ANYTHING is sent to Albert; a showrunner edit goes through fact_diff and the same fact review as anyone's; every reviewer brief carries the script sha and the outputs of the tools the reviewer cannot run (ai_tells, fact_diff, pace_check); reviews are of the CURRENT version only |
 | Whole operation (project-manager; added 17 Dec 2026) | ENGINE.md, TEAM.md (dated lines 17 Dec 2026), `ops/asks.yaml`, `ops/SCHEDULES.md` | `python3 scripts/pm.py check` exit code and the REAL list are in the note; every REAL finding has its clearing command; nothing ticked, asked or changed by this agent; the sweep (`pm.py sweep`) ran when it is the weekly run |
+| Decisions that wait on Albert (chief-of-staff; added 31 Dec 2026) | docs/CHIEF_OF_STAFF.md, `ops/mandate.yaml`, his earlier words (`scripts/kb.py find`) | `python3 scripts/chief.py check` PASS; every decision names its reason, its evidence and the way back; nothing in his name; what is his goes to him in the one daily message |
 
 
 ### 2a. Stage order (the one place; added 14 Dec 2026, setup review; ours, in force, awaiting Albert's confirmation)

@@ -267,6 +267,13 @@ def _passed(folder, kind):
     return bool(rows) and (rows[-1].get('verdict') or '').upper() == 'PASS'
 
 
+def chief_words(folder, sec):
+    """What the chief of staff decided on this rounds box under Albert's mandate and he has not taken back (docs/CHIEF_OF_STAFF.md): the same shape as decision_words, with `by`; never his words."""
+    if not (ROOT / 'ops/mandate.yaml').is_file(): return []
+    import chief
+    return chief.round_words(pathlib.Path(folder).name, sec) if chief.ROOT == ROOT else []
+
+
 def rounds_snapshot(folder, sec):
     return {k: len(round_dates(folder, k)) for k, (s, _) in ROUNDS_BOX.items() if s == sec}
 
@@ -276,7 +283,7 @@ def gate_decision(folder, sec, new_round=False):
     rework (a valid no with a round left), word (the last valid word or None), box (the rounds box text or None), limit)."""
     kinds = [k for k, (s, _) in ROUNDS_BOX.items() if s == sec]; limit = round_limit()
     dates = {k: round_dates(folder, k) for k in kinds}
-    words = decision_words(folder, sec)
+    words = sorted(decision_words(folder, sec) + chief_words(folder, sec), key=lambda w: (w['date'], sum(w['counts'].values()), not w.get('by')))      # same day, same rounds: Albert's own word is the last
     def at(w, k): return w['counts'].get(k, sum(1 for x in dates[k] if x <= w['date'].isoformat()))
     last = words[-1] if words else None
     # 18 Dec 2026: his yes decides the kinds that had reached the limit when he said it (`decided`); a kind of the same section still under its
@@ -312,7 +319,7 @@ def round_check(folder, kind, new_round=False):
     elif n <= limit: ok = True
     elif new_round: ok = n <= d['allowed'][kind]
     else: ok = d['accepted'] or n <= d['allowed'][kind]
-    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, box=ROUNDS_BOX[kind], accepted=d['accepted'])
+    return dict(rounds=n, limit=limit, ok=ok, need=(None if ok else (n if new_round else d['allowed'][kind] + 1)), word=word, by=(w or {}).get('by', ''), box=ROUNDS_BOX[kind], accepted=d['accepted'])
 
 
 def rounds_allowed(folder, rounds_box_text=None):

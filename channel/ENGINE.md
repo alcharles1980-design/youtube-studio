@@ -123,6 +123,8 @@ scheduled pass with nobody watching, it is the one message at the end of the pas
 videos are waiting, one message lists them all. While waiting, the engine works on the other video. His notes go into
 the repo the same day (QUALITY_STANDARD section 1, item 11).
 
+(Dated line, 31 Dec 2026 ET, mandate M1, Albert: "Build out option 2") Before any question goes to him: `python3 scripts/chief.py may <kind or ask id>`. Review rounds, scripts that meet his standard, pictures, draft titles and thumbnails, the order of work and spending inside the limits are decided by the chief of staff in its own name (docs/CHIEF_OF_STAFF.md). The full cut, the package and the upload stay his.
+
 ## 5. The brakes (the engine stops itself; it never argues with a brake)
 | Brake | Rule |
 |---|---|

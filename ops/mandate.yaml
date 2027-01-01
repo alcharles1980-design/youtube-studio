@@ -8,10 +8,10 @@ scope: youtube-studio only (he named no scope; the other projects are out until 
 reverse_after: 2        # this many of a kind's last 10 decisions reversed by Albert: that kind goes back to him
 backtest_min: 0.8       # a kind tested on 5 or more of his past answers needs this share right, or it goes back to him
 kinds:
-  review_round: {lane: chief, what: 'one more review round, or stop and accept the work as it stands', rule: 'Accept when every blocking check passes and no REAL finding is open; else one more round. Never more than the round limit plus one.'}
+  review_round: {lane: chief, what: 'one more review round, or stop and accept the work as it stands', rule: 'New or changed work, or a last round with several problems: one more round. A last round with 0 to 2 problems, all fixed: accept. Once a finished film exists, he would rather watch it than wait.'}
   script_accept: {lane: chief, what: 'accept a script that meets the standard', rule: 'Score 83 or more, the fact check of this draft PASS, the viewer test PASS: accept (his standing rule of 31 Dec 2026).'}
   pictures: {lane: chief, what: 'pictures, portraits and looks inside the approved style', rule: 'SpaceX v7 is the style. Real, vivid, relevant to the spoken words, never a cartoon; a face only when it passed docs/PORTRAITS.md.'}
-  packaging_draft: {lane: chief, what: 'titles, thumbnails and descriptions before the final package', rule: "The angle with the best demand evidence; the thumbnail in the film's own look; words that the film keeps."}
+  packaging_draft: {lane: chief, what: 'titles, thumbnails and descriptions before the final package', rule: 'The angle with the best demand evidence. The thumbnail in the painted style of the film, the person known at a glance, never a generic place. The title may name the life story when the film tells it. Nothing here is final before he sees the package.'}
   topic_next: {lane: chief, what: 'which topic of the list he agreed starts next', rule: 'Only topics he has named or the launch order. A new topic is his.'}
   work_order: {lane: chief, what: 'what is done first, which change ships first, how many helpers', rule: 'What makes everything after it faster goes first. At most three helpers.'}
   spend_in_limits: {lane: chief, what: 'a paid run inside every limit', rule: 'Checked by this tool against ops/engine.json: run, video and month.'}

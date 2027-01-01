@@ -4,7 +4,8 @@
   python3 scripts/chief.py queue                                   what waits: what the chief may decide now, and what is Albert's
   python3 scripts/chief.py may <kind|ask-id> [--usd N] [--video content/<folder>]     may it decide this? (exit 0 yes, 3 Albert's)
   python3 scripts/chief.py decide (--ask ID | --kind K --about "<the question>") --choice "..." --why "..." --evidence "<file or command and its result>" --undo "<how to take it back>"
-                                  [--usd N] [--video content/<folder>] [--sure high|medium]
+                                  [--usd N] [--video content/<folder>] [--sure high|medium] [--review cold|viewer|pictures|opening --answer accept|another-round]
+                                  with --review the engine goes by it: the work moves on, or one more round may be launched
   python3 scripts/chief.py reverse D-NNN --words "<Albert's exact words>" --source "<where and when>"      his word wins; the question is open again or settled by him
   python3 scripts/chief.py brief [--days 1]                        the one daily message: decided, his to decide, track record
   python3 scripts/chief.py record                                  how often it was right, by kind
@@ -66,6 +67,16 @@ def delegated_asks():
     except No: return {}
 
 
+def round_words(video, sec):
+    """for engine.gate_decision: this video's standing decisions on one rounds box, in its own shape and under the chief's own name"""
+    import datetime
+    try:
+        if mandate()['status'] != 'on': return []
+        rows = [r for r in standing().values() if r.get('sec') == sec and pathlib.Path(r.get('video') or '').name == video]
+    except No: return []
+    return [dict(date=datetime.date.fromisoformat(r['at'][:10]), yn='yes' if r['answer'] == 'accept' else 'no', words=f'{r["id"]}: {r["choice"]}', counts=r['counts'], by=f'the chief of staff ({r["id"]})') for r in rows]
+
+
 def record():
     """-> {kind: (decided, reversed among its last 10)}"""
     rows = log(); gone = {r['of'] for r in rows if r['what'] == 'reverse'}; by = {}
@@ -79,7 +90,7 @@ def tested():
     except (OSError, ValueError, KeyError): return {}
 
 
-def may(kind, usd=None, video=None):
+def may(kind, usd=None, video=None, bare=False):
     """-> the mandate, or raises No with the reason it is Albert's."""
     m = mandate()
     if m['status'] != 'on': raise No('the mandate is off: everything is Albert\'s')
@@ -91,6 +102,7 @@ def may(kind, usd=None, video=None):
     if back >= m.get('reverse_after', 2): raise No(f'{kind} went back to Albert: he reversed {back} of its last {min(n, 10)} decisions')
     right, of = tested().get(kind, (0, 0))
     if of >= 5 and right / of < m.get('backtest_min', .8): raise No(f'{kind} is Albert\'s for now: it guessed only {right} of {of} of his past answers')
+    if bare: return m      # the kind alone, for the list of what waits
     if usd is not None:
         try: money(float(usd), video)
         except ValueError: raise No('--usd must be a number')
@@ -113,22 +125,48 @@ def money(usd, video):
         if not isinstance(cap, (int, float)) or had + usd > cap: raise No(f'${usd:.2f} on top of ${had:.2f} is past ${cap} for this video')
 
 
+def last(video, kind):
+    """the newest counted round of this review kind, or None"""
+    import engine
+    rows = engine.kind_rows(pathlib.Path(video).name, kind); return rows[-1] if rows else None
+
+
 def script_ready(video):
     """his standing rule of 31 Dec 2026: 83 or more, this draft's facts PASS, the viewer test PASS"""
     if not video: raise No('--video is needed: the tool reads the reviews itself')
     v = (ROOT / video).resolve()
     if not (v / 'script.md').is_file(): raise No(f'{video} has no script.md')
     sys.path.insert(0, str(ROOT / 'pipeline/qa')); import versions
-    cold, fact, view = (versions.review_status(v, k) for k in ('scorecard', 'fact_review', 'value_review'))
-    score = re.search(r'score (\d+)', str(cold.get('verdict_note') or '')) or (re.search(r'(?m)^Score:\s*(\d+)', cold['file'].read_text()) if cold.get('file') else None)
-    bad = []
-    if not score or int(score.group(1)) < 83: bad.append(f'score {score.group(1) if score else "unknown"} (83 needed)')
-    if fact['state'] != 'current' or fact['verdict'] is not True: bad.append('no passing fact check of this draft')
-    if view['verdict'] is not True: bad.append('the viewer test is not a pass')
+    cold, view, fact = last(v, 'cold'), last(v, 'viewer'), versions.review_status(v, 'fact_review'); bad = []
+    score = str((cold or {}).get('score') or '')
+    if not score.isdigit() or int(score) < 83: bad.append(f'score {score or "unknown"} (83 needed)')
+    if fact['state'] not in ('current', 'stalescreen') or fact['verdict'] is not True: bad.append('no passing fact check of this draft')
+    if (view or {}).get('verdict') != 'PASS': bad.append('the viewer test is not a pass')
     if bad: raise No('the script does not meet his standard: ' + '; '.join(bad))
 
 
-def decide(kind, about, choice, why, evidence, undo, ask=None, usd=None, video=None, sure='high'):
+def round_rule(video, review, answer, kind):
+    """What must be true before the chief accepts a reviewed piece, or allows one more round. -> (section, counts now)"""
+    import engine
+    if review not in engine.ROUNDS_BOX or answer not in ('accept', 'another-round'): raise No(f'--review {"|".join(engine.ROUNDS_BOX)} and --answer accept|another-round')
+    v = ROOT / (video or ''); sec = engine.ROUNDS_BOX[review][0]
+    if not video or not (v / 'status.md').is_file(): raise No('--video content/<folder> with a status page is needed')
+    d = engine.gate_decision(v, sec); n = d['rounds'][review]
+    if n < d['limit'] and answer == 'another-round': raise No(f'the {review} review has used {n} of {d["limit"]} rounds: run the next one, no decision is needed')
+    if n < d['limit'] and sec != '4': raise No(f'the {review} review has used {n} of {d["limit"]} rounds: a review passes it, not a decision')
+    if answer == 'another-round':
+        if n >= d['limit'] + 1: raise No(f'{n} rounds are used and the limit is {d["limit"]}: one more than one extra is his call')
+        return sec, engine.rounds_snapshot(v, sec)
+    if review in ('cold', 'viewer'):
+        if kind != 'script_accept': raise No('accepting a script is --kind script_accept')
+        script_ready(video)
+    else:
+        r = last(v, review); real = str((r or {}).get('real') or '')
+        if not (r and r.get('verdict') == 'PASS') and not (real.isdigit() and int(real) <= 2): raise No(f'the last {review} review found {real or "an unknown number of"} REAL problems: at most 2, all fixed, can be accepted without another look')
+    return sec, engine.rounds_snapshot(v, sec)
+
+
+def decide(kind, about, choice, why, evidence, undo, ask=None, usd=None, video=None, sure='high', review=None, answer=None):
     import engine
     m = mandate()
     if ask:
@@ -138,7 +176,10 @@ def decide(kind, about, choice, why, evidence, undo, ask=None, usd=None, video=N
         if a.get('stop'): raise No(f'"{ask}" lifts a stop on a video: only his own words do')
         kind, about = m.get('asks', {}).get(ask), ' '.join(a['ask'].split())
         if not kind: raise No(f'"{ask}" is not sorted in ops/mandate.yaml, so it is Albert\'s')
-    may(kind, usd, video)
+    may(kind, usd, video); extra = {}
+    if review or answer:
+        if kind not in ('review_round', 'script_accept'): raise No('--review goes with --kind review_round or script_accept')
+        extra['sec'], extra['counts'] = round_rule(video, review, answer, kind); extra.update(review=review, answer=answer)
     fields = dict(about=about, choice=choice, why=why, evidence=evidence, undo=undo)
     for k, v in fields.items():
         if len(str(v or '').split()) < (2 if k == 'choice' else 4): raise No(f'--{k} needs a full line: a decision nobody can check or take back is not made')
@@ -146,8 +187,9 @@ def decide(kind, about, choice, why, evidence, undo, ask=None, usd=None, video=N
     if any(NOT_HIM.search(str(v)) for v in (choice, why)): raise No('it may not speak for Albert: say what the chief decides, and quote him only under --evidence')
     if re.match(r'\s*(?:cannot|can\'t|no way|impossible|none)\b', undo, re.I): raise No('it cannot be undone, so it is Albert\'s')
     if sure not in ('high', 'medium'): raise No('not sure means it is Albert\'s')
+    if tested().get(kind, (0, 0))[1] < 5: sure = 'medium'      # a kind hardly tested on his past answers is shown to him first in the daily message
     rows = log(); i = f'D-{sum(r["what"] == "decide" for r in rows) + 1:03d}'
-    row = dict(what='decide', id=i, at=clock.stamp(), by=f'chief of staff, mandate {m["id"]}', kind=kind, **fields, sure=sure, **{k: v for k, v in dict(ask=ask, usd=usd, video=video).items() if v is not None})
+    row = dict(what='decide', id=i, at=clock.stamp(), by=f'chief of staff, mandate {m["id"]}', kind=kind, **fields, sure=sure, **extra, **{k: v for k, v in dict(ask=ask, usd=usd, video=video).items() if v is not None})
     write(row); return row
 
 
@@ -173,7 +215,7 @@ def queue():
         k = m.get('asks', {}).get(a['id'])
         try:
             if a.get('stop'): raise No('it lifts a stop: only his words do')
-            may(k) if k not in ('spend_in_limits', 'script_accept') else None
+            may(k, bare=True)
             mine.append((a, k))
         except No as e: his.append((a, k or 'not sorted', str(e)))
     return mine, his
@@ -224,7 +266,7 @@ def main(a):
         if cmd == 'may' and pos:
             k = mandate().get('asks', {}).get(pos[0], pos[0]); may(k, opt.get('usd'), opt.get('video')); print(f'yes: {k} is the chief\'s. Rule: {mandate()["kinds"][k]["rule"]}'); return 0
         if cmd == 'decide':
-            r = decide(opt.get('kind'), opt.get('about'), opt.get('choice'), opt.get('why'), opt.get('evidence'), opt.get('undo'), opt.get('ask'), opt.get('usd'), opt.get('video'), opt.get('sure', 'high'))
+            r = decide(opt.get('kind'), opt.get('about'), opt.get('choice'), opt.get('why'), opt.get('evidence'), opt.get('undo'), opt.get('ask'), opt.get('usd'), opt.get('video'), opt.get('sure', 'high'), opt.get('review'), opt.get('answer'))
             print(f'{r["id"]} decided under mandate: {r["choice"]}'); return 0
         if cmd == 'reverse' and pos: d = reverse(pos[0], opt.get('words', ''), opt.get('source', '')); print(f'{pos[0]} reversed. Undo it now: {d["undo"]}'); return 0
         if cmd == 'brief': print(brief(float(opt.get('days', 1)))); return 0

@@ -25,6 +25,7 @@ The research behind it: `research/2026-12-13_agents-and-tools.md`.
 | 12 Publish and learn | **analyst** (Albert uploads) | scoreboard, retention reading, lesson proposals | coach | lessons accepted |
 | All of them, over time | **coach** | `evals/`, agent and skill changes through the test loop | Albert monthly; CI | golden pass rate; lessons held by words only |
 | The whole operation, across videos (added 17 Dec 2026) | **project-manager** | nothing tracked: the report (`python3 scripts/pm.py report`), INBOX rows as proposals, a handoff note | Albert; `tests/test_pm.py` | REAL findings open 0; asks open over 7 days 0; branches unmerged over 7 days 0 |
+| Decisions that wait on Albert (added 31 Dec 2026, his "Build out option 2") | **chief-of-staff** | `ops/chief_log.jsonl` (through `scripts/chief.py`), the daily message | Albert (one word reverses it); `tests/test_chief.py` | reversed under 1 in 10; his decisions taken 0 |
 
 The general agents stay for everything that is not a production stage: **researcher**, **builder**, **verifier**,
 **reviewer** (repo and tool work), **archivist** (handover), **security-reviewer**, **integrator**, **skill-smith**
