@@ -190,3 +190,4 @@ date,area,event,real,findings,source,sha
 2027-01-01,review-gates,review,1,r5-1,docs/reviews/kb_live_review5.md,647a164154edbc043fa00c2b9393251f680c12dd831e57de749a1dc7b0fe5560
 2027-01-01,review-gates,review,0,,docs/reviews/kb_live_review6.md,ee1b2b0e1fe9c6ad42e2640561109091a1d3b560148d7dc1c44887058d4e197d
 2027-01-01,review-gates,review,1,Placeholder next step,docs/reviews/kb_search_review1.md,5e308b95abb34b26f2486e315b339ce497efdb5ec6ecf5d1837444fec0dee8d0
+2027-01-01,review-gates,review,0,,docs/reviews/kb_search_review2.md,7cddd3958407b080b3d5a900ba32e2484df5e0bd67c07b16225146a08345f698
