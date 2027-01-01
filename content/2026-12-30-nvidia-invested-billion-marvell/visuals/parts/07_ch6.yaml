@@ -391,7 +391,7 @@ scenes:
       note: '25 February 2026: networking competitors'
       lines:
       - text: Lumentum Holdings Inc
-        'on': same list
+        'on': cash
       - text: Marvell Technology, Inc
         'on': networking competitors
   - f: say what

@@ -141,7 +141,7 @@ scenes:
     set: "orange slip on report"
     s: "a thick report with a plain orange slip clipped to it, cool light"
     rows: ["c234"]
-    g: {"title": "MARVELL'S FORM 10-Q, 1 DEC 2026", "lines": [{"text": "some large customers may begin developing and making their own semiconductor solutions", "on": "their own chips"}]}
+    g: {"title": "MARVELL'S FORM 10-Q, 1 DEC 2026", "lines": [{"text": "some large customers may begin developing and making their own semiconductor solutions", "on": "also warns"}]}
     id: "mv_p37_05"
   - f: "be cancelled"
     'on': "be cancelled"
@@ -167,7 +167,7 @@ scenes:
     set: data hall fading into fog
     s: a long data centre building at night with a few lights fading into fog
     rows: [c238]
-  - f: '"We think'
+  - f: captured in
     'on': never know
     t: '"We think we''ve got it captured in terms of the risks, but you never know"'
     k: quote

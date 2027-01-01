@@ -343,7 +343,7 @@ scenes:
     g:
       title: 'MARVELL''S PROXY STATEMENT, 13 MAY 2026'
       lines:
-      - {text: personally working with his counterpart at Nvidia, 'on': personally}
+      - {text: personally working with his counterpart at Nvidia, 'on': worked}
   - f: no reason
     'on': no reason
     t: 'Release: no reason for the cash'
@@ -499,15 +499,14 @@ scenes:
     s: a wall of many small open wooden drawers on the left, each holding a different kind of electronic part, one single drawer pulled out further than the rest, warm lamp light, the right half in soft shadow.
     rows: [c16]
     q: {who: Jensen Huang, when: 2 June 2026, where: 'Taipei, on Marvell''s stage'}
-  - f: '"Just buy'
+  - f: He wasn't
     id: mv_p27_04
-    'on': something
-    t: '"Just buy something from us."'
-    k: quote
-    at: R
+    'on': explaining
+    t: Not his reason for investing
+    k: key phrase
+    at: BL
     sh: c i g p w
     set: one apple from a crate
     s: a hand picking one red apple from a full wooden crate, sunlight, the right half soft
     rows: [c16]
-    q: {who: Jensen Huang, when: 2 June 2026, where: Taipei}
     people: true
