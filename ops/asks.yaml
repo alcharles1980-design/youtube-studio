@@ -187,7 +187,7 @@
   unblocks: "The tools in this review round."
   status: "open"
   blocks: "later"
-  default: "(ours) In force until you say otherwise. The tools stay; say which one you do not want."
+  default: "(ours) Yes, the tools stay."
   source: "research/process/2026-12-14_setup_review/06_machinery.md (the list of tools)"
 
 - id: "create-channel"
