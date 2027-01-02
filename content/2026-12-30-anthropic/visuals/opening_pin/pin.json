@@ -1,0 +1,18 @@
+{
+ "yes": {
+  "row": 2,
+  "date": "1 Jan 2027",
+  "words": "The new Anthropic opening is excellent. Well done.",
+  "source": "main chat, 1 Jan 2027 23:43 ET, about opening film v13 (79.5 s) sent 18:49 ET"
+ },
+ "film": "3031bf6bbd707843dab8a7f3a73294e2457dd67e273c5ebc446ce040ac752397",
+ "sound_setting": "19526b78126b",
+ "hook_v": {
+  "sha256": "0a47c7ba1b658dd27ca7a8e13163ef1872fef3240a81d0ab77eecd89d3e495f2",
+  "path": "videos/2026-12-30-anthropic/opening_pin/0a47c7ba1b65_hook_v.mp4"
+ },
+ "hook_html": "f5304416aef914941a2d108f367612182bbc81040b75cb6e8589f96da5bdea39",
+ "hook_meta": "76e44d86b107e4d882d2561270994665ca71fb0b0bfafcd719e4c7939d32bc6f",
+ "sound": "f0d4f431baa77ad54f618d59a7fb6f13350a1633e0fdaff0e78ee10637030752",
+ "durs_s": 78.72
+}
