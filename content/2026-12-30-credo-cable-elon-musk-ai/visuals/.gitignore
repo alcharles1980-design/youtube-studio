@@ -4,3 +4,4 @@ backgrounds/*.png
 depth/
 versions/
 __pycache__/
+archive/

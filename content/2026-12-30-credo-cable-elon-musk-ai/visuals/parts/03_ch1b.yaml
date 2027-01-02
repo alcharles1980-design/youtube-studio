@@ -18,7 +18,7 @@ scenes:
     rows:
     - c13
   - f: It was moving
-    'on': own
+    'on': It was
     t: Moving to its own data centre
     k: key phrase
     at: TR
@@ -237,9 +237,9 @@ scenes:
     t: Faster signal, shorter reach
     k: key phrase
     at: BL
-    sh: c i g p c
-    set: a long bare copper
-    s: a long bare copper wire with a bright spark of light at the near end, the light fading to darkness toward the far end, black background
+    sh: c i g p w
+    set: copper wire fading glow
+    s: one very long bare copper wire stretched across a matte black workbench, glowing hot orange at the near end and the glow fading away to dull dark metal at the far end
     small: Brennan's point, September 2025
     rows:
     - c75
@@ -305,18 +305,12 @@ scenes:
     - c20
   - f: that he said
     'on': from xAI
-    t: He says
+    t: A number from xAI, he says
     k: key phrase
     at: TR
     sh: c i g p w
     set: a bright yellow cord
     s: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above
-    g:
-      list:
-      - n: •
-        text: A number, he said, that came from xAI
-        claim: c20
-        'on': that he said
     rows:
     - c13
     - c20
@@ -406,9 +400,9 @@ scenes:
     t: One engineer, in Credo's own release
     k: key phrase
     at: TR
-    sh: m i g p w
-    set: an engineers workbench with
-    s: an engineer's workbench with a soldering station, small tools and a coiled purple cable under a warm lamp, nobody there
+    sh: c i g p w
+    set: hard hat on cable coil
+    s: one single blue hard hat resting on top of a neatly coiled thin purple cable on a wooden workbench, warm desk lamp light
     rows:
     - c02
   - f: in Credo's own
@@ -416,9 +410,9 @@ scenes:
     t: Published by the seller
     k: key phrase
     at: BL
-    sh: c i a d c
-    set: a plain stapled press
-    s: a plain stapled press handout with faint unreadable grey lines lying next to a small purple cable plug on a white desk, seen from above
+    sh: w i g p w
+    set: shop counter with cable
+    s: a small shop counter with one coiled thin purple cable set out for sale under a warm spotlight, a brass shop bell beside it, dark shelves behind
     rows:
     - c02
   - f: Massine Merzouk

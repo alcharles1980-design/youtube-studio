@@ -195,7 +195,7 @@ scenes:
     rows:
     - c17
   - f: That sounds harmless
-    'on': thousands of chips
+    'on': That sounds
     t: Thousands of chips as one computer
     k: key phrase
     at: LB
@@ -205,7 +205,7 @@ scenes:
     rows:
     - c228
   - f: all working together
-    'on': one big computer
+    'on': all working
     t: All working as one
     k: key phrase
     at: BL
@@ -220,7 +220,7 @@ scenes:
   headline: No spare
   pics:
   - f: The first link
-    'on': no spare
+    'on': The first
     t: 'First link from each chip: no spare'
     k: key phrase
     at: BL
@@ -230,7 +230,7 @@ scenes:
     rows:
     - c69
   - f: so a single drop
-    'on': whole job
+    'on': so a
     t: One drop can stop the job
     k: key phrase
     at: TR
@@ -257,7 +257,7 @@ scenes:
   pics:
   - f: Brennan has put
     'on': figure
-    t: Brennan's figure
+    t: His figure, December 2025
     k: label
     at: BL
     sh: w i g p c
@@ -267,18 +267,17 @@ scenes:
     rows:
     - c21
   - f: His customer was
-    'on': losing
-    t: '"Fighting link flaps constantly"'
+    'on': about 20
+    t: '"About 20 to 30% of their productivity"'
     k: quote
     at: R
     sh: w i g p c
-    set: a long aisle of
-    s: a long aisle of idle servers with dark front panels and a few blinking amber lights, one technician in the distance sitting on the floor with a laptop, seen from far off
-    q: &id001
+    set: idle amber aisle
+    s: a long aisle of idle servers with every front panel dark except a few blinking amber lights, polished floor, empty aisle
+    q:
       who: Bill Brennan
       when: page dated 10 December 2025
       where: Credo's website
-    people: true
     rows:
     - c21
   - f: because it was
@@ -289,7 +288,10 @@ scenes:
     sh: m i g p c
     set: a network engineer seen
     s: a network engineer seen from behind kneeling at a low server tray, unplugging a fibre cable, amber lights
-    q: *id001
+    q:
+      who: Bill Brennan
+      when: page dated 10 December 2025
+      where: Credo's website
     people: true
     rows:
     - c21
@@ -405,7 +407,7 @@ scenes:
   headline: Buckets of optics
   pics:
   - f: At the back
-    'on': buckets
+    'on': At the
     t: Buckets of plug-in light parts
     k: label
     at: BL

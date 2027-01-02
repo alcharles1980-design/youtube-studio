@@ -81,7 +81,7 @@ scenes:
     sh: w o g p c
     set: a row of electricity
     s: a row of electricity pylons and power lines against a deep blue dusk sky, clear space on the right
-    q: &id001
+    q:
       who: Bill Brennan
       when: 13 April 2026
       where: Credo's release
@@ -95,7 +95,10 @@ scenes:
     sh: c i g p c
     set: extreme close view of 13
     s: extreme close view of a power meter on a server rack with a low green bar beside lit cable plugs
-    q: *id001
+    q:
+      who: Bill Brennan
+      when: 13 April 2026
+      where: Credo's release
     rows:
     - c258
   - f: In plain words
@@ -186,9 +189,9 @@ scenes:
     t: About 97% of a year's sales
     k: figure
     at: TR
-    sh: w i g p c
-    set: a small tray of
-    s: a small tray of tiny glass chips on one end of a long table and a huge stack of boxed purple cables on the other, wide view
+    sh: c i g p w
+    set: two nearly equal jars
+    s: two identical clear glass jars side by side on a wooden desk filled with small green electronic chips, the left jar full to the brim and the right jar filled just a finger lower
     rows:
     - c143
   - f: everything Credo had
@@ -203,18 +206,12 @@ scenes:
     - c44
   - f: which had ended
     'on': that same month
-    t: The financial year ends
+    t: The financial year ended then
     k: date
     at: BL
-    sh: w o g p w
-    set: a very large new 2
-    s: a very large new plain white data centre building with a wide loading yard and one truck arriving, clear blue sky, golden light
-    g:
-      list:
-      - n: •
-        text: The financial year ended that same month
-        claim: c44
-        'on': ended
+    sh: m i g p w
+    set: closed book with ribbon
+    s: a large closed leather account book with a red ribbon bookmark hanging from its very last pages, on a sunny desk by an open window with spring blossom outside
     rows:
     - c142
     - c44
@@ -225,18 +222,12 @@ scenes:
   pics:
   - f: Less than six
     'on': six weeks later
-    t: Soon after
+    t: Under six weeks later
     k: date
     at: BL
-    sh: m o g p w
-    set: a server hall aisle 2
-    s: a server hall aisle where technicians have left a pile of removed yellow fibre cables in a bin, neat purple cables now on the racks
-    g:
-      list:
-      - n: •
-        text: Less than six weeks after the deal closed
-        claim: c233
-        'on': Less than
+    sh: w o g p w
+    set: data centre under crescent moon
+    s: a very large plain data centre at night seen from across a dark field, its long walls lit by floodlights, one thin crescent moon high in a deep blue sky
     rows:
     - c233
   - f: the other side
@@ -255,11 +246,14 @@ scenes:
     t: SpaceX has owned xAI since February 2026
     k: key phrase
     at: TR
-    sh: w o g p c
-    set: a tall plain white
-    s: a tall plain white rocket standing on a launch pad far away at dawn, smooth body, no markings
+    sh: w o g p w
+    set: Falcon 9 on the pad
+    s: a real Falcon 9 rocket on its pad at Cape Canaveral at sunset, NASA photograph
     rows:
     - c182
+    id: nasa_ksc_20200306_ph_awg07_0001
+    arch: A Falcon 9 on its pad, NASA photo, 6 March 2020
+    small: 'Photo: a Falcon 9 rocket in 2020'
   - f: On 6 July
     'on': Mesh Optical
     t: '6 July 2026: Mesh Optical'
@@ -270,7 +264,7 @@ scenes:
     s: a small open black case holding a glowing optical transceiver module on a dark bench
     rows:
     - c131
-  src: 'Facts: Our own sum; SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026; our sum.'
+  src: 'Facts: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026; our sum.'
 - p: 40
   id: c6f
   headline: $249 million in shares
@@ -313,7 +307,7 @@ scenes:
     g:
       list:
       - n: •
-        text: 'SpaceX''s filing: no cable replaced by name'
+        text: Filing doesn't say Mesh replaces any cable
         claim: c131
         'on': replace a single cable
     rows:
@@ -347,7 +341,7 @@ scenes:
       where: Credo's results release
     rows:
     - c205
-  src: 'Facts: Credo Form 8-K, 1 Sep 2026.'
+  src: 'Facts: Credo release, 1 Sep 2026.'
 - p: 41
   id: c6h
   headline: Over $600M from light
@@ -361,30 +355,22 @@ scenes:
     set: a bright new production
     s: a bright new production hall with rows of small optical modules on long benches
     g:
-      bars:
-      - label: 'Forecast: light, year to about May 2027'
-        value: 600
-        shown: $600M+
-        colour: cyan
+      terms:
+      - big: $600M+
+        small: light sales he expects, year to about May 2027
         claim: c140
-        'on': On a call
-      - label: All sales, year to May 2025
-        value: 436.8
-        shown: $436.8M
+        'on': 600 million
         colour: yellow
-        claim: c214
-        'on': the whole company
     rows:
     - c140
-    - c214
   - f: If he's right
     'on': light alone
     t: 'His forecast: light alone beats FY2025'
     k: key phrase
     at: TR
-    sh: c i g p w
-    set: a small glass chip
-    s: a small glass chip glowing on the left side of an old balance scale, outweighing a coil of copper wire
+    sh: w i g p c
+    set: giant glowing drum
+    s: a huge wooden cable drum wound full with brightly glowing glass optical fibre towering over one tiny coil of copper wire on a dark workshop floor
     rows:
     - c224
   - f: than the whole
@@ -396,14 +382,22 @@ scenes:
     set: a wide open loading
     s: a wide open loading bay with a single small forklift and one pallet in a large empty warehouse, cool light
     g:
-      terms:
-      - big: $436.8M
-        small: all sales, year to May 2025
-        claim: c214
-        'on': whole company
+      bars:
+      - label: 'Forecast: light'
+        value: 600
+        shown: $600M+
+        colour: cyan
+        claim: c140
+        'on': than the
+      - label: All sales, year to May 2025
+        value: 436.8
+        shown: $436.8M
         colour: yellow
+        claim: c214
+        'on': two years
     rows:
     - c214
+    - c140
   - f: He expects his
     'on': cables to keep growing
     t: Cables up 50-60% this year, he expects

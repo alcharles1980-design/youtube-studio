@@ -53,14 +53,13 @@ scenes:
     - c74
     - c75
   - f: By December 2026
-    'on': seven metres
+    'on': By December
     t: 'December 2026: 7 or 6 metres'
     k: figure
     at: BL
-    sh: m i a p c
-    set: a technician seen from 2
-    s: a technician seen from behind measuring out a thin flexible purple cable about as thick as a finger against a long steel rule on a workshop floor
-    people: true
+    sh: m i g p w
+    set: long cable on concrete
+    s: one thick purple cable laid out in a long straight diagonal line across a wide empty dark polished concrete floor, seen from high above, hard side light
     small: at the next speed, his estimate
     rows:
     - c241
@@ -69,9 +68,9 @@ scenes:
     t: 'Seven or six: the next speed'
     k: key phrase
     at: BL
-    sh: c i g p w
-    set: a short coil of
-    s: a short coil of thin purple cable beside a smooth plain wooden rod on a pale wooden workbench
+    sh: c i a p w
+    set: two unequal lengths
+    s: two straight lengths of thin purple cable laid parallel on a black rubber mat, the upper one clearly longer than the lower one, small metal plugs lined up at the left end, seen from above
     rows:
     - c149
     - c151
@@ -150,9 +149,9 @@ scenes:
     t: 'So: a steadier link of light'
     k: key phrase
     at: TR
-    sh: c i g p c
-    set: extreme close view of 10
-    s: extreme close view of two clean glass fibre tips glowing with steady blue light
+    sh: c i a p c
+    set: light module with glowing fibre
+    s: one small rectangular silver plug-in optical module with a single yellow glass fibre coming out of it, a steady bright blue light glowing where they join, lying on a dark rubber mat
     rows:
     - c148
   src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026.'
@@ -194,7 +193,7 @@ scenes:
         'on': rivals
     rows:
     - c130
-  src: 'Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.'
+  src: 'Facts: Broadcom call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.'
 - p: 35
   id: c5e
   headline: 'Broadcom: light is fine'
@@ -204,9 +203,9 @@ scenes:
     t: Hock Tan, Broadcom's chief, March 2026
     k: name
     at: BL
-    sh: c i a d w
-    set: printed transcript pages fanned
-    s: printed transcript pages fanned out with one line highlighted in yellow, faint unreadable lines, a pen beside them, seen from above
+    sh: w i g p c
+    set: empty chairs facing a stage
+    s: rows of empty grey conference chairs seen from behind, facing a small brightly lit stage with one lectern far away, wide view, dim hall
     rows:
     - c117
   - f: said Broadcom was
@@ -224,13 +223,13 @@ scenes:
     t: The very job Credo's cable does
     k: key phrase
     at: BL
-    sh: m i g p w
-    set: two racks a few 2
-    s: two racks a few steps apart joined by neat purple copper cables overhead, warm light
+    sh: w i g p w
+    set: purple bridge between racks
+    s: two black server racks standing a step apart, joined high overhead by one thick neat bundle of thin purple cables arching from one to the other, seen from below, warm light
     small: up to 7 metres
     rows:
     - c62
-  src: 'Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo website, 28 Apr 2026.'
+  src: 'Facts: Broadcom call, 4 Mar 2026 (third-party transcript); Credo website, 28 Apr 2026.'
 - p: 36
   id: c5f
   headline: A longer copper cable
@@ -240,9 +239,9 @@ scenes:
     t: 'Then: a longer copper cable'
     k: key phrase
     at: BL
-    sh: c i a p c
-    set: a plain grey cable
-    s: a plain grey cable, about as thick as a finger, unrolling in a long line past the end of a shorter purple cable on a dark floor, seen from above
+    sh: m i a p c
+    set: grey coil beside purple coil
+    s: a large wide coil of grey cable and a separate smaller coil of purple cable lying side by side without touching on a white table, both cables whole, seen from directly above
     rows:
     - c126
   - f: Marvell, where he'd
@@ -331,9 +330,9 @@ scenes:
     t: 9 December 2026, Barclays conference
     k: date
     at: BL
-    sh: w i g p w
-    set: a hotel conference stage
-    s: a hotel conference stage with two armchairs and a small table, warm light, rows of empty chairs in front, no banners
+    sh: c i a d w
+    set: blank conference booklet and badge
+    s: a closed conference programme booklet with a completely plain blank deep blue cover, a blank white name badge on a lanyard lying across it, on a light wooden table, close view from above
     rows:
     - c119
   - f: Part of his

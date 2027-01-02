@@ -12,9 +12,9 @@ scenes:
     t: So why trade light for copper?
     k: key phrase
     at: BL
-    sh: c i g p c
-    set: a thin glowing glass
-    s: a thin glowing glass fibre and a purple copper cable crossing each other on a black surface
+    sh: c i a p c
+    set: bright glass thread over cable
+    s: one single thin strand of clear transparent glass glowing brilliant cyan white along its whole length like a thread of light, crossing diagonally over one thick matte purple rubber cable, on a black surface, extreme close view
     rows:
     - c06
   - f: By Brennan's account
@@ -51,7 +51,7 @@ scenes:
     - c02
     - c09
   - f: but xAI itself
-    'on': anywhere we
+    'on': but xAI
     t: 'xAI itself: no telling found'
     k: key phrase
     at: TR
@@ -101,7 +101,7 @@ scenes:
     - c39
     - c134
   - f: but our reading
-    'on': next orders
+    'on': but our
     t: As safe as its next orders
     k: key phrase
     at: LB
@@ -164,7 +164,6 @@ scenes:
         colour: yellow
     rows:
     - c46
-    - c206
     - c169
   - f: Credo says its
     'on': no long-term
@@ -192,7 +191,7 @@ scenes:
         'on': cancel
     rows:
     - c168
-  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); Credo release, 13 Apr 2026; our sum.'
+  src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
 - p: 45
   id: po4
   headline: 2023 showed the risk
@@ -269,7 +268,7 @@ scenes:
     rows:
     - c125
   - f: and links growing
-    'on': less safe
+    'on': and links
     t: 'Links past copper''s reach: less safe'
     k: key phrase
     at: TR
@@ -283,15 +282,9 @@ scenes:
     t: He already owns a light company
     k: key phrase
     at: BL
-    sh: c i g p c
-    set: a scientist bench with 2
-    s: a scientist bench with a round silicon wafer shining with rainbow colours held in black tweezers, close view, cool light
-    g:
-      list:
-      - n: •
-        text: He already owns a light company
-        claim: c142
-        'on': copper cable
+    sh: c i a p c
+    set: key beside glowing fibre
+    s: an old brass key lying beside a coil of thin glass fibre that glows soft blue on a dark wooden desk, close view
     rows:
     - c142
   - f: already has a
@@ -299,15 +292,9 @@ scenes:
     t: 'The light company: DustPhotonics'
     k: date
     at: TR
-    sh: m i a p c
-    set: a clean room with 2
-    s: a clean room with a person in a white full body suit and mask working at a bench under cool light, seen from behind a window
-    g:
-      list:
-      - n: •
-        text: 'The light company: DustPhotonics'
-        claim: c142
-        'on': light company
+    sh: c i g p c
+    set: fibre ribbon into chip
+    s: a small square silver chip on a dark board with a flat ribbon of many thin glass fibres glowing bright cyan plugged into its side, extreme close view, dark background
     rows:
     - c142
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
@@ -320,15 +307,9 @@ scenes:
     t: Two things to watch
     k: label
     at: TL
-    sh: w o g p w
-    set: a warehouse workers empty
-    s: a warehouse worker's empty hand trolley beside a half empty pallet of plain boxes, cold light
-    g:
-      list:
-      - n: •
-        text: Two things to watch
-        claim: c128
-        'on': Two things
+    sh: m i g p w
+    set: binoculars on windowsill
+    s: a pair of black binoculars resting on a windowsill looking out at a large plain data centre across a field in morning light
     rows:
     - c128
   - f: Marvell expects
@@ -387,7 +368,7 @@ scenes:
     g:
       rings:
       - share: 0.5
-        shown: half?
+        shown: half
         label: one buyer, quarter to October 2026
         claim: c05
         'on': one buyer
@@ -396,4 +377,4 @@ scenes:
     - c26
     - c136
     - c05
-  src: 'Facts: Marvell release, 8 Dec 2026; Credo release, 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
+  src: 'Facts: Marvell release, 8 Dec 2026; Credo investor site, read 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'

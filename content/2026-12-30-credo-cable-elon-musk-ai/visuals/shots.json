@@ -365,7 +365,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a long aisle of"
+  "setting": "idle amber aisle"
  },
  "cr_p09_03": {
   "framing": "medium",
@@ -596,8 +596,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a long bare copper"
+  "tone": "warm",
+  "setting": "copper wire fading glow"
  },
  "cr_p12_06": {
   "framing": "medium",
@@ -635,7 +635,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "a bright yellow cord"
  },
@@ -680,20 +680,20 @@
   "setting": "an empty microphone on"
  },
  "cr_p14_03": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an engineers workbench with"
+  "setting": "hard hat on cable coil"
  },
  "cr_p14_04": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
-  "angle": "aerial",
-  "kind": "document",
-  "tone": "cool",
-  "setting": "a plain stapled press"
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "shop counter with cable"
  },
  "cr_p14_05": {
   "framing": "medium",
@@ -1113,11 +1113,11 @@
  },
  "cr_p21_04": {
   "framing": "wide",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "rows of open cardboard 2"
+  "setting": "low stack under red line"
  },
  "cr_p21_05": {
   "framing": "medium",
@@ -1232,7 +1232,7 @@
   "setting": "many technicians in plain 2"
  },
  "cr_p25_04": {
-  "framing": "wide",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
@@ -1243,15 +1243,15 @@
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "cool",
   "setting": "aerial view of a 2"
  },
  "cr_p25_06": {
-  "framing": "wide",
+  "framing": "medium",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "tall racks of boxed"
  },
@@ -1397,7 +1397,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a desk calendar with"
+  "setting": "hourglass beside cable"
  },
  "cr_p28_05": {
   "framing": "wide",
@@ -1506,10 +1506,10 @@
  "cr_p31_01": {
   "framing": "wide",
   "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "an engineers tool cart 2"
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "tall block and empty bay"
  },
  "cr_p31_02": {
   "framing": "medium",
@@ -1589,7 +1589,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a blank purchase order"
+  "setting": "open padlock beside cable"
  },
  "cr_p33_01": {
   "framing": "wide",
@@ -1618,18 +1618,18 @@
  "cr_p33_04": {
   "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a technician seen from 2"
+  "tone": "warm",
+  "setting": "long cable on concrete"
  },
  "cr_p33_05": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a short coil of"
+  "setting": "two unequal lengths"
  },
  "cr_p33_06": {
   "framing": "medium",
@@ -1674,10 +1674,10 @@
  "cr_p34_05": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "extreme close view of 10"
+  "setting": "light module with glowing fibre"
  },
  "cr_p35_01": {
   "framing": "wide",
@@ -1696,12 +1696,12 @@
   "setting": "aerial view of one 2"
  },
  "cr_p35_03": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
-  "angle": "aerial",
-  "kind": "document",
-  "tone": "warm",
-  "setting": "printed transcript pages fanned"
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty chairs facing a stage"
  },
  "cr_p35_04": {
   "framing": "medium",
@@ -1712,20 +1712,20 @@
   "setting": "two racks a few"
  },
  "cr_p35_05": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "two racks a few 2"
+  "setting": "purple bridge between racks"
  },
  "cr_p36_01": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a plain grey cable"
+  "setting": "grey coil beside purple coil"
  },
  "cr_p36_02": {
   "framing": "wide",
@@ -1768,12 +1768,12 @@
   "setting": "a wide hall seen"
  },
  "cr_p37_01": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
+  "angle": "aerial",
+  "kind": "document",
   "tone": "warm",
-  "setting": "a hotel conference stage"
+  "setting": "blank conference booklet and badge"
  },
  "cr_p37_02": {
   "framing": "close",
@@ -1920,12 +1920,12 @@
   "setting": "two equally tall stacks"
  },
  "cr_p39_03": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a small tray of"
+  "tone": "warm",
+  "setting": "two nearly equal jars"
  },
  "cr_p39_04": {
   "framing": "wide",
@@ -1936,20 +1936,20 @@
   "setting": "a very long warehouse 2"
  },
  "cr_p39_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "closed book with ribbon"
+ },
+ "cr_p40_01": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "a very large new 2"
- },
- "cr_p40_01": {
-  "framing": "medium",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "a server hall aisle 2"
+  "setting": "data centre under crescent moon"
  },
  "cr_p40_02": {
   "framing": "medium",
@@ -1959,13 +1959,13 @@
   "tone": "cool",
   "setting": "a technician seen from 3"
  },
- "cr_p40_03": {
+ "nasa_ksc_20200306_ph_awg07_0001": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a tall plain white"
+  "tone": "warm",
+  "setting": "Falcon 9 on the pad"
  },
  "cr_p40_04": {
   "framing": "close",
@@ -2024,12 +2024,12 @@
   "setting": "a bright new production"
  },
  "cr_p41_04": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a small glass chip"
+  "tone": "cool",
+  "setting": "giant glowing drum"
  },
  "cr_p41_05": {
   "framing": "wide",
@@ -2114,10 +2114,10 @@
  "cr_p43_01": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a thin glowing glass"
+  "setting": "bright glass thread over cable"
  },
  "cr_p43_02": {
   "framing": "medium",
@@ -2258,26 +2258,26 @@
  "cr_p45_06": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
+  "angle": "aerial",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "a scientist bench with 2"
+  "setting": "key beside glowing fibre"
  },
  "cr_p45_07": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "aerial",
-  "kind": "chart",
+  "angle": "ground",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "a clean room with 2"
+  "setting": "fibre ribbon into chip"
  },
  "cr_p46_01": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "medium",
+  "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "a warehouse workers empty"
+  "setting": "binoculars on windowsill"
  },
  "cr_p46_02": {
   "framing": "medium",
@@ -2312,12 +2312,12 @@
   "setting": "a warehouse packing station 2"
  },
  "cr_p47_01": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "one long thin flexible"
+  "setting": "cable hung on peg"
  },
  "cr_p47_02": {
   "framing": "wide",

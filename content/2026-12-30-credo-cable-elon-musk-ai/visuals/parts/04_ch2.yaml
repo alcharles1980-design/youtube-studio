@@ -168,7 +168,7 @@ scenes:
     rows:
     - c91
   - f: Credo was a
-    'on': chip company
+    'on': Credo was
     t: Credo was a chip company
     k: label
     at: TR
@@ -178,7 +178,7 @@ scenes:
     rows:
     - c91
   - f: and now it
-    'on': complete cable
+    'on': and now
     t: 'Now: the whole cable'
     k: key phrase
     at: BL
@@ -204,7 +204,7 @@ scenes:
   headline: Laughed at
   pics:
   - f: They'd realised
-    'on': never exist
+    'on': They'd realised
     t: Or it might never exist
     k: key phrase
     at: TR
@@ -358,7 +358,7 @@ scenes:
   pics:
   - f: Credo's sales for
     'on': 106 million
-    t: Yearly sales
+    t: A year then, 3 months now
     k: figure
     at: LB
     sh: w i g p c
@@ -438,4 +438,4 @@ scenes:
         'on': December 2024
     rows:
     - c99
-  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 10 Dec 2025; our sum.'
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 11 Dec 2024; our sum.'

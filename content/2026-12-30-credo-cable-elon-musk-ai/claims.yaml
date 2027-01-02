@@ -389,6 +389,7 @@ claims:
   - 'At worst, that''s 30 hours of every 100 gone'
   - 'Brennan has put a figure on it. His customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly"'
   used_in:
+  - scene c1h
   - script
   value: 30
   unit: percent, upper end of "about 20 to 30%"
@@ -3176,6 +3177,7 @@ claims:
   - 'The year Brennan had expected to bring in at least 200 million dollars ended at 184 million'
   - 'In November 2022 Brennan put it in his own words, for the full financial year: "we continue to expect we will achieve at least $200 million in revenue"'
   used_in:
+  - scene c3a
   - script
   value: 200000000
   unit: USD, at least, expected

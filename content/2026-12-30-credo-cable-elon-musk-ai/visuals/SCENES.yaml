@@ -573,7 +573,7 @@ scenes:
       type: key phrase
       words: 'Our picture: a runner each end'
       arrives_on: runner
-      place: top left, under the headline
+      place: bottom left
       at_about_s: 69.02
     layout: photo
     credit: ILLUSTRATION
@@ -1015,9 +1015,9 @@ scenes:
     text:
       type: key phrase
       words: Thousands of chips as one computer
-      arrives_on: thousands of chips
+      arrives_on: That sounds
       place: lower band, full width
-      at_about_s: 136.26
+      at_about_s: 133.22
     layout: photo
     rows:
     - c228
@@ -1035,9 +1035,9 @@ scenes:
     text:
       type: key phrase
       words: All working as one
-      arrives_on: one big computer
+      arrives_on: all working
       place: bottom left
-      at_about_s: 139.06
+      at_about_s: 137.45
     layout: photo
     rows:
     - c228
@@ -1063,9 +1063,9 @@ scenes:
     text:
       type: key phrase
       words: 'First link from each chip: no spare'
-      arrives_on: no spare
+      arrives_on: The first
       place: bottom left
-      at_about_s: 143.29
+      at_about_s: 140.14
     layout: photo
     rows:
     - c69
@@ -1083,9 +1083,9 @@ scenes:
     text:
       type: key phrase
       words: One drop can stop the job
-      arrives_on: whole job
+      arrives_on: so a
       place: top right
-      at_about_s: 146.65
+      at_about_s: 143.99
     layout: photo
     rows:
     - c70
@@ -1130,10 +1130,11 @@ scenes:
     seconds: 2.69
     text:
       type: label
-      words: Brennan's figure
+      words: His figure, December 2025
       arrives_on: figure
       place: bottom left
       at_about_s: 151.37
+      number_style: O
     layout: photo
     rows:
     - c21
@@ -1150,14 +1151,15 @@ scenes:
     seconds: 4.23
     text:
       type: quote
-      words: '"Fighting link flaps constantly"'
-      arrives_on: losing
+      words: '"About 20 to 30% of their productivity"'
+      arrives_on: about 20
       place: right third
-      at_about_s: 153.65
+      at_about_s: 154.14
       who: Bill Brennan
       when: page dated 10 December 2025
       where: Credo's website
       design: side
+      number_style: T
     layout: photo
     rows:
     - c21
@@ -1391,9 +1393,9 @@ scenes:
     text:
       type: label
       words: Buckets of plug-in light parts
-      arrives_on: buckets
+      arrives_on: At the
       place: bottom left
-      at_about_s: 189.67
+      at_about_s: 186.68
     layout: photo
     rows:
     - c73
@@ -1503,9 +1505,9 @@ scenes:
     text:
       type: key phrase
       words: Moving to its own data centre
-      arrives_on: own
+      arrives_on: It was
       place: top right
-      at_about_s: 208.34
+      at_about_s: 204.76
     layout: photo
     rows:
     - c16
@@ -1901,7 +1903,7 @@ scenes:
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/cr_p12_06.jpg
     from_words: so this cable
     words: so this cable had to be fast and long at once.
@@ -2015,26 +2017,20 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: He says
+      words: A number from xAI, he says
       arrives_on: from xAI
       place: top right
       at_about_s: 279.47
-    layout: chart
+    layout: photo
     rows:
     - c13
     - c20
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: A number, he said, that came from xAI
-        claim: c20
-        'on': that he said
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: chart
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p13_05.jpg
     from_words: 99.9 percent
@@ -2193,7 +2189,7 @@ scenes:
     - c02
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: photo
@@ -2213,11 +2209,11 @@ scenes:
     - c02
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: wide
       place: inside
-      angle: aerial
-      kind: document
-      tone: cool
+      angle: ground
+      kind: photo
+      tone: warm
   - file: visuals/backgrounds/cr_p14_05.jpg
     from_words: Massine Merzouk
     words: Massine Merzouk, who was assisting xAI from X, Musk's social network,
@@ -2574,9 +2570,9 @@ scenes:
     text:
       type: label
       words: Credo was a chip company
-      arrives_on: chip company
+      arrives_on: Credo was
       place: top right
-      at_about_s: 352.26
+      at_about_s: 351.3
     layout: photo
     rows:
     - c91
@@ -2594,9 +2590,9 @@ scenes:
     text:
       type: key phrase
       words: 'Now: the whole cable'
-      arrives_on: complete cable
+      arrives_on: and now
       place: bottom left
-      at_about_s: 355.63
+      at_about_s: 353.22
       small: not only the chip inside
     layout: photo
     rows:
@@ -2643,9 +2639,9 @@ scenes:
     text:
       type: key phrase
       words: Or it might never exist
-      arrives_on: never exist
+      arrives_on: They'd realised
       place: top right
-      at_about_s: 362.18
+      at_about_s: 359.37
     layout: photo
     rows:
     - c91
@@ -2900,7 +2896,7 @@ scenes:
     seconds: 4.23
     text:
       type: figure
-      words: Yearly sales
+      words: A year then, 3 months now
       arrives_on: 106 million
       place: lower band, full width
       at_about_s: 392.78
@@ -3028,7 +3024,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 10 Dec 2025; our sum.'
+  source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 11 Dec 2024; our sum.'
 - paragraph: 18
   scene: c3a
   headline: A big number
@@ -3135,7 +3131,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 8-K, 30 Nov 2022.'
+  source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo release, 30 Nov 2022.'
 - paragraph: 18
   scene: c3b
   headline: 'One buyer: 52%'
@@ -3483,9 +3479,9 @@ scenes:
     text:
       type: key phrase
       words: Things can change
-      arrives_on: more confident
+      arrives_on: The orders
       place: bottom left
-      at_about_s: 471.76
+      at_about_s: 467.07
     layout: photo
     rows:
     - c110
@@ -3600,7 +3596,7 @@ scenes:
       at_about_s: 482.35
     layout: photo
     rows:
-    - c75
+    - c106
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -3610,63 +3606,54 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/cr_p21_04.jpg
     from_words: The year Brennan
-    words: The year Brennan had expected to bring in at least 200 million dollars
-    seconds: 5.0
+    words: The year Brennan had expected to bring in
+    seconds: 3.08
     text:
-      type: figure
-      words: Expected more
-      arrives_on: at least 200
+      type: label
+      words: The year he expected, to April 2023
+      arrives_on: The year Brennan
       place: top right
-      at_about_s: 487.38
-      number_style: T
-    layout: sum
+      at_about_s: 484.38
+      number_style: O
+    layout: photo
+    rows:
+    - c208
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/cr_p21_05.jpg
+    from_words: at least 200
+    words: at least 200 million dollars ended at 184 million.
+    seconds: 3.46
+    text:
+      type: key phrase
+      words: It ended short of that
+      arrives_on: ended at
+      place: top right
+      at_about_s: 489.51
+      number_style: B
+    layout: chart
     rows:
     - c208
     - c213
     credit: ILLUSTRATION
     graphic:
-      terms:
-      - big: $184.2M
-        small: sales, year to April 2023
-        claim: c213
-        'on': 184 million
-        colour: yellow
-    shot:
-      framing: wide
-      place: outside
-      angle: ground
-      kind: chart
-      tone: warm
-  - file: visuals/backgrounds/cr_p21_05.jpg
-    from_words: ended at 184
-    words: ended at 184 million.
-    seconds: 1.54
-    text:
-      type: figure
-      words: And a loss
-      arrives_on: 184 million
-      place: top right
-      at_about_s: 490.07
-      number_style: B
-    layout: chart
-    rows:
-    - c108
-    - c105
-    - c106
-    credit: ILLUSTRATION
-    graphic:
       bars:
-      - label: Quarter to Jan 2023
-        value: 54.3
-        shown: $54.3M
+      - label: 'Expected: at least'
+        value: 200
+        shown: $200M+
         colour: cyan
-        claim: c105
-        'on': ended at
-      - label: Quarter to Apr 2023
-        value: 32.1
-        shown: $32.1M
+        claim: c208
+        'on': at least 200
+      - label: Year to April 2023
+        value: 184.194
+        shown: $184.2M
         colour: yellow
-        claim: c106
+        claim: c213
         'on': 184 million
     shot:
       framing: medium
@@ -3674,7 +3661,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Credo Form 8-K, 31 May 2023; Goldman Sachs conference transcript, 10 Sep 2025; Credo Form 8-K, 30 Nov 2022; SEC EDGAR company facts (XBRL) for Credo; our sum.'
+  source_line: 'Facts: Credo Form 8-K, 31 May 2023; Credo release, 30 Nov 2022; SEC EDGAR company facts (XBRL) for Credo; our sum.'
 - paragraph: 22
   scene: c3g
   headline: Already looking ahead
@@ -3876,7 +3863,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: Credo Form 10-Q, 2 Mar 2023; Credo Form 8-K, 24 Aug 2023.'
+  source_line: 'Facts: Credo Form 10-Q, 2 Mar 2023; Credo release, 24 Aug 2023.'
 - paragraph: 24
   scene: c3i
   headline: A flat, losing year
@@ -4043,12 +4030,12 @@ scenes:
     - c210
     credit: ILLUSTRATION
     shot:
-      framing: wide
+      framing: medium
       place: inside
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Credo Form 8-K, 2 Dec 2024.'
+  source_line: 'Facts: Credo release, 2 Dec 2024.'
 - paragraph: 25
   scene: c4b
   headline: Seven times in two years
@@ -4063,49 +4050,20 @@ scenes:
     seconds: 4.62
     text:
       type: label
-      words: Yearly sales
+      words: $193.0M, year to April 2024
       arrives_on: 193 million
       place: lower band, full width
       at_about_s: 542.84
-      number_style: B
-    layout: chart
+      number_style: O
+    layout: photo
     rows:
     - c112
-    - c44
-    - c214
-    - c213
     credit: ILLUSTRATION
-    graphic:
-      bars:
-      - label: to April 2023
-        value: 184.194
-        shown: $184.2M
-        colour: cyan
-        claim: c213
-        'on': Credo sold
-      - label: to April 2024
-        value: 192.97
-        shown: $193.0M
-        colour: yellow
-        claim: c112
-        'on': 193 million
-      - label: to May 2025
-        value: 436.775
-        shown: $436.8M
-        colour: lime
-        claim: c214
-        'on': worth
-      - label: to May 2026
-        value: 1335.116
-        shown: $1,335.1M
-        colour: orange
-        claim: c44
-        'on': 1.3 billion
     shot:
       framing: wide
       place: outside
       angle: aerial
-      kind: chart
+      kind: photo
       tone: cool
   - file: visuals/backgrounds/cr_p25_06.jpg
     from_words: and 1.3 billion
@@ -4117,16 +4075,31 @@ scenes:
       arrives_on: 1.3 billion
       place: bottom left
       at_about_s: 547.0
-      number_style: C
-    layout: photo
+      number_style: B
+    layout: chart
     rows:
+    - c112
     - c44
     credit: ILLUSTRATION
+    graphic:
+      bars:
+      - label: to April 2024
+        value: 192.97
+        shown: $193.0M
+        colour: cyan
+        claim: c112
+        'on': and 1.3
+      - label: to May 2026
+        value: 1335.116
+        shown: $1,335.1M
+        colour: yellow
+        claim: c44
+        'on': 1.3 billion
     shot:
-      framing: wide
+      framing: medium
       place: inside
       angle: aerial
-      kind: photo
+      kind: chart
       tone: warm
   - file: visuals/backgrounds/cr_p25_07.jpg
     from_words: That's nearly seven
@@ -4400,7 +4373,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: No name
+      words: No name given
       arrives_on: Customer A
       place: top right
       at_about_s: 594.31
@@ -4412,12 +4385,9 @@ scenes:
     graphic:
       note: Credo Form 10-Q, filed 2 December 2026
       lines:
-      - text: 'Customer A: 51%'
+      - text: Customer A 51 %
         claim: c26
         'on': He didn't name
-      - text: 'Name: none'
-        claim: c26
-        'on': Customer A
     shot:
       framing: close
       place: inside
@@ -4531,9 +4501,9 @@ scenes:
     text:
       type: key phrase
       words: Another name in a filing? We're wrong
-      arrives_on: we're wrong
+      arrives_on: If a
       place: top right
-      at_about_s: 613.97
+      at_about_s: 610.87
     layout: photo
     rows:
     - c26
@@ -4681,7 +4651,7 @@ scenes:
       type: key phrase
       words: The rest grew
       arrives_on: everyone else
-      place: bottom left
+      place: bottom right
       at_about_s: 635.32
       small: our sum
       number_style: B
@@ -4868,27 +4838,27 @@ scenes:
       - label: Jan 26
         value: 158.7
         shown: $159M
-        colour: lime
+        colour: cyan
         claim: c56
-        'on': 43 million
+        'on': The quarter
       - label: May 26
         value: 147.5
         shown: $148M
-        colour: orange
+        colour: cyan
         claim: c57
-        'on': Sales to
+        'on': The quarter
       - label: Aug 26
         value: 134.1
         shown: $134M
         colour: cyan
         claim: c58
-        'on': halved
+        'on': The quarter
       - label: Oct 26
         value: 275.5
         shown: $275M
-        colour: yellow
+        colour: cyan
         claim: c45
-        'on': doubled
+        'on': The quarter
     shot:
       framing: wide
       place: outside
@@ -4901,7 +4871,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Halved, then doubled
+      words: Nearly halved
       arrives_on: nearly halved
       place: bottom left
       at_about_s: 658.46
@@ -5105,22 +5075,16 @@ scenes:
       arrives_on: an answer
       place: bottom left
       at_about_s: 685.56
-    layout: chart
+    layout: photo
     rows:
     - c123
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: Swings are nothing new, he says
-        claim: c123
-        'on': Brennan has
     shot:
       framing: wide
       place: inside
-      angle: ground
-      kind: chart
-      tone: warm
+      angle: aerial
+      kind: photo
+      tone: cool
   - file: visuals/backgrounds/cr_p31_02.jpg
     from_words: On the December
     words: On the December 2026 call he said they're nothing new,
@@ -5128,9 +5092,9 @@ scenes:
     text:
       type: key phrase
       words: Swings are nothing new, he says
-      arrives_on: nothing new
+      arrives_on: On the
       place: top right
-      at_about_s: 690.82
+      at_about_s: 687.78
     layout: chart
     rows:
     - c123
@@ -5154,9 +5118,9 @@ scenes:
     text:
       type: key phrase
       words: Big batch switching on, he says
-      arrives_on: switch on
+      arrives_on: and that
       place: bottom left
-      at_about_s: 695.52
+      at_about_s: 691.63
     layout: photo
     rows:
     - c123
@@ -5476,9 +5440,9 @@ scenes:
     text:
       type: figure
       words: 'December 2026: 7 or 6 metres'
-      arrives_on: seven metres
+      arrives_on: By December
       place: bottom left
-      at_about_s: 744.24
+      at_about_s: 741.65
       small: at the next speed, his estimate
       number_style: C
     layout: photo
@@ -5488,9 +5452,9 @@ scenes:
     shot:
       framing: medium
       place: inside
-      angle: aerial
+      angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/cr_p33_05.jpg
     from_words: or six for
     words: or six for that next speed.
@@ -5509,7 +5473,7 @@ scenes:
     shot:
       framing: close
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p33_06.jpg
@@ -5656,7 +5620,7 @@ scenes:
     shot:
       framing: close
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
       tone: cool
   source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Credo Form 10-K, 15 Jun 2026.'
@@ -5722,7 +5686,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.'
+  source_line: 'Facts: Broadcom call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.'
 - paragraph: 35
   scene: c5e
   headline: 'Broadcom: light is fine'
@@ -5746,11 +5710,11 @@ scenes:
     - c117
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: wide
       place: inside
-      angle: aerial
-      kind: document
-      tone: warm
+      angle: ground
+      kind: photo
+      tone: cool
   - file: visuals/backgrounds/cr_p35_04.jpg
     from_words: said Broadcom was
     words: said Broadcom was fine with light for linking one rack to another.
@@ -5787,12 +5751,12 @@ scenes:
     - c62
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: wide
       place: inside
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo website, 28 Apr 2026.'
+  source_line: 'Facts: Broadcom call, 4 Mar 2026 (third-party transcript); Credo website, 28 Apr 2026.'
 - paragraph: 36
   scene: c5f
   headline: A longer copper cable
@@ -5815,7 +5779,7 @@ scenes:
     - c126
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: aerial
       kind: photo
@@ -5977,10 +5941,10 @@ scenes:
     - c119
     credit: ILLUSTRATION
     shot:
-      framing: wide
+      framing: close
       place: inside
-      angle: ground
-      kind: photo
+      angle: aerial
+      kind: document
       tone: warm
   - file: visuals/backgrounds/cr_p37_02.jpg
     from_words: Part of his
@@ -6455,11 +6419,11 @@ scenes:
     - c143
     credit: ILLUSTRATION
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/cr_p39_04.jpg
     from_words: everything Credo had
     words: everything Credo had sold in its whole financial year,
@@ -6486,26 +6450,20 @@ scenes:
     seconds: 2.31
     text:
       type: date
-      words: The financial year ends
+      words: The financial year ended then
       arrives_on: that same month
       place: bottom left
       at_about_s: 890.54
-    layout: chart
+    layout: photo
     rows:
     - c142
     - c44
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: The financial year ended that same month
-        claim: c44
-        'on': ended
     shot:
-      framing: wide
-      place: outside
+      framing: medium
+      place: inside
       angle: ground
-      kind: chart
+      kind: photo
       tone: warm
   source_line: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; our sum.'
 - paragraph: 40
@@ -6521,25 +6479,19 @@ scenes:
     seconds: 1.92
     text:
       type: date
-      words: Soon after
+      words: Under six weeks later
       arrives_on: six weeks later
       place: bottom left
       at_about_s: 892.43
-    layout: chart
+    layout: photo
     rows:
     - c233
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: Less than six weeks after the deal closed
-        claim: c233
-        'on': Less than
     shot:
-      framing: medium
+      framing: wide
       place: outside
       angle: ground
-      kind: chart
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p40_02.jpg
     from_words: the other side
@@ -6561,7 +6513,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/cr_p40_03.jpg
+  - file: visuals/archive/nasa_ksc_20200306_ph_awg07_0001.jpg
     from_words: SpaceX already owned
     words: SpaceX already owned xAI.
     seconds: 1.54
@@ -6571,17 +6523,18 @@ scenes:
       arrives_on: owned xAI
       place: top right
       at_about_s: 898.77
+      small: 'Photo: a Falcon 9 rocket in 2020'
       number_style: O
     layout: photo
     rows:
     - c182
-    credit: ILLUSTRATION
+    credit: 'Photo: NASA / Tony Gray and Tim Terry'
     shot:
       framing: wide
       place: outside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/cr_p40_04.jpg
     from_words: On 6 July
     words: On 6 July 2026 it took over Mesh Optical,
@@ -6603,7 +6556,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Our own sum; SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026; our sum.'
+  source_line: 'Facts: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026; our sum.'
 - paragraph: 40
   scene: c6f
   headline: $249 million in shares
@@ -6676,7 +6629,7 @@ scenes:
     graphic:
       list:
       - n: •
-        text: 'SpaceX''s filing: no cable replaced by name'
+        text: Filing doesn't say Mesh replaces any cable
         claim: c131
         'on': replace a single cable
     shot:
@@ -6738,7 +6691,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: cool
-  source_line: 'Facts: Credo Form 8-K, 1 Sep 2026.'
+  source_line: 'Facts: Credo release, 1 Sep 2026.'
 - paragraph: 41
   scene: c6h
   headline: Over $600M from light
@@ -6757,26 +6710,18 @@ scenes:
       arrives_on: 600 million
       place: lower band, full width
       at_about_s: 924.75
-      number_style: B
-    layout: chart
+      number_style: T
+    layout: sum
     rows:
     - c140
-    - c214
     credit: ILLUSTRATION
     graphic:
-      bars:
-      - label: 'Forecast: light, year to about May 2027'
-        value: 600
-        shown: $600M+
-        colour: cyan
+      terms:
+      - big: $600M+
+        small: light sales he expects, year to about May 2027
         claim: c140
-        'on': On a call
-      - label: All sales, year to May 2025
-        value: 436.8
-        shown: $436.8M
+        'on': 600 million
         colour: yellow
-        claim: c214
-        'on': the whole company
     shot:
       framing: wide
       place: inside
@@ -6799,11 +6744,11 @@ scenes:
     - c224
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: wide
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/cr_p41_05.jpg
     from_words: than the whole
     words: than the whole company had sold two years earlier.
@@ -6814,18 +6759,26 @@ scenes:
       arrives_on: two years earlier
       place: bottom left
       at_about_s: 936.23
-      number_style: T
-    layout: sum
+      number_style: B
+    layout: chart
     rows:
     - c214
+    - c140
     credit: ILLUSTRATION
     graphic:
-      terms:
-      - big: $436.8M
-        small: all sales, year to May 2025
-        claim: c214
-        'on': whole company
+      bars:
+      - label: 'Forecast: light'
+        value: 600
+        shown: $600M+
+        colour: cyan
+        claim: c140
+        'on': than the
+      - label: All sales, year to May 2025
+        value: 436.8
+        shown: $436.8M
         colour: yellow
+        claim: c214
+        'on': two years
     shot:
       framing: wide
       place: inside
@@ -7067,7 +7020,7 @@ scenes:
     shot:
       framing: close
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
       tone: cool
   - file: visuals/backgrounds/cr_p43_02.jpg
@@ -7140,9 +7093,9 @@ scenes:
     text:
       type: key phrase
       words: 'xAI itself: no telling found'
-      arrives_on: anywhere we
+      arrives_on: but xAI
       place: top right
-      at_about_s: 985.84
+      at_about_s: 983.19
     layout: photo
     rows:
     - c09
@@ -7224,9 +7177,9 @@ scenes:
     text:
       type: key phrase
       words: As safe as its next orders
-      arrives_on: next orders
+      arrives_on: but our
       place: lower band, full width
-      at_about_s: 996.89
+      at_about_s: 992.81
       small: our reading
     layout: photo
     rows:
@@ -7312,7 +7265,6 @@ scenes:
     layout: chart
     rows:
     - c46
-    - c206
     - c169
     credit: ILLUSTRATION
     graphic:
@@ -7375,7 +7327,7 @@ scenes:
       angle: aerial
       kind: chart
       tone: cool
-  source_line: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); Credo release, 13 Apr 2026; our sum.'
+  source_line: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
 - paragraph: 45
   scene: po4
   headline: 2023 showed the risk
@@ -7505,9 +7457,9 @@ scenes:
     text:
       type: key phrase
       words: 'Links past copper''s reach: less safe'
-      arrives_on: less safe
+      arrives_on: and links
       place: top right
-      at_about_s: 1034.07
+      at_about_s: 1029.73
     layout: photo
     rows:
     - c121
@@ -7528,21 +7480,15 @@ scenes:
       arrives_on: copper cable
       place: bottom left
       at_about_s: 1037.96
-    layout: chart
+    layout: photo
     rows:
     - c142
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: He already owns a light company
-        claim: c142
-        'on': copper cable
     shot:
       framing: close
       place: inside
-      angle: ground
-      kind: chart
+      angle: aerial
+      kind: photo
       tone: cool
   - file: visuals/backgrounds/cr_p45_07.jpg
     from_words: already has a
@@ -7554,21 +7500,15 @@ scenes:
       arrives_on: light company
       place: top right
       at_about_s: 1039.96
-    layout: chart
+    layout: photo
     rows:
     - c142
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: 'The light company: DustPhotonics'
-        claim: c142
-        'on': light company
     shot:
-      framing: medium
+      framing: close
       place: inside
-      angle: aerial
-      kind: chart
+      angle: ground
+      kind: photo
       tone: cool
   source_line: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
 - paragraph: 46
@@ -7589,21 +7529,15 @@ scenes:
       arrives_on: tell us more
       place: top left, under the headline
       at_about_s: 1042.27
-    layout: chart
+    layout: photo
     rows:
     - c128
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: Two things to watch
-        claim: c128
-        'on': Two things
     shot:
-      framing: wide
-      place: outside
+      framing: medium
+      place: inside
       angle: ground
-      kind: chart
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p46_02.jpg
     from_words: Marvell expects
@@ -7701,7 +7635,7 @@ scenes:
     graphic:
       rings:
       - share: 0.5
-        shown: half?
+        shown: half
         label: one buyer, quarter to October 2026
         claim: c05
         'on': one buyer
@@ -7712,7 +7646,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Marvell release, 8 Dec 2026; Credo release, 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
+  source_line: 'Facts: Marvell release, 8 Dec 2026; Credo investor site, read 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026; Credo results, 1 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
 - paragraph: 47
   scene: cl1
   headline: Seven metres, six racks
@@ -7736,9 +7670,9 @@ scenes:
     - c18
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
-      angle: aerial
+      angle: ground
       kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p47_02.jpg

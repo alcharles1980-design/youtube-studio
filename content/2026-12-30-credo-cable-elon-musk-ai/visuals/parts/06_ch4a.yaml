@@ -53,66 +53,52 @@ scenes:
     t: 'His reasons: AI, deeper customer ties'
     k: key phrase
     at: BL
-    sh: w i g p c
+    sh: m i g p c
     set: a huge data hall
     s: a huge data hall with rows of racks lit bright blue, technicians far away rolling in a new rack
     people: true
     rows:
     - c210
-  src: 'Facts: Credo Form 8-K, 2 Dec 2024.'
+  src: 'Facts: Credo release, 2 Dec 2024.'
 - p: 25
   id: c4b
   headline: Seven times in two years
   pics:
   - f: Credo sold 193
     'on': 193 million
-    t: Yearly sales
+    t: $193.0M, year to April 2024
     k: label
     at: LB
     sh: w o a p c
     set: aerial view of a 2
     s: aerial view of a very large new distribution centre with many trucks at its docks, clear light
-    g:
-      bars:
-      - label: to April 2023
-        value: 184.194
-        shown: $184.2M
-        colour: cyan
-        claim: c213
-        'on': Credo sold
-      - label: to April 2024
-        value: 192.97
-        shown: $193.0M
-        colour: yellow
-        claim: c112
-        'on': 193 million
-      - label: to May 2025
-        value: 436.775
-        shown: $436.8M
-        colour: lime
-        claim: c214
-        'on': worth
-      - label: to May 2026
-        value: 1335.116
-        shown: $1,335.1M
-        colour: orange
-        claim: c44
-        'on': 1.3 billion
     rows:
     - c112
-    - c44
-    - c214
-    - c213
   - f: and 1.3 billion
     'on': 1.3 billion
     t: Then the year to May 2026
     k: figure
     at: BL
-    sh: w i a p w
+    sh: m i a p w
     set: tall racks of boxed
     s: tall racks of boxed cables filling a large distribution warehouse to the roof, many forklifts busy
     rows:
+    - c112
     - c44
+    g:
+      bars:
+      - label: to April 2024
+        value: 192.97
+        shown: $193.0M
+        colour: cyan
+        claim: c112
+        'on': and 1.3
+      - label: to May 2026
+        value: 1335.116
+        shown: $1,335.1M
+        colour: yellow
+        claim: c44
+        'on': 1.3 billion
   - f: That's nearly seven
     'on': seven times
     t: In two years
@@ -273,7 +259,7 @@ scenes:
     - c05
   - f: He didn't name
     'on': Customer A
-    t: No name
+    t: No name given
     k: key phrase
     at: TR
     sh: c i a d w
@@ -282,12 +268,9 @@ scenes:
     g:
       note: Credo Form 10-Q, filed 2 December 2026
       lines:
-      - text: 'Customer A: 51%'
+      - text: Customer A 51 %
         claim: c26
         'on': He didn't name
-      - text: 'Name: none'
-        claim: c26
-        'on': Customer A
     rows:
     - c26
   src: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo call, 1 Dec 2026 (third-party transcript).'
@@ -356,7 +339,7 @@ scenes:
     - c04
     - c26
   - f: If a filing
-    'on': we're wrong
+    'on': If a
     t: Another name in a filing? We're wrong
     k: key phrase
     at: TR

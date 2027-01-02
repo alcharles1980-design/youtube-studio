@@ -64,7 +64,7 @@ scenes:
     people: true
     rows:
     - c208
-  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 8-K, 30 Nov 2022.'
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo release, 30 Nov 2022.'
 - p: 18
   id: c3b
   headline: 'One buyer: 52%'
@@ -260,7 +260,7 @@ scenes:
     rows:
     - c111
   - f: The orders and
-    'on': more confident
+    'on': The orders
     t: Things can change
     k: key phrase
     at: BL
@@ -337,52 +337,43 @@ scenes:
     set: a warehouse packing station
     s: a warehouse packing station at the end of a quiet shift with only three small boxes on a long empty belt
     rows:
-    - c75
+    - c106
   - f: The year Brennan
-    'on': at least 200
-    t: Expected more
-    k: figure
+    'on': The year Brennan
+    t: The year he expected, to April 2023
+    k: label
     at: TR
-    sh: w o g p w
-    set: rows of open cardboard 2
-    s: rows of open cardboard boxes on warehouse shelves each holding a neatly coiled thin flexible purple cable about as thick as a finger, seen at a slant
-    g:
-      terms:
-      - big: $184.2M
-        small: sales, year to April 2023
-        claim: c213
-        'on': 184 million
-        colour: yellow
+    sh: w i g p w
+    set: low stack under red line
+    s: one small low stack of six cartons on a pallet in front of a plain white warehouse wall that has one thick red horizontal line painted far above the top of the stack, a wide empty gap between them
     rows:
     - c208
-    - c213
-  - f: ended at 184
-    'on': 184 million
-    t: And a loss
-    k: figure
+  - f: at least 200
+    'on': ended at
+    t: It ended short of that
+    k: key phrase
     at: TR
     sh: m i g p c
     set: a nearly empty storeroom
     s: a nearly empty storeroom with one small stack of boxes and long shadows
     g:
       bars:
-      - label: Quarter to Jan 2023
-        value: 54.3
-        shown: $54.3M
+      - label: 'Expected: at least'
+        value: 200
+        shown: $200M+
         colour: cyan
-        claim: c105
-        'on': ended at
-      - label: Quarter to Apr 2023
-        value: 32.1
-        shown: $32.1M
+        claim: c208
+        'on': at least 200
+      - label: Year to April 2023
+        value: 184.194
+        shown: $184.2M
         colour: yellow
-        claim: c106
+        claim: c213
         'on': 184 million
     rows:
-    - c108
-    - c105
-    - c106
-  src: 'Facts: Credo Form 8-K, 31 May 2023; Goldman Sachs conference transcript, 10 Sep 2025; Credo Form 8-K, 30 Nov 2022; SEC EDGAR company facts (XBRL) for Credo; our sum.'
+    - c208
+    - c213
+  src: 'Facts: Credo Form 8-K, 31 May 2023; Credo release, 30 Nov 2022; SEC EDGAR company facts (XBRL) for Credo; our sum.'
 - p: 22
   id: c3g
   headline: Already looking ahead
@@ -421,7 +412,7 @@ scenes:
     sh: w o g p w
     set: a wide calm sea
     s: a wide calm sea horizon at dawn with a glowing sky, open water on both sides
-    q: &id001
+    q:
       who: Bill Brennan
       when: 31 May 2023
       where: Credo's results release
@@ -435,7 +426,10 @@ scenes:
     sh: w i g p c
     set: a bright data hall
     s: a bright data hall full of new AI servers with glowing blue lights and open front panels, deep perspective
-    q: *id001
+    q:
+      who: Bill Brennan
+      when: 31 May 2023
+      where: Credo's results release
     rows:
     - c113
   - f: he told investors
@@ -477,8 +471,7 @@ scenes:
     at: TR
     sh: m i a p w
     set: a clean dark desk
-    s: a clean dark desk seen from above, a closed black fountain pen lying on a blank sheet of paper at the top left, and five separate thin flexible purple cable about as thick as a finger fanning out from the lower left toward five different directions,
-      each with its own small flat silver metal plug, warm desk lamp light
+    s: a clean dark desk seen from above, a closed black fountain pen lying on a blank sheet of paper at the top left, and five separate thin flexible purple cable about as thick as a finger fanning out from the lower left toward five different directions, each with its own small flat silver metal plug, warm desk lamp light
     rows:
     - c209
   - f: '"We believe our'
@@ -495,7 +488,7 @@ scenes:
       where: Credo's results release
     rows:
     - c209
-  src: 'Facts: Credo Form 10-Q, 2 Mar 2023; Credo Form 8-K, 24 Aug 2023.'
+  src: 'Facts: Credo Form 10-Q, 2 Mar 2023; Credo release, 24 Aug 2023.'
 - p: 24
   id: c3i
   headline: A flat, losing year
