@@ -4106,9 +4106,12 @@ scenes:
     graphic:
       note: Oracle quarterly report, 15 December 2026
       lines:
-      - text: certain significant cloud contracts
+      - text: The increase in remaining performance obligations
         claim: c122
         'on': Oracle's report
+      - text: certain significant cloud contracts
+        claim: c122
+        'on': certain significant
     shot:
       framing: close
       place: inside
@@ -5672,9 +5675,12 @@ scenes:
     graphic:
       note: Oracle quarterly report, 15 December 2026
       lines:
-      - text: restricting the provision of certain advanced computing services
+      - text: we reduced remaining performance obligations
         claim: c287
         'on': it took
+      - text: restricting the provision of certain advanced computing services
+        claim: c287
+        'on': restricts some
     shot:
       framing: wide
       place: outside

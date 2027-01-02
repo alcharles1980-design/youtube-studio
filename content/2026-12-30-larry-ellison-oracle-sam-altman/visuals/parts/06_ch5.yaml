@@ -524,9 +524,12 @@ scenes:
     g:
       note: Oracle quarterly report, 15 December 2026
       lines:
-      - text: certain significant cloud contracts
+      - text: The increase in remaining performance obligations
         claim: c122
         'on': Oracle's report
+      - text: certain significant cloud contracts
+        claim: c122
+        'on': certain significant
     small: 'The word OpenAI: 0 times'
   - f: That month, Oracle's
     'on': That month, Oracle's

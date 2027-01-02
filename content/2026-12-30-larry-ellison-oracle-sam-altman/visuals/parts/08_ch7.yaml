@@ -347,9 +347,12 @@ scenes:
     g:
       note: Oracle quarterly report, 15 December 2026
       lines:
-      - text: restricting the provision of certain advanced computing services
+      - text: we reduced remaining performance obligations
         claim: c287
         'on': it took
+      - text: restricting the provision of certain advanced computing services
+        claim: c287
+        'on': restricts some
   - f: for customers based
     'on': customers based
     t: Customers headquartered in certain places

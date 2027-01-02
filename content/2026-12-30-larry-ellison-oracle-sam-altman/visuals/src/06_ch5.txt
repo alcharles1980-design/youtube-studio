@@ -60,7 +60,7 @@ Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 36 | b7 | In the filings? | Facts: Oracle 10-Q, 15 December 2026; Oracle call transcript, 14 December 2026.
 The 300 billion | = | Announced, but not in the filings we searched | key phrase | BL | cigc | c122 | D | a magnifying glass moving over a thick closed stack of filing binders under a bright lamp
 Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind
-G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"certain significant cloud contracts","claim":"c122","on":"Oracle's report"}]}
+G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"The increase in remaining performance obligations","claim":"c122","on":"Oracle's report"},{"text":"certain significant cloud contracts","claim":"c122","on":"certain significant"}]}
 S The word OpenAI: 0 times
 That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty seat with a headset and microphone at a long desk set up for an investor call, evening light
 said OpenAI is | counted in | OpenAI counted in the orders, no figure given | key phrase | BL | cigw | c124 | D | a closed box standing among many open ones on a warehouse shelf, its lid sealed with plain tape

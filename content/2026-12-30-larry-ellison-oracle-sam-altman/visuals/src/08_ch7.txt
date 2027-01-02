@@ -37,7 +37,7 @@ G {"title":"Signed orders","bars":[{"label":"31 August 2026","value":664,"shown"
 S Down $26bn: our sum
 Oracle gives two | = | First: orders became sales | key phrase | BL | cigw | c295 | D | finished server racks with all green lights being handed over in a bright new hall, a clipboard on a crate
 And it took | restricts some | A US rule, November 2026 | date | LB | wogc | c287 | D | the domed US Capitol building at dusk under heavy cloud seen from across the lawn
-G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"restricting the provision of certain advanced computing services","claim":"c287","on":"it took"}]}
+G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"we reduced remaining performance obligations","claim":"c287","on":"it took"},{"text":"restricting the provision of certain advanced computing services","claim":"c287","on":"restricts some"}]}
 for customers based | customers based | Customers headquartered in certain places | key phrase | BL | cogw | c287 | D | a world globe close up with a red pin and a small closed padlock resting beside it, no lettering
 Its finance chief | end of November | Most by the end of November, the rest in December | key phrase | LB | cigw | c267 | D | gaps in a row of folders on a shelf being filled with new ones, warm light
 G {"title":"Value of the removed contracts, Oracle says","points":[{"when":"By 30 November 2026","what":"most replaced","claim":"c267","on":"end of November","state":"on"},{"when":"Early December 2026","what":"the rest","claim":"c267","on":"early December","state":""}]}
