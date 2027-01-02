@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
-- i950 NEW -> have contract_check require, for every "both years" or "like for like" card, the source... -> no check yet
-- i953 NEW -> have contract_check fail when a row named in Sources has an empty says, and... -> no check yet
-- i955 NEW -> have contract_check flag present-tense words on a row whose period has closed, and print... -> no check yet
+- i985 NEW -> have contract_check require, for every "both years" or "like for like" card, the source... -> no check yet
+- i988 NEW -> have contract_check fail when a row named in Sources has an empty says, and... -> no check yet
+- i990 NEW -> have contract_check flag present-tense words on a row whose period has closed, and print... -> no check yet
 - ... and 26 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`

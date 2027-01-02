@@ -10,3 +10,4 @@ scipy
 pytest
 huggingface_hub    # scripts/media_prune.py clean verifies sizes on Hugging Face (tests inject a fake API)
 fonttools
+opencv-python-headless>=4.8   # pipeline/qa/near_copy.py: mirrored copies (SIFT), from 2 Jan 2027
