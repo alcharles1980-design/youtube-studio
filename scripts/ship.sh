@@ -359,10 +359,11 @@ fi
 
 # --- state kept between runs (inside .git) ---
 # wait_run SHA EVENT -> 0 green, 1 red, 2 timeout, 3 main turned red while GitHub holds the merge, 4 the armed PR merged or its head left SHA (PR_HEAD),
-# 5 the pull request run of SHA was cancelled (two polls in a row, so a run being replaced is not read as one). A missing run (or a missing run for EVENT) keeps waiting; it never passes.
+# 5 the pull request run of SHA was cancelled (two polls in a row, so a run being replaced is not read as one), 6 no run of SHA and the pull request (WAIT_PR) conflicts
+# with main. A missing run (or a missing run for EVENT) keeps waiting, unless GitHub says the PR conflicts: it starts no run then. It never passes.
 WAIT_LAST=""
 wait_run() {
-  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now j canc=0
+  local sha="$1" ev="$2" end=$(( $(date +%s) + TIMEOUT )) json v rid rstat lastp=0 now j canc=0 gone=0
   while :; do
     if [ -n "$ARMED" ] && [ "$ev" = pull_request ]; then      # a push that beat the guard moves the head, cancels SHA's run, and GitHub merges the new one on green
       j=$(pr_json "$ARMED"); PR_MSHA=""; PR_HEAD=$(jq -r '.head.sha // empty' <<<"$j" 2>/dev/null)
@@ -382,6 +383,14 @@ wait_run() {
       *) canc=0 ;;
     esac
     now=$(date +%s)
+    [ "$v" = missing ] || gone=0
+    if [ "$v" = missing ] && [ "$ev" = pull_request ]; then      # (P: L073075d) missing for 2 minutes: ask GitHub why. Only a plain "false" stops; unknown keeps waiting
+      [ $gone != 0 ] || gone=$now
+      if [ $((now - gone)) -ge "${SHIP_MISSING_SECONDS:-120}" ]; then
+        [ "$(pr_json "$WAIT_PR" | jq -r '.mergeable' 2>/dev/null)" != false ] || return 6
+        gone=$now
+      fi
+    fi
     [ "$now" -lt "$end" ] || { WAIT_LAST="$v"; return 2; }
     [ $((now - lastp)) -ge 60 ] && { echo "ship: still waiting (run state: $v; run ${rid:-none} ${rstat:-})"; lastp=$now; }
     sleep "$POLL"
@@ -437,7 +446,9 @@ holds_turn() { [ ! -f scripts/agents.py ] || python3 scripts/agents.py ship-hold
 merge_and_wait() {  # merge_and_wait PR SHA
   local PR="$1" SHA="$2" rc RESP MSHA mg AUTO=0 end head j
   mg=$(pr_json "$PR" | jq -r 'if .mergeable == false then "false" else "ok" end' 2>/dev/null || true)
-  [ "$mg" != "false" ] || die "PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (git fetch origin main && git merge origin/main), fix the conflict, then ship again."
+  local conflict="PR $PR has a merge conflict with main, so GitHub will not run its check. Merge main into the branch (git fetch origin main && git merge origin/main), fix the conflict, then ship again."
+  [ "$mg" != "false" ] || die "$conflict"
+  WAIT_PR="$PR"
   if pr_armed "$PR"; then
     if [ $MERGE = 1 ]; then AUTO=1; arm_record "$PR"; else arm_record "$PR"; disarm "$PR" || die "--no-merge, but auto-merge of PR $PR is still on (above)."; fi
   elif [ $MERGE = 1 ] && auto_ready; then
@@ -458,6 +469,7 @@ merge_and_wait() {  # merge_and_wait PR SHA
   echo "ship: waiting for $CHECK_NAME on $SHA (up to $(mins) min)"
   wait_run "$SHA" pull_request; rc=$?
   [ $rc = 1 ] && { red_hint "$SHA"; exit 1; }
+  [ $rc != 6 ] || die "not merged: $conflict"
   if [ $rc = 3 ]; then
     MSHA=$(merged_sha "$PR" "$SHA"); [ -z "$MSHA" ] || merged_now "$PR" "$MSHA"
     die "not merged: $(red_main_text "${WAIT_MAIN#red }")"

@@ -408,6 +408,42 @@ def test_resume_after_the_merge_needs_no_turn(b):
         assert json.loads(b.lockfile().read_text())['branch'] == 'ops/other', "the other ship's turn must be untouched"
     finally: p.kill(); p.wait()
 
+# ---- a conflicting pull request gets no run: stop, do not wait for nothing (2 Jan 2027, lesson L073075d) ----
+def missing_gh(b, mergeable, run_after=None):
+    """No run exists for the commit (or only after `run_after` looks); the PR's mergeable is null at first, then `mergeable`. Every call is logged."""
+    gh = b.td / 'gh'; log = b.td / 'calls'
+    gh.write_text('#!/usr/bin/env python3\nimport json,sys\np=next((a for a in sys.argv if a.startswith("repos/")),""); log=%r\n'
+                  'open(log,"a").write(p+"\\n"); seen=open(log).read().split()\n'
+                  'ok=lambda ev: {"workflow_runs":[{"id":1,"name":"validate-agent-team","event":ev,"status":"completed","conclusion":"success"}]}\n'
+                  'after=%r\n'
+                  'if "/merge" in p: print(json.dumps({"sha":"%s"}))\n'
+                  'elif "head_sha=%s" in p: print(json.dumps(ok("push")))\n'
+                  'elif "head_sha=" in p: print(json.dumps(ok("pull_request") if after and sum("head_sha=" in s for s in seen) > after else {"workflow_runs":[]}))\n'
+                  'elif "/actions/" in p: print(json.dumps(ok("push")))\n'
+                  'elif "/pulls?" in p: print("[]")\nelif p.endswith("/pulls"): print(json.dumps({"number":7}))\n'
+                  'elif p.endswith("/pulls/7"): print(json.dumps({"mergeable": None if sum(s.endswith("/pulls/7") for s in seen) < 2 else %s}))\n'
+                  'else: print("{}")\n' % (str(log), run_after, 'm' * 40, 'm' * 40, mergeable))
+    gh.chmod(0o755)
+    return gh, log
+
+def missing_ship(b, mergeable, run_after=None, timeout='20'):
+    b.reviewed(); gh, log = missing_gh(b, mergeable, run_after)
+    r = b.ship('title', GH=str(gh), SHIP_POLL='1', SHIP_TIMEOUT=timeout, SHIP_MISSING_SECONDS='1')
+    return r, log.read_text().split()
+
+def test_a_conflicting_pr_with_no_run_stops_at_once(b):
+    r, calls = missing_ship(b, 'False')
+    assert r.returncode == 1 and 'merge conflict with main' in r.stderr and 'ship again' in r.stderr, (r.stdout + r.stderr)[-900:]
+    assert not any(c.endswith('/merge') for c in calls), calls
+
+def test_an_unknown_or_mergeable_pr_keeps_waiting(b):
+    r, calls = missing_ship(b, 'None', run_after=4)
+    assert r.returncode == 0 and 'SHIPPED: PR 7 merged' in r.stdout, (r.stdout + r.stderr)[-900:]
+
+def test_a_run_that_never_comes_is_never_merged(b):
+    r, calls = missing_ship(b, 'True', timeout='5')
+    assert r.returncode == 1 and 'no finished' in r.stderr and not any(c.endswith('/merge') for c in calls), (r.stdout + r.stderr)[-900:]
+
 if __name__ == '__main__':
     bad = 0
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith('test_') and callable(f)]
