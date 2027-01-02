@@ -483,8 +483,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a modern black three pointed conference speakerphone with no
-    s: a modern black three pointed conference speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind a window, cool blue light
+    set: a modern black three pointed speakerphone with no keypad
+    s: a modern black three pointed speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind a window, cool blue light
     rows:
     - c238
   - f: On that same

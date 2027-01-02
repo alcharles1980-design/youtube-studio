@@ -380,11 +380,11 @@ images:
     setting: a rusty roadside mailbox on a wooden post at
   or_p15_01:
     p: 15
-    note: a full busy 1980s office floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning
+    note: a full busy 1980s work floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning
       light through tall windows.
     w: 1920
     h: 1088
-    setting: a full busy 1980s office floor seen from behind
+    setting: a full busy 1980s work floor seen from behind
     people: true
   or_p15_02:
     p: 15
@@ -1417,11 +1417,11 @@ images:
     setting: a large old brass balance scale on a dark
   or_p48_01:
     p: 48
-    note: a modern black three pointed conference speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind
-      a window, cool blue light.
+    note: a modern black three pointed speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind a window,
+      cool blue light.
     w: 1920
     h: 1088
-    setting: a modern black three pointed conference speakerphone with no
+    setting: a modern black three pointed speakerphone with no keypad
   or_p48_02:
     p: 48
     note: a headset with a microphone resting on a closed leather notebook on a desk in a dim room, the keyboard of a laptop glowing beside it.

@@ -2996,7 +2996,7 @@ scenes:
         colour: cyan
         claim: c55
         'on': they had grown
-      - label: '1992 to 2016: not shown'
+      - label: '1992 to 2016: gap'
         value: 0
         shown: ''
         colour: cyan
