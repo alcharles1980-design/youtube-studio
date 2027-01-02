@@ -131,6 +131,17 @@ def frame_fill(v, ctx):
     return tool('', 'frame_fill.py', lambda v_, c: [v_, pack, '--quiet'])(v, ctx)
 
 
+def screen_selfcheck(v, ctx):
+    """(2 Jan 2027) what the first pictures reviews kept finding, found by machine before a review is asked for. A FAIL counts; every WARN is listed under the table."""
+    r, why = sh([sys.executable, QA / 'screen_selfcheck.py', v], env=ctx.get('env'), timeout=900)
+    if r is None: return 'FAIL', why
+    out = r.stdout.splitlines(); bad = [l for l in out if l.startswith('FAIL SELFCHECK ')]; warn = [l for l in out if l.startswith('WARN SELFCHECK ')]
+    ctx.get('warns', []).extend(bad + warn)
+    if r.returncode not in (0, 1) or 'Traceback' in r.stderr or not out or not out[-1].startswith('SELFCHECK:'): return 'FAIL', 'crashed: ' + last(r.stdout + r.stderr)
+    if bad: return 'FAIL', f'{len(bad)} FAIL, {len(warn)} WARN (listed below): {bad[0][15:]}'
+    return ('NOTE' if warn else 'PASS'), f'{len(warn)} WARN to read, listed below' if warn else out[-1]
+
+
 def screen_audit(v, ctx):
     """(31 Dec 2026, PILOT_LESSONS 233) one report in audits/ (<date>_screen_audit_*.md, or _card_audit_) that names 90% or more of the plan's pictures: every screen was read against its row in
     one pass before a fact review sees the screens. FAIL for videos started from 2027-01-01; a NOTE for older ones, which were under way when it was made."""
@@ -306,7 +317,9 @@ def checks(v, stage):
             ('screen_audit', screen_audit, scene, 'no scene plan yet'), ('reading_time', reading_time, scene, 'no scene plan yet')]
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
-    rows += [('scene_events', tool('scene_events', 'scene_events.py', env_vis), drawn, note),
+    import screen_selfcheck as selfcheck_rules
+    rows += [('screen_selfcheck', screen_selfcheck, selfcheck_rules.judged(v), 'scene films dated 30 Dec 2026 or later only'),
+             ('scene_events', tool('scene_events', 'scene_events.py', env_vis), drawn, note),
              ('card_sources', tool('card_sources', 'card_sources.py', env_vis), (spec or scene) and claims, 'no spec or claims'),
              ('overlay_overlap', tool('overlay_overlap', 'overlay_overlap.py', env_vis), drawn, note),
              ('docpage_quotes', tool('docpage_quotes', 'docpage_quotes.py', env_vis, lambda o: not re.search(r'^FAIL', o, re.M) and 'Traceback' not in o), has(v, 'visuals/panels.py') and (pathlib.Path(v) / 'research/sources').is_dir(), 'no visuals/panels.py or research/sources'),
@@ -324,9 +337,9 @@ def checks(v, stage):
     return [(n, advises(labels[n], fn) if n in labels else fn, ok, why) for n, fn, ok, why in rows]
 
 
-def run(folder, stage, serial=False):
+def run(folder, stage, serial=False, warns=None):
     v = pathlib.Path(folder).resolve()
-    ctx = {'env': {'PYTHONPATH': os.pathsep.join(filter(None, [str(v / 'visuals'), os.environ.get('PYTHONPATH', '')]))}}
+    ctx = {'warns': [] if warns is None else warns, 'env': {'PYTHONPATH': os.pathsep.join(filter(None, [str(v / 'visuals'), os.environ.get('PYTHONPATH', '')]))}}
     todo = checks(v, stage); results = {}
     def one(row):
         name, fn, ok, why = row; t = time.time()
@@ -348,12 +361,13 @@ def main(a):
     v = pathlib.Path(pos[0]); v = v if v.is_absolute() else (ROOT / v if (ROOT / v).is_dir() else ROOT / 'content' / v); v = v.resolve()
     if not (v / 'script.md').is_file(): print(f'precheck: {pos[0]} is not a video folder (no script.md)', file=sys.stderr); return 2
     stage = stage or ('pictures' if has(v, 'visuals/spec.py') else 'script')
-    t0 = time.time(); rows = run(v, stage, '--serial' in a)
+    t0 = time.time(); listed = []; rows = run(v, stage, '--serial' in a, listed)
     fails = [r for r in rows if r[1] == 'FAIL']
     if '--json' in a: print(json.dumps(dict(video=v.name, stage=stage, result='FAIL' if fails else 'PASS', rows=rows), indent=1))
     else:
         print(f'PRECHECK {v.name}, stage {stage}')
         for n, s, d, secs in rows: print(f'  {s:4}  {n:17} {d[:150]}' + (f'  ({secs:.0f} s)' if secs >= 1 else ''))
+        for line in listed: print('    ' + line)
         print(f'{"FAIL" if fails else "PASS"}: {len(fails)} FAIL of {len(rows)} checks in {time.time() - t0:.0f} s')
     h = video_hash(v)
     dirty = [l for l in git('status', '--porcelain', '-uall', '--', str(v)).stdout.splitlines() if not l[3:].startswith(tuple(f'{v.relative_to(ROOT)}/{e}' for e in EXCLUDE))]
