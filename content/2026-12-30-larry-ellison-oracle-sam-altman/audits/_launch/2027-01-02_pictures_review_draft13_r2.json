@@ -1,0 +1,2193 @@
+{
+  "kind": "pictures",
+  "key": "pictures_review",
+  "video": "2026-12-30-larry-ellison-oracle-sam-altman",
+  "draft": "13",
+  "round": 3,
+  "scored_rounds_before": 2,
+  "report": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-02_pictures_review_draft13_r2.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "art-director",
+  "section": "6. Pictures",
+  "stamp": [
+    "Script sha: 5bb7cc6befa1",
+    "Claims sha: 6b34cdae5de5",
+    "Revision: 9fecefe8",
+    "Claims blob: c3a278e7c5db8395e83750e4c746c104131f3e68",
+    "Spoken sha: f993eba79e01",
+    "Screen sha: 231b5ee951d7",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-larry-ellison-oracle-sam-altman_2027-01-02_pictures_13/content/2026-12-30-larry-ellison-oracle-sam-altman",
+  "script_sha": "5bb7cc6befa1",
+  "script_blob": "de8082c7d2b3dbce2b86e23d748d839c85d893f3",
+  "tools": {
+    "contract_render": "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-02_contract_check_render_pictures_draft13_round3.txt"
+  },
+  "attach": [
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/map.md",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/note_match.md",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/legibility.md",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/ocr_report.md",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/hook_every_0.5s_00.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/hook_every_0.5s_01.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/hook_every_0.5s_02.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/hook_every_0.5s_03.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/hook_every_0.5s_04.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/hook_every_0.5s_05.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_1.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_10.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_11.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_12.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_13.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_2.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_3.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_4.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_5.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_6.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_7.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_8.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/break_9.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_00.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_01.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_02.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_03.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_04.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_05.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_06.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_07.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/early_08.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_00.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_01.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_02.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_03.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_04.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_05.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_06.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_07.jpg",
+    "/home/claude/wt/oracle/WORK/pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_cf7315a7/late_08.jpg"
+  ],
+  "cut": null,
+  "head": "9fecefe8f34b37e3e13e3bfb99c97c4eea4d2675",
+  "precheck": "SKIPPED by --skip-precheck (LAST PRECHECK IS NOT A PASS: none on record for this version). Reason given: only the approved opening's findings are left; it will be pinned (main has the pin)",
+  "tree": {
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/audits/2027-01-02_contract_check_render_pictures_draft13_round3.txt": [
+      "??",
+      "61963cdde182ab38"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_campus.jpg": [
+      805516,
+      1798820607641090655
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_frame.jpg": [
+      565478,
+      1798820758402558971
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_laptop.jpg": [
+      268724,
+      1798824148828569539
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p00_phone.jpg": [
+      355990,
+      1798820607641439288
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_hall.jpg": [
+      679371,
+      1798820607640215002
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_impact.jpg": [
+      429716,
+      1798823552017620582
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_lectern.jpg": [
+      531962,
+      1798829088537319986
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_office.jpg": [
+      465269,
+      1798820607641605049
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p01_wall.jpg": [
+      558617,
+      1798822469169176267
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p02_pour.jpg": [
+      557562,
+      1798820607639606421
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p02_team.jpg": [
+      371454,
+      1798820758402880694
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p02_wall.jpg": [
+      666220,
+      1798829783992899093
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p03_01.jpg": [
+      363389,
+      1798850321612771056
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p03_02.jpg": [
+      712180,
+      1798854346405326657
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p03_03.jpg": [
+      333616,
+      1798851241504196130
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p03_04.jpg": [
+      370772,
+      1798851283801612791
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p03_05.jpg": [
+      391881,
+      1798851285303651720
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p04_01.jpg": [
+      444427,
+      1798854346406249775
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p04_02.jpg": [
+      372891,
+      1798854346404953017
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p05_01.jpg": [
+      343336,
+      1798851283802055764
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p05_02.jpg": [
+      515515,
+      1798851285306758661
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p05_03.jpg": [
+      483476,
+      1798864060199864870
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p05_04.jpg": [
+      436461,
+      1798851241486743453
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p06_01.jpg": [
+      267953,
+      1798852295754843113
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p07_01.jpg": [
+      861101,
+      1798852295747149061
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p07_02.jpg": [
+      499258,
+      1798851239090050182
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p07_03.jpg": [
+      458736,
+      1798851241492406636
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p07_04.jpg": [
+      326813,
+      1798851283797554507
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p07_05.jpg": [
+      518358,
+      1798881472768917525
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p08_01.jpg": [
+      323329,
+      1798851239088976032
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p08_02.jpg": [
+      468247,
+      1798851241486106222
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p08_03.jpg": [
+      1026546,
+      1798851283793950722
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p08_04.jpg": [
+      335557,
+      1798851285304655933
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p08_05.jpg": [
+      382608,
+      1798852295751121123
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p08_06.jpg": [
+      487612,
+      1798852295754540527
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p09_01.jpg": [
+      387078,
+      1798851283799297006
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p09_02.jpg": [
+      460499,
+      1798851285304495860
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p10_01.jpg": [
+      517627,
+      1798851239094404008
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p10_02.jpg": [
+      533874,
+      1798851241503418197
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p11_01.jpg": [
+      348821,
+      1798851283801374788
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p11_02.jpg": [
+      348063,
+      1798851285303136947
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p11_03.jpg": [
+      440005,
+      1798854692005079487
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p11_04.jpg": [
+      382614,
+      1798850321615889477
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p11_05.jpg": [
+      497406,
+      1798864053614281068
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p12_01.jpg": [
+      397324,
+      1798854346405697034
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p12_02.jpg": [
+      297631,
+      1798851285302076699
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p12_03.jpg": [
+      307774,
+      1798851239101295424
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p12_04.jpg": [
+      439204,
+      1798854346406076858
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p13_01.jpg": [
+      351356,
+      1798851283792492312
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p13_02.jpg": [
+      311732,
+      1798881445904486631
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p13_03.jpg": [
+      617552,
+      1798851239095524028
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p13_04.jpg": [
+      721620,
+      1798851241492725236
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p13_05.jpg": [
+      364316,
+      1798851283796844334
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p13_06.jpg": [
+      456748,
+      1798881344678589732
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p14_01.jpg": [
+      617552,
+      1798881472821082901
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p14_02.jpg": [
+      820999,
+      1798851241494651325
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p14_03.jpg": [
+      276846,
+      1798851283799484348
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p14_04.jpg": [
+      583658,
+      1798852295751355006
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p15_01.jpg": [
+      331615,
+      1798853199451908205
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p15_02.jpg": [
+      497422,
+      1798851241503079481
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p15_03.jpg": [
+      363602,
+      1798851283801151284
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p15_04.jpg": [
+      448865,
+      1798851285307235239
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p16_01.jpg": [
+      742776,
+      1798883387228623356
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p16_02.jpg": [
+      455371,
+      1798851241504424897
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p16_03.jpg": [
+      583853,
+      1798851283798360766
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p16_04.jpg": [
+      646601,
+      1798851285302540969
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p16_05.jpg": [
+      461303,
+      1798852295749036477
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p17_01.jpg": [
+      416197,
+      1798881473036487601
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p17_02.jpg": [
+      295118,
+      1798852295747571577
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p17_03.jpg": [
+      304381,
+      1798852295746991506
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p17_04.jpg": [
+      384762,
+      1798851239091001858
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_01.jpg": [
+      360508,
+      1798851241486554286
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_02.jpg": [
+      386935,
+      1798850321616481914
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_03.jpg": [
+      396307,
+      1798857211547113353
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_04.jpg": [
+      503480,
+      1798851283791522870
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_05.jpg": [
+      304160,
+      1798881344680297777
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_06.jpg": [
+      388622,
+      1798853199452114379
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p18_07.jpg": [
+      407219,
+      1798851241500818598
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p19_01.jpg": [
+      267435,
+      1798852295747445430
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p19_02.jpg": [
+      619172,
+      1798851285305836751
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p19_03.jpg": [
+      356633,
+      1798851239102606810
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p20_01.jpg": [
+      464197,
+      1798854346404668247
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p20_02.jpg": [
+      497498,
+      1798851283797895479
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p20_03.jpg": [
+      677381,
+      1798881344679344105
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p20_04.jpg": [
+      400533,
+      1798852295753915784
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p20_05.jpg": [
+      374219,
+      1798851241499966473
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p21_01.jpg": [
+      283968,
+      1798851283797745853
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p21_02.jpg": [
+      346173,
+      1798851285306574190
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p22_01.jpg": [
+      408472,
+      1798850321613031200
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p22_02.jpg": [
+      276782,
+      1798857211549787715
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p22_03.jpg": [
+      339802,
+      1798853199451559090
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p22_04.jpg": [
+      765069,
+      1798853199450082066
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p23_01.jpg": [
+      502575,
+      1798851283800387916
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p23_02.jpg": [
+      613197,
+      1798851285309277618
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p23_03.jpg": [
+      336013,
+      1798851239089740268
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p23_04.jpg": [
+      827435,
+      1798851241492975490
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p24_01.jpg": [
+      475317,
+      1798851283795783123
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p24_02.jpg": [
+      719766,
+      1798851285302833846
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p24_03.jpg": [
+      346370,
+      1798851239099265512
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p24_04.jpg": [
+      415133,
+      1798851241502062728
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p24_05.jpg": [
+      358298,
+      1798852295753657720
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p25_01.jpg": [
+      333310,
+      1798852295748279279
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p25_02.jpg": [
+      744793,
+      1798851239098822135
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p25_03.jpg": [
+      425066,
+      1798851241497207227
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p25_04.jpg": [
+      339182,
+      1798864066371865091
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p25_05.jpg": [
+      314552,
+      1798851283796617857
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p26_01.jpg": [
+      362136,
+      1798851285301548476
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p26_02.jpg": [
+      829751,
+      1798851239101507452
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p26_03.jpg": [
+      528406,
+      1798851241501304410
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p26_04.jpg": [
+      302558,
+      1798851283800574561
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p27_01.jpg": [
+      446252,
+      1798851285299381838
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p27_02.jpg": [
+      581475,
+      1798851239099667207
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p27_03.jpg": [
+      445226,
+      1798851241500975983
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p28_01.jpg": [
+      506923,
+      1798851283795979262
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p28_02.jpg": [
+      492864,
+      1798851285305130851
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p28_03.jpg": [
+      200503,
+      1798881344677824601
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p28_04.jpg": [
+      470913,
+      1798864053607864634
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p29_01.jpg": [
+      554580,
+      1798851283792301956
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p29_02.jpg": [
+      1110999,
+      1798851285300846266
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p29_03.jpg": [
+      530040,
+      1798850321614903474
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p29_04.jpg": [
+      573583,
+      1798881344679612005
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p29_05.jpg": [
+      395638,
+      1798854346405563774
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p30_01.jpg": [
+      327781,
+      1798854960241327998
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p30_02.jpg": [
+      519582,
+      1798851285307538958
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p30_03.jpg": [
+      545674,
+      1798857374704150811
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p30_04.jpg": [
+      442079,
+      1798881472964487599
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p30_05.jpg": [
+      582524,
+      1798851241500110712
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p30_06.jpg": [
+      714726,
+      1798851283794403591
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p31_01.jpg": [
+      926924,
+      1798851285301174606
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p31_02.jpg": [
+      675844,
+      1798881472724877865
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p31_03.jpg": [
+      308560,
+      1798851241501800590
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p31_04.jpg": [
+      716881,
+      1798851283797277710
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p31_05.jpg": [
+      818174,
+      1798851285302204546
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p31_06.jpg": [
+      766892,
+      1798851239089453451
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_01.jpg": [
+      678073,
+      1798851241494432082
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_02.jpg": [
+      673024,
+      1798881344676570133
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_03.jpg": [
+      464030,
+      1798851283795563533
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_04.jpg": [
+      707491,
+      1798851285300323847
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_05.jpg": [
+      549094,
+      1798857582451842501
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_06.jpg": [
+      594813,
+      1798851239100538583
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_07.jpg": [
+      609158,
+      1798851241500307247
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_08.jpg": [
+      482259,
+      1798851283793547239
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_09.jpg": [
+      280124,
+      1798851285307761771
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p32_10.jpg": [
+      606206,
+      1798851239096191745
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p33_01.jpg": [
+      605608,
+      1798851241496548505
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p33_02.jpg": [
+      355709,
+      1798852295753340009
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p33_03.jpg": [
+      641628,
+      1798851285305380450
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p33_04.jpg": [
+      700707,
+      1798851239097439092
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p33_05.jpg": [
+      527659,
+      1798881344679977655
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p34_01.jpg": [
+      280183,
+      1798852295755501244
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p34_02.jpg": [
+      455705,
+      1798851285308437435
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p34_03.jpg": [
+      678984,
+      1798850321613905342
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p34_04.jpg": [
+      459971,
+      1798881473052487602
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p34_05.jpg": [
+      343158,
+      1798852295755324007
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p34_06.jpg": [
+      814764,
+      1798854823498297382
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p35_01.jpg": [
+      393059,
+      1798881344677615061
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p35_02.jpg": [
+      660023,
+      1798851239102798626
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p35_03.jpg": [
+      308264,
+      1798851241491254763
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p35_04.jpg": [
+      615217,
+      1798851283798120334
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p35_05.jpg": [
+      333651,
+      1798857211548322341
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p36_01.jpg": [
+      437277,
+      1798881344678122840
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p36_02.jpg": [
+      339643,
+      1798852295755975481
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p36_03.jpg": [
+      402238,
+      1798851241486275888
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p36_04.jpg": [
+      355863,
+      1798851283793243866
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p37_01.jpg": [
+      649702,
+      1798851285309484894
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p37_02.jpg": [
+      966913,
+      1798851239104013350
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p37_03.jpg": [
+      606236,
+      1798857211548536290
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p37_04.jpg": [
+      1099936,
+      1798851241496882535
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p37_05.jpg": [
+      479781,
+      1798851283796418123
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p38_01.jpg": [
+      902835,
+      1798851285303991544
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p38_02.jpg": [
+      728193,
+      1798851239095069668
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p38_03.jpg": [
+      836479,
+      1798851241503684475
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p38_04.jpg": [
+      372938,
+      1798851283794265089
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p38_05.jpg": [
+      366445,
+      1798851285307398628
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_01.jpg": [
+      519424,
+      1798857211550145060
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_02.jpg": [
+      760769,
+      1798852295748541049
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_03.jpg": [
+      651334,
+      1798851241504860333
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_04.jpg": [
+      1066826,
+      1798851283799952027
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_05.jpg": [
+      605379,
+      1798853199451045204
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_06.jpg": [
+      573208,
+      1798851239100209690
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p40_01.jpg": [
+      465991,
+      1798851241501135981
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p40_02.jpg": [
+      453161,
+      1798864063463864987
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p40_03.jpg": [
+      716639,
+      1798851285301860561
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p41_01.jpg": [
+      574348,
+      1798851239098366449
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p41_02.jpg": [
+      279810,
+      1798850321616740311
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p41_03.jpg": [
+      450237,
+      1798881344680662228
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p41_04.jpg": [
+      636271,
+      1798851241505207092
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p41_05.jpg": [
+      372260,
+      1798881344680464865
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p41_06.jpg": [
+      514760,
+      1798852295755657658
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_01.jpg": [
+      695186,
+      1798854692005302629
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_02.jpg": [
+      417964,
+      1798851241492247481
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_03.jpg": [
+      454652,
+      1798851283795267731
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_04.jpg": [
+      462283,
+      1798851285304840279
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_05.jpg": [
+      600756,
+      1798857211548908174
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_06.jpg": [
+      393656,
+      1798864064967865040
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p42_07.jpg": [
+      593499,
+      1798881344677439230
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p43_01.jpg": [
+      690930,
+      1798851283791775937
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p43_02.jpg": [
+      460645,
+      1798852295754318750
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p43_03.jpg": [
+      650350,
+      1798851239096492104
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p43_04.jpg": [
+      417211,
+      1798881344678747568
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_01.jpg": [
+      586839,
+      1798851283792637105
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_02.jpg": [
+      612575,
+      1798850321613534323
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_03.jpg": [
+      551737,
+      1798851285299817727
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_04.jpg": [
+      470407,
+      1798851239096746763
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_05.jpg": [
+      1059541,
+      1798851241502212431
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_06.jpg": [
+      698553,
+      1798881344677922407
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_07.jpg": [
+      472881,
+      1798851283795104562
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_08.jpg": [
+      618552,
+      1798881344676898619
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p44_09.jpg": [
+      470048,
+      1798852295746696211
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p45_01.jpg": [
+      506253,
+      1798851241501565450
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p45_02.jpg": [
+      620485,
+      1798852295752082507
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p45_03.jpg": [
+      576619,
+      1798851285306941152
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p45_04.jpg": [
+      655641,
+      1798851239102174015
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_01.jpg": [
+      315645,
+      1798851241502656273
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_02.jpg": [
+      716577,
+      1798857211549909587
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_03.jpg": [
+      325538,
+      1798851283800885415
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_04.jpg": [
+      461764,
+      1798851285300012631
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_05.jpg": [
+      496763,
+      1798851239100860347
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_06.jpg": [
+      554697,
+      1798850321614578419
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_07.jpg": [
+      416141,
+      1798864066227865085
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_08.jpg": [
+      347813,
+      1798851283793811489
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p46_09.jpg": [
+      347328,
+      1798853199450408363
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p47_01.jpg": [
+      476770,
+      1798864066087865080
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p47_02.jpg": [
+      550677,
+      1798853199451353179
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p47_03.jpg": [
+      540689,
+      1798857211550325454
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p47_04.jpg": [
+      669706,
+      1798851283801837375
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p47_05.jpg": [
+      509905,
+      1798864065531865060
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p47_06.jpg": [
+      365250,
+      1798881781162982821
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p48_01.jpg": [
+      348708,
+      1798854692005652036
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p48_02.jpg": [
+      415142,
+      1798852295753075746
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p48_03.jpg": [
+      492822,
+      1798854692004815064
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p48_04.jpg": [
+      350973,
+      1798864065259865051
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p49_01.jpg": [
+      833295,
+      1798851239103533972
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p49_02.jpg": [
+      818156,
+      1798851241498283648
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p49_03.jpg": [
+      634957,
+      1798851283797018950
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p49_04.jpg": [
+      500802,
+      1798850321615588423
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p49_05.jpg": [
+      400776,
+      1798851285298519578
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p49_06.jpg": [
+      204184,
+      1798851239096392126
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_01.jpg": [
+      887585,
+      1798851241493897118
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_02.jpg": [
+      1006314,
+      1798851283798609704
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_03.jpg": [
+      638491,
+      1798851285308603676
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_04.jpg": [
+      479819,
+      1798881344680146587
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_05.jpg": [
+      630644,
+      1798857211547737176
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_06.jpg": [
+      576733,
+      1798851241493651237
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_07.jpg": [
+      637932,
+      1798857211549296894
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_08.jpg": [
+      761841,
+      1798851283792063185
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p50_09.jpg": [
+      606143,
+      1798857211549102693
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_01.jpg": [
+      371615,
+      1798851285304994781
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_02.jpg": [
+      525727,
+      1798851239088661958
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_03.jpg": [
+      570533,
+      1798857582451620121
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_04.jpg": [
+      278924,
+      1798852295748420350
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_05.jpg": [
+      354181,
+      1798857211547291785
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_06.jpg": [
+      336924,
+      1798851283802581334
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p51_07.jpg": [
+      313595,
+      1798851285301684953
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p52_01.jpg": [
+      351393,
+      1798851239100403056
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p52_02.jpg": [
+      829475,
+      1798850321614212825
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p52_03.jpg": [
+      450276,
+      1798851241503257789
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p52_04.jpg": [
+      415970,
+      1798851283794864564
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p52_05.jpg": [
+      437658,
+      1798881344677229394
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_campus.png": [
+      144446,
+      1798820607643627054
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_frame.png": [
+      106005,
+      1798820758416969030
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_laptop.png": [
+      99272,
+      1798824148830496770
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p00_phone.png": [
+      135932,
+      1798820607643474718
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_hall.png": [
+      81492,
+      1798820607643307394
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_lectern.png": [
+      130612,
+      1798829088537905229
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_office.png": [
+      154555,
+      1798820607642869229
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p01_wall.png": [
+      69366,
+      1798822469169550638
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p02_pour.png": [
+      144991,
+      1798820607642960302
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p02_team.png": [
+      125435,
+      1798820758414292934
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p02_wall.png": [
+      83694,
+      1798829783993340571
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p03_01.png": [
+      149445,
+      1798850321618571859
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p03_02.png": [
+      168205,
+      1798854346408662895
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p03_03.png": [
+      66703,
+      1798851241507544296
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p03_04.png": [
+      109585,
+      1798851283804893514
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p03_05.png": [
+      101274,
+      1798851285313521087
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p04_01.png": [
+      125316,
+      1798854346407557792
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p04_02.png": [
+      246451,
+      1798854346407292167
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p05_01.png": [
+      57863,
+      1798851283807581760
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p05_02.png": [
+      147785,
+      1798851285310248354
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p05_03.png": [
+      122019,
+      1798852295759381973
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p05_04.png": [
+      56393,
+      1798851241508743993
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p06_01.png": [
+      95941,
+      1798852295760025756
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p07_01.png": [
+      122693,
+      1798852295757910408
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p07_02.png": [
+      154537,
+      1798851239107938968
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p07_03.png": [
+      117592,
+      1798851241505829524
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p07_04.png": [
+      104399,
+      1798851283802995488
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p07_05.png": [
+      125630,
+      1798852295756980630
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p08_01.png": [
+      194244,
+      1798851239110349349
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p08_02.png": [
+      49144,
+      1798851241507607172
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p08_03.png": [
+      263953,
+      1798851283803599944
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p08_04.png": [
+      156097,
+      1798851285313177810
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p08_05.png": [
+      111811,
+      1798852295761217538
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p08_06.png": [
+      145194,
+      1798852295759720141
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p09_01.png": [
+      145538,
+      1798851283805157540
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p09_02.png": [
+      107364,
+      1798851285313827441
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p10_01.png": [
+      164171,
+      1798851239107092614
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p10_02.png": [
+      160003,
+      1798851241510410572
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p11_01.png": [
+      134875,
+      1798851283803335005
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p11_02.png": [
+      96901,
+      1798851285311299196
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p11_03.png": [
+      190366,
+      1798854692007282664
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p11_04.png": [
+      167627,
+      1798850321617827708
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p11_05.png": [
+      136944,
+      1798864053616316601
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p12_01.png": [
+      70442,
+      1798854346407489711
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p12_02.png": [
+      134626,
+      1798851285314779841
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p12_03.png": [
+      163358,
+      1798851239109359789
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p12_04.png": [
+      86063,
+      1798854346407408677
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p13_01.png": [
+      105679,
+      1798851283804658975
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p13_02.png": [
+      155971,
+      1798881482755825602
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p13_03.png": [
+      127426,
+      1798851239108763334
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p13_04.png": [
+      47170,
+      1798851241506076728
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p13_05.png": [
+      154961,
+      1798851283804572440
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p13_06.png": [
+      101831,
+      1798881344682739179
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p14_01.png": [
+      232484,
+      1798851239109257913
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p14_02.png": [
+      242739,
+      1798851241508060452
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p14_03.png": [
+      138744,
+      1798851283804208464
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p14_04.png": [
+      114003,
+      1798852295759256315
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p15_01.png": [
+      127710,
+      1798853199453764223
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p15_02.png": [
+      204646,
+      1798851241507957738
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p15_03.png": [
+      157284,
+      1798851283807494293
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p15_04.png": [
+      140934,
+      1798851285312100847
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p16_01.png": [
+      174468,
+      1798881344682254239
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p16_02.png": [
+      169877,
+      1798851241510092104
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p16_03.png": [
+      135638,
+      1798851283806912416
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p16_04.png": [
+      156995,
+      1798851285315189631
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p16_05.png": [
+      144772,
+      1798852295758698837
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p17_01.png": [
+      158278,
+      1798851241510505203
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p17_02.png": [
+      132306,
+      1798852295758000142
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p17_03.png": [
+      118333,
+      1798852295758875353
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p17_04.png": [
+      144541,
+      1798851239108855037
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_01.png": [
+      173744,
+      1798851241509037181
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_02.png": [
+      102353,
+      1798850321619070877
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_03.png": [
+      153336,
+      1798857211552189496
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_04.png": [
+      343903,
+      1798851283807034346
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_05.png": [
+      136342,
+      1798881344682488183
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_06.png": [
+      177821,
+      1798853199453593051
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p18_07.png": [
+      142238,
+      1798851241508470082
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p19_01.png": [
+      80137,
+      1798852295757267317
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p19_02.png": [
+      92878,
+      1798851285314866816
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p19_03.png": [
+      124398,
+      1798851239109180669
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p20_01.png": [
+      166023,
+      1798854346407054418
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p20_02.png": [
+      149345,
+      1798851283807178516
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p20_03.png": [
+      205251,
+      1798881344681917155
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p20_04.png": [
+      184082,
+      1798852295760734627
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p20_05.png": [
+      187856,
+      1798851241509362700
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p21_01.png": [
+      89421,
+      1798851283803248890
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p21_02.png": [
+      59607,
+      1798851285312191195
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p22_01.png": [
+      107453,
+      1798850321618365255
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p22_02.png": [
+      125377,
+      1798857211551030608
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p22_03.png": [
+      161770,
+      1798853199453682225
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p22_04.png": [
+      104497,
+      1798853199453409656
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p23_01.png": [
+      184357,
+      1798851283802852336
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p23_02.png": [
+      123408,
+      1798851285311656079
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p23_03.png": [
+      200496,
+      1798851239105617867
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p23_04.png": [
+      165264,
+      1798851241510666367
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p24_01.png": [
+      122333,
+      1798851283805336348
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p24_02.png": [
+      81953,
+      1798851285311384538
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p24_03.png": [
+      106810,
+      1798851239105949847
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p24_04.png": [
+      131530,
+      1798851241507668734
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p24_05.png": [
+      101878,
+      1798852295761398842
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p25_01.png": [
+      130188,
+      1798852295758170889
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p25_02.png": [
+      130893,
+      1798851239105866974
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p25_03.png": [
+      91491,
+      1798851241510340952
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p25_04.png": [
+      140323,
+      1798850321618766350
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p25_05.png": [
+      71408,
+      1798851283805418539
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p26_01.png": [
+      141384,
+      1798851285310592942
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p26_02.png": [
+      110076,
+      1798851239106169277
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p26_03.png": [
+      140920,
+      1798851241510006658
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p26_04.png": [
+      106799,
+      1798851283803172353
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p27_01.png": [
+      43288,
+      1798851285311034802
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p27_02.png": [
+      102008,
+      1798851239105282088
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p27_03.png": [
+      59975,
+      1798851241506869866
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p28_01.png": [
+      118342,
+      1798851283805908769
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p28_02.png": [
+      184045,
+      1798851285312994787
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p28_03.png": [
+      58123,
+      1798881344684006231
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p28_04.png": [
+      135281,
+      1798864053616985615
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p29_01.png": [
+      189083,
+      1798851283804794053
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p29_02.png": [
+      183422,
+      1798851285315465965
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p29_03.png": [
+      42782,
+      1798850321618068507
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p29_04.png": [
+      164114,
+      1798881344682947508
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p29_05.png": [
+      124425,
+      1798854346407171400
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p30_01.png": [
+      121156,
+      1798854960241879853
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p30_02.png": [
+      78677,
+      1798851285314053669
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p30_03.png": [
+      250242,
+      1798857374704519778
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p30_04.png": [
+      168477,
+      1798852295760328727
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p30_05.png": [
+      154375,
+      1798851241509753440
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p30_06.png": [
+      70370,
+      1798851283806841668
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p31_01.png": [
+      128300,
+      1798851285311571191
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p31_02.png": [
+      167004,
+      1798851239106920855
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p31_03.png": [
+      100346,
+      1798851241510265814
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p31_04.png": [
+      163030,
+      1798851283803421905
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p31_05.png": [
+      117477,
+      1798851285310834858
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p31_06.png": [
+      73631,
+      1798851239106023408
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_01.png": [
+      135408,
+      1798851241508622141
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_02.png": [
+      133192,
+      1798881344681185757
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_03.png": [
+      131072,
+      1798851283806080323
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_04.png": [
+      270440,
+      1798851285314948696
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_05.png": [
+      206318,
+      1798857582452281469
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_06.png": [
+      228288,
+      1798851239109829288
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_07.png": [
+      182530,
+      1798851241505586715
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_08.png": [
+      239141,
+      1798851283805043116
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_09.png": [
+      103493,
+      1798851285315279290
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p32_10.png": [
+      95832,
+      1798851239110271812
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p33_01.png": [
+      180696,
+      1798851241506137007
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p33_02.png": [
+      69894,
+      1798852295761315528
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p33_03.png": [
+      109516,
+      1798851285314648572
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p33_04.png": [
+      111763,
+      1798851239109105019
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p33_05.png": [
+      135811,
+      1798881344684512607
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p34_01.png": [
+      40363,
+      1798852295760661677
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p34_02.png": [
+      76785,
+      1798851285314394730
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p34_03.png": [
+      161514,
+      1798850321617687520
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p34_04.png": [
+      142764,
+      1798851239108536554
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p34_05.png": [
+      169206,
+      1798852295757361392
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p34_06.png": [
+      184467,
+      1798854823500430363
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p35_01.png": [
+      88450,
+      1798881344684902792
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p35_02.png": [
+      112439,
+      1798851239105197930
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p35_03.png": [
+      114656,
+      1798851241507373056
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p35_04.png": [
+      152243,
+      1798851283805243589
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p35_05.png": [
+      141725,
+      1798857211552697334
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p36_01.png": [
+      209429,
+      1798881344685067174
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p36_02.png": [
+      117058,
+      1798852295758596041
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p36_03.png": [
+      110366,
+      1798851241505731029
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p36_04.png": [
+      150492,
+      1798851283805637870
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p37_01.png": [
+      66060,
+      1798851285312340296
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p37_02.png": [
+      160208,
+      1798851239105075913
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p37_03.png": [
+      203019,
+      1798857211552090086
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p37_04.png": [
+      95394,
+      1798851241509192049
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p37_05.png": [
+      189595,
+      1798851283804010681
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p38_01.png": [
+      251173,
+      1798851285315356686
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p38_02.png": [
+      142219,
+      1798851239109594252
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p38_03.png": [
+      354296,
+      1798851241507174986
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p38_04.png": [
+      137351,
+      1798851283807265772
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p38_05.png": [
+      112899,
+      1798851285312016187
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_01.png": [
+      228742,
+      1798857211550916928
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_02.png": [
+      183639,
+      1798852295760213281
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_03.png": [
+      166571,
+      1798851241506647535
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_04.png": [
+      212776,
+      1798851283807916805
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_05.png": [
+      190650,
+      1798853199454096485
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_06.png": [
+      207416,
+      1798851239110165913
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p40_01.png": [
+      134612,
+      1798851241506231485
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p40_02.png": [
+      170774,
+      1798852295759905717
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p40_03.png": [
+      203752,
+      1798851285311099919
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p41_01.png": [
+      149302,
+      1798851239109677909
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p41_02.png": [
+      125312,
+      1798850321619180539
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p41_03.png": [
+      125036,
+      1798881344684317955
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p41_04.png": [
+      257938,
+      1798851241508816780
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p41_05.png": [
+      106405,
+      1798881344681467921
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p41_06.png": [
+      202718,
+      1798852295757130705
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_01.png": [
+      89594,
+      1798854692006497368
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_02.png": [
+      131074,
+      1798851241509851386
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_03.png": [
+      160235,
+      1798851283804115103
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_04.png": [
+      141715,
+      1798851285314467229
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_05.png": [
+      130204,
+      1798857211551498025
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_06.png": [
+      131851,
+      1798851239107261819
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p42_07.png": [
+      93126,
+      1798881344685262609
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p43_01.png": [
+      134205,
+      1798851283806161190
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p43_02.png": [
+      120782,
+      1798852295759055689
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p43_03.png": [
+      62161,
+      1798851239108469697
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p43_04.png": [
+      62671,
+      1798881344683717453
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_01.png": [
+      79042,
+      1798851283806339768
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_02.png": [
+      112830,
+      1798850321618468596
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_03.png": [
+      157456,
+      1798851285314215203
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_04.png": [
+      80281,
+      1798851239105450401
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_05.png": [
+      57616,
+      1798851241507798708
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_06.png": [
+      73604,
+      1798881344683447841
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_07.png": [
+      82719,
+      1798851283804972163
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_08.png": [
+      107465,
+      1798881344684736971
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p44_09.png": [
+      138489,
+      1798852295759484667
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p45_01.png": [
+      112055,
+      1798851241506787530
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p45_02.png": [
+      70232,
+      1798852295760122941
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p45_03.png": [
+      103900,
+      1798851285313687573
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p45_04.png": [
+      183768,
+      1798851239105766429
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_01.png": [
+      98035,
+      1798851241510592029
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_02.png": [
+      143449,
+      1798857211551803893
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_03.png": [
+      163669,
+      1798851283805545705
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_04.png": [
+      234652,
+      1798851285311455182
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_05.png": [
+      120616,
+      1798851239106090234
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_06.png": [
+      64161,
+      1798850321617313677
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_07.png": [
+      145622,
+      1798851241507454388
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_08.png": [
+      202268,
+      1798851283806526804
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p46_09.png": [
+      132073,
+      1798853199453997684
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p47_01.png": [
+      177515,
+      1798851239108027901
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p47_02.png": [
+      152687,
+      1798853199453502722
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p47_03.png": [
+      201732,
+      1798857211551989322
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p47_04.png": [
+      120036,
+      1798851283805998249
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p47_05.png": [
+      128386,
+      1798851285311203294
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p47_06.png": [
+      139058,
+      1798881781163605392
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p48_01.png": [
+      87957,
+      1798854692006934914
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p48_02.png": [
+      158175,
+      1798852295760555644
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p48_03.png": [
+      227041,
+      1798854692006691182
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p48_04.png": [
+      164338,
+      1798851285313598196
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p49_01.png": [
+      104791,
+      1798851239109446958
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p49_02.png": [
+      191468,
+      1798851241506391687
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p49_03.png": [
+      110180,
+      1798851283803767184
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p49_04.png": [
+      205485,
+      1798850321618887649
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p49_05.png": [
+      137786,
+      1798851285310413978
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p49_06.png": [
+      41817,
+      1798851239107877819
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_01.png": [
+      52436,
+      1798851241509131097
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_02.png": [
+      147018,
+      1798851283803515408
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_03.png": [
+      107528,
+      1798851285312258462
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_04.png": [
+      109557,
+      1798881344685575579
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_05.png": [
+      193525,
+      1798857211551183771
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_06.png": [
+      182730,
+      1798851241507865148
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_07.png": [
+      172096,
+      1798857211551350856
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_08.png": [
+      246272,
+      1798851283804373908
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p50_09.png": [
+      75681,
+      1798857211552350694
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_01.png": [
+      123693,
+      1798851285312581748
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_02.png": [
+      103574,
+      1798851239107802227
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_03.png": [
+      178702,
+      1798857582452179631
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_04.png": [
+      95350,
+      1798852295761013660
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_05.png": [
+      87860,
+      1798857211551113210
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_06.png": [
+      174098,
+      1798851283806245174
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p51_07.png": [
+      131817,
+      1798851285312812141
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p52_01.png": [
+      85623,
+      1798851239107186494
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p52_02.png": [
+      116357,
+      1798850321618148050
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p52_03.png": [
+      115507,
+      1798851241509457636
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p52_04.png": [
+      144676,
+      1798851283807643363
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p52_05.png": [
+      86896,
+      1798881344681638448
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/depth/or_p01_wall__v1.png": [
+      102330,
+      1798822461393347572
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/depth/or_p01_wall__v2.png": [
+      69366,
+      1798822461393637360
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/or_p01_wall__v1.jpg": [
+      514470,
+      1798822461392143040
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/visuals/versions/or_p01_wall__v2.jpg": [
+      558617,
+      1798822461392539255
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/body.wav": [
+      89340954,
+      1798838199154681375
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/hook.wav": [
+      3100390,
+      1798819838518729539
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/hook_mix.wav": [
+      3100390,
+      1798819838531635542
+    ],
+    "content/2026-12-30-larry-ellison-oracle-sam-altman/voice/narration.wav": [
+      92441232,
+      1798838199846681400
+    ]
+  },
+  "launched": "2027-01-02 05:54 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2027-01-02 06:19 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 10,
+  "report_sha256": "0e17b2643764414bacf8d5f506724f16eff7f3d7bb0fe7726dca1bde0ad2dd51"
+}

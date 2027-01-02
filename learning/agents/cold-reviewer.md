@@ -9,4 +9,4 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i884 NEW -> have contract_check.py warn when a spoken event sits in a different order from the... -> no check yet
 - i885 NEW -> have the precheck flag any spoken "the next year" or "a new rule" whose... -> no check yet
 - i887 NEW -> have the precheck compare each "card" or "spoken" cell of the outline's R14 table... -> no check yet
-- ... and 22 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
+- ... and 23 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
