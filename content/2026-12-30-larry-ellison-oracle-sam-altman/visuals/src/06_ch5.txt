@@ -1,9 +1,9 @@
 #CH Chapter 5: The bet | 30 | 37
 = 30 | b1 | A new race | Facts: Oracle release, 11 June 2024.
-Then, in June | = | June 2024 | date | BL | wogc | c112 | D | a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light
+Then, in June | = | June 2024 | date | BL | wogc | c112 | D | a capped black fountain pen resting on top of a thin stack of stapled pages seen edge on, beside a closed laptop on a dark desk, summer morning light, nothing written anywhere
 "The race to | = | "The race to build the world's greatest large language model is on" | quote | R | wogw | c112 | S | tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure
 Q Larry Ellison;11 June 2024;Written statement
-That's the kind | = | The kind of software behind ChatGPT | key phrase | BL | cigc | c264,c265 | D | close view of a laptop in a dark room showing a chat app with plain blank rounded message bubbles, no text, soft blue glow
+That's the kind | = | The kind of software behind ChatGPT | key phrase | BL | cigc | c264,c265 | D | close view of fingers typing on a laptop keyboard in a dark room, the screen out of frame casting a soft blue glow on the keys !P
 and the race | = | "fueling unlimited demand" | quote | R | migw | c112 | D | delivery trucks queued bumper to bumper at the loading docks of a data centre at dawn, crates of server equipment being wheeled in
 Q Larry Ellison;11 June 2024;Written statement
 OpenAI turned to | side door | Through Microsoft, as extra room | key phrase | BL | mogc | c110 | S | a small side door standing ajar in the tall wall of a huge brightly lit hall at night, warm light spilling out
@@ -29,7 +29,7 @@ The man who | = | 2008: "gibberish" | date | BL | wigw | c85 | D | the same kind
 enough computers | enough computers | Not enough computers to go round | key phrase | BL | mogw | c190 | D | an empty warehouse with long bare shelving where computer servers would stand and a single crated server left at the door, dawn
 = 33 | b4 | New chiefs | Facts: Oracle release, 22 September 2025.
 On 22 September | = | 22 September 2025 | date | BL | migc | c97 | D | two identical new swivel chairs being set side by side at a long table in a bright modern room, in cool blue light
-named two new | two new | Two new chief executives | key phrase | TR | cigc | c97 | D | two plain blank name plates and two sets of door keys laid side by side on a dark desk
+named two new | two new | Two new chief executives | key phrase | TR | cigc | c97 | D | two identical leather desk chairs side by side at one long dark table, two sets of door keys lying on the table in front of them, soft window light
 "Humanity is investing | = | "Humanity is investing enormous resources in the race" | quote | R | woac | c98 | D | a vast night view of a lit data centre campus under a sky full of stars seen from above
 Q Larry Ellison;22 September 2025;Written statement
 in the race | = | "Humanity is investing enormous resources in the race" | quote | R | cogw | c98 | D | close view of rows of glowing server lights reflected in a glass door at night
@@ -37,15 +37,15 @@ Q Larry Ellison;22 September 2025;Written statement
 "Oracle Cloud Infrastructure | = | "playing a major part in that effort" | quote | R | wogc | c98 | D | powerful high voltage power lines running into a glowing data centre at blue hour
 Q Larry Ellison;22 September 2025;Written statement
 = 34 | b5 | The figure | Facts: OpenAI, 23 September 2025 and January 2026; our sums.
-The next day | July's agreement | OpenAI's number, not a filing | key phrase | LB | migw | c121 | D | a wide desk with one lit laptop facing away and a city skyline in morning haze behind
+The next day | July's agreement | OpenAI's number, not a filing | key phrase | LB | migw | c121 | D | a wide wooden desk with the back of one open laptop lid facing the viewer and a city skyline in morning haze behind
 G {"title":"OpenAI's statement, agreed July 2025","terms":[{"big":"More than $300bn","small":"a partnership between the two, over five years","claim":"c121","on":"300","colour":"yellow"}]}
 That's the size | = | A partnership, not Stargate's $500bn | key phrase | TR | cigw | c121,c114 | D | two separate stacks of sealed boxes of clearly different height standing apart on a warehouse floor
 Over five years | = | Five years, spread evenly: our sum | key phrase | LB | miac | c129 | D | five identical plain blocks of concrete laid out in a row on a building site seen from above
 G {"title":"Spread evenly over five years","terms":[{"big":"$60bn","small":"a year, on average (our sum, not a schedule)","claim":"c129","on":"60","colour":"yellow"}]}
 OpenAI, by its | = | OpenAI's own count, end of 2025 | key phrase | TR | wigc | c127 | D | a busy modern open plan work floor with rows of glowing monitors at night seen from a balcony, nobody in focus
-selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 | D | a phone lying on a cafe table with a chat app of blank bubbles beside a payment card and coins
-So one average | = | About three times: our sum | key phrase | LB | cigc | c132 | D | a brass balance scale tipped hard with three gold weights on one side and one on the other, dark background
-G {"title":"One year, side by side","bars":[{"label":"Partnership, average year (our sum)","value":60,"shown":"$60bn","colour":"yellow","claim":"c129","on":"average year"},{"label":"OpenAI sales pace, end 2025","value":20,"shown":"$20bn+","colour":"cyan","claim":"c127","on":"OpenAI was"}]}
+selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 | D | close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible !P
+So one average | = | About three times: our sum | key phrase | LB | cigc | c132 | D | two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above
+G {"title":"One year, side by side","bars":[{"label":"Partnership, a year","value":60,"shown":"$60bn","colour":"yellow","claim":"c129","on":"average year"},{"label":"OpenAI sales pace, end 2025","value":20,"shown":"$20bn+","colour":"cyan","claim":"c127","on":"OpenAI was"}]}
 = 35 | b6 | Why? | Facts: Academy of Achievement interview, 22 May 1997.
 We haven't found | = | Why now? We found no answer | key phrase | TR | migc | c239 | D | an empty leather chair facing a window full of construction cranes at blue hour
 what happens if | happens if | And if a customer can't pay? | key phrase | BL | cigc | c182 | D | a steel door of a server hall with a dark card reader showing a red light, close view
@@ -54,7 +54,7 @@ But back in | = | 1997: what keeps him working | date | TR | cigw | c10 | D | a 
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 36 | b7 | In the filings? | Facts: Oracle 10-Q, 15 December 2026; Oracle call transcript, 14 December 2026.
 The 300 billion | = | Announced, but not in the filings we searched | key phrase | BL | cigc | c122 | D | a magnifying glass moving over a thick closed stack of filing binders under a bright lamp
-Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with a single bound report lying closed on an empty reading table
+Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind
 G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"certain significant cloud contracts","claim":"c122","on":"certain significant"}]}
 S The word OpenAI: 0 times
 That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty seat with a headset and microphone at a long desk set up for an investor call, evening light

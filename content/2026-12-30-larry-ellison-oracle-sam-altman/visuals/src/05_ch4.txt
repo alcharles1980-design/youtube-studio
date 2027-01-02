@@ -1,6 +1,6 @@
 #CH Chapter 4: Gibberish | 25 | 29
 = 25 | g1 | Winning again | Facts: Oracle 10-K for the year to May 1994; Academy of Achievement interview, 22 May 1997.
-By then, Oracle | = | Making money again | key phrase | BL | wogw | c79 | D | a busy 1994 shipping room with stacks of plain software boxes being loaded onto trolleys, bright sunlight
+By then, Oracle | = | Making money again | key phrase | BL | wogw | c79 | D | a busy shipping room with plain brown cardboard cartons with nothing printed on them rolling along a roller conveyor toward an open loading door, bright sunlight
 with a profit | 283.7 | Year to May 1994 | date | LB | woac | c79 | D | a 1990s Californian corporate campus of curved mirrored glass towers beside a lagoon seen from high above in clear sun
 G {"title":"Profit, year to May 1994","terms":[{"big":"$283.7m","small":"three years after a $12.4m loss","claim":"c79","on":"283.7","colour":"yellow"}]}
 Ellison wanted the | = | He wanted the top spot | key phrase | BL | cogw | c82 | S | the top step of a white winners podium standing empty in bright stadium light, close view
@@ -35,4 +35,4 @@ But the next | = | Four years: up only 7%, our sum | figure | LB | cigc | c241,c
 G {"title":"Sales, years to 31 May","bars":[{"label":"2017","value":37.792,"shown":"$37.8bn","colour":"cyan","claim":"c241","on":"next"},{"label":"2018","value":39.383,"shown":"$39.4bn","colour":"cyan","claim":"c279","on":"next"},{"label":"2019","value":39.506,"shown":"$39.5bn","colour":"cyan","claim":"c280","on":"four"},{"label":"2020","value":39.068,"shown":"$39.1bn","colour":"cyan","claim":"c281","on":"years"},{"label":"2021","value":40.479,"shown":"$40.5bn","colour":"yellow","claim":"c242","on":"7 percent"}]}
 Our reading is | = | Our reading: late to the cloud | key phrase | TR | wogc | c244 | D | one half finished data centre steel frame in the foreground and a long finished one with lit windows far behind it on a plain at dusk
 S Up 66% in the five years after 2021: our sum
-though the figures | figures alone | The figures alone can't show why | key phrase | LB | migw | c245 | D | a long row of tall bound ledgers ending beside a bright window, dust in the light
+though the figures | figures alone | The figures alone can't show why | key phrase | LB | migw | c245 | D | a tall crooked tower of thick old bound ledgers stacked on a small round table in the corner of a dim archive, one window high up, dust in the light

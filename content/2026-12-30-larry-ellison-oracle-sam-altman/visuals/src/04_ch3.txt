@@ -1,9 +1,9 @@
 #CH Chapter 3: The wall | 17 | 24
 = 17 | w1 | The numbers | Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994.
 Four years later | = | 1990: the numbers stop adding up | date | BL | cigw | c48,c50 | D | an open green accounting ledger with ruled columns under a brass desk lamp, a red pencil lying across it, the entries too small to read
-It had first | = | First reported profit | key phrase | LB | migw | c48 | D | a 1990 accountant's desk with a mechanical adding machine trailing a long paper roll, calculator and sharpened pencils, lamp light
+It had first | = | First reported profit | key phrase | LB | migw | c48 | D | a 1990 accountant's desk with a heavy ledger book held shut, sharpened pencils, a pocket calculator and a desk lamp, warm light
 G {"title":"Profit, year to May 1990","bars":[{"label":"First reported","value":117.4,"shown":"$117.4m","colour":"yellow","claim":"c48","on":"117.4"},{"label":"Later filing","value":80.9,"shown":"$80.9m","colour":"cyan","claim":"c50","on":"May 1990"}]}
-Almost a third | = | Almost a third, taken back: our sum | figure | LB | cigc | c53 | D | close view of a rubber eraser rubbing out a pencilled line in an accounting ledger, crumbs on the page
+Almost a third | = | Almost a third, taken back: our sum | figure | LB | cigc | c53 | D | close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page !P
 G {"title":"Of the profit first reported","rings":[{"share":0.311,"shown":"31%","label":"later taken back out","claim":"c53","on":"third","colour":"yellow"}]}
 along with sales | = | Sales came back out too | key phrase | BL | cigc | c47,c49 | D | a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light
 S $970.8m of sales first, $916.4m later
@@ -14,19 +14,19 @@ G {"title":"Debt due soon, at 31 May","bars":[{"label":"1990","value":42.5,"show
 That January, its | = | January 1991: the banks step back | date | LB | cigc | c59 | D | a heavy round steel bank vault door swinging shut, cold blue light
 G {"title":"Line of credit, January 1991","bars":[{"label":"Before","value":170,"shown":"$170m","colour":"cyan","claim":"c59","on":"cut"},{"label":"After","value":80,"shown":"$80m","colour":"yellow","claim":"c59","on":"half"}]}
 Ken Jacobs, an | = | Ken Jacobs, early Oracle employee | key phrase | TR | migw | c60 | D | a quiet 1990 corridor at dusk with empty desks and dark beige monitors, one desk lamp still on
-"a near death | near death | "a near death experience because of its aggressive accounting" | quote | R | cigc | c60 | S | a hospital heart monitor with a thin green line going almost flat on a dark screen, no numbers
+"a near death | near death | "a near death experience because of its aggressive accounting" | quote | R | cigc | c60 | S | a small round green oscilloscope screen in a dark room showing one thin glowing line almost perfectly flat with a single weak bump, no knobs in view
 Q Ken Jacobs;12 June 2007;Oral history, Computer History Museum
 and that it | = | Cash needed just to meet payroll | key phrase | BL | cigw | c61 | D | a pile of brown 1990 wage envelopes on a wooden desk, half of them flat and empty, no writing
 = 19 | w3 | Close to the edge | Facts: Network World, November 2007.
-It got so | = | His finance chief's warning | key phrase | BL | migc | c254 | D | a glass walled room at night with two empty chairs facing across a desk and one sheet of paper turned face down between them
+It got so | = | His finance chief's warning | key phrase | BL | migc | c254 | D | a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp
 was teetering on | teetering | "teetering on bankruptcy": as a reporter heard it | key phrase | TR | wogc | c254 | S | a large boulder balanced on the very edge of a sheer cliff above a dark valley, storm sky
 at that 2007 | 2007 conference | No Oracle filing we've seen uses the word | key phrase | TR | wigc | c254 | D | long metal archive shelves of identical closed grey record boxes in a cool basement, one box pulled slightly out
 = 20 | w4 | He took the blame | Facts: Academy of Achievement interview, 22 May 1997.
-He took the | = | "I drove the company into a brick wall" | key phrase | BL | cogw | c253 | S | a crumpled front of an old sports car against a red brick wall at dusk, broken headlight, nobody there
+He took the | = | "I drove the company into a brick wall" | key phrase | BL | cogw | c253 | S | extreme close view of the crumpled front corner of an old green car jammed against a red brick wall, deeply folded metal, shattered headlight, glass on the ground, dusk
 And in 1997 | = | In 1997, what had gone wrong | date | TR | cigw | c72 | D | a 1990s studio chair and a clip microphone on a small table under warm interview lights, dark background
 "We were having | = | "serious management problems all over the place" | quote | R | migc | c72 | D | a large 1990 work floor in disarray, piles of folders on chairs, phones off the hook, papers sliding from desks, nobody there
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
-The managers were | = | The company had outgrown its managers | key phrase | BL | cigw | c275 | D | a framed group of empty name tags and four old door keys on a hook board beside a small 1977 desk
+The managers were | = | The company had outgrown its managers | key phrase | BL | cigw | c275 | D | four old brass door keys hanging in a row on a wooden hook board above four old coffee mugs on a small shelf beside a desk, warm light
 "I had to | = | "I had to fire people" | key phrase | BL | migc | c73 | D | cardboard boxes packed with a desk plant and picture frames turned away, beside three emptied desks, grey light
 = 21 | w5 | No choice | Facts: Academy of Achievement interview, 22 May 1997.
 "I had no | = | "I had no choice" | quote | R | migw | c74 | D | one lit desk in a huge dark empty work floor at night, a single empty chair turned toward the window, in warm golden light
@@ -36,8 +36,8 @@ Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 22 | w6 | The first loss | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories.
 Oracle ended the | = | Year to May 1991: a loss | figure | LB | cigc | c54,c59,c49 | D | a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read
 G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"12.4","state":"new"},{"row":1,"col":0,"text":"Banks cut its credit","claim":"c59","on":"ended","state":"lit"},{"row":3,"col":0,"text":"Booked sales came back out","claim":"c49","on":"loss","state":"new"}]}
-That year, Ellison | = | 1991: his own verdict | date | TR | mogc | c76 | D | a rainy 1991 city magazine stand with rows of glossy business magazines with plain coloured covers, wet pavement, no lettering
-"You pay a | = | "You pay a price for growing too rapidly" | quote | R | wogc | c76 | D | a New York street magazine stand in heavy rain in 1991, rows of business magazines under clear plastic sheets, covers too small and wet to read
+That year, Ellison | = | 1991: his own verdict | date | TR | mogc | c76 | D | close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light
+"You pay a | = | "You pay a price for growing too rapidly" | quote | R | wogc | c76 | D | a closed wooden street kiosk with its shutter down on a New York pavement at night in heavy rain, a single lamp above it, puddles reflecting the light
 Q Larry Ellison;1991;In Forbes, as quoted in a company history
 = 23 | w7 | Rescue | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum.
 But Oracle lived | December 1991 | December 1991: Nippon Steel | date | TR | wigw | c66 | D | a Japanese steel mill at night pouring a glowing orange stream of molten steel into a giant ladle, sparks
@@ -52,4 +52,4 @@ S $100,000 civil penalty
 The SEC had | = | What the SEC alleged, Oracle said | key phrase | LB | cigw | c68,c69 | D | a magnifying glass lying on a closed blue report binder under a lamp, dark desk
 G {"note":"Oracle quarterly report, November 1993","lines":[{"text":"inadequate internal accounting controls","claim":"c68","on":"weak accounting"}]}
 S Shareholders' suit: settled for $23.25m
-but it alleged | = | No fraud alleged, Oracle said | key phrase | BL | mogw | c69 | D | a closed blue report binder beside a wooden gavel left lying flat on a long hearing room bench, soft daylight
+but it alleged | = | No fraud alleged, Oracle said | key phrase | BL | mogw | c69 | D | one closed blue report binder and one wooden gavel lying on its side beside it on a long hearing room bench, soft daylight, nothing else

@@ -14,8 +14,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p w
-    set: a busy 1994 shipping room with stacks of plain
-    s: a busy 1994 shipping room with stacks of plain software boxes being loaded onto trolleys, bright sunlight
+    set: a busy shipping room with plain brown cardboard cartons
+    s: a busy shipping room with plain brown cardboard cartons with nothing printed on them rolling along a roller conveyor toward an open loading door, bright sunlight
     rows:
     - c79
   - f: with a profit
@@ -367,8 +367,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i g p w
-    set: a long row of tall bound ledgers ending beside
-    s: a long row of tall bound ledgers ending beside a bright window, dust in the light
+    set: a tall crooked tower of thick old bound ledgers
+    s: a tall crooked tower of thick old bound ledgers stacked on a small round table in the corner of a dim archive, one window high up, dust in the light
     rows:
     - c245
   src: 'Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.'

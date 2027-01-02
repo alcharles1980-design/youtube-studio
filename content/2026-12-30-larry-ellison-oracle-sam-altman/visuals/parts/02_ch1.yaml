@@ -14,8 +14,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: a New York street in the Bronx at dawn
-    s: a New York street in the Bronx at dawn in 1944, brick apartment houses with fire escapes, two 1940s cars at the kerb, wet pavement, no signs
+    set: a New York street in the Bronx at dawn,
+    s: a New York street in the Bronx at dawn, brick apartment houses with fire escapes, only two black 1940 saloon cars with rounded fenders at the kerb, horse cart far off, wet cobbled pavement, no signs, no modern cars
     rows:
     - c01
     - c02
@@ -59,8 +59,8 @@ scenes:
     k: date
     at: BL
     sh: c i g p w
-    set: close view of a 1990s tape recorder with its
-    s: close view of a 1990s tape recorder with its reels turning beside a glass of water on a table, warm studio light
+    set: extreme close view of the two turning reels and
+    s: extreme close view of the two turning reels and tape of an old reel to reel recorder beside a glass of water on a table, no labels, warm studio light
     rows:
     - c263
   src: 'Facts: Academy of Achievement, biography and interview, 22 May 1997.'
@@ -118,8 +118,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p c
-    set: a closed textbook and a dormitory key left on
-    s: a closed textbook and a dormitory key left on a bare mattress in an empty 1960s student room, morning light
+    set: a closed book with a plain dark green cloth
+    s: a closed book with a plain dark green cloth cover and a brass room key left on a bare striped mattress in an empty old student room, morning light
     rows:
     - c15
   - f: packed everything he
@@ -128,8 +128,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c o g p w
-    set: the open back seat of an old 1960s sedan
-    s: the open back seat of an old 1960s sedan packed to the roof with jeans, a leather jacket, boxes and a guitar, bright daylight, close view
+    set: the back seat of an old cream sedan seen
+    s: the back seat of an old cream sedan seen through its open rear door, packed to the roof inside with folded jeans, a leather jacket, cardboard boxes and a guitar, bright daylight
     rows:
     - c15
   src: 'Facts: USC Today, 13 May 2016; transcript by The Singju Post.'
@@ -218,8 +218,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a large 1970s disk pack being lowered by two
-    s: a large 1970s disk pack being lowered by two hands into a drawer shaped computer disk drive, cool light
+    set: an open wooden library card catalogue drawer pulled far
+    s: an open wooden library card catalogue drawer pulled far out, packed with upright index cards, one card lifted above the rest, no readable writing, warm light
     rows:
     - c30
     people: true
@@ -254,8 +254,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p c
-    set: a long green blackboard covered in chalk boxes, arrows
-    s: a long green blackboard covered in chalk boxes, arrows and circles with no words or numbers in a 1970s seminar room with empty chairs
+    set: a corner of a 1970s seminar room seen at
+    s: a corner of a 1970s seminar room seen at a steep angle, a blackboard with chalk boxes and arrows on the left wall, a round wooden table and a few chairs in the foreground, no words or numbers
     rows:
     - c36
   - f: but that it
@@ -288,8 +288,8 @@ scenes:
     k: quote
     at: R
     sh: c i g d c
-    set: a hand chalking a long chain of boxes and
-    s: a hand chalking a long chain of boxes and arrows on a green blackboard at night, no letters
+    set: extreme close view of a hand holding a stick
+    s: extreme close view of a hand holding a stick of white chalk and drawing an arrow between two chalk squares on a green board, steep diagonal angle, chalk dust, no letters
     rows:
     - c36
     people: true

@@ -25,8 +25,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p c
-    set: a very long aisle inside a finished data hall
-    s: a very long aisle inside a finished data hall with tall black server racks on both sides, blue and green lights, orange cables overhead, nobody there
+    set: looking down from a high corner into a huge
+    s: looking down from a high corner into a huge data hall, black server cabinets in long rows running diagonally across the floor, orange cable trays, blue and green lights, nobody there
     rows: []
   - f: and OpenAI, which
     'on': OpenAI, which
@@ -74,8 +74,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i g p w
-    set: a dim storeroom wall of neatly shelved plain boxed
-    s: a dim storeroom wall of neatly shelved plain boxed software discs in blank coloured cases, cool light, in warm golden light
+    set: a single open cardboard box of blank coloured plastic
+    s: a single open cardboard box of blank coloured plastic software disc cases spilled across a storeroom floor, seen from above, warm golden light
     rows:
     - c213
     - c214
@@ -98,7 +98,7 @@ scenes:
         colour: yellow
         claim: c213
         'on': software
-      - label: Applications online
+      - label: Online apps
         value: 15.888
         shown: $15.9bn
         colour: cyan
@@ -128,8 +128,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w i g p c
-    set: a wide view down a new server hall with
-    s: a wide view down a new server hall with thick bundles of purple and orange cables running from rack to rack, strong blue light, nobody there
+    set: extreme close view of one thick bundle of purple
+    s: extreme close view of one thick bundle of purple and orange cables curving in a loop into the front of one server, strong blue light
     rows: []
   src: 'Facts: Oracle 10-K, 22 June 2026.'
 - p: 5
@@ -162,8 +162,8 @@ scenes:
     k: key phrase
     at: LB
     sh: c i g p c
-    set: a thick stack of blank cream share certificates with
-    s: a thick stack of blank cream share certificates with ornate green borders on a dark desk, shallow focus, no writing
+    set: a thick bundle of share certificates seen edge on,
+    s: a thick bundle of share certificates seen edge on, their cream page edges and green ornate borders, tied with a ribbon on a dark desk, shallow focus
     rows:
     - c99
     - c100
@@ -197,8 +197,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: a white doctor's coat hanging alone on a metal
-    s: a white doctor's coat hanging alone on a metal hook in a long empty university corridor, cool morning light
+    set: a white doctor's coat hanging from a wooden coat
+    s: a white doctor's coat hanging from a wooden coat stand in a long empty university corridor, cool morning light, the stand's legs on the floor
     rows:
     - c13
   src: 'Facts: Academy of Achievement interview, 22 May 1997.'

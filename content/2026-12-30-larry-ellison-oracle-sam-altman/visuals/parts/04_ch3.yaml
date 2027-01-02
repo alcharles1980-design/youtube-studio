@@ -25,8 +25,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i g p w
-    set: a 1990 accountant's desk with a mechanical adding machine
-    s: a 1990 accountant's desk with a mechanical adding machine trailing a long paper roll, calculator and sharpened pencils, lamp light
+    set: a 1990 accountant's desk with a heavy ledger book
+    s: a 1990 accountant's desk with a heavy ledger book held shut, sharpened pencils, a pocket calculator and a desk lamp, warm light
     rows:
     - c48
     g:
@@ -50,10 +50,11 @@ scenes:
     k: figure
     at: LB
     sh: c i g p c
-    set: close view of a rubber eraser rubbing out a
-    s: close view of a rubber eraser rubbing out a pencilled line in an accounting ledger, crumbs on the page
+    set: close view of a small pink pencil rubber held
+    s: close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page
     rows:
     - c53
+    people: true
     g:
       title: Of the profit first reported
       rings:
@@ -157,8 +158,8 @@ scenes:
     k: quote
     at: R
     sh: c i g d c
-    set: a hospital heart monitor with a thin green line
-    s: a hospital heart monitor with a thin green line going almost flat on a dark screen, no numbers
+    set: a small round green oscilloscope screen in a dark
+    s: a small round green oscilloscope screen in a dark room showing one thin glowing line almost perfectly flat with a single weak bump, no knobs in view
     rows:
     - c60
     q:
@@ -187,7 +188,7 @@ scenes:
     at: BL
     sh: m i g p c
     set: a glass walled room at night with two empty
-    s: a glass walled room at night with two empty chairs facing across a desk and one sheet of paper turned face down between them
+    s: a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp
     rows:
     - c254
   - f: was teetering on
@@ -221,8 +222,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c o g p w
-    set: a crumpled front of an old sports car against
-    s: a crumpled front of an old sports car against a red brick wall at dusk, broken headlight, nobody there
+    set: extreme close view of the crumpled front corner of
+    s: extreme close view of the crumpled front corner of an old green car jammed against a red brick wall, deeply folded metal, shattered headlight, glass on the ground, dusk
     rows:
     - c253
   - f: And in 1997
@@ -255,8 +256,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: a framed group of empty name tags and four
-    s: a framed group of empty name tags and four old door keys on a hook board beside a small 1977 desk
+    set: four old brass door keys hanging in a row
+    s: four old brass door keys hanging in a row on a wooden hook board above four old coffee mugs on a small shelf beside a desk, warm light
     rows:
     - c275
   - f: '"I had to'
@@ -345,8 +346,8 @@ scenes:
     k: date
     at: TR
     sh: m o g p c
-    set: a rainy 1991 city magazine stand with rows of
-    s: a rainy 1991 city magazine stand with rows of glossy business magazines with plain coloured covers, wet pavement, no lettering
+    set: close view of the spinning rollers of a large
+    s: close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light
     rows:
     - c76
   - f: '"You pay a'
@@ -355,8 +356,8 @@ scenes:
     k: quote
     at: R
     sh: w o g d c
-    set: a New York street magazine stand in heavy rain
-    s: a New York street magazine stand in heavy rain in 1991, rows of business magazines under clear plastic sheets, covers too small and wet to read
+    set: a closed wooden street kiosk with its shutter down
+    s: a closed wooden street kiosk with its shutter down on a New York pavement at night in heavy rain, a single lamp above it, puddles reflecting the light
     rows:
     - c76
     q:
@@ -468,8 +469,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m o g p w
-    set: a closed blue report binder beside a wooden gavel
-    s: a closed blue report binder beside a wooden gavel left lying flat on a long hearing room bench, soft daylight
+    set: one closed blue report binder and one wooden gavel
+    s: one closed blue report binder and one wooden gavel lying on its side beside it on a long hearing room bench, soft daylight, nothing else
     rows:
     - c69
   src: 'Facts: Oracle 10-Q for the quarter to 30 November 1993.'

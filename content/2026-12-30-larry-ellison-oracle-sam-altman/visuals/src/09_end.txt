@@ -9,7 +9,7 @@ you just might | = | "you just might be on to the most important innovation" | q
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Of course, the | = | "the other possibility is you're crazy" | quote | R | mogw | c37 | D | one graduation cap thrown high against a deep orange sunset sky
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
-= 50 | k2 | The same wall? | Facts: Oracle 10-K filings; Oracle 10-Q, 15 December 2026; International Directory of Company Histories; our sums.
+= 50 | k2 | The same wall? | Facts: Oracle 10-K filings; 10-Q, 15 December 2026; company history; our sums.
 So is Larry | = | Heading for the same wall? | key phrase | BL | wogc | c253 | S | a long red brick wall at the end of an empty road seen through a car windscreen at dusk
 What's the same | = | Same: fast growth, other people's money | key phrase | BL | woaw | c299 | D | a fast rising cluster of new data halls and cranes on the plain seen from above in bright sun
 What's different is | = | Different: where the danger lies | key phrase | TR | migc | c183 | D | a freshly poured concrete foundation with bare steel rods beside a finished lit data hall under a heavy sky
@@ -22,7 +22,7 @@ G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"But it"
 Three things could | = | Three things to watch | key phrase | BL | wogc | c262 | D | three plain closed folders in three colours laid in a row on a dark table under a lamp
 Oracle expects that | = | Second half of the year to May 2028 | date | LB | woac | c262 | D | a finished data centre campus at dawn with no cranes left, all buildings in use
 G {"title":"1. Cash in beats building, Oracle expects","points":[{"when":"Now","what":"building takes more","claim":"c169","on":"expects","state":"x"},{"when":"Year to May 2028, second half","what":"business brings in more","claim":"c262","on":"second half","state":"on"}]}
-Its next results | = | 11 March 2027, expected | date | LB | cigc | c233 | D | a plain desk calendar with one square circled in red, grid without numbers or words, morning light
+Its next results | = | 11 March 2027, expected | date | LB | cigc | c233 | D | a close view of an old brass date stamp and an unopened brown envelope on a plain desk, morning light through a window
 G {"title":"2. Next results","terms":[{"big":"11 March 2027","small":"expected: are orders leaving because customers can't pay?","claim":"c233","on":"11 March","colour":"yellow"}]}
 And OpenAI has | = | 3. OpenAI's share sale papers | key phrase | BL | cigw | c128 | D | a thick sealed cream envelope with a plain red wax seal on a dark desk, nothing written on it
 which could show | could show | They could show the real terms | key phrase | BL | cogw | c234 | D | a hand about to break the seal of a thick envelope under a warm lamp !P

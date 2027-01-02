@@ -13,9 +13,9 @@ S from June 1979 to February 1982
 Being first didn't | = | First, but short of money | key phrase | BL | cigw | c31 | D | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable
 The first customer | = | First customer, 1979: the CIA | label | TR | wogc | c23 | D | a guarded steel gate and a lit guard hut on a lonely road through a dense Virginia wood at dusk, late 1970s, no signs
 The first copy | = | First copy: $48,000, by his 2007 account | figure | TR | cigw | c25 | D | a single reel of magnetic computer tape in its round plastic case on a grey government steel desk, narrow beam of light
-and Ellison said | nine months | Nine months to be paid, he said | figure | BL | cigc | c24 | D | a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost
+and Ellison said | nine months | Nine months to be paid, he said | figure | BL | cigc | c24 | D | a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
 = 15 | h3 | Growing | Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.
-Then the company | = | Then it grew | key phrase | BL | wogw | c44 | D | a 1980s work room being filled with brand new desks still in plastic wrap and stacked swivel chairs by the door, bright morning
+Then the company | = | Then it grew | key phrase | BL | wogw | c44 | D | a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows
 "I never expected | = | "I never expected the company to grow beyond 50 people" | quote | R | cigw | c42 | D | a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Yet Mike Humphries | = | Mike Humphries, at Oracle in the 1980s | key phrase | TR | migc | c44 | D | a 1980s sales floor with rows of desks, beige telephones off their hooks and swivel chairs pushed back, late evening, nobody there
@@ -27,4 +27,4 @@ Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 "It was like | = | "It was like sailing in a hurricane" | quote | R | wogc | c45 | S | a small sailing boat heeling hard under a towering wall of dark green water in a violent storm, spray everywhere
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Then, in 1986 | = | Public company, 1986 | date | TR | wigw | c43 | D | a crowded 1980s stock exchange trading floor from above with traders waving paper slips and old green screens, warm light, no readable boards !P
-to the public | the public | Shares now sold to the public | key phrase | BL | cigc | c43 | D | close view of a 1980s stock ticker machine spilling a long curl of white paper tape onto a dark wooden desk, no readable print
+to the public | the public | Shares now sold to the public | key phrase | BL | cigc | c43 | D | a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk

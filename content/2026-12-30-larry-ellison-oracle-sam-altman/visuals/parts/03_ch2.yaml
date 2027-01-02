@@ -131,8 +131,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p c
-    set: a 1970s American roadside mailbox on a wooden post
-    s: a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost
+    set: a rusty roadside mailbox on a wooden post at
+    s: a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
     rows:
     - c24
   src: 'Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.'
@@ -146,8 +146,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p w
-    set: a 1980s work room being filled with brand new
-    s: a 1980s work room being filled with brand new desks still in plastic wrap and stacked swivel chairs by the door, bright morning
+    set: a long room full of new wooden desks still
+    s: a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows
     rows:
     - c44
   - f: '"I never expected'
@@ -244,8 +244,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: close view of a 1980s stock ticker machine spilling
-    s: close view of a 1980s stock ticker machine spilling a long curl of white paper tape onto a dark wooden desk, no readable print
+    set: a vintage brass stock ticker machine under a glass
+    s: a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk
     rows:
     - c43
   src: 'Facts: transcript of the USC speech, 13 May 2016; Oracle 10-K for the year to May 1994.'

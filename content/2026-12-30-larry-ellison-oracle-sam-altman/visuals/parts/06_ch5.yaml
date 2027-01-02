@@ -14,8 +14,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: a fountain pen lying across the foot of a
-    s: a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light
+    set: a capped black fountain pen resting on top of
+    s: a capped black fountain pen resting on top of a thin stack of stapled pages seen edge on, beside a closed laptop on a dark desk, summer morning light, nothing written anywhere
     rows:
     - c112
   - f: '"The race to'
@@ -38,11 +38,12 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: close view of a laptop in a dark room
-    s: close view of a laptop in a dark room showing a chat app with plain blank rounded message bubbles, no text, soft blue glow
+    set: close view of fingers typing on a laptop keyboard
+    s: close view of fingers typing on a laptop keyboard in a dark room, the screen out of frame casting a soft blue glow on the keys
     rows:
     - c264
     - c265
+    people: true
   - f: and the race
     'on': and the race
     t: '"fueling unlimited demand"'
@@ -264,8 +265,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p c
-    set: two plain blank name plates and two sets of
-    s: two plain blank name plates and two sets of door keys laid side by side on a dark desk
+    set: two identical leather desk chairs side by side at
+    s: two identical leather desk chairs side by side at one long dark table, two sets of door keys lying on the table in front of them, soft window light
     rows:
     - c97
   - f: '"Humanity is investing'
@@ -321,8 +322,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i g p w
-    set: a wide desk with one lit laptop facing away
-    s: a wide desk with one lit laptop facing away and a city skyline in morning haze behind
+    set: a wide wooden desk with the back of one
+    s: a wide wooden desk with the back of one open laptop lid facing the viewer and a city skyline in morning haze behind
     rows:
     - c121
     g:
@@ -378,24 +379,25 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: a phone lying on a cafe table with a
-    s: a phone lying on a cafe table with a chat app of blank bubbles beside a payment card and coins
+    set: close view of a hand tapping a phone flat
+    s: close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible
     rows:
     - c127
+    people: true
   - f: So one average
     'on': So one average
     t: 'About three times: our sum'
     k: key phrase
     at: LB
     sh: c i g p c
-    set: a brass balance scale tipped hard with three gold
-    s: a brass balance scale tipped hard with three gold weights on one side and one on the other, dark background
+    set: two server cabinets side by side in a dark
+    s: two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above
     rows:
     - c132
     g:
       title: One year, side by side
       bars:
-      - label: Partnership, average year (our sum)
+      - label: Partnership, a year
         value: 60
         shown: $60bn
         colour: yellow
@@ -477,8 +479,8 @@ scenes:
     k: date
     at: LB
     sh: c i g p w
-    set: a dim records room with a single bound report
-    s: a dim records room with a single bound report lying closed on an empty reading table
+    set: a dim records room with one thick bound report
+    s: a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind
     rows:
     - c122
     g:

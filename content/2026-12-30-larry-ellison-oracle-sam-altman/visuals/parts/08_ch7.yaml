@@ -24,8 +24,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: a thick bound annual report lying closed on a
-    s: a thick bound annual report lying closed on a dark desk under a single lamp
+    set: a very thick bound report seen from its page
+    s: a very thick bound report seen from its page edges lying closed on a dark desk under a single lamp, plain leather cover, nothing written on it
     rows:
     - c183
   - f: Oracle, it says
@@ -152,21 +152,21 @@ scenes:
     k: key phrase
     at: LB
     sh: m o g p c
-    set: a long steel rail track running to the far
-    s: a long steel rail track running to the far horizon beside a short one that stops early, evening
+    set: a long straight row of identical new data centre
+    s: a long straight row of identical new data centre halls stretching to the horizon across flat Texas land, late sun, no signs
     rows:
     - c134
     - c121
     g:
       title: Length in years
       bars:
-      - label: Leases not yet started
+      - label: Leases not started
         value: 19
         shown: 15 to 19
         colour: yellow
         claim: c134
         'on': 15 to 19
-      - label: OpenAI partnership, as announced
+      - label: OpenAI deal
         value: 5
         shown: '5'
         colour: cyan
@@ -176,10 +176,10 @@ scenes:
     'on': Oracle itself says
     t: Leases and contracts typically don't line up
     k: key phrase
-    at: BL
+    at: TR
     sh: c i g p w
-    set: one very thick bound lease and one very thin
-    s: one very thick bound lease and one very thin folder lying side by side on a dark table, strong side light
+    set: one very thick bound document and one very thin
+    s: one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light
     rows:
     - c184
   src: 'Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; our sum.'
@@ -221,8 +221,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p c
-    set: a wall calendar of the coming years with every
-    s: a wall calendar of the coming years with every page blank white squares and no writing, beside a closed annual report on a shelf
+    set: a long straight empty road running off into thick
+    s: a long straight empty road running off into thick morning fog across flat land, the far distance hidden
     rows:
     - c261
   - f: And when Microsoft
@@ -250,7 +250,7 @@ scenes:
       title: One cluster of chips, Oracle's account
       terms:
       - big: 12% more
-        small: than Microsoft was paying, sold before they were returned
+        small: than Microsoft was paying, Oracle says
         claim: c191
         'on': higher price
         colour: yellow
@@ -371,10 +371,10 @@ scenes:
     'on': So an order
     t: An order can leave without becoming a sale
     k: key phrase
-    at: BL
+    at: TR
     sh: c i g p c
-    set: a single sheet of paper blowing out of an
-    s: a single sheet of paper blowing out of an open window away from a desk of stacked folders
+    set: one loose sheet of paper sliding off the top
+    s: one loose sheet of paper sliding off the top of a tall stack of brown folders and caught mid fall above the wooden floor, plain wall behind
     rows:
     - c266
     small: 'About $46bn left another way: our rough sum'
@@ -399,8 +399,8 @@ scenes:
     k: key phrase
     at: LB
     sh: c i g p c
-    set: share certificates tied round with a thick red cord
-    s: share certificates tied round with a thick red cord inside a glass case, no writing
+    set: a brown leather document case tied round with a
+    s: a brown leather document case tied round with a thick red cord and sealed inside a glass case on a dark table, dark background
     rows:
     - c101
     - c104
@@ -460,8 +460,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a speaker telephone on a dark table with one
-    s: a speaker telephone on a dark table with one small green light, city night behind, in cool blue light
+    set: a modern black three pointed conference speakerphone with small
+    s: a modern black three pointed conference speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light
     rows:
     - c238
   - f: On that same
@@ -470,8 +470,8 @@ scenes:
     k: date
     at: TR
     sh: m i g p c
-    set: a headset and a notepad with blank pages on
-    s: a headset and a notepad with blank pages on a desk in a dim room, a laptop glowing beside it
+    set: a headset with a microphone resting on a closed
+    s: a headset with a microphone resting on a closed leather notebook on a desk in a dim room, the keyboard of a laptop glowing beside it
     rows:
     - c238
   - f: all the money
@@ -480,8 +480,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: one warmly lit small shop counter with goods wrapped
-    s: one warmly lit small shop counter with goods wrapped for sale standing in front of a vast dark hall of machines
+    set: extreme close view of rows of glowing AI accelerator
+    s: extreme close view of rows of glowing AI accelerator chips with copper heat pipes inside an open server, warm orange lights, nobody there
     rows:
     - c238
   - f: is going to

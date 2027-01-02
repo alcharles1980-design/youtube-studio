@@ -243,7 +243,7 @@ scenes:
         claim: c183
         'on': never come
         state: new
-  src: 'Facts: Oracle 10-K filings; Oracle 10-Q, 15 December 2026; International Directory of Company Histories; our sums.'
+  src: 'Facts: Oracle 10-K filings; 10-Q, 15 December 2026; company history; our sums.'
 - p: 51
   id: k3
   headline: What could change it
@@ -287,8 +287,8 @@ scenes:
     k: date
     at: LB
     sh: c i g p c
-    set: a plain desk calendar with one square circled in
-    s: a plain desk calendar with one square circled in red, grid without numbers or words, morning light
+    set: a close view of an old brass date stamp
+    s: a close view of an old brass date stamp and an unopened brown envelope on a plain desk, morning light through a window
     rows:
     - c233
     g:

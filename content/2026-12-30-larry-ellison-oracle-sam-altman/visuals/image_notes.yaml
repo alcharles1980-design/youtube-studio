@@ -101,10 +101,10 @@ images:
     people: true
   or_p03_02:
     p: 3
-    note: a very long aisle inside a finished data hall with tall black server racks on both sides, blue and green lights, orange cables overhead, nobody there.
+    note: looking down from a high corner into a huge data hall, black server cabinets in long rows running diagonally across the floor, orange cable trays, blue and green lights, nobody there.
     w: 1920
     h: 1088
-    setting: a very long aisle inside a finished data hall
+    setting: looking down from a high corner into a huge
   or_p03_03:
     p: 3
     note: an empty modern convention stage with one armchair, one slim microphone and a soft blue light behind, dark hall, nobody there.
@@ -126,16 +126,16 @@ images:
     setting: a thick closed dark blue folder tied shut with
   or_p04_01:
     p: 4
-    note: a dim storeroom wall of neatly shelved plain boxed software discs in blank coloured cases, cool light, in warm golden light.
+    note: a single open cardboard box of blank coloured plastic software disc cases spilled across a storeroom floor, seen from above, warm golden light.
     w: 1920
     h: 1088
-    setting: a dim storeroom wall of neatly shelved plain boxed
+    setting: a single open cardboard box of blank coloured plastic
   or_p04_02:
     p: 4
-    note: a wide view down a new server hall with thick bundles of purple and orange cables running from rack to rack, strong blue light, nobody there.
+    note: extreme close view of one thick bundle of purple and orange cables curving in a loop into the front of one server, strong blue light.
     w: 1920
     h: 1088
-    setting: a wide view down a new server hall with
+    setting: extreme close view of one thick bundle of purple
   or_p05_01:
     p: 5
     note: an empty tall brown leather chair at the head of a long dark table beside a floor to ceiling window with a view of a bay and hills, late sun, nobody there.
@@ -150,10 +150,10 @@ images:
     setting: close view of a bare server circuit board and
   or_p05_03:
     p: 5
-    note: a thick stack of blank cream share certificates with ornate green borders on a dark desk, shallow focus, no writing.
+    note: a thick bundle of share certificates seen edge on, their cream page edges and green ornate borders, tied with a ribbon on a dark desk, shallow focus.
     w: 1920
     h: 1088
-    setting: a thick stack of blank cream share certificates with
+    setting: a thick bundle of share certificates seen edge on,
   or_p05_04:
     p: 5
     note: a lone tall glass glass tower beside calm water at dusk with a few lit windows, no signs.
@@ -162,16 +162,17 @@ images:
     setting: a lone tall glass glass tower beside calm water
   or_p06_01:
     p: 6
-    note: a white doctor's coat hanging alone on a metal hook in a long empty university corridor, cool morning light.
+    note: a white doctor's coat hanging from a wooden coat stand in a long empty university corridor, cool morning light, the stand's legs on the floor.
     w: 1920
     h: 1088
-    setting: a white doctor's coat hanging alone on a metal
+    setting: a white doctor's coat hanging from a wooden coat
   or_p07_01:
     p: 7
-    note: a New York street in the Bronx at dawn in 1944, brick apartment houses with fire escapes, two 1940s cars at the kerb, wet pavement, no signs.
+    note: a New York street in the Bronx at dawn, brick apartment houses with fire escapes, only two black 1940 saloon cars with rounded fenders at the kerb, horse cart far off, wet cobbled pavement, no
+      signs, no modern cars.
     w: 1920
     h: 1088
-    setting: a New York street in the Bronx at dawn
+    setting: a New York street in the Bronx at dawn,
   or_p07_02:
     p: 7
     note: an empty wooden baby cradle with a folded knitted blanket beside a rain streaked window in a plain 1940s rented room, cool light.
@@ -192,10 +193,10 @@ images:
     setting: a small empty 1950s child's bedroom at night, narrow
   or_p07_05:
     p: 7
-    note: close view of a 1990s tape recorder with its reels turning beside a glass of water on a table, warm studio light.
+    note: extreme close view of the two turning reels and tape of an old reel to reel recorder beside a glass of water on a table, no labels, warm studio light.
     w: 1920
     h: 1088
-    setting: close view of a 1990s tape recorder with its
+    setting: extreme close view of the two turning reels and
   or_p08_01:
     p: 8
     note: a stethoscope and a white doctor's coat folded neatly on a wooden chair, warm window light, in cool blue light.
@@ -222,16 +223,16 @@ images:
     setting: a black square academic cap with a gold tassel
   or_p08_05:
     p: 8
-    note: a closed textbook and a dormitory key left on a bare mattress in an empty 1960s student room, morning light.
+    note: a closed book with a plain dark green cloth cover and a brass room key left on a bare striped mattress in an empty old student room, morning light.
     w: 1920
     h: 1088
-    setting: a closed textbook and a dormitory key left on
+    setting: a closed book with a plain dark green cloth
   or_p08_06:
     p: 8
-    note: the open back seat of an old 1960s sedan packed to the roof with jeans, a leather jacket, boxes and a guitar, bright daylight, close view.
+    note: the back seat of an old cream sedan seen through its open rear door, packed to the roof inside with folded jeans, a leather jacket, cardboard boxes and a guitar, bright daylight.
     w: 1920
     h: 1088
-    setting: the open back seat of an old 1960s sedan
+    setting: the back seat of an old cream sedan seen
   or_p09_01:
     p: 9
     note: a half empty wooden wardrobe standing open in a small 1960s Californian flat, a row of bare hangers, low evening sun.
@@ -270,10 +271,10 @@ images:
     setting: a thick bound research journal lying closed on a
   or_p11_03:
     p: 11
-    note: a large 1970s disk pack being lowered by two hands into a drawer shaped computer disk drive, cool light.
+    note: an open wooden library card catalogue drawer pulled far out, packed with upright index cards, one card lifted above the rest, no readable writing, warm light.
     w: 1920
     h: 1088
-    setting: a large 1970s disk pack being lowered by two
+    setting: an open wooden library card catalogue drawer pulled far
     people: true
   or_p11_04:
     p: 11
@@ -289,10 +290,10 @@ images:
     setting: a few creased 1970s twenty and one hundred dollar
   or_p12_01:
     p: 12
-    note: a long green blackboard covered in chalk boxes, arrows and circles with no words or numbers in a 1970s seminar room with empty chairs.
+    note: a corner of a 1970s seminar room seen at a steep angle, a blackboard with chalk boxes and arrows on the left wall, a round wooden table and a few chairs in the foreground, no words or numbers.
     w: 1920
     h: 1088
-    setting: a long green blackboard covered in chalk boxes, arrows
+    setting: a corner of a 1970s seminar room seen at
   or_p12_02:
     p: 12
     note: a 1970s computer terminal with a single blinking green square on an otherwise empty screen, a man's untouched coffee gone cold beside it, slow afternoon light.
@@ -307,10 +308,10 @@ images:
     setting: one small writing desk lit by a single lamp
   or_p12_04:
     p: 12
-    note: a hand chalking a long chain of boxes and arrows on a green blackboard at night, no letters.
+    note: extreme close view of a hand holding a stick of white chalk and drawing an arrow between two chalk squares on a green board, steep diagonal angle, chalk dust, no letters.
     w: 1920
     h: 1088
-    setting: a hand chalking a long chain of boxes and
+    setting: extreme close view of a hand holding a stick
     people: true
   or_p13_01:
     p: 13
@@ -369,16 +370,17 @@ images:
     setting: a single reel of magnetic computer tape in its
   or_p14_04:
     p: 14
-    note: a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost.
+    note: a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first
+      frost.
     w: 1920
     h: 1088
-    setting: a 1970s American roadside mailbox on a wooden post
+    setting: a rusty roadside mailbox on a wooden post at
   or_p15_01:
     p: 15
-    note: a 1980s work room being filled with brand new desks still in plastic wrap and stacked swivel chairs by the door, bright morning.
+    note: a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows.
     w: 1920
     h: 1088
-    setting: a 1980s work room being filled with brand new
+    setting: a long room full of new wooden desks still
   or_p15_02:
     p: 15
     note: a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light.
@@ -424,10 +426,10 @@ images:
     people: true
   or_p16_05:
     p: 16
-    note: close view of a 1980s stock ticker machine spilling a long curl of white paper tape onto a dark wooden desk, no readable print.
+    note: a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk.
     w: 1920
     h: 1088
-    setting: close view of a 1980s stock ticker machine spilling
+    setting: a vintage brass stock ticker machine under a glass
   or_p17_01:
     p: 17
     note: an open green accounting ledger with ruled columns under a brass desk lamp, a red pencil lying across it, the entries too small to read.
@@ -436,16 +438,17 @@ images:
     setting: an open green accounting ledger with ruled columns under
   or_p17_02:
     p: 17
-    note: a 1990 accountant's desk with a mechanical adding machine trailing a long paper roll, calculator and sharpened pencils, lamp light.
+    note: a 1990 accountant's desk with a heavy ledger book held shut, sharpened pencils, a pocket calculator and a desk lamp, warm light.
     w: 1920
     h: 1088
-    setting: a 1990 accountant's desk with a mechanical adding machine
+    setting: a 1990 accountant's desk with a heavy ledger book
   or_p17_03:
     p: 17
-    note: close view of a rubber eraser rubbing out a pencilled line in an accounting ledger, crumbs on the page.
+    note: close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page.
     w: 1920
     h: 1088
-    setting: close view of a rubber eraser rubbing out a
+    setting: close view of a small pink pencil rubber held
+    people: true
   or_p17_04:
     p: 17
     note: a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light.
@@ -478,10 +481,10 @@ images:
     setting: a quiet 1990 corridor at dusk with empty desks
   or_p18_05:
     p: 18
-    note: a hospital heart monitor with a thin green line going almost flat on a dark screen, no numbers.
+    note: a small round green oscilloscope screen in a dark room showing one thin glowing line almost perfectly flat with a single weak bump, no knobs in view.
     w: 1920
     h: 1088
-    setting: a hospital heart monitor with a thin green line
+    setting: a small round green oscilloscope screen in a dark
   or_p18_06:
     p: 18
     note: a pile of brown 1990 wage envelopes on a wooden desk, half of them flat and empty, no writing.
@@ -490,7 +493,7 @@ images:
     setting: a pile of brown 1990 wage envelopes on a
   or_p19_01:
     p: 19
-    note: a glass walled room at night with two empty chairs facing across a desk and one sheet of paper turned face down between them.
+    note: a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp.
     w: 1920
     h: 1088
     setting: a glass walled room at night with two empty
@@ -508,10 +511,10 @@ images:
     setting: long metal archive shelves of identical closed grey record
   or_p20_01:
     p: 20
-    note: a crumpled front of an old sports car against a red brick wall at dusk, broken headlight, nobody there.
+    note: extreme close view of the crumpled front corner of an old green car jammed against a red brick wall, deeply folded metal, shattered headlight, glass on the ground, dusk.
     w: 1920
     h: 1088
-    setting: a crumpled front of an old sports car against
+    setting: extreme close view of the crumpled front corner of
   or_p20_02:
     p: 20
     note: a 1990s studio chair and a clip microphone on a small table under warm interview lights, dark background.
@@ -526,10 +529,10 @@ images:
     setting: a large 1990 work floor in disarray, piles of
   or_p20_04:
     p: 20
-    note: a framed group of empty name tags and four old door keys on a hook board beside a small 1977 desk.
+    note: four old brass door keys hanging in a row on a wooden hook board above four old coffee mugs on a small shelf beside a desk, warm light.
     w: 1920
     h: 1088
-    setting: a framed group of empty name tags and four
+    setting: four old brass door keys hanging in a row
   or_p20_05:
     p: 20
     note: cardboard boxes packed with a desk plant and picture frames turned away, beside three emptied desks, grey light.
@@ -556,16 +559,16 @@ images:
     setting: a red inked accounting ledger page under a cold
   or_p22_02:
     p: 22
-    note: a rainy 1991 city magazine stand with rows of glossy business magazines with plain coloured covers, wet pavement, no lettering.
+    note: close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light.
     w: 1920
     h: 1088
-    setting: a rainy 1991 city magazine stand with rows of
+    setting: close view of the spinning rollers of a large
   or_p22_03:
     p: 22
-    note: a New York street magazine stand in heavy rain in 1991, rows of business magazines under clear plastic sheets, covers too small and wet to read.
+    note: a closed wooden street kiosk with its shutter down on a New York pavement at night in heavy rain, a single lamp above it, puddles reflecting the light.
     w: 1920
     h: 1088
-    setting: a New York street magazine stand in heavy rain
+    setting: a closed wooden street kiosk with its shutter down
   or_p23_01:
     p: 23
     note: a Japanese steel mill at night pouring a glowing orange stream of molten steel into a giant ladle, sparks.
@@ -616,16 +619,16 @@ images:
     setting: a magnifying glass lying on a closed blue report
   or_p24_05:
     p: 24
-    note: a closed blue report binder beside a wooden gavel left lying flat on a long hearing room bench, soft daylight.
+    note: one closed blue report binder and one wooden gavel lying on its side beside it on a long hearing room bench, soft daylight, nothing else.
     w: 1920
     h: 1088
-    setting: a closed blue report binder beside a wooden gavel
+    setting: one closed blue report binder and one wooden gavel
   or_p25_01:
     p: 25
-    note: a busy 1994 shipping room with stacks of plain software boxes being loaded onto trolleys, bright sunlight.
+    note: a busy shipping room with plain brown cardboard cartons with nothing printed on them rolling along a roller conveyor toward an open loading door, bright sunlight.
     w: 1920
     h: 1088
-    setting: a busy 1994 shipping room with stacks of plain
+    setting: a busy shipping room with plain brown cardboard cartons
   or_p25_02:
     p: 25
     note: a 1990s Californian corporate campus of curved mirrored glass towers beside a lagoon seen from high above in clear sun.
@@ -743,16 +746,16 @@ images:
     setting: one half finished data centre steel frame in the
   or_p29_05:
     p: 29
-    note: a long row of tall bound ledgers ending beside a bright window, dust in the light.
+    note: a tall crooked tower of thick old bound ledgers stacked on a small round table in the corner of a dim archive, one window high up, dust in the light.
     w: 1920
     h: 1088
-    setting: a long row of tall bound ledgers ending beside
+    setting: a tall crooked tower of thick old bound ledgers
   or_p30_01:
     p: 30
-    note: a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light.
+    note: a capped black fountain pen resting on top of a thin stack of stapled pages seen edge on, beside a closed laptop on a dark desk, summer morning light, nothing written anywhere.
     w: 1920
     h: 1088
-    setting: a fountain pen lying across the foot of a
+    setting: a capped black fountain pen resting on top of
   or_p30_02:
     p: 30
     note: tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure.
@@ -761,10 +764,11 @@ images:
     setting: tail light trails of fast cars sweeping round a
   or_p30_03:
     p: 30
-    note: close view of a laptop in a dark room showing a chat app with plain blank rounded message bubbles, no text, soft blue glow.
+    note: close view of fingers typing on a laptop keyboard in a dark room, the screen out of frame casting a soft blue glow on the keys.
     w: 1920
     h: 1088
-    setting: close view of a laptop in a dark room
+    setting: close view of fingers typing on a laptop keyboard
+    people: true
   or_p30_04:
     p: 30
     note: delivery trucks queued bumper to bumper at the loading docks of a data centre at dawn, crates of server equipment being wheeled in.
@@ -875,10 +879,10 @@ images:
     setting: two identical new swivel chairs being set side by
   or_p33_02:
     p: 33
-    note: two plain blank name plates and two sets of door keys laid side by side on a dark desk.
+    note: two identical leather desk chairs side by side at one long dark table, two sets of door keys lying on the table in front of them, soft window light.
     w: 1920
     h: 1088
-    setting: two plain blank name plates and two sets of
+    setting: two identical leather desk chairs side by side at
   or_p33_03:
     p: 33
     note: a vast night view of a lit data centre campus under a sky full of stars seen from above.
@@ -899,10 +903,10 @@ images:
     setting: powerful high voltage power lines running into a glowing
   or_p34_01:
     p: 34
-    note: a wide desk with one lit laptop facing away and a city skyline in morning haze behind.
+    note: a wide wooden desk with the back of one open laptop lid facing the viewer and a city skyline in morning haze behind.
     w: 1920
     h: 1088
-    setting: a wide desk with one lit laptop facing away
+    setting: a wide wooden desk with the back of one
   or_p34_02:
     p: 34
     note: two separate stacks of sealed boxes of clearly different height standing apart on a warehouse floor.
@@ -923,16 +927,17 @@ images:
     setting: a busy modern open plan work floor with rows
   or_p34_05:
     p: 34
-    note: a phone lying on a cafe table with a chat app of blank bubbles beside a payment card and coins.
+    note: close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible.
     w: 1920
     h: 1088
-    setting: a phone lying on a cafe table with a
+    setting: close view of a hand tapping a phone flat
+    people: true
   or_p34_06:
     p: 34
-    note: a brass balance scale tipped hard with three gold weights on one side and one on the other, dark background.
+    note: two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above.
     w: 1920
     h: 1088
-    setting: a brass balance scale tipped hard with three gold
+    setting: two server cabinets side by side in a dark
   or_p35_01:
     p: 35
     note: an empty leather chair facing a window full of construction cranes at blue hour.
@@ -965,10 +970,10 @@ images:
     setting: a magnifying glass moving over a thick closed stack
   or_p36_02:
     p: 36
-    note: a dim records room with a single bound report lying closed on an empty reading table.
+    note: a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind.
     w: 1920
     h: 1088
-    setting: a dim records room with a single bound report
+    setting: a dim records room with one thick bound report
   or_p36_03:
     p: 36
     note: an empty seat with a headset and microphone at a long desk set up for an investor call, evening light.
@@ -1037,10 +1042,10 @@ images:
     setting: a large hourglass with almost all its sand still
   or_p39_01:
     p: 39
-    note: concrete pouring from a chute into deep steel reinforced foundations at night under floodlights.
+    note: thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights.
     w: 1920
     h: 1088
-    setting: concrete pouring from a chute into deep steel reinforced
+    setting: thick wet grey liquid concrete pouring from a mixer
   or_p39_02:
     p: 39
     note: muddy gloved hands smoothing wet concrete with a steel float under a floodlight, close view.
@@ -1056,10 +1061,10 @@ images:
     setting: a huge data centre under construction at noon, dozens
   or_p39_04:
     p: 39
-    note: a long line of concrete mixer lorries and crated server racks arriving at a huge data centre building site, golden light.
+    note: the rear ends of a long row of white concrete mixer drums lined up at a huge building site, seen from behind, cranes above, golden light.
     w: 1920
     h: 1088
-    setting: a long line of concrete mixer lorries and crated
+    setting: the rear ends of a long row of white
   or_p39_05:
     p: 39
     note: a thin stream of coins falling from one funnel and a wide torrent of coins pouring out of another into darkness.
@@ -1074,10 +1079,11 @@ images:
     setting: a busy modern stock trading room with rows of
   or_p40_02:
     p: 40
-    note: share certificates with green ornate borders being gathered back into a leather case on a long dark table, no writing.
+    note: a pair of hands in suit sleeves gathering a fan of share certificates with green ornate borders into a brown leather case on a long dark table, seen close, paper edges only.
     w: 1920
     h: 1088
-    setting: share certificates with green ornate borders being gathered back
+    setting: a pair of hands in suit sleeves gathering a
+    people: true
   or_p40_03:
     p: 40
     note: the tall stone columns of a large New York bank building at evening, no signs.
@@ -1104,22 +1110,22 @@ images:
     setting: an enormous open bank vault door with tall stacks
   or_p41_04:
     p: 41
-    note: a thick stack of banded 1990s banknotes towering over a very thin loan paper folder on a wooden desk, warm light.
+    note: a tall thick stack of banded banknotes seen exactly from the side so only the paper edges show, towering over one very thin grey folder on a wooden desk, warm light.
     w: 1920
     h: 1088
-    setting: a thick stack of banded 1990s banknotes towering over
+    setting: a tall thick stack of banded banknotes seen exactly
   or_p41_05:
     p: 41
-    note: a small stack of banded banknotes dwarfed by a very tall stack of thick loan binders on a dark table, cold light.
+    note: a very tall leaning stack of thick black loan binders on a dark table dwarfing one small banded bundle of notes seen edge on, cold light.
     w: 1920
     h: 1088
-    setting: a small stack of banded banknotes dwarfed by a
+    setting: a very tall leaning stack of thick black loan
   or_p42_01:
     p: 42
-    note: aerial view of a large headquarters campus of glass cylinder shaped towers beside water at evening.
+    note: a group of cylindrical blue glass office towers beside a lagoon in Redwood City California, clear morning sky, no signs, no lettering.
     w: 1920
     h: 1088
-    setting: aerial view of a large headquarters campus of glass
+    setting: a group of cylindrical blue glass office towers beside
   or_p42_02:
     p: 42
     note: shelves of thick loan binders with plain spines in a banker's archive, warm light.
@@ -1158,10 +1164,10 @@ images:
     setting: a vast finished data hall with every rack dark
   or_p43_02:
     p: 43
-    note: a thick bound annual report lying closed on a dark desk under a single lamp.
+    note: a very thick bound report seen from its page edges lying closed on a dark desk under a single lamp, plain leather cover, nothing written on it.
     w: 1920
     h: 1088
-    setting: a thick bound annual report lying closed on a
+    setting: a very thick bound report seen from its page
   or_p43_03:
     p: 43
     note: an empty server hall aisle with bare unfilled racks and dust sheets, grey light.
@@ -1213,16 +1219,16 @@ images:
     setting: three tall identical stacks of sealed boxes beside a
   or_p44_07:
     p: 44
-    note: a long steel rail track running to the far horizon beside a short one that stops early, evening.
+    note: a long straight row of identical new data centre halls stretching to the horizon across flat Texas land, late sun, no signs.
     w: 1920
     h: 1088
-    setting: a long steel rail track running to the far
+    setting: a long straight row of identical new data centre
   or_p44_08:
     p: 44
-    note: one very thick bound lease and one very thin folder lying side by side on a dark table, strong side light.
+    note: one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light.
     w: 1920
     h: 1088
-    setting: one very thick bound lease and one very thin
+    setting: one very thick bound document and one very thin
   or_p45_01:
     p: 45
     note: ten equal glass jars of coins in a row on a long table, soft daylight.
@@ -1231,10 +1237,10 @@ images:
     setting: ten equal glass jars of coins in a row
   or_p45_02:
     p: 45
-    note: a wall calendar of the coming years with every page blank white squares and no writing, beside a closed annual report on a shelf.
+    note: a long straight empty road running off into thick morning fog across flat land, the far distance hidden.
     w: 1920
     h: 1088
-    setting: a wall calendar of the coming years with every
+    setting: a long straight empty road running off into thick
   or_p45_03:
     p: 45
     note: two technicians seen from behind wheeling a tall rack of computer trays out of one data hall aisle into another.
@@ -1293,10 +1299,10 @@ images:
     setting: gaps in a row of folders on a shelf
   or_p46_08:
     p: 46
-    note: a single sheet of paper blowing out of an open window away from a desk of stacked folders.
+    note: one loose sheet of paper sliding off the top of a tall stack of brown folders and caught mid fall above the wooden floor, plain wall behind.
     w: 1920
     h: 1088
-    setting: a single sheet of paper blowing out of an
+    setting: one loose sheet of paper sliding off the top
   or_p47_01:
     p: 47
     note: a large steel safe with its door half open showing bundles of blank share certificates inside, warm light.
@@ -1305,10 +1311,10 @@ images:
     setting: a large steel safe with its door half open
   or_p47_02:
     p: 47
-    note: share certificates tied round with a thick red cord inside a glass case, no writing.
+    note: a brown leather document case tied round with a thick red cord and sealed inside a glass case on a dark table, dark background.
     w: 1920
     h: 1088
-    setting: share certificates tied round with a thick red cord
+    setting: a brown leather document case tied round with a
   or_p47_03:
     p: 47
     note: rows of empty seats at a shareholder meeting hall with one microphone standing in the aisle.
@@ -1323,22 +1329,22 @@ images:
     setting: close view of a closed thick blue committee report
   or_p48_01:
     p: 48
-    note: a speaker telephone on a dark table with one small green light, city night behind, in cool blue light.
+    note: a modern black three pointed conference speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light.
     w: 1920
     h: 1088
-    setting: a speaker telephone on a dark table with one
+    setting: a modern black three pointed conference speakerphone with small
   or_p48_02:
     p: 48
-    note: a headset and a notepad with blank pages on a desk in a dim room, a laptop glowing beside it.
+    note: a headset with a microphone resting on a closed leather notebook on a desk in a dim room, the keyboard of a laptop glowing beside it.
     w: 1920
     h: 1088
-    setting: a headset and a notepad with blank pages on
+    setting: a headset with a microphone resting on a closed
   or_p48_03:
     p: 48
-    note: one warmly lit small shop counter with goods wrapped for sale standing in front of a vast dark hall of machines.
+    note: extreme close view of rows of glowing AI accelerator chips with copper heat pipes inside an open server, warm orange lights, nobody there.
     w: 1920
     h: 1088
-    setting: one warmly lit small shop counter with goods wrapped
+    setting: extreme close view of rows of glowing AI accelerator
   or_p48_04:
     p: 48
     note: a hand passing a payment card to a terminal with a plain green light over a shop counter.
@@ -1432,10 +1438,10 @@ images:
     setting: a finished data centre campus at dawn with no
   or_p51_03:
     p: 51
-    note: a plain desk calendar with one square circled in red, grid without numbers or words, morning light.
+    note: a close view of an old brass date stamp and an unopened brown envelope on a plain desk, morning light through a window.
     w: 1920
     h: 1088
-    setting: a plain desk calendar with one square circled in
+    setting: a close view of an old brass date stamp
   or_p51_04:
     p: 51
     note: a thick sealed cream envelope with a plain red wax seal on a dark desk, nothing written on it.

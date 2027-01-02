@@ -87,8 +87,8 @@ scenes:
     k: quote
     at: R
     sh: w o g d c
-    set: concrete pouring from a chute into deep steel reinforced
-    s: concrete pouring from a chute into deep steel reinforced foundations at night under floodlights
+    set: thick wet grey liquid concrete pouring from a mixer
+    s: thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights
     rows:
     - c76
     q:
@@ -138,8 +138,8 @@ scenes:
     k: figure
     at: TR
     sh: c i g p c
-    set: a long line of concrete mixer lorries and crated
-    s: a long line of concrete mixer lorries and crated server racks arriving at a huge data centre building site, golden light
+    set: the rear ends of a long row of white
+    s: the rear ends of a long row of white concrete mixer drums lined up at a huge building site, seen from behind, cranes above, golden light
     rows:
     - c165
   - f: Even with some
@@ -189,11 +189,12 @@ scenes:
     k: key phrase
     at: LB
     sh: c i g p w
-    set: share certificates with green ornate borders being gathered back
-    s: share certificates with green ornate borders being gathered back into a leather case on a long dark table, no writing
+    set: a pair of hands in suit sleeves gathering a
+    s: a pair of hands in suit sleeves gathering a fan of share certificates with green ornate borders into a brown leather case on a long dark table, seen close, paper edges only
     rows:
     - c250
     - c246
+    people: true
     g:
       title: Four years to May 2022
       bars:
@@ -310,8 +311,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: a thick stack of banded 1990s banknotes towering over
-    s: a thick stack of banded 1990s banknotes towering over a very thin loan paper folder on a wooden desk, warm light
+    set: a tall thick stack of banded banknotes seen exactly
+    s: a tall thick stack of banded banknotes seen exactly from the side so only the paper edges show, towering over one very thin grey folder on a wooden desk, warm light
     rows:
     - c65
   - f: Now it wouldn't
@@ -320,8 +321,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m o g p c
-    set: a small stack of banded banknotes dwarfed by a
-    s: a small stack of banded banknotes dwarfed by a very tall stack of thick loan binders on a dark table, cold light
+    set: a very tall leaning stack of thick black loan
+    s: a very tall leaning stack of thick black loan binders on a dark table dwarfing one small banded bundle of notes seen edge on, cold light
     rows:
     - c163
     - c268
@@ -344,8 +345,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o a p c
-    set: aerial view of a large headquarters campus of glass
-    s: aerial view of a large headquarters campus of glass cylinder shaped towers beside water at evening
+    set: a group of cylindrical blue glass office towers beside
+    s: a group of cylindrical blue glass office towers beside a lagoon in Redwood City California, clear morning sky, no signs, no lettering
     rows:
     - c156
   - f: It's the whole
