@@ -172,7 +172,7 @@ scenes:
     g:
       title: THE EARNINGS CALL
       lines:
-      - {text: Murphy took the worry head on, 'on': Murphy}
+      - {text: Murphy took the worry head on, 'on': call}
       - {text: 'Will AI spending last?', 'on': worry}
   - f: captured in
     'on': never know

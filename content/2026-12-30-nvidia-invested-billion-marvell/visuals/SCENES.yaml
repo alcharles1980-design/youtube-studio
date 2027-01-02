@@ -1409,7 +1409,7 @@ scenes:
   headline: Two founders lose their jobs
   spoken: Back on 1 April 2016, the board ended the employment of both founders who ran the company, Sehat Sutardja and Weili Dai. The filing gave no cause. So who would want to run the company next?
   t0: 184.34
-  dur: 13.33
+  dur: 13.32
   pictures:
   - file: visuals/backgrounds/mv_p11_01.jpg
     from_words: Back on
@@ -1434,14 +1434,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/mv_p11_03.jpg
     from_words: both founders
-    words: both founders who ran the company, Sehat Sutardja and Weili Dai.
-    seconds: 4.07
+    words: both founders who ran the company, Sehat Sutardja and Weili Dai. The filing
+    seconds: 4.81
     text:
       type: name
       words: Sehat Sutardja and Weili Dai
       arrives_on: Sehat Sutardja
       place: top right
-      at_about_s: 190.64
+      at_about_s: 190.65
     layout: photo
     rows:
     - c115
@@ -1453,15 +1453,15 @@ scenes:
       kind: photo
       tone: cool
   - file: visuals/backgrounds/mv_p11_04.jpg
-    from_words: The filing
-    words: The filing gave no cause. So who would want to run the company next?
-    seconds: 5.19
+    from_words: gave no cause
+    words: gave no cause. So who would want to run the company next?
+    seconds: 4.44
     text:
       type: key phrase
       words: The filing gave no cause
-      arrives_on: The filing
+      arrives_on: gave no cause
       place: bottom left
-      at_about_s: 192.48
+      at_about_s: 193.22
     layout: chart
     rows:
     - c115
@@ -1486,7 +1486,7 @@ scenes:
   scene: c2a
   headline: Matt Murphy said yes
   spoken: Matt Murphy said yes. When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd spent the past 22 years at another chip maker, Maxim Integrated.
-  t0: 197.67
+  t0: 197.66
   dur: 11.86
   pictures:
   - file: visuals/backgrounds/mv_p12_01.jpg
@@ -1498,7 +1498,7 @@ scenes:
       words: Named chief executive in June 2016
       arrives_on: said yes
       place: bottom left
-      at_about_s: 198.47
+      at_about_s: 198.46
       number_style: O
     layout: photo
     rows:
@@ -1519,7 +1519,7 @@ scenes:
       words: At 43, after 22 years at Maxim
       arrives_on: '43'
       place: top right
-      at_about_s: 204.12
+      at_about_s: 204.11
       number_style: B
     layout: sum
     rows:
@@ -1553,7 +1553,7 @@ scenes:
   scene: c2b
   headline: By his account, a bet on himself
   spoken: On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Marvell needed him more than Maxim did, and that he was betting on himself.
-  t0: 209.53
+  t0: 209.52
   dur: 11.47
   pictures:
   - file: visuals/backgrounds/mv_p12_03.jpg
@@ -1565,7 +1565,7 @@ scenes:
       words: A Bit Personal podcast, February 2026
       arrives_on: A Bit Personal
       place: bottom left
-      at_about_s: 210.6
+      at_about_s: 210.59
       number_style: L
     layout: photo
     rows:
@@ -1586,7 +1586,7 @@ scenes:
       words: Marvell needed him more, by his account
       arrives_on: needed him
       place: top right
-      at_about_s: 216.19
+      at_about_s: 216.18
     layout: photo
     rows:
     - c129
@@ -1606,7 +1606,7 @@ scenes:
       words: 'His account: a bet on himself'
       arrives_on: that he
       place: bottom left
-      at_about_s: 218.71
+      at_about_s: 218.7
     layout: photo
     rows:
     - c130
@@ -1622,7 +1622,7 @@ scenes:
   scene: c2c
   headline: Sales had been falling
   spoken: In the year to January 2017, Marvell sold about 2.3 billion dollars' worth of chips, down from about 3.6 billion two years before that. More than a third of its sales had gone.
-  t0: 221.0
+  t0: 220.99
   dur: 12.22
   pictures:
   - file: visuals/backgrounds/mv_p13_01.jpg
@@ -1634,7 +1634,7 @@ scenes:
       words: $2.3bn of chips, year to January 2017
       arrives_on: 2017, Marvell
       place: top right
-      at_about_s: 222.64
+      at_about_s: 222.63
       number_style: C
     layout: photo
     rows:
@@ -1655,7 +1655,7 @@ scenes:
       words: 'Sales falling: $3.6bn to $2.3bn'
       arrives_on: 3.6 billion
       place: lower band, full width
-      at_about_s: 227.86
+      at_about_s: 227.85
       number_style: B
     layout: chart
     rows:
@@ -1698,7 +1698,7 @@ scenes:
       words: More than a third had gone
       arrives_on: third
       place: lower band, full width
-      at_about_s: 231.0
+      at_about_s: 230.99
     layout: chart
     rows:
     - c270
@@ -1720,7 +1720,7 @@ scenes:
   scene: c2d
   headline: The big success was a toy
   spoken: In his first week, he says, the team briefed him on their big success, and it was a toy.
-  t0: 233.22
+  t0: 233.21
   dur: 7.04
   pictures:
   - file: visuals/backgrounds/mv_p14_01.jpg
@@ -1732,7 +1732,7 @@ scenes:
       words: His first week, by his account
       arrives_on: In his
       place: bottom left
-      at_about_s: 233.22
+      at_about_s: 233.21
     layout: photo
     rows:
     - c133
@@ -1748,7 +1748,7 @@ scenes:
   scene: c2db
   headline: A dollhouse design win
   spoken: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that Taipei talk, ten years later. "That was our big design win."'
-  t0: 240.26
+  t0: 240.25
   dur: 8.88
   pictures:
   - file: visuals/backgrounds/mv_p14_03.jpg
@@ -1760,7 +1760,7 @@ scenes:
       words: '"Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse."'
       arrives_on: Barbie Dreamhouse
       place: right third
-      at_about_s: 243.01
+      at_about_s: 243.0
       who: Matt Murphy
       when: 2 June 2026, looking back
       where: Taipei
@@ -1784,7 +1784,7 @@ scenes:
       words: '"That was our big design win."'
       arrives_on: design win
       place: right third
-      at_about_s: 248.38
+      at_about_s: 248.37
       who: Matt Murphy
       when: 2 June 2026
       where: Taipei
@@ -1804,7 +1804,7 @@ scenes:
   scene: c2e
   headline: Where he wanted to go
   spoken: What he wanted to sell instead was chips for the big data centres that companies like Google, Amazon, Microsoft and Meta run.
-  t0: 249.14
+  t0: 249.13
   dur: 8.14
   pictures:
   - file: visuals/backgrounds/mv_p15_01.jpg
@@ -1816,7 +1816,7 @@ scenes:
       words: 'Goal: chips for big data centres'
       arrives_on: chips for
       place: bottom left
-      at_about_s: 251.73
+      at_about_s: 251.72
     layout: photo
     rows:
     - c136
@@ -1837,7 +1837,7 @@ scenes:
       words: 'As named: Google, Amazon, Microsoft, Meta'
       arrives_on: Google
       place: top right
-      at_about_s: 255.14
+      at_about_s: 255.13
     layout: photo
     rows:
     - c137
@@ -1853,7 +1853,7 @@ scenes:
   scene: c2eb
   headline: Where data centres stood
   spoken: But by his count, data centres brought in less than 10 percent of Marvell's sales when he started.
-  t0: 257.28
+  t0: 257.27
   dur: 6.67
   pictures:
   - file: visuals/backgrounds/mv_p15_03.jpg
@@ -1865,7 +1865,7 @@ scenes:
       words: 'Data centres: under 10% of sales'
       arrives_on: 10 percent
       place: lower band, full width
-      at_about_s: 260.86
+      at_about_s: 260.85
       number_style: T
     layout: chart
     rows:
@@ -1888,7 +1888,7 @@ scenes:
   scene: c2f
   headline: A plan to cut about 900 jobs
   spoken: In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six.
-  t0: 263.95
+  t0: 263.94
   dur: 7.04
   pictures:
   - file: visuals/backgrounds/mv_p16_01.jpg
@@ -1900,7 +1900,7 @@ scenes:
       words: November 2016, four months in
       arrives_on: In November
       place: bottom left
-      at_about_s: 263.95
+      at_about_s: 263.94
       number_style: L
     layout: photo
     rows:
@@ -1922,7 +1922,7 @@ scenes:
       words: About 900 jobs, roughly one in six
       arrives_on: '900'
       place: lower band, full width
-      at_about_s: 268.93
+      at_about_s: 268.92
       number_style: T
     layout: photo
     rows:
@@ -1946,7 +1946,7 @@ scenes:
   scene: c2g
   headline: 'His bet: the data centre'
   spoken: Murphy also chose where the company would go next, the data centre. "So we decided to bet the whole future of Marvell on it", he said, looking back.
-  t0: 270.99
+  t0: 270.98
   dur: 10.37
   pictures:
   - file: visuals/backgrounds/mv_p16_03.jpg
@@ -1958,7 +1958,7 @@ scenes:
       words: 'His chosen target: the data centre'
       arrives_on: would go
       place: bottom left
-      at_about_s: 273.59
+      at_about_s: 273.58
     layout: photo
     rows:
     - c136
@@ -1978,7 +1978,7 @@ scenes:
       words: '"So we decided to bet the whole future of Marvell on it."'
       arrives_on: bet
       place: right third
-      at_about_s: 276.92
+      at_about_s: 276.91
       who: Matt Murphy
       when: 2 June 2026, looking back
       where: Taipei
@@ -1998,7 +1998,7 @@ scenes:
   scene: c3a
   headline: He went shopping
   spoken: To get there, he went shopping for companies. In December 2016, he says, he took a slide to his board with 4 names on it, and Marvell went on to buy 3 of them.
-  t0: 281.36
+  t0: 281.35
   dur: 12.59
   pictures:
   - file: visuals/backgrounds/mv_p17_01.jpg
@@ -2010,7 +2010,7 @@ scenes:
       words: To get there, he bought companies
       arrives_on: there, he
       place: bottom left
-      at_about_s: 281.84
+      at_about_s: 281.83
     layout: photo
     rows:
     - c138
@@ -2030,7 +2030,7 @@ scenes:
       words: 'He says: four names on a slide'
       arrives_on: says, he
       place: top right
-      at_about_s: 286.07
+      at_about_s: 286.06
     layout: chart
     rows:
     - c138
@@ -2056,7 +2056,7 @@ scenes:
       words: Marvell went on to buy 3, he says
       arrives_on: and Marvell
       place: bottom left
-      at_about_s: 290.62
+      at_about_s: 290.61
       number_style: C
     layout: photo
     rows:
@@ -2073,7 +2073,7 @@ scenes:
   scene: c3b
   headline: Buying Cavium
   spoken: In November 2017, Marvell announced that it was buying Cavium, another chip maker, for about 6 billion dollars.
-  t0: 293.95
+  t0: 293.94
   dur: 6.66
   pictures:
   - file: visuals/backgrounds/mv_p18_01.jpg
@@ -2085,7 +2085,7 @@ scenes:
       words: 'November 2017: Marvell to buy Cavium'
       arrives_on: announced that
       place: bottom left
-      at_about_s: 295.49
+      at_about_s: 295.48
       number_style: L
     layout: photo
     rows:
@@ -2107,7 +2107,7 @@ scenes:
       words: About $6bn, cash and shares
       arrives_on: 6 billion
       place: top right
-      at_about_s: 299.52
+      at_about_s: 299.51
       number_style: T
     layout: photo
     rows:
@@ -2130,7 +2130,7 @@ scenes:
   scene: c3c
   headline: 85% of the company, he says
   spoken: Murphy puts that at 85 percent of Marvell's enterprise value. That's what a whole company is worth, counting its debts and taking off its cash.
-  t0: 300.61
+  t0: 300.6
   dur: 9.25
   pictures:
   - file: visuals/backgrounds/mv_p18_03.jpg
@@ -2142,7 +2142,7 @@ scenes:
       words: 85% of enterprise value, his figure
       arrives_on: 85 percent
       place: lower band, full width
-      at_about_s: 301.95
+      at_about_s: 301.94
       number_style: G
     layout: chart
     rows:
@@ -2171,7 +2171,7 @@ scenes:
       words: 'Enterprise value: debts added, cash off'
       arrives_on: whole company
       place: bottom left
-      at_about_s: 305.42
+      at_about_s: 305.41
     layout: photo
     rows:
     - c145
@@ -2188,7 +2188,7 @@ scenes:
   scene: c3cb
   headline: Why he calls it a huge risk
   spoken: He's called it a huge risk, and says nobody spends that much of their company on one thing.
-  t0: 309.86
+  t0: 309.85
   dur: 6.66
   pictures:
   - file: visuals/backgrounds/mv_p18_05.jpg
@@ -2200,7 +2200,7 @@ scenes:
       words: He has called it a huge risk
       arrives_on: He's called
       place: top right
-      at_about_s: 309.86
+      at_about_s: 309.85
     layout: chart
     rows:
     - c146
@@ -2226,7 +2226,7 @@ scenes:
       words: Most of the company on one deal
       arrives_on: nobody spends
       place: bottom left
-      at_about_s: 312.72
+      at_about_s: 312.71
     layout: chart
     rows:
     - c146
@@ -2248,7 +2248,7 @@ scenes:
   scene: c3d
   headline: Reshaping the company
   spoken: Once that deal had closed, in July 2018, he kept reshaping the company. The next year Marvell sold its Wi-Fi business.
-  t0: 316.52
+  t0: 316.51
   dur: 7.77
   pictures:
   - file: visuals/backgrounds/mv_p19_01.jpg
@@ -2260,7 +2260,7 @@ scenes:
       words: 'July 2018: the Cavium deal closes'
       arrives_on: July 2018
       place: bottom left
-      at_about_s: 318.57
+      at_about_s: 318.56
       number_style: L
     layout: photo
     rows:
@@ -2281,7 +2281,7 @@ scenes:
       words: '2019: the Wi-Fi business is sold'
       arrives_on: year Marvell
       place: top right
-      at_about_s: 321.92
+      at_about_s: 321.91
       number_style: O
     layout: photo
     rows:
@@ -2298,7 +2298,7 @@ scenes:
   scene: c3db
   headline: Next, a deal for light
   spoken: In October 2020 it agreed to buy Inphi, whose parts help carry data as light between computers.
-  t0: 324.29
+  t0: 324.28
   dur: 6.29
   pictures:
   - file: visuals/backgrounds/mv_p19_03.jpg
@@ -2310,7 +2310,7 @@ scenes:
       words: 'October 2020: agreement to buy Inphi'
       arrives_on: 2020 it
       place: bottom left
-      at_about_s: 325.15
+      at_about_s: 325.14
       number_style: L
     layout: photo
     rows:
@@ -2331,7 +2331,7 @@ scenes:
       words: Parts that help carry data as light
       arrives_on: carry data
       place: top right
-      at_about_s: 328.3
+      at_about_s: 328.29
     layout: photo
     rows:
     - c284
@@ -2347,7 +2347,7 @@ scenes:
   scene: c3e
   headline: The price of Inphi
   spoken: Murphy puts the price at 10 billion dollars, paid partly in Marvell shares.
-  t0: 330.58
+  t0: 330.57
   dur: 4.81
   pictures:
   - file: visuals/backgrounds/mv_p19_05.jpg
@@ -2359,7 +2359,7 @@ scenes:
       words: '$10bn, his figure: partly in shares'
       arrives_on: 10 billion
       place: top right
-      at_about_s: 332.23
+      at_about_s: 332.22
       number_style: T
     layout: sum
     rows:
@@ -2384,7 +2384,7 @@ scenes:
   scene: c3f
   headline: 'His verdict: home runs'
   spoken: Murphy later said Cavium and Inphi "both worked out as homerun combinations for us".
-  t0: 335.39
+  t0: 335.38
   dur: 5.18
   pictures:
   - file: visuals/backgrounds/mv_p20_30.jpg
@@ -2396,7 +2396,7 @@ scenes:
       words: Later, his verdict on both deals
       arrives_on: later said
       place: top right
-      at_about_s: 335.85
+      at_about_s: 335.84
     layout: photo
     rows:
     - c288
@@ -2416,7 +2416,7 @@ scenes:
       words: '"both worked out as homerun combinations for us"'
       arrives_on: homerun
       place: right third
-      at_about_s: 338.83
+      at_about_s: 338.82
       who: Matt Murphy
       when: 2 December 2026
       where: UBS conference, on Cavium and Inphi
@@ -2436,7 +2436,7 @@ scenes:
   scene: c3g
   headline: Five losing years
   spoken: The accounts tell a slower story. We pulled Marvell's results from its filings and added them up.
-  t0: 340.57
+  t0: 340.56
   dur: 6.3
   pictures:
   - file: visuals/backgrounds/mv_p20_03.jpg
@@ -2448,7 +2448,7 @@ scenes:
       words: 'A slower story: we added it up'
       arrives_on: slower story
       place: top right
-      at_about_s: 341.91
+      at_about_s: 341.9
     layout: photo
     rows:
     - c163
@@ -2464,7 +2464,7 @@ scenes:
   scene: c3gb
   headline: We added up the losses
   spoken: It made a net loss five years in a row, from the year to January 2021 through the year to February 2025, about 2.68 billion dollars in all. In each of the
-  t0: 346.87
+  t0: 346.86
   dur: 11.85
   pictures:
   - file: visuals/backgrounds/mv_p20_04.jpg
@@ -2476,7 +2476,7 @@ scenes:
       words: Losses, year by year
       arrives_on: five years
       place: lower band, full width
-      at_about_s: 348.37
+      at_about_s: 348.36
       number_style: B
     layout: chart
     rows:
@@ -2534,7 +2534,7 @@ scenes:
       words: About $2.68bn of losses, our sum
       arrives_on: 2.68 billion
       place: top right
-      at_about_s: 355.39
+      at_about_s: 355.38
       number_style: T
     layout: photo
     rows:
@@ -2558,7 +2558,7 @@ scenes:
   scene: c3h
   headline: Writing down bought companies
   spoken: last two of those years, writing down the value of what it had bought cost more than the whole loss. That's a charge on paper, with no cash going out.
-  t0: 358.72
+  t0: 358.71
   dur: 11.11
   pictures:
   - file: visuals/backgrounds/mv_p20_06.jpg
@@ -2570,7 +2570,7 @@ scenes:
       words: The write-down beat the net loss
       arrives_on: writing down
       place: lower band, full width
-      at_about_s: 360.53
+      at_about_s: 360.52
       number_style: B
     layout: chart
     rows:
@@ -2620,7 +2620,7 @@ scenes:
       words: 'A paper charge: no cash went out'
       arrives_on: cash
       place: top right
-      at_about_s: 368.7
+      at_about_s: 368.69
     layout: chart
     rows:
     - c246
@@ -2647,7 +2647,7 @@ scenes:
   scene: c3i
   headline: Sales up, then a profit
   spoken: By the year to January 2026, yearly sales had grown to about three and a half times what they were in his first year, helped by companies he bought.
-  t0: 369.83
+  t0: 369.82
   dur: 10.74
   pictures:
   - file: visuals/backgrounds/mv_p21_01.jpg
@@ -2659,7 +2659,7 @@ scenes:
       words: Year to January 2026
       arrives_on: January 2026
       place: lower band, full width
-      at_about_s: 371.06
+      at_about_s: 371.05
       number_style: L
     layout: photo
     rows:
@@ -2682,7 +2682,7 @@ scenes:
       words: Yearly sales, about three and a half times (our sum)
       arrives_on: three and a half
       place: top right
-      at_about_s: 374.46
+      at_about_s: 374.45
     layout: chart
     rows:
     - c139
@@ -2710,7 +2710,7 @@ scenes:
       words: 'Partly bought: Cavium added sales'
       arrives_on: in his first
       place: top right
-      at_about_s: 377.24
+      at_about_s: 377.23
     layout: chart
     rows:
     - c291
@@ -2732,7 +2732,7 @@ scenes:
   scene: c3ib
   headline: A profit, with a one-off inside
   spoken: That same year Marvell made a net profit of about 2.67 billion dollars. But much of that came from selling its business in chips for car networks.
-  t0: 380.57
+  t0: 380.56
   dur: 10.0
   pictures:
   - file: visuals/backgrounds/mv_p21_03.jpg
@@ -2744,7 +2744,7 @@ scenes:
       words: $2.67bn net profit that year
       arrives_on: 2.67 billion
       place: top right
-      at_about_s: 384.12
+      at_about_s: 384.11
       number_style: T
     layout: photo
     rows:
@@ -2771,7 +2771,7 @@ scenes:
       words: '$1.8bn pre-tax gain: car chip business sold'
       arrives_on: business in
       place: bottom left
-      at_about_s: 388.2
+      at_about_s: 388.19
       number_style: C
     layout: photo
     rows:
@@ -2789,7 +2789,7 @@ scenes:
   scene: c3j
   headline: 'Our view: profit not yet steady'
   spoken: To us, that looks like a bet that had brought in far more sales, but hadn't yet shown a steady profit. So why would Nvidia want a part of it?
-  t0: 390.57
+  t0: 390.56
   dur: 11.11
   pictures:
   - file: visuals/backgrounds/mv_p21_05.jpg
@@ -2801,7 +2801,7 @@ scenes:
       words: 'Our view: far more sales'
       arrives_on: had brought
       place: top right
-      at_about_s: 393.33
+      at_about_s: 393.32
     layout: photo
     rows:
     - c141
@@ -2821,7 +2821,7 @@ scenes:
       words: But not yet a steady profit
       arrives_on: hadn't yet
       place: bottom left
-      at_about_s: 396.06
+      at_about_s: 396.05
     layout: chart
     rows:
     - c163
@@ -2852,7 +2852,7 @@ scenes:
       words: So why would Nvidia want in?
       arrives_on: Nvidia want
       place: top right
-      at_about_s: 399.52
+      at_about_s: 399.51
     layout: photo
     rows:
     - c01
@@ -2869,7 +2869,7 @@ scenes:
   headline: The bet on custom chips
   spoken: One part of Murphy's bet pointed straight at Nvidia's own customers. By 2017 or 2018, he says, he and a colleague had concluded that AI was coming, and that the biggest cloud companies would build
     their own AI chips.
-  t0: 401.68
+  t0: 401.67
   dur: 14.43
   pictures:
   - file: visuals/backgrounds/mv_p22_01.jpg
@@ -2881,7 +2881,7 @@ scenes:
       words: One part aimed at Nvidia’s customers
       arrives_on: pointed straight
       place: top right
-      at_about_s: 403.18
+      at_about_s: 403.17
     layout: photo
     rows:
     - c247
@@ -2901,7 +2901,7 @@ scenes:
       words: 2017 or 2018, by his account
       arrives_on: 2017 or 2018
       place: bottom left
-      at_about_s: 406.05
+      at_about_s: 406.04
       number_style: L
     layout: photo
     rows:
@@ -2922,7 +2922,7 @@ scenes:
       words: 'Their conclusion: AI was coming'
       arrives_on: AI was coming
       place: top right
-      at_about_s: 410.77
+      at_about_s: 410.76
     layout: photo
     rows:
     - c247
@@ -2942,7 +2942,7 @@ scenes:
       words: Cloud giants would build their own, he says
       arrives_on: companies would
       place: top right
-      at_about_s: 413.46
+      at_about_s: 413.45
     layout: photo
     rows:
     - c247
@@ -2958,7 +2958,7 @@ scenes:
   scene: c4ab
   headline: Custom, and a company to build it
   spoken: So Marvell bet on custom, which means chips designed around a single customer's needs. In 2019 it bought a company called Avera to build that business.
-  t0: 416.11
+  t0: 416.1
   dur: 9.63
   pictures:
   - file: visuals/backgrounds/mv_p22_04.jpg
@@ -2970,7 +2970,7 @@ scenes:
       words: 'Custom: chips made for one customer'
       arrives_on: custom
       place: bottom left
-      at_about_s: 417.24
+      at_about_s: 417.23
     layout: photo
     rows:
     - c181
@@ -2991,7 +2991,7 @@ scenes:
       words: '2019: Marvell buys Avera'
       arrives_on: called Avera
       place: top right
-      at_about_s: 423.27
+      at_about_s: 423.26
       number_style: O
     layout: photo
     rows:
@@ -3008,7 +3008,7 @@ scenes:
   scene: c4b
   headline: A five-year deal with Amazon
   spoken: In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that includes custom AI products.
-  t0: 425.74
+  t0: 425.73
   dur: 6.31
   pictures:
   - file: visuals/backgrounds/mv_p23_01.jpg
@@ -3020,7 +3020,7 @@ scenes:
       words: A 5-year deal with Amazon Web Services
       arrives_on: announced
       place: bottom left
-      at_about_s: 427.19
+      at_about_s: 427.18
       number_style: T
     layout: chart
     rows:
@@ -3048,7 +3048,7 @@ scenes:
       words: It includes custom AI products
       arrives_on: custom
       place: top right
-      at_about_s: 431.05
+      at_about_s: 431.04
     layout: photo
     rows:
     - c83
@@ -3064,7 +3064,7 @@ scenes:
   scene: c4c
   headline: One outside view
   spoken: And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies like Amazon, Microsoft and Google use the AI chips Marvell designs.
-  t0: 432.05
+  t0: 432.04
   dur: 9.99
   pictures:
   - file: visuals/backgrounds/mv_p23_02.jpg
@@ -3076,7 +3076,7 @@ scenes:
       words: The news site Tom's Hardware, April 2026
       arrives_on: news site
       place: top right
-      at_about_s: 434.28
+      at_about_s: 434.27
       number_style: O
     layout: photo
     rows:
@@ -3097,7 +3097,7 @@ scenes:
       words: Why cloud firms use Marvell’s designs
       arrives_on: of why
       place: bottom left
-      at_about_s: 436.86
+      at_about_s: 436.85
     layout: photo
     rows:
     - c27
@@ -3117,7 +3117,7 @@ scenes:
       words: The AI chips Marvell designs
       arrives_on: AI chips
       place: top right
-      at_about_s: 440.38
+      at_about_s: 440.37
     layout: photo
     rows:
     - c27
@@ -3133,7 +3133,7 @@ scenes:
   scene: c4cb
   headline: Less reliance on Nvidia
   spoken: It's "to reduce their dependence on Nvidia GPUs", the AI chips Nvidia sells.
-  t0: 442.04
+  t0: 442.03
   dur: 4.81
   pictures:
   - file: visuals/backgrounds/mv_p23_04.jpg
@@ -3145,7 +3145,7 @@ scenes:
       words: '"to reduce their dependence on Nvidia GPUs"'
       arrives_on: dependence
       place: right third
-      at_about_s: 443.39
+      at_about_s: 443.38
       who: Tom's Hardware
       when: April 2026
       where: news site, its view
@@ -3167,7 +3167,7 @@ scenes:
   scene: c4d
   headline: So Nvidia helps its buyers?
   spoken: So on that reading, Nvidia had just put 2 billion dollars into a company that helps Nvidia's customers buy less from Nvidia.
-  t0: 446.85
+  t0: 446.84
   dur: 8.15
   pictures:
   - file: visuals/backgrounds/mv_p23_05.jpg
@@ -3179,7 +3179,7 @@ scenes:
       words: 'On that reading: $2bn to its buyers'' helper'
       arrives_on: put 2
       place: top right
-      at_about_s: 449.41
+      at_about_s: 449.4
       number_style: T
     layout: chart
     rows:
@@ -3210,7 +3210,7 @@ scenes:
       words: On that view, it helps buyers buy less
       arrives_on: helps Nvidia's
       place: bottom left
-      at_about_s: 452.34
+      at_about_s: 452.33
     layout: chart
     rows:
     - c27
@@ -3235,7 +3235,7 @@ scenes:
   scene: c4e
   headline: What Nvidia got for $2 billion
   spoken: For its 2 billion dollars, Nvidia got preferred shares, a special kind that can turn into at most about 22 million ordinary ones, or about 2.4 percent of Marvell's shares.
-  t0: 455.0
+  t0: 454.99
   dur: 11.1
   pictures:
   - file: visuals/backgrounds/mv_p24_01.jpg
@@ -3247,7 +3247,7 @@ scenes:
       words: $2bn bought preferred shares
       arrives_on: billion dollars
       place: top right
-      at_about_s: 455.63
+      at_about_s: 455.62
       number_style: C
     layout: photo
     rows:
@@ -3269,7 +3269,7 @@ scenes:
       words: Up to 21.8 million ordinary shares
       arrives_on: 22 million
       place: lower band, full width
-      at_about_s: 462.0
+      at_about_s: 461.99
       number_style: T
     layout: sum
     rows:
@@ -3298,7 +3298,7 @@ scenes:
       words: About 2.4% of Marvell’s shares
       arrives_on: 2.4 percent
       place: lower band, full width
-      at_about_s: 464.24
+      at_about_s: 464.23
       number_style: G
     layout: chart
     rows:
@@ -3324,7 +3324,7 @@ scenes:
   scene: c4f
   headline: Not a loan, not control
   spoken: It isn't a loan, because Nvidia can't ask for the money back. Nor does it bring control. These shares count in some votes, but not in the one that picks Marvell's board.
-  t0: 466.1
+  t0: 466.09
   dur: 11.84
   pictures:
   - file: visuals/backgrounds/mv_p24_04.jpg
@@ -3336,7 +3336,7 @@ scenes:
       words: 'Not a loan: no right to the money back'
       arrives_on: because Nvidia
       place: bottom left
-      at_about_s: 467.27
+      at_about_s: 467.26
     layout: chart
     rows:
     - c08
@@ -3365,7 +3365,7 @@ scenes:
       words: Votes on other matters, not control
       arrives_on: These shares
       place: top right
-      at_about_s: 472.36
+      at_about_s: 472.35
     layout: photo
     rows:
     - c42
@@ -3386,7 +3386,7 @@ scenes:
       words: No vote for Marvell’s board of directors
       arrives_on: in the
       place: bottom left
-      at_about_s: 475.22
+      at_about_s: 475.21
     layout: photo
     rows:
     - c06
@@ -3402,7 +3402,7 @@ scenes:
   scene: c4g
   headline: 'Partnership: who brings what'
   spoken: The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings other parts of the system, and an Nvidia technology called NVLink Fusion links the two.
-  t0: 477.94
+  t0: 477.93
   dur: 10.73
   pictures:
   - file: visuals/backgrounds/mv_p25_01.jpg
@@ -3414,7 +3414,7 @@ scenes:
       words: 31 March 2026
       arrives_on: The two
       place: bottom left
-      at_about_s: 477.94
+      at_about_s: 477.93
       number_style: L
     layout: photo
     rows:
@@ -3436,7 +3436,7 @@ scenes:
       words: 'Marvell: custom chips. Nvidia: the rest'
       arrives_on: the system
       place: lower band, full width
-      at_about_s: 484.38
+      at_about_s: 484.37
     layout: chart
     rows:
     - c12
@@ -3465,7 +3465,7 @@ scenes:
       words: NVLink Fusion links the two
       arrives_on: called NVLink
       place: top right
-      at_about_s: 486.54
+      at_about_s: 486.53
     layout: photo
     rows:
     - c304
@@ -3482,7 +3482,7 @@ scenes:
   scene: c4h
   headline: A customer’s own chip, Nvidia parts
   spoken: So a customer could design its own AI chip with Marvell, and still have Nvidia parts all around it. They'll also work on sending data by light.
-  t0: 488.67
+  t0: 488.66
   dur: 9.99
   pictures:
   - file: visuals/backgrounds/mv_p25_04.jpg
@@ -3494,7 +3494,7 @@ scenes:
       words: A customer’s own chip, made with Marvell
       arrives_on: design its
       place: bottom left
-      at_about_s: 490.15
+      at_about_s: 490.14
     layout: photo
     rows:
     - c304
@@ -3514,7 +3514,7 @@ scenes:
       words: And still with Nvidia parts around it
       arrives_on: have Nvidia
       place: top right
-      at_about_s: 493.46
+      at_about_s: 493.45
     layout: photo
     rows:
     - c304
@@ -3534,7 +3534,7 @@ scenes:
       words: They will also work on data by light
       arrives_on: also work
       place: top right
-      at_about_s: 496.21
+      at_about_s: 496.2
     layout: photo
     rows:
     - c13
@@ -3550,7 +3550,7 @@ scenes:
   scene: c4hb
   headline: Said, and left unsaid
   spoken: Murphy worked on the partnership personally, Marvell's board later said. But the announcement gives no reason for the cash.
-  t0: 498.66
+  t0: 498.65
   dur: 7.04
   pictures:
   - file: visuals/backgrounds/mv_p25_07.jpg
@@ -3562,7 +3562,7 @@ scenes:
       words: '"personally working" on it, his board says'
       arrives_on: personally
       place: lower band, full width
-      at_about_s: 500.44
+      at_about_s: 500.43
       number_style: T
     layout: chart
     rows:
@@ -3588,7 +3588,7 @@ scenes:
       words: 'Release: no reason for the cash'
       arrives_on: no reason
       place: bottom left
-      at_about_s: 503.85
+      at_about_s: 503.84
     layout: photo
     rows:
     - c11
@@ -3604,7 +3604,7 @@ scenes:
   scene: c4i
   headline: Huang gave a reason on CNBC
   spoken: Huang gave one himself, on CNBC, the morning of the deal. The interviewer asked why he kept investing alongside announcements like this one.
-  t0: 505.7
+  t0: 505.69
   dur: 8.51
   pictures:
   - file: visuals/backgrounds/mv_p26_01.jpg
@@ -3616,7 +3616,7 @@ scenes:
       words: CNBC, the morning of the deal
       arrives_on: CNBC
       place: bottom left
-      at_about_s: 507.66
+      at_about_s: 507.65
     layout: photo
     rows:
     - c273
@@ -3636,7 +3636,7 @@ scenes:
       words: 'The question: why keep investing?'
       arrives_on: investing
       place: top right
-      at_about_s: 511.63
+      at_about_s: 511.62
     layout: photo
     rows:
     - c273
@@ -3653,7 +3653,7 @@ scenes:
   headline: An ecosystem, Huang said
   spoken: Huang answered that each of them "is an expansion of our ecosystem", the circle of companies building on Nvidia's technology. With Marvell, he said, it was about chips made to a customer's own
     needs.
-  t0: 514.21
+  t0: 514.2
   dur: 12.59
   pictures:
   - file: visuals/backgrounds/mv_p26_03.jpg
@@ -3665,7 +3665,7 @@ scenes:
       words: '"is an expansion of our ecosystem"'
       arrives_on: expansion
       place: right third
-      at_about_s: 516.87
+      at_about_s: 516.86
       who: Jensen Huang
       when: 31 March 2026
       where: CNBC
@@ -3689,7 +3689,7 @@ scenes:
       words: 'Ecosystem: firms building on Nvidia tech'
       arrives_on: of companies
       place: bottom left
-      at_about_s: 519.25
+      at_about_s: 519.24
     layout: photo
     rows:
     - c314
@@ -3709,7 +3709,7 @@ scenes:
       words: 'With Marvell: chips made to buyers'' needs'
       arrives_on: made to
       place: top right
-      at_about_s: 524.62
+      at_about_s: 524.61
     layout: photo
     rows:
     - c275
@@ -3725,7 +3725,7 @@ scenes:
   scene: c4j
   headline: A stake in that future
   spoken: Asked about the 2 billion dollars of stock, he said Nvidia wanted to be an investor. "We want to have a stake in that future."
-  t0: 526.8
+  t0: 526.79
   dur: 9.26
   pictures:
   - file: visuals/backgrounds/mv_p26_06.jpg
@@ -3737,7 +3737,7 @@ scenes:
       words: Asked about the $2bn of stock
       arrives_on: Nvidia wanted
       place: bottom left
-      at_about_s: 530.49
+      at_about_s: 530.48
       number_style: O
     layout: photo
     rows:
@@ -3759,7 +3759,7 @@ scenes:
       words: '"We want to have a stake in that future."'
       arrives_on: stake
       place: right third
-      at_about_s: 534.31
+      at_about_s: 534.3
       who: Jensen Huang
       when: 31 March 2026
       where: CNBC
@@ -3779,7 +3779,7 @@ scenes:
   scene: c4jb
   headline: 'Murphy: fuel for growth'
   spoken: Murphy, on the same programme, called the money "an infusion of capital" that would help Marvell grow. Both men have an interest in how the deal looks.
-  t0: 536.06
+  t0: 536.05
   dur: 10.0
   pictures:
   - file: visuals/backgrounds/mv_p26_08.jpg
@@ -3791,7 +3791,7 @@ scenes:
       words: '"an infusion of capital"'
       arrives_on: infusion
       place: right third
-      at_about_s: 539.24
+      at_about_s: 539.23
       who: Matt Murphy
       when: 31 March 2026
       where: CNBC
@@ -3815,7 +3815,7 @@ scenes:
       words: Both men have an interest in the story
       arrives_on: an interest
       place: top right
-      at_about_s: 543.46
+      at_about_s: 543.45
     layout: photo
     rows:
     - c02
@@ -3832,7 +3832,7 @@ scenes:
   scene: c4k
   headline: Huang walks on in Taipei
   spoken: Two months later, Huang joined Murphy on stage in Taipei, and spoke about customers who want to design their own chips. "
-  t0: 546.06
+  t0: 546.05
   dur: 8.14
   pictures:
   - file: visuals/backgrounds/mv_p27_01.jpg
@@ -3844,7 +3844,7 @@ scenes:
       words: '2 June 2026: joining Murphy on stage'
       arrives_on: Huang joined
       place: bottom left
-      at_about_s: 547.2
+      at_about_s: 547.19
       number_style: L
     layout: photo
     rows:
@@ -3866,7 +3866,7 @@ scenes:
       words: Customers who design their own chips
       arrives_on: want to
       place: top right
-      at_about_s: 551.98
+      at_about_s: 551.97
     layout: photo
     rows:
     - c16
@@ -3882,7 +3882,7 @@ scenes:
   scene: c4kb
   headline: “Just buy something from us”
   spoken: You don't have to buy everything from us", he said. "Just buy something from us." He wasn't explaining the investment there, but it fits his CNBC answer.
-  t0: 554.2
+  t0: 554.19
   dur: 10.0
   pictures:
   - file: visuals/backgrounds/mv_p27_03.jpg
@@ -3894,7 +3894,7 @@ scenes:
       words: '"You don''t have to buy everything from us."'
       arrives_on: everything
       place: right third
-      at_about_s: 555.78
+      at_about_s: 555.77
       who: Jensen Huang
       when: 2 June 2026
       where: Taipei, on Marvell's stage
@@ -3918,7 +3918,7 @@ scenes:
       words: Not his reason for investing
       arrives_on: explaining
       place: bottom left
-      at_about_s: 560.35
+      at_about_s: 560.34
     layout: chart
     rows:
     - c16
@@ -3944,7 +3944,7 @@ scenes:
   headline: Google gets a right to buy
   spoken: Nvidia had paid for its stake. Google was offered a right to buy Marvell shares, earned mostly by ordering Marvell's chips. In July 2026, Google and Marvell made a commercial agreement for custom
     chips.
-  t0: 564.2
+  t0: 564.19
   dur: 12.59
   pictures:
   - file: visuals/backgrounds/mv_p28_01.jpg
@@ -3956,7 +3956,7 @@ scenes:
       words: Nvidia paid for its stake
       arrives_on: Nvidia had
       place: bottom left
-      at_about_s: 564.2
+      at_about_s: 564.19
     layout: chart
     rows:
     - c02
@@ -3982,7 +3982,7 @@ scenes:
       words: 'Google: a right to buy Marvell shares'
       arrives_on: Marvell shares
       place: top right
-      at_about_s: 568.54
+      at_about_s: 568.53
     layout: chart
     rows:
     - c63
@@ -4011,7 +4011,7 @@ scenes:
       words: 'July 2026: a deal for custom chips'
       arrives_on: a commercial
       place: bottom left
-      at_about_s: 574.32
+      at_about_s: 574.31
       number_style: O
     layout: photo
     rows:
@@ -4028,7 +4028,7 @@ scenes:
   scene: c5b
   headline: Chips that attach to Google’s TPU
   spoken: Those chips aren't Google's own AI chip, the TPU. Broadcom says it has a long-term agreement to develop and supply future versions of that.
-  t0: 576.79
+  t0: 576.78
   dur: 8.89
   pictures:
   - file: visuals/backgrounds/mv_p28_04.jpg
@@ -4040,7 +4040,7 @@ scenes:
       words: Not Google’s own AI chip
       arrives_on: aren't Google's
       place: top right
-      at_about_s: 577.68
+      at_about_s: 577.67
     layout: photo
     rows:
     - c61
@@ -4060,7 +4060,7 @@ scenes:
       words: 'Broadcom: to develop and supply future TPUs'
       arrives_on: develop and supply
       place: bottom left
-      at_about_s: 583.03
+      at_about_s: 583.02
     layout: photo
     rows:
     - c62
@@ -4076,7 +4076,7 @@ scenes:
   scene: c5bb
   headline: What Marvell’s chips do
   spoken: Marvell's chips work alongside the TPU. Some run AI, and others handle storage and memory.
-  t0: 585.68
+  t0: 585.67
   dur: 5.55
   pictures:
   - file: visuals/backgrounds/mv_p28_06.jpg
@@ -4088,7 +4088,7 @@ scenes:
       words: Marvell’s chips work beside it
       arrives_on: Marvell's chips
       place: top right
-      at_about_s: 585.68
+      at_about_s: 585.67
     layout: photo
     rows:
     - c61
@@ -4108,7 +4108,7 @@ scenes:
       words: Some run AI; others storage and memory
       arrives_on: memory
       place: top right
-      at_about_s: 590.81
+      at_about_s: 590.8
     layout: photo
     rows:
     - c61
@@ -4124,7 +4124,7 @@ scenes:
   scene: c5c
   headline: Already working together
   spoken: Marvell calls it an "expanded partnership", so the two were already working together. By December 2026, Murphy said, work like this reached all four of the biggest US cloud companies.
-  t0: 591.23
+  t0: 591.22
   dur: 11.1
   pictures:
   - file: visuals/backgrounds/mv_p28_09.jpg
@@ -4136,7 +4136,7 @@ scenes:
       words: An “expanded partnership”
       arrives_on: expanded partnership
       place: lower band, full width
-      at_about_s: 592.42
+      at_about_s: 592.41
     layout: photo
     rows:
     - c61
@@ -4156,7 +4156,7 @@ scenes:
       words: December 2026, by his account
       arrives_on: Murphy said
       place: bottom left
-      at_about_s: 597.16
+      at_about_s: 597.15
       number_style: C
     layout: photo
     rows:
@@ -4177,7 +4177,7 @@ scenes:
       words: All four big US cloud firms
       arrives_on: all four
       place: top right
-      at_about_s: 599.46
+      at_about_s: 599.45
     layout: photo
     rows:
     - c80
@@ -4193,7 +4193,7 @@ scenes:
   scene: c5d
   headline: 'A warrant: up to 59 million shares'
   spoken: In August 2026, Marvell gave Google a warrant, a right to buy up to about 59 million Marvell shares, which would be about 6 percent of the company, at a fixed price.
-  t0: 602.33
+  t0: 602.32
   dur: 11.85
   pictures:
   - file: visuals/backgrounds/mv_p29_01.jpg
@@ -4205,7 +4205,7 @@ scenes:
       words: 'A warrant: a right to buy shares'
       arrives_on: 2026, Marvell
       place: top right
-      at_about_s: 603.0
+      at_about_s: 602.99
     layout: chart
     rows:
     - c63
@@ -4231,7 +4231,7 @@ scenes:
       words: Up to 59 million Marvell shares
       arrives_on: 59 million
       place: lower band, full width
-      at_about_s: 607.51
+      at_about_s: 607.5
       number_style: T
     layout: sum
     rows:
@@ -4260,7 +4260,7 @@ scenes:
       words: About 6.3% of ordinary shares, our sum
       arrives_on: 6 percent
       place: lower band, full width
-      at_about_s: 611.1
+      at_about_s: 611.09
       number_style: G
     layout: chart
     rows:
@@ -4287,7 +4287,7 @@ scenes:
   scene: c5e
   headline: A loyalty card with 240 steps
   spoken: It works a bit like a loyalty card. For each 500 million dollars' worth of these chips it buys, Google earns the right to one more batch of shares, and there are 240 batches.
-  t0: 614.18
+  t0: 614.17
   dur: 12.59
   pictures:
   - file: visuals/backgrounds/mv_p29_04.jpg
@@ -4299,7 +4299,7 @@ scenes:
       words: Works like one
       arrives_on: a bit
       place: top right
-      at_about_s: 614.96
+      at_about_s: 614.95
     layout: photo
     rows:
     - c65
@@ -4319,7 +4319,7 @@ scenes:
       words: 'Each step: $500m of these chips'
       arrives_on: 500 million
       place: bottom left
-      at_about_s: 617.78
+      at_about_s: 617.77
       number_style: C
     layout: photo
     rows:
@@ -4340,7 +4340,7 @@ scenes:
       words: 240 steps, one batch of shares each
       arrives_on: shares, and
       place: top right
-      at_about_s: 624.43
+      at_about_s: 624.42
       number_style: T
     layout: photo
     rows:
@@ -4357,7 +4357,7 @@ scenes:
   scene: c5f
   headline: Filling the whole card
   spoken: We multiplied that out. To fill the whole card, Google would have to buy 120 billion dollars' worth by the end of January 2033.
-  t0: 626.77
+  t0: 626.76
   dur: 8.89
   pictures:
   - file: visuals/backgrounds/mv_p29_08.jpg
@@ -4369,7 +4369,7 @@ scenes:
       words: $120bn of chips to fill the card
       arrives_on: 120 billion
       place: lower band, full width
-      at_about_s: 631.7
+      at_about_s: 631.69
       number_style: B
     layout: sum
     rows:
@@ -4415,7 +4415,7 @@ scenes:
       words: By 29 January 2033
       arrives_on: by the
       place: top right
-      at_about_s: 633.44
+      at_about_s: 633.43
       number_style: T
     layout: chart
     rows:
@@ -4438,7 +4438,7 @@ scenes:
   scene: c5fb
   headline: A year of that beats all its sales
   spoken: Spread evenly, that's about 18 billion a year, more than twice what Marvell sold to everyone in its last full year.
-  t0: 635.66
+  t0: 635.65
   dur: 7.78
   pictures:
   - file: visuals/backgrounds/mv_p29_10.jpg
@@ -4450,7 +4450,7 @@ scenes:
       words: If spread evenly
       arrives_on: more than twice
       place: lower band, full width
-      at_about_s: 638.74
+      at_about_s: 638.73
       number_style: B
     layout: chart
     rows:
@@ -4483,7 +4483,7 @@ scenes:
   scene: c5g
   headline: A ceiling, not a promise
   spoken: That's a ceiling. The filing calls the purchases "discretionary", so Google doesn't have to make them, and by the end of October 2026 none of the right had been earned.
-  t0: 643.44
+  t0: 643.43
   dur: 11.11
   pictures:
   - file: visuals/backgrounds/mv_p30_01.jpg
@@ -4495,7 +4495,7 @@ scenes:
       words: The purchases are “discretionary”
       arrives_on: The filing
       place: top right
-      at_about_s: 644.33
+      at_about_s: 644.32
     layout: chart
     rows:
     - c67
@@ -4521,7 +4521,7 @@ scenes:
       words: Google does not have to buy
       arrives_on: Google doesn't
       place: bottom left
-      at_about_s: 647.0
+      at_about_s: 646.99
     layout: photo
     rows:
     - c67
@@ -4541,7 +4541,7 @@ scenes:
       words: None earned by 31 October 2026
       arrives_on: none
       place: top right
-      at_about_s: 651.87
+      at_about_s: 651.86
       number_style: L
     layout: photo
     rows:
@@ -4558,7 +4558,7 @@ scenes:
   scene: c5h
   headline: Below Google’s price
   spoken: In mid-December 2026, Google's fixed price was higher than the market price, so the right only pays off if Marvell's shares rise. Even so, to us it works as a discount, paid in rights to shares.
-  t0: 654.55
+  t0: 654.54
   dur: 13.34
   pictures:
   - file: visuals/backgrounds/mv_p30_04.jpg
@@ -4570,7 +4570,7 @@ scenes:
       words: 'Mid-December 2026: price below $206.58'
       arrives_on: market price
       place: lower band, full width
-      at_about_s: 658.51
+      at_about_s: 658.5
       number_style: B
     layout: chart
     rows:
@@ -4608,7 +4608,7 @@ scenes:
       words: It pays only if the shares rise
       arrives_on: off if
       place: top right
-      at_about_s: 660.84
+      at_about_s: 660.83
     layout: chart
     rows:
     - c76
@@ -4634,7 +4634,7 @@ scenes:
       words: 'Our view: a discount, paid in rights'
       arrives_on: discount
       place: bottom left
-      at_about_s: 665.08
+      at_about_s: 665.07
     layout: photo
     rows:
     - c71
@@ -4651,7 +4651,7 @@ scenes:
   scene: c5i
   headline: What the accounts valued it at
   spoken: The accounts valued the right at 8.1 billion dollars the day it was given, and take that off sales as Google buys.
-  t0: 667.89
+  t0: 667.88
   dur: 8.15
   pictures:
   - file: visuals/backgrounds/mv_p30_07.jpg
@@ -4663,7 +4663,7 @@ scenes:
       words: Valued at $8.1bn on the day
       arrives_on: 8.1 billion
       place: top right
-      at_about_s: 670.31
+      at_about_s: 670.3
       number_style: T
     layout: photo
     rows:
@@ -4691,7 +4691,7 @@ scenes:
       words: Taken off sales as Google buys
       arrives_on: that off
       place: bottom left
-      at_about_s: 673.82
+      at_about_s: 673.81
     layout: chart
     rows:
     - c71
@@ -4713,7 +4713,7 @@ scenes:
   scene: c5j
   headline: Others got rights too
   spoken: Amazon got a right like this in 2024, and later so did a customer Marvell doesn't name.
-  t0: 676.04
+  t0: 676.03
   dur: 6.29
   pictures:
   - file: visuals/backgrounds/mv_p30_09.jpg
@@ -4725,7 +4725,7 @@ scenes:
       words: Amazon got one in 2024
       arrives_on: a right
       place: top right
-      at_about_s: 676.94
+      at_about_s: 676.93
       number_style: L
     layout: photo
     rows:
@@ -4746,7 +4746,7 @@ scenes:
       words: Later, one Marvell does not name
       arrives_on: did a
       place: bottom left
-      at_about_s: 679.92
+      at_about_s: 679.91
     layout: photo
     rows:
     - c84
@@ -4763,7 +4763,7 @@ scenes:
   headline: Dinner with a laser maker
   spoken: Murphy, meanwhile, was already in talks that would end with him offering a far bigger piece. A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a laser maker
     called Lumentum, and they'd discussed combining the two companies.
-  t0: 682.33
+  t0: 682.32
   dur: 15.92
   pictures:
   - file: visuals/backgrounds/mv_p31_01.jpg
@@ -4775,7 +4775,7 @@ scenes:
       words: 'Meanwhile: Murphy was already in talks'
       arrives_on: in talks
       place: bottom left
-      at_about_s: 684.07
+      at_about_s: 684.06
     layout: photo
     rows:
     - c210
@@ -4795,7 +4795,7 @@ scenes:
       words: A far bigger piece, in the end
       arrives_on: far bigger
       place: top right
-      at_about_s: 687.09
+      at_about_s: 687.08
     layout: chart
     rows:
     - c210
@@ -4821,7 +4821,7 @@ scenes:
       words: '11 August 2026: dinner with Michael Hurlston'
       arrives_on: he'd had
       place: top right
-      at_about_s: 690.69
+      at_about_s: 690.68
       number_style: O
     layout: photo
     rows:
@@ -4842,7 +4842,7 @@ scenes:
       words: 'Lumentum: a laser maker'
       arrives_on: Lumentum
       place: bottom left
-      at_about_s: 694.87
+      at_about_s: 694.86
     layout: photo
     rows:
     - c39
@@ -4858,7 +4858,7 @@ scenes:
   scene: c6ab
   headline: A deal to buy Lumentum
   spoken: Less than three months later, Marvell agreed to buy the whole of Lumentum and pay for it in Marvell shares.
-  t0: 698.25
+  t0: 698.24
   dur: 7.4
   pictures:
   - file: visuals/backgrounds/mv_p31_04.jpg
@@ -4870,7 +4870,7 @@ scenes:
       words: '1 November 2026: agrees to buy Lumentum'
       arrives_on: Less than
       place: top right
-      at_about_s: 698.25
+      at_about_s: 698.24
       number_style: L
     layout: photo
     rows:
@@ -4891,7 +4891,7 @@ scenes:
       words: 'Each Lumentum share: 4.5 Marvell shares'
       arrives_on: pay for
       place: lower band, full width
-      at_about_s: 703.38
+      at_about_s: 703.37
       number_style: C
     layout: photo
     rows:
@@ -4908,7 +4908,7 @@ scenes:
   scene: c6b
   headline: 'His case: AI is moving to light'
   spoken: Murphy's case is that AI is moving to light to connect its computers, and Lumentum makes the lasers.
-  t0: 705.65
+  t0: 705.64
   dur: 6.66
   pictures:
   - file: visuals/backgrounds/mv_p31_06.jpg
@@ -4920,7 +4920,7 @@ scenes:
       words: To connect its computers
       arrives_on: that AI
       place: bottom left
-      at_about_s: 706.92
+      at_about_s: 706.91
     layout: photo
     rows:
     - c312
@@ -4940,7 +4940,7 @@ scenes:
       words: Lumentum makes the lasers
       arrives_on: computers, and
       place: top right
-      at_about_s: 709.9
+      at_about_s: 709.89
     layout: photo
     rows:
     - c39
@@ -4956,7 +4956,7 @@ scenes:
   scene: c6bb
   headline: Betting Marvell again
   spoken: If the deal closes, Lumentum's owners will hold about a third of the joined company. Murphy was betting Marvell again, as he had on Cavium.
-  t0: 712.31
+  t0: 712.3
   dur: 9.25
   pictures:
   - file: visuals/backgrounds/mv_p31_08.jpg
@@ -4968,7 +4968,7 @@ scenes:
       words: 'Lumentum''s owners: about a third'
       arrives_on: third
       place: lower band, full width
-      at_about_s: 716.25
+      at_about_s: 716.24
       number_style: G
     layout: chart
     rows:
@@ -4997,7 +4997,7 @@ scenes:
       words: Betting Marvell again, as with Cavium
       arrives_on: as he had on Cavium
       place: lower band, full width
-      at_about_s: 720.3
+      at_about_s: 720.29
       number_style: B
     layout: chart
     rows:
@@ -5031,7 +5031,7 @@ scenes:
   headline: The shares halved
   spoken: But from 28 October 2026, the last trading day before talk of the deal began, to 20 November 2026, Marvell's share price fell by about 51 percent. That put Lumentum's price at about 52 billion
     dollars.
-  t0: 721.56
+  t0: 721.55
   dur: 13.33
   pictures:
   - file: visuals/backgrounds/mv_p32_01.jpg
@@ -5043,7 +5043,7 @@ scenes:
       words: '28 October 2026: last trading day before market talk of the deal'
       arrives_on: 28 October 2026
       place: bottom left
-      at_about_s: 722.23
+      at_about_s: 722.22
       number_style: L
     layout: photo
     rows:
@@ -5064,7 +5064,7 @@ scenes:
       words: Down 51% by 20 November 2026
       arrives_on: 51 percent
       place: lower band, full width
-      at_about_s: 730.88
+      at_about_s: 730.87
       number_style: B
     layout: chart
     rows:
@@ -5102,7 +5102,7 @@ scenes:
       words: 'Lumentum''s price: about $52bn'
       arrives_on: 52 billion
       place: top right
-      at_about_s: 733.74
+      at_about_s: 733.73
       number_style: T
     layout: photo
     rows:
@@ -5125,7 +5125,7 @@ scenes:
   scene: c6cb
   headline: 'Meanwhile: Nvidia''s chief executive'
   spoken: In those same weeks, Nvidia's own chief executive resigned, and he was reinstated on 22 November 2026.
-  t0: 734.89
+  t0: 734.88
   dur: 6.29
   pictures:
   - file: visuals/backgrounds/mv_p32_20.jpg
@@ -5137,7 +5137,7 @@ scenes:
       words: '11 November 2026: resigns'
       arrives_on: resigned
       place: bottom left
-      at_about_s: 737.74
+      at_about_s: 737.73
       number_style: L
     layout: photo
     rows:
@@ -5161,7 +5161,7 @@ scenes:
       words: '22 November 2026: back in the job'
       arrives_on: reinstated
       place: top right
-      at_about_s: 739.01
+      at_about_s: 739.0
       number_style: T
     layout: chart
     rows:
@@ -5187,7 +5187,7 @@ scenes:
   scene: c6d
   headline: On stage with a UBS analyst
   spoken: A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS. "The market reacted fairly negatively to the deal", the analyst told him.
-  t0: 741.18
+  t0: 741.17
   dur: 11.12
   pictures:
   - file: visuals/backgrounds/mv_p32_04.jpg
@@ -5199,7 +5199,7 @@ scenes:
       words: 2 December 2026
       arrives_on: agreeing the deal
       place: top right
-      at_about_s: 742.2
+      at_about_s: 742.19
       number_style: L
     layout: photo
     rows:
@@ -5221,7 +5221,7 @@ scenes:
       words: '"The market reacted fairly negatively to the deal"'
       arrives_on: fairly negatively
       place: right third
-      at_about_s: 748.89
+      at_about_s: 748.88
       who: UBS analyst
       when: 2 December 2026
       where: UBS conference
@@ -5243,7 +5243,7 @@ scenes:
   scene: c6e
   headline: Down more than the market, he said
   spoken: The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much.
-  t0: 752.3
+  t0: 752.29
   dur: 9.25
   pictures:
   - file: visuals/backgrounds/mv_p32_07.jpg
@@ -5255,7 +5255,7 @@ scenes:
       words: Market down; Marvell's valuation too
       arrives_on: market had been down
       place: bottom left
-      at_about_s: 753.08
+      at_about_s: 753.07
     layout: photo
     rows:
     - c258
@@ -5275,7 +5275,7 @@ scenes:
       words: 'Valuation: share price against the business'
       arrives_on: valuation
       place: top right
-      at_about_s: 755.97
+      at_about_s: 755.96
     layout: photo
     rows:
     - c258
@@ -5296,7 +5296,7 @@ scenes:
       words: Fell about twice as much, he said
       arrives_on: come down
       place: top right
-      at_about_s: 759.27
+      at_about_s: 759.26
     layout: chart
     rows:
     - c258
@@ -5319,7 +5319,7 @@ scenes:
   headline: 'Murphy: no sense waiting'
   spoken: Asked why now, Murphy said customers were already deciding on this kind of technology. " I don't think there's any sense in waiting." By mid-December 2026, the shares had won back some of the
     lost ground.
-  t0: 761.55
+  t0: 761.54
   dur: 13.33
   pictures:
   - file: visuals/backgrounds/mv_p32_10.jpg
@@ -5331,7 +5331,7 @@ scenes:
       words: Why now? Customers are deciding
       arrives_on: customers
       place: bottom left
-      at_about_s: 763.27
+      at_about_s: 763.26
     layout: photo
     rows:
     - c204
@@ -5352,7 +5352,7 @@ scenes:
       words: '"I don''t think there''s any sense in waiting."'
       arrives_on: sense in waiting
       place: right third
-      at_about_s: 768.89
+      at_about_s: 768.88
       who: Matt Murphy
       when: 2 December 2026
       where: UBS conference
@@ -5376,7 +5376,7 @@ scenes:
       words: Some ground won back
       arrives_on: mid-December
       place: top right
-      at_about_s: 770.28
+      at_about_s: 770.27
       number_style: T
     layout: sum
     rows:
@@ -5402,7 +5402,7 @@ scenes:
   scene: c6f
   headline: Nvidia on both sides
   spoken: 'But one investor was on both sides of this deal: Nvidia. Four weeks before it paid Marvell, it had put the same amount, 2 billion'
-  t0: 774.88
+  t0: 774.87
   dur: 9.26
   pictures:
   - file: visuals/backgrounds/mv_p33_01.jpg
@@ -5414,7 +5414,7 @@ scenes:
       words: 'One investor on both sides: Nvidia'
       arrives_on: both sides
       place: lower band, full width
-      at_about_s: 776.69
+      at_about_s: 776.68
     layout: chart
     rows:
     - c42
@@ -5444,7 +5444,7 @@ scenes:
       words: $2bn each, in March 2026
       arrives_on: 2 billion
       place: lower band, full width
-      at_about_s: 783.47
+      at_about_s: 783.46
       number_style: B
     layout: chart
     rows:
@@ -5479,7 +5479,7 @@ scenes:
   headline: What Lumentum’s money was for
   spoken: dollars in cash, into Lumentum, on that same list of networking competitors. That time, the announcement did say what the money was for, including research and future capacity. It also came with
     a promise by Nvidia to buy billions of dollars' worth.
-  t0: 784.14
+  t0: 784.13
   dur: 15.56
   pictures:
   - file: visuals/backgrounds/mv_p33_03.jpg
@@ -5491,7 +5491,7 @@ scenes:
       words: Lumentum Holdings and Marvell on Nvidia's list
       arrives_on: networking competitors
       place: top right
-      at_about_s: 787.23
+      at_about_s: 787.22
       number_style: T
     layout: chart
     rows:
@@ -5520,7 +5520,7 @@ scenes:
       words: This time the announcement gave a purpose
       arrives_on: for, including
       place: bottom left
-      at_about_s: 791.88
+      at_about_s: 791.87
     layout: photo
     rows:
     - c260
@@ -5540,7 +5540,7 @@ scenes:
       words: Plus a multi-billion promise to buy
       arrives_on: promise
       place: top right
-      at_about_s: 795.99
+      at_about_s: 795.98
     layout: photo
     rows:
     - c39
@@ -5556,7 +5556,7 @@ scenes:
   scene: c6h
   headline: Nvidia paid two on its own list
   spoken: So Nvidia had paid two companies on its own list within a month, and now one wants to buy the other. "
-  t0: 799.7
+  t0: 799.69
   dur: 8.14
   pictures:
   - file: visuals/backgrounds/mv_p33_06.jpg
@@ -5568,7 +5568,7 @@ scenes:
       words: Two companies on its list, within a month
       arrives_on: So Nvidia
       place: bottom left
-      at_about_s: 799.7
+      at_about_s: 799.69
     layout: chart
     rows:
     - c01
@@ -5599,7 +5599,7 @@ scenes:
       words: Now one wants to buy the other
       arrives_on: one wants
       place: top right
-      at_about_s: 805.29
+      at_about_s: 805.28
     layout: photo
     rows:
     - c194
@@ -5615,7 +5615,7 @@ scenes:
   scene: c6hb
   headline: Murphy on the two stakes
   spoken: There's mutual investment, right?", Murphy said on that UBS stage. "They put into us and to them."
-  t0: 807.84
+  t0: 807.83
   dur: 6.29
   pictures:
   - file: visuals/backgrounds/mv_p33_08.jpg
@@ -5627,7 +5627,7 @@ scenes:
       words: '"There''s mutual investment, right?"'
       arrives_on: mutual
       place: right third
-      at_about_s: 808.27
+      at_about_s: 808.26
       who: Matt Murphy
       when: 2 December 2026
       where: UBS conference
@@ -5651,7 +5651,7 @@ scenes:
       words: '"They put into us and to them."'
       arrives_on: to them
       place: right third
-      at_about_s: 813.48
+      at_about_s: 813.47
       who: Matt Murphy
       when: 2 December 2026
       where: UBS conference
@@ -5671,7 +5671,7 @@ scenes:
   scene: c6i
   headline: A vote on both sides
   spoken: That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three percent at each company, so control of neither.
-  t0: 814.13
+  t0: 814.12
   dur: 10.0
   pictures:
   - file: visuals/backgrounds/mv_p34_02.jpg
@@ -5683,7 +5683,7 @@ scenes:
       words: 'Approximate: our sums. Control of neither'
       arrives_on: control of neither
       place: lower band, full width
-      at_about_s: 822.87
+      at_about_s: 822.86
       number_style: G
     layout: chart
     rows:
@@ -5717,7 +5717,7 @@ scenes:
   headline: Adding the two stakes
   spoken: No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in Lumentum, swap each one for 4.5 Marvell shares, and they become about 12.9 million Marvell
     shares.
-  t0: 824.13
+  t0: 824.12
   dur: 12.59
   pictures:
   - file: visuals/backgrounds/mv_p35_01.jpg
@@ -5729,7 +5729,7 @@ scenes:
       words: No filing we read adds them, so we did
       arrives_on: two stakes
       place: bottom left
-      at_about_s: 826.33
+      at_about_s: 826.32
     layout: photo
     rows:
     - c49
@@ -5749,7 +5749,7 @@ scenes:
       words: Each Lumentum share becomes four and a half Marvell
       arrives_on: Lumentum, swap
       place: top right
-      at_about_s: 830.96
+      at_about_s: 830.95
     layout: chart
     rows:
     - c48
@@ -5775,7 +5775,7 @@ scenes:
       words: About 12.9m Marvell shares
       arrives_on: 12.9 million
       place: top right
-      at_about_s: 835.19
+      at_about_s: 835.18
       number_style: T
     layout: photo
     rows:
@@ -5798,7 +5798,7 @@ scenes:
   scene: c6jb
   headline: The two stakes together
   spoken: Then add the 22 million or so that its Marvell stake can turn into.
-  t0: 836.72
+  t0: 836.71
   dur: 5.19
   pictures:
   - file: visuals/backgrounds/mv_p35_04.jpg
@@ -5810,7 +5810,7 @@ scenes:
       words: 'Add the Marvell stake: up to 21.8m'
       arrives_on: 22 million
       place: lower band, full width
-      at_about_s: 837.74
+      at_about_s: 837.73
       number_style: B
     layout: sum
     rows:
@@ -5844,7 +5844,7 @@ scenes:
   scene: c6k
   headline: Only if both things happen
   spoken: If the deal closes, and if both stakes are turned into ordinary shares, Nvidia would hold up to about 34.7 million Marvell shares, for the 4 billion dollars it has already paid.
-  t0: 841.91
+  t0: 841.9
   dur: 11.84
   pictures:
   - file: visuals/backgrounds/mv_p35_05.jpg
@@ -5856,7 +5856,7 @@ scenes:
       words: Only if the deal closes and both convert
       arrives_on: closes
       place: bottom left
-      at_about_s: 842.75
+      at_about_s: 842.74
     layout: chart
     rows:
     - c296
@@ -5885,7 +5885,7 @@ scenes:
       words: Up to about 34.7m Marvell shares
       arrives_on: 34.7 million
       place: top right
-      at_about_s: 848.7
+      at_about_s: 848.69
       number_style: T
     layout: photo
     rows:
@@ -5912,7 +5912,7 @@ scenes:
       words: For the $4bn already paid
       arrives_on: 4 billion
       place: top right
-      at_about_s: 851.01
+      at_about_s: 851.0
       number_style: C
     layout: photo
     rows:
@@ -5929,7 +5929,7 @@ scenes:
   scene: c6kb
   headline: Still a small slice
   spoken: That'd be only about 2.6 percent of the joined company's ordinary shares. So Nvidia would own more of Marvell, and still be a long way from running it.
-  t0: 853.75
+  t0: 853.74
   dur: 10.37
   pictures:
   - file: visuals/backgrounds/mv_p35_08.jpg
@@ -5941,7 +5941,7 @@ scenes:
       words: About 2.6% of the joined firm's shares
       arrives_on: 2.6 percent
       place: lower band, full width
-      at_about_s: 855.08
+      at_about_s: 855.07
       number_style: G
     layout: chart
     rows:
@@ -5971,7 +5971,7 @@ scenes:
       words: More of Marvell, far from running it
       arrives_on: a long
       place: bottom left
-      at_about_s: 862.02
+      at_about_s: 862.01
     layout: chart
     rows:
     - c296
@@ -5996,7 +5996,7 @@ scenes:
   scene: c7a
   headline: Better news the day before
   spoken: The day before he faced that UBS analyst, Murphy had brought better news about the business. Marvell had just had a record quarter for sales,
-  t0: 864.12
+  t0: 864.11
   dur: 9.26
   pictures:
   - file: visuals/backgrounds/mv_p36_01.jpg
@@ -6008,7 +6008,7 @@ scenes:
       words: 'The day before: better business news'
       arrives_on: brought better
       place: bottom left
-      at_about_s: 867.55
+      at_about_s: 867.54
     layout: photo
     rows:
     - c170
@@ -6028,7 +6028,7 @@ scenes:
       words: A record quarter for sales
       arrives_on: had a
       place: top right
-      at_about_s: 871.25
+      at_about_s: 871.24
     layout: chart
     rows:
     - c170
@@ -6051,7 +6051,7 @@ scenes:
   headline: A raised forecast
   spoken: and he'd raised his forecast for the year to January 2028 to over 22 billion dollars. That would be more than two and a half times what it sold in its last full year. It's only a forecast, and
     somebody has to do the buying.
-  t0: 873.38
+  t0: 873.37
   dur: 16.67
   pictures:
   - file: visuals/backgrounds/mv_p36_03.jpg
@@ -6063,7 +6063,7 @@ scenes:
       words: 'Forecast to January 2028: over $22bn'
       arrives_on: 22 billion
       place: lower band, full width
-      at_about_s: 878.02
+      at_about_s: 878.01
       number_style: T
     layout: sum
     rows:
@@ -6092,7 +6092,7 @@ scenes:
       words: Over two and a half times, if it happens
       arrives_on: two and a half times
       place: lower band, full width
-      at_about_s: 881.38
+      at_about_s: 881.37
       number_style: B
     layout: chart
     rows:
@@ -6130,7 +6130,7 @@ scenes:
       words: A forecast; buyers still have to come
       arrives_on: forecast
       place: bottom left
-      at_about_s: 887.09
+      at_about_s: 887.08
     layout: photo
     rows:
     - c185
@@ -6146,7 +6146,7 @@ scenes:
   scene: c7b
   headline: A few names do the buying
   spoken: Marvell's report from that day shows how few names do that buying. In that same record quarter, one unnamed customer made up 22 percent
-  t0: 890.05
+  t0: 890.04
   dur: 8.88
   pictures:
   - file: visuals/backgrounds/mv_p37_01.jpg
@@ -6158,7 +6158,7 @@ scenes:
       words: Its report that day
       arrives_on: Marvell's report
       place: top right
-      at_about_s: 890.05
+      at_about_s: 890.04
     layout: chart
     rows:
     - c230
@@ -6185,7 +6185,7 @@ scenes:
       words: 'One unnamed customer: 22% of sales'
       arrives_on: 22 percent
       place: lower band, full width
-      at_about_s: 898.27
+      at_about_s: 898.26
       number_style: G
     layout: chart
     rows:
@@ -6211,7 +6211,7 @@ scenes:
   scene: c7bb
   headline: A distributor is nearly half
   spoken: of its sales, and one unnamed distributor, which sells on to others, made up another 46 percent. Together, that's about two thirds of everything it sold.
-  t0: 898.93
+  t0: 898.92
   dur: 9.62
   pictures:
   - file: visuals/backgrounds/mv_p37_03.jpg
@@ -6223,7 +6223,7 @@ scenes:
       words: One unnamed distributor, which sells on
       arrives_on: unnamed distributor
       place: lower band, full width
-      at_about_s: 900.36
+      at_about_s: 900.35
     layout: photo
     rows:
     - c231
@@ -6243,7 +6243,7 @@ scenes:
       words: 46% of sales, Aug to Oct 2026
       arrives_on: 46 percent
       place: lower band, full width
-      at_about_s: 904.51
+      at_about_s: 904.5
       number_style: C
     layout: photo
     rows:
@@ -6264,7 +6264,7 @@ scenes:
       words: 68% of sales from two names
       arrives_on: two thirds
       place: lower band, full width
-      at_about_s: 906.54
+      at_about_s: 906.53
       number_style: G
     layout: chart
     rows:
@@ -6289,7 +6289,7 @@ scenes:
   scene: c7c
   headline: The report's warnings
   spoken: The report also warns that large customers may start making their own chips, and that many orders can be cancelled at relatively short notice.
-  t0: 908.55
+  t0: 908.54
   dur: 8.89
   pictures:
   - file: visuals/backgrounds/mv_p37_05.jpg
@@ -6301,7 +6301,7 @@ scenes:
       words: Big customers may make their own chips
       arrives_on: their own chips
       place: top right
-      at_about_s: 912.55
+      at_about_s: 912.54
       number_style: T
     layout: chart
     rows:
@@ -6327,7 +6327,7 @@ scenes:
       words: Many orders cancellable at short notice
       arrives_on: be cancelled
       place: bottom left
-      at_about_s: 915.22
+      at_about_s: 915.21
     layout: photo
     rows:
     - c235
@@ -6343,7 +6343,7 @@ scenes:
   scene: c7d
   headline: “But you never know”
   spoken: On that day's call, Murphy spoke to investors' worry that AI spending won't last. "We think we've got it captured in terms of the risks", he said, "but you never know".
-  t0: 917.44
+  t0: 917.43
   dur: 11.48
   pictures:
   - file: visuals/backgrounds/mv_p38_01.jpg
@@ -6355,7 +6355,7 @@ scenes:
       words: 'The worry: will AI spending last?'
       arrives_on: worry that
       place: top right
-      at_about_s: 920.63
+      at_about_s: 920.62
     layout: chart
     rows:
     - c238
@@ -6364,7 +6364,7 @@ scenes:
       title: THE EARNINGS CALL
       lines:
       - text: Murphy took the worry head on
-        'on': Murphy
+        'on': call
       - text: Will AI spending last?
         'on': worry
     shot:
@@ -6382,7 +6382,7 @@ scenes:
       words: '"We think we''ve got it captured in terms of the risks, but you never know"'
       arrives_on: never know
       place: right third
-      at_about_s: 928.14
+      at_about_s: 928.13
       who: Matt Murphy
       when: 1 December 2026
       where: earnings call
@@ -6402,7 +6402,7 @@ scenes:
   scene: c7e
   headline: So why did Nvidia pay?
   spoken: So why did Nvidia put 2 billion dollars into a competitor? Huang's own answer is that the partnership expands Nvidia's ecosystem, and that he wanted a stake in where it leads.
-  t0: 928.92
+  t0: 928.91
   dur: 11.47
   pictures:
   - file: visuals/backgrounds/mv_p39_01.jpg
@@ -6414,7 +6414,7 @@ scenes:
       words: So why pay a competitor?
       arrives_on: 2 billion
       place: lower band, full width
-      at_about_s: 930.49
+      at_about_s: 930.48
     layout: chart
     rows:
     - c02
@@ -6441,7 +6441,7 @@ scenes:
       words: 'Huang''s answer: it grows Nvidia''s ecosystem'
       arrives_on: is that
       place: top right
-      at_about_s: 933.98
+      at_about_s: 933.97
     layout: photo
     rows:
     - c274
@@ -6461,7 +6461,7 @@ scenes:
       words: And he wanted a stake
       arrives_on: a stake
       place: bottom left
-      at_about_s: 938.29
+      at_about_s: 938.28
     layout: photo
     rows:
     - c276
@@ -6477,7 +6477,7 @@ scenes:
   scene: c7eb
   headline: Our reading
   spoken: The reading we think fits best, and one Tom's Hardware shares, is that Nvidia keeps a place in the data centre even when a customer designs its own chip.
-  t0: 940.39
+  t0: 940.38
   dur: 10.73
   pictures:
   - file: visuals/backgrounds/mv_p39_04.jpg
@@ -6489,7 +6489,7 @@ scenes:
       words: Our reading, shared by Tom's Hardware
       arrives_on: fits best
       place: top right
-      at_about_s: 941.84
+      at_about_s: 941.83
     layout: photo
     rows:
     - c27
@@ -6509,7 +6509,7 @@ scenes:
       words: 'Our reading: stay in the data centre'
       arrives_on: a place
       place: bottom left
-      at_about_s: 946.11
+      at_about_s: 946.1
     layout: photo
     rows:
     - c28
@@ -6530,7 +6530,7 @@ scenes:
       words: Even when the customer designs the chip
       arrives_on: a customer
       place: bottom left
-      at_about_s: 948.88
+      at_about_s: 948.87
     layout: photo
     rows:
     - c28
@@ -6546,7 +6546,7 @@ scenes:
   scene: c7ec
   headline: What fits is not proof
   spoken: It fits what the two companies agreed to build, and what Huang said about customers in Taipei. That still isn't proof.
-  t0: 951.12
+  t0: 951.11
   dur: 7.8
   pictures:
   - file: visuals/backgrounds/mv_p39_07.jpg
@@ -6558,7 +6558,7 @@ scenes:
       words: It fits the deal and Taipei
       arrives_on: agreed to build
       place: top right
-      at_about_s: 953.24
+      at_about_s: 953.23
     layout: chart
     rows:
     - c10
@@ -6588,7 +6588,7 @@ scenes:
       words: Still not proof
       arrives_on: That still
       place: bottom left
-      at_about_s: 957.42
+      at_about_s: 957.41
     layout: chart
     credit: ILLUSTRATION
     graphic:
@@ -6608,7 +6608,7 @@ scenes:
   scene: c7f
   headline: Two more readings
   spoken: A second reading is about light. Nvidia and Marvell agreed to work on it together, and Nvidia bought its stake in a laser maker in the same month it paid Marvell.
-  t0: 958.92
+  t0: 958.91
   dur: 11.49
   pictures:
   - file: visuals/backgrounds/mv_p40_02.jpg
@@ -6620,7 +6620,7 @@ scenes:
       words: 'Reading two: they agreed to work on light'
       arrives_on: agreed
       place: bottom left
-      at_about_s: 962.46
+      at_about_s: 962.45
     layout: photo
     rows:
     - c13
@@ -6640,7 +6640,7 @@ scenes:
       words: Nvidia bought into a laser maker in March
       arrives_on: laser maker
       place: top right
-      at_about_s: 966.99
+      at_about_s: 966.98
     layout: photo
     rows:
     - c37
@@ -6657,7 +6657,7 @@ scenes:
   scene: c7fb
   headline: The plainest reading
   spoken: The third is the plain one, that Nvidia expects to make money on its Marvell stake. Huang himself called it "a fantastic investment for us". Nothing we read rules any of them out.
-  t0: 970.41
+  t0: 970.4
   dur: 12.22
   pictures:
   - file: visuals/backgrounds/mv_p40_04.jpg
@@ -6669,7 +6669,7 @@ scenes:
       words: 'Reading three: plain money-making'
       arrives_on: make money
       place: bottom left
-      at_about_s: 974.07
+      at_about_s: 974.06
     layout: chart
     rows:
     - c276
@@ -6695,7 +6695,7 @@ scenes:
       words: '"a fantastic investment for us"'
       arrives_on: fantastic
       place: right third
-      at_about_s: 977.97
+      at_about_s: 977.96
       who: Jensen Huang
       when: 31 March 2026
       where: CNBC
@@ -6719,7 +6719,7 @@ scenes:
       words: Nothing we read rules any out
       arrives_on: read rules
       place: top right
-      at_about_s: 980.55
+      at_about_s: 980.54
     layout: chart
     rows:
     - c276
@@ -6742,7 +6742,7 @@ scenes:
   scene: c7g
   headline: 'The other half: Murphy'
   spoken: That's Nvidia's side. The other half of the answer is Murphy. He took over a company whose big win, by his account, was a toy,
-  t0: 982.63
+  t0: 982.62
   dur: 9.26
   pictures:
   - file: visuals/backgrounds/mv_p41_01.jpg
@@ -6754,7 +6754,7 @@ scenes:
       words: 'The other half of the answer: Murphy'
       arrives_on: That's Nvidia's
       place: bottom left
-      at_about_s: 982.63
+      at_about_s: 982.62
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6772,7 +6772,7 @@ scenes:
       words: 'Big win at the start, he says: a toy'
       arrives_on: big win
       place: top right
-      at_about_s: 989.17
+      at_about_s: 989.16
     layout: photo
     rows:
     - c131
@@ -6788,7 +6788,7 @@ scenes:
   scene: c7gb
   headline: Data centres, then two giants
   spoken: and he bet its future on the data centre. By 2026, both Amazon and Google had custom chip agreements with his company.
-  t0: 991.89
+  t0: 991.88
   dur: 8.14
   pictures:
   - file: visuals/backgrounds/mv_p41_03.jpg
@@ -6800,7 +6800,7 @@ scenes:
       words: He bet its future on data centres
       arrives_on: its future
       place: bottom left
-      at_about_s: 992.81
+      at_about_s: 992.8
     layout: photo
     rows:
     - c136
@@ -6820,7 +6820,7 @@ scenes:
       words: 'By 2026: Amazon and Google deals'
       arrives_on: custom chip agreements
       place: top right
-      at_about_s: 997.5
+      at_about_s: 997.49
       number_style: L
     layout: photo
     rows:
@@ -6838,7 +6838,7 @@ scenes:
   scene: c7h
   headline: Pieces of Marvell
   spoken: So whichever reading is right, we think his bet is what gave Nvidia something to buy into, and that to keep it going he's handed over one piece of Marvell after another.
-  t0: 1000.03
+  t0: 1000.02
   dur: 11.86
   pictures:
   - file: visuals/backgrounds/mv_p41_05.jpg
@@ -6850,7 +6850,7 @@ scenes:
       words: 'Our view: the bet gave something to buy'
       arrives_on: what gave
       place: lower band, full width
-      at_about_s: 1003.61
+      at_about_s: 1003.6
     layout: chart
     rows:
     - c01
@@ -6876,7 +6876,7 @@ scenes:
       words: He keeps handing over pieces of Marvell
       arrives_on: one piece
       place: top right
-      at_about_s: 1009.4
+      at_about_s: 1009.39
     layout: chart
     rows:
     - c85
@@ -6898,7 +6898,7 @@ scenes:
   scene: c7hb
   headline: Shares and rights, deal by deal
   spoken: Cavium's and Inphi's owners were paid partly in its shares. Amazon and Google got rights to buy in, mostly earned by ordering chips. And a competitor got a stake.
-  t0: 1011.89
+  t0: 1011.88
   dur: 10.73
   pictures:
   - file: visuals/backgrounds/mv_p41_07.jpg
@@ -6910,7 +6910,7 @@ scenes:
       words: 'Cavium, Inphi owners: partly paid in shares'
       arrives_on: Cavium's and
       place: bottom left
-      at_about_s: 1011.89
+      at_about_s: 1011.88
     layout: photo
     rows:
     - c261
@@ -6931,7 +6931,7 @@ scenes:
       words: 'Amazon and Google: rights to buy in'
       arrives_on: buy in
       place: top right
-      at_about_s: 1017.79
+      at_about_s: 1017.78
     layout: chart
     rows:
     - c81
@@ -6961,7 +6961,7 @@ scenes:
       words: And a competitor got a stake
       arrives_on: And a
       place: bottom left
-      at_about_s: 1020.4
+      at_about_s: 1020.39
     layout: chart
     rows:
     - c01
@@ -6984,7 +6984,7 @@ scenes:
   scene: cz1
   headline: Two dates to watch
   spoken: Two moments should tell us more. One is 9 February 2027, when shareholders on both sides are due to vote on the Lumentum deal.
-  t0: 1022.62
+  t0: 1022.61
   dur: 8.88
   pictures:
   - file: visuals/backgrounds/mv_p42_01.jpg
@@ -6996,7 +6996,7 @@ scenes:
       words: Two moments should tell us more
       arrives_on: Two moments
       place: bottom left
-      at_about_s: 1022.62
+      at_about_s: 1022.61
     layout: photo
     rows:
     - c52
@@ -7016,7 +7016,7 @@ scenes:
       words: '9 February 2027: votes on Lumentum'
       arrives_on: 9 February 2027
       place: top right
-      at_about_s: 1025.43
+      at_about_s: 1025.42
       number_style: O
     layout: photo
     rows:
@@ -7037,7 +7037,7 @@ scenes:
       words: Shareholders on both sides vote
       arrives_on: shareholders
       place: top right
-      at_about_s: 1027.04
+      at_about_s: 1027.03
     layout: photo
     rows:
     - c52
@@ -7053,7 +7053,7 @@ scenes:
   scene: cz1b
   headline: What to look for
   spoken: The other is Marvell's next set of results, which had no date yet as of 30 December 2026. They'll show whether sales still run through so few names.
-  t0: 1031.5
+  t0: 1031.49
   dur: 10.36
   pictures:
   - file: visuals/backgrounds/mv_p42_03.jpg
@@ -7065,7 +7065,7 @@ scenes:
       words: 'Next results: no date yet'
       arrives_on: next set of results
       place: bottom left
-      at_about_s: 1033.09
+      at_about_s: 1033.08
     layout: photo
     rows:
     - c245
@@ -7085,7 +7085,7 @@ scenes:
       words: As of 30 December 2026
       arrives_on: no date
       place: top right
-      at_about_s: 1035.3
+      at_about_s: 1035.29
       number_style: T
     layout: chart
     rows:
@@ -7115,7 +7115,7 @@ scenes:
       words: Do sales still run through a few names?
       arrives_on: sales still
       place: top right
-      at_about_s: 1039.48
+      at_about_s: 1039.47
     layout: chart
     rows:
     - c232
@@ -7137,7 +7137,7 @@ scenes:
   scene: cz2
   headline: Still the Switzerland?
   spoken: Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google.
-  t0: 1041.86
+  t0: 1041.85
   dur: 8.14
   pictures:
   - file: visuals/backgrounds/mv_p43_01.jpg
@@ -7149,7 +7149,7 @@ scenes:
       words: Nvidia's stake hasn't stopped other work
       arrives_on: stopped Marvell
       place: bottom left
-      at_about_s: 1043.05
+      at_about_s: 1043.04
     layout: chart
     rows:
     - c01
@@ -7176,7 +7176,7 @@ scenes:
       words: 'Four months later: the Google deal'
       arrives_on: it made
       place: top right
-      at_about_s: 1047.81
+      at_about_s: 1047.8
     layout: photo
     rows:
     - c01
@@ -7193,7 +7193,7 @@ scenes:
   scene: cz2b
   headline: Owner, partner, rival
   spoken: But Nvidia is now a part-owner, a partner and a competitor, all at once. This video is for education only, not investment advice.
-  t0: 1050.0
+  t0: 1049.99
   dur: 8.52
   pictures:
   - file: visuals/backgrounds/mv_p43_03.jpg
@@ -7205,7 +7205,7 @@ scenes:
       words: Part-owner, partner and competitor
       arrives_on: all at once
       place: lower band, full width
-      at_about_s: 1054.4
+      at_about_s: 1054.39
     layout: chart
     rows:
     - c01
@@ -7239,7 +7239,7 @@ scenes:
       words: Education only. Not investment advice.
       arrives_on: for education
       place: bottom left
-      at_about_s: 1056.3
+      at_about_s: 1056.29
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -7253,7 +7253,7 @@ scenes:
   scene: cz2c
   headline: His words, our question
   spoken: In Taipei, Murphy said, "we work with everybody". Do you think Marvell can still be the Switzerland of its industry?
-  t0: 1058.52
+  t0: 1058.51
   dur: 7.4
   pictures:
   - file: visuals/backgrounds/mv_p43_05.jpg
@@ -7265,7 +7265,7 @@ scenes:
       words: '"We work with everybody"'
       arrives_on: everybody
       place: right third
-      at_about_s: 1060.87
+      at_about_s: 1060.86
       who: Matt Murphy
       when: 2 June 2026
       where: Taipei
@@ -7289,7 +7289,7 @@ scenes:
       words: Can Marvell stay the Switzerland of its industry?
       arrives_on: still be
       place: top right
-      at_about_s: 1063.19
+      at_about_s: 1063.18
     layout: photo
     rows:
     - c286
