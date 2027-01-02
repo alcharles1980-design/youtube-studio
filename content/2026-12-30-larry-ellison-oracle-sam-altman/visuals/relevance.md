@@ -2,7 +2,7 @@
 
 DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID: a metaphor the words themselves use (the brick wall, the hurricane, the race, the front door, the rented building). The maker's own verdicts; the independent pictures review has not judged them.
 
-247 body pictures: DIRECT 232, SAID 15.
+246 body pictures: DIRECT 231, SAID 15.
 
 | Picture | Words spoken while it is up | What it shows | Verdict |
 |---|---|---|---|
@@ -149,9 +149,8 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p34_04 | OpenAI, by its own count, ended 2025 | a busy modern open plan work floor with rows of glowing monitors at night seen from a balcony, nobody in focus | DIRECT |
 | or_p34_05 | selling at a pace of more than 20 billion dollars a year. | close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible | DIRECT |
 | or_p34_06 | So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet. | bar chart: About 3 times OpenAI's sales pace: our sum; behind it, blurred: two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above | DIRECT |
-| or_p35_01 | We haven't found Ellison saying why, in his eighties, he would build on this scale, or | an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects | DIRECT |
-| or_p35_02 | what happens if a customer can't pay. | a steel door of a server hall with a dark card reader showing a red light, close view | DIRECT |
-| or_p35_03 | But back in 1997, he did say what keeps him working. | a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock | DIRECT |
+| or_p35_01 | Why would Ellison build on this scale, in his eighties? The reason he gives is demand. | an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects | DIRECT |
+| or_p35_03 | But back in 1997, he also said what keeps him working. | a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock | DIRECT |
 | or_p35_04 | "Whenever I feel even remotely close to being at risk of failure, | a single lit window high in a dark glass tower long after midnight | DIRECT |
 | or_p35_05 | I can't stop working." | a single desk lamp still lit over a desk heaped with folders at dawn, grey morning light through a window, empty chair pushed back | DIRECT |
 | or_p36_01 | The 300 billion is announced, but it isn't in the Oracle filings we searched. | one round magnifying glass with a single black handle lying flat on top of a thick closed stack of blue filing binders under a bright desk lamp, no hands | DIRECT |

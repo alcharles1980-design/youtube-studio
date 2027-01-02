@@ -50,7 +50,7 @@ selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 |
 So one average | = | About 3 times OpenAI's sales pace: our sum | key phrase | LB | cigc | c132 | D | two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above
 G {"title":"One year, side by side","bars":[{"label":"Partnership, a year","value":60,"shown":"$60bn","colour":"yellow","claim":"c129","on":"average year"},{"label":"OpenAI sales pace, end 2025","value":20,"shown":"$20bn+","colour":"cyan","claim":"c127","on":"OpenAI was"}]}
 = 35 | b6 | Why? | Facts: diginomica, 12 June 2025; CRN Asia, September 2025; Academy of Achievement interview, 22 May 1997.
-Why would he | The reason | The reason he gives: demand | key phrase | BL | migc | c301,c237 | D | an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
+Why would Ellison | The reason | The reason he gives: demand | key phrase | BL | migc | c301,c237 | D | an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
 But back in | = | 1997: what keeps him working | date | TR | cigw | c10 | D | a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock
 ID or_p35_03
 "Whenever I feel | = | "at risk of failure, I can't stop working" | quote | R | wigw | c10 | D | a single lit window high in a dark glass tower long after midnight

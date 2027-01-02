@@ -279,3 +279,7 @@ Draft 13, fact round 8 fix (2 Jan 2027; audits/2027-01-02_fact_review_draft13_r3
 - "The reason he gives is demand." (c237, c238) <- (research/sources/crn-asia-2025-09-ellison-inferencing-excerpt.txt): "And the inferencing market, again, is much larger than the training market."
 - "But back in 1997, he also said what keeps him working." (c10) <- (research/sources/academy-1997-05-22-ellison-interview-excerpt.txt): "Whenever I feel even remotely close to being at risk of failure, I can't stop working."
 - 2 Jan 2027: paragraph 35's reason now rests on row c301 (diginomica, 12 June 2025: "The demand is astronomical") with c237; c238 no longer cited there (it is about training spend).
+
+Draft 14, fact round 9 notes (2 Jan 2027; audits/2027-01-02_fact_review_draft14.md, findings 1 and 2).
+- "Why would Ellison build on this scale, in his eighties?" (c01, c96) <- (research/sources/oracle-2026-09-25-proxy-excerpt.txt): "Executive Chair, Chief Technology Officer and Founder Director since 1977 Age: 82"
+- "The reason he gives is demand." (c301, c302, c237) <- (research/sources/siliconangle-2025-06-11-ellison-capex-demand-excerpt.txt): "capex is going to go up because the demand right now seems almost insatiable"

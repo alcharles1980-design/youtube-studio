@@ -3914,21 +3914,21 @@ scenes:
 - paragraph: 35
   scene: b6
   headline: Why?
-  spoken: Why would he build on this scale, in his eighties? The reason he gives is demand. But back in 1997, he also said what keeps him working. "Whenever I feel even remotely close to being at risk of
-    failure, I can't stop working."
+  spoken: Why would Ellison build on this scale, in his eighties? The reason he gives is demand. But back in 1997, he also said what keeps him working. "Whenever I feel even remotely close to being at risk
+    of failure, I can't stop working."
   t0: 563.67
   dur: 15.68
   pictures:
   - file: visuals/backgrounds/or_p35_01.jpg
-    from_words: Why would he
-    words: Why would he build on this scale, in his eighties? The reason he gives is demand.
+    from_words: Why would Ellison
+    words: Why would Ellison build on this scale, in his eighties? The reason he gives is demand.
     seconds: 5.82
     text:
       type: key phrase
       words: 'The reason he gives: demand'
       arrives_on: The reason
       place: bottom left
-      at_about_s: 567.33
+      at_about_s: 567.46
     layout: photo
     rows:
     - c301
