@@ -133,8 +133,8 @@ scenes:
     k: figure
     at: BL
     sh: w o a p w
-    set: a dawn aerial view of ten long low data
-    s: a dawn aerial view of ten long low data centre buildings in two rows under construction on flat Texas land, cranes and trucks
+    set: a dawn aerial view of ten separate long low
+    s: a dawn aerial view of ten separate long low buildings in two rows of five, all still under construction with open bare steel roof frames and no roofs, cranes and trucks on flat red Texas land
     rows:
     - c117
   - f: Ellison said, "but
@@ -216,12 +216,12 @@ scenes:
     - c235
   - f: more than four
     'on': more than four
-    t: More than four times a year before
+    t: 'Signed orders: over four times a year before'
     k: figure
     at: BL
     sh: c i g p w
-    set: four tall stacks of folders beside one single short
-    s: four tall stacks of folders beside one single short stack on a long table, warm light
+    set: four very tall stacks of thick coloured folders standing
+    s: four very tall stacks of thick coloured folders standing together on the left and one single very low stack of just a few folders standing alone on the right, on a long table, warm light
     rows:
     - c235
   - f: '"People are running'
@@ -264,11 +264,11 @@ scenes:
     k: key phrase
     at: BL
     sh: m o g p w
-    set: an empty warehouse with long bare shelving where computer
-    s: an empty warehouse with long bare shelving where computer servers would stand and a single crated server left at the door, dawn
+    set: a long hall of tall empty black server racks
+    s: a long hall of tall empty black server racks with nothing at all inside them, bare shelf rails and hanging loose cables, one single crated server on a pallet at the end, cold dawn light
     rows:
     - c237
-  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025; CRN Asia, 9 September 2025.'
+  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025; CRN Asia, 9 September 2025; InformationWeek, 27 May 2010.'
 - p: 33
   id: b4
   headline: New chiefs
@@ -351,7 +351,7 @@ scenes:
     rows:
     - c121
     g:
-      title: OpenAI's statement, agreed July 2025
+      title: Agreed July 2025, announced 23 September
       terms:
       - big: More than $300bn
         small: a partnership between the two, over five years
@@ -410,7 +410,7 @@ scenes:
     people: true
   - f: So one average
     'on': So one average
-    t: 'About three times: our sum'
+    t: 'About 3 times OpenAI''s sales pace: our sum'
     k: key phrase
     at: LB
     sh: c i g p c
@@ -573,7 +573,7 @@ scenes:
     at: LB
     sh: w o a p c
     set: aerial view of a very large finished data centre
-    s: aerial view of a very large finished data centre campus in morning light with cooling plants steaming
+    s: aerial view of a very large finished data centre campus of flat white roofed halls with rows of small rooftop fan units in morning light, green fields around, no towers, no chimneys, no steam
     rows:
     - c213
   - f: rose 77

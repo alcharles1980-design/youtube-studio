@@ -213,7 +213,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "the window of a 1940s passenger train at night"
+  "setting": "the window of a 1940s railway carriage at night"
  },
  "or_p07_04": {
   "framing": "medium",
@@ -349,7 +349,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an old brown leather wallet turned inside out and"
+  "setting": "an old brown leather wallet lying on a scratched"
  },
  "or_p12_01": {
   "framing": "wide",
@@ -437,7 +437,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an old desk spike stacked high with curled unpaid"
+  "setting": "an old desk spike stacked high with curled plain"
  },
  "or_p14_02": {
   "framing": "wide",
@@ -445,7 +445,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a guarded steel gate and a lit guard hut"
+  "setting": "a closed steel gate and a lit grey guard"
  },
  "or_p14_03": {
   "framing": "close",
@@ -469,7 +469,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a long room full of new wooden desks still"
+  "setting": "a full busy 1980s office floor seen from behind"
  },
  "or_p15_02": {
   "framing": "close",
@@ -493,7 +493,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "stacks of gold coins on a dark table in"
+  "setting": "a staircase of five neat stacks of smooth plain"
  },
  "or_p16_01": {
   "framing": "wide",
@@ -525,7 +525,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a crowded 1980s stock exchange trading floor from above"
+  "setting": "a crowded 1980s stock exchange trading floor seen from"
  },
  "or_p16_05": {
   "framing": "close",
@@ -573,7 +573,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an almost empty open steel cash box with a"
+  "setting": "an almost empty open steel cash box with only"
  },
  "or_p18_02": {
   "framing": "wide",
@@ -629,7 +629,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a glass walled room at night with two empty"
+  "setting": "a wood panelled 1990 room at night with two"
  },
  "or_p19_02": {
   "framing": "wide",
@@ -693,7 +693,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "warm",
-  "setting": "one lit desk in a huge dark empty work"
+  "setting": "one lit 1990 wooden desk in a huge dark"
  },
  "or_p21_02": {
   "framing": "medium",
@@ -701,7 +701,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "warm",
-  "setting": "an empty high backed swivel chair pushed back from"
+  "setting": "an old high backed brown leather swivel chair of"
  },
  "or_p22_01": {
   "framing": "close",
@@ -757,7 +757,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a 1992 server room with new beige cabinets and"
+  "setting": "a 1992 computer room with low solid beige metal"
  },
  "or_p24_01": {
   "framing": "close",
@@ -893,7 +893,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a modern data centre building under a bright sky"
+  "setting": "a long windowless data centre building on the ground"
  },
  "or_p28_01": {
   "framing": "close",
@@ -931,9 +931,17 @@
   "framing": "medium",
   "place": "inside",
   "angle": "aerial",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "overhead view of a desk with several closed annual"
+ },
+ "or_p29_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "close view of a hand pulling one thick plain"
  },
  "or_p29_02": {
   "framing": "wide",
@@ -1053,7 +1061,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a dawn aerial view of ten long low data"
+  "setting": "a dawn aerial view of ten separate long low"
  },
  "or_p31_06": {
   "framing": "wide",
@@ -1109,7 +1117,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "four tall stacks of folders beside one single short"
+  "setting": "four very tall stacks of thick coloured folders standing"
  },
  "or_p32_07": {
   "framing": "wide",
@@ -1141,7 +1149,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "an empty warehouse with long bare shelving where computer"
+  "setting": "a long hall of tall empty black server racks"
  },
  "or_p33_01": {
   "framing": "medium",
@@ -1685,7 +1693,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "two technicians seen from behind wheeling a tall rack"
+  "setting": "two technicians seen only from behind, their faces hidden,"
  },
  "or_p45_04": {
   "framing": "close",
@@ -1701,7 +1709,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a long signing table with fresh contract folders and"
+  "setting": "a long bare polished wooden table with a neat"
  },
  "or_p46_02": {
   "framing": "close",
@@ -1749,7 +1757,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a world globe close up with a red pin"
+  "setting": "one smooth frosted deep blue glass sphere on a"
  },
  "or_p46_08": {
   "framing": "close",
@@ -1821,7 +1829,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a modern black three pointed speakerphone with small green"
+  "setting": "a modern black three pointed conference speakerphone with no"
  },
  "or_p48_02": {
   "framing": "medium",
@@ -1845,7 +1853,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "warm",
-  "setting": "a hand passing a payment card to a terminal"
+  "setting": "a hand holding a plain green card with no"
  },
  "or_p49_01": {
   "framing": "wide",

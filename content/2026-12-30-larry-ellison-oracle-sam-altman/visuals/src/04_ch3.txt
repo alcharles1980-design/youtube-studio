@@ -3,12 +3,12 @@
 Four years later | = | 1990: the numbers stop adding up | date | BL | cigw | c48,c50 | D | an open green accounting ledger with ruled columns under a brass desk lamp, a red pencil lying across it, the entries too small to read
 It had first | = | First reported profit | key phrase | LB | migw | c48 | D | a 1990 accountant's desk with a heavy ledger book held shut, sharpened pencils, a pocket calculator and a desk lamp, warm light
 G {"title":"Profit, year to May 1990","bars":[{"label":"First reported","value":117.4,"shown":"$117.4m","colour":"yellow","claim":"c48","on":"117.4"},{"label":"Later filing","value":80.9,"shown":"$80.9m","colour":"cyan","claim":"c50","on":"May 1990"}]}
-Almost a third | = | Almost a third, taken back: our sum | figure | LB | cigc | c53 | D | close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page !P
+Almost a third | = | Almost a third of the profit, taken back: our sum | figure | LB | cigc | c53 | D | close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page !P
 G {"title":"Of the profit first reported","rings":[{"share":0.311,"shown":"31%","label":"later taken back out","claim":"c53","on":"third","colour":"yellow"}]}
 along with sales | = | Sales came back out too | key phrase | BL | cigc | c47,c49 | D | a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light
 S $970.8m of sales first, $916.4m later
 = 18 | w2 | The cash | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum.
-Then the cash | = | Then cash ran short | key phrase | BL | cigw | c63 | D | an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light
+Then the cash | = | Then cash ran short | key phrase | BL | cigw | c63 | D | an almost empty open steel cash box with only three small plain copper pennies in the bottom on a dim writing desk, warm golden light
 In the year | = | Oracle's debt due soon | key phrase | LB | wigc | c62,c63 | D | a grand dim 1990 bank hall with a long marble counter, brass lamps and nobody there, cool light
 G {"title":"Debt due soon, at 31 May","bars":[{"label":"1990","value":42.5,"shown":"$42.5m","colour":"cyan","claim":"c62","on":"42.5"},{"label":"1991","value":180.1,"shown":"$180.1m","colour":"yellow","claim":"c63","on":"180.1"}]}
 42.5 million | = | Debt due soon, May 1991: $180.1m | key phrase | TR | cigc | c62,c63 | D | a brass desk clock on a dark wooden desk beside a thick bundle of sealed envelopes tied with string, warm lamp light, nothing written
@@ -19,7 +19,7 @@ Ken Jacobs, an | = | Ken Jacobs, early Oracle employee | key phrase | TR | migw 
 Q Ken Jacobs;12 June 2007;Oral history, Computer History Museum
 and that it | = | Cash needed just to meet payroll | key phrase | BL | cigw | c61 | D | a pile of brown 1990 wage envelopes on a wooden desk, half of them flat and empty, no writing
 = 19 | w3 | Close to the edge | Facts: Network World, November 2007.
-It got so | = | Ellison's finance chief warned him | key phrase | BL | migc | c254 | D | a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp
+It got so | = | Ellison's finance chief warned him | key phrase | BL | migc | c254 | D | a wood panelled 1990 room at night with two empty old brown leather armchairs facing each other across a bare wooden desk, one closed brown folder lying flat between them, one brass lamp
 was teetering on | teetering | Teetering on bankruptcy, as a reporter heard it | key phrase | TR | wogc | c254 | S | a large boulder balanced on the very edge of a sheer cliff above a dark valley, storm sky
 at that 2007 | 2007 conference | No Oracle filing we've seen uses the word | key phrase | TR | wigc | c254 | D | long metal archive shelves of identical closed grey record boxes in a cool basement, one box pulled slightly out
 = 20 | w4 | He took the blame | Facts: Network World, November 2007; Academy of Achievement interview, 22 May 1997.
@@ -30,9 +30,9 @@ Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 The managers were | = | The company had outgrown its managers | key phrase | BL | cigw | c275 | D | four old brass door keys hanging in a row on a wooden hook board above four old coffee mugs on a small shelf beside a desk, warm light
 "I had to | = | "I had to fire people" | key phrase | BL | migc | c73 | D | cardboard boxes packed with a desk plant and picture frames turned away, beside three emptied desks, grey light
 = 21 | w5 | No choice | Facts: Academy of Achievement interview, 22 May 1997.
-"I had no | = | "I had no choice" | quote | R | migw | c74 | D | one lit desk in a huge dark empty work floor at night, a single empty chair turned toward the window, in warm golden light
+"I had no | = | "I had no choice" | quote | R | migw | c74 | D | one lit 1990 wooden desk in a huge dark empty work floor at night, a single old brown leather swivel chair turned toward the window, warm golden light
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
-"And if I | = | "then I had to go" | quote | R | migw | c75 | D | an empty high backed swivel chair pushed back from a large desk, an open door behind with warm light spilling in
+"And if I | = | "then I had to go" | quote | R | migw | c75 | D | an old high backed brown leather swivel chair of the 1990s pushed back from a large wooden desk, an open door behind with warm light spilling in
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 22 | w6 | The first loss | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories.
 Oracle ended the | = | Year to May 1991: a loss | figure | LB | cigc | c54,c59,c49 | D | a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read
@@ -46,7 +46,7 @@ Q Larry Ellison;1991;In Forbes, as quoted in a company history
 But Oracle lived | December 1991 | December 1991: Nippon Steel | date | TR | wigw | c66 | D | a Japanese steel mill at night pouring a glowing orange stream of molten steel into a giant ladle, sparks
 a Japanese steel | Japanese steel | Nippon Steel, Japan | name | TR | woac | c66 | D | a large Japanese steelworks beside a harbour seen from high above at dawn, tall chimneys and rolls of steel on the quay
 and in 1992 | 1992 | 1992: a new version of the database | date | TR | cigc | c78 | D | a brand new half inch computer tape reel in a plain box being threaded onto a 1990s tape drive, cool light
-that Jacobs says | Jacobs says | The new database saved Oracle, Jacobs says | key phrase | BL | migc | c78 | D | a 1992 server room with new beige cabinets and rows of small green lamps all lit, nobody there
+that Jacobs says | Jacobs says | The new database saved Oracle, Jacobs says | key phrase | BL | migc | c78 | D | a 1992 computer room with low solid beige metal computer cabinets with slotted vents and small rows of green lamps, no glass doors, raised floor, nobody there
 = 24 | w8 | The books | Facts: Oracle 10-Q for the quarter to 30 November 1993.
 The trouble over | = | The books: a longer trouble | key phrase | BL | cigw | c68 | D | a tall stack of closed ledgers tied with string on a long table in a wood panelled hearing room
 In 1993, Oracle | = | 1993: Oracle settles with the SEC | date | TR | wogc | c70 | D | the wide stone steps and columns of a 1990s federal building in Washington under a grey sky, no signs, no flags

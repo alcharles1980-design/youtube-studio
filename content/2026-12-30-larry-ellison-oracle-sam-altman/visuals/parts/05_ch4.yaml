@@ -10,7 +10,7 @@ scenes:
   pics:
   - f: By then, Oracle
     'on': By then, Oracle
-    t: Making money again
+    t: Oracle making money again
     k: key phrase
     at: BL
     sh: w o g p w
@@ -38,7 +38,7 @@ scenes:
         colour: yellow
   - f: Ellison wanted the
     'on': Ellison wanted the
-    t: He wanted the top spot
+    t: Ellison wanted the top spot
     k: key phrase
     at: BL
     sh: c o g p w
@@ -130,7 +130,7 @@ scenes:
   pics:
   - f: The man who
     'on': The man who
-    t: Once he ignored the experts
+    t: Once Ellison ignored the experts
     k: key phrase
     at: BL
     sh: c i g p c
@@ -154,8 +154,8 @@ scenes:
     k: date
     at: TR
     sh: w o g p w
-    set: a modern data centre building under a bright sky
-    s: a modern data centre building under a bright sky filled with one enormous soft white cloud, calm morning
+    set: a long windowless data centre building on the ground
+    s: a long windowless data centre building on the ground under a bright blue sky filled with one enormous soft white cloud, cooling units on its roof, calm morning, no equipment standing outdoors
     rows:
     - c87
     small: Said 30 May 2012, as reported by TechCrunch
@@ -215,7 +215,7 @@ scenes:
     small: What Oracle counts in this line has changed
   - f: brought in less
     'on': less than
-    t: 'Under 2 cents of each dollar, 2014: our sum'
+    t: '2014: under 2 cents of each sales dollar, our sum'
     k: figure
     at: BL
     sh: c i g p w
@@ -230,8 +230,8 @@ scenes:
   headline: Since the wall
   pics:
   - f: To see how
-    'on': pulled its
-    t: Yearly sales, years to 31 May
+    'on': To see how
+    t: How Oracle has done since 1991
     k: key phrase
     at: TR
     sh: m i a p w
@@ -241,42 +241,24 @@ scenes:
     - c276
     - c277
     - c278
-    g:
-      title: Sales, years to May 1990 to 1994
-      bars:
-      - label: '1990'
-        value: 0.916
-        shown: $0.92bn
-        colour: cyan
-        claim: c49
-        'on': To see
-      - label: '1991'
-        value: 1.028
-        shown: $1.03bn
-        colour: cyan
-        claim: c55
-        'on': Oracle had
-      - label: '1992'
-        value: 1.178
-        shown: $1.18bn
-        colour: cyan
-        claim: c276
-        'on': since the wall
-      - label: '1993'
-        value: 1.503
-        shown: $1.50bn
-        colour: cyan
-        claim: c277
-        'on': pulled
-      - label: '1994'
-        value: 2.001
-        shown: $2.00bn
-        colour: cyan
-        claim: c278
-        'on': filings
+    id: or_p29_01
+  - f: we pulled
+    'on': we pulled
+    t: Yearly sales, years to 31 May, from its filings
+    k: key phrase
+    at: BL
+    sh: c i g p c
+    set: close view of a hand pulling one thick plain
+    s: close view of a hand pulling one thick plain blue report binder out from a full archive shelf of identical binders with blank spines, warm side light
+    rows:
+    - c276
+    - c277
+    - c278
+    people: true
+    id: or_p29_06
   - f: From about 1
     'on': From about 1
-    t: 'The years in between: not in our figures'
+    t: 'The years in between: not shown'
     k: key phrase
     at: LB
     sh: w o a p w
@@ -293,7 +275,7 @@ scenes:
         colour: cyan
         claim: c55
         'on': they had grown
-      - label: '1995 to 2016: gap'
+      - label: '1992 to 2016: not shown'
         value: 0
         shown: ''
         colour: cyan
@@ -305,9 +287,10 @@ scenes:
         colour: yellow
         claim: c241
         'on': '37.8'
+    id: or_p29_02
   - f: But the next
     'on': But the next
-    t: 'Four years: up only 7%, our sum'
+    t: 'Four years: sales up only 7%, our sum'
     k: figure
     at: LB
     sh: c i g p c
@@ -350,6 +333,7 @@ scenes:
         colour: yellow
         claim: c242
         'on': 7 percent
+    id: or_p29_03
   - f: Our reading is
     'on': Our reading is
     t: 'Our reading: late to the cloud'
@@ -360,7 +344,8 @@ scenes:
     s: a half finished steel building frame with one crane in the foreground and far behind it a long finished windowless white warehouse with lit doors on a flat plain at dusk
     rows:
     - c244
-    small: 'Up 66% in the five years after 2021: our sum'
+    small: 'Sales up 66% in the five years after 2021: our sum'
+    id: or_p29_04
   - f: though the figures
     'on': figures alone
     t: The figures alone can't show why
@@ -371,4 +356,5 @@ scenes:
     s: a tall crooked tower of thick old bound ledgers stacked on a small round table in the corner of a dim archive, one window high up, dust in the light
     rows:
     - c245
+    id: or_p29_05
   src: 'Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.'

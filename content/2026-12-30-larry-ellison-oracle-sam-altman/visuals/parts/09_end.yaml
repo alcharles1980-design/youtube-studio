@@ -20,7 +20,7 @@ scenes:
     - c238
   - f: Back in 2016
     'on': Back in 2016
-    t: '2016: his first big idea'
+    t: '2016: Ellison looks back on his first big idea'
     k: date
     at: TR
     sh: w o g p w
@@ -59,7 +59,7 @@ scenes:
     at: R
     sh: w i g d w
     set: a 1977 garage workshop bench with a half built
-    s: a 1977 garage workshop bench with a half built computer circuit board under a bare bulb
+    s: a 1977 garage workshop bench with a half built bare brown circuit board with large round capacitors, through hole chips and loose coloured wires, a soldering iron, under one hanging bare light bulb
     rows:
     - c37
     q:

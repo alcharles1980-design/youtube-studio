@@ -181,10 +181,11 @@ images:
     setting: an empty wooden baby cradle with a folded knitted
   or_p07_03:
     p: 7
-    note: the window of a 1940s passenger train at night seen from inside the dim carriage, a small suitcase and a folded baby blanket on the seat, city lights sliding by.
+    note: the window of a 1940s railway carriage at night seen from inside the dim wooden panelled compartment with deep red cloth seats and a small brass lamp, a brown leather suitcase and a folded baby
+      blanket on the seat, no fluorescent lights.
     w: 1920
     h: 1088
-    setting: the window of a 1940s passenger train at night
+    setting: the window of a 1940s railway carriage at night
   or_p07_04:
     p: 7
     note: a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a single toy model aeroplane on one small wall shelf above the bed.
@@ -284,10 +285,11 @@ images:
     setting: four plain wooden desks with 1970s typewriters and coffee
   or_p11_05:
     p: 11
-    note: an old brown leather wallet turned inside out and empty beside a small heap of plain worn coins with smooth blank faces on a scratched wooden desk, close view, warm lamp.
+    note: an old brown leather wallet lying on a scratched wooden desk beside one thick folded bundle of cash held by a rubber band, seen exactly edge on so that only the thin layered paper edges show and
+      no face of any note, no coins, close view, warm lamp.
     w: 1920
     h: 1088
-    setting: an old brown leather wallet turned inside out and
+    setting: an old brown leather wallet lying on a scratched
   or_p12_01:
     p: 12
     note: a corner of a 1970s seminar room seen at a steep angle, a blackboard with chalk boxes and arrows on the left wall, a round wooden table and a few chairs in the foreground, no words or numbers.
@@ -352,16 +354,17 @@ images:
     setting: a huge 1980s computer hall with long rows of
   or_p14_01:
     p: 14
-    note: an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable.
+    note: an old desk spike stacked high with curled plain unpaid bill slips seen edge on, blank paper, cluttered 1970s desk, harsh lamp.
     w: 1920
     h: 1088
-    setting: an old desk spike stacked high with curled unpaid
+    setting: an old desk spike stacked high with curled plain
   or_p14_02:
     p: 14
-    note: a guarded steel gate and a lit guard hut on a lonely road through a dense Virginia wood at dusk, late 1970s, no signs.
+    note: a closed steel gate and a lit grey guard hut on a lonely road through a Virginia forest in winter, tall leafless oak and beech trees and dark pines, frost and brown fallen leaves, grey dusk, no
+      signs.
     w: 1920
     h: 1088
-    setting: a guarded steel gate and a lit guard hut
+    setting: a closed steel gate and a lit grey guard
   or_p14_03:
     p: 14
     note: a single reel of magnetic computer tape in its round plastic case on a grey government steel desk, narrow beam of light.
@@ -377,10 +380,12 @@ images:
     setting: a rusty roadside mailbox on a wooden post at
   or_p15_01:
     p: 15
-    note: a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows.
+    note: a full busy 1980s office floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning
+      light through tall windows.
     w: 1920
     h: 1088
-    setting: a long room full of new wooden desks still
+    setting: a full busy 1980s office floor seen from behind
+    people: true
   or_p15_02:
     p: 15
     note: a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light.
@@ -395,10 +400,10 @@ images:
     setting: a 1980s sales floor with rows of desks, beige
   or_p15_04:
     p: 15
-    note: stacks of gold coins on a dark table in a row, each stack twice as tall as the one before, warm light.
+    note: a staircase of five neat stacks of smooth plain gold discs on a dark table, each stack about twice as tall as the one to its left, the first only two discs high and the last very tall, warm light.
     w: 1920
     h: 1088
-    setting: stacks of gold coins on a dark table in
+    setting: a staircase of five neat stacks of smooth plain
   or_p16_01:
     p: 16
     note: a vast company car park in 1985 seen from high above, completely full of boxy 1980s saloon cars and estate cars with square bodies and chrome bumpers, plain flat office blocks beside it, faded
@@ -420,10 +425,11 @@ images:
     setting: a small sailing boat heeling hard under a towering
   or_p16_04:
     p: 16
-    note: a crowded 1980s stock exchange trading floor from above with traders waving paper slips and old green screens, warm light, no readable boards.
+    note: a crowded 1980s stock exchange trading floor seen from high behind, all the traders with their backs to the camera waving blank paper slips, wooden trading posts and deep grey box shaped glass
+      tube computer monitors with thick backs and dim green screens, corded telephones, warm light.
     w: 1920
     h: 1088
-    setting: a crowded 1980s stock exchange trading floor from above
+    setting: a crowded 1980s stock exchange trading floor seen from
     people: true
   or_p16_05:
     p: 16
@@ -458,10 +464,10 @@ images:
     setting: a warehouse shelf of plain returned cardboard parcels being
   or_p18_01:
     p: 18
-    note: an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light.
+    note: an almost empty open steel cash box with only three small plain copper pennies in the bottom on a dim writing desk, warm golden light.
     w: 1920
     h: 1088
-    setting: an almost empty open steel cash box with a
+    setting: an almost empty open steel cash box with only
   or_p18_02:
     p: 18
     note: a grand dim 1990 bank hall with a long marble counter, brass lamps and nobody there, cool light.
@@ -500,10 +506,10 @@ images:
     setting: a pile of brown 1990 wage envelopes on a
   or_p19_01:
     p: 19
-    note: a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp.
+    note: a wood panelled 1990 room at night with two empty old brown leather armchairs facing each other across a bare wooden desk, one closed brown folder lying flat between them, one brass lamp.
     w: 1920
     h: 1088
-    setting: a glass walled room at night with two empty
+    setting: a wood panelled 1990 room at night with two
   or_p19_02:
     p: 19
     note: a large boulder balanced on the very edge of a sheer cliff above a dark valley, storm sky.
@@ -549,16 +555,16 @@ images:
     setting: cardboard boxes packed with a desk plant and picture
   or_p21_01:
     p: 21
-    note: one lit desk in a huge dark empty work floor at night, a single empty chair turned toward the window, in warm golden light.
+    note: one lit 1990 wooden desk in a huge dark empty work floor at night, a single old brown leather swivel chair turned toward the window, warm golden light.
     w: 1920
     h: 1088
-    setting: one lit desk in a huge dark empty work
+    setting: one lit 1990 wooden desk in a huge dark
   or_p21_02:
     p: 21
-    note: an empty high backed swivel chair pushed back from a large desk, an open door behind with warm light spilling in.
+    note: an old high backed brown leather swivel chair of the 1990s pushed back from a large wooden desk, an open door behind with warm light spilling in.
     w: 1920
     h: 1088
-    setting: an empty high backed swivel chair pushed back from
+    setting: an old high backed brown leather swivel chair of
   or_p22_01:
     p: 22
     note: a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read.
@@ -597,10 +603,10 @@ images:
     setting: a brand new half inch computer tape reel in
   or_p23_04:
     p: 23
-    note: a 1992 server room with new beige cabinets and rows of small green lamps all lit, nobody there.
+    note: a 1992 computer room with low solid beige metal computer cabinets with slotted vents and small rows of green lamps, no glass doors, raised floor, nobody there.
     w: 1920
     h: 1088
-    setting: a 1992 server room with new beige cabinets and
+    setting: a 1992 computer room with low solid beige metal
   or_p24_01:
     p: 24
     note: a tall stack of closed ledgers tied with string on a long table in a wood panelled hearing room.
@@ -699,10 +705,10 @@ images:
     setting: a single microphone and an expert's armchair at the
   or_p27_03:
     p: 27
-    note: a modern data centre building under a bright sky filled with one enormous soft white cloud, calm morning.
+    note: a long windowless data centre building on the ground under a bright blue sky filled with one enormous soft white cloud, cooling units on its roof, calm morning, no equipment standing outdoors.
     w: 1920
     h: 1088
-    setting: a modern data centre building under a bright sky
+    setting: a long windowless data centre building on the ground
   or_p28_01:
     p: 28
     note: a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light.
@@ -734,6 +740,13 @@ images:
     w: 1920
     h: 1088
     setting: overhead view of a desk with several closed annual
+  or_p29_06:
+    p: 29
+    note: close view of a hand pulling one thick plain blue report binder out from a full archive shelf of identical binders with blank spines, warm side light.
+    w: 1920
+    h: 1088
+    setting: close view of a hand pulling one thick plain
+    people: true
   or_p29_02:
     p: 29
     note: a very large modern Californian campus of round glass company buildings around a lake seen from high above at noon.
@@ -821,10 +834,10 @@ images:
     setting: a medium view of new steel columns and roof
   or_p31_05:
     p: 31
-    note: a dawn aerial view of ten long low data centre buildings in two rows under construction on flat Texas land, cranes and trucks.
+    note: a dawn aerial view of ten separate long low buildings in two rows of five, all still under construction with open bare steel roof frames and no roofs, cranes and trucks on flat red Texas land.
     w: 1920
     h: 1088
-    setting: a dawn aerial view of ten long low data
+    setting: a dawn aerial view of ten separate long low
   or_p31_06:
     p: 31
     note: freshly marked out rectangular foundations in red dust stretching to the horizon with survey flags, high noon.
@@ -863,10 +876,10 @@ images:
     setting: looking steeply down on a floor crowded with dozens
   or_p32_06:
     p: 32
-    note: four tall stacks of folders beside one single short stack on a long table, warm light.
+    note: four very tall stacks of thick coloured folders standing together on the left and one single very low stack of just a few folders standing alone on the right, on a long table, warm light.
     w: 1920
     h: 1088
-    setting: four tall stacks of folders beside one single short
+    setting: four very tall stacks of thick coloured folders standing
   or_p32_07:
     p: 32
     note: a dark hall of machines with every rack slot filled and every light on, cables crowded, no empty space.
@@ -887,10 +900,10 @@ images:
     setting: the same kind of 2008 convention stage with two
   or_p32_10:
     p: 32
-    note: an empty warehouse with long bare shelving where computer servers would stand and a single crated server left at the door, dawn.
+    note: a long hall of tall empty black server racks with nothing at all inside them, bare shelf rails and hanging loose cables, one single crated server on a pallet at the end, cold dawn light.
     w: 1920
     h: 1088
-    setting: an empty warehouse with long bare shelving where computer
+    setting: a long hall of tall empty black server racks
   or_p33_01:
     p: 33
     note: two identical new swivel chairs being set side by side at a long table in a bright modern room, in cool blue light.
@@ -1020,7 +1033,7 @@ images:
     setting: a long dark server hall lighting up row by
   or_p37_02:
     p: 37
-    note: aerial view of a very large finished data centre campus in morning light with cooling plants steaming.
+    note: aerial view of a very large finished data centre campus of flat white roofed halls with rows of small rooftop fan units in morning light, green fields around, no towers, no chimneys, no steam.
     w: 1920
     h: 1088
     setting: aerial view of a very large finished data centre
@@ -1299,10 +1312,10 @@ images:
     setting: a long straight empty road running off into thick
   or_p45_03:
     p: 45
-    note: two technicians seen from behind wheeling a tall rack of computer trays out of one data hall aisle into another.
+    note: two technicians seen only from behind, their faces hidden, wheeling a tall rack of computer trays away down a data hall aisle.
     w: 1920
     h: 1088
-    setting: two technicians seen from behind wheeling a tall rack
+    setting: two technicians seen only from behind, their faces hidden,
     people: true
   or_p45_04:
     p: 45
@@ -1312,10 +1325,10 @@ images:
     setting: close view of a freshly installed AI server tray
   or_p46_01:
     p: 46
-    note: a long signing table with fresh contract folders and black pens set out in a bright room.
+    note: a long bare polished wooden table with a neat row of closed plain dark blue leather folders, one black pen lying beside each, empty black chairs, bright room, nobody there.
     w: 1920
     h: 1088
-    setting: a long signing table with fresh contract folders and
+    setting: a long bare polished wooden table with a neat
   or_p46_02:
     p: 46
     note: two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written.
@@ -1349,10 +1362,10 @@ images:
     setting: the domed US Capitol building at dusk under heavy
   or_p46_07:
     p: 46
-    note: a world globe close up with a red pin and a small closed padlock resting beside it, no lettering.
+    note: one smooth frosted deep blue glass sphere on a brass stand, completely plain with no map and no markings, a small closed brass padlock resting against its base, plain dark background.
     w: 1920
     h: 1088
-    setting: a world globe close up with a red pin
+    setting: one smooth frosted deep blue glass sphere on a
   or_p46_08:
     p: 46
     note: gaps in a row of folders on a shelf being filled with new ones, warm light.
@@ -1404,10 +1417,11 @@ images:
     setting: a large old brass balance scale on a dark
   or_p48_01:
     p: 48
-    note: a modern black three pointed speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light.
+    note: a modern black three pointed conference speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind
+      a window, cool blue light.
     w: 1920
     h: 1088
-    setting: a modern black three pointed speakerphone with small green
+    setting: a modern black three pointed conference speakerphone with no
   or_p48_02:
     p: 48
     note: a headset with a microphone resting on a closed leather notebook on a desk in a dim room, the keyboard of a laptop glowing beside it.
@@ -1422,10 +1436,10 @@ images:
     setting: extreme close view of rows of glowing AI accelerator
   or_p48_04:
     p: 48
-    note: a hand passing a payment card to a terminal with a plain green light over a shop counter.
+    note: a hand holding a plain green card with no writing just above a small flat smooth black disc like a coaster with one glowing green dot of light in its centre, nothing else on it, on a yellow counter.
     w: 1920
     h: 1088
-    setting: a hand passing a payment card to a terminal
+    setting: a hand holding a plain green card with no
     people: true
   or_p49_01:
     p: 49
@@ -1453,7 +1467,8 @@ images:
     setting: a pile of black graduation caps with gold tassels
   or_p49_05:
     p: 49
-    note: a 1977 garage workshop bench with a half built computer circuit board under a bare bulb.
+    note: a 1977 garage workshop bench with a half built bare brown circuit board with large round capacitors, through hole chips and loose coloured wires, a soldering iron, under one hanging bare light
+      bulb.
     w: 1920
     h: 1088
     setting: a 1977 garage workshop bench with a half built

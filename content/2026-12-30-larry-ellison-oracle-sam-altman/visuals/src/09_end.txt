@@ -1,11 +1,11 @@
 #CH Payoff | 49 | 51
 = 49 | k1 | A 2016 warning | Facts: transcript of the USC speech, 13 May 2016, by The Singju Post.
 Nobody knows yet | = | Nobody knows yet | key phrase | BL | wogc | c238 | D | a finished data centre hall at dawn with half the racks lit and half still dark and empty
-Back in 2016 | = | 2016: his first big idea | date | TR | wogw | c37 | D | an empty university graduation field at sunset with long rows of white chairs and a small stage
+Back in 2016 | = | 2016: Ellison looks back on his first big idea | date | TR | wogw | c37 | D | an empty university graduation field at sunset with long rows of white chairs and a small stage
 a warning | = | A warning to graduates. Not about AI | key phrase | BL | migw | c37 | D | a lectern with a single microphone on an outdoor stage lit by low golden sun, flowers beside it
 "When people start | = | "When people start telling you that you're crazy" | quote | R | cigw | c37 | D | a pile of black graduation caps with gold tassels on a table in warm evening light
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
-you just might | = | "you just might be on to the most important innovation" | quote | R | wigw | c37 | D | a 1977 garage workshop bench with a half built computer circuit board under a bare bulb
+you just might | = | "you just might be on to the most important innovation" | quote | R | wigw | c37 | D | a 1977 garage workshop bench with a half built bare brown circuit board with large round capacitors, through hole chips and loose coloured wires, a soldering iron, under one hanging bare light bulb
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Of course, the | = | "the other possibility is you're crazy" | quote | R | mogw | c37 | D | one graduation cap thrown high against a deep orange sunset sky
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California

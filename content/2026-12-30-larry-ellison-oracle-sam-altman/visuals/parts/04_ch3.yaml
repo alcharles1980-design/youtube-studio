@@ -46,7 +46,7 @@ scenes:
         'on': May 1990
   - f: Almost a third
     'on': Almost a third
-    t: 'Almost a third, taken back: our sum'
+    t: 'Almost a third of the profit, taken back: our sum'
     k: figure
     at: LB
     sh: c i g p c
@@ -87,8 +87,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: an almost empty open steel cash box with a
-    s: an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light
+    set: an almost empty open steel cash box with only
+    s: an almost empty open steel cash box with only three small plain copper pennies in the bottom on a dim writing desk, warm golden light
     rows:
     - c63
   - f: In the year
@@ -198,8 +198,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: a glass walled room at night with two empty
-    s: a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp
+    set: a wood panelled 1990 room at night with two
+    s: a wood panelled 1990 room at night with two empty old brown leather armchairs facing each other across a bare wooden desk, one closed brown folder lying flat between them, one brass lamp
     rows:
     - c254
   - f: was teetering on
@@ -292,8 +292,8 @@ scenes:
     k: quote
     at: R
     sh: m i g d w
-    set: one lit desk in a huge dark empty work
-    s: one lit desk in a huge dark empty work floor at night, a single empty chair turned toward the window, in warm golden light
+    set: one lit 1990 wooden desk in a huge dark
+    s: one lit 1990 wooden desk in a huge dark empty work floor at night, a single old brown leather swivel chair turned toward the window, warm golden light
     rows:
     - c74
     q:
@@ -306,8 +306,8 @@ scenes:
     k: quote
     at: R
     sh: m i g d w
-    set: an empty high backed swivel chair pushed back from
-    s: an empty high backed swivel chair pushed back from a large desk, an open door behind with warm light spilling in
+    set: an old high backed brown leather swivel chair of
+    s: an old high backed brown leather swivel chair of the 1990s pushed back from a large wooden desk, an open door behind with warm light spilling in
     rows:
     - c75
     q:
@@ -418,8 +418,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: a 1992 server room with new beige cabinets and
-    s: a 1992 server room with new beige cabinets and rows of small green lamps all lit, nobody there
+    set: a 1992 computer room with low solid beige metal
+    s: a 1992 computer room with low solid beige metal computer cabinets with slotted vents and small rows of green lamps, no glass doors, raised floor, nobody there
     rows:
     - c78
   src: 'Facts: Oracle 10-K for the year to May 1994; Computer History Museum, 12 June 2007.'

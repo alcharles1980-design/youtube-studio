@@ -14,7 +14,7 @@ If they leave | = | Guests leave, the man still owes | key phrase | BL | wigc | 
 By 30 November | = | 30 November 2026: not started yet | date | LB | woac | c133 | D | many empty building plots pegged out with ropes on flat brown land seen from high above
 G {"title":"Leases signed, not yet started","terms":[{"big":"$263bn","small":"30 November 2026, nearly all for data centres","claim":"c133","on":"263","colour":"yellow"}]}
 of leases | nearly all | Leases not yet started | key phrase | TR | migw | c133 | D | a long new windowless grey warehouse building with a security fence and a plain closed steel gate, bare ground, overcast morning, nothing stored outside
-That's nearly three | = | Against one year's expected sales | key phrase | LB | cigc | c141 | D | three tall identical stacks of sealed boxes beside a single one on a warehouse floor
+That's nearly three | = | Leases against one year's expected sales | key phrase | LB | cigc | c141 | D | three tall identical stacks of sealed boxes beside a single one on a warehouse floor
 G {"title":"Leases against sales","bars":[{"label":"Leases not yet started","value":263,"shown":"$263bn","colour":"yellow","claim":"c133","on":"nearly three"},{"label":"Sales expected, year to May 2027","value":90,"shown":"$90bn+","colour":"cyan","claim":"c140","on":"May 2027"}]}
 S Nearly three years of sales: our sum
 The leases run | = | Leases against the OpenAI deal | key phrase | LB | mogc | c134,c121 | D | a long straight row of identical long low white warehouse buildings with rooftop cooling units stretching to the horizon across flat Texas land, late sun, no signs
@@ -24,27 +24,27 @@ Oracle itself says | = | Leases and contracts typically don't line up | key phra
 Oracle has answers | no customer | No customer a tenth of sales | key phrase | LB | cigc | c261 | D | ten equal glass jars of coins in a row on a long table, soft daylight
 G {"title":"No customer was a tenth of sales","points":[{"when":"Year to May 2024","what":"under a tenth","claim":"c261","on":"no customer","state":"ok"},{"when":"Year to May 2025","what":"under a tenth","claim":"c261","on":"tenth","state":"ok"},{"when":"Year to May 2026","what":"under a tenth","claim":"c261","on":"May 2026","state":"ok"}]}
 But that says | = | Nothing about the years ahead | key phrase | TR | wogc | c261 | S | a long straight empty road running off into thick morning fog across flat land, the far distance hidden
-And when Microsoft | = | Microsoft gave a group of chips back | key phrase | BL | migc | c191 | D | two technicians seen from behind wheeling a tall rack of computer trays out of one data hall aisle into another !P
+And when Microsoft | = | Microsoft gave a group of chips back | key phrase | BL | migc | c191 | D | two technicians seen only from behind, their faces hidden, wheeling a tall rack of computer trays away down a data hall aisle !P
 Oracle says it | says it | Chips resold for 12 percent more, Oracle says | figure | LB | cigw | c191 | D | close view of a freshly installed AI server tray with gold heatsinks sliding into a lit rack
 G {"title":"One cluster of chips, Oracle's account","terms":[{"big":"12 percent more","small":"than Microsoft was paying, Oracle says","claim":"c191","on":"higher price","colour":"yellow"}]}
 = 46 | j4 | The order pile | Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle results release and call, 14 December 2026; our sums.
-Demand hasn't | Oracle signed | $42bn of new cloud contracts, September to November 2026 | figure | LB | migw | c194 | D | a long signing table with fresh contract folders and black pens set out in a bright room
-42 billion | of new cloud | New contracts kept coming | key phrase | TR | cigw | c194 | D | two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written
+Demand hasn't | = | Demand hasn't stopped | figure | LB | migw | c194 | D | a long bare polished wooden table with a neat row of closed plain dark blue leather folders, one black pen lying beside each, empty black chairs, bright room, nobody there
+Oracle signed | = | $42bn of new cloud contracts, September to November 2026 | key phrase | TR | cigw | c194 | D | two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written
 with Google, Meta | Google | New contracts: Google, Meta and others | key phrase | BL | cigw | c194 | D | a handshake between two people in dark jackets over a table with closed folders, only hands and sleeves !P
-Even so, more | = | More left than came in | key phrase | LB | cigc | c148,c142,c149 | D | loose papers lifting off the top of a tall stack of folders in a draught in a dim hall
+Even so, more | = | More orders left than came in | key phrase | LB | cigc | c148,c142,c149 | D | loose papers lifting off the top of a tall stack of folders in a draught in a dim hall
 G {"title":"Signed orders","bars":[{"label":"31 August 2026","value":664,"shown":"$664bn","colour":"cyan","claim":"c148","on":"more orders"},{"label":"30 November 2026","value":638,"shown":"$638bn","colour":"yellow","claim":"c142","on":"shrank"}]}
 S Down $26bn: our sum
 Oracle gives two | = | First: orders became sales | key phrase | BL | cigw | c295 | D | finished server racks with all green lights being handed over in a bright new hall, a clipboard on a crate
 And it took | restricts some | A US rule, November 2026 | date | LB | wogc | c287 | D | the domed US Capitol building at dusk under heavy cloud seen from across the lawn
 G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"we reduced remaining performance obligations","claim":"c287","on":"it took"},{"text":"restricting the provision of certain advanced computing services","claim":"c287","on":"restricts some"}]}
-for customers based | customers based | Customers headquartered in certain places | key phrase | BL | cogw | c287 | D | a world globe close up with a red pin and a small closed padlock resting beside it, no lettering
-Its finance chief | end of November | Most by the end of November, the rest in December | key phrase | LB | cigw | c267 | D | gaps in a row of folders on a shelf being filled with new ones, warm light
+for customers based | customers based | Customers headquartered in certain places | key phrase | BL | cogw | c287 | D | one smooth frosted deep blue glass sphere on a brass stand, completely plain with no map and no markings, a small closed brass padlock resting against its base, plain dark background
+Its finance chief | end of November | Replaced: most by the end of November, the rest in December | key phrase | LB | cigw | c267 | D | gaps in a row of folders on a shelf being filled with new ones, warm light
 G {"title":"Value of the removed contracts, Oracle says","points":[{"when":"By 30 November 2026","what":"most replaced","claim":"c267","on":"end of November","state":"on"},{"when":"Early December 2026","what":"the rest","claim":"c267","on":"early December","state":""}]}
 So an order | = | An order can leave without becoming a sale | key phrase | TR | cigc | c266 | S | one loose sheet of paper sliding off the top of a tall stack of brown folders and caught mid fall above the wooden floor, plain wall behind
-S About $46bn left another way: our rough sum
+S About $46bn of orders left another way: our rough sum
 = 47 | j5 | His own fortune | Facts: Oracle proxy statement, 25 September 2026; our sum.
-Ellison has his | = | His own fortune rides on it | key phrase | BL | migw | c99 | D | a large steel safe with its door half open showing bundles of blank share certificates inside, warm light
-In September 2026 | = | Pledged for personal loans | key phrase | LB | cigc | c101,c104 | D | a brown leather document case tied round with a thick red cord and sealed inside a glass case on a dark table, dark background
+Ellison has his | = | Ellison's own fortune rides on Oracle | key phrase | BL | migw | c99 | D | a large steel safe with its door half open showing bundles of blank share certificates inside, warm light
+In September 2026 | = | Oracle shares pledged for Ellison's loans | key phrase | LB | cigc | c101,c104 | D | a brown leather document case tied round with a thick red cord and sealed inside a glass case on a dark table, dark background
 G {"title":"His Oracle shares, September 2026 (our sum)","rings":[{"share":0.3565,"shown":"36%","label":"of his shares pledged","claim":"c104","on":"36","colour":"yellow"}]}
 S His holding includes options usable within 60 days
 were pledged | = | Shares pledged as security | key phrase | TR | wigc | c101 | D | the heavy round steel door of a bank vault standing half open, brass bars behind it, cool light
@@ -52,8 +52,8 @@ Some shareholders have | = | Some shareholders: worried | key phrase | BL | wigc
 while a committee | committee | Board committee: no material risk | label | BL | cigw | c102 | D | close view of a closed thick blue committee report with a pair of reading glasses resting on it
 so none big | big enough | "Material": big enough to matter | label | TR | migw | c102 | D | a large old brass balance scale on a dark wooden table in front of a plain deep green wall, one pan weighed down low by a thick stack of blank paper, the other pan high and empty, medium view, warm light, nobody there
 = 48 | j6 | What has to happen | Facts: CRN Asia, September 2025.
-And Ellison has | = | What has to happen, in Ellison's words | key phrase | BL | cigc | c238 | D | a modern black three pointed speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light
+And Ellison has | = | What has to happen, in Ellison's words | key phrase | BL | cigc | c238 | D | a modern black three pointed conference speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind a window, cool blue light
 On that same | = | The call of September 2025 | date | TR | migc | c238 | D | a headset with a microphone resting on a closed leather notebook on a desk in a dim room, the keyboard of a laptop glowing beside it
 all the money | = | Money spent training AI | key phrase | BL | wigw | c238 | D | extreme close view of rows of glowing AI accelerator chips with copper heat pipes inside an open server, warm orange lights, nobody there
-is going to | = | "translated into products that are sold" | quote | R | cogw | c238 | D | a hand passing a payment card to a terminal with a plain green light over a shop counter !P
+is going to | = | "translated into products that are sold" | quote | R | cogw | c238 | D | a hand holding a plain green card with no writing just above a small flat smooth black disc like a coaster with one glowing green dot of light in its centre, nothing else on it, on a yellow counter !P
 Q Larry Ellison;9 September 2025;On the results call, as reported by CRN

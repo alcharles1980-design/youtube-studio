@@ -131,7 +131,7 @@ scenes:
     - c133
   - f: That's nearly three
     'on': That's nearly three
-    t: Against one year's expected sales
+    t: Leases against one year's expected sales
     k: key phrase
     at: LB
     sh: c i g p c
@@ -236,8 +236,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p c
-    set: two technicians seen from behind wheeling a tall rack
-    s: two technicians seen from behind wheeling a tall rack of computer trays out of one data hall aisle into another
+    set: two technicians seen only from behind, their faces hidden,
+    s: two technicians seen only from behind, their faces hidden, wheeling a tall rack of computer trays away down a data hall aisle
     rows:
     - c191
     people: true
@@ -265,18 +265,18 @@ scenes:
   headline: The order pile
   pics:
   - f: Demand hasn't
-    'on': Oracle signed
-    t: $42bn of new cloud contracts, September to November 2026
+    'on': Demand hasn't
+    t: Demand hasn't stopped
     k: figure
     at: LB
     sh: m i g p w
-    set: a long signing table with fresh contract folders and
-    s: a long signing table with fresh contract folders and black pens set out in a bright room
+    set: a long bare polished wooden table with a neat
+    s: a long bare polished wooden table with a neat row of closed plain dark blue leather folders, one black pen lying beside each, empty black chairs, bright room, nobody there
     rows:
     - c194
-  - f: 42 billion
-    'on': of new cloud
-    t: New contracts kept coming
+  - f: Oracle signed
+    'on': Oracle signed
+    t: $42bn of new cloud contracts, September to November 2026
     k: key phrase
     at: TR
     sh: c i g p w
@@ -297,7 +297,7 @@ scenes:
     people: true
   - f: Even so, more
     'on': Even so, more
-    t: More left than came in
+    t: More orders left than came in
     k: key phrase
     at: LB
     sh: c i g p c
@@ -358,13 +358,13 @@ scenes:
     k: key phrase
     at: BL
     sh: c o g p w
-    set: a world globe close up with a red pin
-    s: a world globe close up with a red pin and a small closed padlock resting beside it, no lettering
+    set: one smooth frosted deep blue glass sphere on a
+    s: one smooth frosted deep blue glass sphere on a brass stand, completely plain with no map and no markings, a small closed brass padlock resting against its base, plain dark background
     rows:
     - c287
   - f: Its finance chief
     'on': end of November
-    t: Most by the end of November, the rest in December
+    t: 'Replaced: most by the end of November, the rest in December'
     k: key phrase
     at: LB
     sh: c i g p w
@@ -395,7 +395,7 @@ scenes:
     s: one loose sheet of paper sliding off the top of a tall stack of brown folders and caught mid fall above the wooden floor, plain wall behind
     rows:
     - c266
-    small: 'About $46bn left another way: our rough sum'
+    small: 'About $46bn of orders left another way: our rough sum'
   src: 'Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle results release and call, 14 December 2026; our sums.'
 - p: 47
   id: j5
@@ -403,7 +403,7 @@ scenes:
   pics:
   - f: Ellison has his
     'on': Ellison has his
-    t: His own fortune rides on it
+    t: Ellison's own fortune rides on Oracle
     k: key phrase
     at: BL
     sh: m i g p w
@@ -413,7 +413,7 @@ scenes:
     - c99
   - f: In September 2026
     'on': In September 2026
-    t: Pledged for personal loans
+    t: Oracle shares pledged for Ellison's loans
     k: key phrase
     at: LB
     sh: c i g p c
@@ -483,8 +483,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a modern black three pointed speakerphone with small green
-    s: a modern black three pointed speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light
+    set: a modern black three pointed conference speakerphone with no
+    s: a modern black three pointed conference speakerphone with no keypad and no screen, just a round speaker grille and three small green lights, in the middle of a long dark table, city night behind a window, cool blue light
     rows:
     - c238
   - f: On that same
@@ -513,8 +513,8 @@ scenes:
     k: quote
     at: R
     sh: c o g d w
-    set: a hand passing a payment card to a terminal
-    s: a hand passing a payment card to a terminal with a plain green light over a shop counter
+    set: a hand holding a plain green card with no
+    s: a hand holding a plain green card with no writing just above a small flat smooth black disc like a coaster with one glowing green dot of light in its centre, nothing else on it, on a yellow counter
     rows:
     - c238
     people: true

@@ -35,8 +35,8 @@ scenes:
     k: date
     at: BL
     sh: m o g p c
-    set: the window of a 1940s passenger train at night
-    s: the window of a 1940s passenger train at night seen from inside the dim carriage, a small suitcase and a folded baby blanket on the seat, city lights sliding by
+    set: the window of a 1940s railway carriage at night
+    s: the window of a 1940s railway carriage at night seen from inside the dim wooden panelled compartment with deep red cloth seats and a small brass lamp, a brown leather suitcase and a folded baby blanket on the seat, no fluorescent lights
     rows:
     - c03
   - f: '"I believed until'
@@ -80,7 +80,7 @@ scenes:
     - c13
   - f: and he couldn't
     'on': couldn't turn
-    t: He could not become that person
+    t: Ellison could not become that person
     k: key phrase
     at: TR
     sh: w i g p c
@@ -153,7 +153,7 @@ scenes:
       where: His account, to the graduates
   - f: he told the
     'on': graduates
-    t: His account of the divorce
+    t: Ellison's account of the divorce
     k: key phrase
     at: TR
     sh: w o g p w
@@ -168,7 +168,7 @@ scenes:
   pics:
   - f: What he could
     'on': programs
-    t: Programs paid more than a professor earned, he said
+    t: Programs paid more than a professor earned, Ellison said
     k: key phrase
     at: TR
     sh: c i g p w
@@ -178,7 +178,7 @@ scenes:
     - c18
   - f: tenured professor was
     'on': professor
-    t: His account, from 1997
+    t: Ellison's account, from 1997
     k: date
     at: BL
     sh: w i g p w
@@ -235,12 +235,12 @@ scenes:
     - c34
   - f: He put in
     'on': 1,200 dollars
-    t: 'All the money in his pocket: $1,200'
+    t: 'All the money in Ellison''s pocket: $1,200'
     k: figure
     at: BL
     sh: c i g p w
-    set: an old brown leather wallet turned inside out and
-    s: an old brown leather wallet turned inside out and empty beside a small heap of plain worn coins with smooth blank faces on a scratched wooden desk, close view, warm lamp
+    set: an old brown leather wallet lying on a scratched
+    s: an old brown leather wallet lying on a scratched wooden desk beside one thick folded bundle of cash held by a rubber band, seen exactly edge on so that only the thin layered paper edges show and no face of any note, no coins, close view, warm lamp
     rows:
     - c38
   src: 'Facts: Oracle 10-K for the year to May 1994; IBM history page; Academy of Achievement interview, 22 May 1997; Philippine Star, 26 November 2007.'
@@ -260,7 +260,7 @@ scenes:
     - c36
   - f: but that it
     'on': never be
-    t: Too slow to be useful, they said
+    t: 'They said: too slow to be useful'
     k: key phrase
     at: TR
     sh: c i g p w

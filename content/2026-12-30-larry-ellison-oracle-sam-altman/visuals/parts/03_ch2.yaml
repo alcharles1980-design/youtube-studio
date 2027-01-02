@@ -101,8 +101,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: an old desk spike stacked high with curled unpaid
-    s: an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable
+    set: an old desk spike stacked high with curled plain
+    s: an old desk spike stacked high with curled plain unpaid bill slips seen edge on, blank paper, cluttered 1970s desk, harsh lamp
     rows:
     - c31
   - f: The first customer
@@ -111,13 +111,13 @@ scenes:
     k: label
     at: TR
     sh: w o g p c
-    set: a guarded steel gate and a lit guard hut
-    s: a guarded steel gate and a lit guard hut on a lonely road through a dense Virginia wood at dusk, late 1970s, no signs
+    set: a closed steel gate and a lit grey guard
+    s: a closed steel gate and a lit grey guard hut on a lonely road through a Virginia forest in winter, tall leafless oak and beech trees and dark pines, frost and brown fallen leaves, grey dusk, no signs
     rows:
     - c23
   - f: The first copy
     'on': The first copy
-    t: 'First copy: $48,000, by his 2007 account'
+    t: 'First copy: $48,000, Ellison said in 2007'
     k: figure
     at: TR
     sh: c i g p w
@@ -127,7 +127,7 @@ scenes:
     - c25
   - f: and Ellison said
     'on': nine months
-    t: The payment took nine months, he said
+    t: The payment took nine months, Ellison said
     k: figure
     at: BL
     sh: c i g p c
@@ -146,10 +146,11 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p w
-    set: a long room full of new wooden desks still
-    s: a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows
+    set: a full busy 1980s office floor seen from behind
+    s: a full busy 1980s office floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning light through tall windows
     rows:
     - c44
+    people: true
   - f: '"I never expected'
     'on': '"I never expected'
     t: '"I never expected the company to grow beyond 50 people"'
@@ -180,8 +181,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: stacks of gold coins on a dark table in
-    s: stacks of gold coins on a dark table in a row, each stack twice as tall as the one before, warm light
+    set: a staircase of five neat stacks of smooth plain
+    s: a staircase of five neat stacks of smooth plain gold discs on a dark table, each stack about twice as tall as the one to its left, the first only two discs high and the last very tall, warm light
     rows:
     - c44
   src: 'Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.'
@@ -233,8 +234,9 @@ scenes:
     k: date
     at: TR
     sh: w i g p w
-    set: a crowded 1980s stock exchange trading floor from above
-    s: a crowded 1980s stock exchange trading floor from above with traders waving paper slips and old green screens, warm light, no readable boards
+    set: a crowded 1980s stock exchange trading floor seen from
+    s: a crowded 1980s stock exchange trading floor seen from high behind, all the traders with their backs to the camera waving blank paper slips, wooden trading posts and deep grey box shaped glass tube computer monitors with thick backs and dim green
+      screens, corded telephones, warm light
     rows:
     - c43
     people: true

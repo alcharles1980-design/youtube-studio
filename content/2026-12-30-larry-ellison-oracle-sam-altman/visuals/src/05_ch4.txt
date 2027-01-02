@@ -1,9 +1,9 @@
 #CH Chapter 4: Gibberish | 25 | 29
 = 25 | g1 | Winning again | Facts: Oracle 10-K for the year to May 1994; Academy of Achievement interview, 22 May 1997.
-By then, Oracle | = | Making money again | key phrase | BL | wogw | c79 | D | a busy shipping room with plain brown cardboard cartons with nothing printed on them rolling along a roller conveyor toward an open loading door, bright sunlight
+By then, Oracle | = | Oracle making money again | key phrase | BL | wogw | c79 | D | a busy shipping room with plain brown cardboard cartons with nothing printed on them rolling along a roller conveyor toward an open loading door, bright sunlight
 with a profit | 283.7 | Year to May 1994 | date | LB | woac | c79 | D | a 1990s Californian corporate campus of curved mirrored glass towers beside a lagoon seen from high above in clear sun
 G {"title":"Profit, year to May 1994","terms":[{"big":"$283.7m","small":"three years after a $12.4m loss","claim":"c79","on":"283.7","colour":"yellow"}]}
-Ellison wanted the | = | He wanted the top spot | key phrase | BL | cogw | c82 | S | the top step of a white winners podium standing empty in bright stadium light, close view
+Ellison wanted the | = | Ellison wanted the top spot | key phrase | BL | cogw | c82 | S | the top step of a white winners podium standing empty in bright stadium light, close view
 "to become the | = | "to become the number one software company in the world" | quote | R | wogw | c82 | D | a slowly turning large globe on a stand in a bright 1997 glass company lobby, afternoon sun
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 That's my job | = | "That's what I'm paid for" | quote | R | migc | c82 | D | an empty 1997 meeting hall with a long glass table and one chair pulled out at its head, city towers outside
@@ -15,9 +15,9 @@ In September 2008 | = | September 2008 | date | BL | wigw | c85 | D | a bright 2
 "It's really complete | = | "It's really complete gibberish" | quote | R | cigw | c85 | D | a white armchair under a spotlight on an empty convention stage with a glass of water on a small table beside it
 Q Larry Ellison;September 2008;As transcribed by InformationWeek
 = 27 | g3 | Now the expert | Facts: TechCrunch, 30 May 2012. Our reading.
-The man who | = | Once he ignored the experts | key phrase | BL | cigc | c36 | D | an old green chalkboard from the 1970s with faded diagrams of boxes and arrows, a worn wooden chair in front of it
+The man who | = | Once Ellison ignored the experts | key phrase | BL | cigc | c36 | D | an old green chalkboard from the 1970s with faded diagrams of boxes and arrows, a worn wooden chair in front of it
 was now the | expert himself | Now Ellison was the expert: our reading | key phrase | TR | migw | c85 | D | a single microphone and an expert's armchair at the front of a packed computer convention hall seen from the back of the stage, warm light, seats in soft blur
-In fairness, by | = | 2012: "I'm no longer resisting the name" | date | TR | wogw | c87 | D | a modern data centre building under a bright sky filled with one enormous soft white cloud, calm morning
+In fairness, by | = | 2012: "I'm no longer resisting the name" | date | TR | wogw | c87 | D | a long windowless data centre building on the ground under a bright blue sky filled with one enormous soft white cloud, cooling units on its roof, calm morning, no equipment standing outdoors
 S Said 30 May 2012, as reported by TechCrunch
 = 28 | g4 | 2014 | Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.
 In September 2014 | = | September 2014, after 37 years | date | BL | cigw | c93,c95 | D | a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light !P
@@ -25,14 +25,20 @@ and became chairman | chairman | Now chairman and technology chief | key phrase 
 That summer, renting | = | Summer 2014: still tiny | key phrase | LB | wigc | c89,c90 | D | one single small black server cabinet standing completely alone in the middle of a huge empty white room with a bare floor, nothing else, bright light from one side
 G {"title":"Renting out computing power, three months","bars":[{"label":"June to August 2014","value":0.138,"shown":"$138m","colour":"cyan","claim":"c89","on":"renting out"},{"label":"September to November 2026","value":10.037,"shown":"$10.0bn","colour":"yellow","claim":"c90","on":"OpenAI"}]}
 S What Oracle counts in this line has changed
-brought in less | less than | Under 2 cents of each dollar, 2014: our sum | figure | BL | cigw | c298,c269 | D | two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view
+brought in less | less than | 2014: under 2 cents of each sales dollar, our sum | figure | BL | cigw | c298,c269 | D | two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view
 = 29 | g5 | Since the wall | Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.
-To see how | pulled its | Yearly sales, years to 31 May | key phrase | TR | miaw | c276,c277,c278 | D | overhead view of a desk with several closed annual report binders laid out in a row, a pencil and a pocket calculator
-G {"title":"Sales, years to May 1990 to 1994","bars":[{"label":"1990","value":0.916,"shown":"$0.92bn","colour":"cyan","claim":"c49","on":"To see"},{"label":"1991","value":1.028,"shown":"$1.03bn","colour":"cyan","claim":"c55","on":"Oracle had"},{"label":"1992","value":1.178,"shown":"$1.18bn","colour":"cyan","claim":"c276","on":"since the wall"},{"label":"1993","value":1.503,"shown":"$1.50bn","colour":"cyan","claim":"c277","on":"pulled"},{"label":"1994","value":2.001,"shown":"$2.00bn","colour":"cyan","claim":"c278","on":"filings"}]}
-From about 1 | = | The years in between: not in our figures | key phrase | LB | woaw | c241 | D | a very large modern Californian campus of round glass company buildings around a lake seen from high above at noon
-G {"title":"Sales by year, to 31 May","bars":[{"label":"1991","value":1.028,"shown":"$1.0bn","colour":"cyan","claim":"c55","on":"they had grown"},{"label":"1995 to 2016: gap","value":0,"shown":"","colour":"cyan","claim":"c55","on":"had grown"},{"label":"2017","value":37.792,"shown":"$37.8bn","colour":"yellow","claim":"c241","on":"37.8"}]}
-But the next | = | Four years: up only 7%, our sum | figure | LB | cigc | c241,c242,c244 | D | a flat calm grey lake with one still rowing boat under an overcast sky
+To see how | = | How Oracle has done since 1991 | key phrase | TR | miaw | c276,c277,c278 | D | overhead view of a desk with several closed annual report binders laid out in a row, a pencil and a pocket calculator
+ID or_p29_01
+we pulled | = | Yearly sales, years to 31 May, from its filings | key phrase | BL | cigc | c276,c277,c278 | D | close view of a hand pulling one thick plain blue report binder out from a full archive shelf of identical binders with blank spines, warm side light !P
+ID or_p29_06
+From about 1 | = | The years in between: not shown | key phrase | LB | woaw | c241 | D | a very large modern Californian campus of round glass company buildings around a lake seen from high above at noon
+G {"title":"Sales by year, to 31 May","bars":[{"label":"1991","value":1.028,"shown":"$1.0bn","colour":"cyan","claim":"c55","on":"they had grown"},{"label":"1992 to 2016: not shown","value":0,"shown":"","colour":"cyan","claim":"c55","on":"had grown"},{"label":"2017","value":37.792,"shown":"$37.8bn","colour":"yellow","claim":"c241","on":"37.8"}]}
+ID or_p29_02
+But the next | = | Four years: sales up only 7%, our sum | figure | LB | cigc | c241,c242,c244 | D | a flat calm grey lake with one still rowing boat under an overcast sky
 G {"title":"Sales, years to 31 May","bars":[{"label":"2017","value":37.792,"shown":"$37.8bn","colour":"cyan","claim":"c241","on":"next"},{"label":"2018","value":39.383,"shown":"$39.4bn","colour":"cyan","claim":"c279","on":"next"},{"label":"2019","value":39.506,"shown":"$39.5bn","colour":"cyan","claim":"c280","on":"four"},{"label":"2020","value":39.068,"shown":"$39.1bn","colour":"cyan","claim":"c281","on":"years"},{"label":"2021","value":40.479,"shown":"$40.5bn","colour":"yellow","claim":"c242","on":"7 percent"}]}
+ID or_p29_03
 Our reading is | = | Our reading: late to the cloud | key phrase | TR | wogc | c244 | D | a half finished steel building frame with one crane in the foreground and far behind it a long finished windowless white warehouse with lit doors on a flat plain at dusk
-S Up 66% in the five years after 2021: our sum
+S Sales up 66% in the five years after 2021: our sum
+ID or_p29_04
 though the figures | figures alone | The figures alone can't show why | key phrase | LB | migw | c245 | D | a tall crooked tower of thick old bound ledgers stacked on a small round table in the corner of a dim archive, one window high up, dust in the light
+ID or_p29_05

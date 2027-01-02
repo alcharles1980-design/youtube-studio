@@ -56,7 +56,7 @@ scenes:
   pics:
   - f: The terms aren't
     'on': terms aren't
-    t: 'Terms: not public'
+    t: 'Who pays how much, and when: not public'
     k: key phrase
     at: TR
     sh: m i g p c
@@ -193,7 +193,7 @@ scenes:
   pics:
   - f: His story starts
     'on': giving up
-    t: First, what he gave up
+    t: First, what Ellison gave up
     k: key phrase
     at: TR
     sh: m i g p c

@@ -144,7 +144,7 @@ scenes:
         'on': November
   - f: Oracle spent 143
     'on': Oracle spent 143
-    t: '$143 on equipment and buildings: our sum'
+    t: '$143 spent on building per $100 of sales: our sum'
     k: figure
     at: TR
     sh: c i g p c
@@ -154,7 +154,7 @@ scenes:
     - c165
   - f: Even with some
     'on': building took
-    t: More out than came in
+    t: More cash out than in
     k: key phrase
     at: LB
     sh: c i g p c
@@ -483,11 +483,11 @@ scenes:
     g:
       title: One building, paid now, counted over years
       list:
-      - n: $
+      - n: ' '
         text: 'The cash: paid when it is built'
         claim: c296
         'on': because
-      - n: '%'
+      - n: ' '
         text: 'The cost in the profit: spread over the years of use'
         claim: c296
         'on': bit by bit
