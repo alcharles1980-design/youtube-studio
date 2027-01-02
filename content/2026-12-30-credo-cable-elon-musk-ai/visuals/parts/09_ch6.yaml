@@ -115,7 +115,7 @@ scenes:
   pics:
   - f: Credo already sold
     'on': sold some parts
-    t: Already sold some parts for light
+    t: Light parts
     k: label
     at: TR
     sh: m i a p c
@@ -157,7 +157,7 @@ scenes:
     - c142
   - f: and it was
     'on': 1.3 billion
-    t: A deal worth $1.3bn
+    t: The price
     k: figure
     at: LB
     sh: w i g p w
@@ -225,7 +225,7 @@ scenes:
   pics:
   - f: Less than six
     'on': six weeks later
-    t: Less than six weeks later
+    t: Soon after
     k: date
     at: BL
     sh: m o g p w
@@ -287,7 +287,7 @@ scenes:
     - c131
   - f: for 249 million
     'on': 249 million
-    t: $249M, paid in SpaceX shares
+    t: In shares
     k: figure
     at: LB
     sh: m i g p w
@@ -304,7 +304,7 @@ scenes:
     - c131
   - f: SpaceX's filing
     'on': replace a single cable
-    t: The filing names no cable to replace
+    t: No cable named
     k: key phrase
     at: BL
     sh: m i a d c
@@ -354,7 +354,7 @@ scenes:
   pics:
   - f: On a call
     'on': 600 million
-    t: 'Light sales: over $600M, his forecast'
+    t: His forecast
     k: figure
     at: LB
     sh: w i g p c
@@ -389,7 +389,7 @@ scenes:
     - c224
   - f: than the whole
     'on': two years earlier
-    t: 'Fiscal 2025: all sales $436.8M'
+    t: All sales
     k: figure
     at: BL
     sh: w i g p c
@@ -441,7 +441,7 @@ scenes:
     - c257
   - f: Brennan said he
     'on': wasn't concerned
-    t: He said he wasn't concerned
+    t: Not concerned
     k: key phrase
     at: TR
     sh: w o g p w

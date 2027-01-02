@@ -112,7 +112,7 @@ scenes:
     - c22
   - f: on a page
     'on': a page
-    t: On a page of Credo's website
+    t: Credo's page
     k: date
     at: TR
     sh: c i a d c
@@ -156,7 +156,7 @@ scenes:
     - c12
   - f: there it was
     'on': it was xAI
-    t: There, it was xAI
+    t: xAI
     k: name
     at: TR
     sh: c i g p w
@@ -296,7 +296,7 @@ scenes:
     - c21
   - f: At worst, that's
     'on': 30 hours
-    t: 'At worst: thirty hours in a hundred'
+    t: At worst
     k: figure
     at: BL
     sh: w i g p w

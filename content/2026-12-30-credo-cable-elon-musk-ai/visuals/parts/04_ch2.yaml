@@ -34,7 +34,7 @@ scenes:
   pics:
   - f: Job Lam and
     'on': Job Lam
-    t: Job Lam and Lawrence Cheng
+    t: The founders
     k: name
     at: TR
     sh: w o a p w
@@ -67,7 +67,7 @@ scenes:
     - c81
   - f: and both helped
     'on': found Credo
-    t: Credo founded, 2008
+    t: Credo founded
     k: date
     at: TR
     sh: m i g d c
@@ -88,7 +88,7 @@ scenes:
   pics:
   - f: Brennan was still
     'on': 11 years
-    t: 'Brennan: 11 years at Marvell'
+    t: Brennan then
     k: figure
     at: BL
     sh: w o g p c
@@ -110,7 +110,7 @@ scenes:
     - c84
   - f: and he took over
     'on': December 2013
-    t: Credo's chief since December 2013
+    t: Brennan arrives
     k: date
     at: TR
     sh: m i g p w
@@ -242,7 +242,7 @@ scenes:
   pics:
   - f: Looking back
     'on': December 2026
-    t: Looking back, December 2026
+    t: Looking back
     k: date
     at: BL
     sh: w i g p c
@@ -289,7 +289,7 @@ scenes:
     - c220
   - f: so by the time
     'on': six years
-    t: About six years before xAI asked
+    t: Already at work
     k: figure
     at: TR
     sh: w o g p w
@@ -318,7 +318,7 @@ scenes:
   pics:
   - f: In between
     'on': January 2022
-    t: '27 January 2022: Nasdaq listing'
+    t: Nasdaq listing
     k: date
     at: TR
     sh: w o g p c
@@ -358,7 +358,7 @@ scenes:
   pics:
   - f: Credo's sales for
     'on': 106 million
-    t: 'Sales, year to April 2022: $106.5M'
+    t: Yearly sales
     k: figure
     at: LB
     sh: w i g p c
@@ -384,7 +384,7 @@ scenes:
     - c223
   - f: about a fifth
     'on': a fifth
-    t: About a fifth, our sum
+    t: Our sum
     k: key phrase
     at: TR
     sh: c i a p w
@@ -424,7 +424,7 @@ scenes:
     - c99
   - f: Brennan said in
     'on': December 2024
-    t: Brennan, December 2024
+    t: Barely discussed
     k: date
     at: BL
     sh: w i g p c

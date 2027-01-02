@@ -29,7 +29,7 @@ scenes:
     - c74
   - f: In September 2025
     'on': seven metres
-    t: 'September 2025: 7 metres the maximum'
+    t: The maximum
     k: figure
     at: LB
     sh: m i a p c
@@ -77,7 +77,7 @@ scenes:
     - c151
   - f: Neither is further
     'on': further than today
-    t: Neither reaches further than today
+    t: No further
     k: key phrase
     at: TR
     sh: m o g p w
@@ -172,7 +172,7 @@ scenes:
     - c117
   - f: Broadcom is on
     'on': own list
-    t: 'Broadcom: on Credo''s list of rivals'
+    t: Rivals
     k: name
     at: TR
     sh: m o g p c
@@ -257,7 +257,7 @@ scenes:
     - c84
   - f: launched its own
     'on': 8 December 2026
-    t: 'Marvell launch: 8 December 2026'
+    t: Marvell launch
     k: date
     at: BL
     sh: m i g d w
@@ -278,7 +278,7 @@ scenes:
   pics:
   - f: With an optional
     'on': 12 metres
-    t: Marvell claims up to 12 metres
+    t: Marvell's claim
     k: figure
     at: LB
     sh: w i g p c
@@ -338,7 +338,7 @@ scenes:
     - c119
   - f: Part of his
     'on': pay rides
-    t: His pay rides on sales and shares
+    t: His pay
     k: key phrase
     at: TR
     sh: c i a d w
@@ -387,7 +387,7 @@ scenes:
     - c119
   - f: Never in history
     'on': Never in history
-    t: Light never beat copper there, he claims
+    t: His claim
     k: key phrase
     at: TR
     sh: w o g p w

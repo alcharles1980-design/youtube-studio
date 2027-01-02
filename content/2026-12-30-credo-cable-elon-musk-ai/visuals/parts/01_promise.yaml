@@ -141,7 +141,7 @@ scenes:
     - c229
   - f: Credo says
     'on': replacing light
-    t: Replacing light, Credo says
+    t: Credo says
     k: key phrase
     at: TR
     sh: m i a p w

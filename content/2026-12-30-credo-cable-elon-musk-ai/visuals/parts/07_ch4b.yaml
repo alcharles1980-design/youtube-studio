@@ -30,7 +30,7 @@ scenes:
     - c202
   - f: Credo's sales for
     'on': 272 million
-    t: Sales up about $272M in a year
+    t: Sales up
     k: figure
     at: TR
     sh: w o a p w
@@ -57,7 +57,7 @@ scenes:
     - c198
   - f: About 85 percent
     'on': 85 percent
-    t: About 85% from this buyer
+    t: One buyer
     k: figure
     at: LB
     sh: w i g p c
@@ -78,7 +78,7 @@ scenes:
     - c202
   - f: and everyone else
     'on': everyone else
-    t: Everyone else together grew
+    t: The rest grew
     k: key phrase
     at: BL
     sh: w o g p w
@@ -126,7 +126,7 @@ scenes:
     - c55
   - f: We followed the
     'on': six quarters
-    t: Six quarters, from August 2025
+    t: Six quarters
     k: label
     at: TR
     sh: c i a d w
@@ -189,7 +189,7 @@ scenes:
   pics:
   - f: The quarter the
     'on': smallest of the six
-    t: 'Quarter ending: smallest of the six'
+    t: Smallest quarter
     k: figure
     at: LB
     sh: w o g p c
@@ -242,7 +242,7 @@ scenes:
     - c45
   - f: Sales to that
     'on': nearly halved
-    t: Nearly halved, later doubled
+    t: Halved, then doubled
     k: key phrase
     at: BL
     sh: m o g p w
@@ -304,7 +304,7 @@ scenes:
     - c231
   - f: In the year
     'on': 63 percent
-    t: 'One customer: 63% of sales'
+    t: One customer
     k: figure
     at: LB
     sh: w i g p w
@@ -322,7 +322,7 @@ scenes:
     - c231
   - f: nearly two dollars
     'on': two dollars
-    t: Nearly two in every three dollars
+    t: Of every dollar
     k: figure
     at: TR
     sh: c i a p w
@@ -417,7 +417,7 @@ scenes:
   pics:
   - f: His finance chief
     'on': three to five
-    t: Three to five big customers, he expects
+    t: His forecast
     k: figure
     at: TR
     sh: w o a p c
@@ -435,7 +435,7 @@ scenes:
     - c124
   - f: each worth more
     'on': a tenth
-    t: Each above a tenth of sales
+    t: Each one
     k: figure
     at: BL
     sh: c i a p c

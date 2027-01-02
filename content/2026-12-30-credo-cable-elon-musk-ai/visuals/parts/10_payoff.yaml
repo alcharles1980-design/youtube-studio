@@ -78,7 +78,7 @@ scenes:
     - c26
   - f: it's growing fast
     'on': makes a profit
-    t: Growing fast and profitable
+    t: Growing fast
     k: key phrase
     at: TR
     sh: m o g p w
@@ -129,7 +129,7 @@ scenes:
   pics:
   - f: One customer made
     'on': about half
-    t: 'One customer: about half of sales'
+    t: One customer
     k: figure
     at: TR
     sh: c i a p w
@@ -148,7 +148,7 @@ scenes:
     - c05
   - f: and ten made
     'on': 90 percent
-    t: 'Ten customers: about 90%'
+    t: Ten customers
     k: figure
     at: BL
     sh: c i a p w
@@ -178,7 +178,7 @@ scenes:
     - c166
   - f: and in some
     'on': cancel orders
-    t: Some orders can be cancelled, no penalty
+    t: Can cancel
     k: key phrase
     at: TR
     sh: c i a d c
@@ -199,7 +199,7 @@ scenes:
   pics:
   - f: When Credo's largest
     'on': cut its forecast
-    t: '2023: the largest customer cut'
+    t: The cut
     k: date
     at: BL
     sh: w o g p c
@@ -228,7 +228,7 @@ scenes:
     - c227
   - f: sales fell by
     'on': two fifths
-    t: Down 41% in one quarter
+    t: Sales fell
     k: figure
     at: TR
     sh: w i g p c
@@ -333,7 +333,7 @@ scenes:
     - c128
   - f: Marvell expects
     'on': first three months
-    t: 'Marvell cables: expected January-March 2027'
+    t: Watch Marvell
     k: date
     at: BL
     sh: m o g p c
@@ -361,7 +361,7 @@ scenes:
     - c127
   - f: And Credo's next
     'on': no date
-    t: 'Next results: no date yet'
+    t: Watch results
     k: date
     at: TR
     sh: c i g p w
@@ -378,7 +378,7 @@ scenes:
     - c238
   - f: will show whether
     'on': still half
-    t: Is one buyer still half?
+    t: Still half?
     k: key phrase
     at: LB
     sh: w i g p c

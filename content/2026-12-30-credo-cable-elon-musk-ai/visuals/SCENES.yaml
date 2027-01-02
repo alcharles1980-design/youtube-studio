@@ -634,7 +634,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: Replacing light, Credo says
+      words: Credo says
       arrives_on: replacing light
       place: top right
       at_about_s: 80.26
@@ -862,7 +862,7 @@ scenes:
     seconds: 3.46
     text:
       type: date
-      words: On a page of Credo's website
+      words: Credo's page
       arrives_on: a page
       place: top right
       at_about_s: 113.82
@@ -940,7 +940,7 @@ scenes:
     seconds: 1.54
     text:
       type: name
-      words: There, it was xAI
+      words: xAI
       arrives_on: it was xAI
       place: top right
       at_about_s: 124.57
@@ -1199,7 +1199,7 @@ scenes:
     seconds: 3.46
     text:
       type: figure
-      words: 'At worst: thirty hours in a hundred'
+      words: At worst
       arrives_on: 30 hours
       place: bottom left
       at_about_s: 160.64
@@ -1551,7 +1551,7 @@ scenes:
     seconds: 2.31
     text:
       type: figure
-      words: 18 racks become 6
+      words: Packed tighter
       arrives_on: become 6
       place: lower band, full width
       at_about_s: 214.44
@@ -1775,7 +1775,7 @@ scenes:
     seconds: 4.62
     text:
       type: figure
-      words: 'xAI: stretch 3 metres to 7'
+      words: The ask
       arrives_on: stretch it
       place: top right
       at_about_s: 242.93
@@ -1852,7 +1852,7 @@ scenes:
     seconds: 4.62
     text:
       type: figure
-      words: Reached before, at half speed
+      words: Half speed
       arrives_on: seven metres before
       place: top right
       at_about_s: 254.54
@@ -1988,7 +1988,7 @@ scenes:
     seconds: 3.46
     text:
       type: date
-      words: September 2026, a number from xAI
+      words: From xAI
       arrives_on: September 2026
       place: bottom left
       at_about_s: 274.97
@@ -2016,7 +2016,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: A number from xAI, he says
+      words: He says
       arrives_on: from xAI
       place: top right
       at_about_s: 279.47
@@ -2043,7 +2043,7 @@ scenes:
     seconds: 1.5
     text:
       type: figure
-      words: 99.9% uptime, he says
+      words: Uptime
       arrives_on: '99.9'
       place: lower band, full width
       at_about_s: 280.18
@@ -2346,7 +2346,7 @@ scenes:
     seconds: 1.92
     text:
       type: name
-      words: Job Lam and Lawrence Cheng
+      words: The founders
       arrives_on: Job Lam
       place: top right
       at_about_s: 321.69
@@ -2400,7 +2400,7 @@ scenes:
     seconds: 2.69
     text:
       type: date
-      words: Credo founded, 2008
+      words: Credo founded
       arrives_on: found Credo
       place: top right
       at_about_s: 328.23
@@ -2435,7 +2435,7 @@ scenes:
     seconds: 4.23
     text:
       type: figure
-      words: 'Brennan: 11 years at Marvell'
+      words: Brennan then
       arrives_on: 11 years
       place: bottom left
       at_about_s: 333.4
@@ -2468,7 +2468,7 @@ scenes:
     seconds: 3.46
     text:
       type: date
-      words: Credo's chief since December 2013
+      words: Brennan arrives
       arrives_on: December 2013
       place: top right
       at_about_s: 336.38
@@ -2711,7 +2711,7 @@ scenes:
     seconds: 1.92
     text:
       type: date
-      words: Looking back, December 2026
+      words: Looking back
       arrives_on: December 2026
       place: bottom left
       at_about_s: 370.05
@@ -2793,7 +2793,7 @@ scenes:
     seconds: 6.15
     text:
       type: figure
-      words: About six years before xAI asked
+      words: Already at work
       arrives_on: six years
       place: top right
       at_about_s: 383.63
@@ -2836,7 +2836,7 @@ scenes:
     seconds: 1.92
     text:
       type: date
-      words: '27 January 2022: Nasdaq listing'
+      words: Nasdaq listing
       arrives_on: January 2022
       place: top right
       at_about_s: 385.4
@@ -2901,7 +2901,7 @@ scenes:
     seconds: 4.23
     text:
       type: figure
-      words: 'Sales, year to April 2022: $106.5M'
+      words: Yearly sales
       arrives_on: 106 million
       place: lower band, full width
       at_about_s: 392.78
@@ -2938,7 +2938,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: About a fifth, our sum
+      words: Our sum
       arrives_on: a fifth
       place: top right
       at_about_s: 394.49
@@ -3009,11 +3009,10 @@ scenes:
     seconds: 4.23
     text:
       type: date
-      words: Brennan, December 2024
+      words: Barely discussed
       arrives_on: December 2024
       place: bottom left
       at_about_s: 404.67
-      number_style: T
     layout: chart
     rows:
     - c99
@@ -3085,7 +3084,7 @@ scenes:
     seconds: 1.92
     text:
       type: date
-      words: For the full year to April 2023
+      words: The full year
       arrives_on: full financial year
       place: top left, under the headline
       at_about_s: 419.16
@@ -3192,7 +3191,7 @@ scenes:
     seconds: 3.85
     text:
       type: figure
-      words: 'One customer: 52% of sales'
+      words: One customer
       arrives_on: 52 percent
       place: lower band, full width
       at_about_s: 433.6
@@ -3221,7 +3220,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Credo didn't say who
+      words: Not named
       arrives_on: who it was
       place: top right
       at_about_s: 436.95
@@ -3277,7 +3276,7 @@ scenes:
     seconds: 2.69
     text:
       type: date
-      words: '14 February 2023: a short filing'
+      words: A short filing
       arrives_on: 14 February 2023
       place: top right
       at_about_s: 441.53
@@ -3330,7 +3329,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: The largest customer cut its forecast
+      words: Forecast cut
       arrives_on: cut its forecast
       place: lower band, full width
       at_about_s: 448.69
@@ -3438,7 +3437,7 @@ scenes:
     seconds: 5.0
     text:
       type: date
-      words: The call with analysts
+      words: Analysts
       arrives_on: two weeks later
       place: bottom left
       at_about_s: 460.22
@@ -3504,7 +3503,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: Learning that things can change
+      words: Things change
       arrives_on: things can change
       place: top right
       at_about_s: 475.09
@@ -3559,7 +3558,7 @@ scenes:
     seconds: 3.85
     text:
       type: figure
-      words: 'Quarter to quarter: a big drop'
+      words: A big drop
       arrives_on: 54 million
       place: lower band, full width
       at_about_s: 479.66
@@ -3616,7 +3615,7 @@ scenes:
     seconds: 5.0
     text:
       type: figure
-      words: He expected more than it sold
+      words: Expected more
       arrives_on: at least 200
       place: top right
       at_about_s: 487.37
@@ -3645,7 +3644,7 @@ scenes:
     seconds: 1.54
     text:
       type: figure
-      words: 'A loss that quarter: $15.9M'
+      words: And a loss
       arrives_on: 184 million
       place: top right
       at_about_s: 490.06
@@ -3784,7 +3783,7 @@ scenes:
     seconds: 1.5
     text:
       type: date
-      words: Told to investors, 31 May 2023
+      words: To investors
       arrives_on: told investors
       place: top right
       at_about_s: 503.44
@@ -3892,7 +3891,7 @@ scenes:
     seconds: 6.15
     text:
       type: key phrase
-      words: 'Year to April 2024: hardly higher'
+      words: Hardly higher
       arrives_on: whole year
       place: lower band, full width
       at_about_s: 518.72
@@ -3928,7 +3927,7 @@ scenes:
     seconds: 1.54
     text:
       type: figure
-      words: 'And a loss: $28.4M'
+      words: A loss
       arrives_on: lost money
       place: bottom left
       at_about_s: 524.69
@@ -4065,7 +4064,7 @@ scenes:
     seconds: 4.62
     text:
       type: label
-      words: Yearly sales, years to April/May
+      words: Yearly sales
       arrives_on: 193 million
       place: lower band, full width
       at_about_s: 542.83
@@ -4136,7 +4135,7 @@ scenes:
     seconds: 3.46
     text:
       type: figure
-      words: 6.9 times in two years
+      words: In two years
       arrives_on: seven times
       place: bottom left
       at_about_s: 551.09
@@ -4165,7 +4164,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Loss turned into a profit
+      words: Into profit
       arrives_on: into a profit
       place: top right
       at_about_s: 556.34
@@ -4228,7 +4227,7 @@ scenes:
     seconds: 4.23
     text:
       type: figure
-      words: 'Sales: twice a year earlier'
+      words: Sales doubled
       arrives_on: doubled
       place: top right
       at_about_s: 563.31
@@ -4273,7 +4272,7 @@ scenes:
     seconds: 6.92
     text:
       type: figure
-      words: 'Cables: over 90% of the growth'
+      words: Mostly cables
       arrives_on: at every length
       place: top right
       at_about_s: 568.84
@@ -4373,7 +4372,7 @@ scenes:
     seconds: 2.31
     text:
       type: figure
-      words: About half, he told investors
+      words: About half
       arrives_on: about half
       place: bottom left
       at_about_s: 588.17
@@ -4402,7 +4401,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: The filing names no company
+      words: No name
       arrives_on: Customer A
       place: top right
       at_about_s: 594.3
@@ -4462,7 +4461,7 @@ scenes:
     seconds: 6.92
     text:
       type: figure
-      words: 'Next two buyers: about 12% each'
+      words: Next two
       arrives_on: 12 percent
       place: lower band, full width
       at_about_s: 603.98
@@ -4505,7 +4504,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: 'Our reading: Customer A is xAI'
+      words: Our reading
       arrives_on: we take
       place: bottom left
       at_about_s: 608.31
@@ -4601,7 +4600,7 @@ scenes:
     seconds: 5.0
     text:
       type: figure
-      words: Sales up about $272M in a year
+      words: Sales up
       arrives_on: 272 million
       place: top right
       at_about_s: 626.03
@@ -4649,7 +4648,7 @@ scenes:
     seconds: 6.15
     text:
       type: figure
-      words: About 85% from this buyer
+      words: One buyer
       arrives_on: 85 percent
       place: lower band, full width
       at_about_s: 629.35
@@ -4681,7 +4680,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: Everyone else together grew
+      words: The rest grew
       arrives_on: everyone else
       place: bottom left
       at_about_s: 635.31
@@ -4753,7 +4752,7 @@ scenes:
     seconds: 3.85
     text:
       type: label
-      words: Six quarters, from August 2025
+      words: Six quarters
       arrives_on: six quarters
       place: top right
       at_about_s: 643.15
@@ -4839,7 +4838,7 @@ scenes:
     seconds: 6.54
     text:
       type: figure
-      words: 'Quarter ending: smallest of the six'
+      words: Smallest quarter
       arrives_on: smallest of the six
       place: lower band, full width
       at_about_s: 653.11
@@ -4903,7 +4902,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Nearly halved, later doubled
+      words: Halved, then doubled
       arrives_on: nearly halved
       place: bottom left
       at_about_s: 658.45
@@ -5012,7 +5011,7 @@ scenes:
     seconds: 6.15
     text:
       type: figure
-      words: 'One customer: 63% of sales'
+      words: One customer
       arrives_on: 63 percent
       place: lower band, full width
       at_about_s: 675.9
@@ -5041,7 +5040,7 @@ scenes:
     seconds: 2.31
     text:
       type: figure
-      words: Nearly two in every three dollars
+      words: Of every dollar
       arrives_on: two dollars
       place: top right
       at_about_s: 678.25
@@ -5203,7 +5202,7 @@ scenes:
     seconds: 3.85
     text:
       type: figure
-      words: Three to five big customers, he expects
+      words: His forecast
       arrives_on: three to five
       place: top right
       at_about_s: 700.43
@@ -5232,7 +5231,7 @@ scenes:
     seconds: 4.62
     text:
       type: figure
-      words: Each above a tenth of sales
+      words: Each one
       arrives_on: a tenth
       place: bottom left
       at_about_s: 703.63
@@ -5441,7 +5440,7 @@ scenes:
     seconds: 9.23
     text:
       type: figure
-      words: 'September 2025: 7 metres the maximum'
+      words: The maximum
       arrives_on: seven metres
       place: lower band, full width
       at_about_s: 734.86
@@ -5520,7 +5519,7 @@ scenes:
     seconds: 1.92
     text:
       type: key phrase
-      words: Neither reaches further than today
+      words: No further
       arrives_on: further than today
       place: top right
       at_about_s: 748.14
@@ -5695,7 +5694,7 @@ scenes:
     seconds: 3.08
     text:
       type: name
-      words: 'Broadcom: on Credo''s list of rivals'
+      words: Rivals
       arrives_on: own list
       place: top right
       at_about_s: 773.33
@@ -5849,7 +5848,7 @@ scenes:
     seconds: 3.08
     text:
       type: date
-      words: 'Marvell launch: 8 December 2026'
+      words: Marvell launch
       arrives_on: 8 December 2026
       place: bottom left
       at_about_s: 796.26
@@ -5885,7 +5884,7 @@ scenes:
     seconds: 10.38
     text:
       type: figure
-      words: Marvell claims up to 12 metres
+      words: Marvell's claim
       arrives_on: 12 metres
       place: lower band, full width
       at_about_s: 800.8
@@ -5990,7 +5989,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: His pay rides on sales and shares
+      words: His pay
       arrives_on: pay rides
       place: top right
       at_about_s: 821.46
@@ -6073,7 +6072,7 @@ scenes:
     seconds: 1.92
     text:
       type: key phrase
-      words: Light never beat copper there, he claims
+      words: His claim
       arrives_on: Never in history
       place: top right
       at_about_s: 832.03
@@ -6335,7 +6334,7 @@ scenes:
     seconds: 2.69
     text:
       type: label
-      words: Already sold some parts for light
+      words: Light parts
       arrives_on: sold some parts
       place: top right
       at_about_s: 872.63
@@ -6410,7 +6409,7 @@ scenes:
     seconds: 2.69
     text:
       type: figure
-      words: A deal worth $1.3bn
+      words: The price
       arrives_on: 1.3 billion
       place: lower band, full width
       at_about_s: 882.58
@@ -6523,7 +6522,7 @@ scenes:
     seconds: 1.92
     text:
       type: date
-      words: Less than six weeks later
+      words: Soon after
       arrives_on: six weeks later
       place: bottom left
       at_about_s: 892.42
@@ -6639,7 +6638,7 @@ scenes:
     seconds: 3.08
     text:
       type: figure
-      words: $249M, paid in SpaceX shares
+      words: In shares
       arrives_on: 249 million
       place: lower band, full width
       at_about_s: 906.18
@@ -6667,7 +6666,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: The filing names no cable to replace
+      words: No cable named
       arrives_on: replace a single cable
       place: bottom left
       at_about_s: 911.71
@@ -6755,7 +6754,7 @@ scenes:
     seconds: 10.77
     text:
       type: figure
-      words: 'Light sales: over $600M, his forecast'
+      words: His forecast
       arrives_on: 600 million
       place: lower band, full width
       at_about_s: 924.74
@@ -6812,7 +6811,7 @@ scenes:
     seconds: 3.46
     text:
       type: figure
-      words: 'Fiscal 2025: all sales $436.8M'
+      words: All sales
       arrives_on: two years earlier
       place: bottom left
       at_about_s: 936.22
@@ -6911,7 +6910,7 @@ scenes:
     seconds: 1.92
     text:
       type: key phrase
-      words: He said he wasn't concerned
+      words: Not concerned
       arrives_on: wasn't concerned
       place: top right
       at_about_s: 949.18
@@ -7190,7 +7189,7 @@ scenes:
     seconds: 3.08
     text:
       type: key phrase
-      words: Growing fast and profitable
+      words: Growing fast
       arrives_on: makes a profit
       place: top right
       at_about_s: 991.67
@@ -7276,7 +7275,7 @@ scenes:
     seconds: 5.0
     text:
       type: figure
-      words: 'One customer: about half of sales'
+      words: One customer
       arrives_on: about half
       place: top right
       at_about_s: 1001.63
@@ -7306,7 +7305,7 @@ scenes:
     seconds: 4.62
     text:
       type: figure
-      words: 'Ten customers: about 90%'
+      words: Ten customers
       arrives_on: 90 percent
       place: bottom left
       at_about_s: 1006.99
@@ -7357,7 +7356,7 @@ scenes:
     seconds: 5.0
     text:
       type: key phrase
-      words: Some orders can be cancelled, no penalty
+      words: Can cancel
       arrives_on: cancel orders
       place: top right
       at_about_s: 1014.6
@@ -7391,7 +7390,7 @@ scenes:
     seconds: 3.46
     text:
       type: date
-      words: '2023: the largest customer cut'
+      words: The cut
       arrives_on: cut its forecast
       place: bottom left
       at_about_s: 1020.08
@@ -7440,7 +7439,7 @@ scenes:
     seconds: 3.46
     text:
       type: figure
-      words: Down 41% in one quarter
+      words: Sales fell
       arrives_on: two fifths
       place: top right
       at_about_s: 1025.18
@@ -7613,7 +7612,7 @@ scenes:
     seconds: 6.15
     text:
       type: date
-      words: 'Marvell cables: expected January-March 2027'
+      words: Watch Marvell
       arrives_on: first three months
       place: bottom left
       at_about_s: 1047.38
@@ -7662,7 +7661,7 @@ scenes:
     seconds: 5.0
     text:
       type: date
-      words: 'Next results: no date yet'
+      words: Watch results
       arrives_on: no date
       place: top right
       at_about_s: 1055.45
@@ -7689,7 +7688,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: Is one buyer still half?
+      words: Still half?
       arrives_on: still half
       place: lower band, full width
       at_about_s: 1060.22
@@ -7818,7 +7817,7 @@ scenes:
     seconds: 3.46
     text:
       type: label
-      words: Education only, not investment advice
+      words: Education only
       arrives_on: education only
       place: lower band, full width
       at_about_s: 1081.64

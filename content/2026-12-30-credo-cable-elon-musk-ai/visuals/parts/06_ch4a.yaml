@@ -66,7 +66,7 @@ scenes:
   pics:
   - f: Credo sold 193
     'on': 193 million
-    t: Yearly sales, years to April/May
+    t: Yearly sales
     k: label
     at: LB
     sh: w o a p c
@@ -115,7 +115,7 @@ scenes:
     - c44
   - f: That's nearly seven
     'on': seven times
-    t: 6.9 times in two years
+    t: In two years
     k: figure
     at: BL
     sh: w i g p w
@@ -133,7 +133,7 @@ scenes:
     - c215
   - f: and along the
     'on': into a profit
-    t: Loss turned into a profit
+    t: Into profit
     k: key phrase
     at: TR
     sh: c i a p w
@@ -171,7 +171,7 @@ scenes:
     - c37
   - f: when Credo's sales
     'on': doubled
-    t: 'Sales: twice a year earlier'
+    t: Sales doubled
     k: figure
     at: TR
     sh: w i g p w
@@ -202,7 +202,7 @@ scenes:
   pics:
   - f: Cables like the
     'on': at every length
-    t: 'Cables: over 90% of the growth'
+    t: Mostly cables
     k: figure
     at: TR
     sh: c i a p c
@@ -255,7 +255,7 @@ scenes:
     - c05
   - f: about half of
     'on': about half
-    t: About half, he told investors
+    t: About half
     k: figure
     at: BL
     sh: c i a p w
@@ -273,7 +273,7 @@ scenes:
     - c05
   - f: He didn't name
     'on': Customer A
-    t: The filing names no company
+    t: No name
     k: key phrase
     at: TR
     sh: c i a d w
@@ -308,7 +308,7 @@ scenes:
     - c04
   - f: The next two
     'on': 12 percent
-    t: 'Next two buyers: about 12% each'
+    t: Next two
     k: figure
     at: LB
     sh: w i a p c
@@ -340,7 +340,7 @@ scenes:
     - c186
   - f: That's why we
     'on': we take
-    t: 'Our reading: Customer A is xAI'
+    t: Our reading
     k: key phrase
     at: BL
     sh: m i a p w

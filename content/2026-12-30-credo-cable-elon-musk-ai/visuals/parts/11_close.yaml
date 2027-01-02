@@ -54,7 +54,7 @@ scenes:
     - c06
   - f: This video is
     'on': education only
-    t: Education only, not investment advice
+    t: Education only
     k: label
     at: LB
     sh: w o g p c

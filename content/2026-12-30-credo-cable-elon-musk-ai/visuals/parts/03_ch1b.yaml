@@ -44,7 +44,7 @@ scenes:
   pics:
   - f: so 18 racks
     'on': become 6
-    t: 18 racks become 6
+    t: Packed tighter
     k: figure
     at: LB
     sh: w i g p c
@@ -166,7 +166,7 @@ scenes:
   pics:
   - f: So xAI asked
     'on': stretch it
-    t: 'xAI: stretch 3 metres to 7'
+    t: The ask
     k: figure
     at: TR
     sh: w i a p w
@@ -209,7 +209,7 @@ scenes:
   pics:
   - f: Credo had reached
     'on': seven metres before
-    t: Reached before, at half speed
+    t: Half speed
     k: figure
     at: TR
     sh: m i a p w
@@ -288,7 +288,7 @@ scenes:
   pics:
   - f: And in September
     'on': September 2026
-    t: September 2026, a number from xAI
+    t: From xAI
     k: date
     at: BL
     sh: m i g p c
@@ -305,7 +305,7 @@ scenes:
     - c20
   - f: that he said
     'on': from xAI
-    t: A number from xAI, he says
+    t: He says
     k: key phrase
     at: TR
     sh: c i g p w
@@ -322,7 +322,7 @@ scenes:
     - c20
   - f: 99.9 percent
     'on': '99.9'
-    t: 99.9% uptime, he says
+    t: Uptime
     k: figure
     at: LB
     sh: w i g p c

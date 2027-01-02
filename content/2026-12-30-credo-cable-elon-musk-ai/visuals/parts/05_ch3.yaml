@@ -29,7 +29,7 @@ scenes:
     - c208
   - f: for the full
     'on': full financial year
-    t: For the full year to April 2023
+    t: The full year
     k: date
     at: TL
     sh: m i g p c
@@ -91,7 +91,7 @@ scenes:
     - c104
   - f: a single customer
     'on': 52 percent
-    t: 'One customer: 52% of sales'
+    t: One customer
     k: figure
     at: LB
     sh: w i g p c
@@ -109,7 +109,7 @@ scenes:
     - c104
   - f: Credo didn't say
     'on': who it was
-    t: Credo didn't say who
+    t: Not named
     k: key phrase
     at: TR
     sh: m o g p c
@@ -141,7 +141,7 @@ scenes:
     - c101
   - f: On 14 February
     'on': 14 February 2023
-    t: '14 February 2023: a short filing'
+    t: A short filing
     k: date
     at: TR
     sh: c i a d w
@@ -174,7 +174,7 @@ scenes:
     - c101
   - f: Its largest customer
     'on': cut its forecast
-    t: The largest customer cut its forecast
+    t: Forecast cut
     k: key phrase
     at: LB
     sh: m i a d c
@@ -235,7 +235,7 @@ scenes:
   pics:
   - f: About two weeks
     'on': two weeks later
-    t: The call with analysts
+    t: Analysts
     k: date
     at: BL
     sh: c i g p w
@@ -272,7 +272,7 @@ scenes:
     - c110
   - f: and now they
     'on': things can change
-    t: Learning that things can change
+    t: Things change
     k: key phrase
     at: TR
     sh: c o g p c
@@ -304,7 +304,7 @@ scenes:
     - c105
   - f: Sales had gone
     'on': 54 million
-    t: 'Quarter to quarter: a big drop'
+    t: A big drop
     k: figure
     at: LB
     sh: w i g p c
@@ -340,7 +340,7 @@ scenes:
     - c75
   - f: The year Brennan
     'on': at least 200
-    t: He expected more than it sold
+    t: Expected more
     k: figure
     at: TR
     sh: w o g p w
@@ -358,7 +358,7 @@ scenes:
     - c213
   - f: ended at 184
     'on': 184 million
-    t: 'A loss that quarter: $15.9M'
+    t: And a loss
     k: figure
     at: TR
     sh: m i g p c
@@ -440,7 +440,7 @@ scenes:
     - c113
   - f: he told investors
     'on': told investors
-    t: Told to investors, 31 May 2023
+    t: To investors
     k: date
     at: TR
     sh: w i g p c
@@ -501,7 +501,7 @@ scenes:
   pics:
   - f: Even so
     'on': whole year
-    t: 'Year to April 2024: hardly higher'
+    t: Hardly higher
     k: key phrase
     at: LB
     sh: w o g p c
@@ -526,7 +526,7 @@ scenes:
     - c213
   - f: and Credo lost
     'on': lost money
-    t: 'And a loss: $28.4M'
+    t: A loss
     k: figure
     at: BL
     sh: c i g p w
