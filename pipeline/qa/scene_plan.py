@@ -179,8 +179,10 @@ def built_pages(video, work=None):
     if work: folder = pathlib.Path(work)
     elif pack is None: return out
     else: folder = pack.parent / (pack.name + '_work')
+    import opening_pin
+    pin = opening_pin.gate(video)      # a pinned opening: the page he watched is judged, whatever was built since
     for page, meta in (('hook.html', 'hook_meta.json'), ('page.html', 'meta.json')):
-        f = folder / page
+        f = pin.page if pin and page == 'hook.html' else folder / page
         if not f.is_file(): continue
         s = f.read_text(); i = s.find('const BEATS=')
         try: beats = json.JSONDecoder().raw_decode(s[i + len('const BEATS='):])[0] if i >= 0 else []

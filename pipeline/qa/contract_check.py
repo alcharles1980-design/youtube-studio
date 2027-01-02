@@ -894,6 +894,12 @@ def add_note(add, label, count, first=''):
     add('WARN', f'NOTE {label}: {scene_plan.advisory_text(count, first)}'[:300])
 
 
+def opening_notes(add, warns):
+    """the findings about an approved, unchanged opening (opening_pin.py): printed, never a FAIL."""
+    import opening_pin
+    for w in opening_pin.notes(warns): add('WARN', w[:300])
+
+
 R18_CHECKS = [('UNIQUE', 'unique_images'), ('ARCHIVE', 'archive_sources'), ('MOTION', 'motion_check'), ('LAYOUT', 'layout_variety'), ('TEXTFIT', 'text_fit'), ('CLIPS', 'clips_check'), ('SPEND', 'spend_check'), ('DISCLOSURE', 'ai_disclosure')]
 def check_r18(v, add, stage='render'):
     """R18 (Albert, 20 Dec 2026): the seven imagery checks, one pipeline/qa file each (unique_images, archive_sources, motion_check, layout_variety, text_fit, clips_check, spend_check).
@@ -914,6 +920,7 @@ def check_r18(v, add, stage='render'):
             if note: add_note(add, label, None, why)
             else: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: {why}')
             continue
+        opening_notes(add, warns)
         if note:
             if any('could not read' in x for x in fails): add_note(add, label, None, next(x for x in fails if 'could not read' in x)[:150])
             elif fails: add_note(add, label, len(fails), fails[0][:150])
@@ -953,6 +960,7 @@ def check_r19(v, add, stage='render'):
             if note: add_note(add, label, None, why)
             else: add('FAIL' if strict and scene_video(v) else 'WARN', f'{label}: {why}')
             continue
+        opening_notes(add, warns)
         if note:
             import shot_kind
             must, rest = shot_kind.split(fails)      # P28 blocks, said first; only the rest advises
@@ -1088,6 +1096,7 @@ def check_frame_variety(v, add):
             fails, lines = variety_check.run(v)
             for l in lines:
                 if l.startswith('FAIL'): add('FAIL', l.replace('FAIL ', '', 1)[:220])
+            opening_notes(add, lines)
             if not fails: add('PASS', 'VARIETY: no layout over twice in a row, none over a quarter of the video' if not (scene and scene_plan.filmed(v)) else 'VARIETY: scene video: no layout limit; movement gentle (R18c)')
         except Exception as e: add('FAIL' if scene else 'WARN', f'VARIETY: could not run variety_check.py ({type(e).__name__}: {str(e)[:80]})')
     if scene and scene_plan.filmed(v):      # the scene versions read the built page and the scene file (scene_drawn.py)

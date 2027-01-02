@@ -194,4 +194,7 @@ date,area,event,real,findings,source,sha
 2027-01-01,voice,review,2,v1-1;v1-2,docs/reviews/voice_sharp_review1.md,7d11e3801c4a7ba4dc4b39804bd9caf218842e3f6b7c2032cb80edee26dfe829
 2027-01-01,voice,review,0,,docs/reviews/voice_sharp_review2.md,4be29e1726b56681cd2029b45b809911fc4a333c5b7bde931ab3c9bb05dcbcee
 2027-01-01,review-gates,review,0,,docs/reviews/skills_review1.md,ad5e1600c1e1de5a3517f39ef1495e668be832760d7bbe93e18ed9c2ac8d5449
+2027-01-02,pictures,review,4,F1;F2;F3;F4,docs/reviews/approved-opening_review1.md,62c5eaf617ea2330582f889911f5b2d9e0e4e6ccc8ff238c9c5b6663a89c36b1
+2027-01-02,pictures,review,2,R1;R2,docs/reviews/approved-opening_review2.md,3baffaca99b3d3e111a8de6114a378f49ccb27f68a75c4b37667ca5b8932248a
+2027-01-02,pictures,review,0,,docs/reviews/approved-opening_review3.md,3bdcc54b9fdf277fb6939e30b9a71a8026ed7cc19f548c5280cc6595f6c9eaad
 2027-01-02,pictures,review,0,,docs/reviews/scene-page-hook_review1.md,b61e04d760a290e7323b6f68098e073a6c787e7d5f4406841cd5f68e6a401086
