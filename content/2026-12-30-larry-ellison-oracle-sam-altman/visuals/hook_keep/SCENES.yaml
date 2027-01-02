@@ -1,0 +1,161 @@
+# The opening's scene plan (hook v1 voice, 32.3 s; paragraphs 0 to 2). The body's scenes are added by a later pictures pass.
+# Times are video seconds; the builder re-times every picture from voice/hook_words.json.
+end:
+  tail_s: 8
+  line: Most pictures in this video are illustrations made with AI.
+scenes:
+- paragraph: 0
+  scene: h00
+  headline: 'OpenAI and Oracle'
+  spoken: In September 2025, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years.
+  t0: 0.0
+  dur: 11.3
+  pictures:
+  - file: visuals/backgrounds/or_p00_phone.jpg
+    from_words: In September 2025
+    words: In September 2025,
+    seconds: 2.5
+    text: {number_style: L, type: date, words: 'September 2025', arrives_on: In September, place: bottom left, at_about_s: 0.3}
+    layout: photo
+    rows: [c121]
+    credit: ILLUSTRATION
+    shot: {framing: close, place: inside, angle: aerial, kind: photo, tone: warm}
+  - file: visuals/backgrounds/or_p00_laptop.jpg
+    from_words: ChatGPT's maker
+    words: ChatGPT's maker, OpenAI,
+    seconds: 2.5
+    text: {type: label, words: 'ChatGPT''s maker: OpenAI', arrives_on: ChatGPT's maker, place: bottom left, at_about_s: 2.5}
+    layout: photo
+    rows: [c265]
+    credit: ILLUSTRATION
+    shot: {framing: medium, place: inside, angle: ground, kind: photo, tone: cool}
+  - file: visuals/backgrounds/or_p00_frame.jpg
+    from_words: said its partnership
+    words: said its partnership with Larry Ellison's Oracle
+    seconds: 2.6
+    text: {type: label, words: 'Partner: Larry Ellison''s Oracle', arrives_on: Larry Ellison's, place: bottom left, at_about_s: 5.6}
+    layout: photo
+    rows: [c292]
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: outside, angle: ground, kind: photo, tone: warm}
+  - file: visuals/backgrounds/or_p00_campus.jpg
+    from_words: was worth more
+    words: was worth more than 300 billion dollars over five years.
+    seconds: 3.7
+    text: {number_style: B, type: key phrase, words: 'OpenAI''s figure, not a filing', arrives_on: 300 billion, place: 'lower band, full width', at_about_s: 8.0}
+    layout: card
+    rows: [c121]
+    credit: ILLUSTRATION
+    graphic:
+      terms:
+      - {claim: c121, big: 'More than $300bn', small: 'Over five years', colour: yellow, 'on': more than}
+    shot: {framing: wide, place: outside, angle: aerial, kind: chart, tone: warm}
+  source_line: 'OpenAI, 23 September 2025.'
+- paragraph: 0
+  scene: h01
+  headline: 'By our sum'
+  spoken: By our sum, an average year of it nearly matches Oracle's last full year of sales.
+  t0: 11.3
+  dur: 5.7
+  pictures:
+  - file: visuals/backgrounds/or_p01_hall.jpg
+    from_words: By our sum
+    words: By our sum, an average year of it nearly matches Oracle's last full year of sales.
+    seconds: 5.7
+    text: {number_style: O, type: sum, words: '$300bn ÷ 5: an average, not a schedule', arrives_on: By our, place: 'lower band, full width', at_about_s: 11.5}
+    layout: bars
+    rows: [c129, c130]
+    credit: ILLUSTRATION
+    graphic:
+      bars:
+      - {claim: c129, label: 'Partnership, average year', value: 60000000000, shown: '$60bn', colour: yellow, 'on': average year}
+      - {claim: c130, label: 'Oracle sales, year to May 2026', value: 67357000000, shown: '$67.4bn', colour: cyan, 'on': Oracle's}
+    shot: {framing: medium, place: inside, angle: ground, kind: chart, tone: cool}
+  source_line: 'OpenAI, 23 September 2025; Oracle 10-K, 22 June 2026; our sum.'
+- paragraph: 1
+  scene: h02
+  headline: 'Looking back'
+  spoken: Ellison told a 2007 conference how he'd nearly lost Oracle, when he "drove the company into a brick wall at 150 miles per hour".
+  t0: 17.0
+  dur: 8.6
+  pictures:
+  - file: visuals/backgrounds/or_p01_lectern.jpg
+    from_words: Ellison told
+    words: Ellison told a 2007 conference
+    seconds: 2.6
+    text: {type: name, words: 'Larry Ellison, 2007', arrives_on: Ellison told, place: bottom left, at_about_s: 17.2}
+    layout: photo
+    rows: [c253]
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: inside, angle: ground, kind: photo, tone: cool}
+  - file: visuals/backgrounds/or_p01_office.jpg
+    from_words: how he'd nearly
+    words: how he'd nearly lost Oracle,
+    seconds: 2.0
+    text: {type: key phrase, words: 'Nearly losing Oracle, 1991', arrives_on: nearly lost, place: bottom left, at_about_s: 19.9}
+    layout: photo
+    rows: [c253, c254]
+    credit: ILLUSTRATION
+    shot: {framing: medium, place: inside, angle: aerial, kind: photo, tone: warm}
+  - file: visuals/backgrounds/or_p01_wall.jpg
+    from_words: when he drove
+    words: when he "drove the company
+    seconds: 2.0
+    text: {number_style: M, type: quote, words: '"drove the company into a brick wall at 150 miles per hour"', who: Larry Ellison, when: November 2007, where: 'Oracle''s conference, San Francisco. As reported by Network World', design: side, arrives_on: drove, place: right third, at_about_s: 21.6}
+    layout: photo
+    rows: [c253]
+    credit: ILLUSTRATION
+    shot: {framing: close, place: outside, angle: ground, kind: document, tone: warm}
+  - file: visuals/backgrounds/or_p01_impact.jpg
+    from_words: into a brick
+    words: into a brick wall at 150 miles per hour".
+    seconds: 2.0
+    text: {number_style: M, type: quote, words: '"drove the company into a brick wall at 150 miles per hour"', who: Larry Ellison, when: November 2007, where: 'Oracle''s conference, San Francisco. As reported by Network World', design: side, arrives_on: drove, place: right third, at_about_s: 21.6}
+    layout: photo
+    rows: [c253]
+    credit: ILLUSTRATION
+    shot: {framing: medium, place: outside, angle: ground, kind: document, tone: warm}
+  source_line: 'Network World, November 2007.'
+- paragraph: 2
+  scene: h03
+  headline: 'The partnership now'
+  spoken: Now OpenAI is the customer, and Oracle builds first.
+  t0: 25.6
+  dur: 4.1
+  pictures:
+  - file: visuals/backgrounds/or_p02_team.jpg
+    from_words: Now OpenAI
+    words: Now OpenAI is the customer,
+    seconds: 2.05
+    text: {type: label, words: 'OpenAI: the customer', arrives_on: Now OpenAI, place: bottom left, at_about_s: 25.7}
+    layout: photo
+    rows: [c123]
+    credit: ILLUSTRATION
+    shot: {framing: medium, place: inside, angle: ground, kind: photo, tone: cool}
+  - file: visuals/backgrounds/or_p02_pour.jpg
+    from_words: and Oracle builds
+    words: and Oracle builds first.
+    seconds: 2.05
+    text: {type: label, words: 'Oracle builds first', arrives_on: Oracle builds, place: bottom left, at_about_s: 28.2}
+    layout: photo
+    rows: [c123, c292]
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: outside, angle: aerial, kind: photo, tone: warm}
+  source_line: 'Oracle release, 1 February 2026; OpenAI, 23 September 2025.'
+- paragraph: 2
+  scene: h04
+  headline: 'The open question'
+  spoken: Is Ellison heading for the same wall?
+  t0: 29.7
+  dur: 2.6
+  pictures:
+  - file: visuals/backgrounds/or_p02_wall.jpg
+    from_words: Is Ellison
+    words: Is Ellison heading for the same wall?
+    seconds: 2.6
+    text: {type: key phrase, words: 'The same wall?', arrives_on: the same, place: 'lower band, full width', at_about_s: 31.3}
+    layout: photo
+    rows: [c253]
+    credit: ILLUSTRATION
+    shot: {framing: wide, place: outside, angle: ground, kind: photo, tone: warm}
+  source_line: 'Network World, November 2007; Oracle release, 1 February 2026.'

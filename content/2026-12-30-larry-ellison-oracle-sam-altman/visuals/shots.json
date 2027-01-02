@@ -94,5 +94,1837 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "towering red brick wall from its foot"
+ },
+ "or_p03_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "construction workers in hard hats and orange vests bolting"
+ },
+ "or_p03_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a very long aisle inside a finished data hall"
+ },
+ "or_p03_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty modern convention stage with one armchair, one"
+ },
+ "or_p03_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a hand holding a plain black key card up"
+ },
+ "or_p03_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a thick closed dark blue folder tied shut with"
+ },
+ "or_p04_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a dim storeroom wall of neatly shelved plain boxed"
+ },
+ "or_p04_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a wide view down a new server hall with"
+ },
+ "or_p05_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty tall brown leather chair at the head"
+ },
+ "or_p05_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "close view of a bare server circuit board and"
+ },
+ "or_p05_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a thick stack of blank cream share certificates with"
+ },
+ "or_p05_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a lone tall glass glass tower beside calm water"
+ },
+ "or_p06_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a white doctor's coat hanging alone on a metal"
+ },
+ "or_p07_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a New York street in the Bronx at dawn"
+ },
+ "or_p07_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty wooden baby cradle with a folded knitted"
+ },
+ "or_p07_03": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "the window of a 1940s passenger train at night"
+ },
+ "or_p07_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a small empty 1950s child's bedroom at night, narrow"
+ },
+ "or_p07_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "close view of a 1990s tape recorder with its"
+ },
+ "or_p08_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a stethoscope and a white doctor's coat folded neatly"
+ },
+ "or_p08_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty steeply tiered university lecture hall of the"
+ },
+ "or_p08_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a large university graduation lawn in morning sun with"
+ },
+ "or_p08_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a black square academic cap with a gold tassel"
+ },
+ "or_p08_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a closed textbook and a dormitory key left on"
+ },
+ "or_p08_06": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the open back seat of an old 1960s sedan"
+ },
+ "or_p09_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a half empty wooden wardrobe standing open in a"
+ },
+ "or_p09_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a small pale stucco apartment building in Berkeley in"
+ },
+ "or_p10_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "close view of a thick stack of manila punched"
+ },
+ "or_p10_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a 1960s university professor's study crammed with books, a"
+ },
+ "or_p11_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a 1970s computer room with tall beige cabinets and"
+ },
+ "or_p11_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a thick bound research journal lying closed on a"
+ },
+ "or_p11_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large 1970s disk pack being lowered by two"
+ },
+ "or_p11_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "four plain wooden desks with 1970s typewriters and coffee"
+ },
+ "or_p11_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a few creased 1970s twenty and one hundred dollar"
+ },
+ "or_p12_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long green blackboard covered in chalk boxes, arrows"
+ },
+ "or_p12_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a 1970s computer terminal with a single blinking green"
+ },
+ "or_p12_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "one small writing desk lit by a single lamp"
+ },
+ "or_p12_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a hand chalking a long chain of boxes and"
+ },
+ "or_p13_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large 1970s corporate research laboratory with long rows"
+ },
+ "or_p13_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "four coffee mugs and a tangle of cables beside"
+ },
+ "or_p13_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a tall plain blue grey 1970s mainframe computer cabinet"
+ },
+ "or_p13_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "close view of the finish line of a running"
+ },
+ "or_p13_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a reel of half inch computer tape in a"
+ },
+ "or_p13_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a huge 1980s corporate computer hall with long rows"
+ },
+ "or_p14_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an old desk spike stacked high with curled unpaid"
+ },
+ "or_p14_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a guarded steel gate and a lit guard hut"
+ },
+ "or_p14_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single reel of magnetic computer tape in its"
+ },
+ "or_p14_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a 1979 wall calendar with its lower pages curling"
+ },
+ "or_p15_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a 1980s work room being filled with brand new"
+ },
+ "or_p15_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a long coat rack in a small 1980s company"
+ },
+ "or_p15_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a 1980s sales floor with rows of desks, beige"
+ },
+ "or_p15_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "stacks of gold coins on a dark table in"
+ },
+ "or_p16_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a vast 1980s company car park completely full of"
+ },
+ "or_p16_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a 1980s work floor overflowing with desks squeezed into"
+ },
+ "or_p16_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a small sailing boat heeling hard under a towering"
+ },
+ "or_p16_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a crowded 1980s stock exchange trading floor from above"
+ },
+ "or_p16_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "close view of a 1980s stock ticker machine spilling"
+ },
+ "or_p17_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an open green accounting ledger with ruled columns under"
+ },
+ "or_p17_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a 1990 accountant's desk with a mechanical adding machine"
+ },
+ "or_p17_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "close view of a rubber eraser rubbing out a"
+ },
+ "or_p17_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a warehouse shelf of plain returned cardboard parcels being"
+ },
+ "or_p18_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an almost empty open steel cash box with a"
+ },
+ "or_p18_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a grand dim 1990 bank hall with a long"
+ },
+ "or_p18_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a heavy round steel bank vault door swinging shut,"
+ },
+ "or_p18_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a quiet 1990 corridor at dusk with empty desks"
+ },
+ "or_p18_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a hospital heart monitor with a thin green line"
+ },
+ "or_p18_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a pile of brown 1990 wage envelopes on a"
+ },
+ "or_p19_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a glass walled room at night with two empty"
+ },
+ "or_p19_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large boulder balanced on the very edge of"
+ },
+ "or_p19_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "long metal archive shelves of identical closed grey record"
+ },
+ "or_p20_01": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a crumpled front of an old sports car against"
+ },
+ "or_p20_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a 1990s studio chair and a clip microphone on"
+ },
+ "or_p20_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a large 1990 work floor in disarray, piles of"
+ },
+ "or_p20_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a framed group of empty name tags and four"
+ },
+ "or_p20_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "cardboard boxes packed with a desk plant and picture"
+ },
+ "or_p21_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "one lit desk in a huge dark empty work"
+ },
+ "or_p21_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "an empty high backed swivel chair pushed back from"
+ },
+ "or_p22_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a red inked accounting ledger page under a cold"
+ },
+ "or_p22_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a rainy 1991 city magazine stand with rows of"
+ },
+ "or_p22_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a young tree snapped under the weight of its"
+ },
+ "or_p23_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a Japanese steel mill at night pouring a glowing"
+ },
+ "or_p23_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large Japanese steelworks beside a harbour seen from"
+ },
+ "or_p23_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a brand new half inch computer tape reel in"
+ },
+ "or_p23_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a 1992 server room with new beige cabinets and"
+ },
+ "or_p24_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a tall stack of closed ledgers tied with string"
+ },
+ "or_p24_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "the wide stone steps and columns of a 1990s"
+ },
+ "or_p24_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a wooden judge's gavel resting on its block on"
+ },
+ "or_p24_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a magnifying glass lying on a closed blue report"
+ },
+ "or_p24_05": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a closed blue report binder beside a wooden gavel"
+ },
+ "or_p25_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a busy 1994 shipping room with stacks of plain"
+ },
+ "or_p25_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a 1990s Californian corporate campus of curved mirrored glass"
+ },
+ "or_p25_03": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the top step of a white winners podium standing"
+ },
+ "or_p25_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a slowly turning large globe on a stand in"
+ },
+ "or_p25_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "an empty 1997 meeting hall with a long glass"
+ },
+ "or_p26_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "huge white cumulus clouds seen from above with the"
+ },
+ "or_p26_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long aisle of rented servers in a wire"
+ },
+ "or_p26_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a bright 2008 convention hall seen from the last"
+ },
+ "or_p26_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a white armchair under a spotlight on an empty"
+ },
+ "or_p27_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an old green chalkboard from the 1970s with faded"
+ },
+ "or_p27_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single microphone and an expert's armchair at the"
+ },
+ "or_p27_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a modern data centre building under a bright sky"
+ },
+ "or_p28_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a hand unscrewing a blank brass name plate from"
+ },
+ "or_p28_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an engineer's work table with a server circuit board,"
+ },
+ "or_p28_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "one small lonely rack of servers with a few"
+ },
+ "or_p28_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two small copper coins lying beside a large crisp"
+ },
+ "or_p29_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "overhead view of a desk with several closed annual"
+ },
+ "or_p29_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a very large modern Californian campus of round glass"
+ },
+ "or_p29_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a flat calm grey lake with one still rowing"
+ },
+ "or_p29_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one half finished data centre steel frame in the"
+ },
+ "or_p29_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long row of tall bound ledgers ending beside"
+ },
+ "or_p30_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a race starting gate at night under floodlights with"
+ },
+ "or_p30_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "tail light trails of fast cars sweeping round a"
+ },
+ "or_p30_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "close view of a laptop in a dark room"
+ },
+ "or_p30_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "delivery trucks queued bumper to bumper at the loading"
+ },
+ "or_p30_05": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a small side door standing ajar in the tall"
+ },
+ "or_p31_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a medium view of one tall heavy front door"
+ },
+ "or_p31_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "the White House north front at dusk in winter"
+ },
+ "or_p31_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two slim microphones side by side on a white"
+ },
+ "or_p31_04": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a medium view of new steel columns and roof"
+ },
+ "or_p31_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a dawn aerial view of ten long low data"
+ },
+ "or_p31_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "freshly marked out rectangular foundations in red dust stretching"
+ },
+ "or_p32_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a large electricity substation with rows of transformers and"
+ },
+ "or_p32_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "many steel frames of data halls rising side by"
+ },
+ "or_p32_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty chair and a hard hat on a"
+ },
+ "or_p32_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a mountain of stacked sealed contract folders filling a"
+ },
+ "or_p32_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "four tall stacks of folders beside one single short"
+ },
+ "or_p32_06": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a dark hall of machines with every rack slot"
+ },
+ "or_p32_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "close view of a row of graphics processors with"
+ },
+ "or_p32_08": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the same kind of 2008 convention stage with two"
+ },
+ "or_p32_09": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty warehouse with long bare shelving where computer"
+ },
+ "or_p33_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two identical new swivel chairs being set side by"
+ },
+ "or_p33_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two plain blank name plates and two sets of"
+ },
+ "or_p33_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "a vast night view of a lit data centre"
+ },
+ "or_p33_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "close view of rows of glowing server lights reflected"
+ },
+ "or_p33_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "powerful high voltage power lines running into a glowing"
+ },
+ "or_p34_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a wide desk with one lit laptop facing away"
+ },
+ "or_p34_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two separate stacks of sealed boxes of clearly different"
+ },
+ "or_p34_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "five identical plain blocks of concrete laid out in"
+ },
+ "or_p34_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a busy modern open plan work floor with rows"
+ },
+ "or_p34_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a phone lying on a cafe table with a"
+ },
+ "or_p34_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a brass balance scale tipped hard with three gold"
+ },
+ "or_p35_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty leather chair facing a window full of"
+ },
+ "or_p35_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a steel door of a server hall with a"
+ },
+ "or_p35_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a desk lamp burning over an empty chair and"
+ },
+ "or_p35_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a single lit window high in a dark glass"
+ },
+ "or_p36_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a magnifying glass moving over a thick closed stack"
+ },
+ "or_p36_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a dim records room with a single bound report"
+ },
+ "or_p36_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an empty seat with a headset and microphone at"
+ },
+ "or_p36_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a closed box standing among many open ones on"
+ },
+ "or_p37_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long dark server hall lighting up row by"
+ },
+ "or_p37_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "aerial view of a very large finished data centre"
+ },
+ "or_p37_03": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single wooden survey stake with an orange ribbon"
+ },
+ "or_p37_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a very long curl of blank printed receipt paper"
+ },
+ "or_p38_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "aerial view over endless rows of sealed pallets of"
+ },
+ "or_p38_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "plain crated server racks strapped on pallets in a"
+ },
+ "or_p38_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a towering wall of closed archive folders in a"
+ },
+ "or_p38_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "many different coloured closed folders spread across a large"
+ },
+ "or_p38_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a large hourglass with almost all its sand still"
+ },
+ "or_p39_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "concrete pouring from a chute into deep steel reinforced"
+ },
+ "or_p39_02": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "muddy gloved hands smoothing wet concrete with a steel"
+ },
+ "or_p39_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a huge data centre under construction at noon, dozens"
+ },
+ "or_p39_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long line of concrete mixer lorries and crated"
+ },
+ "or_p39_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a thin stream of coins falling from one funnel"
+ },
+ "or_p40_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a busy modern stock trading room with rows of"
+ },
+ "or_p40_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "share certificates with green ornate borders being gathered back"
+ },
+ "or_p40_03": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "the tall stone columns of a large New York"
+ },
+ "or_p41_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a deep steel bank vault aisle with rows of"
+ },
+ "or_p41_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a 1991 desk with a beige phone and a"
+ },
+ "or_p41_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "an enormous open bank vault door with tall stacks"
+ },
+ "or_p41_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a thick stack of banded 1990s banknotes towering over"
+ },
+ "or_p41_05": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a small stack of banded banknotes dwarfed by a"
+ },
+ "or_p42_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "aerial view of a large headquarters campus of glass"
+ },
+ "or_p42_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "shelves of thick loan binders with plain spines in"
+ },
+ "or_p42_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "two old ledgers side by side under a lamp,"
+ },
+ "or_p42_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a modern company accounts desk seen from above with"
+ },
+ "or_p42_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "an accounting ledger with twenty identical ruled rows under"
+ },
+ "or_p42_06": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long finished data centre building in use at"
+ },
+ "or_p43_01": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a vast finished data hall with every rack dark"
+ },
+ "or_p43_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a thick bound annual report lying closed on a"
+ },
+ "or_p43_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "an empty server hall aisle with bare unfilled racks"
+ },
+ "or_p43_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a huge new data centre building standing dark and"
+ },
+ "or_p44_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long plain leased data centre warehouse with a"
+ },
+ "or_p44_02": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a businessman in a dark suit seen from behind"
+ },
+ "or_p44_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "guests with suitcases checking in at a small warm"
+ },
+ "or_p44_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a deserted hotel corridor with every room door standing"
+ },
+ "or_p44_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "many empty building plots pegged out with ropes on"
+ },
+ "or_p44_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "three tall identical stacks of sealed boxes beside a"
+ },
+ "or_p44_07": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a long steel rail track running to the far"
+ },
+ "or_p44_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one very thick bound lease and one very thin"
+ },
+ "or_p45_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "ten equal glass jars of coins in a row"
+ },
+ "or_p45_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a wall calendar of the coming years with every"
+ },
+ "or_p45_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two technicians seen from behind wheeling a tall rack"
+ },
+ "or_p45_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "close view of a freshly installed AI server tray"
+ },
+ "or_p46_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long signing table with fresh contract folders and"
+ },
+ "or_p46_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a handshake between two people in dark jackets over"
+ },
+ "or_p46_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "loose papers lifting off the top of a tall"
+ },
+ "or_p46_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "finished server racks with all green lights being handed"
+ },
+ "or_p46_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "the domed US Capitol building at dusk under heavy"
+ },
+ "or_p46_06": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a world globe close up with a red pin"
+ },
+ "or_p46_07": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "gaps in a row of folders on a shelf"
+ },
+ "or_p46_08": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a single sheet of paper blowing out of an"
+ },
+ "or_p47_01": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a large steel safe with its door half open"
+ },
+ "or_p47_02": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "share certificates tied round with a thick red cord"
+ },
+ "or_p47_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "rows of empty seats at a shareholder meeting hall"
+ },
+ "or_p47_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "close view of a closed thick blue committee report"
+ },
+ "or_p48_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a speaker telephone on a dark table with one"
+ },
+ "or_p48_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a headset and a notepad with blank pages on"
+ },
+ "or_p48_03": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one warmly lit small shop counter with goods wrapped"
+ },
+ "or_p48_04": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a hand passing a payment card to a terminal"
+ },
+ "or_p49_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a finished data centre hall at dawn with half"
+ },
+ "or_p49_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty university graduation field at sunset with long"
+ },
+ "or_p49_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a lectern with a single microphone on an outdoor"
+ },
+ "or_p49_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a pile of black graduation caps with gold tassels"
+ },
+ "or_p49_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a 1977 garage workshop bench with a half built"
+ },
+ "or_p49_06": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "one graduation cap thrown high against a deep orange"
+ },
+ "or_p50_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a long red brick wall at the end of"
+ },
+ "or_p50_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a fast rising cluster of new data halls and"
+ },
+ "or_p50_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a freshly poured concrete foundation with bare steel rods"
+ },
+ "or_p50_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "an old 1991 ledger and a beige calculator in"
+ },
+ "or_p50_05": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a busy bright server hall with every rack lit"
+ },
+ "or_p50_06": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "a heavy chain with thick iron links coiled on"
+ },
+ "or_p51_01": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "three plain closed folders in three colours laid in"
+ },
+ "or_p51_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a finished data centre campus at dawn with no"
+ },
+ "or_p51_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "a plain desk calendar with one square circled in"
+ },
+ "or_p51_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a thick sealed cream envelope with a plain red"
+ },
+ "or_p51_05": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a hand about to break the seal of a"
+ },
+ "or_p52_01": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "the empty graduation lectern at dusk with rows of"
+ },
+ "or_p52_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "the low hills and company campuses of Silicon Valley"
+ },
+ "or_p52_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a neat row of closed report binders with plain"
+ },
+ "or_p52_04": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a quiet library reading room with long tables and"
+ },
+ "or_p52_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a wide Texas data centre building on the right"
  }
 }

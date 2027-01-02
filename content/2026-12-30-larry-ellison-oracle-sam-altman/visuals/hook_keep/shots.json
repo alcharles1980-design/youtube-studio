@@ -1,0 +1,98 @@
+{
+ "or_p00_phone": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "phone with a chat on a cafe table"
+ },
+ "or_p00_laptop": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "person chatting on a laptop at night"
+ },
+ "or_p00_frame": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "steel frame on Texas ground at first light"
+ },
+ "or_p00_campus": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "data centre campus from the air at sunset"
+ },
+ "or_p01_hall": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "long server aisle"
+ },
+ "or_p01_office": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "deserted office of 1990"
+ },
+ "or_p01_wall": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "red brick wall through a windscreen"
+ },
+ "or_p02_team": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "engineers at screens in a modern office"
+ },
+ "or_p02_pour": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "concrete foundation being poured at dawn"
+ },
+ "or_p01_impact": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "red brick wall filling a windscreen"
+ },
+ "or_p01_lectern": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "empty lectern facing a conference audience"
+ },
+ "or_p02_wall": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "towering red brick wall from its foot"
+ }
+}

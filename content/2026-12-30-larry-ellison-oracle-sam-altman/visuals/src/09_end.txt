@@ -1,0 +1,28 @@
+#CH Payoff | 49 | 51
+= 49 | k1 | Nobody knows yet | Facts: transcript of the USC speech, 13 May 2016, by The Singju Post.
+Nobody knows yet | = | Nobody knows yet | key phrase | BL | wogc | c238 | D | a finished data centre hall at dawn with half the racks lit and half still dark and empty
+Back in 2016 | = | 2016: his first big idea | date | TR | wogw | c37 | D | an empty university graduation field at sunset with long rows of white chairs and a small stage
+a warning | = | A warning to graduates. Not about AI | key phrase | BL | migw | c37 | D | a lectern with a single microphone on an outdoor stage lit by low golden sun, flowers beside it
+"When people start | = | "When people start telling you that you're crazy" | quote | R | cigw | c37 | D | a pile of black graduation caps with gold tassels on a table in warm evening light
+Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
+you just might | = | "you just might be on to the most important innovation" | quote | R | wigw | c37 | D | a 1977 garage workshop bench with a half built computer circuit board under a bare bulb
+Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
+Of course, the | = | "the other possibility is you're crazy" | quote | R | mogw | c37 | D | one graduation cap thrown high against a deep orange sunset sky
+Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
+= 50 | k2 | The same wall? | Facts: Oracle 10-K filings; Oracle 10-Q, 15 December 2026; International Directory of Company Histories; our sums.
+So is Larry | = | Heading for the same wall? | key phrase | BL | wogc | c253 | S | a long red brick wall at the end of an empty road seen through a car windscreen at dusk
+What's the same | = | Same: fast growth, other people's money | key phrase | BL | woaw | c299 | D | a fast rising cluster of new data halls and cranes on the plain seen from above in bright sun
+What's different is | = | Different: where the danger lies | key phrase | TR | migc | c183 | D | a freshly poured concrete foundation with bare steel rods beside a finished lit data hall under a heavy sky
+Last time, sales | = | 1991 | date | LB | cigc | c49,c54,c59 | D | an old 1991 ledger and a beige calculator in a cold dim back room
+G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"losing","state":"new"},{"row":1,"col":0,"text":"Banks cut its credit","claim":"c59","on":"banks","state":"new"},{"row":2,"col":0,"text":"19 cents","claim":"c259","on":"Last","state":"lit"},{"row":3,"col":0,"text":"Booked sales came back out","claim":"c49","on":"sales it","state":"new"},{"row":0,"col":1,"text":"Profit $9.7bn, six months","claim":"c180","on":"Last","state":"lit"},{"row":1,"col":1,"text":"Investors put in $39.7bn","claim":"c173","on":"Last","state":"lit"},{"row":2,"col":1,"text":"$1.73","claim":"c163","on":"Last","state":"lit"}]}
+This time it's | = | Now: $9.7bn profit, $39.7bn from investors | figure | LB | wigc | c180,c173 | D | a busy bright server hall with every rack lit and cables neat
+But it owes | = | Heavier debt, danger still ahead: our reading | key phrase | LB | cigw | c163,c183 | D | a heavy chain with thick iron links coiled on a dark floor, side light
+G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"But it","state":"lit"},{"row":1,"col":0,"text":"Banks cut its credit","claim":"c59","on":"But it","state":"lit"},{"row":2,"col":0,"text":"19 cents","claim":"c259","on":"But it","state":"lit"},{"row":3,"col":0,"text":"Booked sales came back out","claim":"c49","on":"But it","state":"lit"},{"row":0,"col":1,"text":"BETTER: $9.7bn profit","claim":"c180","on":"But it","state":"lit"},{"row":1,"col":1,"text":"RAISED MONEY, AT A PRICE","claim":"c173","on":"But it","state":"lit"},{"row":2,"col":1,"text":"HEAVIER: $1.73","claim":"c163","on":"owes","state":"new"},{"row":3,"col":1,"text":"DIFFERENT: sales may not arrive","claim":"c183","on":"never come","state":"new"}]}
+= 51 | k3 | What could change it | Facts: Oracle 8-K and call transcript, 14 December 2026; Oracle 8-K, 28 October 2026; OpenAI, 2026.
+Three things could | = | Three things to watch | key phrase | BL | wogc | c262 | D | three plain closed folders in three colours laid in a row on a dark table under a lamp
+Oracle expects that | = | Second half of the year to May 2028 | date | LB | woac | c262 | D | a finished data centre campus at dawn with no cranes left, all buildings in use
+G {"title":"1. Cash in beats building, Oracle expects","points":[{"when":"Now","what":"building takes more","claim":"c169","on":"expects","state":"x"},{"when":"Year to May 2028, second half","what":"business brings in more","claim":"c262","on":"second half","state":"on"}]}
+Its next results | = | 11 March 2027, expected | date | LB | cigc | c233 | D | a plain desk calendar with one square circled in red, grid without numbers or words, morning light
+G {"title":"2. Next results","terms":[{"big":"11 March 2027","small":"expected: are orders leaving because customers can't pay?","claim":"c233","on":"11 March","colour":"yellow"}]}
+And OpenAI has | = | 3. OpenAI's share sale papers | key phrase | BL | cigw | c128 | D | a thick sealed cream envelope with a plain red wax seal on a dark desk, nothing written on it
+which could show | could show | They could show the real terms | key phrase | BL | cogw | c234 | D | a hand about to break the seal of a thick envelope under a warm lamp !P

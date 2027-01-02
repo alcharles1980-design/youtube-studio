@@ -86,13 +86,14 @@ for si, sc in enumerate(SCENES):
 shots[0]['t'] = 0.0
 # ---------- 2. balance: every picture long enough; a chart or graphic holds whole for HOLD s ----------
 LEAD, STEP, MIN = 0.1, 0.2, 2.52                                     # seconds (stops.HOLD: a chart whole on screen); element after picture; between parts; shortest picture
-SOFT = {'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
+SOFT = {'board': 1.6, 'map': 1.1, 'who': 1.5, 'document': 1.6, 'list': 1.6}        # not charts: whole for at least this long (the graphic stays on; the word decides when it builds)
 hold = lambda kind, key=None: HOLD_BY.get(key, SOFT.get(kind, HOLD))      # graphics.yaml `hold:` for one picture
-GROW = {'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4}
+GROW = {'board': 0.4, 'chart': 0.55, 'ring': 1.0, 'timeline': 0.35, 'sum': 0.35, 'list': 0.35, 'who': 0.4, 'document': 0.7, 'map': 0.4}
 def full(pic): return pic.get('layout', 'photo') not in (None, 'photo')
 def parts(pic):
     """(kind, [the parts that arrive on a word]) of a full-frame graphic."""
     g, lay = pic['graphic'], pic['layout']
+    if 'board' in g: return 'board', [x for x in g['board'] if x.get('state') == 'new']
     if g.get('kind') == 'who_paid': return 'who', [x for x in g['payers'] if x.get('state') == 'new']
     if 'places' in g: return 'map', [x for x in g['places'] if x.get('state') == 'new']
     if 'bars' in g: return 'chart', g['bars']
@@ -189,6 +190,7 @@ for i_, x in enumerate(shots): x['room'] = (shots[i_ + 1]['t'] if i_ + 1 < len(s
 M = [max(need(x), MIN_S.get(f"{x['sc']['scene']}.{x['pi']}", 0)) for x in shots]
 # a quotation's length is counted from its ideal start; one that starts later needs less (the loop below still keeps QUOTE_AFTER after its last word)
 M = [min(m_, GRAPH.get('max_s', {}).get(f"{x['sc']['scene']}.{x['pi']}", m_)) for x, m_ in zip(shots, M)]
+M = [max(m_, MIN) if x['p'] >= HOOK_N else m_ for m_, x in zip(M, shots)]      # R19a: no body picture under 2.5 s (1 Jan 2027; the finished opening is left as it is)
 for i_, x in enumerate(shots):                                        # a label stays up until its own noun has been said
     tx_ = x['pic']['text']
     if full(x['pic']) or tx_['type'] not in ('label', 'name'): continue
@@ -205,7 +207,7 @@ def balance():
     for x, t_ in zip(shots, ideal): x['t'] = t_
     cum = [0.0]
     for m_ in M[:-1]: cum.append(cum[-1] + m_)
-    cuts = [0] + [i for i, x in enumerate(shots) if x['pi'] == 0 and x['p'] == HOOK_N and i] + [len(shots)]
+    cuts = [0] + [i for i, x in enumerate(shots) if i and x['p'] == HOOK_N and shots[i - 1]['p'] != HOOK_N] + [len(shots)]      # one cut, the first body picture
     for n_, (a_, b_) in enumerate(zip(cuts, cuts[1:])):
         t_a = 0.0 if a_ == 0 else HOOK_END
         t_b = HOOK_END if b_ < len(shots) else END
@@ -355,7 +357,9 @@ def full_el(shot, pic, key, t, end):
     BUILDUP.append((key, kind, round(t0 - t, 2), round(t0 - t + min(delays.values(), default=STEP), 2)))
     B = 880 if takeaway(shot['sc']['headline'], pic) else 1008
     e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 232, 1680, B - 232])
-    if kind == 'who':
+    if kind == 'board':      # four rows, two columns (1991 / now); a cell not yet told is a dashed frame
+        e.update(k='gboard', box=[70, 232, 1780, B - 232], cells=[[x['row'], x['col'], esc(x['text']), x.get('state', 'lit'), delays.get(id(x), 0.0)] for x in g['board']])
+    elif kind == 'who':
         e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1), *payer_picture(x)] for i, x in enumerate(g['payers'])], vsize=54, box=[70, 232, 1780, min(B, 962) - 232])
     elif kind == 'chart':
         e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot['sc']['headline'], pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
@@ -471,7 +475,7 @@ for j, i in enumerate(use):
                   words=[[esc(w), round(max(0.0, at_ - T0 - start - EARLY), 3)] for w, at_ in zip(quote_parts(tx['words'])[1].split(), times)], quote_start=round(start, 3))
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
-        el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912, w=1700)
+        el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912 if s['p'] < HOOK_N else 884, w=1700)      # body: clear of the source line
     if lay.get('box') and el['k'] == 'tag':
         for k_ in ('r', 'center'): el.pop(k_, None)
         el['x'], el['y'], el['w'] = lay['box']

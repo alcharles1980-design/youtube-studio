@@ -1,0 +1,66 @@
+#CH Chapter 5: The bet | 30 | 37
+= 30 | b1 | A new race | Facts: Oracle release, 11 June 2024.
+Then, in June | = | June 2024 | date | BL | wogc | c112 | S | a race starting gate at night under floodlights with the gate lamps just turned green, empty lanes ahead
+"The race to | = | "The race to build the world's greatest large language model is on" | quote | R | wogw | c112 | S | tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure
+Q Larry Ellison;11 June 2024;Written statement
+That's the kind | = | The kind of software behind ChatGPT | key phrase | BL | cigc | c264,c265 | D | close view of a laptop in a dark room showing a chat app with plain blank rounded message bubbles, no text, soft blue glow
+and the race | = | "fueling unlimited demand" | quote | R | migw | c112 | D | delivery trucks queued bumper to bumper at the loading docks of a data centre at dawn, crates of server equipment being wheeled in
+Q Larry Ellison;11 June 2024;Written statement
+OpenAI turned to | side door | Through Microsoft, as extra room | key phrase | BL | mogc | c110 | S | a small side door standing ajar in the tall wall of a huge brightly lit hall at night, warm light spilling out
+= 31 | b2 | The front door | Facts: US government transcript, 21 January 2025; OpenAI, 21 January 2025.
+Seven months later | = | Seven months later | date | BL | mogw | c260 | S | a medium view of one tall heavy front door of a stone building standing wide open with bright light inside, winter morning
+On 21 January | = | 21 January 2025, the White House | date | TR | wogc | c260 | D | the White House north front at dusk in winter with snow on the lawn and warm lit windows, nobody there
+with Sam Altman | Sam Altman | Ellison and Altman, side by side | key phrase | TR | cigw | c260 | D | two slim microphones side by side on a white lectern in a warmly lit room, gold curtains behind, nobody there
+that would build | would build | Data centres for OpenAI; Oracle a first funder | key phrase | TR | mogw | c114 | D | a medium view of new steel columns and roof beams of a data centre hall rising from red Texas earth, one crane close behind, bright sun
+There were already | = | Texas: 10 buildings going up | figure | BL | woaw | c117 | D | a dawn aerial view of ten long low data centre buildings in two rows under construction on flat Texas land, cranes and trucks
+Ellison said, "but | = | "but that will expand to 20" | quote | R | wogw | c117 | D | freshly marked out rectangular foundations in red dust stretching to the horizon with survey flags, high noon
+Q Larry Ellison;21 January 2025;At the White House
+= 32 | b3 | Only the start | Facts: OpenAI, 22 July and 23 September 2025.
+And Texas was | = | July 2025: up to 4.5 gigawatts of power more | figure | LB | woac | c120 | D | a large electricity substation with rows of transformers and pylons seen from above at sunset on flat land
+to build much | build much | Much more building for Stargate | key phrase | TR | wogc | c120 | D | many steel frames of data halls rising side by side under a stormy evening sky, floodlights on
+Ellison, at 80 | = | Ellison, 80: chairman and technology chief | name | BL | migc | c93 | D | an empty chair and a hard hat on a site table overlooking a huge building site at evening
+In September, Oracle | = | Told to investors in September | date | LB | cigc | c235 | D | a mountain of stacked sealed contract folders filling a dim hall, closed plain covers
+G {"title":"Signed orders, August 2025","terms":[{"big":"$455bn","small":"more than four times a year before","claim":"c235","on":"455","colour":"yellow"}]}
+more than four | = | Up 359% on a year before | figure | BL | cigw | c235 | D | four tall stacks of folders beside one single short stack on a long table, warm light
+"People are running | = | "People are running out of inferencing capacity" | quote | R | wigc | c237 | D | a dark hall of machines with every rack slot filled and every light on, cables crowded, no empty space
+Q Larry Ellison;9 September 2025;On the results call, as reported by CRN
+meaning computers to | computers to | Inferencing: running an AI once it is trained | key phrase | TR | cigc | c237 | D | close view of a row of graphics processors with spinning fans and glowing edges inside a server
+The man who | = | 2008: "gibberish" | date | BL | wigw | c85 | D | the same kind of 2008 convention stage with two white armchairs seen from the side in dim house lights
+enough computers | enough computers | Not enough computers to go round | key phrase | BL | mogw | c190 | D | an empty warehouse with long bare shelving where computer servers would stand and a single crated server left at the door, dawn
+= 33 | b4 | New chiefs | Facts: Oracle release, 22 September 2025.
+On 22 September | = | 22 September 2025 | date | BL | migc | c97 | D | two identical new swivel chairs being set side by side at a long table in a bright modern room, in cool blue light
+named two new | two new | Two new chief executives | key phrase | TR | cigc | c97 | D | two plain blank name plates and two sets of door keys laid side by side on a dark desk
+"Humanity is investing | = | "Humanity is investing enormous resources in the race" | quote | R | woac | c98 | D | a vast night view of a lit data centre campus under a sky full of stars seen from above
+Q Larry Ellison;22 September 2025;Written statement
+in the race | = | "Humanity is investing enormous resources in the race" | quote | R | cogw | c98 | D | close view of rows of glowing server lights reflected in a glass door at night
+Q Larry Ellison;22 September 2025;Written statement
+"Oracle Cloud Infrastructure | = | "playing a major part in that effort" | quote | R | wogc | c98 | D | powerful high voltage power lines running into a glowing data centre at blue hour
+Q Larry Ellison;22 September 2025;Written statement
+= 34 | b5 | The figure | Facts: OpenAI, 23 September 2025 and January 2026; our sums.
+The next day | July's agreement | OpenAI's number, not a filing | key phrase | LB | migw | c121 | D | a wide desk with one lit laptop facing away and a city skyline in morning haze behind
+G {"title":"OpenAI's statement, agreed July 2025","terms":[{"big":"More than $300bn","small":"a partnership between the two, over five years","claim":"c121","on":"300","colour":"yellow"}]}
+That's the size | = | A partnership, not Stargate's $500bn | key phrase | TR | cigw | c121,c114 | D | two separate stacks of sealed boxes of clearly different height standing apart on a warehouse floor
+Over five years | = | Five years, spread evenly: our sum | key phrase | LB | miac | c129 | D | five identical plain blocks of concrete laid out in a row on a building site seen from above
+G {"title":"Spread evenly over five years","terms":[{"big":"$60bn","small":"a year, on average (our sum, not a schedule)","claim":"c129","on":"60","colour":"yellow"}]}
+OpenAI, by its | = | OpenAI's own count, end of 2025 | key phrase | TR | wigc | c127 | D | a busy modern open plan work floor with rows of glowing monitors at night seen from a balcony, nobody in focus
+selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 | D | a phone lying on a cafe table with a chat app of blank bubbles beside a payment card and coins
+So one average | = | About three times: our sum | key phrase | LB | cigc | c132 | D | a brass balance scale tipped hard with three gold weights on one side and one on the other, dark background
+G {"title":"One year, side by side","bars":[{"label":"Partnership, average year (our sum)","value":60,"shown":"$60bn","colour":"yellow","claim":"c129","on":"average year"},{"label":"OpenAI sales pace, end 2025","value":20,"shown":"$20bn+","colour":"cyan","claim":"c127","on":"OpenAI was"}]}
+= 35 | b6 | Why? | Facts: Academy of Achievement interview, 22 May 1997.
+We haven't found | = | Why now? We found no answer | key phrase | TR | migc | c239 | D | an empty leather chair facing a window full of construction cranes at blue hour
+what happens if | happens if | And if a customer can't pay? | key phrase | BL | cigc | c182 | D | a steel door of a server hall with a dark card reader showing a red light, close view
+But back in | = | 1997: what keeps him working | date | TR | cigw | c10 | D | a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock
+"Whenever I feel | = | "at risk of failure, I can't stop working" | quote | R | wigw | c10 | D | a single lit window high in a dark glass tower long after midnight
+Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
+= 36 | b7 | In the filings? | Facts: Oracle 10-Q, 15 December 2026; Oracle call transcript, 14 December 2026.
+The 300 billion | = | Announced, but not in the filings we searched | key phrase | BL | cigc | c122 | D | a magnifying glass moving over a thick closed stack of filing binders under a bright lamp
+Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with a single bound report lying closed on an empty reading table
+G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"certain significant cloud contracts","claim":"c122","on":"certain significant"}]}
+S The word OpenAI: 0 times
+That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty seat with a headset and microphone at a long desk set up for an investor call, evening light
+said OpenAI is | counted in | OpenAI counted in the orders, no figure given | key phrase | BL | cigw | c124 | D | a closed box standing among many open ones on a warehouse shelf, its lid sealed with plain tape
+= 37 | b8 | Growth | Facts: Oracle 10-K, 22 June 2026.
+What the filings | = | What the filings show | key phrase | BL | wigc | c300 | D | a long dark server hall lighting up row by row from the far end
+In the year | = | Up 77%, to $18.1bn, year to May 2026 | figure | LB | woac | c213 | D | aerial view of a very large finished data centre campus in morning light with cooling plants steaming
+But Oracle has | = | Build first, sell later | key phrase | TR | mogw | c208 | D | a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour
+and the bill | the bill | And the bill was growing | key phrase | BL | cogc | c164 | D | a very long curl of blank printed receipt paper spilling off a table to the floor, cold light

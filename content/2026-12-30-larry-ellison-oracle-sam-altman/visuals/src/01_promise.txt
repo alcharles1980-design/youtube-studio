@@ -1,0 +1,20 @@
+#CH Promise | 3 | 6
+= 3 | pr1 | Who builds, who pays | Facts: OpenAI, 23 September 2025; Oracle release, 1 February 2026.
+In that partnership | builds | Oracle builds the data centres | key phrase | TR | mogw | c292 | D | construction workers in hard hats and orange vests bolting a tall steel column of a large new hall, seen from behind and far enough that no face shows, bright Texas sun !P
+great halls of computers | = | Data centre: a hall of computers | key phrase | BL | wigc |  | D | a very long aisle inside a finished data hall with tall black server racks on both sides, blue and green lights, orange cables overhead, nobody there
+and OpenAI, which | OpenAI, which | Sam Altman, chief executive of OpenAI | key phrase | TR | migc | c111 | D | an empty modern convention stage with one armchair, one slim microphone and a soft blue light behind, dark hall, nobody there
+is the customer | customer | OpenAI pays to use them | key phrase | BL | cigw | c123 | D | a hand holding a plain black key card up to a small reader with a green light beside the steel door of a server room, close view, warm light !P
+= 3 | pr2 | The terms are private | Facts: Oracle release, 1 February 2026.
+The terms aren't | terms aren't | Terms: not public | key phrase | TR | migc |  | D | a thick closed dark blue folder tied shut with a cord lying on a long polished table, one low lamp, nothing written on it
+= 4 | pr3 | What Oracle sells | Facts: Oracle 10-K, 22 June 2026.
+Much of what | support | Year to 31 May 2026, rounded | key phrase | LB | migw | c213,c214,c215,c216,c217,c218 | D | a dim storeroom wall of neatly shelved plain boxed software discs in blank coloured cases, cool light, in warm golden light
+G {"title":"What Oracle sells, year to May 2026","bars":[{"label":"Software support","value":19.804,"shown":"$19.8bn","colour":"cyan","claim":"c215","on":"support"},{"label":"Renting computing power","value":18.101,"shown":"$18.1bn","colour":"yellow","claim":"c213","on":"software"},{"label":"Applications online","value":15.888,"shown":"$15.9bn","colour":"cyan","claim":"c214","on":"software"},{"label":"Services","value":5.743,"shown":"$5.7bn","colour":"cyan","claim":"c218","on":"customers"},{"label":"Software licences","value":4.737,"shown":"$4.7bn","colour":"cyan","claim":"c216","on":"customers"},{"label":"Hardware","value":3.084,"shown":"$3.1bn","colour":"cyan","claim":"c217","on":"already have"}]}
+What OpenAI uses | = | Renting out computing power | key phrase | TR | wigc |  | D | a wide view down a new server hall with thick bundles of purple and orange cables running from rack to rack, strong blue light, nobody there
+= 5 | pr4 | Still at the top | Facts: Oracle proxy statement, 25 September 2026.
+At 82 | = | Larry Ellison, 82: executive chair and technology chief | name | BL | migw | c96 | D | an empty tall brown leather chair at the head of a long dark table beside a floor to ceiling window with a view of a bay and hills, late sun, nobody there
+and technology chief | = | Still in charge of the technology | key phrase | TR | cigc | c96 | D | close view of a bare server circuit board and a few engineering sketches of boxes on the dark desk of a large study, lamp light
+In September 2026 | 38.2 percent | Counted with options he could soon use | key phrase | LB | cigc | c99,c100 | D | a thick stack of blank cream share certificates with ornate green borders on a dark desk, shallow focus, no writing
+G {"title":"His share of Oracle, September 2026","rings":[{"share":0.382,"shown":"38.2%","label":"of the company","claim":"c100","on":"38.2","colour":"yellow"}]}
+so what happens | so what | His fortune rises and falls with it | key phrase | TR | wogc | c100 | D | a lone tall glass glass tower beside calm water at dusk with a few lit windows, no signs
+= 6 | pr5 | Where it starts | Facts: Academy of Achievement interview, 22 May 1997.
+His story starts | giving up | First, what he gave up | key phrase | TR | migc | c13 | D | a white doctor's coat hanging alone on a metal hook in a long empty university corridor, cool morning light
