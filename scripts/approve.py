@@ -217,6 +217,7 @@ def record(a):
     if left: die(f'the box is unticked, but a yes of his for it still stands in memory/APPROVALS.md ("{left[-1]["words"][:60]}", {left[-1]["date"]}): this {yn} did not reach the ledger. Tell the lead.')
     if ask_id: close_ask(e, ask_id, words, d, folder.name)
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + ((' (box unticked)' if no else ' (box ticked)') if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
+    if yn == 'yes' and 'approved the opening' in box: print(f'next, pin the film he watched (docs/PICTURE_CHECKS.md): python3 pipeline/qa/opening_pin.py pin content/{folder.name} --film <its sha256> --from <its WORK folder>')
     return 0
 
 
