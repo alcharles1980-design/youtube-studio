@@ -51,8 +51,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p c
-    set: a huge new data centre building standing dark and
-    s: a huge new data centre building standing dark and empty on the plain at dusk, empty car park
+    set: a huge new plain white warehouse building with corrugated
+    s: a huge new plain white warehouse building with corrugated metal walls standing dark and locked on flat land at dusk, an empty car park in front
     rows:
     - c183
   src: 'Facts: Oracle 10-K, 22 June 2026.'
@@ -119,15 +119,14 @@ scenes:
         claim: c133
         'on': '263'
         colour: yellow
-    small: $288bn three months before, no reason given
   - f: of leases
     'on': nearly all
     t: Leases not yet started
     k: key phrase
     at: TR
     sh: m i g p w
-    set: a long new windowless data centre building with a
-    s: a long new windowless data centre building with a security fence and a plain closed steel gate, overcast morning
+    set: a long new windowless grey warehouse building with a
+    s: a long new windowless grey warehouse building with a security fence and a plain closed steel gate, bare ground, overcast morning, nothing stored outside
     rows:
     - c133
   - f: That's nearly three
@@ -162,8 +161,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m o g p c
-    set: a long straight row of identical new data centre
-    s: a long straight row of identical new data centre halls stretching to the horizon across flat Texas land, late sun, no signs
+    set: a long straight row of identical long low white
+    s: a long straight row of identical long low white warehouse buildings with rooftop cooling units stretching to the horizon across flat Texas land, late sun, no signs
     rows:
     - c134
     - c121
@@ -188,7 +187,7 @@ scenes:
     s: one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light
     rows:
     - c184
-  src: 'Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; our sum.'
+  src: 'Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; Oracle results release, 14 December 2026; our sum.'
 - p: 45
   id: j3
   headline: Oracle's answer
@@ -397,7 +396,7 @@ scenes:
     rows:
     - c266
     small: 'About $46bn left another way: our rough sum'
-  src: 'Facts: Oracle 10-Q, 15 December 2026; Oracle results release and call, 14 December 2026; our sums.'
+  src: 'Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle results release and call, 14 December 2026; our sums.'
 - p: 47
   id: j5
   headline: His own fortune
@@ -454,8 +453,8 @@ scenes:
     rows:
     - c103
   - f: while a committee
-    'on': big
-    t: '"Material": big enough to matter'
+    'on': committee
+    t: 'Board committee: no material risk'
     k: label
     at: BL
     sh: c i g p w
@@ -463,22 +462,17 @@ scenes:
     s: close view of a closed thick blue committee report with a pair of reading glasses resting on it
     rows:
     - c102
-    g:
-      title: A shareholder suit, filed February 2026
-      list:
-      - n: '1'
-        text: Alleges misleading cloud statements
-        claim: c200
-        'on': big
-      - n: '2'
-        text: Names the technology chief
-        claim: c199
-        'on': enough
-      - n: '3'
-        text: Oracle denies it. No finding
-        claim: c201
-        'on': matter
-  src: 'Facts: Oracle proxy statement, 25 September 2026; Oracle 10-Q, 15 December 2026.'
+  - f: so none big
+    'on': big enough
+    t: '"Material": big enough to matter'
+    k: label
+    at: TR
+    sh: m i g p w
+    set: a large old brass balance scale on a dark
+    s: a large old brass balance scale on a dark wooden table in front of a plain deep green wall, one pan weighed down low by a thick stack of blank paper, the other pan high and empty, medium view, warm light, nobody there
+    rows:
+    - c102
+  src: 'Facts: Oracle proxy statement, 25 September 2026; our sum.'
 - p: 48
   id: j6
   headline: What has to happen

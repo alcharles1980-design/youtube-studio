@@ -397,7 +397,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "four coffee mugs and a tangle of cables beside"
+  "setting": "exactly four coffee mugs, no more, and one 1970s"
  },
  "or_p13_03": {
   "framing": "close",
@@ -429,7 +429,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a huge 1980s corporate computer hall with long rows"
+  "setting": "a huge 1980s computer hall with long rows of"
  },
  "or_p14_01": {
   "framing": "close",
@@ -501,7 +501,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a vast 1980s company car park completely full of"
+  "setting": "a vast company car park in 1985 seen from"
  },
  "or_p16_02": {
   "framing": "medium",
@@ -605,7 +605,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a quiet 1990 corridor at dusk with empty desks"
+  "setting": "a quiet corridor of empty desks in 1990 at"
  },
  "or_p18_06": {
   "framing": "close",
@@ -710,14 +710,6 @@
   "kind": "chart",
   "tone": "cool",
   "setting": "a red inked accounting ledger page under a cold"
- },
- "or_p22_02": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "a red pencil lying across a ruled 1991 accounting"
  },
  "or_p22_03": {
   "framing": "medium",
@@ -925,7 +917,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "one small lonely rack of servers with a few"
+  "setting": "one single small black server cabinet standing completely alone"
  },
  "or_p28_04": {
   "framing": "close",
@@ -965,7 +957,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "one half finished data centre steel frame in the"
+  "setting": "a half finished steel building frame with one crane"
  },
  "or_p29_05": {
   "framing": "medium",
@@ -1085,7 +1077,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "many steel frames of data halls rising side by"
+  "setting": "many bare steel frames of huge new warehouse buildings"
  },
  "or_p32_03": {
   "framing": "medium",
@@ -1189,7 +1181,7 @@
   "angle": "ground",
   "kind": "document",
   "tone": "cool",
-  "setting": "powerful high voltage power lines running into a glowing"
+  "setting": "powerful high voltage power lines and pylons running down"
  },
  "or_p34_01": {
   "framing": "medium",
@@ -1245,7 +1237,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "an empty leather chair facing a window full of"
+  "setting": "an empty black leather chair with a completely bare"
  },
  "or_p35_02": {
   "framing": "close",
@@ -1285,7 +1277,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a magnifying glass moving over a thick closed stack"
+  "setting": "one round magnifying glass with a single black handle"
  },
  "or_p36_02": {
   "framing": "close",
@@ -1485,7 +1477,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a small neat pile of copper coins on a"
+  "setting": "a small neat pile of worn copper pennies on"
  },
  "or_p41_04": {
   "framing": "wide",
@@ -1501,7 +1493,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a tall thick stack of banded banknotes seen exactly"
+  "setting": "one very tall thick column of stacked gold coins"
  },
  "or_p41_06": {
   "framing": "medium",
@@ -1565,7 +1557,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a long finished data centre building in use at"
+  "setting": "a long finished plain windowless warehouse building in use"
  },
  "or_p43_01": {
   "framing": "wide",
@@ -1597,7 +1589,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a huge new data centre building standing dark and"
+  "setting": "a huge new plain white warehouse building with corrugated"
  },
  "or_p44_01": {
   "framing": "wide",
@@ -1645,7 +1637,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a long new windowless data centre building with a"
+  "setting": "a long new windowless grey warehouse building with a"
  },
  "or_p44_07": {
   "framing": "close",
@@ -1661,7 +1653,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "a long straight row of identical new data centre"
+  "setting": "a long straight row of identical long low white"
  },
  "or_p44_09": {
   "framing": "close",
@@ -1811,9 +1803,17 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "close view of a closed thick blue committee report"
+ },
+ "or_p47_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a large old brass balance scale on a dark"
  },
  "or_p48_01": {
   "framing": "close",
@@ -1925,7 +1925,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "an old 1991 ledger and a beige calculator in"
+  "setting": "one old closed 1991 account book with a plain"
  },
  "or_p50_05": {
   "framing": "wide",
@@ -2061,6 +2061,6 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a wide Texas data centre building on the right"
+  "setting": "a long plain windowless white warehouse building with rooftop"
  }
 }

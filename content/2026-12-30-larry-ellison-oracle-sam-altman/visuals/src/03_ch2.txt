@@ -1,13 +1,13 @@
 #CH Chapter 2: The hurricane | 13 | 16
-= 13 | h1 | A race with IBM | Facts: Oracle 10-K for the year to May 1994; IBM history page.
+= 13 | h1 | A race with IBM | Facts: Oracle 10-K for the year to May 1994; Academy of Achievement interview, 22 May 1997.
 The experts weren't | = | A second rival | key phrase | BL | wogc | c34 | D | a large 1970s corporate research laboratory with long rows of tall computer cabinets and empty white coats on hooks, bright cold light
-The four men | = | Four men against IBM | key phrase | TR | cigw | c34 | D | four coffee mugs and a tangle of cables beside one 1970s terminal on a crowded small desk at night
+The four men | = | Four men against IBM | key phrase | TR | cigw | c34 | D | exactly four coffee mugs, no more, and one 1970s computer terminal with a tangle of cables on a crowded small desk at night
 with IBM's own | = | With IBM's own idea | key phrase | BL | cigc | c29,c32 | D | a tall plain blue grey 1970s mainframe computer cabinet with rows of small lights in a large cold machine room, nobody there
 Years later, Ellison | = | "And in fact we did" | quote | R | cigw | c34 | D | close view of the finish line of a running track with a snapped white tape lying on the red surface, golden light
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 Oracle brought out | = | First on sale: June 1979 | date | LB | migw | c31,c32 | D | a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light !P
 G {"title":"First database on sale","points":[{"when":"June 1979","what":"Oracle","claim":"c31","on":"June 1979","state":"on"},{"when":"February 1982","what":"IBM","claim":"c32","on":"February 1982","state":""}]}
-and IBM's first | IBM's first | IBM came later: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there
+and IBM's first | IBM's first | IBM came later: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s computer hall with long rows of tall beige mainframe cabinets and reel to reel tape drives under white ceiling lights, no screens, no keyboards, nobody there
 S from June 1979 to February 1982
 = 14 | h2 | The first sale | Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.
 Being first didn't | = | First, but short of money | key phrase | BL | cigw | c31 | D | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable
@@ -21,7 +21,7 @@ Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Yet Mike Humphries | = | Mike Humphries, at Oracle in the 1980s | key phrase | TR | migc | c44 | D | a 1980s sales floor with rows of desks, beige telephones off their hooks and swivel chairs pushed back, late evening, nobody there
 remembered Ellison's goal | goal | The goal: double sales every year | figure | BL | cigw | c44 | D | stacks of gold coins on a dark table in a row, each stack twice as tall as the one before, warm light
 = 16 | h4 | Growing fast | Facts: transcript of the USC speech, 13 May 2016; Oracle 10-K for the year to May 1994.
-Ellison remembered running | = | Thousands of people | figure | BL | woaw | c45 | D | a vast 1980s company car park completely full of cars seen from high above at morning rush hour, mirrored company blocks beside it
+Ellison remembered running | = | Thousands of people | figure | BL | woaw | c45 | D | a vast company car park in 1985 seen from high above, completely full of boxy 1980s saloon cars and estate cars with square bodies and chrome bumpers, plain flat office blocks beside it, faded 1980s colour film photograph
 "growing so fast | = | "impossible for anyone to control" | quote | R | mogc | c45 | D | a 1980s work floor overflowing with desks squeezed into corridors, ringing beige telephones off their hooks and piles of folders everywhere, nobody there
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 "It was like | = | "It was like sailing in a hurricane" | quote | R | wogc | c45 | S | a small sailing boat heeling hard under a towering wall of dark green water in a violent storm, spray everywhere

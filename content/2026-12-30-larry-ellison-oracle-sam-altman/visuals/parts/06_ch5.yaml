@@ -82,7 +82,7 @@ scenes:
     s: a small side door standing ajar in the tall wall of a huge brightly lit hall at night, warm light spilling out
     rows:
     - c110
-  src: 'Facts: Oracle release, 11 June 2024.'
+  src: 'Facts: Oracle release, 11 June 2024; UK National Cyber Security Centre, March 2023.'
 - p: 31
   id: b2
   headline: The front door
@@ -172,8 +172,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p c
-    set: many steel frames of data halls rising side by
-    s: many steel frames of data halls rising side by side under a stormy evening sky, floodlights on
+    set: many bare steel frames of huge new warehouse buildings
+    s: many bare steel frames of huge new warehouse buildings rising side by side on red earth under a stormy evening sky, cranes and floodlights on
     rows:
     - c120
   - f: Ellison, at 80
@@ -216,7 +216,7 @@ scenes:
     - c235
   - f: more than four
     'on': more than four
-    t: Up 359% on a year before
+    t: More than four times a year before
     k: figure
     at: BL
     sh: c i g p w
@@ -267,8 +267,8 @@ scenes:
     set: an empty warehouse with long bare shelving where computer
     s: an empty warehouse with long bare shelving where computer servers would stand and a single crated server left at the door, dawn
     rows:
-    - c190
-  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025.'
+    - c237
+  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025; CRN Asia, 9 September 2025.'
 - p: 33
   id: b4
   headline: New chiefs
@@ -327,8 +327,8 @@ scenes:
     k: quote
     at: R
     sh: w o g d c
-    set: powerful high voltage power lines running into a glowing
-    s: powerful high voltage power lines running into a glowing data centre at blue hour
+    set: powerful high voltage power lines and pylons running down
+    s: powerful high voltage power lines and pylons running down into a huge plain windowless white warehouse building with rooftop cooling fans at blue hour
     rows:
     - c98
     q:
@@ -433,7 +433,7 @@ scenes:
         colour: cyan
         claim: c127
         'on': OpenAI was
-  src: 'Facts: OpenAI, 23 September 2025 and January 2026; our sums.'
+  src: 'Facts: OpenAI, 21 January 2025, 23 September 2025 and January 2026; our sums.'
 - p: 35
   id: b6
   headline: Why?
@@ -444,8 +444,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: an empty leather chair facing a window full of
-    s: an empty leather chair facing a window full of construction cranes at blue hour
+    set: an empty black leather chair with a completely bare
+    s: an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
     rows:
     - c239
   - f: what happens if
@@ -507,8 +507,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a magnifying glass moving over a thick closed stack
-    s: a magnifying glass moving over a thick closed stack of filing binders under a bright lamp
+    set: one round magnifying glass with a single black handle
+    s: one round magnifying glass with a single black handle lying flat on top of a thick closed stack of blue filing binders under a bright desk lamp, no hands
     rows:
     - c122
   - f: Oracle's report of
@@ -578,7 +578,7 @@ scenes:
     - c213
   - f: rose 77
     'on': rose 77
-    t: 'The part OpenAI uses: up 77%'
+    t: 'Renting out computing power: up 77%'
     k: key phrase
     at: TR
     sh: m i g p w
@@ -606,4 +606,4 @@ scenes:
     s: a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light
     rows:
     - c164
-  src: 'Facts: Oracle 10-K, 22 June 2026.'
+  src: 'Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026.'

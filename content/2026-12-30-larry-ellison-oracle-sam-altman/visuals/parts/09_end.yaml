@@ -121,8 +121,8 @@ scenes:
     k: date
     at: LB
     sh: c i g p c
-    set: an old 1991 ledger and a beige calculator in
-    s: an old 1991 ledger and a beige calculator in a cold dim back room
+    set: one old closed 1991 account book with a plain
+    s: one old closed 1991 account book with a plain cracked leather cover on a bare dark desk in a cold dim back room, no writing, nothing else
     rows:
     - c49
     - c54
@@ -370,4 +370,4 @@ scenes:
     rows:
     - c234
     people: true
-  src: 'Facts: Oracle 8-K and call transcript, 14 December 2026; Oracle 8-K, 28 October 2026; OpenAI, 2026.'
+  src: 'Facts: Oracle results release and call transcript, 14 December 2026; OpenAI, June 2026.'

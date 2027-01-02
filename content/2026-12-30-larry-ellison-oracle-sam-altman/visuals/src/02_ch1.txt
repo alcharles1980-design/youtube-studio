@@ -7,7 +7,7 @@ and at nine months | nine months | At nine months: to relatives in Chicago | dat
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 he said in | in 1997 | Said in 1997, looking back | date | BL | cigw | c263 | D | extreme close view of the two turning reels and tape of an old reel to reel recorder beside a glass of water on a table, no labels, warm studio light
 = 8 | q2 | Wanted: a doctor | Facts: USC Today, 13 May 2016; transcript by The Singju Post.
-Almost everyone who | = | Family, teachers, girlfriend: "be a doctor" | key phrase | BL | cigc | c13 | D | a stethoscope and a white doctor's coat folded neatly on a wooden chair, warm window light, in cool blue light
+Almost everyone who | = | Family, teachers, girlfriend wanted a doctor | key phrase | BL | cigc | c13 | D | a stethoscope and a white doctor's coat folded neatly on a wooden chair, warm window light, in cool blue light
 and he couldn't | couldn't turn | He could not become that person | key phrase | TR | wigc | c14 | D | an empty steeply tiered university lecture hall of the 1960s with wooden benches, one bench with a closed textbook left behind
 In 2016, speaking | speaking | USC graduation, 13 May 2016 | date | BL | wogw | c14 | D | a large university graduation lawn in morning sun with thousands of empty white chairs and a stage with cardinal red banners without lettering, before the crowd arrives
 "So I decided | So I | "So I decided to stop trying" | quote | R | cogw | c14 | D | a black square academic cap with a gold tassel resting alone on an empty white chair, bright sun, shallow focus
@@ -18,10 +18,10 @@ packed everything he | packed everything | Everything he owned, in one car | key
 His marriage | = | "She told me I lacked ambition" | quote | R | migw | c16 | D | a half empty wooden wardrobe standing open in a small 1960s Californian flat, a row of bare hangers, low evening sun
 Q Larry Ellison;13 May 2016;His account, to the graduates
 he told the | graduates | His account of the divorce | key phrase | TR | wogw | c16 | D | a small pale stucco apartment building in Berkeley in the late 1960s at sunset, an old car pulling away from the kerb
-= 10 | q4 | What he could do | Facts: Academy of Achievement interview, 22 May 1997; Oracle 10-K for the year to May 1994.
+= 10 | q4 | What he could do | Facts: Academy of Achievement interview, 22 May 1997.
 What he could | programs | Programs paid more than a professor earned, he said | key phrase | TR | cigw | c18 | D | close view of a thick stack of manila punched cards with rows of small rectangular holes beside a steel card reader, warm light, no printing
 tenured professor was | professor | His account, from 1997 | date | BL | wigw | c18 | D | a 1960s university professor's study crammed with books, a pipe on the desk and an empty wooden chair, afternoon light
-= 11 | q5 | Worth trying | Facts: Oracle 10-K for the year to May 1994; IBM history page.
+= 11 | q5 | Worth trying | Facts: Oracle 10-K for the year to May 1994; IBM history page; Academy of Achievement interview, 22 May 1997; Philippine Star, 26 November 2007.
 In 1977, he | = | 1977: something worth trying | date | TR | wigc | c28 | D | a 1970s computer room with tall beige cabinets and two large reel to reel tape drives with amber lamps, raised floor, nobody there
 IBM had published | = | IBM published the idea in 1970 | date | BL | cigw | c29,c30 | D | a thick bound research journal lying closed on a library table next to a brass reading lamp, 1970 university library shelves behind
 a better way | better way | Find any fact again, fast | key phrase | BL | cigc | c30 | D | an open wooden library card catalogue drawer pulled far out, packed with upright index cards, one card lifted above the rest, no readable writing, warm light !P

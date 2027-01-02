@@ -70,7 +70,7 @@ scenes:
   pics:
   - f: Almost everyone who
     'on': Almost everyone who
-    t: 'Family, teachers, girlfriend: "be a doctor"'
+    t: Family, teachers, girlfriend wanted a doctor
     k: key phrase
     at: BL
     sh: c i g p c
@@ -186,7 +186,7 @@ scenes:
     s: a 1960s university professor's study crammed with books, a pipe on the desk and an empty wooden chair, afternoon light
     rows:
     - c18
-  src: 'Facts: Academy of Achievement interview, 22 May 1997; Oracle 10-K for the year to May 1994.'
+  src: 'Facts: Academy of Achievement interview, 22 May 1997.'
 - p: 11
   id: q5
   headline: Worth trying
@@ -243,7 +243,7 @@ scenes:
     s: an old brown leather wallet turned inside out and empty beside a small heap of plain worn coins with smooth blank faces on a scratched wooden desk, close view, warm lamp
     rows:
     - c38
-  src: 'Facts: Oracle 10-K for the year to May 1994; IBM history page.'
+  src: 'Facts: Oracle 10-K for the year to May 1994; IBM history page; Academy of Achievement interview, 22 May 1997; Philippine Star, 26 November 2007.'
 - p: 12
   id: q6
   headline: Too slow, they said

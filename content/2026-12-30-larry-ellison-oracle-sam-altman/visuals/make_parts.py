@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_parts.py: visuals/src/*.txt (the one-line-per-picture body plan) -> visuals/parts/*.yaml for join_all.py, and (--relevance, after the join) visuals/relevance.md.
 Line: from words | on words ('=' the from words) | screen text | kind | place | framing place angle tone | claim rows | D direct or S said metaphor | picture prompt ('!P': people allowed).
-Follow lines: G {graphic json} ; Q who;when;where (a spoken quotation card) ; S small print."""
+Follow lines: G {graphic json} ; Q who;when;where (a spoken quotation card) ; S small print ; ID picture id (kept when a picture before it is dropped)."""
 import json, pathlib, re, sys, yaml
 HERE = pathlib.Path(__file__).resolve().parent; PRE = 'or'
 
@@ -17,6 +17,7 @@ def read():
             elif ln.startswith('Q '):
                 who, when, where = ln[2:].split(';'); x = scenes[-1]['pics'][-1]; x['q'] = dict(who=who, when=when, where=where); x['k'] = 'quote'
             elif ln.startswith('S '): scenes[-1]['pics'][-1]['small'] = ln[2:]
+            elif ln.startswith('ID '): scenes[-1]['pics'][-1]['id'] = ln[3:].strip()
             elif ln.strip():
                 fr, on, text, kind, at, sh, rows, v, prompt = [x.strip() for x in ln.split(' | ')] if ln.count(' | ') == 8 else [x.strip() for x in ln.split('|')]
                 people = prompt.endswith('!P'); prompt = prompt.removesuffix('!P').strip()
@@ -31,7 +32,7 @@ def relevance(docs):
     for _, d in docs:
         for s in d['scenes']:
             for x in s['pics']:
-                n[s['p']] = n.get(s['p'], 0) + 1; V[f'{PRE}_p{s["p"]:02d}_{n[s["p"]]:02d}'] = (x['v'], x['s'], x.get('g'))
+                n[s['p']] = n.get(s['p'], 0) + 1; V[x.get('id') or f'{PRE}_p{s["p"]:02d}_{n[s["p"]]:02d}'] = (x['v'], x['s'], x.get('g'))
     out = []; tot = dict(D=0, S=0)
     for sc in yaml.safe_load((HERE / 'SCENES.yaml').read_text())['scenes']:
         for p in sc['pictures']:

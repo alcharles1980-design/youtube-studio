@@ -366,7 +366,7 @@ def full_el(shot, pic, key, t, end):
     elif kind == 'who':
         e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1), *payer_picture(x)] for i, x in enumerate(g['payers'])], vsize=54, box=[70, 232, 1780, min(B, 962) - 232])
     elif kind == 'chart':
-        e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot['sc']['headline'], pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
+        e.update(k='gchart', box=[140, 215, 1640, ((872 if shot['p'] >= HOOK_N else 900) if takeaway(shot['sc']['headline'], pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
         if g.get('max'): e['max'] = g['max']
         if any(x['value'] < 0 for x in ps): e['vsize'] = 110
     elif kind == 'ring' and len(g['rings']) > 1:

@@ -89,13 +89,13 @@ scenes:
       - label: Software support
         value: 19.804
         shown: $19.8bn
-        colour: cyan
+        colour: yellow
         claim: c215
         'on': support
       - label: Computer rental
         value: 18.101
         shown: $18.1bn
-        colour: yellow
+        colour: cyan
         claim: c213
         'on': software
       - label: Online apps
@@ -201,4 +201,4 @@ scenes:
     s: a white doctor's coat hanging from a wooden coat stand in a long empty university corridor, cool morning light, the stand's legs on the floor
     rows:
     - c13
-  src: 'Facts: Academy of Achievement interview, 22 May 1997.'
+  src: 'Facts: USC Today, 13 May 2016.'

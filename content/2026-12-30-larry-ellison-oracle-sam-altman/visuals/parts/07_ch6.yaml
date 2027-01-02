@@ -76,7 +76,7 @@ scenes:
         'on': most of it
         colour: yellow
     small: 39% more in the two years after
-  src: 'Facts: Oracle 10-Q filings, 11 December 2025, 11 September and 15 December 2026.'
+  src: 'Facts: Oracle 10-Q, 15 December 2026.'
 - p: 39
   id: i2
   headline: This time
@@ -93,7 +93,7 @@ scenes:
     - c76
   - f: you pay
     'on': you pay
-    t: '1991: "a price for growing too rapidly"'
+    t: '"a price for growing too rapidly"'
     k: quote
     at: R
     sh: w o g d c
@@ -144,7 +144,7 @@ scenes:
         'on': November
   - f: Oracle spent 143
     'on': Oracle spent 143
-    t: '$143 on building: our sum'
+    t: '$143 on equipment and buildings: our sum'
     k: figure
     at: TR
     sh: c i g p c
@@ -291,12 +291,12 @@ scenes:
       max: 173
   - f: 19 cents
     'on': 19 cents
-    t: 'Owed: under a fifth of a year''s sales'
+    t: 'Owed: 19 cents per $1 of yearly sales'
     k: key phrase
     at: TR
     sh: c o g p c
-    set: a small neat pile of copper coins on a
-    s: a small neat pile of copper coins on a 1991 desk calculator keypad, warm lamp light, close view
+    set: a small neat pile of worn copper pennies on
+    s: a small neat pile of worn copper pennies on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines
     rows:
     - c259
   - f: At the end of November
@@ -331,8 +331,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: a tall thick stack of banded banknotes seen exactly
-    s: a tall thick stack of banded banknotes seen exactly from the side so only the paper edges show, towering over one very thin grey folder on a wooden desk, warm light
+    set: one very tall thick column of stacked gold coins
+    s: one very tall thick column of stacked gold coins towering over one very thin grey cardboard folder lying on a wooden desk, warm light, no paper money
     rows:
     - c65
   - f: Now it wouldn't
@@ -347,11 +347,11 @@ scenes:
     - c163
     - c268
     g:
-      title: For each dollar of sales
+      title: 30 November 2026, our sum
       terms:
-      - big: About 9 times
-        small: as much owed as in 1991 (our sum), leases left out
-        claim: c268
+      - big: $1.73 owed
+        small: for each $1 of yearly sales, leases left out
+        claim: c163
         'on': once
         colour: yellow
   src: 'Facts: Oracle 10-K for the year to May 1994; Oracle 10-Q, 15 December 2026; our sums.'
@@ -379,8 +379,6 @@ scenes:
     s: shelves of thick loan binders with plain spines in a banker's archive, warm light
     rows:
     - c272
-    - c157
-    - c158
     - c156
     g:
       title: All notes and loans (our sums)
@@ -391,19 +389,12 @@ scenes:
         colour: cyan
         claim: c272
         'on': well over
-      - label: 30 November 2025, due later
-        value: 100.0
-        shown: $100.0bn
-        colour: cyan
-        claim: c157
-        'on': half that
       - label: 30 November 2026
         value: 134.9
         shown: $134.9bn
         colour: yellow
         claim: c156
         'on': whole company's
-    small: Plus $8.1bn due within a year, 30 November 2025
   - f: And there's one
     'on': And there's one
     t: One big difference from 1991
@@ -506,8 +497,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p w
-    set: a long finished data centre building in use at
-    s: a long finished data centre building in use at dawn with cooling fans turning
+    set: a long finished plain windowless warehouse building in use
+    s: a long finished plain windowless warehouse building in use at dawn with large cooling fans turning on its flat roof, lorries parked, no people
     rows:
     - c296
-  src: 'Facts: Oracle 10-K, 20 June 2024; Oracle 10-Qs, 11 December 2025 and 15 December 2026; our sums.'
+  src: 'Facts: Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'

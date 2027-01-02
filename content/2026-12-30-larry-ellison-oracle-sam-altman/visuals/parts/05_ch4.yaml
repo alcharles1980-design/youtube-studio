@@ -192,8 +192,8 @@ scenes:
     k: key phrase
     at: LB
     sh: w i g p c
-    set: one small lonely rack of servers with a few
-    s: one small lonely rack of servers with a few green lights in the corner of a large nearly empty hall, 2014
+    set: one single small black server cabinet standing completely alone
+    s: one single small black server cabinet standing completely alone in the middle of a huge empty white room with a bare floor, nothing else, bright light from one side
     rows:
     - c89
     - c90
@@ -356,8 +356,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p c
-    set: one half finished data centre steel frame in the
-    s: one half finished data centre steel frame in the foreground and a long finished one with lit windows far behind it on a plain at dusk
+    set: a half finished steel building frame with one crane
+    s: a half finished steel building frame with one crane in the foreground and far behind it a long finished windowless white warehouse with lit doors on a flat plain at dusk
     rows:
     - c244
     small: 'Up 66% in the five years after 2021: our sum'

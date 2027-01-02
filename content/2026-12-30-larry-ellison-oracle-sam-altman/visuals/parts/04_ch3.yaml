@@ -119,7 +119,7 @@ scenes:
         'on': '180.1'
   - f: 42.5 million
     'on': 42.5 million
-    t: The debt due soon, May 1991
+    t: 'Debt due soon, May 1991: $180.1m'
     k: key phrase
     at: TR
     sh: c i g p c
@@ -159,8 +159,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p w
-    set: a quiet 1990 corridor at dusk with empty desks
-    s: a quiet 1990 corridor at dusk with empty desks and dark beige monitors, one desk lamp still on
+    set: a quiet corridor of empty desks in 1990 at
+    s: a quiet corridor of empty desks in 1990 at dusk with small bulky deep beige cathode ray tube computer monitors with curved glass, beige keyboards, one desk lamp still on
     rows:
     - c60
   - f: '"a near death'
@@ -254,7 +254,7 @@ scenes:
     at: R
     sh: m i g d c
     set: a large 1990 work floor in disarray, piles of
-    s: a large 1990 work floor in disarray, piles of folders on chairs, phones off the hook, papers sliding from desks, nobody there
+    s: a large 1990 work floor in disarray, piles of paper folders on chairs and on the carpet, beige corded telephones with their handsets off the hook, papers sliding from wooden desks, nobody there, no cameras, no mobile phones
     rows:
     - c72
     q:
@@ -281,7 +281,7 @@ scenes:
     s: cardboard boxes packed with a desk plant and picture frames turned away, beside three emptied desks, grey light
     rows:
     - c73
-  src: 'Facts: Academy of Achievement interview, 22 May 1997.'
+  src: 'Facts: Network World, November 2007; Academy of Achievement interview, 22 May 1997.'
 - p: 21
   id: w5
   headline: No choice
@@ -351,16 +351,6 @@ scenes:
         claim: c49
         'on': loss
         state: new
-  - f: its first
-    'on': its first
-    t: Oracle's first losing year
-    k: key phrase
-    at: LB
-    sh: m i g p w
-    set: a red pencil lying across a ruled 1991 accounting
-    s: a red pencil lying across a ruled 1991 accounting ledger page with one long red stroke, entries too small to read, lamp light
-    rows:
-    - c54
   - f: That year, Ellison
     'on': That year, Ellison
     t: '1991: his own verdict'
@@ -371,6 +361,7 @@ scenes:
     s: close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light
     rows:
     - c76
+    id: or_p22_03
   - f: '"You pay a'
     'on': '"You pay a'
     t: '"You pay a price for growing too rapidly"'
@@ -381,6 +372,7 @@ scenes:
     s: a closed wooden street kiosk with its shutter down on a New York pavement at night in heavy rain, a single lamp above it, puddles reflecting the light
     rows:
     - c76
+    id: or_p22_04
     q:
       who: Larry Ellison
       when: '1991'
@@ -430,7 +422,7 @@ scenes:
     s: a 1992 server room with new beige cabinets and rows of small green lamps all lit, nobody there
     rows:
     - c78
-  src: 'Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum.'
+  src: 'Facts: Oracle 10-K for the year to May 1994; Computer History Museum, 12 June 2007.'
 - p: 24
   id: w8
   headline: The books
@@ -483,7 +475,6 @@ scenes:
       - text: inadequate internal accounting controls
         claim: c68
         'on': weak accounting
-    small: 'Shareholders'' suit: settled for $23.25m'
   - f: but it alleged
     'on': but it alleged
     t: No fraud alleged, Oracle said

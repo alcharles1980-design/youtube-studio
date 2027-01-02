@@ -167,3 +167,17 @@ jobs:
   est_usd: 0.08
   actual_usd: 0.0675
   note: 2 pictures, job 6b387c3a8ed4b5948fa528cb, COMPLETED
+- id: larryellison-image-20270102T091137-75e885
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.15
+  actual_usd: 0.1617
+  note: 20 pictures, job 6b38bf4c96fdc27e8a68179a, COMPLETED
+- id: larryellison-image-20270102T092116-6dbdeb
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.08
+  actual_usd: 0.0583
+  note: 1 pictures, job 6b38c18e8ed4b5948fa586f0, COMPLETED

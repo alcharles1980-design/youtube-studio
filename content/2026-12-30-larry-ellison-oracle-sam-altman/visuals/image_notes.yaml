@@ -321,10 +321,10 @@ images:
     setting: a large 1970s corporate research laboratory with long rows
   or_p13_02:
     p: 13
-    note: four coffee mugs and a tangle of cables beside one 1970s terminal on a crowded small desk at night.
+    note: exactly four coffee mugs, no more, and one 1970s computer terminal with a tangle of cables on a crowded small desk at night.
     w: 1920
     h: 1088
-    setting: four coffee mugs and a tangle of cables beside
+    setting: exactly four coffee mugs, no more, and one 1970s
   or_p13_03:
     p: 13
     note: a tall plain blue grey 1970s mainframe computer cabinet with rows of small lights in a large cold machine room, nobody there.
@@ -346,10 +346,10 @@ images:
     people: true
   or_p13_06:
     p: 13
-    note: a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there.
+    note: a huge 1980s computer hall with long rows of tall beige mainframe cabinets and reel to reel tape drives under white ceiling lights, no screens, no keyboards, nobody there.
     w: 1920
     h: 1088
-    setting: a huge 1980s corporate computer hall with long rows
+    setting: a huge 1980s computer hall with long rows of
   or_p14_01:
     p: 14
     note: an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable.
@@ -401,10 +401,11 @@ images:
     setting: stacks of gold coins on a dark table in
   or_p16_01:
     p: 16
-    note: a vast 1980s company car park completely full of cars seen from high above at morning rush hour, mirrored company blocks beside it.
+    note: a vast company car park in 1985 seen from high above, completely full of boxy 1980s saloon cars and estate cars with square bodies and chrome bumpers, plain flat office blocks beside it, faded
+      1980s colour film photograph.
     w: 1920
     h: 1088
-    setting: a vast 1980s company car park completely full of
+    setting: a vast company car park in 1985 seen from
   or_p16_02:
     p: 16
     note: a 1980s work floor overflowing with desks squeezed into corridors, ringing beige telephones off their hooks and piles of folders everywhere, nobody there.
@@ -481,10 +482,10 @@ images:
     setting: a heavy round steel bank vault door swinging shut,
   or_p18_05:
     p: 18
-    note: a quiet 1990 corridor at dusk with empty desks and dark beige monitors, one desk lamp still on.
+    note: a quiet corridor of empty desks in 1990 at dusk with small bulky deep beige cathode ray tube computer monitors with curved glass, beige keyboards, one desk lamp still on.
     w: 1920
     h: 1088
-    setting: a quiet 1990 corridor at dusk with empty desks
+    setting: a quiet corridor of empty desks in 1990 at
   or_p18_06:
     p: 18
     note: a small round green oscilloscope screen in a dark room showing one thin glowing line almost perfectly flat with a single weak bump, no knobs in view.
@@ -529,7 +530,8 @@ images:
     setting: a 1990s studio chair and a clip microphone on
   or_p20_03:
     p: 20
-    note: a large 1990 work floor in disarray, piles of folders on chairs, phones off the hook, papers sliding from desks, nobody there.
+    note: a large 1990 work floor in disarray, piles of paper folders on chairs and on the carpet, beige corded telephones with their handsets off the hook, papers sliding from wooden desks, nobody there,
+      no cameras, no mobile phones.
     w: 1920
     h: 1088
     setting: a large 1990 work floor in disarray, piles of
@@ -563,12 +565,6 @@ images:
     w: 1920
     h: 1088
     setting: a red inked accounting ledger page under a cold
-  or_p22_02:
-    p: 22
-    note: a red pencil lying across a ruled 1991 accounting ledger page with one long red stroke, entries too small to read, lamp light.
-    w: 1920
-    h: 1088
-    setting: a red pencil lying across a ruled 1991 accounting
   or_p22_03:
     p: 22
     note: close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light.
@@ -722,10 +718,10 @@ images:
     setting: an engineer's work table with a server circuit board,
   or_p28_03:
     p: 28
-    note: one small lonely rack of servers with a few green lights in the corner of a large nearly empty hall, 2014.
+    note: one single small black server cabinet standing completely alone in the middle of a huge empty white room with a bare floor, nothing else, bright light from one side.
     w: 1920
     h: 1088
-    setting: one small lonely rack of servers with a few
+    setting: one single small black server cabinet standing completely alone
   or_p28_04:
     p: 28
     note: two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view.
@@ -752,10 +748,10 @@ images:
     setting: a flat calm grey lake with one still rowing
   or_p29_04:
     p: 29
-    note: one half finished data centre steel frame in the foreground and a long finished one with lit windows far behind it on a plain at dusk.
+    note: a half finished steel building frame with one crane in the foreground and far behind it a long finished windowless white warehouse with lit doors on a flat plain at dusk.
     w: 1920
     h: 1088
-    setting: one half finished data centre steel frame in the
+    setting: a half finished steel building frame with one crane
   or_p29_05:
     p: 29
     note: a tall crooked tower of thick old bound ledgers stacked on a small round table in the corner of a dim archive, one window high up, dust in the light.
@@ -843,10 +839,10 @@ images:
     setting: a large electricity substation with rows of transformers and
   or_p32_02:
     p: 32
-    note: many steel frames of data halls rising side by side under a stormy evening sky, floodlights on.
+    note: many bare steel frames of huge new warehouse buildings rising side by side on red earth under a stormy evening sky, cranes and floodlights on.
     w: 1920
     h: 1088
-    setting: many steel frames of data halls rising side by
+    setting: many bare steel frames of huge new warehouse buildings
   or_p32_03:
     p: 32
     note: an empty chair and a hard hat on a site table overlooking a huge building site at evening.
@@ -921,10 +917,10 @@ images:
     setting: close view of rows of glowing server lights reflected
   or_p33_05:
     p: 33
-    note: powerful high voltage power lines running into a glowing data centre at blue hour.
+    note: powerful high voltage power lines and pylons running down into a huge plain windowless white warehouse building with rooftop cooling fans at blue hour.
     w: 1920
     h: 1088
-    setting: powerful high voltage power lines running into a glowing
+    setting: powerful high voltage power lines and pylons running down
   or_p34_01:
     p: 34
     note: a wide wooden desk with the back of one open laptop lid facing the viewer and a city skyline in morning haze behind.
@@ -964,10 +960,10 @@ images:
     setting: two server cabinets side by side in a dark
   or_p35_01:
     p: 35
-    note: an empty leather chair facing a window full of construction cranes at blue hour.
+    note: an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects.
     w: 1920
     h: 1088
-    setting: an empty leather chair facing a window full of
+    setting: an empty black leather chair with a completely bare
   or_p35_02:
     p: 35
     note: a steel door of a server hall with a dark card reader showing a red light, close view.
@@ -994,10 +990,10 @@ images:
     setting: a single desk lamp still lit over a desk
   or_p36_01:
     p: 36
-    note: a magnifying glass moving over a thick closed stack of filing binders under a bright lamp.
+    note: one round magnifying glass with a single black handle lying flat on top of a thick closed stack of blue filing binders under a bright desk lamp, no hands.
     w: 1920
     h: 1088
-    setting: a magnifying glass moving over a thick closed stack
+    setting: one round magnifying glass with a single black handle
   or_p36_02:
     p: 36
     note: a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind.
@@ -1146,10 +1142,10 @@ images:
     setting: a 1991 desk with a beige phone and a
   or_p41_03:
     p: 41
-    note: a small neat pile of copper coins on a 1991 desk calculator keypad, warm lamp light, close view.
+    note: a small neat pile of worn copper pennies on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines.
     w: 1920
     h: 1088
-    setting: a small neat pile of copper coins on a
+    setting: a small neat pile of worn copper pennies on
   or_p41_04:
     p: 41
     note: an enormous open bank vault door with tall stacks of banded notes inside, cold light.
@@ -1158,10 +1154,10 @@ images:
     setting: an enormous open bank vault door with tall stacks
   or_p41_05:
     p: 41
-    note: a tall thick stack of banded banknotes seen exactly from the side so only the paper edges show, towering over one very thin grey folder on a wooden desk, warm light.
+    note: one very tall thick column of stacked gold coins towering over one very thin grey cardboard folder lying on a wooden desk, warm light, no paper money.
     w: 1920
     h: 1088
-    setting: a tall thick stack of banded banknotes seen exactly
+    setting: one very tall thick column of stacked gold coins
   or_p41_06:
     p: 41
     note: a very tall leaning stack of thick black loan binders on a dark table dwarfing one small banded bundle of notes seen edge on, cold light.
@@ -1206,10 +1202,10 @@ images:
     setting: an accounting ledger with twenty identical ruled rows under
   or_p42_07:
     p: 42
-    note: a long finished data centre building in use at dawn with cooling fans turning.
+    note: a long finished plain windowless warehouse building in use at dawn with large cooling fans turning on its flat roof, lorries parked, no people.
     w: 1920
     h: 1088
-    setting: a long finished data centre building in use at
+    setting: a long finished plain windowless warehouse building in use
   or_p43_01:
     p: 43
     note: a vast finished data hall with every rack dark and every light off except one exit lamp.
@@ -1230,10 +1226,10 @@ images:
     setting: an empty server hall aisle with bare unfilled racks
   or_p43_04:
     p: 43
-    note: a huge new data centre building standing dark and empty on the plain at dusk, empty car park.
+    note: a huge new plain white warehouse building with corrugated metal walls standing dark and locked on flat land at dusk, an empty car park in front.
     w: 1920
     h: 1088
-    setting: a huge new data centre building standing dark and
+    setting: a huge new plain white warehouse building with corrugated
   or_p44_01:
     p: 44
     note: a long plain leased data centre warehouse with a chain link fence and a small gate lodge seen from above, morning.
@@ -1267,10 +1263,10 @@ images:
     setting: many empty building plots pegged out with ropes on
   or_p44_06:
     p: 44
-    note: a long new windowless data centre building with a security fence and a plain closed steel gate, overcast morning.
+    note: a long new windowless grey warehouse building with a security fence and a plain closed steel gate, bare ground, overcast morning, nothing stored outside.
     w: 1920
     h: 1088
-    setting: a long new windowless data centre building with a
+    setting: a long new windowless grey warehouse building with a
   or_p44_07:
     p: 44
     note: three tall identical stacks of sealed boxes beside a single one on a warehouse floor.
@@ -1279,10 +1275,10 @@ images:
     setting: three tall identical stacks of sealed boxes beside a
   or_p44_08:
     p: 44
-    note: a long straight row of identical new data centre halls stretching to the horizon across flat Texas land, late sun, no signs.
+    note: a long straight row of identical long low white warehouse buildings with rooftop cooling units stretching to the horizon across flat Texas land, late sun, no signs.
     w: 1920
     h: 1088
-    setting: a long straight row of identical new data centre
+    setting: a long straight row of identical long low white
   or_p44_09:
     p: 44
     note: one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light.
@@ -1399,6 +1395,13 @@ images:
     w: 1920
     h: 1088
     setting: close view of a closed thick blue committee report
+  or_p47_06:
+    p: 47
+    note: a large old brass balance scale on a dark wooden table in front of a plain deep green wall, one pan weighed down low by a thick stack of blank paper, the other pan high and empty, medium view,
+      warm light, nobody there.
+    w: 1920
+    h: 1088
+    setting: a large old brass balance scale on a dark
   or_p48_01:
     p: 48
     note: a modern black three pointed speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light.
@@ -1480,10 +1483,10 @@ images:
     setting: a freshly poured concrete foundation with bare steel rods
   or_p50_04:
     p: 50
-    note: an old 1991 ledger and a beige calculator in a cold dim back room.
+    note: one old closed 1991 account book with a plain cracked leather cover on a bare dark desk in a cold dim back room, no writing, nothing else.
     w: 1920
     h: 1088
-    setting: an old 1991 ledger and a beige calculator in
+    setting: one old closed 1991 account book with a plain
   or_p50_05:
     p: 50
     note: a 1991 bank counter with its metal shutter pulled down and a closed brass grille, dim marble hall, nobody there.
@@ -1583,7 +1586,7 @@ images:
     setting: a quiet library reading room with long tables and
   or_p52_05:
     p: 52
-    note: a wide Texas data centre building on the right side of the frame at sunset with a big open calm sky on the left.
+    note: a long plain windowless white warehouse building with rooftop cooling units on the right side of the frame at sunset with a big open calm sky on the left.
     w: 1920
     h: 1088
-    setting: a wide Texas data centre building on the right
+    setting: a long plain windowless white warehouse building with rooftop

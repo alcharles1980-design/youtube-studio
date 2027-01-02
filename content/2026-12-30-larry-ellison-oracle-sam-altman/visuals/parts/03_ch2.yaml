@@ -24,8 +24,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: four coffee mugs and a tangle of cables beside
-    s: four coffee mugs and a tangle of cables beside one 1970s terminal on a crowded small desk at night
+    set: exactly four coffee mugs, no more, and one 1970s
+    s: exactly four coffee mugs, no more, and one 1970s computer terminal with a tangle of cables on a crowded small desk at night
     rows:
     - c34
   - f: with IBM's own
@@ -84,13 +84,13 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p c
-    set: a huge 1980s corporate computer hall with long rows
-    s: a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there
+    set: a huge 1980s computer hall with long rows of
+    s: a huge 1980s computer hall with long rows of tall beige mainframe cabinets and reel to reel tape drives under white ceiling lights, no screens, no keyboards, nobody there
     rows:
     - c31
     - c32
     small: from June 1979 to February 1982
-  src: 'Facts: Oracle 10-K for the year to May 1994; IBM history page.'
+  src: 'Facts: Oracle 10-K for the year to May 1994; Academy of Achievement interview, 22 May 1997.'
 - p: 14
   id: h2
   headline: The first sale
@@ -195,8 +195,8 @@ scenes:
     k: figure
     at: BL
     sh: w o a p w
-    set: a vast 1980s company car park completely full of
-    s: a vast 1980s company car park completely full of cars seen from high above at morning rush hour, mirrored company blocks beside it
+    set: a vast company car park in 1985 seen from
+    s: a vast company car park in 1985 seen from high above, completely full of boxy 1980s saloon cars and estate cars with square bodies and chrome bumpers, plain flat office blocks beside it, faded 1980s colour film photograph
     rows:
     - c45
   - f: '"growing so fast'
