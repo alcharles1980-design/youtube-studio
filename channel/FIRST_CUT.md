@@ -146,3 +146,8 @@ First reviews found 8, 13 and 7 REAL faults of the same few kinds. The art-direc
 10. **Cards:** no two single-line word cards in a row; no list that splits one fact in two; no label up for less than 1 s.
 11. **The year:** no smartphone, flat screen or modern camera in a scene from before its time.
 12. **The object itself:** is it what the words name, whole and real (a cable plug, not a pen tip; one handle on a magnifier; a real rocket or none)?
+13. **Labels near the edge:** every line of a label, the small one too, is inside the frame and above the player bar (the bottom 8% of the height).
+14. **The subject fills the frame:** no half-empty wall or floor, and the label never lies on the only subject.
+15. **Dates on cards** say what they are: a day, a month or a whole year of business ("year to May 2025", never "May 2025").
+16. **The product looks the same everywhere:** its colour, size and plug match the real one in every picture (Credo's cable is thin and purple with a flat metal data plug, never a mains lead).
+The art-director answers these for EVERY picture in one table (id, time, words spoken, yes / no), because each reviewer notices something different: Credo's four reviews found 13, 4, 3 and 6 REAL faults, mostly new ones each time.
