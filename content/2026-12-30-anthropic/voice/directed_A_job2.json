@@ -1,365 +1,54 @@
 [
  {
-  "p": 1,
-  "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
+  "p": 13,
+  "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though.",
   "idx": [
-   4,
-   5
+   29,
+   30,
+   31
   ],
-  "text": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill.",
-  "sec": "Hook",
-  "para": 1,
-  "full_row": 1,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "So when money goes into Anthropic, who ends up with it? By the end, you'll know where a customer's dollar goes, where an investor's goes, and who could be left with the bill."
-   }
-  ]
- },
- {
-  "p": 2,
-  "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion.",
-  "idx": [
-   6,
-   7,
-   8
-  ],
-  "text": "Investors put in even more than customers did. In November 2026, Anthropic sold about 1.1 billion shares. With a private sale and the founders' shares, that raised almost 120 billion.",
-  "sec": "Hook",
-  "para": 2,
-  "full_row": 2,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
-   },
-   {
-    "ver": "A",
-    "exag": 0.7,
-    "cfg": 0.38,
-    "say": "Investors put in even more than customers did. In November twenty twenty-six, Anthropic sold about one point one billion shares. With a private sale and the founders' shares, that raised almost a hundred and twenty billion."
-   }
-  ]
- },
- {
-  "p": 3,
-  "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars.",
-  "idx": [
-   9
-  ],
-  "text": "Its chief executive, Dario Amodei, sold about 3.4 million of his own for 280 million dollars.",
-  "sec": "Hook",
-  "para": 3,
-  "full_row": 3,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Its chief executive, Dario Amodei, sold about three point four million of his own for two hundred and eighty million dollars."
-   }
-  ]
- },
- {
-  "p": 7,
-  "say": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
-  "idx": [
-   16
-  ],
-  "text": "Inside, there's a till for the cash and a long receipt for everything it has promised.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 6,
-  "full_row": 7,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
-   },
-   {
-    "ver": "A",
-    "exag": 0.6,
-    "cfg": 0.36,
-    "say": "Inside, there's a till for the cash and a long receipt for everything it has promised."
-   }
-  ]
- },
- {
-  "p": 8,
-  "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing.",
-  "idx": [
-   17,
-   18,
-   19
-  ],
-  "text": "This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold. That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 7,
-  "full_row": 8,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing."
-   },
-   {
-    "ver": "A",
-    "exag": 0.45,
-    "cfg": 0.4,
-    "say": "This shop lost eight point one billion dollars running the business in twenty twenty-five, more than everything it sold. That included one point five billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books. The company says it disputes any wrongdoing."
-   }
-  ]
- },
- {
-  "p": 11,
-  "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity.",
-  "idx": [
-   25
-  ],
-  "text": "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.",
-  "sec": "Chapter 1: What the dollar buys",
-  "para": 8,
-  "full_row": 11,
-  "name": "anth1",
-  "new_only": false,
-  "takes": [
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   },
-   {
-    "ver": "A",
-    "exag": 0.55,
-    "cfg": 0.45,
-    "say": "About half of its computer bill came on short deals at higher prices, and it booked two billion dollars, not in cash, to match its staff's gifts to charity."
-   }
-  ]
- },
- {
-  "p": 12,
-  "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together.",
-  "idx": [
-   26,
-   27,
-   28
-  ],
-  "text": "Here's how that 17 billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took 58 cents of that, more than everything else put together.",
+  "text": "Selling took about 14 cents, and that includes fees to partners. Staff took about 10, and everything else about 21. Not all of that was cash, though.",
   "sec": "Chapter 1: What the dollar buys",
   "para": 9,
-  "full_row": 12,
-  "name": "anth1",
+  "full_row": 13,
+  "name": "anth2",
   "new_only": false,
   "takes": [
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    },
    {
     "ver": "A",
     "exag": 0.75,
     "cfg": 0.33,
-    "say": "Here's how that seventeen billion splits up. For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents. Computers took fifty-eight cents of that, more than everything else put together."
+    "say": "Selling took about fourteen cents, and that includes fees to partners. Staff took about ten, and everything else about twenty-one. Not all of that was cash, though."
    }
   ]
  },
@@ -375,7 +64,7 @@
   "sec": "Chapter 1: What the dollar buys",
   "para": 10,
   "full_row": 14,
-  "name": "anth1",
+  "name": "anth2",
   "new_only": false,
   "takes": [
    {
@@ -417,6 +106,58 @@
   ]
  },
  {
+  "p": 15,
+  "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
+  "idx": [
+   35,
+   36
+  ],
+  "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online. The letter doesn't name them.",
+  "sec": "Chapter 1: What the dollar buys",
+  "para": 11,
+  "full_row": 15,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "As for who got that money, Anthropic told the SEC, the U.S. markets regulator, that most of its computing, up to June twenty twenty-six, came from two cloud companies, which rent out computers online. The letter doesn't name them."
+   }
+  ]
+ },
+ {
   "p": 16,
   "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?",
   "idx": [
@@ -428,7 +169,7 @@
   "sec": "Chapter 1: What the dollar buys",
   "para": 12,
   "full_row": 16,
-  "name": "anth1",
+  "name": "anth2",
   "new_only": false,
   "takes": [
    {
@@ -466,6 +207,477 @@
     "exag": 0.7,
     "cfg": 0.38,
     "say": "So that's where a customer's dollar goes in twenty twenty-six. But in the whole of twenty twenty-three, Anthropic sold only forty-one million dollars of AI. Who was paying for the computers back then?"
+   }
+  ]
+ },
+ {
+  "p": 18,
+  "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
+  "idx": [
+   43,
+   44,
+   45
+  ],
+  "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else.",
+  "sec": "Chapter 2: Under oath",
+  "para": 14,
+  "full_row": 18,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "Senator Josh Hawley said the press had put that investment at three hundred million dollars, and Amodei agreed that sounded broadly right. It was far more than Anthropic would sell in that whole year. Then he told the senators something else."
+   }
+  ]
+ },
+ {
+  "p": 43,
+  "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
+  "idx": [
+   104,
+   105,
+   106
+  ],
+  "text": "So let's read the receipt. Google is promised at least about 121 billion by July 2033. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
+  "sec": "Chapter 4: The bet",
+  "para": 28,
+  "full_row": 43,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "So let's read the receipt. Google is promised at least about a hundred and twenty-one billion by July twenty thirty-three. The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent."
+   }
+  ]
+ },
+ {
+  "p": 46,
+  "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion.",
+  "idx": [
+   110,
+   111,
+   112
+  ],
+  "text": "The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026. Suppose Anthropic sells the 17 billion we started with every quarter for a year. That makes about 68 billion.",
+  "sec": "Chapter 4: The bet",
+  "para": 30,
+  "full_row": 46,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "The first bills are already falling due, about seventy-one billion dollars of them in the twelve months from the thirtieth of September twenty twenty-six. Suppose Anthropic sells the seventeen billion we started with every quarter for a year. That makes about sixty-eight billion."
+   }
+  ]
+ },
+ {
+  "p": 51,
+  "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them.",
+  "idx": [
+   121,
+   122
+  ],
+  "text": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them.",
+  "sec": "Chapter 5: Listing day",
+  "para": 33,
+  "full_row": 51,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them."
+   },
+   {
+    "ver": "A",
+    "exag": 0.75,
+    "cfg": 0.33,
+    "say": "Six days later, its shares began trading on the Nasdaq stock exchange. The sale raised about a hundred and nineteen point five billion dollars, about twenty-six billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them."
+   }
+  ]
+ },
+ {
+  "p": 69,
+  "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses.",
+  "idx": [
+   160
+  ],
+  "text": "Yet the company's prospectus still warned in November 2026 that it \"may experience material revenue losses\".",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 40,
+  "full_row": 69,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   },
+   {
+    "ver": "A",
+    "exag": 0.55,
+    "cfg": 0.45,
+    "say": "Yet the company's prospectus still warned in November twenty twenty-six that it may experience material revenue losses."
+   }
+  ]
+ },
+ {
+  "p": 73,
+  "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven.",
+  "idx": [
+   167,
+   168
+  ],
+  "text": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states. Anthropic disputes the claims, and they remain unproven.",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 42,
+  "full_row": 73,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   },
+   {
+    "ver": "A",
+    "exag": 0.45,
+    "cfg": 0.4,
+    "say": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four U.S. states. Anthropic disputes the claims, and they remain unproven."
+   }
+  ]
+ },
+ {
+  "p": 79,
+  "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
+  "idx": [
+   179,
+   180
+  ],
+  "text": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?",
+  "sec": "Chapter 6: What if the customers leave?",
+  "para": 45,
+  "full_row": 79,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "On his view, the shop could close and those two would serve somebody else. So who does end up with the money?"
+   }
+  ]
+ },
+ {
+  "p": 82,
+  "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
+  "idx": [
+   186,
+   187
+  ],
+  "text": "For every dollar of sales in the first nine months of 2026, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
+  "sec": "Payoff",
+  "para": 48,
+  "full_row": 82,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   },
+   {
+    "ver": "A",
+    "exag": 0.6,
+    "cfg": 0.36,
+    "say": "For every dollar of sales in the first nine months of twenty twenty-six, the biggest cost was computers, and most of that computing wasn't for serving customers. An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised."
+   }
+  ]
+ },
+ {
+  "p": 84,
+  "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
+  "idx": [
+   189,
+   190,
+   191
+  ],
+  "text": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far.",
+  "sec": "Payoff",
+  "para": 49,
+  "full_row": 84,
+  "name": "anth2",
+  "new_only": false,
+  "takes": [
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
+   },
+   {
+    "ver": "A",
+    "exag": 0.7,
+    "cfg": 0.38,
+    "say": "Two things are still unknown. One is whether the customers will keep paying. The other is how much those companies have been paid so far."
    }
   ]
  }

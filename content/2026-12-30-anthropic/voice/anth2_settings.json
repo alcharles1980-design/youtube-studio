@@ -1,0 +1,119 @@
+{
+ "note": "Voice settings per category, copied from the SpaceX settings Albert accepted (v5-v7); paragraph categories are this video's. Raw takes joined, one gain.",
+ "categories": {
+  "warm": {
+   "A": [
+    0.6,
+    0.36
+   ],
+   "B": [
+    0.82,
+    0.3
+   ],
+   "level": 0.0
+  },
+  "curious": {
+   "A": [
+    0.7,
+    0.38
+   ],
+   "B": [
+    0.9,
+    0.3
+   ],
+   "level": 1.5
+  },
+  "grave": {
+   "A": [
+    0.45,
+    0.4
+   ],
+   "B": [
+    0.35,
+    0.3
+   ],
+   "level": -2.0
+  },
+  "energy": {
+   "A": [
+    0.75,
+    0.33
+   ],
+   "B": [
+    1.02,
+    0.28
+   ],
+   "level": 2.2
+  },
+  "brisk": {
+   "A": [
+    0.55,
+    0.45
+   ],
+   "B": [
+    0.65,
+    0.38
+   ],
+   "level": 0.3
+  }
+ },
+ "paragraphs": {
+  "0": "energy",
+  "1": "curious",
+  "2": "curious",
+  "3": "warm",
+  "4": "grave",
+  "5": "warm",
+  "6": "warm",
+  "7": "grave",
+  "8": "brisk",
+  "9": "energy",
+  "10": "curious",
+  "11": "brisk",
+  "12": "curious",
+  "13": "grave",
+  "14": "warm",
+  "15": "warm",
+  "16": "grave",
+  "17": "curious",
+  "18": "grave",
+  "19": "grave",
+  "20": "energy",
+  "21": "curious",
+  "22": "brisk",
+  "23": "warm",
+  "24": "warm",
+  "25": "grave",
+  "26": "energy",
+  "27": "warm",
+  "28": "brisk",
+  "29": "brisk",
+  "30": "curious",
+  "31": "curious",
+  "32": "warm",
+  "33": "energy",
+  "34": "grave",
+  "35": "warm",
+  "36": "warm",
+  "37": "curious",
+  "38": "energy",
+  "39": "grave",
+  "40": "brisk",
+  "41": "brisk",
+  "42": "grave",
+  "43": "grave",
+  "44": "brisk",
+  "45": "curious",
+  "46": "warm",
+  "47": "warm",
+  "48": "warm",
+  "49": "curious",
+  "50": "warm",
+  "51": "curious"
+ },
+ "chain": "raw",
+ "chain_note": "Albert, 28 Dec 2026 01:04 ET: 'Much better i prefer 5 voice A raw take.mp3'. Raw = the engine's takes joined, one constant gain. Left out on purpose: equaliser, compressor, de-esser, treble, time stretch, pitch shift, echo, added noise, breath muting, per-section level.",
+ "next_steps": [
+  "Script draft 16 (1 Jan 2027): only the hook's first passage (four sentences) voiced again (voice/hook_d16_1.json and _2.json, take 000_02r5); passages 1-5 are the draft 15 takes 001_00, 002_01r2, 003_03, 004_04r2, 005_04r2. Body not voiced: after the opening is approved, handoff/77."
+ ]
+}
