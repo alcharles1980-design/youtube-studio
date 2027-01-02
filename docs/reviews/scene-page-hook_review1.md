@@ -27,7 +27,7 @@ REAL findings: 0
 
 **ARCHIVE.** Still FAIL: painted portrait credit in any case, note or file name with the surname, `portrait: true`, sheet words, sources row, payer picture, real_subjects tag, unreadable or misshapen notes. SpaceX with its sources rows emptied: the same six FAIL lines on main and here.
 
-**Callers.** `people()` is called only by `plan()` and is unchanged. Apart from the new `named_only` key, `plan()` is byte-identical on Marvell, Credo, Oracle and SpaceX. Portrait, disclosure and all R18 tests pass.
+**Callers.** `people()` is called only by `plan()` and is unchanged. Apart from the new `named_only` key, `plan()` is byte-identical on Marvell, Credo, Oracle and SpaceX. Portrait, disclosure and all the documentary-imagery rule (18) tests pass.
 
 **Older videos.** SpaceX, Nvidia and Buffett: same output as main. Limit: no built page of these exists on this machine, so SCENE-PAGE itself could only say "no built page" for SpaceX, on both sides; Nvidia and Buffett have no scene file.
 
