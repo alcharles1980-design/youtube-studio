@@ -209,3 +209,10 @@ jobs:
   est_usd: 0.08
   actual_usd: 0.0596
   note: 1 pictures, job 6b38b43e96fdc27e8a680520, COMPLETED
+- id: credocableel-image-20270102T094423-1a4922
+  kind: image
+  model: Z-Image-Turbo
+  hardware: a100-large
+  est_usd: 0.13
+  actual_usd: 0.1238
+  note: 13 pictures, job 6b38c6f996fdc27e8a6821a9, COMPLETED

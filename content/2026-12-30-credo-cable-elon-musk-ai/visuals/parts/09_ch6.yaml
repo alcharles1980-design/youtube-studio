@@ -33,9 +33,8 @@ scenes:
     k: date
     at: TR
     sh: m i g p c
-    set: a clean room with
-    s: a clean room with a person in a white full body suit and mask working at a bench under cool light, seen from behind a window
-    people: true
+    set: empty clean room bench
+    s: an empty clean room bench seen through a window, a microscope, a white wafer carrier and cool white lamps
     rows:
     - c206
   - f: Credo announced it
@@ -50,7 +49,7 @@ scenes:
     - c142
   - f: which develops chips
     'on': links made of light
-    t: It develops chips for light links
+    t: 'DustPhotonics: chips for light links'
     k: label
     at: BL
     sh: c i a p c
@@ -114,7 +113,7 @@ scenes:
   src: 'Facts: Credo release, 13 Apr 2026.'
 - p: 38
   id: c6c
-  headline: Now it owns the chips
+  headline: Now Credo owns the chips
   pics:
   - f: Credo already sold
     'on': sold some parts
@@ -134,7 +133,7 @@ scenes:
     - c245
   - f: and now it
     'on': own the maker
-    t: Now it owns the chip maker too
+    t: Now Credo owns the chip maker too
     k: key phrase
     at: BL
     sh: m i g p w
@@ -342,7 +341,7 @@ scenes:
   pics:
   - f: On a call
     'on': 600 million
-    t: His forecast
+    t: Brennan's forecast
     k: figure
     at: LB
     sh: w i g p c
@@ -351,7 +350,7 @@ scenes:
     g:
       terms:
       - big: $600M+
-        small: light sales he expects, year to about May 2027
+        small: light sales Brennan expects, year to about May 2027
         claim: c140
         'on': 600 million
         colour: yellow
@@ -359,7 +358,7 @@ scenes:
     - c140
   - f: If he's right
     'on': light alone
-    t: 'His forecast: light alone beats the year to May 2025'
+    t: 'Brennan''s forecast: light alone beats the year to May 2025'
     k: key phrase
     at: TR
     sh: w i g p c
@@ -394,7 +393,7 @@ scenes:
     - c140
   - f: He expects his
     'on': cables to keep growing
-    t: Cables up 50-60% this year, he expects
+    t: Cables up 50-60% this year, Brennan expects
     k: figure
     at: BL
     sh: m i a p w
@@ -404,7 +403,7 @@ scenes:
     - c141
   - f: but light to
     'on': grow faster
-    t: 'Light: more than 10 times, he expects'
+    t: 'Light: over 10 times, Brennan expects'
     k: figure
     at: TR
     sh: m i g p c
@@ -445,7 +444,7 @@ scenes:
     - c121
   - f: and he pointed
     'on': pointed to
-    t: xAI went the other way, he said
+    t: xAI went the other way, Brennan said
     k: key phrase
     at: BL
     sh: w i g p w
@@ -472,7 +471,7 @@ scenes:
   pics:
   - f: But designs can
     'on': designs can change
-    t: Designs can change, he added
+    t: Designs can change, Brennan added
     k: key phrase
     at: TR
     sh: c i a d w
@@ -494,7 +493,7 @@ scenes:
     - c122
   - f: which was why
     'on': upbeat
-    t: So he is upbeat about the range
+    t: So Brennan is upbeat about the range
     k: key phrase
     at: TR
     sh: m i a p w

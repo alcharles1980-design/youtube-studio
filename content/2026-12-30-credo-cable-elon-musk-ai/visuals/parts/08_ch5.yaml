@@ -37,7 +37,7 @@ scenes:
     s: a coiled thin purple cable and a length of white string pulled straight on a grey bench, seen from above
     g:
       bars:
-      - label: Maximum, his view
+      - label: Maximum, Brennan's view
         value: 7
         shown: 7 metres
         colour: cyan
@@ -60,7 +60,7 @@ scenes:
     sh: m i g p w
     set: long cable on concrete
     s: one thick purple cable laid out in a long straight diagonal line across a wide empty dark polished concrete floor, seen from high above, hard side light
-    small: at the next speed, his estimate
+    small: at the next speed, Brennan's estimate
     rows:
     - c241
   - f: or six for
@@ -116,7 +116,7 @@ scenes:
     - c216
   - f: Oracle, the company
     'on': Oracle
-    t: Oracle wanted its drops cured, he says
+    t: Oracle wanted its drops cured, Brennan says
     k: name
     at: TR
     sh: m i a p w
@@ -126,7 +126,7 @@ scenes:
     - c216
   - f: wanting its own
     'on': dropping links
-    t: Its own dropping links
+    t: Oracle's own dropping links
     k: label
     at: BL
     sh: c i g p c
@@ -312,7 +312,7 @@ scenes:
     - c128
   - f: but if those
     'on': rows that Credo's
-    t: If they hold, it reaches further
+    t: If the claims hold, Marvell's reaches further
     k: key phrase
     at: TR
     sh: w i a p c
@@ -358,11 +358,11 @@ scenes:
   src: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo proxy statement, 25 Aug 2026.'
 - p: 37
   id: c5i
-  headline: His rule
+  headline: Brennan's rule
   pics:
   - f: On that stage
     'on': his rule
-    t: His rule
+    t: Brennan's rule
     k: label
     at: BL
     sh: m i g p c
@@ -386,7 +386,7 @@ scenes:
     - c119
   - f: Never in history
     'on': Never in history
-    t: His claim
+    t: Brennan's claim
     k: key phrase
     at: TR
     sh: w o g p w
@@ -398,7 +398,7 @@ scenes:
       - text: never in history has optical replaced copper where copper can be used
         claim: c120
         'on': Never in
-    small: his claim
+    small: Brennan's claim
     rows:
     - c120
   - f: has light replaced

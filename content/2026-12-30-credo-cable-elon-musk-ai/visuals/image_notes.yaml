@@ -104,11 +104,10 @@ images:
     setting: a large plain grey
   cr_p04_02:
     p: 4
-    note: a tired network engineer seen from behind, both hands on the back of the head, facing a server rack full of yellow glass fibre cables with many amber warning lights.
+    note: a thick tangle of yellow glass fibre cables spilling out of an open server rack onto the floor, many amber warning lights lit, dim data hall, cool light.
     w: 1920
     h: 1088
-    setting: a tired network engineer
-    people: true
+    setting: yellow fibres spilling out
   cr_p04_03:
     p: 4
     note: one thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end, laid in a long straight line across a wide polished concrete floor, seen from above at
@@ -289,11 +288,10 @@ images:
     people: true
   cr_p09_01:
     p: 9
-    note: three engineers seen from behind looking up at a tall server rack whose lights are green on one half and dark on the other.
+    note: a long empty aisle between tall server racks whose status lights are green on one side and dark on the other, cool light.
     w: 1920
     h: 1088
-    setting: three engineers seen from
-    people: true
+    setting: half-dark rack row
   cr_p09_02:
     p: 9
     note: a long aisle of idle servers with every front panel dark except a few blinking amber lights, polished floor, empty aisle.
@@ -302,10 +300,10 @@ images:
     setting: idle amber aisle
   cr_p09_03:
     p: 9
-    note: a network engineer seen from behind kneeling at a low server tray, unplugging a fibre cable, amber lights.
+    note: close view of two hands at a low server tray unplugging one yellow fibre cable from a port, amber lights, only hands and wrists in frame.
     w: 1920
     h: 1088
-    setting: a network engineer seen
+    setting: two hands unplugging
     people: true
   cr_p09_04:
     p: 9
@@ -588,11 +586,10 @@ images:
     setting: aerial view of a
   cr_p15_04:
     p: 15
-    note: two engineers seen from behind walking out of a modern chip company lab with a cardboard box each, warm evening light through glass doors.
+    note: two packed cardboard boxes on a cleared desk beside two empty chairs pushed back in a chip company lab, warm evening light through glass doors.
     w: 1920
     h: 1088
-    setting: two engineers seen from
-    people: true
+    setting: two packed boxes
   cr_p15_05:
     p: 15
     note: a small bare workshop with two plain wooden desks, a desk lamp, a soldering iron and coils of wire, morning light.
@@ -656,24 +653,22 @@ images:
     setting: a single thin purple
   cr_p16_06:
     p: 16
-    note: four people seen from behind at a meeting table, one leaning back and shrugging, a single thin flexible purple cable about as thick as a finger lying in the middle of the table.
+    note: a long empty meeting table with chairs pushed back and one thin flexible purple cable about as thick as a finger lying in the middle of the table, warm light.
     w: 1920
     h: 1088
-    setting: four people seen from
-    people: true
+    setting: empty meeting table
   cr_p16_07:
     p: 16
-    note: two engineers seen from behind at a plain trade show stand, one holding up a thick cable and the other shaking a head.
+    note: one short thick black cable displayed on a small white plinth at a plain trade show stand, an empty carpeted aisle behind it, cool light.
     w: 1920
     h: 1088
-    setting: two engineers seen from 2
-    people: true
+    setting: cable on a show plinth
   cr_p16_08:
     p: 16
-    note: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above.
+    note: long rows of empty work benches in a bright factory, each with a coil of thin flexible purple cable and a few small silver metal plugs, cool light.
     w: 1920
     h: 1088
-    setting: many technicians in plain
+    setting: empty benches with coils
   cr_p16_09:
     p: 16
     note: a finished coil of purple cable under a warm spotlight on the left half, the right half dark and clear.
@@ -755,10 +750,10 @@ images:
     setting: high stacks of plain
   cr_p18_04:
     p: 18
-    note: a long packing line where workers seen from behind place coiled thin flexible purple cable about as thick as a fingers into boxes, the right side softer and darker.
+    note: a wide warehouse hall with tall stacks of large wooden spools wound with thin flexible purple cable, a parked forklift, cool light.
     w: 1920
     h: 1088
-    setting: a long packing line
+    setting: wooden spools of cable
     people: true
   cr_p18_05:
     p: 18
@@ -946,16 +941,16 @@ images:
     setting: a fast busy cable 2
   cr_p25_02:
     p: 25
-    note: technicians seen from behind rolling many new server racks at once into a bright data hall.
+    note: several new black server racks wrapped in clear film standing on wheeled pallets at the open entrance of a bright data hall, warm light.
     w: 1920
     h: 1088
-    setting: technicians seen from behind
+    setting: wrapped racks arriving
   cr_p25_03:
     p: 25
-    note: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above.
+    note: seen from high above, many finished coils of thin flexible purple cable riding along a curving conveyor belt in a bright factory, warm light.
     w: 1920
     h: 1088
-    setting: many technicians in plain 2
+    setting: coils on a conveyor
     people: true
   cr_p25_04:
     p: 25
@@ -1050,10 +1045,10 @@ images:
     setting: three stacks of plain
   cr_p27_07:
     p: 27
-    note: three engineers seen from behind looking up at a tall server rack whose lights are green on one half and dark on the other.
+    note: seen from above, one tall server rack cabinet with green lights standing alone in the middle of a wide pale data hall floor, warm light.
     w: 1920
     h: 1088
-    setting: three engineers seen from 2
+    setting: one rack apart
   cr_p27_08:
     p: 27
     note: a tall stack of printed company filings with coloured page markers and a magnifying glass on top, cool light.
@@ -1202,11 +1197,10 @@ images:
     setting: a thick neat bundle 2
   cr_p32_01:
     p: 32
-    note: technicians seen from behind rolling many new server racks at once into a bright data hall.
+    note: a wide bright data hall where one half is filled with server racks and the other half of the floor is still bare with cable trays waiting, warm light.
     w: 1920
     h: 1088
-    setting: technicians seen from behind 2
-    people: true
+    setting: half-filled data hall
   cr_p32_02:
     p: 32
     note: a cable factory assembly line standing half empty with a few thin flexible purple cable about as thick as a fingers on it and unused work stations, cool light.
@@ -1413,11 +1407,10 @@ images:
     setting: a bright beam of
   cr_p38_03:
     p: 38
-    note: a clean room with a person in a white full body suit and mask working at a bench under cool light, seen from behind a window.
+    note: an empty clean room bench seen through a window, a microscope, a white wafer carrier and cool white lamps.
     w: 1920
     h: 1088
-    setting: a clean room with
-    people: true
+    setting: empty clean room bench
   cr_p38_04:
     p: 38
     note: extreme close view of gloved fingers holding a round silicon wafer covered in tiny chips, yellow laboratory light.

@@ -277,7 +277,7 @@ scenes:
   src: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
 - p: 29
   id: c4j
-  headline: It can swing back
+  headline: A buyer's orders can swing back
   pics:
   - f: What swings up
     'on': swing down
@@ -336,7 +336,7 @@ scenes:
         'on': nearly two
         colour: yellow
       - big: May 2025
-        small: the end of that year of sales
+        small: the year those dollars came in
         claim: c231
         'on': in every
         colour: cyan
@@ -370,7 +370,7 @@ scenes:
     - c123
   - f: On the December
     'on': On the
-    t: Swings are nothing new, he says
+    t: Swings are nothing new, Brennan says
     k: key phrase
     at: TR
     sh: m o g p w
@@ -386,7 +386,7 @@ scenes:
     - c123
   - f: and that they
     'on': and that
-    t: Big batch switching on, he says
+    t: Big batch switching on, Brennan says
     k: key phrase
     at: BL
     sh: w i g p c
@@ -452,13 +452,12 @@ scenes:
   pics:
   - f: But Brennan was
     'on': speed up
-    t: He spoke of customers speeding up
+    t: Brennan spoke of customers speeding up
     k: key phrase
     at: BL
     sh: w i g p w
-    set: technicians seen from behind 2
-    s: technicians seen from behind rolling many new server racks at once into a bright data hall
-    people: true
+    set: half-filled data hall
+    s: a wide bright data hall where one half is filled with server racks and the other half of the floor is still bare with cable trays waiting, warm light
     rows:
     - c123
   - f: and in February

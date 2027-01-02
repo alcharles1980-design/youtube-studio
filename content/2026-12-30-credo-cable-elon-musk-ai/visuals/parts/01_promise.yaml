@@ -24,9 +24,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p c
-    set: a tired network engineer
-    s: a tired network engineer seen from behind, both hands on the back of the head, facing a server rack full of yellow glass fibre cables with many amber warning lights
-    people: true
+    set: yellow fibres spilling out
+    s: a thick tangle of yellow glass fibre cables spilling out of an open server rack onto the floor, many amber warning lights lit, dim data hall, cool light
     rows:
     - c12
   src: 'Facts: Barclays conference transcript, 10 Dec 2025.'

@@ -9,7 +9,7 @@ scenes:
   pics:
   - f: When xAI came
     'on': data centre
-    t: A data centre that wasn't its own
+    t: A data centre xAI didn't own
     k: key phrase
     at: BL
     sh: w o a p c
@@ -253,17 +253,16 @@ scenes:
   src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
 - p: 9
   id: c1h
-  headline: He put a figure on it
+  headline: Brennan put a figure on it
   pics:
   - f: Brennan has put
     'on': figure
-    t: His figure, December 2025
+    t: Brennan's figure, December 2025
     k: label
     at: BL
     sh: w i g p c
-    set: three engineers seen from
-    s: three engineers seen from behind looking up at a tall server rack whose lights are green on one half and dark on the other
-    people: true
+    set: half-dark rack row
+    s: a long empty aisle between tall server racks whose status lights are green on one side and dark on the other, cool light
     rows:
     - c21
   - f: His customer was
@@ -286,8 +285,8 @@ scenes:
     k: quote
     at: R
     sh: m i g p c
-    set: a network engineer seen
-    s: a network engineer seen from behind kneeling at a low server tray, unplugging a fibre cable, amber lights
+    set: two hands unplugging
+    s: close view of two hands at a low server tray unplugging one yellow fibre cable from a port, amber lights, only hands and wrists in frame
     q:
       who: Bill Brennan
       when: page dated 10 December 2025

@@ -19,7 +19,7 @@ scenes:
     - c96
   - f: was a big number
     'on': big number
-    t: He had a big number
+    t: Brennan had a big number
     k: key phrase
     at: TR
     sh: w i g p w
@@ -55,8 +55,8 @@ scenes:
     k: quote
     at: R
     sh: w i g p c
-    set: a long packing line
-    s: a long packing line where workers seen from behind place coiled thin flexible purple cable about as thick as a fingers into boxes, the right side softer and darker
+    set: wooden spools of cable
+    s: a wide warehouse hall with tall stacks of large wooden spools wound with thin flexible purple cable, a parked forklift, cool light
     q:
       who: Bill Brennan
       when: 30 November 2022, year to April 2023
@@ -193,7 +193,7 @@ scenes:
     - c101
   - f: '"for reasons'
     'on': reasons Credo
-    t: Reasons unrelated to Credo, it said
+    t: Reasons unrelated to Credo, Credo said
     k: key phrase
     at: BL
     sh: c i g p c
@@ -250,7 +250,7 @@ scenes:
     - c109
   - f: he told them
     'on': disappointed
-    t: He told analysts he was disappointed
+    t: Brennan told analysts of his disappointment
     k: key phrase
     at: TR
     sh: c i a p c
@@ -339,7 +339,7 @@ scenes:
     - c106
   - f: The year Brennan
     'on': The year Brennan
-    t: The year he expected, to April 2023
+    t: The year Brennan expected, to April 2023
     k: label
     at: TR
     sh: w i g p w
@@ -349,7 +349,7 @@ scenes:
     - c208
   - f: at least 200
     'on': ended at
-    t: It ended short of that
+    t: The year fell short
     k: key phrase
     at: TR
     sh: m i g p c
@@ -379,7 +379,7 @@ scenes:
   pics:
   - f: On the day
     'on': May 2023
-    t: The day he had to report it
+    t: The day Brennan reported the short year
     k: date
     at: BL
     sh: w o g p w
@@ -388,7 +388,7 @@ scenes:
     g:
       list:
       - n: •
-        text: The day he had to report it
+        text: The day Brennan reported the short year
         claim: c113
         'on': On the day
     rows:

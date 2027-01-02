@@ -5,7 +5,7 @@ paragraphs:
 scenes:
 - p: 15
   id: c2a
-  headline: It failed first
+  headline: Credo failed first
   pics:
   - f: The company that
     'on': failed
@@ -55,13 +55,12 @@ scenes:
     - c81
   - f: both left the
     'on': August 2008
-    t: 'August 2008: they leave Marvell'
+    t: 'August 2008: Lam and Cheng leave Marvell'
     k: date
     at: BL
     sh: m i g p w
-    set: two engineers seen from
-    s: two engineers seen from behind walking out of a modern chip company lab with a cardboard box each, warm evening light through glass doors
-    people: true
+    set: two packed boxes
+    s: two packed cardboard boxes on a cleared desk beside two empty chairs pushed back in a chip company lab, warm evening light through glass doors
     rows:
     - c80
     - c81
@@ -102,7 +101,7 @@ scenes:
         'on': Brennan was
         colour: yellow
       - big: Aug 2011
-        small: he leaves, 11 years on
+        small: Brennan leaves, 11 years on
         claim: c84
         'on': 11 years
         colour: cyan
@@ -128,7 +127,7 @@ scenes:
   src: 'Facts: Credo proxy statement, 25 Aug 2026.'
 - p: 15
   id: c2d
-  headline: Why it failed
+  headline: Why the first try failed
   pics:
   - f: Credo's first approach
     'on': first approach
@@ -205,7 +204,7 @@ scenes:
   pics:
   - f: They'd realised
     'on': They'd realised
-    t: Or it might never exist
+    t: Or the cable might never exist
     k: key phrase
     at: TR
     sh: m i g p c
@@ -215,30 +214,28 @@ scenes:
     - c91
   - f: People laughed
     'on': laughed
-    t: People laughed at them
+    t: People laughed at Credo
     k: key phrase
     at: BL
     sh: w i g p w
-    set: four people seen from
-    s: four people seen from behind at a meeting table, one leaning back and shrugging, a single thin flexible purple cable about as thick as a finger lying in the middle of the table
-    people: true
+    set: empty meeting table
+    s: a long empty meeting table with chairs pushed back and one thin flexible purple cable about as thick as a finger lying in the middle of the table, warm light
     rows:
     - c92
   - f: and even friendly
     'on': friendly rivals
-    t: Even friendly rivals doubted it
+    t: Even friendly rivals doubted the bet
     k: key phrase
     at: TR
     sh: m i g p c
-    set: two engineers seen from 2
-    s: two engineers seen from behind at a plain trade show stand, one holding up a thick cable and the other shaking a head
-    people: true
+    set: cable on a show plinth
+    s: one short thick black cable displayed on a small white plinth at a plain trade show stand, an empty carpeted aisle behind it, cool light
     rows:
     - c234
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'
 - p: 16
   id: c2g
-  headline: As they thought
+  headline: As Credo thought
   pics:
   - f: Looking back
     'on': December 2026
@@ -246,8 +243,8 @@ scenes:
     k: date
     at: BL
     sh: w i g p c
-    set: many technicians in plain
-    s: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above
+    set: empty benches with coils
+    s: long rows of empty work benches in a bright factory, each with a coil of thin flexible purple cable and a few small silver metal plugs, cool light
     g:
       points:
       - when: December 2026

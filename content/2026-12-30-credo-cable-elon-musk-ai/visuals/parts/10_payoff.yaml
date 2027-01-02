@@ -19,7 +19,7 @@ scenes:
     - c06
   - f: By Brennan's account
     'on': links kept dropping
-    t: Links kept dropping, by his account
+    t: Links kept dropping, by Brennan's account
     k: key phrase
     at: TR
     sh: m i g p c
@@ -102,7 +102,7 @@ scenes:
     - c134
   - f: but our reading
     'on': but our
-    t: As safe as its next orders
+    t: 'Credo: as safe as its next orders'
     k: key phrase
     at: LB
     sh: w i g p c
@@ -255,7 +255,7 @@ scenes:
   src: 'Facts: Credo Form 8-K, 14 Feb 2023; Credo Form 8-K, 31 May 2023; our sum.'
 - p: 45
   id: po5
-  headline: What would change it
+  headline: What would change the picture
   pics:
   - f: More large buyers
     'on': safer
@@ -279,7 +279,7 @@ scenes:
     - c121
   - f: But if that
     'on': copper cable
-    t: He already owns a light company
+    t: Credo already owns a light company
     k: key phrase
     at: BL
     sh: c i a p c

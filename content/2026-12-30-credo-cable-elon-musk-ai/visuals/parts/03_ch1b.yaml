@@ -19,7 +19,7 @@ scenes:
     - c13
   - f: It was moving
     'on': It was
-    t: Moving to its own data centre
+    t: xAI moves to its own data centre
     k: key phrase
     at: TR
     sh: w o g p w
@@ -162,7 +162,7 @@ scenes:
   src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025; BofA conference transcript, 4 Jun 2026.'
 - p: 12
   id: c1p
-  headline: Stretch it to seven
+  headline: Stretch the cable to seven
   pics:
   - f: So xAI asked
     'on': stretch it
@@ -189,7 +189,7 @@ scenes:
     sh: w i g p c
     set: a calm orderly server
     s: a calm orderly server hall with six racks all glowing steady green lights, polished floor reflecting them
-    small: what xAI told him, he says
+    small: what xAI told Brennan, he says
     rows:
     - c14
   - f: a group of
@@ -305,7 +305,7 @@ scenes:
     - c20
   - f: that he said
     'on': from xAI
-    t: A number from xAI, he says
+    t: A number from xAI, Brennan says
     k: key phrase
     at: TR
     sh: c i g p w
@@ -428,7 +428,7 @@ scenes:
     - c262
   - f: put it this
     'on': this way
-    t: In his words
+    t: In the engineer's words
     k: key phrase
     at: TR
     sh: m i g p w

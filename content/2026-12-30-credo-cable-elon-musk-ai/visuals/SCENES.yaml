@@ -669,7 +669,7 @@ scenes:
     seconds: 5.77
     text:
       type: key phrase
-      words: A data centre that wasn't its own
+      words: A data centre xAI didn't own
       arrives_on: data centre
       place: bottom left
       at_about_s: 84.74
@@ -1119,7 +1119,7 @@ scenes:
   source_line: 'Facts: Barclays conference transcript, 10 Dec 2025.'
 - paragraph: 9
   scene: c1h
-  headline: He put a figure on it
+  headline: Brennan put a figure on it
   spoken: Brennan has put a figure on it. His customer was losing "about 20 to 30% of their productivity" because it was "fighting link flaps constantly". At worst, that's 30 hours of every 100 gone.
   t0: 149.76
   dur: 13.07
@@ -1130,7 +1130,7 @@ scenes:
     seconds: 2.69
     text:
       type: label
-      words: His figure, December 2025
+      words: Brennan's figure, December 2025
       arrives_on: figure
       place: bottom left
       at_about_s: 151.37
@@ -1504,7 +1504,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Moving to its own data centre
+      words: xAI moves to its own data centre
       arrives_on: It was
       place: top right
       at_about_s: 204.76
@@ -1765,7 +1765,7 @@ scenes:
   source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025; BofA conference transcript, 4 Jun 2026.'
 - paragraph: 12
   scene: c1p
-  headline: Stretch it to seven
+  headline: Stretch the cable to seven
   spoken: So xAI asked him to stretch it from three metres to seven. If Credo could do that, xAI told him, it could build a group of machines whose links don't drop.
   t0: 241.31
   dur: 11.93
@@ -1808,7 +1808,7 @@ scenes:
       arrives_on: If Credo
       place: bottom left
       at_about_s: 245.93
-      small: what xAI told him, he says
+      small: what xAI told Brennan, he says
     layout: photo
     rows:
     - c14
@@ -2017,7 +2017,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: A number from xAI, he says
+      words: A number from xAI, Brennan says
       arrives_on: from xAI
       place: top right
       at_about_s: 279.47
@@ -2241,7 +2241,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: In his words
+      words: In the engineer's words
       arrives_on: this way
       place: top right
       at_about_s: 308.07
@@ -2282,7 +2282,7 @@ scenes:
   source_line: 'Facts: Credo release, 10 Oct 2024; SpaceX prospectus, 12 Jun 2026.'
 - paragraph: 15
   scene: c2a
-  headline: It failed first
+  headline: Credo failed first
   spoken: The company that engineer was praising had failed the first time it tried to make a cable like this.
   t0: 314.38
   dur: 7.31
@@ -2373,7 +2373,7 @@ scenes:
     seconds: 3.46
     text:
       type: date
-      words: 'August 2008: they leave Marvell'
+      words: 'August 2008: Lam and Cheng leave Marvell'
       arrives_on: August 2008
       place: bottom left
       at_about_s: 326.29
@@ -2447,7 +2447,7 @@ scenes:
         'on': Brennan was
         colour: yellow
       - big: Aug 2011
-        small: he leaves, 11 years on
+        small: Brennan leaves, 11 years on
         claim: c84
         'on': 11 years
         colour: cyan
@@ -2488,7 +2488,7 @@ scenes:
   source_line: 'Facts: Credo proxy statement, 25 Aug 2026.'
 - paragraph: 15
   scene: c2d
-  headline: Why it failed
+  headline: Why the first try failed
   spoken: Credo's first approach to the cable didn't work because, as Brennan tells it, it wasn't thinking about taking charge of the whole product.
   t0: 337.45
   dur: 8.85
@@ -2638,7 +2638,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: Or it might never exist
+      words: Or the cable might never exist
       arrives_on: They'd realised
       place: top right
       at_about_s: 359.37
@@ -2658,7 +2658,7 @@ scenes:
     seconds: 1.54
     text:
       type: key phrase
-      words: People laughed at them
+      words: People laughed at Credo
       arrives_on: laughed
       place: bottom left
       at_about_s: 363.32
@@ -2678,7 +2678,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: Even friendly rivals doubted it
+      words: Even friendly rivals doubted the bet
       arrives_on: friendly rivals
       place: top right
       at_about_s: 364.98
@@ -2695,7 +2695,7 @@ scenes:
   source_line: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'
 - paragraph: 16
   scene: c2g
-  headline: As they thought
+  headline: As Credo thought
   spoken: Looking back in December 2026, Brennan said it had played out just the way they'd thought.
   t0: 368.99
   dur: 6.15
@@ -3059,7 +3059,7 @@ scenes:
     seconds: 5.38
     text:
       type: key phrase
-      words: He had a big number
+      words: Brennan had a big number
       arrives_on: big number
       place: top right
       at_about_s: 413.71
@@ -3354,7 +3354,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: Reasons unrelated to Credo, it said
+      words: Reasons unrelated to Credo, Credo said
       arrives_on: reasons Credo
       place: bottom left
       at_about_s: 451.51
@@ -3458,7 +3458,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: He told analysts he was disappointed
+      words: Brennan told analysts of his disappointment
       arrives_on: disappointed
       place: top right
       at_about_s: 466.2
@@ -3610,7 +3610,7 @@ scenes:
     seconds: 3.08
     text:
       type: label
-      words: The year he expected, to April 2023
+      words: The year Brennan expected, to April 2023
       arrives_on: The year Brennan
       place: top right
       at_about_s: 484.38
@@ -3631,7 +3631,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: It ended short of that
+      words: The year fell short
       arrives_on: ended at
       place: top right
       at_about_s: 489.51
@@ -3675,7 +3675,7 @@ scenes:
     seconds: 4.23
     text:
       type: date
-      words: The day he had to report it
+      words: The day Brennan reported the short year
       arrives_on: May 2023
       place: bottom left
       at_about_s: 494.38
@@ -3686,7 +3686,7 @@ scenes:
     graphic:
       list:
       - n: •
-        text: The day he had to report it
+        text: The day Brennan reported the short year
         claim: c113
         'on': On the day
     shot:
@@ -3993,7 +3993,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: 'His reasons: AI, deeper customer ties'
+      words: 'Brennan''s reasons: AI, deeper customer ties'
       arrives_on: to AI
       place: bottom left
       at_about_s: 538.8
@@ -4381,7 +4381,7 @@ scenes:
     seconds: 5.38
     text:
       type: key phrase
-      words: Later on that call, he named xAI
+      words: Later on that call, Brennan named xAI
       arrives_on: named xAI
       place: bottom left
       at_about_s: 597.2
@@ -4895,7 +4895,7 @@ scenes:
   source_line: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
 - paragraph: 29
   scene: c4j
-  headline: It can swing back
+  headline: A buyer's orders can swing back
   spoken: What swings up this fast can swing down again.
   t0: 663.54
   dur: 3.46
@@ -4998,7 +4998,7 @@ scenes:
         'on': nearly two
         colour: yellow
       - big: May 2025
-        small: the end of that year of sales
+        small: the year those dollars came in
         claim: c231
         'on': in every
         colour: cyan
@@ -5063,7 +5063,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Swings are nothing new, he says
+      words: Swings are nothing new, Brennan says
       arrives_on: On the
       place: top right
       at_about_s: 687.78
@@ -5089,7 +5089,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: Big batch switching on, he says
+      words: Big batch switching on, Brennan says
       arrives_on: and that
       place: bottom left
       at_about_s: 691.63
@@ -5202,7 +5202,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: He spoke of customers speeding up
+      words: Brennan spoke of customers speeding up
       arrives_on: speed up
       place: bottom left
       at_about_s: 709.57
@@ -5387,7 +5387,7 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       bars:
-      - label: Maximum, his view
+      - label: Maximum, Brennan's view
         value: 7
         shown: 7 metres
         colour: cyan
@@ -5415,7 +5415,7 @@ scenes:
       arrives_on: By December
       place: bottom left
       at_about_s: 741.65
-      small: at the next speed, his estimate
+      small: at the next speed, Brennan's estimate
       number_style: C
     layout: photo
     rows:
@@ -5520,7 +5520,7 @@ scenes:
     seconds: 3.46
     text:
       type: name
-      words: Oracle wanted its drops cured, he says
+      words: Oracle wanted its drops cured, Brennan says
       arrives_on: Oracle
       place: top right
       at_about_s: 752.03
@@ -5540,7 +5540,7 @@ scenes:
     seconds: 3.08
     text:
       type: label
-      words: Its own dropping links
+      words: Oracle's own dropping links
       arrives_on: dropping links
       place: bottom left
       at_about_s: 756.5
@@ -5875,7 +5875,7 @@ scenes:
     seconds: 5.38
     text:
       type: key phrase
-      words: If they hold, it reaches further
+      words: If the claims hold, Marvell's reaches further
       arrives_on: rows that Credo's
       place: top right
       at_about_s: 814.41
@@ -5952,7 +5952,7 @@ scenes:
   source_line: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo proxy statement, 25 Aug 2026.'
 - paragraph: 37
   scene: c5i
-  headline: His rule
+  headline: Brennan's rule
   spoken: On that stage he gave his rule. If you can use copper, he said, you will use copper. Never in history, he claimed, has light replaced copper where copper could do the job.
   t0: 825.12
   dur: 12.69
@@ -5963,7 +5963,7 @@ scenes:
     seconds: 2.69
     text:
       type: label
-      words: His rule
+      words: Brennan's rule
       arrives_on: his rule
       place: bottom left
       at_about_s: 827.09
@@ -6007,11 +6007,11 @@ scenes:
     seconds: 1.92
     text:
       type: key phrase
-      words: His claim
+      words: Brennan's claim
       arrives_on: Never in history
       place: top right
       at_about_s: 832.04
-      small: his claim
+      small: Brennan's claim
     layout: chart
     rows:
     - c120
@@ -6144,7 +6144,7 @@ scenes:
     seconds: 3.08
     text:
       type: label
-      words: It develops chips for light links
+      words: 'DustPhotonics: chips for light links'
       arrives_on: links made of light
       place: bottom left
       at_about_s: 853.03
@@ -6258,7 +6258,7 @@ scenes:
   source_line: 'Facts: Credo release, 13 Apr 2026.'
 - paragraph: 38
   scene: c6c
-  headline: Now it owns the chips
+  headline: Now Credo owns the chips
   spoken: Credo already sold some parts for light, and now it would own the maker of the chips too.
   t0: 871.67
   dur: 6.92
@@ -6295,7 +6295,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: Now it owns the chip maker too
+      words: Now Credo owns the chip maker too
       arrives_on: own the maker
       place: bottom left
       at_about_s: 875.89
@@ -6658,7 +6658,7 @@ scenes:
     seconds: 10.77
     text:
       type: figure
-      words: His forecast
+      words: Brennan's forecast
       arrives_on: 600 million
       place: lower band, full width
       at_about_s: 924.75
@@ -6670,7 +6670,7 @@ scenes:
     graphic:
       terms:
       - big: $600M+
-        small: light sales he expects, year to about May 2027
+        small: light sales Brennan expects, year to about May 2027
         claim: c140
         'on': 600 million
         colour: yellow
@@ -6686,7 +6686,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: 'His forecast: light alone beats the year to May 2025'
+      words: 'Brennan''s forecast: light alone beats the year to May 2025'
       arrives_on: light alone
       place: top right
       at_about_s: 931.53
@@ -6743,7 +6743,7 @@ scenes:
     seconds: 3.08
     text:
       type: figure
-      words: Cables up 50-60% this year, he expects
+      words: Cables up 50-60% this year, Brennan expects
       arrives_on: cables to keep growing
       place: bottom left
       at_about_s: 938.56
@@ -6764,7 +6764,7 @@ scenes:
     seconds: 1.92
     text:
       type: figure
-      words: 'Light: more than 10 times, he expects'
+      words: 'Light: over 10 times, Brennan expects'
       arrives_on: grow faster
       place: top right
       at_about_s: 941.55
@@ -6840,7 +6840,7 @@ scenes:
     seconds: 1.92
     text:
       type: key phrase
-      words: xAI went the other way, he said
+      words: xAI went the other way, Brennan said
       arrives_on: pointed to
       place: bottom left
       at_about_s: 950.76
@@ -6890,7 +6890,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: Designs can change, he added
+      words: Designs can change, Brennan added
       arrives_on: designs can change
       place: top right
       at_about_s: 958.11
@@ -6931,7 +6931,7 @@ scenes:
     seconds: 6.15
     text:
       type: key phrase
-      words: So he is upbeat about the range
+      words: So Brennan is upbeat about the range
       arrives_on: upbeat
       place: top right
       at_about_s: 963.86
@@ -6981,7 +6981,7 @@ scenes:
     seconds: 3.08
     text:
       type: key phrase
-      words: Links kept dropping, by his account
+      words: Links kept dropping, by Brennan's account
       arrives_on: links kept dropping
       place: top right
       at_about_s: 973.97
@@ -7128,7 +7128,7 @@ scenes:
     seconds: 5.0
     text:
       type: key phrase
-      words: As safe as its next orders
+      words: 'Credo: as safe as its next orders'
       arrives_on: but our
       place: lower band, full width
       at_about_s: 992.81
@@ -7377,7 +7377,7 @@ scenes:
   source_line: 'Facts: Credo Form 8-K, 14 Feb 2023; Credo Form 8-K, 31 May 2023; our sum.'
 - paragraph: 45
   scene: po5
-  headline: What would change it
+  headline: What would change the picture
   spoken: More large buyers would make Credo safer, and links growing past what copper can reach would make it less safe. But if that day comes, the man with the copper cable already has a light company.
   t0: 1027.04
   dur: 13.84
@@ -7428,7 +7428,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: He already owns a light company
+      words: Credo already owns a light company
       arrives_on: copper cable
       place: bottom left
       at_about_s: 1037.96
@@ -7612,7 +7612,7 @@ scenes:
     seconds: 5.0
     text:
       type: figure
-      words: 7 metres of copper, he says
+      words: 7 metres of copper, Brennan says
       arrives_on: copper cable, seven
       place: bottom left
       at_about_s: 1064.82
