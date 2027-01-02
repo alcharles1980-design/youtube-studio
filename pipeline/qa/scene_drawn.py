@@ -13,7 +13,7 @@ version, built 28 Dec 2026 because the old checks read spec.py and charts.py, wh
 Still not measured: SCENE-EVENTS (no field says which words an archive picture belongs at). Without a built page every check FAILs as not measured."""
 import hashlib, html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import scene_plan, scene_limits, opening_ok
+import scene_plan, scene_limits, opening_pin
 from chart_complete import MIN_S, HOLD_S
 
 EMPTY_MAX_S, FLASH_S, ZOOM_MAX = 1.0, 1.0, 1.25      # our numbers
@@ -126,7 +126,7 @@ def boxes(video, pages):
 def motion(video, work=None):
     pages = built(video, work)
     if pages is None: return ['MOTION: no built page holds the scene file\'s pictures, so movement was NOT measured'], [], 'MOTION: not measured'
-    fails, notes, n, zoom = [], [], 0, 1.0; ok = opening_ok.gate(video)
+    fails, notes, n, zoom = [], [], 0, 1.0; ok = opening_pin.gate(video)
     for f, T0, beats in pages:
         s = f.read_text(); code = s[:s.find('const BEATS=')] + s[s.find('function ', max(0, s.find('const BEATS='))):]
         if CSS_3D.search(code): fails.append(f'MOTION: {f.name} draws with a 3D transform (no 3D, R18c)')

@@ -146,8 +146,8 @@ def run(video, plan=None):
     except Exception as e:
         if not v5: raise
         return [P28(why or f'v5: the picture checks could not run ({type(e).__name__}: {str(e)[:100]})')], [], 'SHOTS: not judged'      # a FAIL, never an exception: contract_check turns that into a warning
-    import scene_plan, opening_ok
-    ok = opening_ok.gate(video) if v5 and scene_plan.filmed(video) else None
+    import scene_plan, opening_pin
+    ok = opening_pin.gate(video) if v5 and scene_plan.filmed(video) else None
     if ok:      # a finding whose every paragraph is in the approved opening; one that names a body paragraph, or none, stays
         hook = [x for x in f if getattr(x, 'paras', None) and all(isinstance(p, int) and p < ok.paras for p in x.paras)]
         f = [x for x in f if x not in hook]; w = w + [ok.note(f'SHOTS: {x}') for x in hook]

@@ -895,9 +895,9 @@ def add_note(add, label, count, first=''):
 
 
 def opening_notes(add, warns):
-    """the findings about an approved, unchanged opening (opening_ok.py): printed, never a FAIL."""
-    import opening_ok
-    for w in opening_ok.notes(warns): add('WARN', w[:300])
+    """the findings about an approved, unchanged opening (opening_pin.py): printed, never a FAIL."""
+    import opening_pin
+    for w in opening_pin.notes(warns): add('WARN', w[:300])
 
 
 R18_CHECKS = [('UNIQUE', 'unique_images'), ('ARCHIVE', 'archive_sources'), ('MOTION', 'motion_check'), ('LAYOUT', 'layout_variety'), ('TEXTFIT', 'text_fit'), ('CLIPS', 'clips_check'), ('SPEND', 'spend_check'), ('DISCLOSURE', 'ai_disclosure')]

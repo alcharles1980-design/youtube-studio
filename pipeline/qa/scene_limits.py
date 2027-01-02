@@ -11,7 +11,7 @@ Times are those of the built page (the film as filmed). Without one they are est
 at="plan" (the gate before filming) then WARNs on every timed finding, at="film" FAILs as not measured."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import imagery_plan as ip, scene_plan, near_copy, opening_ok
+import imagery_plan as ip, scene_plan, near_copy, opening_pin
 
 EPS = 0.001
 # where each graphic element of a built page keeps its parts: element -> (list, index of the part's delay, (index, value) a row needs to be new, else None)
@@ -125,7 +125,7 @@ def near_pairs(video, files):
 
 
 def analyse(items, how, near=((), ()), at='film', min_front_s=None, t=None, ok=None):
-    """-> (fails, warns, info). ok (opening_ok.gate): a finding about hook pictures alone, inside the hook, is a NOTE in warns."""
+    """-> (fails, warns, info). ok (opening_pin.gate): a finding about hook pictures alone, inside the hook, is a NOTE in warns."""
     c = limits(t); fails, warns = [], []
 
     def found(into, said, ids, end=None):
@@ -172,4 +172,4 @@ def run(video, at='film', work=None):
     # the gate before filming reads only a page built by its own run: an older pack's page is another film's timing
     items, how = measure(video, work, pages=at != 'plan' or bool(work))
     files = list(dict.fromkeys(it['file'] for it in items if not it['full']))
-    return analyse(items, how, near_pairs(video, files), at, ip.targets()['r19']['count']['min_front_hold_s'] if ip.r19_video(video) else None, ok=opening_ok.gate(video))
+    return analyse(items, how, near_pairs(video, files), at, ip.targets()['r19']['count']['min_front_hold_s'] if ip.r19_video(video) else None, ok=opening_pin.gate(video))

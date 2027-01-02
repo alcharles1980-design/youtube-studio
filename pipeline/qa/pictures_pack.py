@@ -176,6 +176,12 @@ def frame_into_map(video, work, out):
     if note and (nf or not n): head = 'FRAME NOTE (' + scene_plan.advisory_text(nf if n else None, why or f'of {n} stills; full list {pathlib.Path(out).name}/frame_fill.txt') + ')'
     t = m.read_text().split('\n'); t.insert(3, head); m.write_text('\n'.join(t)); print(head); return note or not nf
 
+def opening_notes_into_map(m, warns):
+    """the NOTEs about a pinned, approved opening (opening_pin.py) under map.md's verdict lines, so the pictures reviewer reads them beside a PASS."""
+    import opening_pin
+    t = m.read_text().split('\n'); new = [w for w in dict.fromkeys(opening_pin.notes(warns)) if w not in t]
+    if new: t[5:5] = new; m.write_text('\n'.join(t)); print('\n'.join(new))
+
 def variety_into_map(video, out, work=None):
     """(20 Dec 2026, R17) the variety check (pipeline/qa/variety_check.py) on the picture plan, as a VARIETY line in map.md's header."""
     m = pathlib.Path(out) / 'map.md'
@@ -184,8 +190,7 @@ def variety_into_map(video, out, work=None):
     fails, lines = variety_check.run(video, work=work)
     head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (' + lines[-1][:120] + ')'
     t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head)
-    for l in lines:
-        if 'opening approved by Albert' in l: print(l)
+    opening_notes_into_map(m, lines)
     return not fails
 
 def r18_into_map(video, work, out, real=None):
@@ -196,7 +201,7 @@ def r18_into_map(video, work, out, real=None):
     if not m.exists() or not (ROOT / 'pipeline/qa/unique_images.py').exists(): return None
     import imagery_plan, unique_images, archive_sources, motion_check, layout_variety, text_fit
     video = pathlib.Path(video); real = pathlib.Path(real or video); strict = imagery_plan.r18_video(real); name = real.name
-    probe = pathlib.Path(work) / 'probe_5fps.mp4'; page = pathlib.Path(work) / 'page.html'; res = {}; skipped = {}
+    probe = pathlib.Path(work) / 'probe_5fps.mp4'; page = pathlib.Path(work) / 'page.html'; res = {}; skipped = {}; noted = []
     if not probe.exists(): skipped['MOTION'] = 'no probe film, so only the plan was read'
     try:
         if page.exists(): text_fit.measure(video, page, pathlib.Path(out) / 'textfit.json'); tj = json.loads((pathlib.Path(out) / 'textfit.json').read_text()); tj['video'] = name; (pathlib.Path(out) / 'textfit.json').write_text(json.dumps(tj))
@@ -208,8 +213,7 @@ def r18_into_map(video, work, out, real=None):
     for label, fn in (('UNIQUE', lambda v: unique_images.run(v, work=work)), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
         except Exception as e: f, w, i = [], [], ''; skipped[label] = f'could not run: {type(e).__name__}: {str(e)[:100]}'
-        for x in w:
-            if 'opening approved by Albert' in x: print(x)
+        noted += w
         if label == 'MOTION' and any('could not read' in x for x in f): skipped[label] = next(x for x in f if 'could not read' in x)[:150]
         res[label] = (f, i)
     lines = []
@@ -222,7 +226,7 @@ def r18_into_map(video, work, out, real=None):
         lines.append(f'{label} {verdict} ({len(f)} finding(s); R18 {"strict" if strict else "advisory"}): ' + (f[0][:150] if f else i[:150]) + (f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{ {"UNIQUE": "unique_images", "ARCHIVE": "archive_sources", "MOTION": "motion_check", "LAYOUT": "layout_variety", "TEXTFIT": "text_fit"}[label] }.py content/<folder>).' if f and strict else ''))
     t = m.read_text().split('\n')
     for k, l in enumerate(lines): t.insert(5 + k, l); print(l)
-    m.write_text('\n'.join(t)); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
+    m.write_text('\n'.join(t)); opening_notes_into_map(m, noted); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
 
 def r19_into_map(video, out, real=None):
     """(20 Dec 2026, R19) the picture-variety checks as COUNT / NEARCOPY / SCENES / SHOTS lines in map.md's header, right after the R18 lines (TEXTFIT). Strict (FAIL) for R19 videos, advisory otherwise
@@ -237,7 +241,7 @@ def r19_into_map(video, out, real=None):
         pl = imagery_plan.plan(v); f, w, i = unique_images.analyse(pl['steps'], r19=True)
         f = [x for x in f if x.startswith('COUNT')]; n = len({p['name'] for p in imagery_plan.picture_list(pl['steps'])})
         return f, w, f'COUNT: {n} different pictures, {i.split(" distinct a paragraph")[0].split(", ")[-1]} distinct a paragraph (R19a: 8 a paragraph at least, 6 for every paragraph, target {T["r19"]["count"]["target"]:g})'
-    lines = []
+    lines, noted = [], []
     for label, mod, fn in (('COUNT', 'unique_images', count), ('NEARCOPY', 'near_copy', near_copy.run), ('SCENES', 'scene_similarity', scene_similarity.run), ('SHOTS', 'shot_kind', shot_kind.run)):
         import scene_plan
         note = scene_plan.advisory(real, label)
@@ -245,6 +249,7 @@ def r19_into_map(video, out, real=None):
         except Exception as e:
             why = f'could not run: {type(e).__name__}: {str(e)[:100]}'
             lines.append(f'{label} NOTE ({scene_plan.advisory_text(None, why)})' if note else f'{label} NOT RUN ({why})'); continue
+        noted += w
         if note:
             must, rest = shot_kind.split(f)      # P28 blocks, said first; only the rest advises
             if must:
@@ -258,7 +263,7 @@ def r19_into_map(video, out, real=None):
         lines.append(f'{label} {verdict} ({len(f)} finding(s); R19 {"strict" if strict else "advisory"}): ' + (f[0][:150] if f else i[:150]) + (f'  Fix BEFORE the full render (art-director; python3 pipeline/qa/{mod}.py content/<folder>).' if f and strict else ''))
     t = m.read_text().split('\n'); at = next((k + 1 for k, l in enumerate(t[:20]) if l.startswith('TEXTFIT')), 5)
     for k, l in enumerate(lines): t.insert(at + k, l); print(l)
-    m.write_text('\n'.join(t)); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
+    m.write_text('\n'.join(t)); opening_notes_into_map(m, noted); return not any(l.split()[1] in ('FAIL', 'NOT') for l in lines)
 
 
 # what the three picture checks say when they did not look: the whole line then reads NOT RUN

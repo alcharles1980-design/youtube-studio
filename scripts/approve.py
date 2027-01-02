@@ -32,10 +32,6 @@ his word reaches a status page:
       (Albert, 23 Dec 2026 21:30 and 23:21 ET: his topic message is his yes to the topic box and to the opening approval.) Takes no words, date or box text:
       all come from that record. It can tick those two boxes only, and refuses without the record, with any box above still open (or [~] without its stated reason it does not apply; no [~] in 4b), (opening) without a
       saved PASS of the fresh opening review, on a held video, or once he has been asked or has said no. Every other box of his needs `record`.
-  python3 scripts/approve.py opening-version content/<folder>
-      (1 Jan 2027) adds the ledger row that ties his standing yes on the opening to the film it was about (the film's sha256 and a hash of the opening), so that the
-      whole-film picture checks do not fail that unchanged opening (pipeline/qa/opening_ok.py, docs/PICTURE_CHECKS.md). `record` does this itself; use this for a yes
-      recorded before. It refuses when the opening now is not the one in the film.
   python3 scripts/approve.py check [content/<folder> ...]
       FAILS (exit 1) when (a) a status page carries Albert's word, in either form, that the ledger does not hold (so a word cannot be typed in by hand), or (b) the
       ledger has a row whose words are no longer on the page or in the file its source column names. A row edited after the fact is caught by the repo-wide
@@ -220,19 +216,9 @@ def record(a):
     left = [r for r in in_force(ledger_rows()) if r['yn'] == 'yes' and same_box(r, dict(video=folder.name, box=cell(box)[:140]))] if no else []
     if left: die(f'the box is unticked, but a yes of his for it still stands in memory/APPROVALS.md ("{left[-1]["words"][:60]}", {left[-1]["date"]}): this {yn} did not reach the ledger. Tell the lead.')
     if ask_id: close_ask(e, ask_id, words, d, folder.name)
-    if yn == 'yes' and 'approved the opening' in box: opening_version_line(folder)
     print(f'recorded on {folder.name}/status.md line {n + 1}: {form}' + ((' (box unticked)' if no else ' (box ticked)') if mark != b.group(2) else ' (box left open)' if no else '') + ('; added to memory/APPROVALS.md' if added else '; already in the ledger'))
+    if yn == 'yes' and 'approved the opening' in box: print(f'next, pin the film he watched (docs/PICTURE_CHECKS.md): python3 pipeline/qa/opening_pin.py pin content/{folder.name} --film <its sha256> --from <its WORK folder>')
     return 0
-
-
-def opening_version_line(folder):
-    """Tie his yes to the opening film it was about (pipeline/qa/opening_ok.py). It never undoes the record of his word. -> True when tied."""
-    sys.path.insert(0, str(ROOT / 'pipeline/qa'))
-    try: import opening_ok
-    except ImportError as err: print(f'approve: opening film NOT recorded (no exception): {err}'); return False
-    done, why = opening_ok.record_version(folder)
-    print(f'approve: {why}' if done else f'approve: opening film NOT recorded, so the picture checks get no exception: {why}')
-    return done
 
 
 def ask_problem(e, ask_id, folder, box_text):
@@ -369,12 +355,6 @@ def lst(a):
         rows = [r for r in rows if day(r) >= limit]
     for r in rows: print(f"{r['date']}  {r['video'][:34]:34}  [{r['box'][:50]}]  {r['yn']}: \"{r['words'][:70]}\"")
     print(f'{len(rows)} row(s)'); return 0
-
-
-def opening_version(a):
-    """opening-version content/<folder>: tie a yes of his already on record to the opening film it was about. Takes no words and no hash: both come from the records."""
-    if len(a) != 1 or a[0].startswith('--'): die('usage: approve.py opening-version content/<folder>')
-    return 0 if opening_version_line(folder_of(a[0])) else 1
 
 
 def close(a):
@@ -618,7 +598,6 @@ def record_topic(a):
 
 def main(a):
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return 0
-    if a[0] == 'opening-version': return opening_version(a[1:])
     if a[0] == 'close': return close(a[1:])
     if a[0] == 'raise': return raise_ask(a[1:])
     if a[0] == 'topic-message': return topic_message(a[1:])
@@ -627,7 +606,7 @@ def main(a):
     if a[0] == 'ask': return ask(a[1:])
     if a[0] == 'check': return check(a[1:])
     if a[0] == 'list': return lst(a[1:])
-    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, check, close, raise, list, opening-version. See: python3 scripts/approve.py --help')
+    die(f'unknown command {a[0]!r}. Commands: record, topic-message, record-topic, ask, check, close, raise, list. See: python3 scripts/approve.py --help')
 
 
 if __name__ == '__main__':
