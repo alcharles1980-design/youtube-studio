@@ -6,7 +6,7 @@ Branch: ops/scene-page-hook
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- a fresh reviewer reads git diff origin/main...ops/scene-page-hook; then rerun python3 tests/test_scene_shared.py when the heavy lock is free
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: fix two checker mismatches: SCENE-PAGE held lines, ARCHIVE name alone
 Status: building
-Next step: <the exact next command>
+Next step: a fresh reviewer reads git diff origin/main...ops/scene-page-hook; then rerun python3 tests/test_scene_shared.py when the heavy lock is free
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
