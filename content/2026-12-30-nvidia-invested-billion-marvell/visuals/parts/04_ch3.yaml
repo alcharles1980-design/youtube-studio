@@ -255,7 +255,7 @@ scenes:
     set: "three cloud campuses, mirrored backdrop"
     s: "three separate large white data centre campuses seen from high up across green farmland."
     rows: ["c246", "c161", "c162"]
-    g: {"title": "BOTH TAKEN OFF PROFIT", "bars": [{"label": "Charge, 2024", "value": -1097900000, "shown": "-$1,097.9m", "claim": "c246", "on": "writing down", "colour": "yellow"}, {"label": "Net loss, 2024", "value": -933400000, "shown": "-$933.4m", "claim": "c161", "on": "the value", "colour": "orange"}, {"label": "Charge, 2025", "value": -1052600000, "shown": "-$1,052.6m", "claim": "c246", "on": "what it", "colour": "yellow"}, {"label": "Net loss, 2025", "value": -885000000, "shown": "-$885.0m", "claim": "c162", "on": "bought", "colour": "orange"}]}
+    g: {"title": "CHARGE AGAINST NET LOSS", "bars": [{"label": "Charge, to Feb 2024", "value": -1097900000, "shown": "-$1,097.9m", "claim": "c246", "on": "writing down", "colour": "yellow"}, {"label": "Net loss, to Feb 2024", "value": -933400000, "shown": "-$933.4m", "claim": "c161", "on": "the value", "colour": "orange"}, {"label": "Charge, to Feb 2025", "value": -1052600000, "shown": "-$1,052.6m", "claim": "c246", "on": "what it", "colour": "yellow"}, {"label": "Net loss, to Feb 2025", "value": -885000000, "shown": "-$885.0m", "claim": "c162", "on": "bought", "colour": "orange"}]}
   - f: "That's a"
     id: "mv_p20_32"
     'on': "cash"

@@ -2567,27 +2567,27 @@ scenes:
     - c162
     credit: ILLUSTRATION
     graphic:
-      title: BOTH TAKEN OFF PROFIT
+      title: CHARGE AGAINST NET LOSS
       bars:
-      - label: Charge, 2024
+      - label: Charge, to Feb 2024
         value: -1097900000
         shown: -$1,097.9m
         claim: c246
         'on': writing down
         colour: yellow
-      - label: Net loss, 2024
+      - label: Net loss, to Feb 2024
         value: -933400000
         shown: -$933.4m
         claim: c161
         'on': the value
         colour: orange
-      - label: Charge, 2025
+      - label: Charge, to Feb 2025
         value: -1052600000
         shown: -$1,052.6m
         claim: c246
         'on': what it
         colour: yellow
-      - label: Net loss, 2025
+      - label: Net loss, to Feb 2025
         value: -885000000
         shown: -$885.0m
         claim: c162
@@ -3407,7 +3407,7 @@ scenes:
     seconds: 4.81
     text:
       type: sum
-      words: 'Marvell: custom chips. Nvidia: the rest'
+      words: 'Marvell: custom chips. Nvidia: other parts'
       arrives_on: the system
       place: lower band, full width
       at_about_s: 484.37
@@ -3889,7 +3889,7 @@ scenes:
     seconds: 4.44
     text:
       type: key phrase
-      words: Not his reason for investing
+      words: He was not explaining the investment
       arrives_on: explaining
       place: bottom left
       at_about_s: 560.34
@@ -5499,7 +5499,7 @@ scenes:
     seconds: 4.07
     text:
       type: label
-      words: This time the announcement gave a purpose
+      words: That time the announcement gave a purpose
       arrives_on: for, including
       place: bottom left
       at_about_s: 791.87
@@ -5799,7 +5799,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q; our sum.'
+  source_line: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q, 1 Dec 2026; our sum.'
 - paragraph: 35
   scene: c6jb
   headline: The two stakes together
@@ -5957,7 +5957,7 @@ scenes:
       rings:
       - share: 0.026
         shown: 2.6%
-        label: of the joined company's ordinary shares (our sum)
+        label: of the joined company's ordinary shares, if both happen (our sum)
         claim: c296
         'on': 2.6 percent
         colour: yellow

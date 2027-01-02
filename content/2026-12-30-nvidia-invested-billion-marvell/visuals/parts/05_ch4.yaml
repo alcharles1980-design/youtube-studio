@@ -268,7 +268,7 @@ scenes:
     people: true
   - f: Marvell brings custom chips
     'on': the system
-    t: 'Marvell: custom chips. Nvidia: the rest'
+    t: 'Marvell: custom chips. Nvidia: other parts'
     k: sum
     at: LB
     sh: c i g p c
@@ -501,7 +501,7 @@ scenes:
   - f: "He wasn't"
     id: "mv_p27_04"
     'on': "explaining"
-    t: "Not his reason for investing"
+    t: "He was not explaining the investment"
     k: "key phrase"
     at: "BL"
     sh: w o g p c

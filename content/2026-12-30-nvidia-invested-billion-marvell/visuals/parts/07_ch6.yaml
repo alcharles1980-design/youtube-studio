@@ -340,7 +340,7 @@ scenes:
   pics:
   - f: say what
     'on': for, including
-    t: This time the announcement gave a purpose
+    t: That time the announcement gave a purpose
     k: label
     at: BL
     sh: m i g p c
@@ -425,7 +425,7 @@ scenes:
 - p: 35
   id: c6j
   headline: Adding the two stakes
-  src: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q; our sum.'
+  src: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q, 1 Dec 2026; our sum.'
   pics:
   - f: No filing
     'on': two stakes
@@ -522,7 +522,7 @@ scenes:
     set: "silicon wafer on a display stand, mirrored backdrop"
     s: "a large round shining silicon wafer standing upright on a small black display stand, rainbow colours reflecting across its grid of tiny squares, deep blue dark background, no people, no hands."
     rows: ["c296"]
-    g: {"rings": [{"share": 0.026, "shown": "2.6%", "label": "of the joined company's ordinary shares (our sum)", "claim": "c296", "on": "2.6 percent", "colour": "yellow"}], "title": "NVIDIA’S SLICE"}
+    g: {"rings": [{"share": 0.026, "shown": "2.6%", "label": "of the joined company's ordinary shares, if both happen (our sum)", "claim": "c296", "on": "2.6 percent", "colour": "yellow"}], "title": "NVIDIA’S SLICE"}
   - f: "more of"
     'on': "a long"
     t: "More of Marvell, far from running it"
