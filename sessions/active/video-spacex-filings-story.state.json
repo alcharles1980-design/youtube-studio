@@ -132,9 +132,9 @@
       "folder": "2026-12-30-anthropic",
       "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
       "who": "agent",
-      "held": false,
-      "next": "Prepare this for Albert and send it with `python3 scripts/approve.py ask content/2026-12-30-anthropic --box \"<a phrase of the box>\" --question \"<one question>\"` (it writes \"(asked <date>)\" on the b...",
-      "command": "python3 scripts/approve.py ask content/2026-12-30-anthropic --box \"<a phrase of the box>\" --question \"<one question>\""
+      "held": true,
+      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-30-anthropic: status behind the work: 2 file(s) of a later stage exist (audits/2027-01-02_listen_body.json (the body voic...",
+      "command": ""
     }
   ],
   "schedules": [
