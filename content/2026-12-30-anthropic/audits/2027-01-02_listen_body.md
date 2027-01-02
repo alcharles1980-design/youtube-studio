@@ -1,0 +1,200 @@
+# Listen-back check: 65 of 186 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 1dc6f5193e1e5091; model small.en; mode full; sound body.wav sha256 95289aa45a93cd7b2be26221a95c4b27f7616464f3487c6565a362216be91f4b
+53 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 12:29.3 (0.00)
+  - script: NUMBER? UNCLEAR? supplier | Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security.
+  - heard:  Hegseth  was  a  supplier  seen  as  a  danger  to  national  security.
+- 1:08.1 (0.00)
+  - script: NUMBER? | For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents.
+  - heard:  For  every  dollar  Anthropic  sold  that  quarter,  by  our  sum,  it  had  costs  of  about  $1 .03.
+- 12:55.9 (0.00)
+  - script: NUMBER? | In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.
+  - heard:  In  Washington,  an  appeals  court  ruled  two  to  one  against  Anthropic,  which  has  asked  for  the  case  to  be  heard  again.
+- 9:12.7 (0.78)
+  - script: UNCLEAR? Amade ENDS RISING? pitch +6% | On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now.
+  - heard:  On  the  13th  of  November  2026,  Jamie  Dimon,  the  head  of  the  bank  J .P.  Morgan,  asked  Amade  why  now.
+- 13:45.2 (0.83)
+  - script: ENDS RISING? pitch +3% | Claude's own behaviour is another risk.
+  - heard:  Claude's  own  behavior  is  another  risk.
+- 11:53.2 (0.84)
+  - script: Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.
+  - heard:  Amode  met  the  Secretary  of  War,  Pete  Hegseth,  on  the  24th  of  February  2026.
+- 12:06.1 (0.84)
+  - script: Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons.
+  - heard:  Amode  held  onto  two  limits,  no  mass  surveillance  at  home  and  no  fully  autonomous  weapons.
+- 2:14.1 (0.86)
+  - script: ENDS RISING? pitch +47% | Amodei was under oath, on 25 July 2023, when a senator asked him about Google.
+  - heard:  Amodi  was  under  oath  on  the  25th  of  July  2023,  when  a  senator  asked  him  about  Google.
+- 3:52.5 (0.87)
+  - script: UNCLEAR? Amodi | If staying in front cost too much, Amodei said, one choice was to stop trying.
+  - heard:  If  staying  in  front  costs  too  much,  Amodi  said,  one  choice  was  to  stop  trying.
+- 0:35.2 (0.87)
+  - script: UNCLEAR? moatie | For the next year, Amodei gave a condition, not a promise.
+  - heard:  For  the  next  year,  a  moatie  gave  a  condition,  not  a  promise.
+- 11:35.4 (0.89)
+  - script: RUSHED END? "customers." 0.40s | So they gain only if the share price rises, and in our view that rests on the customers.
+  - heard:  So,  they  gain  only  if  the  share  price  rises  and  an  hour  view  that  rests  on  the  customers.
+- 11:29.0 (0.91)
+  - script: UNCLEAR? anytime | Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.
+  - heard:  Buyers  have  also  been  told  not  to  expect  a  dividend,  a  cash  payout  to  shareholders,  anytime  soon.
+- 4:51.3 (0.92)
+  - script: RUSHED END? "money." 0.26s | Amodei had named the downside, and the company had taken the money.
+  - heard:  Amodi  had  named  the  downside,  and  the  company  had  taken  the  money.
+- 14:09.8 (0.92)
+  - script: UNCLEAR? Sherrer | Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill.
+  - heard:  Whether  customers  stay  or  leave,  most  of  its  promises  to  spend  remain,  and  the  critic  Matt  Sherrer  looks  at  who  was  left  with  the  bill.
+- 12:51.2 (0.92)
+  - script: RUSHED END? "appealed." 0.36s | A California court ruled largely in its favour, and the government has appealed.
+  - heard:  A  California  court  ruled  largely  in  its  favor  and  the  government  has  appealed.
+- 13:58.0 (0.93)
+  - script: UNCLEAR? read, four | The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states.
+  - heard:  The  company  is  being  sued  over  how  it  sells  its  subscriptions  and  by  music  publishers,  the  website  read  it  and  four  US  states.
+- 7:14.8 (0.94)
+  - script: RUSHED END? "computing." 0.34s | It signed lease after lease, mostly for computing.
+  - heard:  It  signed  a  lease  after  lease  mostly  for  computing.
+- 5:40.7 (0.95)
+  - script: ENDS RISING? pitch +99% | Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew.
+  - heard:  Anthropic  doesn't  publish  the  store's  fee,  so  we  worked  it  out  from  how  much  its  fees  to  partners  grew.
+- 2:46.1 (0.95)
+  - script: UNCLEAR? outside | So its money came in at the side door with a string tied to it, leading to the back.
+  - heard:  So  its  money  came  in  at  the  outside  door  with  a  string  tied  to  it,  leading  to  the  back.
+- 10:18.2 (0.95)
+  - script: UNCLEAR? Amode | Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.
+  - heard:  Anthropic  itself  was  the  buyer  in  June  2025,  when  Amode  and  his  sister,  its  president,  both  sold.
+- 14:57.1 (0.95)
+  - script: RUSHED END? "anymore." 0.40s | And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore".
+  - heard:  and  the  analyst  Joey  Brookheart  told  the  news  site  TechCrunch  that  Amazon  doesn't  need  to  prop  them  up  anymore.
+- 2:25.9 (0.95)
+  - script: UNCLEAR? Amodi ENDS RISING? pitch +20% | Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right.
+  - heard:  Senator  Josh  Hawley  said  the  press  had  put  that  investment  at  $300  million,  and  Amodi  agreed  that  sounded  broadly  right.
+- 13:03.6 (0.95)
+  - script: UNCLEAR? Amode | The week he met Hegseth, Amodei told the American network CBS that the "impact of this designation is fairly small".
+  - heard:  The  week  he  met  Hegseth,  Amode  told  the  American  network  CBS  that  the  impact  of  this  designation  is  fairly  small.
+- 15:26.6 (0.96)
+  - script: UNCLEAR? half | Amodei half answered that in the Senate in July 2023, when he said Google's investment "came with a commitment to spend on the cloud".
+  - heard:  Amode  half  answered  that  in  the  Senate  in  July  2023,  when  he  said  Google's  investment  came  with  a  commitment  to  spend  on  the  cloud.
+- 16:43.4 (0.96)
+  - script: RUSHED END? "promises." 0.34s | Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.
+  - heard:  Anthropics  results  for  the  whole  of  2026  are  coming  too,  on  a  day  not  yet  announced,  and  they'll  show  whether  sales  kept  up  with  the  promises.
+- 1:46.5 (1.00)
+  - script: UNCLEAR? markets ENDS RISING? pitch +8% | As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online.
+  - heard:  As  for  who  got  that  money,  Anthropic  told  the  SEC,  the  US  markets  regulator,  that  most  of  its  computing  up  to  June  2026  came  from  two  cloud  companies  which  rent  out  computers  online.
+- 1:31.8 (1.00)
+  - script: ENDS RISING? pitch +32% | But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay.
+  - heard:  But  over  the  first  nine  months  of  2026,  by  our  sum,  no  more  than  about  a  quarter  of  the  computer  bill  went  on  serving  the  ones  who  pay.
+- 1:60.0 (1.00)
+  - script: ENDS RISING? pitch +29% | So that's where a customer's dollar goes in 2026.
+  - heard:  So  that's  where  a  customer's  dollar  goes  in  2026.
+- 2:34.2 (1.00)
+  - script: ENDS RISING? pitch +45% | It was far more than Anthropic would sell in that whole year.
+  - heard:  It  was  far  more  than  Anthropic  would  sell  in  that  whole  year.
+- 4:14.9 (1.00)
+  - script: ENDS RISING? pitch +8% | WIRED magazine got hold of the note, which we haven't seen in full.
+  - heard:  Wired  magazine  got  hold  of  the  note,  which  we  haven't  seen  in  full.
+- 4:19.2 (1.00)
+  - script: ENDS RISING? pitch +5% | By its account, he granted that this would probably enrich "dictators", his own word.
+  - heard:  By  its  account  he  granted  that  this  would  probably  enrich  dictators,  his  own  word.
+- 5:29.6 (1.00)
+  - script: ENDS RISING? pitch +6% | At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid.
+  - heard:  At  the  end  of  September  2026,  its  own  books  valued  that  investment  at  about  $239  billion,  roughly  13  times  what  it  paid.
+- 6:04.6 (1.00)
+  - script: RUSHED END? "shares." 0.24s ENDS RISING? pitch +8% | Anthropic says so itself in its prospectus, the document a company publishes before selling its shares.
+  - heard:  Anthropic  says  so  itself  in  its  prospectus.  The  document  a  company  publishes  before  selling  its  shares.
+- 6:56.4 (1.00)
+  - script: ENDS RISING? pitch +18% | If he orders too many, the bills arrive without them.
+  - heard:  If  he  orders  too  many,  the  bills  arrive  without  them.
+- 7:10.8 (1.00)
+  - script: ENDS RISING? pitch +12% | Sales were climbing every quarter, and Anthropic couldn't meet the demand.
+  - heard:  Sales  were  climbing  every  quarter,  and  Anthropic  couldn't  meet  the  demand.
+- 7:52.6 (1.00)
+  - script: ENDS RISING? pitch +9% | The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.
+  - heard:  The  chip  company  Broadcom  leases  Anthropic  equipment  and  has  even  agreed  to  lend  it  money  for  some  of  the  rent.
+- 8:31.5 (1.00)
+  - script: ENDS RISING? pitch +6% | Suppose Anthropic sells the 17 billion we started with every quarter for a year.
+  - heard:  Suppose  Anthropic  sells  the  $17  billion  we  started  with  every  quarter  for  a  year.
+- 13:30.9 (1.00)
+  - script: ENDS RISING? pitch +13% | Many of the top ones can cut back whenever they like, and some can stop.
+  - heard:  Many  of  the  top  ones  can  cut  back  whenever  they  like  and  some  can  stop.
+- 15:09.5 (1.00)
+  - script: ENDS RISING? pitch +46% | Anthropic, he said, would be "worth nothing".
+  - heard:  Anthropic,  he  said,  would  be  worth  nothing.
+- 16:17.8 (1.00)
+  - script: ENDS RISING? pitch +6% | The other is how much those companies have been paid so far.
+  - heard:  The  other  is  how  much  those  companies  have  been  paid  so  far.
+- 0:16.0 (1.00)
+  - script: UNCLEAR? dollars | This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold.
+  - heard:  This  shop  lost  $8 .1  billion  dollars  running  the  business  in  2025,  more  than  everything  it  sold.
+- 0:23.0 (1.00)
+  - script: UNCLEAR? seven | That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.
+  - heard:  That  included  $1 .5  billion  to  settle  with  authors.  After  a  judge  wrote  that  it  had  downloaded  over  seven  million  pirated  copies  of  books.
+- 3:13.3 (1.00)
+  - script: UNCLEAR? just | "It would be great to have an organization like top to bottom was just focused on this bet." But bigger AI needs more computers, which cost money.
+  - heard:  It  would  be  great  to  have  an  organization  like  Top  to  Bottom  was  just  focused  on  this  bet.  But  bigger  AI  needs  more  computers,  which  cost  money.
+- 4:28.2 (1.00)
+  - script: UNCLEAR? business | "Unfortunately, I think ‘No bad person should ever benefit from our success’ is a pretty difficult principle to run a business on."
+  - heard:  Unfortunately,  I  think  no  bad  person  should  ever  benefit  from  our  success  is  a  pretty  difficult  principle  to  run  a  business  on.
+- 4:42.6 (1.00)
+  - script: UNCLEAR? owned | MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026.
+  - heard:  MGX,  which  Wired  describes  as  owned  by  the  Emirati  state,  was  among  the  leaders  of  another  round  in  February  2026.
+- 5:04.1 (1.00)
+  - script: UNCLEAR? where | It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.
+  - heard:  It  also  sells  Claude  in  its  own  cloud  store  where  it  bills  the  customer,  keeps  a  fee,  and  passes  on  the  rest.
+- 5:21.5 (1.00)
+  - script: UNCLEAR? computing. RUSHED END? "computing." 0.36s | That's about six times what Amazon put in, although Amazon has to supply the computing.
+  - heard:  That's  about  six  times  what  Amazon  put  in,  although  Amazon  has  to  supply  the  computing.
+- 9:03.8 (1.00)
+  - script: UNCLEAR? can't | If customers can't cover it alone, where does the rest come from?
+  - heard:  If  customers  can't  cover  it  alone,  where  does  the  rest  come  from?
+- 9:27.8 (1.00)
+  - script: UNCLEAR? began | Six days later, its shares began trading on the Nasdaq stock exchange.
+  - heard:  Six  days  later,  its  shares  began  trading  on  the  Nasdaq  stock  exchange.
+- 9:55.0 (1.00)
+  - script: UNCLEAR? held | Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.
+  - heard:  Investors  such  as  Amazon  held  notes,  a  kind  of  loan  that  could  be  turned  into  shares,  and  as  Anthropic  was  judged  to  be  worth  more,  it  had  to  book  the  rise  in  those  notes  as  a  loss.
+- 10:40.0 (1.00)
+  - script: UNCLEAR? worth | Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.
+  - heard:  Then,  at  the  listing,  all  seven  founders  sold  equal  amounts  worth  almost  $2  billion  together.
+- 11:15.7 (1.00)
+  - script: UNCLEAR? investors' | So on our reading, much of the investors' money was still in the till.
+  - heard:  So,  on  our  reading,  much  of  the  investors'  money  was  still  in  the  till.
+- 13:56.1 (1.00)
+  - script: UNCLEAR? there | Then there are the courts.
+  - heard:  Then  there  are  the  courts.
+- 14:18.5 (1.00)
+  - script: UNCLEAR? retail | Before the listing, he wrote that if Anthropic went public, "workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due".
+  - heard:  Before  the  listing,  he  wrote  that  if  Anthropic  went  public,  workers,  retail  investors  and  retirees  will  increasingly  be  left  holding  the  bag  when  Anthropic's  bills  come  due.
+- 15:45.2 (1.00)
+  - script: UNCLEAR? most RUSHED END? "computers." 0.40s | Whoever puts the money in, most of it is on its way to the companies that own the computers.
+  - heard:  Whoever  puts  the  money  in,  most  of  it  is  on  its  way  to  the  companies  that  own  the  computers.
+- 16:27.8 (1.00)
+  - script: UNCLEAR? running | SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029.
+  - heard:  SpaceX's  computing  deals  could  be  worth  up  to  about  $120  billion  running  into  2029.
+- 16:55.9 (1.00)
+  - script: UNCLEAR? room, back | In that Senate room in 2023, the string on Google's money led to the back door.
+  - heard:  In  that  Senate  room  in  2023,  the  string  on  Google's  money  led  to  the  back  door.
+- 0:55.6 (1.00)
+  - script: RUSHED END? "charity." 0.36s | About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.
+  - heard:  About  half  of  its  computer  bill  came  on  short  deals  at  higher  prices,  and  it  booked  $2  billion,  not  in  cash,  to  match  its  staff's  gifts  to  charity.
+- 1:15.2 (1.00)
+  - script: RUSHED END? "together." 0.38s | Computers took 58 cents of that, more than everything else put together.
+  - heard:  Computers  took  58  cents  of  that,  more  than  everything  else  put  together.
+- 6:10.8 (1.00)
+  - script: RUSHED END? "competitors." 0.44s | It writes that Amazon, Google and Microsoft "simultaneously serve as our investors, customers, distribution partners, and competitors".
+  - heard:  It  writes  that  Amazon,  Google,  and  Microsoft  simultaneously  serve  as  our  investors,  customers,  distribution  partners,  and  competitors.
+- 9:08.6 (1.00)
+  - script: RUSHED END? "everyone." 0.40s | It comes from the side door, which Anthropic was about to open to everyone.
+  - heard:  It  comes  from  the  side  door,  which  Anthropic  was  about  to  open  to  everyone.
+- 10:31.5 (1.00)
+  - script: RUSHED END? "shareholders." 0.00s | They sold again in April 2026, this time to a group of shareholders.
+  - heard:  They  sold  again  in  April  2026,  this  time  to  a  group  of  shareholders.
+- 10:36.5 (1.00)
+  - script: RUSHED END? "given." 0.22s | How much each sold those two times isn't given.
+  - heard:  How  much  each  sold  those  two  times  isn't  given.
+- 14:51.2 (1.00)
+  - script: RUSHED END? "computers," 0.40s | The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.
+  - heard:  The  part  of  the  letter  we  can  read  doesn't  deal  with  investors'  money  coming  back  as  spending  on  computers,
+- 15:59.9 (1.00)
+  - script: RUSHED END? "promised." 0.40s | An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.
+  - heard:  An  investor's  dollar  goes  into  a  till  that,  even  counting  the  listing  money,  covered  only  a  bit  over  a  quarter  of  what's  been  promised.

@@ -1,0 +1,163 @@
+# Close listen (medium.en): 5 of 53 date / name sentences not heard in their spoken form
+
+Stamp: sentences body_sentences.json sha256 1dc6f5193e1e5091; model medium.en; mode close; sound body.wav sha256 95289aa45a93cd7b2be26221a95c4b27f7616464f3487c6565a362216be91f4b
+
+- 1:08.1 FORM? name: Anthropic
+  - script: For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents.
+  - heard:  splits up. For every dollar Anthropix sold that quarter, by our sum, it had  costs of about a dollar and three cents. Computers took...
+- 11:53.2 FORM? date: the 24th of February
+  - script: Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.
+  - heard:  contractors. Amode met the Secretary of War, Pete Hegseth, on 24 February 2026. Hegseth praised
+- 12:38.1 FORM? name: Anthropic
+  - script: In March 2026 it ordered Claude off its systems within 180 days, and barred its contractors from using Anthropic's products in their work for it.
+  - heard:  In March 2026, it ordered Claude off its systems within 180 days and barred its contractors from using Anthropix products in their work for it.
+- 16:21.8 FORM? name: Anthropic
+  - script: Anthropic says what it has promised the biggest of them, not what it has paid them.
+  - heard:  so far, and Froppik says what it has promised the biggest of them, not what it has paid  them.
+- 16:43.4 FORM? name: Anthropic
+  - script: Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.
+  - heard:  day's notice. Anthropix results for the whole of 2026 are coming too, on a day not  yet announced, and they'll show whether sales kept up with the promises.
+- 0:00.0 OK
+  - script: Picture Anthropic as a shop.
+  - heard:  picture anthropic as a shop customers come
+- 1:46.5 OK
+  - script: As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online.
+  - heard:  As for who got that money, Anthropic told the SEC, the US markets regulator, that most  of its computing up to June 2026 came from two cloud companies which rent out computers  online.  The letter doesn't
+- 2:03.4 OK
+  - script: But in the whole of 2023, Anthropic sold only 41 million dollars of AI.
+  - heard:  2026. But in the whole of 2023, Anthropic sold only 41 million dollars of AI, who  was paying for the computer's
+- 2:11.3 OK
+  - script: One answer came out in the US Senate.
+  - heard:  One answer came out in the U.S. Senate.  A Modi was under o-
+- 2:14.1 OK
+  - script: Amodei was under oath, on 25 July 2023, when a senator asked him about Google.
+  - heard:  Senate. Amode was under oath on the 25th of July, 2023, when a senator asked him  about Google. They don't control Google.
+- 2:19.9 OK
+  - script: "They don't control any board seats," he said, "but yes, Google is an investor in Anthropic."
+  - heard:  him about Google. They don't control any board seats, he said, but yes, Google is an investor  in Anthropic.
+- 2:34.2 OK
+  - script: It was far more than Anthropic would sell in that whole year.
+  - heard:  broadly right, it was far more than Anthropic would sell in that whole year. Then he told the
+- 2:53.9 OK
+  - script: He had left the AI company OpenAI, the maker of ChatGPT, where he helped lead the research, in December 2020, and helped found Anthropic a month later with his sister Daniela.
+  - heard:  money like that. He had left the AI company, OpenAI, the maker of ChatGPT, where he helped  lead the research in December 2020 and helped found Anthropic a month later with his sister,  Daniella. They were betting, he was going to be the first person to make the  research.  They were betting, he was going to be the first person to make the research.  They were betting, he was going to be the first person to make the research.
+- 3:37.9 OK
+  - script: FTX went bankrupt, and its Anthropic shares were sold for more than double what it had paid, the news site The Block reported.
+  - heard:  in prison. FTX went bankrupt, and its anthropic shares were sold for more than double what  it had paid, the news site The Block reported.
+- 4:04.5 OK
+  - script: Amazon could, and it started investing that same year.
+  - heard:  Amazon could, and it started investing that same year. Other money was ho-
+- 4:37.0 OK
+  - script: About six weeks later, Anthropic listed Qatar's state investment fund among its investors.
+  - heard:  About six weeks later, Anthropic listed Qatar's state investment fund among its investors, MGX.
+- 4:55.4 OK
+  - script: Let's follow Amazon round the shop.
+  - heard:  Let's follow Amazon round the shop at the side door
+- 5:11.1 OK
+  - script: So do Google and Microsoft.
+  - heard:  the rest. So do Google and Microsoft. And at the back door,
+- 5:13.0 OK
+  - script: And at the back door, Anthropic has promised to spend at least 110 billion dollars with it over ten years.
+  - heard:  Microsoft. And at the back door, Anthropic has promised to spend at least $110 billion  dollars with it, over 10 years. That's about six years from now, and we'll see you next time.
+- 5:21.5 OK
+  - script: That's about six times what Amazon put in, although Amazon has to supply the computing.
+  - heard:  10 years. That's about six times what Amazon put in, although Amazon has to supply the  computing.
+- 5:26.9 OK
+  - script: On paper, Amazon has done very well.
+  - heard:  On paper, Amazon has done very well.  At the end of September...
+- 5:40.7 OK
+  - script: Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew.
+  - heard:  Anthropic doesn't publish the store's fee, so we worked it out from how much its fees to partners grew.  By our sum,
+- 5:57.4 OK
+  - script: Either way, it's gone before Anthropic pays for a single computer.
+  - heard:  other partners. Either way, it's gone before Anthropic pays for a single computer.
+- 6:04.6 OK
+  - script: Anthropic says so itself in its prospectus, the document a company publishes before selling its shares.
+  - heard:  at every door. Anthropic says so itself in its prospectus, the document a company publishes  before selling its shares. It writes that
+- 6:10.8 OK
+  - script: It writes that Amazon, Google and Microsoft "simultaneously serve as our investors, customers, distribution partners, and competitors".
+  - heard:  selling its shares. It writes that Amazon, Google, and Microsoft simultaneously serve  as our investors, customers, distribution partners, and competitors.
+- 6:30.9 OK
+  - script: On stage at the DealBook Summit, a New York Times event, in December 2025, he said some players in AI "pull the risk dial too far".
+  - heard:  the careful one. On stage at the Dealbook Summit, a New York Times event, in December 2025,  he said some players in AI pull the risk dial too far. About himself,
+- 7:10.8 OK
+  - script: Sales were climbing every quarter, and Anthropic couldn't meet the demand.
+  - heard:  contracts. Sales were climbing every quarter, and Anthropic couldn't meet the demand. It signed a  lease for the company, and it's been a long time since it's been launched, and it's been a  long time since it's been launched, and it's been a long time since it's been launched.
+- 7:32.2 OK
+  - script: All seven founders signed a letter inside the prospectus, dated 18 November 2026.
+  - heard:  All seven founders signed a letter inside the prospectus dated the 18th of November 2026.
+- 7:52.6 OK
+  - script: The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.
+  - heard:  2033. The chip company Broadcom leases anthropic equipment and has even agreed to lend it money  for some of the rent. SpaceX
+- 7:58.9 OK
+  - script: SpaceX, the rocket company, gets paid for computing too.
+  - heard:  of the rent. SpaceX, the rocket company, gets paid for computing too. One critic
+- 8:02.4 OK
+  - script: One critic, Matt Scherer, a policy expert at the Open Markets Institute, argues that the promises Anthropic can't cancel are "effectively debts in a legal and practical sense".
+  - heard:  computing too. One critic, Matt Shearer, a policy expert at the Open Markets Institute,  argues that the promises Anthropic can't cancel are effectively debts in a legal and practical sense.
+- 8:23.0 OK
+  - script: The first bills are already falling due, about 71 billion dollars of them in the 12 months from 30 September 2026.
+  - heard:  The first bills are already falling due, about 71 billion dollars of them in the 12 months from the 30th of September, 2026.  Suppose anthropo-
+- 8:31.5 OK
+  - script: Suppose Anthropic sells the 17 billion we started with every quarter for a year.
+  - heard:  2026. Suppose Anthropic sells the $17 billion we started with every quarter for a year.  That makes about $7 billion.
+- 9:08.6 OK
+  - script: It comes from the side door, which Anthropic was about to open to everyone.
+  - heard:  it comes from the side door which Anthropic was about to open to everyone.
+- 9:12.7 OK
+  - script: On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now.
+  - heard:  to everyone. On the 13th of November, 2026, Jamie Dimon, the head of the bank, JP Morgan,  asked Amodei why now. The biggest
+- 9:32.2 OK
+  - script: The sale raised about 119.5 billion dollars, about 26 billion of it in a private sale to seven companies, Google, Microsoft and Broadcom among them.
+  - heard:  Rock Exchange. The sale raised about $119.5 billion, about $26 billion of it in a private  sale to seven companies, Google, Microsoft, and Broadcom among them.
+- 9:42.5 OK
+  - script: So even at the listing, some of the new money came from companies that Anthropic pays.
+  - heard:  among them. So even at the listing, some of the new money came from companies that  Anthropic pays. Its prospectus...
+- 9:55.0 OK
+  - script: Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.
+  - heard:  on paper. Investors such as Amazon held notes, a kind of loan that could be turned into shares,  and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.
+- 10:18.2 OK
+  - script: Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.
+  - heard:  shares of their own. Anthropic itself was the buyer in June 2025, when Amody and its  sister, its president, both sold.
+- 10:47.0 OK
+  - script: Amodei wrote in January 2026, "All of Anthropic's co-founders have pledged to donate 80% of our wealth." The prospectus adds that the pledge covers their Anthropic shares, and that they can take it back.
+  - heard:  Amodei wrote in January 2026,  All of Anthropics' co-founders have pledged to donate 80% of our wealth.  The prospectus adds that the pledge covers their Anthropic shares and that they can take it back.
+- 11:43.5 OK
+  - script: One very powerful user, the US military, has already ordered Claude out.
+  - heard:  one very powerful user, the U.S. military,  has already ordered Claude out.  The military-
+- 12:29.2 OK
+  - script: Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security.
+  - heard:  intended. Hegseth directed it in February 2026 to name Anthropic a supply chain risk,  a supplier seen as a danger to national security. In March 2026,
+- 12:47.8 OK
+  - script: Anthropic went to court under two different laws.
+  - heard:  their work for it.  Anthropic went to court under two different laws.
+- 12:55.9 OK
+  - script: In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.
+  - heard:  In Washington, an appeals court ruled 2-1 against Anthropic, which has asked for the case to be heard again.
+- 13:58.0 OK
+  - script: The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states.
+  - heard:  the courts. The company is being sued over how it sells its subscriptions and by music  publishers the website Reddit and four US states.
+- 14:05.7 OK
+  - script: Anthropic disputes the claims, and they remain unproven.
+  - heard:  US states. Anthropic disputes the claims and they remain unproven.
+- 14:18.5 OK
+  - script: Before the listing, he wrote that if Anthropic went public, "workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due".
+  - heard:  the bill. Before the listing, he wrote that if Anthropic went public, workers,  retail investors, and retirees will increasingly be left holding the bag  when Anthropic's bills come due.
+- 14:30.7 OK
+  - script: He also says Anthropic and six of its suppliers "are essentially passing the same money back and forth".
+  - heard:  He also says, Anthropic and six of its suppliers are essentially passing the same money back  and forth.  Anthropics letter
+- 14:37.5 OK
+  - script: Anthropic's letter to the regulator covers one part of that, the clouds as customers.
+  - heard:  and forth. Anthropic's letter to the regulator covers one part of that, the clouds as customers.  Up to June 20, 2021, Anthropic's letter to the regulator covers one part of that,  the clouds as customers.
+- 14:57.1 OK
+  - script: And the analyst Joey Brookhart told the news site TechCrunch that "Amazon doesn't need to prop them up anymore".
+  - heard:  computers.  And the analyst Joey Brookhart told the news site TechCrunch that Amazon doesn't need to  prop them up anymore.
+- 15:09.5 OK
+  - script: Anthropic, he said, would be "worth nothing".
+  - heard:  company's AI. Anthropic, he said, would be worth nothing.
+- 15:12.4 OK
+  - script: But "for Amazon and Google, the risk isn't actually that high because in that scenario, we're using other models".
+  - heard:  worth nothing. But for Amazon and Google, the risk isn't actually that high because  in that scenario, we're using other models.
+- 16:27.8 OK
+  - script: SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029.
+  - heard:  SpaceX's computing deals could be worth up to about $120 billion running into 2029.

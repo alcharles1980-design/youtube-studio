@@ -1,0 +1,457 @@
+[
+ {
+  "t0": 749.25,
+  "sim": 0.0,
+  "flags": "NUMBER? UNCLEAR? supplier",
+  "text": "Hegseth directed it in February 2026 to name Anthropic a supply-chain risk, a supplier seen as a danger to national security.",
+  "heard": "Hegseth  was  a  supplier  seen  as  a  danger  to  national  security."
+ },
+ {
+  "t0": 68.09,
+  "sim": 0.0,
+  "flags": "NUMBER?",
+  "text": "For every dollar Anthropic sold that quarter, by our sum, it had costs of about a dollar and three cents.",
+  "heard": "For  every  dollar  Anthropic  sold  that  quarter,  by  our  sum,  it  had  costs  of  about  $1 .03."
+ },
+ {
+  "t0": 775.9,
+  "sim": 0.0,
+  "flags": "NUMBER?",
+  "text": "In Washington, an appeals court ruled 2 to 1 against Anthropic, which has asked for the case to be heard again.",
+  "heard": "In  Washington,  an  appeals  court  ruled  two  to  one  against  Anthropic,  which  has  asked  for  the  case  to  be  heard  again."
+ },
+ {
+  "t0": 552.67,
+  "sim": 0.78,
+  "flags": "UNCLEAR? Amade ENDS RISING? pitch +6%",
+  "text": "On 13 November 2026, Jamie Dimon, the head of the bank JPMorgan, asked Amodei why now.",
+  "heard": "On  the  13th  of  November  2026,  Jamie  Dimon,  the  head  of  the  bank  J .P.  Morgan,  asked  Amade  why  now."
+ },
+ {
+  "t0": 825.16,
+  "sim": 0.833,
+  "flags": "ENDS RISING? pitch +3%",
+  "text": "Claude's own behaviour is another risk.",
+  "heard": "Claude's  own  behavior  is  another  risk."
+ },
+ {
+  "t0": 713.16,
+  "sim": 0.839,
+  "flags": "",
+  "text": "Amodei met the Secretary of War, Pete Hegseth, on 24 February 2026.",
+  "heard": "Amode  met  the  Secretary  of  War,  Pete  Hegseth,  on  the  24th  of  February  2026."
+ },
+ {
+  "t0": 726.1,
+  "sim": 0.839,
+  "flags": "",
+  "text": "Amodei held on to two limits, no mass surveillance at home and no fully autonomous weapons.",
+  "heard": "Amode  held  onto  two  limits,  no  mass  surveillance  at  home  and  no  fully  autonomous  weapons."
+ },
+ {
+  "t0": 134.09,
+  "sim": 0.865,
+  "flags": "ENDS RISING? pitch +47%",
+  "text": "Amodei was under oath, on 25 July 2023, when a senator asked him about Google.",
+  "heard": "Amodi  was  under  oath  on  the  25th  of  July  2023,  when  a  senator  asked  him  about  Google."
+ },
+ {
+  "t0": 232.47,
+  "sim": 0.867,
+  "flags": "UNCLEAR? Amodi",
+  "text": "If staying in front cost too much, Amodei said, one choice was to stop trying.",
+  "heard": "If  staying  in  front  costs  too  much,  Amodi  said,  one  choice  was  to  stop  trying."
+ },
+ {
+  "t0": 35.24,
+  "sim": 0.87,
+  "flags": "UNCLEAR? moatie",
+  "text": "For the next year, Amodei gave a condition, not a promise.",
+  "heard": "For  the  next  year,  a  moatie  gave  a  condition,  not  a  promise."
+ },
+ {
+  "t0": 695.38,
+  "sim": 0.889,
+  "flags": "RUSHED END? \"customers.\" 0.40s",
+  "text": "So they gain only if the share price rises, and in our view that rests on the customers.",
+  "heard": "So,  they  gain  only  if  the  share  price  rises  and  an  hour  view  that  rests  on  the  customers."
+ },
+ {
+  "t0": 689.01,
+  "sim": 0.914,
+  "flags": "UNCLEAR? anytime",
+  "text": "Buyers have also been told not to expect a dividend, a cash payout to shareholders, any time soon.",
+  "heard": "Buyers  have  also  been  told  not  to  expect  a  dividend,  a  cash  payout  to  shareholders,  anytime  soon."
+ },
+ {
+  "t0": 291.29,
+  "sim": 0.917,
+  "flags": "RUSHED END? \"money.\" 0.26s",
+  "text": "Amodei had named the downside, and the company had taken the money.",
+  "heard": "Amodi  had  named  the  downside,  and  the  company  had  taken  the  money."
+ },
+ {
+  "t0": 849.78,
+  "sim": 0.92,
+  "flags": "UNCLEAR? Sherrer",
+  "text": "Whether customers stay or leave, most of its promises to spend remain, and the critic Matt Scherer looks at who is left with the bill.",
+  "heard": "Whether  customers  stay  or  leave,  most  of  its  promises  to  spend  remain,  and  the  critic  Matt  Sherrer  looks  at  who  was  left  with  the  bill."
+ },
+ {
+  "t0": 771.23,
+  "sim": 0.923,
+  "flags": "RUSHED END? \"appealed.\" 0.36s",
+  "text": "A California court ruled largely in its favour, and the government has appealed.",
+  "heard": "A  California  court  ruled  largely  in  its  favor  and  the  government  has  appealed."
+ },
+ {
+  "t0": 838.03,
+  "sim": 0.933,
+  "flags": "UNCLEAR? read, four",
+  "text": "The company is being sued over how it sells its subscriptions, and by music publishers, the website Reddit and four US states.",
+  "heard": "The  company  is  being  sued  over  how  it  sells  its  subscriptions  and  by  music  publishers,  the  website  read  it  and  four  US  states."
+ },
+ {
+  "t0": 434.75,
+  "sim": 0.941,
+  "flags": "RUSHED END? \"computing.\" 0.34s",
+  "text": "It signed lease after lease, mostly for computing.",
+  "heard": "It  signed  a  lease  after  lease  mostly  for  computing."
+ },
+ {
+  "t0": 340.68,
+  "sim": 0.947,
+  "flags": "ENDS RISING? pitch +99%",
+  "text": "Anthropic doesn't publish the stores' fee, so we worked it out from how much its fees to partners grew.",
+  "heard": "Anthropic  doesn't  publish  the  store's  fee,  so  we  worked  it  out  from  how  much  its  fees  to  partners  grew."
+ },
+ {
+  "t0": 166.1,
+  "sim": 0.947,
+  "flags": "UNCLEAR? outside",
+  "text": "So its money came in at the side door with a string tied to it, leading to the back.",
+  "heard": "So  its  money  came  in  at  the  outside  door  with  a  string  tied  to  it,  leading  to  the  back."
+ },
+ {
+  "t0": 618.23,
+  "sim": 0.947,
+  "flags": "UNCLEAR? Amode",
+  "text": "Anthropic itself was the buyer in June 2025, when Amodei and his sister, its president, both sold.",
+  "heard": "Anthropic  itself  was  the  buyer  in  June  2025,  when  Amode  and  his  sister,  its  president,  both  sold."
+ },
+ {
+  "t0": 897.13,
+  "sim": 0.947,
+  "flags": "RUSHED END? \"anymore.\" 0.40s",
+  "text": "And the analyst Joey Brookhart told the news site TechCrunch that \"Amazon doesn't need to prop them up anymore\".",
+  "heard": "and  the  analyst  Joey  Brookheart  told  the  news  site  TechCrunch  that  Amazon  doesn't  need  to  prop  them  up  anymore."
+ },
+ {
+  "t0": 145.91,
+  "sim": 0.95,
+  "flags": "UNCLEAR? Amodi ENDS RISING? pitch +20%",
+  "text": "Senator Josh Hawley said the press had put that investment at 300 million dollars, and Amodei agreed that sounded broadly right.",
+  "heard": "Senator  Josh  Hawley  said  the  press  had  put  that  investment  at  $300  million,  and  Amodi  agreed  that  sounded  broadly  right."
+ },
+ {
+  "t0": 783.62,
+  "sim": 0.95,
+  "flags": "UNCLEAR? Amode",
+  "text": "The week he met Hegseth, Amodei told the American network CBS that the \"impact of this designation is fairly small\".",
+  "heard": "The  week  he  met  Hegseth,  Amode  told  the  American  network  CBS  that  the  impact  of  this  designation  is  fairly  small."
+ },
+ {
+  "t0": 926.62,
+  "sim": 0.962,
+  "flags": "UNCLEAR? half",
+  "text": "Amodei half answered that in the Senate in July 2023, when he said Google's investment \"came with a commitment to spend on the cloud\".",
+  "heard": "Amode  half  answered  that  in  the  Senate  in  July  2023,  when  he  said  Google's  investment  came  with  a  commitment  to  spend  on  the  cloud."
+ },
+ {
+  "t0": 1003.38,
+  "sim": 0.964,
+  "flags": "RUSHED END? \"promises.\" 0.34s",
+  "text": "Anthropic's results for the whole of 2026 are coming too, on a day not yet announced, and they'll show whether sales kept up with the promises.",
+  "heard": "Anthropics  results  for  the  whole  of  2026  are  coming  too,  on  a  day  not  yet  announced,  and  they'll  show  whether  sales  kept  up  with  the  promises."
+ },
+ {
+  "t0": 106.45,
+  "sim": 1.0,
+  "flags": "UNCLEAR? markets ENDS RISING? pitch +8%",
+  "text": "As for who got that money, Anthropic told the SEC, the US markets regulator, that most of its computing, up to June 2026, came from two cloud companies, which rent out computers online.",
+  "heard": "As  for  who  got  that  money,  Anthropic  told  the  SEC,  the  US  markets  regulator,  that  most  of  its  computing  up  to  June  2026  came  from  two  cloud  companies  which  rent  out  computers  online."
+ },
+ {
+  "t0": 91.81,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +32%",
+  "text": "But over the first nine months of 2026, by our sum, no more than about a quarter of the computer bill went on serving the ones who pay.",
+  "heard": "But  over  the  first  nine  months  of  2026,  by  our  sum,  no  more  than  about  a  quarter  of  the  computer  bill  went  on  serving  the  ones  who  pay."
+ },
+ {
+  "t0": 119.95,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +29%",
+  "text": "So that's where a customer's dollar goes in 2026.",
+  "heard": "So  that's  where  a  customer's  dollar  goes  in  2026."
+ },
+ {
+  "t0": 154.22,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +45%",
+  "text": "It was far more than Anthropic would sell in that whole year.",
+  "heard": "It  was  far  more  than  Anthropic  would  sell  in  that  whole  year."
+ },
+ {
+  "t0": 254.91,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +8%",
+  "text": "WIRED magazine got hold of the note, which we haven't seen in full.",
+  "heard": "Wired  magazine  got  hold  of  the  note,  which  we  haven't  seen  in  full."
+ },
+ {
+  "t0": 259.19,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +5%",
+  "text": "By its account, he granted that this would probably enrich \"dictators\", his own word.",
+  "heard": "By  its  account  he  granted  that  this  would  probably  enrich  dictators,  his  own  word."
+ },
+ {
+  "t0": 329.56,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +6%",
+  "text": "At the end of September 2026, its own books valued that investment at about 239 billion, roughly 13 times what it paid.",
+  "heard": "At  the  end  of  September  2026,  its  own  books  valued  that  investment  at  about  $239  billion,  roughly  13  times  what  it  paid."
+ },
+ {
+  "t0": 364.61,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"shares.\" 0.24s ENDS RISING? pitch +8%",
+  "text": "Anthropic says so itself in its prospectus, the document a company publishes before selling its shares.",
+  "heard": "Anthropic  says  so  itself  in  its  prospectus.  The  document  a  company  publishes  before  selling  its  shares."
+ },
+ {
+  "t0": 416.4,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +18%",
+  "text": "If he orders too many, the bills arrive without them.",
+  "heard": "If  he  orders  too  many,  the  bills  arrive  without  them."
+ },
+ {
+  "t0": 430.78,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +12%",
+  "text": "Sales were climbing every quarter, and Anthropic couldn't meet the demand.",
+  "heard": "Sales  were  climbing  every  quarter,  and  Anthropic  couldn't  meet  the  demand."
+ },
+ {
+  "t0": 472.61,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +9%",
+  "text": "The chip company Broadcom leases Anthropic equipment, and has even agreed to lend it money for some of the rent.",
+  "heard": "The  chip  company  Broadcom  leases  Anthropic  equipment  and  has  even  agreed  to  lend  it  money  for  some  of  the  rent."
+ },
+ {
+  "t0": 511.5,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +6%",
+  "text": "Suppose Anthropic sells the 17 billion we started with every quarter for a year.",
+  "heard": "Suppose  Anthropic  sells  the  $17  billion  we  started  with  every  quarter  for  a  year."
+ },
+ {
+  "t0": 810.89,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +13%",
+  "text": "Many of the top ones can cut back whenever they like, and some can stop.",
+  "heard": "Many  of  the  top  ones  can  cut  back  whenever  they  like  and  some  can  stop."
+ },
+ {
+  "t0": 909.51,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +46%",
+  "text": "Anthropic, he said, would be \"worth nothing\".",
+  "heard": "Anthropic,  he  said,  would  be  worth  nothing."
+ },
+ {
+  "t0": 977.79,
+  "sim": 1.0,
+  "flags": "ENDS RISING? pitch +6%",
+  "text": "The other is how much those companies have been paid so far.",
+  "heard": "The  other  is  how  much  those  companies  have  been  paid  so  far."
+ },
+ {
+  "t0": 15.98,
+  "sim": 1.0,
+  "flags": "UNCLEAR? dollars",
+  "text": "This shop lost 8.1 billion dollars running the business in 2025, more than everything it sold.",
+  "heard": "This  shop  lost  $8 .1  billion  dollars  running  the  business  in  2025,  more  than  everything  it  sold."
+ },
+ {
+  "t0": 23.02,
+  "sim": 1.0,
+  "flags": "UNCLEAR? seven",
+  "text": "That included 1.5 billion to settle with authors, after a judge wrote that it had downloaded over seven million pirated copies of books.",
+  "heard": "That  included  $1 .5  billion  to  settle  with  authors.  After  a  judge  wrote  that  it  had  downloaded  over  seven  million  pirated  copies  of  books."
+ },
+ {
+  "t0": 193.28,
+  "sim": 1.0,
+  "flags": "UNCLEAR? just",
+  "text": "\"It would be great to have an organization like top to bottom was just focused on this bet.\" But bigger AI needs more computers, which cost money.",
+  "heard": "It  would  be  great  to  have  an  organization  like  Top  to  Bottom  was  just  focused  on  this  bet.  But  bigger  AI  needs  more  computers,  which  cost  money."
+ },
+ {
+  "t0": 268.25,
+  "sim": 1.0,
+  "flags": "UNCLEAR? business",
+  "text": "\"Unfortunately, I think \u2018No bad person should ever benefit from our success\u2019 is a pretty difficult principle to run a business on.\"",
+  "heard": "Unfortunately,  I  think  no  bad  person  should  ever  benefit  from  our  success  is  a  pretty  difficult  principle  to  run  a  business  on."
+ },
+ {
+  "t0": 282.57,
+  "sim": 1.0,
+  "flags": "UNCLEAR? owned",
+  "text": "MGX, which WIRED describes as owned by the Emirati state, was among the leaders of another round in February 2026.",
+  "heard": "MGX,  which  Wired  describes  as  owned  by  the  Emirati  state,  was  among  the  leaders  of  another  round  in  February  2026."
+ },
+ {
+  "t0": 304.11,
+  "sim": 1.0,
+  "flags": "UNCLEAR? where",
+  "text": "It also sells Claude in its own cloud store, where it bills the customer, keeps a fee and passes on the rest.",
+  "heard": "It  also  sells  Claude  in  its  own  cloud  store  where  it  bills  the  customer,  keeps  a  fee,  and  passes  on  the  rest."
+ },
+ {
+  "t0": 321.5,
+  "sim": 1.0,
+  "flags": "UNCLEAR? computing. RUSHED END? \"computing.\" 0.36s",
+  "text": "That's about six times what Amazon put in, although Amazon has to supply the computing.",
+  "heard": "That's  about  six  times  what  Amazon  put  in,  although  Amazon  has  to  supply  the  computing."
+ },
+ {
+  "t0": 543.79,
+  "sim": 1.0,
+  "flags": "UNCLEAR? can't",
+  "text": "If customers can't cover it alone, where does the rest come from?",
+  "heard": "If  customers  can't  cover  it  alone,  where  does  the  rest  come  from?"
+ },
+ {
+  "t0": 567.82,
+  "sim": 1.0,
+  "flags": "UNCLEAR? began",
+  "text": "Six days later, its shares began trading on the Nasdaq stock exchange.",
+  "heard": "Six  days  later,  its  shares  began  trading  on  the  Nasdaq  stock  exchange."
+ },
+ {
+  "t0": 594.98,
+  "sim": 1.0,
+  "flags": "UNCLEAR? held",
+  "text": "Investors such as Amazon held notes, a kind of loan that could be turned into shares, and as Anthropic was judged to be worth more, it had to book the rise in those notes as a loss.",
+  "heard": "Investors  such  as  Amazon  held  notes,  a  kind  of  loan  that  could  be  turned  into  shares,  and  as  Anthropic  was  judged  to  be  worth  more,  it  had  to  book  the  rise  in  those  notes  as  a  loss."
+ },
+ {
+  "t0": 640.01,
+  "sim": 1.0,
+  "flags": "UNCLEAR? worth",
+  "text": "Then, at the listing, all seven founders sold equal amounts, worth almost 2 billion dollars together.",
+  "heard": "Then,  at  the  listing,  all  seven  founders  sold  equal  amounts  worth  almost  $2  billion  together."
+ },
+ {
+  "t0": 675.72,
+  "sim": 1.0,
+  "flags": "UNCLEAR? investors'",
+  "text": "So on our reading, much of the investors' money was still in the till.",
+  "heard": "So,  on  our  reading,  much  of  the  investors'  money  was  still  in  the  till."
+ },
+ {
+  "t0": 836.11,
+  "sim": 1.0,
+  "flags": "UNCLEAR? there",
+  "text": "Then there are the courts.",
+  "heard": "Then  there  are  the  courts."
+ },
+ {
+  "t0": 858.48,
+  "sim": 1.0,
+  "flags": "UNCLEAR? retail",
+  "text": "Before the listing, he wrote that if Anthropic went public, \"workers, retail investors, and retirees will increasingly be left holding the bag when Anthropic's bills come due\".",
+  "heard": "Before  the  listing,  he  wrote  that  if  Anthropic  went  public,  workers,  retail  investors  and  retirees  will  increasingly  be  left  holding  the  bag  when  Anthropic's  bills  come  due."
+ },
+ {
+  "t0": 945.22,
+  "sim": 1.0,
+  "flags": "UNCLEAR? most RUSHED END? \"computers.\" 0.40s",
+  "text": "Whoever puts the money in, most of it is on its way to the companies that own the computers.",
+  "heard": "Whoever  puts  the  money  in,  most  of  it  is  on  its  way  to  the  companies  that  own  the  computers."
+ },
+ {
+  "t0": 987.82,
+  "sim": 1.0,
+  "flags": "UNCLEAR? running",
+  "text": "SpaceX's computing deals could be worth up to about 120 billion dollars, running into 2029.",
+  "heard": "SpaceX's  computing  deals  could  be  worth  up  to  about  $120  billion  running  into  2029."
+ },
+ {
+  "t0": 1015.9,
+  "sim": 1.0,
+  "flags": "UNCLEAR? room, back",
+  "text": "In that Senate room in 2023, the string on Google's money led to the back door.",
+  "heard": "In  that  Senate  room  in  2023,  the  string  on  Google's  money  led  to  the  back  door."
+ },
+ {
+  "t0": 55.56,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"charity.\" 0.36s",
+  "text": "About half of its computer bill came on short deals at higher prices, and it booked 2 billion dollars, not in cash, to match its staff's gifts to charity.",
+  "heard": "About  half  of  its  computer  bill  came  on  short  deals  at  higher  prices,  and  it  booked  $2  billion,  not  in  cash,  to  match  its  staff's  gifts  to  charity."
+ },
+ {
+  "t0": 75.17,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"together.\" 0.38s",
+  "text": "Computers took 58 cents of that, more than everything else put together.",
+  "heard": "Computers  took  58  cents  of  that,  more  than  everything  else  put  together."
+ },
+ {
+  "t0": 370.76,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"competitors.\" 0.44s",
+  "text": "It writes that Amazon, Google and Microsoft \"simultaneously serve as our investors, customers, distribution partners, and competitors\".",
+  "heard": "It  writes  that  Amazon,  Google,  and  Microsoft  simultaneously  serve  as  our  investors,  customers,  distribution  partners,  and  competitors."
+ },
+ {
+  "t0": 548.62,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"everyone.\" 0.40s",
+  "text": "It comes from the side door, which Anthropic was about to open to everyone.",
+  "heard": "It  comes  from  the  side  door,  which  Anthropic  was  about  to  open  to  everyone."
+ },
+ {
+  "t0": 631.52,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"shareholders.\" 0.00s",
+  "text": "They sold again in April 2026, this time to a group of shareholders.",
+  "heard": "They  sold  again  in  April  2026,  this  time  to  a  group  of  shareholders."
+ },
+ {
+  "t0": 636.49,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"given.\" 0.22s",
+  "text": "How much each sold those two times isn't given.",
+  "heard": "How  much  each  sold  those  two  times  isn't  given."
+ },
+ {
+  "t0": 891.25,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"computers,\" 0.40s",
+  "text": "The part of the letter we can read doesn't deal with investors' money coming back as spending on computers.",
+  "heard": "The  part  of  the  letter  we  can  read  doesn't  deal  with  investors'  money  coming  back  as  spending  on  computers,"
+ },
+ {
+  "t0": 959.86,
+  "sim": 1.0,
+  "flags": "RUSHED END? \"promised.\" 0.40s",
+  "text": "An investor's dollar goes into a till that, even counting the listing money, covered only a bit over a quarter of what's been promised.",
+  "heard": "An  investor's  dollar  goes  into  a  till  that,  even  counting  the  listing  money,  covered  only  a  bit  over  a  quarter  of  what's  been  promised."
+ }
+]
