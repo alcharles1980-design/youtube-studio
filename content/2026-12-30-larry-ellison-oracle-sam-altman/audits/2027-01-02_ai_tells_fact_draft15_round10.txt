@@ -1,0 +1,109 @@
+sentences 168, words 2695, mean 16.0, sd 6.8, short(<=5) 7, long(>=25) 17
+questions: 4
+
+PHRASE HITS
+
+TRIPLETS
+   Oracle builds the data centres, great halls of computers, and OpenAI,
+   at 80, was still Oracle's chairman and technology chief.
+    stood at 638 billion dollars, from all its customers and not just OpenAI.
+    of buying back its own shares, it was now selling new ones, and borrowing more through bonds,
+    owed by a year of its sales, then and now.
+   with Ellison still at the top, it owed 1 dollar and 73 cents.
+   with Google, Meta and others.
+   already reported came back out, it was losing money, and its banks were pulling back.
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   The terms aren't public, so we can't say who pays how much, or when. | Much of what Oracle sells is still support for software its customers already have. | What OpenAI uses is a newer part of the business, renting out c
+   His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him. | "I believed until I was twelve years old that I was not adopted," he said in an interview in 1997. | Almost ever
+   In that 2016 speech, Ellison looked back on his own years in Silicon Valley. | "Like any ongoing adventure, I have no idea how it ends," he said. | Every figure here comes from a source named on screen, or is our own sum
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] "It's really complete gibberish." The man who had made his name by ignoring the experts was now the expert himself.
+  [\b(really|actually|exactly|effectively|simply|fairly|of course)\b] Of course, the other possibility is you're crazy." So is Larry Ellison heading for the same wall?
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ['nearly']: By our sum, an average year of it nearly matches Oracle's la...
+  ['builds', 'customer']: Now OpenAI is the customer, and Oracle builds first....
+  ['adopted']: His mother was 19 and unmarried, and at nine months old he w...
+  ['found']: As a teenager, he said, he'd found that it paid him more tha...
+  ['experts']: The experts said that such a database could be built, but th...
+  ['experts']: "I thought all those so-called computer experts were wrong,"...
+  ["ibm's"]: The four men wanted to reach the market before IBM, with IBM...
+  ["didn't"]: Years later, Ellison could say, "And in fact we did." Oracle...
+  ['remembered']: Yet Mike Humphries, who worked there in the 1980s, remembere...
+  ['texas']: There were already 10 buildings going up in Texas, Ellison s...
+  ['selling']: OpenAI, by its own count, ended 2025 selling at a pace of mo...
+  ['working']: But back in 1997, he also said what keeps him working....
+  ['stood']: Against that bill stood a pile of signed orders, work that c...
+  ['cents', 'dollar']: At the end of May 1991, with Ellison as chief executive, Ora...
+  ['rents']: As well as building data centres, Oracle rents them from oth...
+  ['leases', 'nearly']: By 30 November 2026, Oracle had signed 263 billion dollars o...
+  ['leases']: The leases run for 15 to 19 years, while the partnership Ope...
+  ['chips', 'group']: And when Microsoft gave back a group of chips, Oracle says i...
+  ['happen']: And Ellison has said what has to happen....
+  ['crazy', "you're"]: "When people start telling you that you're crazy, you just m...
+  ["what's"]: What's the same is that his company is growing fast and need...
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.42  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 14  [ear rule: one breath; keep few]
+  distinct first words: 0.39  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 0  [flag: split it, or give the listener a rest]
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  Why would Ellison build on this scale, in his eighties? | The reason he gives is demand.
+  So is Larry Ellison heading for the same wall? | On this record, our answer is no.
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  1 of 51 multi-sentence paragraphs (2%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  5 (1.9 per 1k words): , renting, , speaking, , renting, , meaning, , talking
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+  [\b(experts|analysts|critics|economists|m] The experts said that such a database could be built, but that it would never be fast enough to be useful.
+  [\b(a number of|several|various|countless] Back then, a year of sales would have covered the debt several times over.
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  more than billion dollars; over five years by; five years by our; years by our sum; ellison heading for the; heading for the same; for the same wall; renting out computing power; and technology chief in; technology chief in september; wanted him to be; a profit of million; profit of million dollars; the year to may; sales it had already
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+  That January, its banks cut its line of credit, the most they would lend it, by more than half.
+  That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more for Stargate.
+  In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year bef
+  "Oracle Cloud Infrastructure is playing a major part in that effort." The next day, OpenAI made public its own number for July's agreement, 
+  From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.
+  Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this 
+  This time it's making money, and from June to November 2026 investors put more in, at a price.
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … He put in 1,200 dollars, all the money in his pocket.
+   … The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
