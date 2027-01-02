@@ -1,0 +1,266 @@
+WARN  CLAIMS: c27 rests on a secondary source (Luke James, "Why Nvidia just poured $2 billion int): find the primary one
+WARN  CLAIMS: c28 rests on a secondary source (Luke James, "Why Nvidia just poured $2 billion int): find the primary one
+WARN  CLAIMS: c29 rests on a secondary source (Luke James, "Why Nvidia just poured $2 billion int): find the primary one
+WARN  CLAIMS: c79 rests on a secondary source (Stocktwits, "Marvell CEO Calls Google Deal 'Game C): find the primary one
+WARN  CLAIMS: c90 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c93 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c95 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c96 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c97 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c98 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c99 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c100 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c101 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c110 rests on a secondary source (Tekla S. Perry, "Sehat Sutardja: An Engineering Ma): find the primary one
+WARN  CLAIMS: c279 rests on a secondary source (Marvell Technology, Inc., Q2 fiscal 2027 earnings ): find the primary one
+WARN  CLAIMS: c317 rests on a secondary source (Business Development Bank of Canada (BDC), glossar): find the primary one
+WARN  CLAIMS: c318 rests on a secondary source (CFA Institute, refresher reading, 2026 curriculum,): find the primary one
+PASS  CLAIMS: c31 worked out again: 91.84 (stated 91.836)
+PASS  CLAIMS: c33 worked out again: 3.248e+09 (stated 3.24841e+09)
+PASS  CLAIMS: c34 worked out again: 62.42 (stated 62.4)
+PASS  CLAIMS: c36 worked out again: 5.48e+09 (stated 5.48043e+09)
+PASS  CLAIMS: c45 worked out again: 2.422 (stated 2.42)
+PASS  CLAIMS: c47 worked out again: 3.067 (stated 3.07)
+PASS  CLAIMS: c49 worked out again: 1.294e+07 (stated 1.29439e+07)
+PASS  CLAIMS: c50 worked out again: 3.472e+07 (stated 3.47219e+07)
+PASS  CLAIMS: c73 worked out again: 1.2e+11 (stated 1.2e+11)
+PASS  CLAIMS: c74 worked out again: 14.64 (stated 14.64)
+PASS  CLAIMS: c75 worked out again: 6.75 (stated 6.75)
+PASS  CLAIMS: c76 worked out again: 27.8 (stated 27.8)
+PASS  CLAIMS: c77 worked out again: 6.292 (stated 6.29)
+PASS  CLAIMS: c85 worked out again: 6.415e+07 (stated 6.41516e+07)
+PASS  CLAIMS: c141 worked out again: 3.536 (stated 3.536)
+PASS  CLAIMS: c142 worked out again: 1.361 (stated 1.361)
+PASS  CLAIMS: c157 worked out again: 3.6e+10 (stated 3.6e+10)
+PASS  CLAIMS: c163 worked out again: -2.68e+09 (stated -2.6802e+09)
+PASS  CLAIMS: c168 worked out again: 14.92 (stated 14.9)
+PASS  CLAIMS: c173 worked out again: 21.97 (stated 21.97)
+PASS  CLAIMS: c198 worked out again: 51.41 (stated 51.4)
+PASS  CLAIMS: c199 worked out again: 40.73 (stated 40.7)
+PASS  CLAIMS: c220 worked out again: 1.307e+06 (stated 1.30668e+06)
+PASS  CLAIMS: c232 worked out again: 68 (stated 68)
+PASS  CLAIMS: c256 worked out again: 2.68e+09 (stated 2.6802e+09)
+PASS  CLAIMS: c257 worked out again: 4e+09 (stated 4e+09)
+PASS  CLAIMS: c270 worked out again: 36.28 (stated 36.3)
+PASS  CLAIMS: c271 worked out again: 99.62 (stated 99.6)
+PASS  CLAIMS: c290 worked out again: 24.41 (stated 24.4)
+PASS  CLAIMS: c296 worked out again: 2.628 (stated 2.63)
+PASS  CLAIMS: c299 worked out again: 2.685 (stated 2.685)
+PASS  CLAIMS: c306 worked out again: 28.31 (stated 28.3)
+PASS  CLAIMS: c308 worked out again: 16.55 (stated 16.55)
+PASS  CLAIMS: c310 worked out again: 1.846e+10 (stated 1.84615e+10)
+PASS  CLAIMS: c311 worked out again: 2.253 (stated 2.253)
+WARN  CLAIMS: 13 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     five: "About five weeks before that deal, Nvidia's own annual report had put Marvell on its list of competi"
+WARN     two: "Two weeks later, Marvell said a board committee had finished looking into how some sales had been re"
+WARN     four: "In November 2016, four months in, Marvell announced a plan to cut about 900 jobs, roughly one in six"
+WARN     two: "The two also announced a partnership. Marvell brings custom chips and networking, Nvidia brings othe"
+WARN     two: "Two months later, Huang joined Murphy on stage in Taipei, and spoke about customers who want to desi"
+WARN     two: "Nvidia had paid for its stake. Google was offered a right to buy Marvell shares, earned mostly by or"
+WARN     two: "But one investor was on both sides of this deal: Nvidia. Four weeks before it paid Marvell, it had p"
+WARN     two: "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three "
+WARN     three: "That gives Nvidia a vote on both sides when shareholders decide on the deal. It's only two or three "
+WARN     two: "No filing we read adds Nvidia's two stakes together, so we did it ourselves. Take Nvidia's shares in"
+WARN     half: "That's Nvidia's side. The other half of the answer is Murphy. He took over a company whose big win, "
+WARN     two: "Two moments should tell us more. One is 9 February 2027, when shareholders on both sides are due to "
+WARN     four: "Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money"
+PASS  QUOTES: 22 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 93 of 93 spoken numbers are in the ledger (scope: all); 303 rows, 251 on primary sources
+WARN  QUOTE-GROUND: 4 finding(s), first: c04 value 91.8355 is not written in its own quote: "will convert into shares of Common Stock at an initial conversion pr (python3 pipeline/qa/quote_ground.py content/2026-12-30-nvidia-invested-billion-marvell)
+PASS  XBRL-MATCH: 11 row(s) equal to the saved XBRL facts; 111 filing or source number(s) with no XBRL behind them (not checked here); 1 XBRL file(s) saved
+PASS  EVIDENCE: 268 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  CLAIM-WORDS: 2 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN     SCREEN: c7hb (row c81, c261) "Shares and rights, deal by deal": the voice says "partly" ("and Inphi's owners were paid partly in its shares. Amazon and Google got ri"), the screen does not
+WARN     SCREEN: c7hb (row c81, c261) "right to buy shares": the voice says "partly" ("and Inphi's owners were paid partly in its shares. Amazon and Google got ri"), the screen does not
+WARN  COUNTERPARTY: 40 exception(s), each to be read by the fact-checker:
+WARN     c05: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c06: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c07: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c08: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
+WARN     c23: not a deal: a list of competitors in a yearly report, reviewed by source-researcher, 2026-12-30
+WARN     c24: not a deal: a list of competitors in a yearly report, reviewed by source-researcher, 2026-12-30
+WARN     c30: not a deal: how an accounting line is made up, reviewed by source-researcher, 2026-12-30
+WARN     c84: not a deal: the filing does not name the customer, reviewed by source-researcher, 2026-12-30
+WARN     c108: closed 2008-05-08
+WARN     c112: closed 2016-02-17
+WARN     c117: closed 2016-04-25
+WARN     c118: closed 2019-09-16
+WARN     c132: closed 2015-09-22
+WARN     c144: closed 2018-07-06
+WARN     c148: closed 2018-07-06
+WARN     c149: closed 2021-04-20
+WARN     c150: closed 2021-04-20
+WARN     c152: closed 2025-08-14
+WARN     c165: closed 2025-08-14
+WARN     c191: closed 2026-02-02
+WARN     c192: closed 2026-02-10
+WARN     c193: closed 2026-10-31
+WARN     c211: closed 2026-04-15
+WARN     c214: closed 2026-10-22
+WARN     c216: closed 2026-10-31
+WARN     c219: not a deal: a dividend to all shareholders, reviewed by source-researcher, 2026-12-30
+WARN     c246: not a deal: a yearly charge in Marvell's own accounts, reviewed by source-researcher, 2026-12-30
+WARN     c261: closed 2018-07-06
+WARN     c262: closed 2018-07-06
+WARN     c280: not a deal: this row only explains what data centres are, reviewed by source-researcher, 2026-12-30
+WARN     c284: not a deal: what the company makes, reviewed by source-researcher, 2026-12-30
+WARN     c287: closed 2018-07-06
+WARN     c288: not a deal: Murphy's own verdict on two finished deals, reviewed by source-researcher, 2026-12-30
+WARN     c291: closed 2018-07-06
+WARN     c292: closed 2018-07-06
+WARN     c293: closed 2021-04-20
+WARN     c294: closed 2018-07-06
+WARN     c298: closed 2021-04-20
+WARN     c301: closed 2019-11-05
+WARN     c305: closed 2019-11-05
+WARN  COUNTERPARTY: 2 deal row(s) with no current look at the other party's own filings (FAIL at upload for videos from 2026-12-29):
+WARN     c217 "CASH OUT, same nine months: own shares bought back, 600.0 million.": needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files: why>" (or "closed <date>", or "not a deal: <why>")
+WARN     c218 "PROMISES TO SUPPLIERS: 12,091.2 million dollars of purchases it must pay for, at": needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files: why>" (or "closed <date>", or "not a deal: <why>")
+PASS  SOURCES-ROWS: every ledger row the script speaks (171 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 35 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 268 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 10 quote moments of Matt Murphy, first at word 148, longest stretch 614 words of 2876
+WARN  NAMES: 41 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "Out of every 100 dollars of that, 84 came from data centres, the huge halls of computers b"
+WARN     Avera: "In 2019 it bought a company called Avera to build that business."
+WARN     Barbie: ""Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that T"
+WARN     Bit: "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Ma"
+WARN     CNBC: "Huang gave one himself, on CNBC, the morning of the deal."
+WARN     Carnegie: "A jury had found against it about three years earlier, in a patent case brought by Carnegi"
+WARN     Cavium: "In November 2017, Marvell announced that it was buying Cavium, another chip maker, for abo"
+WARN     Christmas: "By Christmas they had working chips but nobody to sell them to."
+WARN     Dai: "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+WARN     Dreamhouse: ""Marvell was designed into the first Wi-Fi-connected Barbie Dreamhouse", he said in that T"
+WARN     Fusion: "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and a"
+WARN     GPUs: "It's "to reduce their dependence on Nvidia GPUs", the AI chips Nvidia sells."
+WARN     Google: "What he wanted to sell instead was chips for the big data centres that companies like Goog"
+WARN     Hardware: "And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies "
+WARN     Hurlston: "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a la"
+WARN     Indonesia: "Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair tec"
+WARN     Inphi: "In October 2020 it agreed to buy Inphi, whose parts help carry data as light between compu"
+WARN     Integrated: "When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd s"
+WARN     Lumentum: "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a la"
+WARN     Marvell: "Nvidia paid 2 billion dollars in cash for a stake in another chip company, Marvell, on 31 "
+WARN     Matt: "His name is Matt Murphy."
+WARN     Maxim: "When Marvell announced him as its next chief executive in June 2016, he was 43, and he'd s"
+WARN     Mellon: "A jury had found against it about three years earlier, in a patent case brought by Carnegi"
+WARN     Meta: "What he wanted to sell instead was chips for the big data centres that companies like Goog"
+WARN     Michael: "A week before Google got its warrant, he'd had dinner with Michael Hurlston, who runs a la"
+WARN     Murphy: "His name is Matt Murphy."
+WARN     NVLink: "Marvell brings custom chips and networking, Nvidia brings other parts of the system, and a"
+WARN     Pantas: "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+WARN     Personal: "On the podcast A Bit Personal, in an episode from February 2026, he said he'd felt that Ma"
+WARN     Sehat: "Back on 1 April 2016, the board ended the employment of both founders who ran the company,"
+WARN     Services: "In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that inclu"
+WARN     Sutardja: "Sehat Sutardja grew up in Indonesia, and by 13 he was already a certified radio repair tec"
+WARN     Switzerland: "On 2 June 2026, on a stage in Taipei, he said that in many ways, "we are the Switzerland o"
+WARN     TPU: "Those chips aren't Google's own AI chip, the TPU."
+WARN     Tom: "And just after Nvidia's deal, the news site Tom's Hardware gave its view of why companies "
+WARN     UBS: "A month after agreeing the deal, Murphy sat on a stage facing an analyst from the bank UBS"
+WARN     University: "A jury had found against it about three years earlier, in a patent case brought by Carnegi"
+WARN     Web: "In December 2024, Marvell announced a 5-year agreement with Amazon Web Services that inclu"
+WARN     Weili: "In February 1995, he started Marvell with his wife, Weili Dai, and his brother Pantas."
+WARN     Wi-Fi: "The next year Marvell sold its Wi-Fi business."
+PASS  FIX-QUOTES: reviewed script = commit 3ecd5096; no changed sentence
+PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
+PASS  REVIEWED-VERSION: 2027-01-02_fact_review_draft11_r4.md read the script (78562c87e958) and ledger (f92225b48d96) as they are now and says PASS
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 5e10b3c0ad0c62c667ba91d18faf06d2be34ac7a)
+PASS  LINES: voice/lines.json says what script.md says (183 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (183 lines read)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-31_scorecard_draft9.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "2. Yes"); the draft may have changed since
+PASS  VALUE_REVIEW: 2026-12-31_value_review_draft9_r2.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "2. Yes"); the draft may have changed since
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
+PASS  PICTURES: every one of the 44 paragraphs has a scene with pictures
+PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (1755 texts read, 1008 of them from the page and its graphics file)
+PASS  SCENES: the scene file passes scene_check.py plan
+FAIL  SCENE-PAGE: h00.2: words of the plan that the built page does not show: 8, facts, form, k, mar, marvell
+FAIL  SCENE-PAGE: h02.2: words of the plan that the built page does not show: 10, 2026, 25, facts, feb, form
+FAIL  SCENE-PAGE: h03.2: words of the plan that the built page does not show: 10, 2026, 25, 31, facts, feb
+FAIL  SCENE-PAGE: h04.1: words of the plan that the built page does not show: facts, mar
+FAIL  SCENE-PAGE: h04b.2: words of the plan that the built page does not show: 2026, 31, 8, facts, form, k
+FAIL  SCENE-PAGE: h05.1: words of the plan that the built page does not show: facts, jun, keynote, marvell, s, video
+FAIL  SCENE-PAGE: and 2 more pictures differ between the built page and visuals/SCENES.yaml
+WARN  SCENE-VALUES: c3h.0: "-$1,097.9m" is not the value of its row c246 (1,052,600,000) but another figure in the row's words: is it the right one?
+PASS  SCENE-VALUES: 62 drawn figures agree with their ledger rows, signs too; charts to scale, sums worked out
+PASS  SCENE-FACTS: 82 source lines over made pictures start "Facts:"
+WARN  SCENE-VOICE: h04b.2 comes 1.3 s after its words
+WARN  SCENE-VOICE: h05.0 comes 1.1 s after its words
+WARN  SCENE-VOICE: h05.1 comes 1.7 s after its words
+WARN  SCENE-VOICE: h05b.0 comes 2.2 s after its words
+WARN  SCENE-VOICE: h05b.1 comes 1.2 s after its words
+WARN  SCENE-VOICE: h05c.1 comes 1.4 s after its words
+PASS  SCENE-VOICE: 264 pictures timed on the voice as it is now
+WARN  NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml
+PASS  INFO-CHECK: every picture of the scene file has words to read
+PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-31, his recorded yes on the gate-4 rounds box)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: MOTION: h01.0 pushes in 1.45 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: MOTION: h02.1 pushes in 1.4 times (at most 1.25: a gentle move)
+PASS  VARIETY: scene video: no layout limit; movement gentle (R18c)
+WARN  11 finding(s), first: CHART-COMPLETE: h02.1 is whole for only 1.58 s (a number picture needs 2.5 s)
+PASS  CHART-COMPLETE: 68 graphics, each whole with all its parts before it leaves
+PASS  GRAPHIC-EMPTY: 68 graphic frames, longest wait for a first figure or line 0.60 s
+PASS  CARD-OVERLAP: 68 drawn boxes inside the frame, none crossing another or a text (486 measured steps)
+FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
+PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
+WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_d8dc2e2a/frame_fill.txt)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h00.0 is replaced after 2.37 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h03.2 is replaced after 2.44 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h04.0 is replaced after 2.42 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h04b.1 is replaced after 2.00 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h04b.2 is replaced after 2.11 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h05.0 is replaced after 2.30 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h05c.0 is replaced after 2.00 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film c181c4af6974: UNIQUE: h05c.1 is replaced after 2.46 s (at least 2.5 s a picture)
+PASS  UNIQUE: 5.98 different pictures a paragraph, 196 scene pictures; longest scene picture 5.91 s, longest graphic 10.13 s; timed on the built page
+PASS  ARCHIVE: 0 archive item(s), 0 file(s), 0 chapter(s) with a real subject
+WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
+PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
+PASS  TEXTFIT: 486 step(s) measured, 1937 text boxes (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_d8dc2e2a)
+PASS  CLIPS: 0 clip(s) (the most allowed is 10)
+PASS  SPEND: 113 costs row(s), $7.23 of $7.5; 34 job(s)
+PASS  DISCLOSURE: needed (264 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
+PASS  NEARCOPY: 264 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+PASS  SCENES: 264 pictures, 124 scene types (biggest 11%), 0 same-scene pair(s) within 30 s, 71 pair(s) anywhere look alike (advice)
+PASS  SHOTS: 264 of 264 pictures labelled, 11 chapter(s), 11 framing+kind combinations
+PASS  PACE (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_d8dc2e2a): PACE PASS (body, the page as filmed, 32.5 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  MEDIA-LISTED: 264 media file(s) loaded, 0 not listed or missing
+PASS  TIMINGS: voice/sentences.json matches the lines (183 sentences)
+PASS  LISTEN-BODY: 2027-01-01b_listen_body.md is saved and stamped with the current body timings
+PASS  LISTEN-BODY: 2027-01-01c_listen_close.md is saved and stamped with the current body timings; 4 FORM? line(s) answered by ear in audits/ (7:09.2, 7:44.0, 15:13.4, 15:19.9)
+WARN  MONOTONY: flat stretches at 4:32.4-4:53.3, 10:01.6-10:34.4, 12:03.4-12:28.1 (video time); 6 limit(s) missed, provisional, ours, 24 Dec 2026, not a rule: 2027-01-01c_monotony_body.md
+PASS  SCRAPS: 2027-01-01_v6_scrap_check.md: the voice of the whole film as it is timed now, with no scrap or cut word (V18)
+WARN  HOLDS: the plan holds one picture 8.3 s inside a chapter (5:32.4-5:40.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.3 s inside a chapter (3:16.0-3:23.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.8 s inside a chapter (3:39.2-3:45.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.8 s inside a chapter (11:35.3-11:42.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.7 s inside a chapter (13:02.2-13:08.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.7 s inside a chapter (15:08.3-15:15.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (9:59.2-10:05.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (13:57.0-14:03.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (5:44.2-5:50.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.1 s inside a chapter (12:33.4-12:39.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (4:17.4-4:23.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (6:45.1-6:50.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (10:26.1-10:31.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (13:39.0-13:44.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (9:53.6-9:59.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (11:24.8-11:30.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (15:27.7-15:33.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (1:10.0-1:15.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (7:03.8-7:09.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (2:43.0-2:48.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (7:25.0-7:30.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (4:09.8-4:14.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (16:02.2-16:07.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.5 s into the chapter break (8:52.9-8:57.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.4 s into the chapter break (14:44.7-14:49.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.2 s into the chapter break (3:07.0-3:11.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.1 s into the chapter break (4:28.0-4:32.1): add a step or a `frac` reveal on the last line (P20)
+PASS  OCR-PICTURES: no unasked lettering read in 264 pictures
+WARN  PICTURE-NOTE: 1 finding(s), first: 6 more pictures are doubtful against their note, for the art-director (e.g. mv_p25_02, mv_p06_02, mv_p36_03, mv_p02_13, mv_p37_04, mv_p10_08) (python3 pipeline/qa/note_match.py content/2026-12-30-nvidia-invested-billion-marvell)
+WARN  LEGIBILITY: 1 finding(s), first: 1 screens have no text of 32 px or more (first at 16:00 body time, "no headline: Most pictures in this video are illustrations m") (python3 pipeline/qa/legibility.py content/2026-12-30-nvidia-invested-billion-marvell)
+FAIL  PICTURES-REVIEW: 2027-01-02_pictures_review_draft11_r3.md is stalescreen: Screen sha 74c3907cb3ed is not the screens now (5e661b6f7343): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+
+9 FAIL, 74 WARN  (stage: render)

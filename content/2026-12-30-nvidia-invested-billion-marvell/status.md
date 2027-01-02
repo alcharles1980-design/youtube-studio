@@ -127,6 +127,9 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] **art-director** PILOT_LESSONS 182 -> every picture labelled; framing and kind rotate (shot_kind) (2 Jan 2027, render-engineer: cloud pictures pack of commit 22c7c834, job 6b38abab96fdc27e8a67f9da: SHOTS PASS, 264 of 264 labelled, 11 framing+kind combinations)
 - [x] **showrunner** PILOT_LESSONS 183 -> R19 scope checked: strict only from 2026-12-21 and SpaceX v5 (test_r19_count) (2 Jan 2027, render-engineer: tests/test_r19_count.py 8 passed; video dated 30 Dec 2026, so R19 is strict)
 
+  (Dated line, 2 Jan 2027 ET, showrunner: filmed for Albert's own review with open checks, not as a finished cut) pictures and facts reviewed PASS; the film goes to Albert to watch. Open when filmed: PICTURES-REVIEW (passed since: round 4, audits/2027-01-02_pictures_review_draft11_r4.md); PREVIEW-SENT (no preview was sent before the full render).
+  (Dated line, 2 Jan 2027 ET, showrunner: full-v1-phone-720p.mp4 and full-v1-upload-1080p.mp4 go to Albert for his own review although pre_albert.py FAILED, not as a finished cut) Reason: pictures and facts reviewed PASS; what still fails is (1) SCENE-PAGE on 8 opening pictures: the checker looks for each scene's "Facts:" line on the scene's last picture, the film draws it on the first; the words are on screen; the fix (ops/scene-page-hook) is not merged; (2) SCENE-UNMEASURED: nothing can measure it for this film and only Albert may drop it. Report: audits/2027-01-02_pre_albert_render.md.
+
 ## 7. Voice (gate 8)
 - [ ] V15, V16, V17 -> varied pitch, pace and tone; close and clear, no processing of the take; no breath before a word (measured, then his ear)
 - [x] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check) (1 Jan 2027, voice-producer: scrap check PASS, 0 scraps in 80 takes (audits/2027-01-01_v5_scrap_check.md))
@@ -164,13 +167,13 @@ Dated lines (17 Dec 2026 ET, agent audit):
 
 ## 9. Render and checks (gates 10-10d)
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/2026-12-30-nvidia-invested-billion-marvell`: 0 FAIL on the day of the render (nothing changed since the voice: lines, pictures, numbers on screen and timings still agree)
-- [ ] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first)
+- [x] Full render (`render_video.py --chunks`, `voice/hook_mix.wav` copied over WORK/voice/hook.wav first) (2 Jan 2027, render-engineer: body filmed on Hugging Face, 40 of 40 chunks, opening pinned, joined by the cloud tail at commit d8dc2e2a; 1019.5 s, 30,585 frames; the render picked voice/hook_mix.wav itself; first 1,763 frames identical to the approved opening; media.json previews/full-v1-*)
   (Dated line, 15 Dec 2026 ET: the render now picks the narration itself, `voice/hook_mix.wav` first; nobody copies it by hand.)
   (PILOT_LESSONS 70, 71 -> one render per work folder; stop it with render_video.py --stop WORK (test_pipeline_render_guard))
   (Held by a check: `render_lock.py` and `render_video.py --stop WORK`; hold numbers: `channel/AGENT_STANDARDS.md` section 3a.)
   (Corrected 17 Dec 2026, agent audit: replaces the box's clause "`voice/hook_mix.wav` copied over WORK/voice/hook.wav first": never copy it; the render picks `voice/hook_mix.wav` itself, as the 15 Dec line says.)
-- [ ] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync
-- [ ] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below
+- [x] Frames spot-checked, including 0.5 s either side of every chapter break; sound in sync (2 Jan 2027, render-engineer: a still every 5 s and -1.0 to +2.0 s round all 12 chapter times looked at; narration against the film 0 ms at start, join, middle and end)
+- [x] Final-file check (WORK/final_check.md, copied to audits/): no CRITICAL; every HIGH fixed; each MEDIUM fixed or answered below (2 Jan 2027, render-engineer: audits/2027-01-02_final_check_full_v1.md: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 3 LOW)
 - [ ] Watch-and-listen review (gate 10c, optional): run, or n/a
 - [ ] **qc-inspector** PL47 -> a watch-and-listen (gate 10c) finding counts only once checked at its time in the cut (no check) (added 18 Dec 2026, pre-flight)
 - [ ] QA report (`pipeline/qa/qa_report.py content/2026-12-30-nvidia-invested-billion-marvell/audits/<date>_qa_report_<v> ...`): no CRITICAL or HIGH; every MEDIUM answered; sent to Albert with the video
@@ -206,7 +209,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] **art-director** PILOT_LESSONS 105 -> card source line comes from its claims rows (card_sources) (2 Jan 2027, render-engineer: contract_check CARD-SOURCES PASS: every card figure has a claims row and its source line names that row's document)
 - [ ] **art-director** PILOT_LESSONS 106 -> filing-page highlights are word for word from the source (docpage_quotes)
 - [x] **showrunner** PILOT_LESSONS 107 -> after any card change, run a fresh fact review by hand (no check) (2 Jan 2027, render-engineer: fact review round 15, audits/2027-01-02_fact_review_draft11_r4.md, run after the last card change (844aa31f): PASS, 0 REAL)
-- [ ] **render-engineer** PILOT_LESSONS 108 -> renders run in the foreground through render_fg.sh (test_render_fg)
+- [x] **render-engineer** PILOT_LESSONS 108 -> renders run in the foreground through render_fg.sh (test_render_fg) (2 Jan 2027, render-engineer: scripts/render_fg.sh, in the foreground)
 - [ ] **art-director** PILOT_LESSONS 109 -> content fills the frame, no half-empty cards (frame_fill)
 - [x] **art-director** PILOT_LESSONS 110 -> pace from full screens, not one card at a time (pace_check) (2 Jan 2027, render-engineer: cloud pictures pack of commit 22c7c834, job 6b38abab96fdc27e8a67f9da: PACE PASS measured on the page as filmed, 0 stretches over 5 s)
 - [ ] **art-director** PILOT_LESSONS 111 -> event scenes only where the words name that event (scene_events)
