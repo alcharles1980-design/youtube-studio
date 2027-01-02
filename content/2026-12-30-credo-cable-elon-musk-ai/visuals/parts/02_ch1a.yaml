@@ -270,7 +270,7 @@ scenes:
     'on': about 20
     t: '"About 20 to 30% of their productivity"'
     k: quote
-    at: R
+    at: L
     sh: w i g p c
     set: idle amber aisle
     s: a long aisle of idle servers with every front panel dark except a few blinking amber lights, polished floor, empty aisle
