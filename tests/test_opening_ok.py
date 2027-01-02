@@ -233,3 +233,6 @@ def test_the_commands_a_person_runs_print_the_note(approved):
     sent = approved.run('scripts/pre_albert.py', f'content/{NAME}', '--render', 'film.mp4', '--offline').stdout
     assert any(l.startswith('NOTE ' + MARK) and ZOOM in l for l in sent.split('\n')), sent[-3000:]
     assert not any(l.startswith('FAIL') and x in l for l in sent.split('\n') for x in HOOK), sent[-3000:]
+
+
+if __name__ == '__main__': sys.exit(pytest.main([__file__, '-q']))
