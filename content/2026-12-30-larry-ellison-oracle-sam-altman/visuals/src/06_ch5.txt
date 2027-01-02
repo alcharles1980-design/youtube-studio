@@ -24,7 +24,7 @@ Ellison, at 80 | = | Ellison, 80: chairman and technology chief | name | BL | mi
 In September, Oracle | = | Told to investors in September | date | LB | cigc | c235 | D | a mountain of stacked sealed contract folders filling a dim hall, closed plain covers
 G {"title":"Signed orders, August 2025","terms":[{"big":"$455bn","small":"told to investors in September","claim":"c235","on":"455","colour":"yellow"}]}
 455 billion | = | Signed, not yet delivered: $455bn | key phrase | TR | wogw | c235 | D | looking steeply down on a floor crowded with dozens of uneven piles of stapled contract pages in coloured covers, filling the whole room
-more than four | = | Signed orders: over four times a year before | figure | BL | cigw | c235 | D | a very tall pile of blank blue books on the left half of a wooden desk and one single blank blue book lying alone flat far to the right, plain wall, eye level side view
+more than four | = | Signed orders: over four times a year before | figure | BL | cigw | c235 | D | fourteen blank blue books in one tall pile on a wooden desk and a short pile of three of the same books far to its right, plain wall, eye level side view
 "People are running | = | "People are running out of inferencing capacity" | quote | R | wigc | c237 | D | a dark hall of machines with every rack slot filled and every light on, cables crowded, no empty space
 Q Larry Ellison;9 September 2025;On the results call, as reported by CRN
 meaning computers to | computers to | Inferencing: running an AI once it is trained | key phrase | TR | cigc | c237 | D | close view of a row of graphics processors with spinning fans and glowing edges inside a server
@@ -42,7 +42,7 @@ Q Larry Ellison;22 September 2025;Written statement
 = 34 | b5 | The figure | Facts: OpenAI, 21 January, 22 July and 23 September 2025, and January 2026; our sums.
 The next day | July's agreement | OpenAI's number, not a filing | key phrase | LB | migw | c121 | D | a wide wooden desk with the back of one open laptop lid facing the viewer and a city skyline in morning haze behind
 G {"title":"Agreed July 2025, size made public 23 September","terms":[{"big":"More than $300bn","small":"a partnership between the two, over five years","claim":"c121","on":"300","colour":"yellow"}]}
-That's the size | = | A partnership, not Stargate's $500bn | key phrase | TR | cigw | c121,c114 | D | two separate stacks of sealed boxes of clearly different height standing apart on a warehouse floor
+That's the size | = | A partnership, not Stargate's $500bn | key phrase | TR | cigw | c121,c114 | D | three sealed boxes stacked beside five of the same boxes, the two stacks standing apart on a warehouse floor
 Over five years | = | Five years, spread evenly: our sum | key phrase | LB | miac | c129 | D | five identical plain blocks of concrete laid out in a row on a building site seen from above
 G {"title":"Spread evenly over five years","terms":[{"big":"$60bn","small":"a year, on average (our sum, not a schedule)","claim":"c129","on":"60","colour":"yellow"}]}
 OpenAI, by its | = | OpenAI's own count, end of 2025 | key phrase | TR | wigc | c127 | D | a busy modern open plan work floor with rows of glowing monitors at night seen from a balcony, nobody in focus

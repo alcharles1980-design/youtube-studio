@@ -145,7 +145,8 @@ scenes:
     at: BL
     sh: w o g p w
     set: a full busy 1980s work floor seen from behind
-    s: a full busy 1980s work floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning light through tall windows
+    s: a full busy 1980s work floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, every computer a deep boxy beige cathode ray tube monitor with thick curved glass, no flat screens anywhere, corded telephones,
+      papers, bright morning light through tall windows
     rows:
     - c44
     people: true
@@ -179,8 +180,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: a staircase of five neat stacks of smooth plain
-    s: a staircase of five neat stacks of smooth plain gold discs on a dark table, each stack about twice as tall as the one to its left, the first only two discs high and the last very tall, warm light
+    set: four neat stacks of worn coins side by side
+    s: four neat stacks of worn coins side by side on a dark table, two, four, eight and sixteen coins, each stack double the one to its left, warm light
     rows:
     - c44
   src: 'Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.'

@@ -380,8 +380,8 @@ images:
     setting: a rusty roadside mailbox on a wooden post at
   or_p15_01:
     p: 15
-    note: a full busy 1980s work floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning
-      light through tall windows.
+    note: a full busy 1980s work floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, every computer a deep boxy beige cathode ray tube monitor with thick
+      curved glass, no flat screens anywhere, corded telephones, papers, bright morning light through tall windows.
     w: 1920
     h: 1088
     setting: a full busy 1980s work floor seen from behind
@@ -400,10 +400,10 @@ images:
     setting: a 1980s sales floor with rows of desks, beige
   or_p15_04:
     p: 15
-    note: a staircase of five neat stacks of smooth plain gold discs on a dark table, each stack about twice as tall as the one to its left, the first only two discs high and the last very tall, warm light.
+    note: four neat stacks of worn coins side by side on a dark table, two, four, eight and sixteen coins, each stack double the one to its left, warm light.
     w: 1920
     h: 1088
-    setting: a staircase of five neat stacks of smooth plain
+    setting: four neat stacks of worn coins side by side
   or_p16_01:
     p: 16
     note: a vast company car park in 1985 seen from high above, completely full of boxy 1980s saloon cars and estate cars with square bodies and chrome bumpers, plain flat office blocks beside it, faded
@@ -875,10 +875,10 @@ images:
     setting: looking steeply down on a floor crowded with dozens
   or_p32_06:
     p: 32
-    note: a very tall pile of blank blue books on the left half of a wooden desk and one single blank blue book lying alone flat far to the right, plain wall, eye level side view.
+    note: fourteen blank blue books in one tall pile on a wooden desk and a short pile of three of the same books far to its right, plain wall, eye level side view.
     w: 1920
     h: 1088
-    setting: a very tall pile of blank blue books on
+    setting: fourteen blank blue books in one tall pile on
   or_p32_07:
     p: 32
     note: a dark hall of machines with every rack slot filled and every light on, cables crowded, no empty space.
@@ -941,10 +941,10 @@ images:
     setting: a wide wooden desk with the back of one
   or_p34_02:
     p: 34
-    note: two separate stacks of sealed boxes of clearly different height standing apart on a warehouse floor.
+    note: three sealed boxes stacked beside five of the same boxes, the two stacks standing apart on a warehouse floor.
     w: 1920
     h: 1088
-    setting: two separate stacks of sealed boxes of clearly different
+    setting: three sealed boxes stacked beside five of the same
   or_p34_03:
     p: 34
     note: five identical plain blocks of concrete laid out in a row on a building site seen from above.
@@ -1079,10 +1079,10 @@ images:
     setting: a large hourglass with almost all its sand still
   or_p39_01:
     p: 39
-    note: tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky.
+    note: exactly one tall yellow tower crane, its single arm ending in open sky, lifting one steel beam over the bare steel frame of a huge data hall against a pink dawn sky.
     w: 1920
     h: 1088
-    setting: tall yellow construction cranes lifting steel beams for a
+    setting: exactly one tall yellow tower crane, its single arm
   or_p39_02:
     p: 39
     note: thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights.
@@ -1146,10 +1146,10 @@ images:
     setting: a bare wooden writing desk holding only a green
   or_p41_03:
     p: 41
-    note: a small neat pile of worn copper pennies on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines.
+    note: nineteen worn copper pennies laid apart in four rows on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines.
     w: 1920
     h: 1088
-    setting: a small neat pile of worn copper pennies on
+    setting: nineteen worn copper pennies laid apart in four rows
   or_p41_04:
     p: 41
     note: one very large smooth black cast iron weight with a ring handle pressing down on a thick sagging stack of blank white paper on a dark desk, hard side light, no numbers on the weight.
@@ -1285,10 +1285,10 @@ images:
     setting: a long straight row of identical long low white
   or_p44_09:
     p: 44
-    note: one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light.
+    note: two plain wooden planks lying side by side on a dark table seen from directly above, their right ends level, one plank very long and the other only half as long, strong side light.
     w: 1920
     h: 1088
-    setting: one very thick bound document and one very thin
+    setting: two plain wooden planks lying side by side on
   or_p45_01:
     p: 45
     note: ten equal glass jars of coins in a row on a long table, soft daylight.

@@ -183,8 +183,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: one very thick bound document and one very thin
-    s: one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light
+    set: two plain wooden planks lying side by side on
+    s: two plain wooden planks lying side by side on a dark table seen from directly above, their right ends level, one plank very long and the other only half as long, strong side light
     rows:
     - c184
   src: 'Facts: Oracle 10-Q, 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; Oracle results release, 14 December 2026; our sum.'

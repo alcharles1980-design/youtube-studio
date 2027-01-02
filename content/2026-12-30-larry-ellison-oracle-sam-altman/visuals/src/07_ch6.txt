@@ -9,7 +9,7 @@ Oracle itself expects | = | Most is more than a year away | key phrase | LB | ci
 G {"title":"When it becomes sales","rings":[{"share":0.15,"shown":"15%","label":"due within 12 months","claim":"c143","on":"most of it","colour":"yellow"}]}
 S Another 39% of it in the two years after
 = 39 | i2 | This time | Facts: Oracle 10-Q, 15 December 2026; company history quoting Forbes, 1991; our sums.
-In 1991, Ellison | = | 1991: what Ellison said | date | LB | wigw | c76 | D | tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
+In 1991, Ellison | = | 1991: what Ellison said | date | LB | wigw | c76 | D | exactly one tall yellow tower crane, its single arm ending in open sky, lifting one steel beam over the bare steel frame of a huge data hall against a pink dawn sky
 you pay | = | "a price for growing too rapidly" | quote | R | wogc | c76 | D | thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights
 Q Larry Ellison;1991;In Forbes, as quoted in a company history
 and this time | this time | This time, paid up front | key phrase | BL | cogc | c164 | D | muddy gloved hands smoothing wet concrete with a steel float under a floodlight, close view !P
@@ -30,7 +30,7 @@ G {"title":"From investors, six months to November 2026","bars":[{"label":"New s
 To see how | divided | The same sum, then and now | key phrase | TR | migw | c65,c163 | D | a deep steel bank vault aisle with rows of small locked doors, cool light, in warm golden light
 At the end | = | May 1991, Ellison chief executive | date | LB | cigc | c259 | D | a bare wooden writing desk holding only a green shaded brass lamp and one closed grey ring binder, a wooden swivel chair pushed back, early 1990s venetian blinds in evening light, no writing
 G {"title":"Owed per $1 of yearly sales","bars":[{"label":"31 May 1991","value":19,"shown":"19 cents","colour":"cyan","claim":"c259","on":"19 cents","max":173}],"max":173}
-19 cents | = | Owed: 19 cents per $1 of yearly sales | key phrase | TR | cogc | c259 | D | a small neat pile of worn copper pennies on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines
+19 cents | = | Owed: 19 cents per $1 of yearly sales | key phrase | TR | cogc | c259 | D | nineteen worn copper pennies laid apart in four rows on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines
 At the end of November | 1 dollar | November 2026, Ellison still at the top | date | LB | wigc | c163 | D | one very large smooth black cast iron weight with a ring handle pressing down on a thick sagging stack of blank white paper on a dark desk, hard side light, no numbers on the weight
 G {"title":"Owed per $1 of yearly sales (our sums)","max":173,"bars":[{"label":"31 May 1991","value":19,"shown":"19 cents","colour":"cyan","claim":"c259","on":"end of"},{"label":"30 November 2026","value":173,"shown":"$1.73","colour":"yellow","claim":"c163","on":"1 dollar"}]}
 Back then, a | = | 1991: a year's sales covered it several times | key phrase | BL | cigw | c65 | D | one very tall thick column of stacked gold coins towering over one very thin grey cardboard folder lying on a wooden desk, warm light, no paper money

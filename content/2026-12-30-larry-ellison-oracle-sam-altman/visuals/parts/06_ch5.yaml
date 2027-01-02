@@ -220,8 +220,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: a very tall pile of blank blue books on
-    s: a very tall pile of blank blue books on the left half of a wooden desk and one single blank blue book lying alone flat far to the right, plain wall, eye level side view
+    set: fourteen blank blue books in one tall pile on
+    s: fourteen blank blue books in one tall pile on a wooden desk and a short pile of three of the same books far to its right, plain wall, eye level side view
     rows:
     - c235
   - f: '"People are running'
@@ -364,8 +364,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: two separate stacks of sealed boxes of clearly different
-    s: two separate stacks of sealed boxes of clearly different height standing apart on a warehouse floor
+    set: three sealed boxes stacked beside five of the same
+    s: three sealed boxes stacked beside five of the same boxes, the two stacks standing apart on a warehouse floor
     rows:
     - c121
     - c114

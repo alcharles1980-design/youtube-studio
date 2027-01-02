@@ -19,7 +19,7 @@ G {"title":"Leases against sales","bars":[{"label":"Leases not yet started","val
 S Nearly three years of sales: our sum
 The leases run | = | Leases against the OpenAI deal | key phrase | LB | mogc | c134,c121 | D | a long straight row of identical long low white warehouse buildings with rooftop cooling units stretching to the horizon across flat Texas land, late sun, no signs
 G {"title":"Length, in years","list":[{"n":" ","text":"Leases not started: 15 to 19 years","claim":"c134","on":"15 to 19"},{"n":" ","text":"OpenAI partnership: five years","claim":"c121","on":"covers five"}]}
-Oracle itself says | = | Leases and contracts typically don't line up | key phrase | TR | cigw | c184 | D | one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light
+Oracle itself says | = | Leases and contracts typically don't line up | key phrase | TR | cigw | c184 | D | two plain wooden planks lying side by side on a dark table seen from directly above, their right ends level, one plank very long and the other only half as long, strong side light
 = 45 | j3 | Oracle's answer | Facts: Oracle 10-K, 22 June 2026; Oracle call transcript, 14 December 2026.
 Oracle has answers | no customer | No customer a tenth of sales | key phrase | LB | cigc | c261 | D | ten equal glass jars of coins in a row on a long table, soft daylight
 G {"title":"No customer was a tenth of sales","points":[{"when":"Year to May 2024","what":"under a tenth","claim":"c261","on":"no customer","state":"ok"},{"when":"Year to May 2025","what":"under a tenth","claim":"c261","on":"tenth","state":"ok"},{"when":"Year to May 2026","what":"under a tenth","claim":"c261","on":"May 2026","state":"ok"}]}

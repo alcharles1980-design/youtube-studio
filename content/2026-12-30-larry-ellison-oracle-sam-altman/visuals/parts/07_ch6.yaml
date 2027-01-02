@@ -87,8 +87,8 @@ scenes:
     k: date
     at: LB
     sh: w i g p w
-    set: tall yellow construction cranes lifting steel beams for a
-    s: tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
+    set: exactly one tall yellow tower crane, its single arm
+    s: exactly one tall yellow tower crane, its single arm ending in open sky, lifting one steel beam over the bare steel frame of a huge data hall against a pink dawn sky
     rows:
     - c76
   - f: you pay
@@ -294,8 +294,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c o g p c
-    set: a small neat pile of worn copper pennies on
-    s: a small neat pile of worn copper pennies on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines
+    set: nineteen worn copper pennies laid apart in four rows
+    s: nineteen worn copper pennies laid apart in four rows on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines
     rows:
     - c259
   - f: At the end of November
