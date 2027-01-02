@@ -60,7 +60,7 @@ scenes:
     sh: m i g p w
     set: long cable on concrete
     s: many straight parallel runs of one thin purple cable laid side by side across a dark concrete floor filling the whole frame, its flat rectangular silver metal data plug large in the foreground
-    small: next speed, Brennan's estimate
+    small: 'next speed, Brennan''s words'
     rows:
     - c241
   - f: or six for
@@ -83,7 +83,7 @@ scenes:
     s: a long coil of thin purple cable laid out in one wide loop on a dark workshop floor
     g:
       bars:
-      - label: Today, at most
+      - label: Credo today, at most
         value: 7
         shown: 7 metres
         colour: cyan
@@ -361,7 +361,7 @@ scenes:
   pics:
   - f: On that stage
     'on': his rule
-    t: Brennan's rule
+    t: 'On that stage, his rule'
     k: label
     at: BL
     sh: m i g p c
@@ -402,7 +402,7 @@ scenes:
     - c120
   - f: has light replaced
     'on': light replaced
-    t: Copper where copper can do it
+    t: 'Light never replaced it, he claims'
     k: key phrase
     at: BL
     sh: c i g p w

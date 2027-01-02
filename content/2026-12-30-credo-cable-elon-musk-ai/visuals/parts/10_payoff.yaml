@@ -67,7 +67,7 @@ scenes:
   pics:
   - f: As for how
     'on': how safe
-    t: How safe is Credo?
+    t: 'Growth on one side, risk on the other'
     k: key phrase
     at: BL
     sh: m i g p c

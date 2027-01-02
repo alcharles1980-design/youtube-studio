@@ -257,7 +257,7 @@ scenes:
   pics:
   - f: Brennan has put
     'on': figure
-    t: Brennan's figure, December 2025
+    t: 'Brennan''s figure, December 2025'
     k: label
     at: BL
     sh: w i g p c
@@ -389,7 +389,7 @@ scenes:
     - c256
   - f: says what wasn't
     'on': ten times
-    t: No problem at 2,000, a big one at 20,000
+    t: 'No problem at 2,000 nodes, a big one at 20,000'
     k: key phrase
     at: LB
     sh: w i a p c

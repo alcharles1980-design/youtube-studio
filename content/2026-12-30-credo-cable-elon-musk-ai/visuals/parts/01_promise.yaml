@@ -9,7 +9,7 @@ scenes:
   pics:
   - f: The story starts
     'on': spring of 2024
-    t: Spring 2024
+    t: 'Where the story starts'
     k: date
     at: BL
     sh: w o g p w
@@ -71,7 +71,7 @@ scenes:
   pics:
   - f: The trick is
     'on': plugs
-    t: 'The trick: the plugs'
+    t: 'More than just wire'
     k: key phrase
     at: BL
     sh: c i a p w

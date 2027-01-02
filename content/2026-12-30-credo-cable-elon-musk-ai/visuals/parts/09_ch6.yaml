@@ -316,7 +316,7 @@ scenes:
     at: BL
     sh: w i a p c
     set: one tiny square computer
-    s: one tiny square computer chip, one short thin flexible purple cable about as thick as a finger with a flat silver metal plug and one loose coil of hair-thin glass fibre lying side by side on a dark workbench, seen close from above, cool light
+    s: a small black computer chip, a coiled purple cable and a coil of clear glass fibre on a dark table
     rows:
     - c205
   - f: '"Our portfolio now'
@@ -357,7 +357,7 @@ scenes:
     - c140
   - f: If he's right
     'on': light alone
-    t: 'Brennan''s forecast: light alone beats the year to May 2025'
+    t: 'Light alone: more than all sales then'
     k: key phrase
     at: TR
     sh: w i g p c
@@ -392,7 +392,7 @@ scenes:
     - c140
   - f: He expects his
     'on': cables to keep growing
-    t: Cables up 50-60% this year, Brennan expects
+    t: 'Cables up 50-60%, year to May 2027, he expects'
     k: figure
     at: BL
     sh: m i a p w
@@ -402,7 +402,7 @@ scenes:
     - c141
   - f: but light to
     'on': grow faster
-    t: 'Light: over 10 times, Brennan expects'
+    t: 'Light: over 10 times, year to May 2027, he expects'
     k: figure
     at: TR
     sh: m i g p c

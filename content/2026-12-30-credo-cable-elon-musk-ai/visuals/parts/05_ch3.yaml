@@ -193,7 +193,7 @@ scenes:
     - c101
   - f: '"for reasons'
     'on': reasons Credo
-    t: Reasons unrelated to Credo, Credo said
+    t: 'Not Credo''s performance, Credo said'
     k: key phrase
     at: BL
     sh: c i g p c
@@ -293,7 +293,7 @@ scenes:
   pics:
   - f: Then the numbers
     'on': numbers came in
-    t: The numbers came in
+    t: 'The results: May 2023'
     k: label
     at: BL
     sh: c i a p w

@@ -24,7 +24,7 @@ scenes:
     at: TR
     sh: m i g p w
     set: one thick prototype cable
-    s: one thick prototype cable with an oversized rough metal connector lying on an old wooden workbench
+    s: close view of a thin flexible purple cable about as thick as a finger on an old wooden workbench, ending in a flat box shaped silver metal network connector module, wider than the cable, warm lamp light
     rows:
     - c90
   src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
@@ -135,7 +135,7 @@ scenes:
     - c90
   - f: it wasn't thinking
     'on': whole product
-    t: Nobody owned the whole product
+    t: 'Not thinking of the whole product'
     k: key phrase
     at: TR
     sh: m i a p w
@@ -203,7 +203,7 @@ scenes:
     at: TR
     sh: m i g p c
     set: a single thin purple
-    s: a thin flexible purple cable ending in a small flat rectangular silver metal data plug, squared off, resting on a dark velvet stand under a bright cool spotlight, the plug large in the foreground
+    s: a thin flexible purple cable about as thick as a finger resting on a dark velvet stand under a cool spotlight, ending in a long flat box shaped silver metal network connector module like a small matchbox with a thin loop pull tab, large in the foreground
     rows:
     - c91
   - f: People laughed

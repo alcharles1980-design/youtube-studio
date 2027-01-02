@@ -384,11 +384,10 @@ scenes:
     seconds: 3.08
     text:
       type: date
-      words: Spring 2024
+      words: Where the story starts
       arrives_on: spring of 2024
       place: bottom left
       at_about_s: 39.75
-      number_style: L
     layout: photo
     rows:
     - c12
@@ -503,7 +502,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: 'The trick: the plugs'
+      words: More than just wire
       arrives_on: plugs
       place: bottom left
       at_about_s: 58.5
@@ -1361,7 +1360,7 @@ scenes:
     seconds: 6.92
     text:
       type: key phrase
-      words: No problem at 2,000, a big one at 20,000
+      words: No problem at 2,000 nodes, a big one at 20,000
       arrives_on: ten times
       place: lower band, full width
       at_about_s: 185.2
@@ -2510,7 +2509,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Nobody owned the whole product
+      words: Not thinking of the whole product
       arrives_on: whole product
       place: top right
       at_about_s: 345.44
@@ -3346,7 +3345,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: Reasons unrelated to Credo, Credo said
+      words: Not Credo's performance, Credo said
       arrives_on: reasons Credo
       place: bottom left
       at_about_s: 451.51
@@ -3525,10 +3524,11 @@ scenes:
     seconds: 1.92
     text:
       type: label
-      words: The numbers came in
+      words: 'The results: May 2023'
       arrives_on: numbers came in
       place: bottom left
       at_about_s: 477.02
+      number_style: O
     layout: photo
     rows:
     - c105
@@ -4260,7 +4260,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: One buyer dwarfed the rest
+      words: Far above any other buyer
       arrives_on: far bigger
       place: bottom left
       at_about_s: 579.62
@@ -4982,7 +4982,7 @@ scenes:
         'on': nearly two
         colour: yellow
       - big: Year to May 2025
-        small: when those dollars came in
+        small: for those sales
         claim: c231
         'on': in every
         colour: cyan
@@ -5125,7 +5125,6 @@ scenes:
       arrives_on: three to five
       place: top right
       at_about_s: 700.44
-      small: the finance chief's forecast
       number_style: T
     layout: sum
     rows:
@@ -5394,7 +5393,7 @@ scenes:
       arrives_on: By December
       place: top right
       at_about_s: 741.65
-      small: next speed, Brennan's estimate
+      small: next speed, Brennan's words
       number_style: C
     layout: photo
     rows:
@@ -5444,7 +5443,7 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       bars:
-      - label: Today, at most
+      - label: Credo today, at most
         value: 7
         shown: 7 metres
         colour: cyan
@@ -5941,7 +5940,7 @@ scenes:
     seconds: 2.69
     text:
       type: label
-      words: Brennan's rule
+      words: On that stage, his rule
       arrives_on: his rule
       place: bottom left
       at_about_s: 827.09
@@ -6012,7 +6011,7 @@ scenes:
     seconds: 3.85
     text:
       type: key phrase
-      words: Copper where copper can do it
+      words: Light never replaced it, he claims
       arrives_on: light replaced
       place: bottom left
       at_about_s: 834.24
@@ -6663,11 +6662,10 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: 'Brennan''s forecast: light alone beats the year to May 2025'
+      words: 'Light alone: more than all sales then'
       arrives_on: light alone
       place: top right
       at_about_s: 931.53
-      number_style: O
     layout: photo
     rows:
     - c224
@@ -6720,7 +6718,7 @@ scenes:
     seconds: 3.08
     text:
       type: figure
-      words: Cables up 50-60% this year, Brennan expects
+      words: Cables up 50-60%, year to May 2027, he expects
       arrives_on: cables to keep growing
       place: bottom left
       at_about_s: 938.56
@@ -6741,7 +6739,7 @@ scenes:
     seconds: 1.92
     text:
       type: figure
-      words: 'Light: over 10 times, Brennan expects'
+      words: 'Light: over 10 times, year to May 2027, he expects'
       arrives_on: grow faster
       place: top right
       at_about_s: 941.55
@@ -7050,7 +7048,7 @@ scenes:
     seconds: 2.31
     text:
       type: key phrase
-      words: How safe is Credo?
+      words: Growth on one side, risk on the other
       arrives_on: how safe
       place: bottom left
       at_about_s: 988.09

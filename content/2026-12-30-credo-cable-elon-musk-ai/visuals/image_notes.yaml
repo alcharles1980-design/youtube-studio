@@ -576,7 +576,8 @@ images:
     setting: a cutopen thick cable
   cr_p15_02:
     p: 15
-    note: one thick prototype cable with an oversized rough metal connector lying on an old wooden workbench.
+    note: close view of a thin flexible purple cable about as thick as a finger on an old wooden workbench, ending in a flat box shaped silver metal network connector module, wider than the cable, warm
+      lamp light.
     w: 1920
     h: 1088
     setting: one thick prototype cable
@@ -649,7 +650,8 @@ images:
     setting: extreme close view of 9
   cr_p16_05:
     p: 16
-    note: a thin flexible purple cable ending in a small flat rectangular silver metal data plug, squared off, resting on a dark velvet stand under a bright cool spotlight, the plug large in the foreground.
+    note: a thin flexible purple cable about as thick as a finger resting on a dark velvet stand under a cool spotlight, ending in a long flat box shaped silver metal network connector module like a small
+      matchbox with a thin loop pull tab, large in the foreground.
     w: 1920
     h: 1088
     setting: a single thin purple
@@ -1526,8 +1528,7 @@ images:
     setting: a crate of small
   cr_p41_01:
     p: 41
-    note: one tiny square computer chip, one short thin flexible purple cable about as thick as a finger with a flat silver metal plug and one loose coil of hair-thin glass fibre lying side by side on a
-      dark workbench, seen close from above, cool light.
+    note: a small black computer chip, a coiled purple cable and a coil of clear glass fibre on a dark table.
     w: 1920
     h: 1088
     setting: one tiny square computer

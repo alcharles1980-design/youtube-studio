@@ -335,7 +335,7 @@ scenes:
         'on': nearly two
         colour: yellow
       - big: Year to May 2025
-        small: when those dollars came in
+        small: for those sales
         claim: c231
         'on': in every
         colour: cyan
@@ -423,7 +423,6 @@ scenes:
         claim: c124
         'on': three to five
         colour: yellow
-    small: the finance chief's forecast
     rows:
     - c124
   - f: each worth more
