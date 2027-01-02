@@ -5806,7 +5806,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q, 1 Dec 2026.'
+  source_line: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q; our sum.'
 - paragraph: 35
   scene: c6jb
   headline: The two stakes together

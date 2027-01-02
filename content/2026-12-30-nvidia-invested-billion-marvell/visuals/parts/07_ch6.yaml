@@ -420,7 +420,7 @@ scenes:
 - p: 35
   id: c6j
   headline: Adding the two stakes
-  src: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q, 1 Dec 2026.'
+  src: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q; our sum.'
   pics:
   - f: No filing
     'on': two stakes
