@@ -315,3 +315,9 @@ Read this with `memory/MEMORY.md`. A line is moved here only to keep MEMORY.md u
 - 2026-12-24 · A weakening that stays green is one of three things: a missing test, a check nothing needs (take it out), or a change that alters nothing (pick another) _(ops/test-budget, unknown)_
 - 2026-12-25 · A video name with a space after it lands on the video line but the adder finds none of its rows, so its budget reads 0: refuse a padded name where the name enters the guard _(ops/test-budget, unknown)_
 - 2026-12-25 · A command that falls through to its default action when a word is missing (tooling_spend.py add x printed the total, exit 0) hides the mistake: anything it does not know is a refusal _(ops/test-budget, unknown)_
+- 2026-12-25 · A hand-made list of guards misses guards: generate the list from the diff with the syntax tree (every if, except, compare, default, strip and return on an added line) and edit each one in a sandbox _(ops/test-budget, unknown)_
+- 2026-12-25 · A package directory a sandbox user cannot read imports as an empty package: a stand-in must be chosen by asking for the name (from x import Name), not by import x _(ops/test-budget, unknown)_
+- 2026-12-25 · A message that names a file must take the name from the constant the reader uses, never from a second literal _(ops/test-budget, unknown)_
+- 2026-12-25 · A detached run dies when the machine shuts down after the last turn: long runs go in resumable chunks with one result file and marker each _(ops/test-budget, unknown)_
+- 2026-12-25 · This workspace shuts down a few minutes after the last agent turn ends: a detached local run with no live turn dies; keep local runs inside a live turn in bounded waits _(ops/test-budget, unknown)_
+- 2026-12-25 · A new workspace's money guard under-counts: job records of the old workspace are gone; read the true month figure from Hugging Face billing before the first paid run _(ops/test-budget, unknown)_
