@@ -1369,8 +1369,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p30_03.jpg",
-   "sha256": "e718174050f99880d52d7fdfb952dd3d319bd97f9fde9c04f8adb25734d1c829",
-   "size": 377885,
+   "sha256": "1945761e5682b9acfb5738240d05ba5ac380789711aed663c775da0965b397b7",
+   "size": 347447,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p30_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1985,8 +1985,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p44_06.jpg",
-   "sha256": "ce8b78e48b2691f0d29e7a1ef812456e5aa5c0e1b398434b2e41428c13cc815c",
-   "size": 760133,
+   "sha256": "58f9e22b063b3d6e6b0515f4d004dcde61c7a1cd4f5546a04ec5521bf35f6123",
+   "size": 565970,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p44_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3497,8 +3497,8 @@
   },
   {
    "path": "visuals/depth/cr_p30_03.png",
-   "sha256": "a6756c4888023f7fc7cf1d958453647bf1d23b32c6d2b76d685a2de47d44c5f1",
-   "size": 229873,
+   "sha256": "1efa8e0f087c13e5f6e13d207bcf7d0d924418610c1b38750bc1222ba03bd20d",
+   "size": 72394,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p30_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4113,8 +4113,8 @@
   },
   {
    "path": "visuals/depth/cr_p44_06.png",
-   "sha256": "05bb5e57909b8838e6d9cef7344382be429394a8122f12a756b2e00098161512",
-   "size": 195006,
+   "sha256": "f31d98feeb5bef5e3257d1109e4d2457e146d67c9877e31d8b3faf119101a053",
+   "size": 76831,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p44_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },

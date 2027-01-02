@@ -326,8 +326,8 @@ scenes:
     k: figure
     at: TR
     sh: c i a p w
-    set: many separate shipping cartons 2
-    s: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above
+    set: a warehouse floor with 2
+    s: a warehouse floor with half of it filled by one big block of plain boxes and half empty
     g:
       terms:
       - big: '2'

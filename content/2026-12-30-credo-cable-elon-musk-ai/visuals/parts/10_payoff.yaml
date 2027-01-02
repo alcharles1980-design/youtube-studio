@@ -152,8 +152,8 @@ scenes:
     k: figure
     at: BL
     sh: c i a p w
-    set: a vast wide data 2
-    s: a vast wide data hall seen from above with very long distances between groups of racks
+    set: a long row of 3
+    s: a long row of newly installed server racks lighting up one after another in a dark hall
     g:
       rings:
       - share: 0.9

@@ -1160,10 +1160,10 @@ images:
     setting: thick neat bundles of 2
   cr_p30_03:
     p: 30
-    note: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above.
+    note: a warehouse floor with half of it filled by one big block of plain boxes and half empty.
     w: 1920
     h: 1088
-    setting: many separate shipping cartons 2
+    setting: a warehouse floor with 2
   cr_p30_04:
     p: 30
     note: a half emptied pallet rack in a warehouse, cool light.
@@ -1695,10 +1695,10 @@ images:
     setting: a forklift lifting a 2
   cr_p44_06:
     p: 44
-    note: a vast wide data hall seen from above with very long distances between groups of racks.
+    note: a long row of newly installed server racks lighting up one after another in a dark hall.
     w: 1920
     h: 1088
-    setting: a vast wide data 2
+    setting: a long row of 3
   cr_p44_07:
     p: 44
     note: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above.
