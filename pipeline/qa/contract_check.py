@@ -932,6 +932,8 @@ def check_r18(v, add, stage='render'):
             if len(fails) > 6: add('FAIL', f'{label}: and {len(fails) - 6} more: python3 pipeline/qa/{mod}.py content/{v.name}')
             if not fails and mod == 'motion_check' and not kw['probe']: add('WARN', f'{info[:90]}: the film was NOT measured (no current pictures pack of this video); only the plan was read')      # cloudpics_review2:F6
             elif not fails: add('PASS', info[:200])
+            for w in warns:
+                if w.startswith('NOTE '): add('WARN', w[:300])      # a check's own note reaches the gate (archive_sources: a person only named)
         else: found += fails
     if not strict and found: add('WARN', f'R18 (advisory: this video is not under the strict rule): {len(found)} finding(s) from the imagery checks, e.g. {found[0][:150]} (python3 scripts/precheck.py content/{v.name} --stage render)')
 

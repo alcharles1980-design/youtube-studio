@@ -566,3 +566,5 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i856 | 2027-01-01 | retro 5e82429903ae (gotcha) | coach | When the sound or the picture of a film changes, grep every path that puts it into a file for Albert: the preview was missed the first time | NEW | near i565 | open | 2027-01-08 |
 | i882 | 2027-01-01 | retro 6e926fe3252c (gotcha) | coach | Our agent cards point to 29,000 to 82,000 tokens of pages each and none says what to skip: try one short page per step first | NEW |  | open | 2027-01-08 |
 | i915 | 2027-01-02 | retro 873524a5655b (gotcha) | coach | Hashing the sources of an opening misses files that draw it; pin the film itself and judge its own page | NEW |  | open | 2027-01-09 |
+| i948 | 2027-01-02 | retro da102479f9cf (gotcha) | coach | A check of what the page shows must follow how long a line is held, not which picture drew it | NEW |  | open | 2027-01-09 |
+| i947 | 2027-01-02 | retro bb19261c2b84 (gotcha) | coach | Two branches on the same file: merge main before asking for the review, so one review covers the combined code | NEW |  | open | 2027-01-09 |
