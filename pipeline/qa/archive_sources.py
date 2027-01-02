@@ -9,6 +9,7 @@ The video's visuals/sources.yaml (schema: channel/SOURCES_YAML.md) has one row f
   FAIL  a NASA logo or insignia used as a picture (kind logo / insignia, or logo / insignia / meatball / worm ... in the title), or a row that implies endorsement
   FAIL  a credit line missing from the package description (metadata.json "description"); at --stage render with no description yet this is a WARN, at upload a FAIL
   FAIL  a chapter whose scenes are tagged with a real_subject (scenes.py SCENE_TAGS 'real_subject', or the plan's real_subjects) with no archive item (row 'chapter')
+  NOTE  such a chapter where a person is only named in on-screen words or a headline (the plan's named_only): nobody is shown, so a person decides (2 Jan 2027)
 Strict (FAIL) for R18 videos; advisory for older ones."""
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -62,9 +63,15 @@ def analyse(items, files, plan_steps, description, stage='render', t=None, allow
             if description is None:
                 (fails if stage == 'upload' else warns).append(f'ARCHIVE: no package description yet, so the credit line of {nm} was not checked in it')
             elif cl.lower() not in description.lower(): fails.append(f'ARCHIVE: the credit line of {nm} ("{cl[:60]}") is not in the package description')
-    need = {}
+    need, named = {}, {}
     for s in plan_steps:
-        if s.get('real_subjects'): need.setdefault(s.get('chapter') or f'paragraph {s["p"]}', set()).update(s['real_subjects'])
+        only = set(s.get('named_only') or []); shown = set(s.get('real_subjects') or []) - only; ch = s.get('chapter') or f'paragraph {s["p"]}'
+        if shown: need.setdefault(ch, set()).update(shown)
+        if only: named.setdefault(ch, set()).update(only)
+    for ch, names in sorted(named.items()):
+        names -= need.get(ch, set())
+        if names and sum(1 for i in items if chapter_matches(i.get('chapter'), ch)) < t['min_items_per_real_subject_chapter']:
+            warns.append(f'NOTE ARCHIVE: chapter "{ch}" only names {", ".join(sorted(names))} (on-screen words or headline; no picture shown or tagged as that person) and has no archive item: look that nobody is shown')
     for ch, subs in sorted(need.items()):
         n = sum(1 for i in items if chapter_matches(i.get('chapter'), ch))
         if n < t['min_items_per_real_subject_chapter']:
@@ -81,7 +88,7 @@ def run(video, stage='render', plan=None):
         try: desc = json.loads(md.read_text()).get('description') or None
         except ValueError: pass
     f, w, i = analyse(items, files, pl['steps'], desc, stage)
-    if not sf.exists() and (files or any(s.get('real_subjects') for s in pl['steps'])): f.insert(0, 'ARCHIVE: no visuals/sources.yaml (channel/SOURCES_YAML.md)')
+    if not sf.exists() and (files or any(set(s.get('real_subjects') or []) - set(s.get('named_only') or []) for s in pl['steps'])): f.insert(0, 'ARCHIVE: no visuals/sources.yaml (channel/SOURCES_YAML.md)')
     return f, w, i
 
 
