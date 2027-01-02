@@ -1,0 +1,98 @@
+sentences 175, words 2825, mean 16.1, sd 6.0, short(<=5) 5, long(>=25) 16
+questions: 3
+
+PHRASE HITS
+  [\bpicture (this|a)\b] ...de each plug is a chip that cleans up the signal. Picture a runner at each end, who reads a smudged note and ...
+  [in plain words] ...most at scale: reliability and power efficiency". In plain words, he was after links that don't drop, on less powe...
+  [\bin (their|his) words\b] ...December 2024 that the turning point had arrived. In his words: "we are experiencing even greater demand than in...
+
+TRIPLETS
+   Picture a runner at each end, who reads a smudged note and writes it out fresh.
+   as Credo describes it, while light costs more and uses more power.
+    reach as the signal speeds up, so this cable had to be fast and long at once.
+   in about 2017 or 2018, Brennan and his team made a bet.
+   But designs can change, he added, and connections can become longer,
+   As for how safe Credo is, it's growing fast and it makes a profit,
+
+SAME-LENGTH RUNS (3+ sentences within ±2 words)
+   So why did Musk's company swap light-carrying cables for Brennan's copper ones, and how safe is Credo? | By the end, you'll know both, and what could send AI builders back to light. | The story starts in the spring of 20
+   By the end, you'll know both, and what could send AI builders back to light. | The story starts in the spring of 2024, when xAI came to Credo very frustrated. | What it wanted, Brennan says, was a copper cable seven metr
+   And in September 2026 he passed on a number that he said came from xAI: 99.9 percent uptime. | On that figure, the customer that had come to him very frustrated was now losing almost no time. | We found no figure for how
+   On that figure, the customer that had come to him very frustrated was now losing almost no time. | We found no figure for how much of xAI runs on these cables, and no words from Musk about them. | The only praise that tu
+   The company that engineer was praising had failed the first time it tried to make a cable like this. | Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year. 
+   Brennan wrote in December 2024 that the turning point had arrived. | In his words: "we are experiencing even greater demand than initially projected". | He put that down to AI, and to deeper ties with customers.
+   About 85 percent of that rise came from this buyer alone. | One other big buyer shrank, and everyone else, taken together, grew. | That buyer's jump begins at a low point, though.
+   One other big buyer shrank, and everyone else, taken together, grew. | That buyer's jump begins at a low point, though. | We followed the buyer back through six quarters of filings.
+   Marvell expects its cables to be on general sale in the first three months of 2027, and that should show how far copper can reach. | And Credo's next results, which had no date as of 30 December 2026, will show whether o
+   And Credo's next results, which had no date as of 30 December 2026, will show whether one buyer is still half of its sales. | What xAI asked for, Brennan says, was a copper cable, seven metres long, and for a row of six 
+
+NOT-X-BUT-Y / FRAGMENT FLOURISHES
+   Not everyone insists on copper between racks, either. Broadcom is on Credo's own list of rivals.
+
+R10 FRAGMENTS (no verb, or announcer cue) - rewrite as natural speech unless it really is a sentence
+
+FILLER / LABELS (F2, F3)
+
+SAME OPENER TWICE RUNNING (F4)
+
+UNUSUAL WORD REPEATED WITHIN 3 SENTENCES (F5; topic words used 5+ times are ignored; check by ear)
+  ["musk's"]: We think it's xAI, Elon Musk's AI company....
+  ['optics']: This row ran on light, known in the trade as optics....
+  ['figure']: On that figure, the customer that had come to him very frust...
+  ['engineer']: The only praise that turned up from xAI's side comes from on...
+  ['might', "they'd"]: They'd realised that otherwise the product might never exist...
+  ['broadcom']: Broadcom is on Credo's own list of rivals....
+  ['linking']: In March 2026 its chief, Hock Tan, said Broadcom was fine wi...
+  ['those']: Marvell, where he'd spent those 11 years, launched its own l...
+  ['power']: It was there to solve "the two constraints that matter most ...
+  ['orders']: As for how safe Credo is, it's growing fast and it makes a p...
+  ['should']: Two things should tell us more....
+
+RHYTHM (F14)
+  sentence-length variation (CV) 0.37  [flag < 0.35; human prose ~0.5-0.9]
+  longest flat run (neighbours within 3 words): 4  [flag >= 5]
+  spoken sentences over 25 words: 9  [ear rule: one breath; keep few]
+  distinct first words: 0.39  [flag < 0.6 when > 15 sentences]
+  spoken paragraphs over 120 words: 0  [flag: split it, or give the listener a rest]
+
+PERIOD SWITCH (the period changes between figures of one section: is each one named?)
+  a quarter -> a year: Sales had gone from 54 million dollars in one quarter to 32 million in | Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo
+  a year -> a quarter: Credo sold 193 million dollars' worth in the year to April 2024, and 1 | And it was still going in the latest quarter, to October 2026, when Credo's sales doubled 
+  a quarter -> a year: Sales to that buyer had nearly halved to get there, and later they dou | In the year to May 2025, a different customer made up 63 percent of its sales, nearly two 
+
+SAME FIGURE AGAIN WITHIN 6 SENTENCES (F29's wider form: say it once, or say why it returns)
+
+SELF-ANSWERED SHORT QUESTIONS (F15; allow 1 per video)
+  So why did Musk's AI company trade light for copper? | By Brennan's account, because its links kept dropping, and because its
+
+FAKE SUSPENSE / SENSATIONAL (F16; at most once, at the biggest reveal)
+
+MIC-DROP ENDINGS (F17; flag if >= 60% of paragraphs end on a sentence of 4 words or fewer)
+  0 of 46 multi-sentence paragraphs (0%)
+
+PARTICIPIAL TAILS (F18; ', highlighting/underscoring...'; a few is fine, a habit is a tell)
+  0 (0.0 per 1k words): 
+
+FALSE AGENCY / COPULA AVOIDANCE / CONTAINER NOUNS (F19)
+
+VAGUE ATTRIBUTION / QUANTITY (F20; name the source, give the number)
+
+FORMULA CLOSERS / OUTLOOK CLICHES (F21)
+
+REPEATED 4-WORD PHRASES (F22; said twice, check it's deliberate)
+  in the three months; the three months to; million dollars of sales; largest customer cut its; customer cut its forecast; sales fell by about; fell by about two; by about two fifths; about two fifths in; two fifths in a; fifths in a quarter; so why did musk's; brennan says was a; says was a copper; was a copper cable
+
+AI-WORD DENSITY (F23): 0.0 per 1k words  [flag > 3; human prose usually < 3]: 
+
+CHANNEL-CONTEXT PHRASES (F25; true only once the channel has history: 'as always' in video 1 is false)
+
+MONTH WITHOUT A YEAR (N10; 'since January', 'late February' go stale: add the year)
+
+TIME RUNS BACKWARDS (M14; 'Then/Later/After that/Next ... in YEAR' earlier than a year already reached in this section)
+
+SAME FACT TWICE (F29; must be empty: two date expressions for one period side by side; say it once, put the other form on screen)
+
+MONEY FIGURE IN THE LAST SENTENCE OF ITS PARAGRAPH (R16; a list to read: does that sentence say what the figure means?)
+   … The year Brennan had expected to bring in at least 200 million dollars ended at 184 million.
+
+KNOWN-WRONG WORDING BROUGHT BACK (pipeline/qa/known_wrong.tsv; must be empty)
