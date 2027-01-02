@@ -1786,7 +1786,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994.'
+  source_line: 'Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994; our sum.'
 - paragraph: 18
   scene: w2
   headline: The cash
@@ -2008,7 +2008,7 @@ scenes:
     seconds: 4.36
     text:
       type: key phrase
-      words: '"teetering on bankruptcy": as a reporter heard it'
+      words: Teetering on bankruptcy, as a reporter heard it
       arrives_on: teetering
       place: top right
       at_about_s: 270.29
@@ -2938,7 +2938,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle 8-K, 18 September 2014; Oracle proxy statement, 25 September 2026.'
+  source_line: 'Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
 - paragraph: 29
   scene: g5
   headline: Since the wall
@@ -3650,7 +3650,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: OpenAI, 22 July and 23 September 2025.'
+  source_line: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025.'
 - paragraph: 33
   scene: b4
   headline: New chiefs
@@ -4108,7 +4108,7 @@ scenes:
       lines:
       - text: certain significant cloud contracts
         claim: c122
-        'on': certain significant
+        'on': Oracle's report
     shot:
       framing: close
       place: inside
@@ -5149,7 +5149,7 @@ scenes:
       lines:
       - text: could be locked into multi-year commitments for excess data center space
         claim: c183
-        'on': locked into
+        'on': Oracle
     shot:
       framing: medium
       place: inside
@@ -5363,25 +5363,21 @@ scenes:
       arrives_on: The leases run
       place: lower band, full width
       at_about_s: 773.27
-      number_style: P
+      number_style: U
     layout: chart
     rows:
     - c134
     - c121
     credit: ILLUSTRATION
     graphic:
-      title: Length in years
-      bars:
-      - label: Leases not started
-        value: 19
-        shown: 15 to 19
-        colour: yellow
+      title: Length, in years
+      list:
+      - n: 1
+        text: 'Leases not started: 15 to 19 years'
         claim: c134
         'on': 15 to 19
-      - label: OpenAI deal
-        value: 5
-        shown: '5'
-        colour: cyan
+      - n: 2
+        text: 'OpenAI partnership: five years'
         claim: c121
         'on': covers five
     shot:
@@ -5435,7 +5431,7 @@ scenes:
     - c261
     credit: ILLUSTRATION
     graphic:
-      title: No customer was 10% of sales
+      title: No customer was a tenth of sales
       points:
       - when: Year to May 2024
         what: under a tenth
@@ -5504,7 +5500,7 @@ scenes:
     seconds: 8.0
     text:
       type: figure
-      words: Resold at 12% more, Oracle says
+      words: Resold at 12 percent more, Oracle says
       arrives_on: says it
       place: lower band, full width
       at_about_s: 798.84
@@ -5516,7 +5512,7 @@ scenes:
     graphic:
       title: One cluster of chips, Oracle's account
       terms:
-      - big: 12% more
+      - big: 12 percent more
         small: than Microsoft was paying, Oracle says
         claim: c191
         'on': higher price
@@ -5678,7 +5674,7 @@ scenes:
       lines:
       - text: restricting the provision of certain advanced computing services
         claim: c287
-        'on': restricts some
+        'on': it took
     shot:
       framing: wide
       place: outside
@@ -5810,8 +5806,8 @@ scenes:
       title: His Oracle shares, September 2026 (our sum)
       rings:
       - share: 0.3565
-        shown: '36'
-        label: of every 100 shares pledged
+        shown: 36%
+        label: of his shares pledged
         claim: c104
         'on': '36'
         colour: yellow

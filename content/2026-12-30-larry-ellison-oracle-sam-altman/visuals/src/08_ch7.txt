@@ -3,7 +3,7 @@
 A profit like | = | It depends on customers paying | key phrase | BL | wigc | c183 | D | a vast finished data hall with every rack dark and every light off except one exit lamp
 and Oracle's yearly | = | What the yearly report warns | key phrase | TR | cigw | c183 | D | a very thick bound report seen from its page edges lying closed on a dark desk under a single lamp, plain leather cover, nothing written on it
 Oracle, it says | = | Oracle's own words, June 2026 | date | LB | migc | c183 | D | an empty server hall aisle with bare unfilled racks and dust sheets, grey light
-G {"note":"Oracle yearly report, June 2026","lines":[{"text":"could be locked into multi-year commitments for excess data center space","claim":"c183","on":"locked into"}]}
+G {"note":"Oracle yearly report, June 2026","lines":[{"text":"could be locked into multi-year commitments for excess data center space","claim":"c183","on":"Oracle"}]}
 S Names no customer
 So it could | = | Paying for buildings it may not need | key phrase | BL | wogc | c183 | D | a huge new data centre building standing dark and empty on the plain at dusk, empty car park
 = 44 | j2 | The leases | Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; our sum.
@@ -19,15 +19,15 @@ That's nearly three | = | Against one year's expected sales | key phrase | LB | 
 G {"title":"Leases against sales","bars":[{"label":"Leases not yet started","value":263,"shown":"$263bn","colour":"yellow","claim":"c133","on":"nearly three"},{"label":"Sales expected, year to May 2027","value":90,"shown":"$90bn+","colour":"cyan","claim":"c140","on":"May 2027"}]}
 S Nearly three years of sales: our sum
 The leases run | = | Leases against the deal | key phrase | LB | mogc | c134,c121 | D | a long straight row of identical new data centre halls stretching to the horizon across flat Texas land, late sun, no signs
-G {"title":"Length in years","bars":[{"label":"Leases not started","value":19,"shown":"15 to 19","colour":"yellow","claim":"c134","on":"15 to 19"},{"label":"OpenAI deal","value":5,"shown":"5","colour":"cyan","claim":"c121","on":"covers five"}]}
+G {"title":"Length, in years","list":[{"n":1,"text":"Leases not started: 15 to 19 years","claim":"c134","on":"15 to 19"},{"n":2,"text":"OpenAI partnership: five years","claim":"c121","on":"covers five"}]}
 Oracle itself says | = | Leases and contracts typically don't line up | key phrase | TR | cigw | c184 | D | one very thick bound document and one very thin folder lying side by side on a dark table, both with completely plain covers, strong side light
 = 45 | j3 | Oracle's answer | Facts: Oracle 10-K, 22 June 2026; Oracle call transcript, 14 December 2026.
 Oracle has answers | no customer | No customer a tenth of sales | key phrase | LB | cigc | c261 | D | ten equal glass jars of coins in a row on a long table, soft daylight
-G {"title":"No customer was 10% of sales","points":[{"when":"Year to May 2024","what":"under a tenth","claim":"c261","on":"no customer","state":"ok"},{"when":"Year to May 2025","what":"under a tenth","claim":"c261","on":"tenth","state":"ok"},{"when":"Year to May 2026","what":"under a tenth","claim":"c261","on":"May 2026","state":"ok"}]}
+G {"title":"No customer was a tenth of sales","points":[{"when":"Year to May 2024","what":"under a tenth","claim":"c261","on":"no customer","state":"ok"},{"when":"Year to May 2025","what":"under a tenth","claim":"c261","on":"tenth","state":"ok"},{"when":"Year to May 2026","what":"under a tenth","claim":"c261","on":"May 2026","state":"ok"}]}
 But that says | = | Nothing about the years ahead | key phrase | TR | wogc | c261 | S | a long straight empty road running off into thick morning fog across flat land, the far distance hidden
 And when Microsoft | = | Microsoft gave a group of chips back | key phrase | BL | migc | c191 | D | two technicians seen from behind wheeling a tall rack of computer trays out of one data hall aisle into another !P
-Oracle says it | says it | Resold at 12% more, Oracle says | figure | LB | cigw | c191 | D | close view of a freshly installed AI server tray with gold heatsinks sliding into a lit rack
-G {"title":"One cluster of chips, Oracle's account","terms":[{"big":"12% more","small":"than Microsoft was paying, Oracle says","claim":"c191","on":"higher price","colour":"yellow"}]}
+Oracle says it | says it | Resold at 12 percent more, Oracle says | figure | LB | cigw | c191 | D | close view of a freshly installed AI server tray with gold heatsinks sliding into a lit rack
+G {"title":"One cluster of chips, Oracle's account","terms":[{"big":"12 percent more","small":"than Microsoft was paying, Oracle says","claim":"c191","on":"higher price","colour":"yellow"}]}
 = 46 | j4 | The pile shrank | Facts: Oracle 10-Q, 15 December 2026; Oracle results release and call, 14 December 2026; our sums.
 Demand hasn't | Oracle signed | $42bn of new cloud contracts, September to November 2026 | figure | LB | migw | c194 | D | a long signing table with fresh contract folders and black pens set out in a bright room
 42 billion | of new cloud | New contracts kept coming | key phrase | TR | cigw | c194 | D | two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written
@@ -37,7 +37,7 @@ G {"title":"Signed orders","bars":[{"label":"31 August 2026","value":664,"shown"
 S Down $26bn: our sum
 Oracle gives two | = | First: orders became sales | key phrase | BL | cigw | c295 | D | finished server racks with all green lights being handed over in a bright new hall, a clipboard on a crate
 And it took | restricts some | A US rule, November 2026 | date | LB | wogc | c287 | D | the domed US Capitol building at dusk under heavy cloud seen from across the lawn
-G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"restricting the provision of certain advanced computing services","claim":"c287","on":"restricts some"}]}
+G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"restricting the provision of certain advanced computing services","claim":"c287","on":"it took"}]}
 for customers based | customers based | Customers headquartered in certain places | key phrase | BL | cogw | c287 | D | a world globe close up with a red pin and a small closed padlock resting beside it, no lettering
 Its finance chief | end of November | Most by the end of November, the rest in December | key phrase | LB | cigw | c267 | D | gaps in a row of folders on a shelf being filled with new ones, warm light
 G {"title":"Value of the removed contracts, Oracle says","points":[{"when":"By 30 November 2026","what":"most replaced","claim":"c267","on":"end of November","state":"on"},{"when":"Early December 2026","what":"the rest","claim":"c267","on":"early December","state":""}]}
@@ -46,7 +46,7 @@ S About $46bn left another way: our rough sum
 = 47 | j5 | His own fortune | Facts: Oracle proxy statement, 25 September 2026; Oracle 10-Q, 15 December 2026.
 Ellison has his | = | His own fortune rides on it | key phrase | BL | migw | c99 | D | a large steel safe with its door half open showing bundles of blank share certificates inside, warm light
 In September 2026 | = | Pledged for personal loans | key phrase | LB | cigc | c101,c104 | D | a brown leather document case tied round with a thick red cord and sealed inside a glass case on a dark table, dark background
-G {"title":"His Oracle shares, September 2026 (our sum)","rings":[{"share":0.3565,"shown":"36","label":"of every 100 shares pledged","claim":"c104","on":"36","colour":"yellow"}]}
+G {"title":"His Oracle shares, September 2026 (our sum)","rings":[{"share":0.3565,"shown":"36%","label":"of his shares pledged","claim":"c104","on":"36","colour":"yellow"}]}
 S His holding includes options usable within 60 days
 were pledged | = | Shares pledged as security | key phrase | TR | wigc | c101 | D | the heavy round steel door of a bank vault standing half open, brass bars behind it, cool light
 Some shareholders have | = | Some shareholders: worried | key phrase | BL | wigc | c103 | D | rows of empty seats at a shareholder meeting hall with one microphone standing in the aisle

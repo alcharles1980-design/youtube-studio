@@ -1,5 +1,5 @@
 #CH Chapter 3: The wall | 17 | 24
-= 17 | w1 | The numbers | Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994.
+= 17 | w1 | The numbers | Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994; our sum.
 Four years later | = | 1990: the numbers stop adding up | date | BL | cigw | c48,c50 | D | an open green accounting ledger with ruled columns under a brass desk lamp, a red pencil lying across it, the entries too small to read
 It had first | = | First reported profit | key phrase | LB | migw | c48 | D | a 1990 accountant's desk with a heavy ledger book held shut, sharpened pencils, a pocket calculator and a desk lamp, warm light
 G {"title":"Profit, year to May 1990","bars":[{"label":"First reported","value":117.4,"shown":"$117.4m","colour":"yellow","claim":"c48","on":"117.4"},{"label":"Later filing","value":80.9,"shown":"$80.9m","colour":"cyan","claim":"c50","on":"May 1990"}]}
@@ -20,7 +20,7 @@ Q Ken Jacobs;12 June 2007;Oral history, Computer History Museum
 and that it | = | Cash needed just to meet payroll | key phrase | BL | cigw | c61 | D | a pile of brown 1990 wage envelopes on a wooden desk, half of them flat and empty, no writing
 = 19 | w3 | Close to the edge | Facts: Network World, November 2007.
 It got so | = | His finance chief's warning | key phrase | BL | migc | c254 | D | a glass walled room at night with two empty chairs facing each other across a bare desk, one closed brown folder lying flat between them, one lamp
-was teetering on | teetering | "teetering on bankruptcy": as a reporter heard it | key phrase | TR | wogc | c254 | S | a large boulder balanced on the very edge of a sheer cliff above a dark valley, storm sky
+was teetering on | teetering | Teetering on bankruptcy, as a reporter heard it | key phrase | TR | wogc | c254 | S | a large boulder balanced on the very edge of a sheer cliff above a dark valley, storm sky
 at that 2007 | 2007 conference | No Oracle filing we've seen uses the word | key phrase | TR | wigc | c254 | D | long metal archive shelves of identical closed grey record boxes in a cool basement, one box pulled slightly out
 = 20 | w4 | He took the blame | Facts: Academy of Achievement interview, 22 May 1997.
 He took the | = | "I drove the company into a brick wall" | key phrase | BL | cogw | c253 | S | extreme close view of the crumpled front corner of an old green car jammed against a red brick wall, deeply folded metal, shattered headlight, glass on the ground, dusk

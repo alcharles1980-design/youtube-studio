@@ -268,7 +268,7 @@ scenes:
     s: an empty warehouse with long bare shelving where computer servers would stand and a single crated server left at the door, dawn
     rows:
     - c190
-  src: 'Facts: OpenAI, 22 July and 23 September 2025.'
+  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025.'
 - p: 33
   id: b4
   headline: New chiefs
@@ -526,7 +526,7 @@ scenes:
       lines:
       - text: certain significant cloud contracts
         claim: c122
-        'on': certain significant
+        'on': Oracle's report
     small: 'The word OpenAI: 0 times'
   - f: That month, Oracle's
     'on': That month, Oracle's

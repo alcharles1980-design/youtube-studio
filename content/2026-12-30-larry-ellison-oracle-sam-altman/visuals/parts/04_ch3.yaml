@@ -76,7 +76,7 @@ scenes:
     - c47
     - c49
     small: $970.8m of sales first, $916.4m later
-  src: 'Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994.'
+  src: 'Facts: International Directory of Company Histories; Oracle 10-K for the year to May 1994; our sum.'
 - p: 18
   id: w2
   headline: The cash
@@ -204,7 +204,7 @@ scenes:
     - c254
   - f: was teetering on
     'on': teetering
-    t: '"teetering on bankruptcy": as a reporter heard it'
+    t: Teetering on bankruptcy, as a reporter heard it
     k: key phrase
     at: TR
     sh: w o g p c

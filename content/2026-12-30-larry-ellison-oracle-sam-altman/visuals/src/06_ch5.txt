@@ -17,7 +17,7 @@ that would build | would build | Data centres for OpenAI; Oracle a first funder 
 There were already | = | Texas: 10 buildings going up | figure | BL | woaw | c117 | D | a dawn aerial view of ten long low data centre buildings in two rows under construction on flat Texas land, cranes and trucks
 Ellison said, "but | = | "but that will expand to 20" | quote | R | wogw | c117 | D | freshly marked out rectangular foundations in red dust stretching to the horizon with survey flags, high noon
 Q Larry Ellison;21 January 2025;At the White House
-= 32 | b3 | Only the start | Facts: OpenAI, 22 July and 23 September 2025.
+= 32 | b3 | Only the start | Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025.
 And Texas was | = | July 2025: up to 4.5 gigawatts of power more | figure | LB | woac | c120 | D | a large electricity substation with rows of transformers and pylons seen from above at sunset on flat land
 to build much | build much | Much more building for Stargate | key phrase | TR | wogc | c120 | D | many steel frames of data halls rising side by side under a stormy evening sky, floodlights on
 Ellison, at 80 | = | Ellison, 80: chairman and technology chief | name | BL | migc | c93 | D | an empty chair and a hard hat on a site table overlooking a huge building site at evening
@@ -60,7 +60,7 @@ Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 36 | b7 | In the filings? | Facts: Oracle 10-Q, 15 December 2026; Oracle call transcript, 14 December 2026.
 The 300 billion | = | Announced, but not in the filings we searched | key phrase | BL | cigc | c122 | D | a magnifying glass moving over a thick closed stack of filing binders under a bright lamp
 Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind
-G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"certain significant cloud contracts","claim":"c122","on":"certain significant"}]}
+G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"certain significant cloud contracts","claim":"c122","on":"Oracle's report"}]}
 S The word OpenAI: 0 times
 That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty seat with a headset and microphone at a long desk set up for an investor call, evening light
 said OpenAI is | counted in | OpenAI counted in the orders, no figure given | key phrase | BL | cigw | c124 | D | a closed box standing among many open ones on a warehouse shelf, its lid sealed with plain tape

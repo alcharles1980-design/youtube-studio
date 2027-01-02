@@ -43,7 +43,7 @@ scenes:
       lines:
       - text: could be locked into multi-year commitments for excess data center space
         claim: c183
-        'on': locked into
+        'on': Oracle
     small: Names no customer
   - f: So it could
     'on': So it could
@@ -168,18 +168,14 @@ scenes:
     - c134
     - c121
     g:
-      title: Length in years
-      bars:
-      - label: Leases not started
-        value: 19
-        shown: 15 to 19
-        colour: yellow
+      title: Length, in years
+      list:
+      - n: 1
+        text: 'Leases not started: 15 to 19 years'
         claim: c134
         'on': 15 to 19
-      - label: OpenAI deal
-        value: 5
-        shown: '5'
-        colour: cyan
+      - n: 2
+        text: 'OpenAI partnership: five years'
         claim: c121
         'on': covers five
   - f: Oracle itself says
@@ -208,7 +204,7 @@ scenes:
     rows:
     - c261
     g:
-      title: No customer was 10% of sales
+      title: No customer was a tenth of sales
       points:
       - when: Year to May 2024
         what: under a tenth
@@ -248,7 +244,7 @@ scenes:
     people: true
   - f: Oracle says it
     'on': says it
-    t: Resold at 12% more, Oracle says
+    t: Resold at 12 percent more, Oracle says
     k: figure
     at: LB
     sh: c i g p w
@@ -259,7 +255,7 @@ scenes:
     g:
       title: One cluster of chips, Oracle's account
       terms:
-      - big: 12% more
+      - big: 12 percent more
         small: than Microsoft was paying, Oracle says
         claim: c191
         'on': higher price
@@ -353,7 +349,7 @@ scenes:
       lines:
       - text: restricting the provision of certain advanced computing services
         claim: c287
-        'on': restricts some
+        'on': it took
   - f: for customers based
     'on': customers based
     t: Customers headquartered in certain places
@@ -428,8 +424,8 @@ scenes:
       title: His Oracle shares, September 2026 (our sum)
       rings:
       - share: 0.3565
-        shown: '36'
-        label: of every 100 shares pledged
+        shown: 36%
+        label: of his shares pledged
         claim: c104
         'on': '36'
         colour: yellow

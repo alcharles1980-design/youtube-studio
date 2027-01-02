@@ -224,7 +224,7 @@ scenes:
     rows:
     - c298
     - c269
-  src: 'Facts: Oracle 8-K, 18 September 2014; Oracle proxy statement, 25 September 2026.'
+  src: 'Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
 - p: 29
   id: g5
   headline: Since the wall

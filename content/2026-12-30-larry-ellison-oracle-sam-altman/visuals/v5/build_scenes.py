@@ -358,7 +358,8 @@ def full_el(shot, pic, key, t, end):
     B = 880 if takeaway(shot['sc']['headline'], pic) else 1008
     e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 232, 1680, B - 232])
     if kind == 'board':      # four rows, two columns (1991 / now); a cell not yet told is a dashed frame
-        e.update(k='gboard', box=[70, 232, 1780, B - 232], cells=[[x['row'], x['col'], esc(x['text']), x.get('state', 'lit'), delays.get(id(x), 0.0)] for x in g['board']])
+        # drawn as a 'gwho' with board=1 so the shared checks, which know no board kind, read it: [words, '', row, state, delay, column]
+        e.update(k='gwho', board=1, box=[70, 232, 1780, B - 232], items=[[esc(x['text']), '', x['row'], x.get('state', 'lit'), delays.get(id(x), 0.0), x['col']] for x in g['board']])
     elif kind == 'who':
         e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1), *payer_picture(x)] for i, x in enumerate(g['payers'])], vsize=54, box=[70, 232, 1780, min(B, 962) - 232])
     elif kind == 'chart':
