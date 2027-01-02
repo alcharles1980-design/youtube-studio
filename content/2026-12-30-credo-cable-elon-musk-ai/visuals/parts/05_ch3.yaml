@@ -49,8 +49,8 @@ scenes:
         colour: cyan
     rows:
     - c208
-  - f: '"we continue to'
-    'on': we continue
+  - f: expect we will
+    'on': expect we
     t: '"We continue to expect we will achieve at least $200 million in revenue"'
     k: quote
     at: R
@@ -475,9 +475,10 @@ scenes:
     t: A different kind of growth
     k: key phrase
     at: TR
-    sh: m i a p c
-    set: many separate shipping cartons
-    s: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above
+    sh: m i a p w
+    set: a clean dark desk
+    s: a clean dark desk seen from above, a closed black fountain pen lying on a blank sheet of paper at the top left, and five separate thin flexible purple cable about as thick as a finger fanning out from the lower left toward five different directions,
+      each with its own small flat silver metal plug, warm desk lamp light
     rows:
     - c209
   - f: '"We believe our'

@@ -329,8 +329,8 @@ scenes:
     k: date
     at: BL
     sh: w i a p c
-    set: a long workbench laid
-    s: a long workbench laid out from a tiny chip at the near end to coils of glass fibre at the far end, a thin flexible purple cable about as thick as a finger between them
+    set: one tiny square computer
+    s: one tiny square computer chip, one short thin flexible purple cable about as thick as a finger with a flat silver metal plug and one loose coil of hair-thin glass fibre lying side by side on a dark workbench, seen close from above, cool light
     rows:
     - c205
   - f: '"Our portfolio now'

@@ -1096,8 +1096,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p23_02.jpg",
-   "sha256": "949fa2a004052fdef19ed6d426b98b0a0c454fe1079c7ffe74bad26867763ec2",
-   "size": 446630,
+   "sha256": "f288f5cb735b155e927015d53ba8940e79919897ab42ab408aa61c764793392a",
+   "size": 376071,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p23_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1817,8 +1817,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p41_01.jpg",
-   "sha256": "daacbef399299ea03f31339ceb04a6144fdf0486f1cc513ae97272f9c243839c",
-   "size": 367378,
+   "sha256": "283d1a5e5f9e9732223a5d067bc2384ab77b57ded702904e3b200e8039414c5c",
+   "size": 421395,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p41_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3224,8 +3224,8 @@
   },
   {
    "path": "visuals/depth/cr_p23_02.png",
-   "sha256": "09ae53b92ba5a535f8d6d33fa1a663c0e09ce94a286de758ca418444e23c7001",
-   "size": 245440,
+   "sha256": "f65f2f520abbd6eace2f612df827e1ce79b8e91955fd2257be8a788a15cecb56",
+   "size": 189718,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p23_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3945,8 +3945,8 @@
   },
   {
    "path": "visuals/depth/cr_p41_01.png",
-   "sha256": "191b77a582f402c5f0dd20e3532fadb45d33ed30bce4810de9ce61e976e80c8c",
-   "size": 122378,
+   "sha256": "5c4c707ef4d6574c1c4a027eb7c53a5b827bf016289e1e8586a0da4cdcc8fd73",
+   "size": 125347,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p41_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },

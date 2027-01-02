@@ -449,7 +449,7 @@ for j, i in enumerate(use):
         add.append(dict(shot, t0=round(at_ - T0, 3), tr=rf.get('tr', 'wipe'), z=rf['z'], fx=rf['fx'], fy=rf['fy'], **{k_: rf[k_] for k_ in ('soft', 'bright') if k_ in rf}))
     hy = 0
     if s['scene_first'] or j == 0:
-        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - 0.02, 3))      # -0.6: the film's first frame carries its headline
+        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - (0.5 if T0 > 0 and sc['headline'] in ('Who surged?', 'An even bigger lean') else 0.02), 3))      # these two leave early so they never cross the next headline; -0.6: the film's first frame carries its headline
         if s['chapter'] and kicker(SEC[s['p']]): head['kick'] = esc(kicker(SEC[s['p']]))
         add.append(head)
     has_kick = any(kicker(SEC[x['p']]) for x in shots if x['sc'] is sc and x['chapter'])

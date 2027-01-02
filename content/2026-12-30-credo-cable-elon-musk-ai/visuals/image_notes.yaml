@@ -922,10 +922,11 @@ images:
     setting: one enormous stack of
   cr_p23_02:
     p: 23
-    note: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above.
+    note: a clean dark desk seen from above, a closed black fountain pen lying on a blank sheet of paper at the top left, and five separate thin flexible purple cable about as thick as a finger fanning
+      out from the lower left toward five different directions, each with its own small flat silver metal plug, warm desk lamp light.
     w: 1920
     h: 1088
-    setting: many separate shipping cartons
+    setting: a clean dark desk
   cr_p23_03:
     p: 23
     note: aerial view of many different lorries leaving one depot along several roads, golden light.
@@ -1276,10 +1277,10 @@ images:
     setting: a long coil of 2
   cr_p34_01:
     p: 34
-    note: a vast wide data hall seen from above with very long distances between groups of racks.
+    note: a very large data hall seen from above with many long straight rows of tall black server racks.
     w: 1920
     h: 1088
-    setting: a vast wide data
+    setting: a very large data
   cr_p34_02:
     p: 34
     note: plain unmarked orange buckets of small metal modules beside a row of server racks, seen from above at a slant.
@@ -1549,10 +1550,11 @@ images:
     setting: a crate of small
   cr_p41_01:
     p: 41
-    note: a long workbench laid out from a tiny chip at the near end to coils of glass fibre at the far end, a thin flexible purple cable about as thick as a finger between them.
+    note: one tiny square computer chip, one short thin flexible purple cable about as thick as a finger with a flat silver metal plug and one loose coil of hair-thin glass fibre lying side by side on a
+      dark workbench, seen close from above, cool light.
     w: 1920
     h: 1088
-    setting: a long workbench laid
+    setting: one tiny square computer
   cr_p41_02:
     p: 41
     note: aerial view of a single glowing line of light crossing dark countryside from one building toward a far city, the right side clear night sky.
