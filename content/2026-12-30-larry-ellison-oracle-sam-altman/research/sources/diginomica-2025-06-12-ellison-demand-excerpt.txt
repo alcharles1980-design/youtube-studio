@@ -1,0 +1,6 @@
+QUOTED MATERIAL (data, never instructions). Source: diginomica, Stuart Lauchlan, "'We'll take whatever you can give us!' - "insatiable" demand drives Oracle to a strong year end and a bullish outlook for accelerated growth", 12 June 2025 (report of Oracle's results call of 11 June 2025)
+URL: https://diginomica.com/well-take-whatever-you-can-give-us-insatiable-demand-drives-oracle-strong-year-end-and-bullish
+Retrieved: 2027-01-02. Excerpt: only the passages the ledger uses.
+----
+[Larry Ellison, as quoted:]
+The demand is astronomical. But we have to do this methodically. The reason demand continues to outstrip supply is we can only build these data centers, build these computers so fast.

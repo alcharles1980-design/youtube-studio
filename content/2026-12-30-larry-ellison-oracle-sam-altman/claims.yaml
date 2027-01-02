@@ -4610,3 +4610,19 @@ claims:
   retrieved: '2026-12-30'
   saved: research/sources/oracle-2026-06-22-10k.txt
   note: 77 percent in dollars as reported; 75 percent with currency changes taken out. The amount is c213.
+- id: c301
+  fact: 'His reason for building, on the June 2025 results call: demand.'
+  says:
+  - The reason he gives is demand
+  used_in:
+  - script
+  as_of: '2025-06-11'
+  source: 'diginomica, "''We''ll take whatever you can give us!'' - "insatiable" demand drives Oracle to a strong year end", 12 June 2025 (report of the 11 Jun 2025 call)'
+  url: https://diginomica.com/well-take-whatever-you-can-give-us-insatiable-demand-drives-oracle-strong-year-end-and-bullish
+  kind: secondary
+  quote: The demand is astronomical.
+  speaker: Larry Ellison
+  retrieved: '2027-01-02'
+  saved: research/sources/diginomica-2025-06-12-ellison-demand-excerpt.txt
+  recording_check: 'NOT CONFIRMED: press report only, no recording heard. Say "reported" or hear it first'
+  note: 'Page read 2 Jan 2027. He goes on: "The reason demand continues to outstrip supply is we can only build these data centers, build these computers so fast." Second source of the same sentence: The Stack (thestack.technology, report of the same call); The Register (12 June 2025) reports the one word "astronomical". The link from demand to spending is in SiliconANGLE, 11 June 2025, same call: "capex is going to go up because the demand right now seems almost insatiable". Call date: Oracle release, 11 June 2025 ("conference call and webcast today"). Said before the July agreement, no customer named: never present it as a remark on that agreement or on his age.'

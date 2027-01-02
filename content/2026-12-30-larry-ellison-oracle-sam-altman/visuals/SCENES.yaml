@@ -3931,8 +3931,8 @@ scenes:
       at_about_s: 567.33
     layout: photo
     rows:
+    - c301
     - c237
-    - c238
     credit: ILLUSTRATION
     shot:
       framing: medium
@@ -4009,7 +4009,7 @@ scenes:
       angle: ground
       kind: document
       tone: warm
-  source_line: 'Facts: Oracle results call, 9 September 2025, as reported by CRN Asia; Academy of Achievement interview, 22 May 1997.'
+  source_line: 'Facts: diginomica, 12 June 2025; CRN Asia, September 2025; Academy of Achievement interview, 22 May 1997.'
 - paragraph: 36
   scene: b7
   headline: In the filings?

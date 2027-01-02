@@ -447,8 +447,8 @@ scenes:
     set: an empty black leather chair with a completely bare
     s: an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
     rows:
+    - c301
     - c237
-    - c238
   - f: But back in
     'on': But back in
     t: '1997: what keeps him working'
@@ -490,7 +490,7 @@ scenes:
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
-  src: 'Facts: Oracle results call, 9 September 2025, as reported by CRN Asia; Academy of Achievement interview, 22 May 1997.'
+  src: 'Facts: diginomica, 12 June 2025; CRN Asia, September 2025; Academy of Achievement interview, 22 May 1997.'
 - p: 36
   id: b7
   headline: In the filings?
