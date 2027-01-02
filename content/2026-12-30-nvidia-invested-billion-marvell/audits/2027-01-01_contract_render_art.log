@@ -165,7 +165,7 @@ WARN     Weili: "In February 1995, he started Marvell with his wife, Weili Dai, 
 WARN     Wi-Fi: "The next year Marvell sold its Wi-Fi business."
 PASS  FIX-QUOTES: reviewed script = commit 3ecd5096; no changed sentence
 PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
-FAIL  SCREEN-CHANGED: 2027-01-01_fact_review_draft11_r2.md: Screen sha 6445e7422e9c is not the screens now (426c66053a00): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+FAIL  SCREEN-CHANGED: 2027-01-01_fact_review_draft11_r2.md: Screen sha 6445e7422e9c is not the screens now (b2374bb0b8ea): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
 PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 5e10b3c0ad0c62c667ba91d18faf06d2be34ac7a)
 PASS  LINES: voice/lines.json says what script.md says (183 lines)
 PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (183 lines read)
@@ -200,11 +200,11 @@ FAIL  VARIETY MOTION: h01.0 pushes in 1.45 times (at most 1.25: a gentle move)
 FAIL  VARIETY MOTION: h02.1 pushes in 1.4 times (at most 1.25: a gentle move)
 WARN  12 finding(s), first: CHART-COMPLETE: h02.1 is whole for only 1.58 s (a number picture needs 2.5 s)
 PASS  CHART-COMPLETE: 72 graphics, each whole with all its parts before it leaves
-FAIL  GRAPHIC-EMPTY: c5d.0 (from 575.7 s) shows no figure or line for 1.94 s after its frame appears (at most 1 s)
+PASS  GRAPHIC-EMPTY: 72 graphic frames, longest wait for a first figure or line 0.73 s
 PASS  CARD-OVERLAP: 72 drawn boxes inside the frame, none crossing another or a text (488 measured steps)
 FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
-FAIL  CARD-SOURCES c6j: 4.5 comes from row c48 (['10-q']), but the source line "Facts: Lumentum Form 8-K, 2 Mar 2026; joint prospectus, 22 Dec 2026; o" names none of them
-WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_aa2f3927/frame_fill.txt)
+PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
+WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_art3_2026-12-30-nvidia-invested-billion-marvell/frame_fill.txt)
 FAIL  UNIQUE: h00.0 is replaced after 2.37 s (at least 2.5 s a picture)
 FAIL  UNIQUE: h03.2 is replaced after 2.44 s (at least 2.5 s a picture)
 FAIL  UNIQUE: h04.0 is replaced after 2.42 s (at least 2.5 s a picture)
@@ -215,14 +215,14 @@ FAIL  UNIQUE: and 2 more: python3 pipeline/qa/unique_images.py content/2026-12-3
 PASS  ARCHIVE: 0 archive item(s), 0 file(s), 0 chapter(s) with a real subject
 WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
 PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
-PASS  TEXTFIT: 488 step(s) measured, 1967 text boxes (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_aa2f3927)
+PASS  TEXTFIT: 488 step(s) measured, 1968 text boxes (pictures_art3_2026-12-30-nvidia-invested-billion-marvell)
 PASS  CLIPS: 0 clip(s) (the most allowed is 10)
 PASS  SPEND: 99 costs row(s), $7.01 of $7.5; 32 job(s)
 PASS  DISCLOSURE: needed (265 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
 PASS  NEARCOPY: 265 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
 PASS  SCENES: 265 pictures, 121 scene types (biggest 11%), 0 same-scene pair(s) within 30 s, 75 pair(s) anywhere look alike (advice)
 PASS  SHOTS: 265 of 265 pictures labelled, 11 chapter(s), 11 framing+kind combinations
-PASS  PACE (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_aa2f3927): PACE PASS (body, the page as filmed, 31.9 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  PACE (pictures_art3_2026-12-30-nvidia-invested-billion-marvell): PACE PASS (body, the page as filmed, 32.0 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
 PASS  MEDIA-LISTED: 265 media file(s) loaded, 0 not listed or missing
 PASS  TIMINGS: voice/sentences.json matches the lines (183 sentences)
 PASS  LISTEN-BODY: 2027-01-01b_listen_body.md is saved and stamped with the current body timings
@@ -235,7 +235,7 @@ WARN  HOLDS: the plan holds one picture 6.8 s inside a chapter (3:39.2-3:45.9): 
 WARN  HOLDS: the plan holds one picture 6.8 s inside a chapter (11:35.3-11:42.1): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.7 s inside a chapter (13:02.2-13:08.9): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.7 s inside a chapter (15:08.3-15:15.0): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (9:59.3-10:05.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (9:59.2-10:05.4): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (13:57.0-14:03.2): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (5:44.2-5:50.4): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (12:33.3-12:39.5): add a step or a `frac` reveal on the last line (P20)
@@ -245,7 +245,7 @@ WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (16:01.3-16:06.9)
 WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (6:45.1-6:50.6): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (10:26.1-10:31.6): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (13:39.0-13:44.5): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (9:53.7-9:59.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (9:53.6-9:59.0): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (11:24.8-11:30.2): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (15:27.7-15:33.1): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (1:10.0-1:15.3): add a step or a `frac` reveal on the last line (P20)
@@ -262,4 +262,4 @@ WARN  PICTURE-NOTE: 1 finding(s), first: 6 more pictures are doubtful against th
 WARN  LEGIBILITY: 1 finding(s), first: 1 screens have no text of 32 px or more (first at 16:00 body time, "no headline: Most pictures in this video are illustrations m") (python3 pipeline/qa/legibility.py content/2026-12-30-nvidia-invested-billion-marvell)
 FAIL  PICTURES-REVIEW: no pictures review in audits/ (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>); a gate closes on a saved fresh report, never on the showrunner's own look
 
-21 FAIL, 65 WARN  (stage: render)
+19 FAIL, 65 WARN  (stage: render)
