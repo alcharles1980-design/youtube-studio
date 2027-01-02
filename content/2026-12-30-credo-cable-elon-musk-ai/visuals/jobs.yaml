@@ -272,3 +272,17 @@ jobs:
   est_usd: 0.06
   actual_usd: 0.0821
   note: 13 pictures from one reference, job 6b393f138ed4b5948fa62f46, COMPLETED
+- id: credocableel-image-20270102T194354-10373e
+  kind: image
+  model: FLUX.2-klein-4B
+  hardware: a100-large
+  est_usd: 0.1
+  actual_usd: 0.0908
+  note: 20 pictures from one reference, job 6b39537e96fdc27e8a68bbc5, COMPLETED
+- id: credocableel-image-20270102T194927-1a8f3c
+  kind: image
+  model: FLUX.2-klein-4B
+  hardware: a100-large
+  est_usd: 0.09
+  actual_usd: 0.0625
+  note: 6 pictures from one reference, job 6b3954cb96fdc27e8a68bc5c, COMPLETED

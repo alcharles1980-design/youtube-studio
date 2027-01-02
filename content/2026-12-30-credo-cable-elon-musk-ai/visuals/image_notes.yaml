@@ -247,13 +247,13 @@ images:
     setting: a single stage microphone
   cr_p08_01:
     p: 8
-    note: extreme close view of a glowing glass fibre connector half pulled out of a server port, a small gap of blue light between them.
+    note: one thin purple cable ending in one flat silver metal data plug lying a small gap away from a small black socket box with a blue light, close view.
     w: 1920
     h: 1088
     setting: extreme close view of 4
   cr_p08_02:
     p: 8
-    note: the front of a network switch with a row of cables, one single amber warning light glowing among many green ones, close perspective.
+    note: a plain black equipment panel with one empty square port and one small amber light beside it, close view.
     w: 1920
     h: 1088
     setting: the front of a
@@ -387,7 +387,7 @@ images:
     setting: a very large new
   cr_p11_03:
     p: 11
-    note: extreme close view of blue and clear coolant hoses with metal couplings running into the back of a server rack, cool light.
+    note: one thick blue coolant hose with a metal coupling lying on a plain grey workbench, a few water drops beside it, cool light.
     w: 1920
     h: 1088
     setting: extreme close view of 7
@@ -442,7 +442,7 @@ images:
     setting: a long coil of
   cr_p11_12:
     p: 11
-    note: a server rack row where one purple cable hangs from the first rack and ends half way along, dangling short of the last rack, cool light.
+    note: purple cables plugged into three units in one open server rack, the racks beside it closed, cool light.
     w: 1920
     h: 1088
     setting: a server rack row
@@ -460,7 +460,7 @@ images:
     setting: a calm orderly server
   cr_p12_03:
     p: 12
-    note: a tight group of server racks seen from above all joined by neat purple cables, calm green lights.
+    note: server rack fronts with green lights behind mesh doors and one bundle of thin purple cables.
     w: 1920
     h: 1088
     setting: a tight group of
@@ -1279,7 +1279,7 @@ images:
     setting: plain unmarked orange buckets
   cr_p34_03:
     p: 34
-    note: a loose yellow fibre connector hanging from a server port with a dim amber light.
+    note: a yellow glass fibre with its connector lying unplugged beside a dim amber light.
     w: 1920
     h: 1088
     setting: a loose yellow fibre
@@ -1441,13 +1441,13 @@ images:
     setting: a row of electricity
   cr_p38_08:
     p: 38
-    note: extreme close view of a power meter on a server rack with a low green bar beside lit cable plugs.
+    note: a small brushed metal meter with one short green bar, on a dark workbench.
     w: 1920
     h: 1088
     setting: extreme close view of 13
   cr_p38_09:
     p: 38
-    note: extreme close view of neat blue and yellow cables plugged into a server rack with a row of steady green lights.
+    note: one thin purple cable plugged by its flat silver metal data plug into a small black box with one steady green light.
     w: 1920
     h: 1088
     setting: extreme close view of 14
@@ -1478,7 +1478,7 @@ images:
     setting: two equally tall stacks
   cr_p39_03:
     p: 39
-    note: two identical clear glass jars side by side on a wooden desk filled with small green electronic chips, the left jar full to the brim and the right jar filled just a finger lower.
+    note: two identical clear glass jars side by side on a wooden desk, both filled almost level with small green electronic chips.
     w: 1920
     h: 1088
     setting: two nearly equal jars
@@ -1508,7 +1508,7 @@ images:
     setting: a small open black
   cr_p40_05:
     p: 40
-    note: thin yellow glass fibres plugged into a dense patch panel in a data hall, cool light.
+    note: one small silver metal optical module on a white table with one thin yellow glass fibre plugged in and a blue glow where it enters.
     w: 1920
     h: 1088
     setting: thin yellow glass fibres
@@ -1568,7 +1568,7 @@ images:
     setting: a factory line of 2
   cr_p42_01:
     p: 42
-    note: a black headset beside a closed blank notebook and a pen on a dark desk, warm lamp light.
+    note: an empty black office chair behind a wooden desk with one black microphone on a small stand, warm lamp light.
     w: 1920
     h: 1088
     setting: a headset and a notebook
@@ -1580,7 +1580,7 @@ images:
     setting: a tight group of 2
   cr_p42_03:
     p: 42
-    note: a server hall with neat purple cables on the racks, a coil of removed yellow fibre on the floor in front.
+    note: one coil of removed yellow fibre on the pale floor of a data hall in front of closed black server racks.
     w: 1920
     h: 1088
     setting: a server hall with
@@ -1592,7 +1592,7 @@ images:
     setting: one thin purple cable
   cr_p42_05:
     p: 42
-    note: two hands moving small blocks that stand for server racks on a large floor plan of a data hall, pencil cable routes between them, no words.
+    note: three small black wooden blocks standing in a line on a sheet of squared grid paper on a wooden table, seen from above.
     w: 1920
     h: 1088
     setting: two hands moving small
@@ -1605,8 +1605,7 @@ images:
     setting: a data hall seen 2
   cr_p42_07:
     p: 42
-    note: 'a neat row of data centre parts on a dark mat seen from above: thin purple cables with flat silver data plugs, small green circuit boards each with a black chip, and small silver metal optical
-      modules, filling the frame.'
+    note: neat thin purple cables with flat silver data plugs lying side by side on a dark mat, close view.
     w: 1920
     h: 1088
     setting: an orderly display tray
@@ -1619,7 +1618,7 @@ images:
     setting: bright glass thread over cable
   cr_p43_02:
     p: 43
-    note: a server switch with several amber warning lights and loose yellow fibres, cold light.
+    note: a grey equipment panel with one amber light and one short yellow glass fibre lying unplugged on the ledge below.
     w: 1920
     h: 1088
     setting: a server switch with
@@ -1754,7 +1753,7 @@ images:
     setting: a grey cable and
   cr_p46_04:
     p: 46
-    note: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers.
+    note: a black speakerphone with a headset on a table beside a rising line chart printed on paper, no words or numbers.
     w: 1920
     h: 1088
     setting: a black speakerphone with 2

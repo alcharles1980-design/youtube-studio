@@ -304,7 +304,7 @@
   "setting": "extreme close view of 4"
  },
  "cr_p08_02": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
@@ -578,7 +578,7 @@
  "cr_p12_03": {
   "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm",
   "setting": "a tight group of"
@@ -1960,9 +1960,9 @@
   "setting": "a small open black"
  },
  "cr_p40_05": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
   "setting": "thin yellow glass fibres"
@@ -2040,7 +2040,7 @@
   "setting": "a factory line of 2"
  },
  "cr_p42_01": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
@@ -2072,7 +2072,7 @@
   "setting": "one thin purple cable"
  },
  "cr_p42_05": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "aerial",
   "kind": "document",
@@ -2092,7 +2092,7 @@
   "place": "inside",
   "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
+  "tone": "cool",
   "setting": "an orderly display tray"
  },
  "cr_p43_01": {

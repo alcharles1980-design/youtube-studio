@@ -34,7 +34,7 @@ scenes:
     at: BL
     sh: c i g p c
     set: extreme close view of 7
-    s: extreme close view of blue and clear coolant hoses with metal couplings running into the back of a server rack, cool light
+    s: 'one thick blue coolant hose with a metal coupling lying on a plain grey workbench, a few water drops beside it, cool light'
     rows:
     - c13
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Goldman Sachs conference transcript, 10 Sep 2026.'
@@ -156,7 +156,7 @@ scenes:
     at: BL
     sh: m i g p c
     set: a server rack row
-    s: a server rack row where one purple cable hangs from the first rack and ends half way along, dangling short of the last rack, cool light
+    s: 'purple cables plugged into three units in one open server rack, the racks beside it closed, cool light'
     rows:
     - c15
   src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Credo website, 10 Dec 2025; BofA conference transcript, 4 Jun 2026.'
@@ -197,9 +197,9 @@ scenes:
     t: A cluster with no drops
     k: key phrase
     at: TR
-    sh: m i a p w
+    sh: m i g p w
     set: a tight group of
-    s: a tight group of server racks seen from above all joined by neat purple cables, calm green lights
+    s: 'server rack fronts with green lights behind mesh doors and one bundle of thin purple cables'
     rows:
     - c14
   src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Barclays conference transcript, 10 Dec 2025.'

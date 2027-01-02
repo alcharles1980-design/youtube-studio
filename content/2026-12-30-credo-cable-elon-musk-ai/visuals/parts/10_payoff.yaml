@@ -24,7 +24,7 @@ scenes:
     at: TR
     sh: m i g p c
     set: a server switch with
-    s: a server switch with several amber warning lights and loose yellow fibres, cold light
+    s: 'a grey equipment panel with one amber light and one short yellow glass fibre lying unplugged on the ledge below'
     rows:
     - c12
     - c21
@@ -347,7 +347,7 @@ scenes:
     at: TR
     sh: c i g p w
     set: a black speakerphone with 2
-    s: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers
+    s: 'a black speakerphone with a headset on a table beside a rising line chart printed on paper, no words or numbers'
     g:
       list:
       - n: •

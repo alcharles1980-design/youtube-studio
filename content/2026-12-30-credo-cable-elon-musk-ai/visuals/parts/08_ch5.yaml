@@ -130,7 +130,7 @@ scenes:
     at: BL
     sh: c i g p c
     set: a loose yellow fibre
-    s: a loose yellow fibre connector hanging from a server port with a dim amber light
+    s: 'a yellow glass fibre with its connector lying unplugged beside a dim amber light'
     rows:
     - c216
   - f: But its links

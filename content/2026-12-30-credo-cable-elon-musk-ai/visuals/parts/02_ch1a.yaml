@@ -181,7 +181,7 @@ scenes:
     at: BL
     sh: c i g p c
     set: extreme close view of 4
-    s: extreme close view of a glowing glass fibre connector half pulled out of a server port, a small gap of blue light between them
+    s: 'one thin purple cable ending in one flat silver metal data plug lying a small gap away from a small black socket box with a blue light, close view'
     rows:
     - c17
   - f: which engineers
@@ -189,9 +189,9 @@ scenes:
     t: Engineers call it a flap
     k: label
     at: TR
-    sh: m i g p w
+    sh: c i g p w
     set: the front of a
-    s: the front of a network switch with a row of cables, one single amber warning light glowing among many green ones, close perspective
+    s: 'a plain black equipment panel with one empty square port and one small amber light beside it, close view'
     rows:
     - c17
   - f: That sounds harmless

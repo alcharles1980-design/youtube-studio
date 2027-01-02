@@ -1002,7 +1002,7 @@ scenes:
     - c17
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: photo
@@ -1833,7 +1833,7 @@ scenes:
     shot:
       framing: medium
       place: inside
-      angle: aerial
+      angle: ground
       kind: photo
       tone: warm
   source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Barclays conference transcript, 10 Dec 2025.'
@@ -6507,9 +6507,9 @@ scenes:
     - c131
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
       tone: cool
   - file: visuals/backgrounds/cr_p40_06.jpg
@@ -6778,7 +6778,7 @@ scenes:
     - c257
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: wide
       place: inside
       angle: ground
       kind: photo
@@ -6874,7 +6874,7 @@ scenes:
     - c121
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: aerial
       kind: document
@@ -6920,7 +6920,7 @@ scenes:
       place: inside
       angle: aerial
       kind: photo
-      tone: warm
+      tone: cool
   source_line: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'
 - paragraph: 43
   scene: po1
