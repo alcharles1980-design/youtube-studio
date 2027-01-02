@@ -133,6 +133,6 @@ To prepare and send to him next (not asked yet):
 ## Brakes and settings (`ops/engine.json`)
 - Videos in production (an open box before the package stage): **3** of 5 allowed.
 - A new topic starts: **only when Albert says which** (`start_without_asking`).
-- Spend logged for 2027-01: **$6.78** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
+- Spend logged for 2027-01: **$6.79** (a paid run above $3 needs his recorded yes; brake at $40 a month, $7.5 a video, $16 for 2026-12-17-spacex-filings-story; `sessions/costs.csv`, a row counts for a video when its `what` names the folder).
 - Title mix of the next 10 topics: **8 use "Explained Like You're 5"** (over half; Albert, 14 Dec 2026: "we will edit those as we go along", so each title is looked at again when its video is packaged: channel/GROWTH.md, "Title mix").
 - Last policy re-check: 2026-12-13 (every 60 days). Last demand scan: 2026-12-13 (every 31 days).
