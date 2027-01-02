@@ -1,10 +1,10 @@
 # 52 art-director to showrunner: pictures round 4 (draft 15, 2 Jan 2027)
-- Done: REAL 1-6 and cosmetics 7-14 of audits/2027-01-02_pictures_review_draft15_r4.md fixed; whole body walked; 2 mirrored pairs replaced (p25_07/p29_06, p29_03/p32_04); labels above the player bar. Opening not touched. Final pictures commit 33811258.
-- Checks: final commit, local: near_copy, scene_similarity, OCR, note_match (0 FAIL), text_fit (0 FAIL), screen_selfcheck from ops/picture-selfcheck (0 FAIL, 10 WARN), plan_holds 0 FAIL; shot_kind 1 FAIL (approved hook, P1-P2). Cloud pack is of 76e82e32, one commit of picture fixes behind, so the gates will not read it; it was red for hook items only (VARIETY, UNIQUE, ARCHIVE, SHOTS). contract_check: audits/2027-01-02_contract_check_render_pictures_draft15_round5.txt (14 FAIL: pack missing for this commit, stale reviews, ARCHIVE, SHOTS).
-- Doubts: 8 "no" left in the table (black cable is the failed first try; no budget to redraw the rest). Several pictures were cropped, mirrored or recoloured by hand. $0.126 of the round's $0.29 went on an image job that timed out.
-- For next stage: run one pictures pack on the final commit, then the pictures review. The Facts lines now sit higher (bottom 88 px).
-- Definition of done: not met until a pack of the final commit and a fresh review pass; hook VARIETY / UNIQUE / SHOTS and the ARCHIVE checker are open.
-- Suggestion: NEW - text_fit should fail a label in the bottom 8% and a source line that covers a label (111 pictures had one in the previous pack and nothing said so).
+1. **Done:** REAL 1-6 and cosmetics 7-14 of audits/2027-01-02_pictures_review_draft15_r4.md fixed; whole body walked; 2 mirrored pairs replaced (p25_07/p29_06, p29_03/p32_04); labels above the player bar. Opening not touched. Final pictures commit 33811258.
+2. **Checks:** final commit, local: near_copy, scene_similarity, OCR, note_match (0 FAIL), text_fit (0 FAIL), screen_selfcheck from ops/picture-selfcheck (0 FAIL, 10 WARN), plan_holds 0 FAIL; shot_kind 1 FAIL (approved hook, P1-P2). Cloud pack is of 76e82e32, one commit of picture fixes behind, so the gates will not read it; it was red for hook items only (VARIETY, UNIQUE, ARCHIVE, SHOTS). contract_check: audits/2027-01-02_contract_check_render_pictures_draft15_round5.txt (14 FAIL: pack missing for this commit, stale reviews, ARCHIVE, SHOTS).
+3. **Doubts:** 8 "no" left in the table (black cable is the failed first try; no budget to redraw the rest). Several pictures were cropped, mirrored or recoloured by hand. $0.126 of the round's $0.29 went on an image job that timed out.
+4. **For the next stage:** run one pictures pack on the final commit, then the pictures review. The Facts lines now sit higher (bottom 88 px).
+5. **Definition of done met:** not met until a pack of the final commit and a fresh review pass; hook VARIETY / UNIQUE / SHOTS and the ARCHIVE checker are open.
+6. **Suggestion:** NEW - text_fit should fail a label in the bottom 8% and a source line that covers a label (111 pictures had one in the previous pack and nothing said so).
 
 "No" found in this round and left, per question (found / left): a 17 / 3; b 21 / 2; c 111 / 0 (measured on the previous pack); d 7 / 0; e 2 runs / 0; f 16 / 3. Counts for a, b, d and f are from looking, not from a tool.
 
