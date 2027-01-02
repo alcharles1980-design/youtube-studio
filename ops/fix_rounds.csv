@@ -203,3 +203,4 @@ date,area,event,real,findings,source,sha
 2027-01-02,pictures,review,1,second-1,docs/reviews/picture-selfcheck_review2.md,66b15ea1eb2094f55195382d49444168a48145ab0ddd6ecc938e93c01d0df271
 2027-01-02,pictures,review,0,,docs/reviews/picture-selfcheck_review3.md,2e89f63653a717883e6e848419d2c969f2990cddae01a61315176550a7bf30ee
 2027-01-02,ship-checks,review,1,stall-1,docs/reviews/redesign-second-report_review1.md,c511a4adba93b768c1c73a4d441cf7d851b340612542eaa1dc21ca4fa66dcdea
+2027-01-02,ship-checks,review,0,,docs/reviews/redesign-second-report_review2.md,19f81fcfb624c3be49ebac391474aa0e4ad363c71bd93bc9da2c53db687c8b66
