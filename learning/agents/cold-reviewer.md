@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i132 NEW -> have `opening_check.py` NUMBER_HOLDS also flag any on-screen number that is not in the spoken... -> no check yet
 - i175 NEW -> have contract_check.py fail any claims.yaml row in the R14 section whose `says` is empty... -> no check yet
 - i591 NEW -> have build_scenes.py fail when a chart is fully drawn for under 2.5 s, when... -> no check yet
-- i916 NEW -> have contract_check warn when a spoken percentage fall or rise comes from two dated... -> no check yet
-- i918 NEW -> have a check flag any spoken share count that has no percentage of the... -> no check yet
-- i919 NEW -> have ai_tells flag two things: a comparison whose base figure is never spoken, and... -> no check yet
+- i949 NEW -> have contract_check warn when a spoken percentage fall or rise comes from two dated... -> no check yet
+- i951 NEW -> have a check flag any spoken share count that has no percentage of the... -> no check yet
+- i952 NEW -> have ai_tells flag two things: a comparison whose base figure is never spoken, and... -> no check yet
 - ... and 25 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
