@@ -1222,15 +1222,15 @@
   },
   {
    "path": "visuals/backgrounds/or_p39_01.jpg",
-   "sha256": "c53c964503a62dae229f2b9e885654638dfc6c71f4155973e7bd9e048ad5f1dd",
-   "size": 760769,
+   "sha256": "c92422d4f740d31ea3670139602e8aa0d5073577195275a6adce9cf2695812cd",
+   "size": 519424,
    "hf_path": "videos/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/or_p39_02.jpg",
-   "sha256": "c92422d4f740d31ea3670139602e8aa0d5073577195275a6adce9cf2695812cd",
-   "size": 519424,
+   "sha256": "c53c964503a62dae229f2b9e885654638dfc6c71f4155973e7bd9e048ad5f1dd",
+   "size": 760769,
    "hf_path": "videos/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p39_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3021,15 +3021,15 @@
   },
   {
    "path": "visuals/depth/or_p39_01.png",
-   "sha256": "bf24ba2a207c2d7d5231ba1e038ac84d37c1fb6f0e96290516f096a68c85496b",
-   "size": 183639,
+   "sha256": "3ea469cd32a63d4fbf637836988bc3a647c563851049ecdcc2b203baac52f69f",
+   "size": 228742,
    "hf_path": "videos/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/or_p39_02.png",
-   "sha256": "3ea469cd32a63d4fbf637836988bc3a647c563851049ecdcc2b203baac52f69f",
-   "size": 228742,
+   "sha256": "bf24ba2a207c2d7d5231ba1e038ac84d37c1fb6f0e96290516f096a68c85496b",
+   "size": 183639,
    "hf_path": "videos/2026-12-30-larry-ellison-oracle-sam-altman/visuals/depth/or_p39_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
