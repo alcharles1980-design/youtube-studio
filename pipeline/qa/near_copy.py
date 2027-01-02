@@ -126,6 +126,41 @@ def mirrored(video):
     return flipped_pairs({n: f for n in sharp_names(video) if (f := ip.image_path(video, n))})
 
 
+OK_FILE = 'visuals/screen_selfcheck_ok.yaml'
+
+
+def reviewed(video):
+    """-> {(check, where, text)} the findings read and found fine. An entry needs the exact text and a reason of 15+ characters; none stands for "not measured"."""
+    import yaml
+    f = pathlib.Path(video) / OK_FILE
+    ok = (yaml.safe_load(f.read_text()) or []) if f.is_file() else []
+    return {(str(e.get('check')), str(e.get('where')), str(e['text'])) for e in ok if isinstance(e, dict) and e.get('text') and str(e.get('where')) != '-'
+            and 'not measured' not in str(e['text']) and len(str(e.get('reason') or '').strip()) >= 15}
+
+
+def opening_only(video):
+    """pictures shown only in an opening Albert approved and pinned: they cannot change without a new yes."""
+    import opening_pin, scene_plan
+    if opening_pin.gate(video) is None: return set()
+    from hookcount import hook_count
+    n = hook_count(video); hook, body = set(), set()
+    for sc, _, p, _ in scene_plan.pictures(video): (hook if sc['paragraph'] < n else body).add(pathlib.PurePosixPath(str(p.get('file'))).stem)
+    return hook - body
+
+
+def mirrored_findings(video):
+    """-> [(level, first picture, message)]: FAIL, or NOTE when both are the pinned opening's, or WARN when reviewed. The one wording both checks use."""
+    pairs = mirrored(video)
+    if not pairs: return []
+    pinned = opening_only(video); fine = reviewed(video); out = []
+    for a, b, _ in pairs:
+        m = f'{a} and {b} are the same picture, one of them flipped (pictures {sha256_of(ip.image_path(video, a))[:12]} and {sha256_of(ip.image_path(video, b))[:12]}): make one of them again'
+        if a in pinned and b in pinned: out.append(('NOTE', a, f'(approved opening) {m}'))
+        elif ('mirrored-copy', a, m) in fine: out.append(('WARN', a, f'(reviewed exception) {m}'))
+        else: out.append(('FAIL', a, m))
+    return out
+
+
 def run(video, plan=None):
     T = ip.targets(); pl = plan or ip.plan(video); pics = ip.picture_list(pl['steps']); cache = ip.ROOT / T['r19']['scene']['cache_dir']
     hashes = {}
@@ -136,7 +171,8 @@ def run(video, plan=None):
             except Exception as e: pl['notes'].append(f'{p["name"]}: could not be read ({type(e).__name__})')
     f, w, i = analyse(pics, hashes, T)
     if pathlib.Path(video).resolve().name >= MIRROR_SINCE:
-        try: f += [f'NEARCOPY: {a} and {b} are the same picture, one of them flipped ({n} matching points)' for a, b, n in mirrored(video)]
+        try:
+            for level, _, m in mirrored_findings(video): (f if level == 'FAIL' else w).append(f'NEARCOPY: {m}' if level == 'FAIL' else f'NEARCOPY: {level} {m}')
         except ImportError: f.append('NEARCOPY: mirrored copies were not compared: pip install opencv-python-headless (requirements-tests.txt)')
     return f, w + [f'NEARCOPY: {n}' for n in pl['notes']], i
 

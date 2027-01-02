@@ -39,16 +39,47 @@ def fails(found, check=None): return [m for s, c, w, m in found if s == 'FAIL' a
 def source(line, rows): return sc.source_lines(video([scene([pic(rows=rows)], line)]), ROWS)
 
 
-def test_source_line_wrong_company_date_and_missing_document():
-    assert fails(source('Facts: Credo call, 4 Mar 2026 (third-party transcript).', ['c1']))
-    assert fails(source('Facts: Barclays conference transcript, 10 Dec 2025.', ['c2']))      # the screen's own row is a year earlier
-    assert fails(source('Facts: Credo release, 31 Dec 2026.', ['c4']))                        # a list of releases is no release
+def lines(line, ledger, used):
+    rows = [{'id': f'c{n}', 'source': src, 'kind': 'primary'} for n, src in enumerate(ledger)]
+    return sc.source_lines(video([scene([pic(rows=[f'c{n}' for n in used])], line)]), rows)
 
 
-def test_source_line_right_ones_pass():
-    for line, rows in (('Facts: Broadcom call, 4 Mar 2026 (third-party transcript).', ['c1']), ('Facts: Barclays conference transcript, 11 Dec 2024; our sum.', ['c2']),
-                       ('Facts: Credo investor site, read 31 Dec 2026; Credo Form 10-Q, 2 Dec 2026.', ['c4', 'c5'])):
-        assert not source(line, rows), (line, source(line, rows))
+# the true catches of the reviews: (the line, the ledger, the rows the screen uses)
+CREDO10K = 'Credo, Form 10-K for the year to 2 May 2026, filed 15 Jun 2026'
+BROADCOM = 'Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The Motley Fool'
+WRONG = [('Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.', [BROADCOM, CREDO10K], [0, 1]),
+         ('Facts: Barclays conference transcript, 10 Dec 2025.', ['Barclays Global Technology Conference, 11 Dec 2024, Bill Brennan', 'Barclays Global Technology Conference, 10 Dec 2025'], [0]),
+         ('Facts: Credo release, 31 Dec 2026; Credo results, 1 Dec 2026.', ['Credo, second-quarter results, 1 Dec 2026 (Form 8-K)', 'Credo investor site, list of events and list of press releases, read 31 Dec 2026',
+                                                                            'Credo, press release "Credo Reports First Quarter Results", 1 Sep 2026'], [0, 1, 2]),
+         ('Facts: Credo Form 8-K, 30 Nov 2022.', ['Credo, press release "Credo Reports Second Quarter Results", 30 Nov 2022'], [0])]
+
+
+def test_source_line_contradictions_fail():
+    for line, ledger, used in WRONG:
+        assert fails(lines(line, ledger, used)), (line, lines(line, ledger, used))
+
+
+# the nine lines of the Anthropic film that review 1 found wrongly failed, and the Nvidia call: (item, the screen's row)
+SENATE = 'US Senate Judiciary subcommittee, "Oversight of A.I.", 25 Jul 2023, S. Hrg. 118-108, official transcript'
+LETTER = 'Anthropic, PBC, response letter to SEC staff (DRSLTR), 10 Jul 2026'
+RIGHT = [('letter to the SEC, 10 Jul 2026', [LETTER]), ('letter to the SEC, 10 Jul 2026', [LETTER]), ('letter to the SEC, 10 Jul 2026', [LETTER]),
+         ('US Senate hearing record, S. Hrg. 118-108', [SENATE]), ('US Senate hearing record, S. Hrg. 118-108', [SENATE]), ('US Senate hearing record', [SENATE]),
+         ('FLI Podcast, 4 Mar 2022', ['Future of Life Institute Podcast, "Daniela and Dario Amodei", 4 Mar 2022, publisher transcript']),
+         ('NYT DealBook recording, 3 Dec 2025', ['New York Times DealBook Summit, 3 Dec 2025, captions of the recording']),
+         ('OPB/NPR and Bloomberg Government, 16 Dec 2026', ['OPB / NPR, "States sue", 16 Dec 2026', 'Bloomberg Government, "States Sue AI Giants", 16 Dec 2026']),
+         ("Anthropic prospectus, founders' letter, 18 Nov 2026", ['Founder letter signed by all seven co-founders, inside the prospectus (Form 424B4) dated 18 Nov 2026', 'Anthropic, PBC, final prospectus (Form 424B4), dated 18 Nov 2026']),
+         ('Nvidia Q3 call, 19 Nov 2025', ['NVIDIA Corporation, third quarter fiscal 2026 earnings call, 19 Nov 2025'])]
+
+
+def test_source_line_other_wordings_never_fail():
+    for item, ledger in RIGHT:
+        found = lines(f'Facts: {item}.', ledger + ['Credo, Form 10-K, 15 Jun 2026'], range(1 if 'founders' in item else len(ledger)))
+        assert not fails(found), (item, found)
+
+
+def test_source_line_right_ones_are_silent():
+    assert not lines('Facts: Broadcom call, 4 Mar 2026; our sum.', [BROADCOM], [0])
+    assert not lines('Facts: Credo Form 10-K, 15 Jun 2026.', [CREDO10K], [0])
 
 
 def doc(text): return sc.own_words(video([scene([pic(layout='chart', graphic={'lines': [{'text': text, 'claim': 'c5'}]})])]), ROWS)
@@ -130,10 +161,78 @@ def test_mirrored_copy():
     assert [(x, y) for x, y, _ in got] == [('a', 'b')], got
 
 
-def test_reviewed_exception_needs_a_reason():
-    v = video([scene([pic()])]); f = [('FAIL', 'edge', 'a1.0', 'm')]
-    (v / sc.OK_FILE).write_text(yaml.safe_dump([{'check': 'edge', 'where': 'a1.0', 'reason': 'short'}])); assert sc.excused(v, f) == f
-    (v / sc.OK_FILE).write_text(yaml.safe_dump([{'check': 'edge', 'where': 'a1.0', 'reason': 'read on the still, it is clear'}])); assert sc.excused(v, f)[0][0] == 'WARN'
+def entry(v, **e):
+    (v / nc.OK_FILE).write_text(yaml.safe_dump([{'check': 'edge', 'where': 'a1.0', 'text': 'label "x"', 'reason': 'read on the still, it is clear', **e}]))
+
+
+def test_reviewed_exception_is_one_finding():
+    v = video([scene([pic()])]); f = [('FAIL', 'edge', 'a1.0', 'label "x"')]
+    entry(v); assert sc.excused(v, f)[0][0] == 'WARN'
+    assert sc.excused(v, [('FAIL', 'edge', 'a1.0', 'label "new words"')])[0][0] == 'FAIL'
+    for bad in ({'reason': 'short'}, {'text': ''}):
+        entry(v, **bad); assert sc.excused(v, f) == f, bad
+    gone = [('FAIL', 'edge', '-', 'not measured: no built page')]
+    entry(v, where='-', text=gone[0][3]); assert sc.excused(v, gone) == gone
+
+
+def mirror_film(partner_seed=1):
+    """h0.0 and h0.1 in the hook (paragraph 0), a1.0 in the body; b is a flipped."""
+    import cv2
+    v = video([dict(scene([pic(1), pic(2)], sid='h0'), paragraph=0), scene([pic(3)])])
+    a = shapes(1)
+    for n, im in ((1, a), (2, shapes(5)), (3, shapes(6))): cv2.imwrite(str(v / f'visuals/backgrounds/p{n}.jpg'), im)
+    (v / 'voice/lines.json').write_text(json.dumps([{'p': 0, 'text': 'x', 'sec': 'hook'}, {'p': 1, 'text': 'y', 'sec': 'one'}]))
+    return v, a
+
+
+def put(v, n, im):
+    import cv2
+    cv2.imwrite(str(v / f'visuals/backgrounds/p{n}.jpg'), im)
+
+
+def pinned(fn):
+    import opening_pin, hookcount
+    old = opening_pin.gate, hookcount.hook_count
+    opening_pin.gate, hookcount.hook_count = (lambda v: object()), (lambda v: 1)
+    try: return fn()
+    finally: opening_pin.gate, hookcount.hook_count = old
+
+
+def test_mirrored_pair_in_a_pinned_opening_is_a_note():
+    v, a = mirror_film(); put(v, 2, a[:, ::-1])
+    assert [l for l, *_ in nc.mirrored_findings(v)] == ['FAIL']                        # not pinned
+    assert [l for l, *_ in pinned(lambda: nc.mirrored_findings(v))] == ['NOTE']
+    f, w, _ = pinned(lambda: nc.run(v))
+    assert not [x for x in f if 'flipped' in x] and [x for x in w if 'NOTE' in x and 'flipped' in x], (f, w)
+    put(v, 2, shapes(5)); put(v, 3, a[:, ::-1])                                       # one hook, one body
+    assert [l for l, *_ in pinned(lambda: nc.mirrored_findings(v))] == ['FAIL']
+
+
+def test_mirrored_exception_is_tied_to_both_pictures():
+    v, a = mirror_film(); put(v, 3, a[:, ::-1])
+    (level, where, text), = nc.mirrored_findings(v); assert level == 'FAIL'
+    (v / nc.OK_FILE).write_text(yaml.safe_dump([{'check': 'mirrored-copy', 'where': where, 'text': text, 'reason': 'the two halves of one scene, meant'}]))
+    assert [l for l, *_ in nc.mirrored_findings(v)] == ['WARN'] and not [x for x in nc.run(v)[0] if 'flipped' in x]
+    import cv2
+    put(v, 3, cv2.GaussianBlur(a[:, ::-1].copy(), (3, 3), 0))                          # another partner, same name
+    assert [l for l, *_ in nc.mirrored_findings(v)] == ['FAIL']
+
+
+def test_pinned_opening_turns_other_findings_into_warnings():
+    v = video([dict(scene([word(1, 'Two things')], 'Facts: Barclays conference transcript, 10 Dec 2025.', sid='h0'), paragraph=0)])
+    (v / 'claims.yaml').write_text(yaml.safe_dump({'claims': ROWS}))
+    (v / 'visuals/SCENES.yaml').write_text(yaml.safe_dump({'scenes': [dict(scene([pic(rows=['c2'])], 'Facts: Barclays conference transcript, 10 Dec 2025.', sid='h0'), paragraph=0)]}))
+    level = lambda: [s for s, c, w, m in sc.run(v) if c == 'source-line']
+    assert level() == ['FAIL'] and pinned(level) == ['WARN']
+
+
+def test_edge_without_a_text_measurement_is_not_measured():
+    v = video([scene([pic(rows=['c1'])])])
+    old = sc.scene_plan.built_pages, sc.measured
+    sc.scene_plan.built_pages, sc.measured = (lambda video, work=None: page(tag('A label'))), (lambda video, work: None)
+    try: found = sc.run(v)
+    finally: sc.scene_plan.built_pages, sc.measured = old
+    assert [m for s, c, w, m in found if c == 'edge' and s == 'FAIL' and 'not measured' in m], found
 
 
 def test_whole_run_without_a_built_page_fails_as_not_measured():

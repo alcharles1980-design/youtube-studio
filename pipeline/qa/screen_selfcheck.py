@@ -4,10 +4,11 @@
   python3 pipeline/qa/screen_selfcheck.py content/<folder> [--work WORK] [--quiet]
 
 Scene films (visuals/SCENES.yaml) dated SINCE or later; others are not judged. --work: a pictures pack or its _work folder (default: the newest pack of the video).
-  FAIL source-line     an item of a screen's "Facts:" line is no document of claims.yaml (publisher, kind, date), or it gives another date than the row that screen uses
+  FAIL source-line     an item of a screen's "Facts:" line contradicts the rows that screen uses: another date or kind of document for the same publisher, or another company's
+                       document named as this one.  WARN: an item it cannot match
   FAIL own-words       a highlighted line of a document card is not word for word in the quote of its claims row (found only in the saved source file: WARN)
   FAIL short-label     a label or card is up for under 1.0 s on the built page
-  FAIL mirrored-copy   two pictures shown sharp are the same picture, one of them flipped (near_copy.mirrored)
+  FAIL mirrored-copy   two pictures shown sharp are the same picture, one of them flipped (near_copy.mirrored_findings).  NOTE: both only in a pinned opening
   FAIL number-voice    a picture draws figures, the voice in its time says a figure of the same unit, and none of the drawn ones is said in or around it
   FAIL card-run        two one-line word cards in a row.  WARN: more than three full-screen graphics in a row; a list row that only dates the row before it
   FAIL edge            a line of a label (a "tag") is outside the frame, or more than half a line into the bottom 8% (the player bar), by the measured boxes (textfit.json).
@@ -18,7 +19,8 @@ Scene films (visuals/SCENES.yaml) dated SINCE or later; others are not judged. -
 Left alone: the source line itself (edge), and the opening. textfit.json measures the body page only; the opening's source lines do not start "Facts:"; findings on
 hook pictures are WARN when the opening is pinned (opening_pin.gate).
 No built page or no text measurement: short-label, number-voice and edge FAIL as not measured.
-A finding read and found fine: visuals/screen_selfcheck_ok.yaml, a list of {check: <name>, where: <as printed>, reason: "<15+ characters>"}; it then prints as a WARN."""
+A finding read and found fine: visuals/screen_selfcheck_ok.yaml, a list of {check: <name>, where: <as printed>, text: "<the message as printed>", reason: "<15+ characters>"};
+it then prints as a WARN. Changed words, another partner or a changed picture bring the FAIL back; "not measured" is never excused."""
 import hashlib, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pic_common as pc, scene_plan
@@ -26,7 +28,6 @@ import pic_common as pc, scene_plan
 SINCE = '2026-12-30'
 SHORT_S, BOTTOM = 1.0, 0.92 * 1080
 INTO = 25      # half a small label line: a line whose box only dips into the zone by less is still read, and is a WARN
-OK_FILE = 'visuals/screen_selfcheck_ok.yaml'
 
 
 def judged(video):
@@ -104,16 +105,23 @@ def items_of(line):
     return out
 
 
-def publisher_of(r, who):
+def publisher_of(r, who, some=False):
+    """the row's source holds every publisher word of the item (some: any of them)."""
     src = flat(r.get('source'))
-    return all(re.search(r'\b' + re.escape(flat(ALIAS.get(w, w))) + r'\b', src) or re.search(r'\b' + re.escape(flat(w)) + r'\b', src) for w in who)
+    held = [any(re.search(r'\b' + re.escape(flat(x)) + r'\b', src) for x in (w, ALIAS.get(w, w))) for w in who]
+    return any(held) if some else all(held)
+
+
+def names_kind(r, k):
+    """the row's source says it is this kind of document."""
+    src = str(r.get('source') or '')
+    if k == 'release' and re.search(r'\blist of\b', src, re.I): return False      # a list of releases is not a release (a "release" of 31 Dec that never was)
+    return bool(re.search(KINDS[k][1], src, re.I))
 
 
 def kind_of(r, kinds):
     """a filing, call or conference must say so in the row's source; a "release" or "website" may also be a company's page that names no kind."""
-    src = str(r.get('source') or ''); has = lambda k: re.search(KINDS[k][1], src, re.I)
-    if 'release' in kinds and re.search(r'\blist of\b', src, re.I): kinds = kinds - {'release'} or {'none'}      # a list of releases is not a release (a "release" of 31 Dec that never was)
-    return not kinds or any(k in KINDS and (has(k) or (k in SOFT and not any(has(h) for h in KINDS if h not in SOFT))) for k in kinds)
+    return not kinds or any(names_kind(r, k) or (k in SOFT and not any(names_kind(r, h) for h in KINDS) and not re.search(r'\blist of\b', str(r.get('source') or ''), re.I)) for k in kinds)
 
 
 def claim_ids(x):
@@ -133,25 +141,52 @@ def scene_rows(scene, by_id):
     return [by_id[i] for i in sorted(ids) if i in by_id]
 
 
+def contradiction(item, who, kinds, ds, mine, items, leading):
+    """-> why the item contradicts the rows this screen uses, else None. Only three readings count, each against a row whose source says clearly what it is:
+    the same publisher and kind with another date; the same publisher and date as another kind of filing; another company's document of that kind and date.
+    A spelling, an acronym or a word this cannot place is no contradiction."""
+    if not kinds or not ds or re.search(r'\band (earlier|later)\b', item): return None
+    dated = lambda r, want: any(same_date(d, row_dates(r)) for d in want)
+    ours = [r for r in mine if publisher_of(r, who)]
+    if any(publisher_of(r, who, some=True) and kind_of(r, kinds) and dated(r, ds) for r in mine) and all(any(dated(r, [d]) for r in mine) for d in ds): return None
+    same = [r for r in ours if any(names_kind(r, k) for k in kinds)]
+    spare = [r for r in same if row_dates(r) and not any(publisher_of(r, w) and kind_of(r, k) and dated(r, d) for _, w, k, d in items)]
+    if spare and any(not dated_by(same, d) for d in ds): return f'the row this screen uses, {spare[0]["id"]}, is "{str(spare[0].get("source"))[:110]}"'
+    hard = [k for k in kinds if k not in SOFT]
+    other_kind = [r for r in ours if who and dated(r, ds) and any(names_kind(r, k) for k in KINDS)]
+    if hard and other_kind and not any(kind_of(r, kinds) for r in ours if dated(r, ds)): return f'the row this screen uses, {other_kind[0]["id"]}, is another kind of document: "{str(other_kind[0].get("source"))[:110]}"'
+    if set(who) & leading:
+        theirs = [r for r in mine if named(r) and not publisher_of(r, who, some=True) and any(names_kind(r, k) for k in kinds) and dated(r, ds)]
+        if theirs and not any(kind_of(r, kinds) and dated(r, ds) for r in mine if publisher_of(r, who, some=True)): return f'that document on this screen is row {theirs[0]["id"]}, another company\'s: "{str(theirs[0].get("source"))[:110]}"'
+    return None
+
+
+def named(r):
+    """the row's source begins with a name ("Broadcom Inc.,"), so whose document it is can be read; "Founder letter signed by all seven founders, ..." cannot."""
+    head = str(r.get('source') or '').split(',')[0].split()
+    return 0 < len(head) <= 6 and all(w[:1].isupper() or w.lower() in ('and', 'of', '&') for w in head)
+
+
+def dated_by(rows, d): return any(same_date(d, row_dates(r)) for r in rows)
+
+
 def source_lines(video, rows):
     by_id = {str(r.get('id')): r for r in rows}; out = []
     docs = [r for r in rows if r.get('source') and r.get('kind') != 'own']
+    leading = {(flat(r.get('source')).split() or [''])[0] for r in docs} - {'', 'us', 'the', 'a', 'our'}      # the names sources begin with: the companies this ledger knows
     for sc in scene_plan.scenes(video):
         line = str(sc.get('source_line') or ''); sid = str(sc.get('scene'))
         if not line.startswith('Facts:'): continue
         mine = [r for r in scene_rows(sc, by_id) if r in docs]; items = items_of(line)
-        fits = lambda r, who, kinds, ds: publisher_of(r, who) and kind_of(r, kinds) and (not ds or any(same_date(d, row_dates(r)) for d in ds))
         for item, who, kinds, ds in items:
             if not who and not kinds: continue
-            cand = [r for r in docs if publisher_of(r, who) and kind_of(r, kinds)]
-            lost = sorted(d for d in ds if not any(same_date(d, row_dates(r)) for r in cand))
-            if lost or not cand:
-                near = next((r for r in mine if publisher_of(r, who) and kind_of(r, kinds)), None) or next(iter(cand), None)
-                out.append(('FAIL', 'source-line', sid, f'"{item}": no claims.yaml row is this document (publisher, kind and date)' + (f'; row {near["id"]} reads "{str(near.get("source"))[:110]}"' if near else '')))
-            elif not any(fits(r, who, kinds, ds) for r in mine):
-                other = [] if re.search(r'\band (earlier|later)\b', item) else [r for r in mine if publisher_of(r, who) and kind_of(r, kinds) and ds and not any(fits(r, w, k, d) for _, w, k, d in items)]
-                if other: out.append(('FAIL', 'source-line', sid, f'"{item}": the row this screen uses, {other[0]["id"]}, is "{str(other[0].get("source"))[:110]}"'))
-                else: out.append(('WARN', 'source-line', sid, f'"{item}": the document is in claims.yaml, but no row this screen uses is from it'))
+            fits = lambda r: publisher_of(r, who) and kind_of(r, kinds)
+            if all(any(fits(r) and (d is None or same_date(d, row_dates(r))) for r in mine) for d in (ds or [None])): continue
+            why = contradiction(item, who, kinds, ds, mine, items, leading)
+            if why: out.append(('FAIL', 'source-line', sid, f'"{item}": {why}'))
+            elif all(any(fits(r) and (d is None or same_date(d, row_dates(r))) for r in docs) for d in (ds or [None])):
+                out.append(('WARN', 'source-line', sid, f'"{item}": the document is in claims.yaml, but no row this screen uses is from it'))
+            else: out.append(('WARN', 'source-line', sid, f'"{item}": not matched to a row of claims.yaml (publisher, kind and date): read it'))
     return out
 
 
@@ -371,15 +406,14 @@ def person_near_name(video, rows, opening):
 # ---------- 4. mirrored ----------
 def mirrored(video):
     import near_copy
-    return [('FAIL', 'mirrored-copy', a, f'{a} and {b} are the same picture, one of them flipped ({n} matching points): make one of them again') for a, b, n in near_copy.mirrored(video)]
+    return [(level, 'mirrored-copy', a, m) for level, a, m in near_copy.mirrored_findings(video)]
 
 
 def excused(video, found):
-    import yaml
-    f = pathlib.Path(video) / OK_FILE
-    ok = (yaml.safe_load(f.read_text()) or []) if f.is_file() else []
-    fine = {(str(e.get('check')), str(e.get('where'))) for e in ok if isinstance(e, dict) and len(str(e.get('reason') or '').strip()) >= 15}
-    return [('WARN', c, w, f'(reviewed exception) {m}') if s == 'FAIL' and (c, w) in fine else (s, c, w, m) for s, c, w, m in found]
+    """a FAIL read and found fine: the entry holds that finding's exact text (a mirrored pair's text names both pictures' fingerprints). Never a "not measured"."""
+    import near_copy
+    fine = near_copy.reviewed(video)
+    return [('WARN', c, w, f'(reviewed exception) {m}') if s == 'FAIL' and (c, w, m) in fine else (s, c, w, m) for s, c, w, m in found]
 
 
 def run(video, work=None):
@@ -438,7 +472,7 @@ def main(a):
         if f.name == 'page.html' and '--quiet' not in a_in: print(f'SELFCHECK: page read: {f}')
     for s, c, w, m in sorted(found, key=lambda x: x[0] != 'FAIL'):
         if s == 'FAIL' or '--quiet' not in a: print(f'{s} SELFCHECK {c} {w}: {m}')
-    f = sum(x[0] == 'FAIL' for x in found); w = len(found) - f
+    f = sum(x[0] == 'FAIL' for x in found); w = sum(x[0] == 'WARN' for x in found)
     print(f'SELFCHECK: {"FAIL" if f else "PASS"}: {f} FAIL, {w} WARN')
     return 1 if f else 0
 

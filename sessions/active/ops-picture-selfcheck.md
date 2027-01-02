@@ -6,7 +6,7 @@ Branch: ops/picture-selfcheck
 Status: building
 
 ## Next step
-- python3 scripts/review.py launch code review of ops/picture-selfcheck, then bash scripts/after_pass.sh
+- fresh review 2 of ops/picture-selfcheck (confirm check-1 to check-3), then bash scripts/after_pass.sh
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: the picture self-check by machine (screen_selfcheck.py)
 Status: building
-Next step: python3 scripts/review.py launch code review of ops/picture-selfcheck, then bash scripts/after_pass.sh
+Next step: fresh review 2 of ops/picture-selfcheck (confirm check-1 to check-3), then bash scripts/after_pass.sh
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)

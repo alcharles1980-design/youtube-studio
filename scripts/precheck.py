@@ -135,11 +135,11 @@ def screen_selfcheck(v, ctx):
     """(2 Jan 2027) what the first pictures reviews kept finding, found by machine before a review is asked for. A FAIL counts; every WARN is listed under the table."""
     r, why = sh([sys.executable, QA / 'screen_selfcheck.py', v], env=ctx.get('env'), timeout=900)
     if r is None: return 'FAIL', why
-    out = r.stdout.splitlines(); bad = [l for l in out if l.startswith('FAIL SELFCHECK ')]; warn = [l for l in out if l.startswith('WARN SELFCHECK ')]
+    out = r.stdout.splitlines(); bad = [l for l in out if l.startswith('FAIL SELFCHECK ')]; warn = [l for l in out if l.startswith(('WARN SELFCHECK ', 'NOTE SELFCHECK '))]
     ctx.get('warns', []).extend(bad + warn)
     if r.returncode not in (0, 1) or 'Traceback' in r.stderr or not out or not out[-1].startswith('SELFCHECK:'): return 'FAIL', 'crashed: ' + last(r.stdout + r.stderr)
-    if bad: return 'FAIL', f'{len(bad)} FAIL, {len(warn)} WARN (listed below): {bad[0][15:]}'
-    return ('NOTE' if warn else 'PASS'), f'{len(warn)} WARN to read, listed below' if warn else out[-1]
+    if bad: return 'FAIL', f'{len(bad)} FAIL, {len(warn)} WARN or NOTE (listed below): {bad[0][15:]}'
+    return ('NOTE' if warn else 'PASS'), f'{len(warn)} WARN or NOTE to read, listed below' if warn else out[-1]
 
 
 def screen_audit(v, ctx):
