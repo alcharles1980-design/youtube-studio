@@ -155,7 +155,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (Held by a check: `retake_passages.py swap` never overwrites a pick; the Hugging Face pick folders have no check yet (INBOX i044): the box below.)
 - [ ] **voice-producer** PILOT_LESSONS 80 -> every pick folder is on Hugging Face `videos/<folder>/voice/picks/<name>/` and listed in media.json (no check: i044)
 - [ ] Hook punches and effects (`voice/hook_punch.json`, `pipeline/audio/sfx.py` -> `voice/hook_mix.wav`): at most 2-3 slammed phrases; effects sparse, none over serious lines (R13)
-  - R13 -> no sound effects for now: run `sfx.py` with `[]` (Albert, 1 Jan 2027)
+  - R13 -> no sound effects for now: `sfx.py` gets a file holding `[]` (Albert, 1 Jan 2027); an opening he approved is never re-mixed
 - [ ] Seam and hold check run again on pages built from the real voice timings
 - [ ] (on trial) `python3 pipeline/qa/contract_check.py content/<folder>` again, now with the voice timings: 0 FAIL and the TIMINGS line passes (the lines, the pictures and the voice still agree before anything is rendered)
 

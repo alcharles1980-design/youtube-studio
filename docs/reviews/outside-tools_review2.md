@@ -1,0 +1,24 @@
+# Review 2 of the skills taken from fifteen outside video tools: the fixes for the twelve-lines count and the stop on sound effects
+
+Area: ship-checks
+Branch ops/outside-tools, commit a552853c19f83db66f1e50dc708047eb65df3754 (on record as ready for review). Fresh reviewer. Diff read from 9c2070ec.
+
+REAL findings: 1
+
+| Id | Label | File and line | Failure path | Fix |
+|---|---|---|---|---|
+| tools2-1 | REAL | `pipeline/voice/README.md` lines 24-30 (step 7); `content/_template/README.md` lines 69, 95-96 and 107; `.claude/skills/capital-unwrapped-brand/SKILL.md` lines 92-94 | The stop is now on the rule, the gate table, the process page, the status box and the voice-producer's card, but not on the three pages that hold the actual steps. The voice README, which the card orders read in full as "the steps", still says to make "a sparse effects list", mix it with `hook_sfx.json`, and put "hits on the biggest numbers, a whoosh only where the story turns". The template's README gives the same command, and the engine copies that page into every new film folder as its "how to change the voice". The brand skill says the hook "gets ... sparse code-made effects". Someone re-voicing a hook from the film's README or the skill (the main chat, another AI) never opens the voice-producer's card, follows the command, and adds the sounds the owner refused. No check looks for effects. This is the first review's second finding, left on other pages. | The same dated line at each of the three places. In the two READMEs put it beside the command, with an empty list file in place of `hook_sfx.json`. |
+| tools2-2 | safe-but-noted | `content/_template/status.md` line 158; also `.claude/agents/voice-producer.md` line 21 and `channel/QUALITY_STANDARD.md` line 53 | The box is in section 7, after the opening is approved in 4b, and says to run `sfx.py` with no exception for an approved opening; only RULES.md has it. The run rewrites `hook_mix.wav`. On Oracle's approved opening the new file no longer matches the fingerprint in its pin, so the render would refuse ("not the narration of the pinned opening"). It is loud, and copying `hook.wav` back repairs it (the two are the same file today), so nothing wrong reaches a viewer. | Add: "not when the opening is already approved: keep its `hook_mix.wav`". |
+| tools2-3 | cosmetic | same three lines | "run `sfx.py` with `[]`" read literally fails: the first argument is a file name (`FileNotFoundError: '[]'`). PRODUCTION_PROCESS.md words it rightly ("an empty events list"). | "with a file holding `[]`". |
+| tools2-4 | cosmetic | `channel/BENCHMARK.md` line 28, `channel/CHECKLIST.md` line 51, `channel/RULES.md` lines 127 and 130 | They still mention sparse effects. The benchmark describes a finished film, the checklist line points to the rule, and the rule carries the stop right below, so nobody is misled for long. | Optional: "(none for now)" on the checklist line. |
+
+## The four questions
+1. **Fixed at the cause?** The count: yes. The card says "every line of" and gives no number (the list has 16). The stop on sounds: on the five main pages yes, on the three step pages no (tools2-1).
+2. **Is `sfx.py` with an empty list true and harmless?** True: with a file holding `[]` it adds nothing. On the hooks of Marvell, Credo, Oracle and Anthropic the output is the same voice at one steady gain (the rest is about 82 dB below), the same length, at -16.0 LUFS. It writes two channels where the hook had one, 2.8 dB lower in each, which I suspected would leave the opening quieter than the body. It does not: joined by the render's own steps, hook and body sit within 0.2 LUFS of each other on all three films that have a body. Harmless to new openings; for an approved one see tools2-2.
+3. **Contradictions:** tools2-1, and the missing exception in tools2-2. The other changed pages agree.
+4. **The rest of the diff:** right. The garbled skill row is gone and its fingerprint entry updated; the decision line matches the owner's words of 17:15 ET; `screen_selfcheck.py` exists and takes the folder as written; the fix-rounds row matches the first review.
+
+## What I ran
+`ready_for_review.py --was`; the whole diff; a search of channel, agent cards, skills, template, docs, pipeline and scripts for effects, sounds and `sfx`; `sfx.py` with an empty list on a test tone and on copies of four real hooks in /tmp, then the finished-voice step and the join from `render_tail.py`; the pin's fingerprint against the output. Tests `test_skill_headers`, `test_agents_paths`, `test_docs_order`, `test_opening_check`, `test_ids`, `test_rules_kb`, `test_approve_flow`: pass. `state.py check`: current. Trial merge with main: clean. `tests/check_repo.py` was started; its result is not relied on here. No paid job, no edit other than this report.
+
+Verdict: FAIL
