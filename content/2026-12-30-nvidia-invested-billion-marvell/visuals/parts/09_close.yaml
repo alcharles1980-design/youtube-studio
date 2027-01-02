@@ -56,9 +56,9 @@ scenes:
     t: "As of 30 December 2026"
     k: "date"
     at: "TR"
-    sh: c i g p w
-    set: "open blank diary with ribbon"
-    s: "an open diary with completely blank cream pages and a red ribbon bookmark lying on a wooden desk beside a capped pen, warm lamp light, nothing written or printed."
+    sh: m i g p c
+    set: "cluster of press microphones, mirrored backdrop"
+    s: "a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close."
     rows: ["c245"]
     g: {"title": "NEXT RESULTS", "list": [{"n": 1, "text": "No date yet", "on": "which had"}, {"n": 2, "text": "As of 30 December 2026", "on": "30th"}]}
   - f: "They'll show"
@@ -100,21 +100,16 @@ scenes:
   headline: Owner, partner, rival
   src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
-  - f: But Nvidia is now
-    'on': all at once
-    t: Part-owner, partner and competitor
-    k: sum
-    at: LB
-    sh: m i g p w
-    set: three coloured threads
-    s: three coloured threads twisted into one cord on a wooden table
-    rows: [c01, c10, c23]
-    g:
-      list:
-      - {n: 1, text: 'Part-owner: preferred shares', 'on': part-owner}
-      - {n: 2, text: 'Partner: NVLink Fusion', 'on': partner}
-      - {n: 3, text: 'Competitor: its annual report', 'on': competitor}
-      title: NVIDIA, ALL AT ONCE
+  - f: "But Nvidia is now"
+    'on': "all at once"
+    t: "Part-owner, partner and competitor"
+    k: "sum"
+    at: "LB"
+    sh: w o g p c
+    set: "two rival network switches face to face, mirrored backdrop"
+    s: "two sleek black network switch boxes standing face to face on a dark laboratory bench like opponents, one lit with vivid green indicator lights and the other with vivid red lights, short plain cables, dramatic side light, completely unmarked cases, no writing, no logos."
+    rows: ["c01", "c10", "c23"]
+    g: {"list": [{"n": 1, "text": "Part-owner: preferred shares", "on": "part-owner"}, {"n": 2, "text": "Partner: NVLink Fusion", "on": "partner"}, {"n": 3, "text": "Competitor: its annual report", "on": "competitor"}], "title": "NVIDIA, ALL AT ONCE"}
   - {f: for education, 'on': for education, t: Education only. Not investment advice., k: label, at: BL, sh: c i g d c, set: open notebook and pen, s: 'an open blank notebook with a pen on a quiet desk, soft lamp'}
 - p: 43
   id: cz2c

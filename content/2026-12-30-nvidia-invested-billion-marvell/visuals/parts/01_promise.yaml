@@ -32,9 +32,9 @@ scenes:
     t: "$3.16bn of sales, Aug to Oct 2026"
     k: "figure"
     at: "TR"
-    sh: w i g p c
-    set: "wafer factory clean room"
-    s: "a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off"
+    sh: w o a p w
+    set: "data hall campus at golden hour, mirrored backdrop"
+    s: "aerial golden hour view of a huge data centre campus with long white halls and substations."
     rows: ["c170"]
     g: {"design": "number", "id": "c170", "label": "of sales, three months to 31 October 2026", "places": 2, "about": true}
     id: "mv_p04_02"
@@ -48,9 +48,9 @@ scenes:
     t: "$84 of every $100: data centres"
     k: "figure"
     at: "LB"
-    sh: c i g p w
-    set: "coins in two piles"
-    s: "one large heap and one small heap of gold coins on a dark wooden table seen from above"
+    sh: m i g p w
+    set: "cash bundles edge on, mirrored backdrop"
+    s: "a high wall of tightly banded cash bundles seen edge on from the side so only the cut paper edges show, pale green paper edges with blank white paper bands, filling the whole frame, warm side light, close."
     rows: ["c175"]
     g: {"rings": [{"share": 0.84, "shown": "84%", "label": "of sales, Aug to Oct 2026: data centres", "claim": "c175", "on": "84", "colour": "yellow"}]}
     id: "mv_p04_03"

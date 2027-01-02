@@ -23,9 +23,10 @@ scenes:
     k: "date"
     at: "TR"
     sh: m i g p c
-    set: "boardroom screen with four blank company tiles"
-    s: "a boardroom seen from the back with a large wall screen showing four plain empty coloured rectangles in a row, empty chairs, dim light, no lettering."
+    set: "server hall starting to light up, mirrored backdrop"
+    s: "a dark server hall seen down its length, only the nearest row of tall cabinets has just lit up with bright blue lights while all the rows behind are still dark.."
     rows: ["c138"]
+    g: {"title": "HIS SLIDE", "terms": [{"big": "FOUR", "small": "companies to consider buying", "claim": "c138", "on": "four names", "colour": "yellow"}], "ops": [""]}
   - f: "and Marvell went"
     id: "mv_p17_04"
     'on': "and Marvell"
@@ -50,39 +51,31 @@ scenes:
     set: two chip buildings side by side
     s: two modern technology company buildings side by side linked by a glass bridge, clear morning
     rows: [c144, c261]
-  - f: another chip maker
-    'on': 6 billion
-    t: About $6bn, cash and shares
-    k: figure
-    at: TR
-    sh: m i g p c
-    set: armoured cash truck
-    s: a heavy grey armoured cash truck parked outside a bank vault entrance with its back doors open and plain canvas bags inside, cool morning light, blank panels
-    rows:
-    - c144
-    g:
-      design: number
-      id: c144
-      label: for Cavium, announced November 2017
-      places: 0
-      about: true
+  - f: "another chip maker"
+    'on': "6 billion"
+    t: "About $6bn, cash and shares"
+    k: "figure"
+    at: "TR"
+    sh: w o a p w
+    set: "huge cloud data halls at dawn, mirrored backdrop"
+    s: "aerial view of several enormous data centre halls along a river at dawn, mist."
+    rows: ["c144"]
+    g: {"design": "number", "id": "c144", "label": "for Cavium, announced November 2017", "places": 0, "about": true}
 - p: 18
   id: c3c
   headline: 85% of the company, he says
   src: 'Facts: A Bit Personal podcast, 20 Feb 2026; BDC glossary, 17 Sep 2024.'
   pics:
-  - f: Murphy puts that
-    'on': 85 percent
-    t: 85% of enterprise value, his figure
-    k: figure
-    at: LB
-    sh: c i g p w
-    set: coins almost all moved
-    s: a long table where most coins have been pushed into one big pile at the far side leaving a thin row behind
-    rows: [c145]
-    g:
-      rings:
-      - {share: 0.85, shown: 85%, label: 'of Marvell''s enterprise value, by his account', claim: c145, 'on': '85', colour: yellow}
+  - f: "Murphy puts that"
+    'on': "85 percent"
+    t: "85% of enterprise value, his figure"
+    k: "figure"
+    at: "LB"
+    sh: c i g p c
+    set: "design lab bench with wafer, mirrored backdrop"
+    s: "a silicon wafer on a lab bench under a magnifying lamp with colourful reflections."
+    rows: ["c145"]
+    g: {"rings": [{"share": 0.85, "shown": "85%", "label": "of Marvell's enterprise value, by his account", "claim": "c145", "on": "85", "colour": "yellow"}]}
   - f: "whole company"
     'on': "whole company"
     t: "Enterprise value: debts added, cash off"
@@ -168,18 +161,16 @@ scenes:
   headline: The price of Inphi
   src: 'Facts: Marvell''s keynote video, 2 Jun 2026; joint release, 29 Oct 2020.'
   pics:
-  - f: Murphy puts the price
-    'on': 10 billion
-    t: '$10bn, his figure: partly in shares'
-    k: figure
-    at: TR
-    sh: m i g p c
-    set: ship loaded with crates
-    s: a cargo ship loaded with containers at a dock in hazy light, seen from high up
-    rows: [c150, c149]
-    g:
-      terms:
-      - {big: $10bn, small: 'Murphy''s figure, paid partly in Marvell shares', claim: c150, 'on': 10 billion, colour: yellow}
+  - f: "Murphy puts the price"
+    'on': "10 billion"
+    t: "$10bn, his figure: partly in shares"
+    k: "figure"
+    at: "TR"
+    sh: w i g p c
+    set: "long data hall aisle, mirrored backdrop"
+    s: "a very long empty aisle of server racks with blue and white status lights running to a vanishing point."
+    rows: ["c150", "c149"]
+    g: {"terms": [{"big": "$10bn", "small": "Murphy's figure, paid partly in Marvell shares", "claim": "c150", "on": "10 billion", "colour": "yellow"}]}
 - p: 20
   id: c3f
   headline: 'His verdict: home runs'
@@ -243,11 +234,12 @@ scenes:
     t: "About $2.68bn of losses, our sum"
     k: "figure"
     at: "TR"
-    sh: m i g p c
-    set: "coins draining through a funnel"
-    s: "gold coins pouring through a brass funnel into a dark bowl, side light"
+    sh: m i g p w
+    set: "reporter typing in a newsroom, mirrored backdrop"
+    s: "a journalist seen from behind typing in a busy bright newsroom, screens turned away from view, warm light."
     rows: ["c163", "c256"]
     g: {"design": "number", "id": "c256", "label": "net losses over five years (our sum)", "places": 2, "about": true}
+    people: true
 - p: 20
   id: c3h
   headline: Writing down bought companies
@@ -259,9 +251,9 @@ scenes:
     t: "The write-down beat the net loss"
     k: "sum"
     at: "LB"
-    sh: c i g p w
-    set: "half deflated red balloon"
-    s: "one big red party balloon half deflated and wrinkled lying on a dark wooden table, cool side light, close"
+    sh: w o a p w
+    set: "three cloud campuses, mirrored backdrop"
+    s: "three separate large white data centre campuses seen from high up across green farmland."
     rows: ["c246", "c161", "c162"]
     g: {"title": "YEARS TO FEBRUARY", "bars": [{"label": "Charge, 2024", "value": 1097900000, "shown": "$1,097.9m", "claim": "c246", "on": "writing down", "colour": "yellow"}, {"label": "Net loss, 2024", "value": 933400000, "shown": "$933.4m", "claim": "c161", "on": "the value", "colour": "orange"}, {"label": "Charge, 2025", "value": 1052600000, "shown": "$1,052.6m", "claim": "c246", "on": "what it", "colour": "yellow"}, {"label": "Net loss, 2025", "value": 885000000, "shown": "$885.0m", "claim": "c162", "on": "bought", "colour": "orange"}]}
   - f: "That's a"
@@ -270,9 +262,9 @@ scenes:
     t: "A paper charge: no cash went out"
     k: "key phrase"
     at: "TR"
-    sh: c i g p w
-    set: "closed wallet on a desk"
-    s: "a closed brown leather wallet with its strap fastened lying untouched on a dark green desk blotter, soft window light, close."
+    sh: m i g p c
+    set: "server rack with cables pulled out, mirrored backdrop"
+    s: "an open data centre server rack with two of its server units pulled out and replaced by smaller custom boards, technician tool cart beside it, blue light.."
     rows: ["c246", "c161", "c162"]
     g: {"title": "WHAT A WRITE-DOWN IS", "list": [{"n": 1, "text": "A charge on paper", "on": "That's a"}, {"n": 2, "text": "No cash goes out", "on": "no cash"}]}
 - p: 21
@@ -296,9 +288,9 @@ scenes:
     t: "Yearly sales, about three and a half times (our sum)"
     k: "sum"
     at: "TR"
-    sh: w i g p w
-    set: "small sapling beside a tall young tree"
-    s: "a small sapling in a clay pot standing beside a much taller young tree in a larger clay pot, against a plain blue wall in bright sunlight, no lettering."
+    sh: c i g p c
+    set: "rack of many maker boxes, mirrored backdrop"
+    s: "a tall server rack filled with differently shaped grey boxes, one box lit green."
     rows: ["c139", "c140", "c141"]
     g: {"title": "YEARLY SALES", "bars": [{"label": "Year to Jan 2017", "value": 2317674000, "shown": "$2.3bn", "claim": "c139", "on": "yearly sales", "colour": "cyan"}, {"label": "Year to Jan 2026", "value": 8194600000, "shown": "$8.19bn", "claim": "c140", "on": "three and", "colour": "yellow"}]}
   - f: "in his first year"
@@ -321,9 +313,9 @@ scenes:
     t: "$2.67bn net profit that year"
     k: "figure"
     at: "TR"
-    sh: w i g p c
-    set: "gold coins filling a glass vase"
-    s: "a tall clear glass vase filled to the brim with gold coins on a bright sunlit office desk, warm morning light"
+    sh: c i g p w
+    set: "laser beam across bench, mirrored backdrop"
+    s: "a thin red laser beam crossing an optics bench past small lenses and mounts."
     rows: ["c164"]
     g: {"design": "number", "id": "c164", "label": "net profit, year to January 2026", "places": 2, "about": true}
     id: "mv_p21_03"
@@ -356,9 +348,9 @@ scenes:
     t: "But not yet a steady profit"
     k: "key phrase"
     at: "BL"
-    sh: c i g p c
-    set: "wobbling stack of coins"
-    s: "a tall slightly leaning stack of coins on a windowsill about to tip, cool light"
+    sh: w i g p c
+    set: "one engineer at night in a big lab, mirrored backdrop"
+    s: "a single anonymous engineer seen from far behind, small in a large dark chip laboratory at night, one bench lamp on, huge empty room, wide.."
     rows: ["c163", "c164", "c165"]
     id: "mv_p21_06"
     g: {"title": "OUR VIEW", "list": [{"n": 1, "text": "More sales", "on": "but hadn't"}, {"n": 2, "text": "No steady profit yet", "on": "steady"}]}

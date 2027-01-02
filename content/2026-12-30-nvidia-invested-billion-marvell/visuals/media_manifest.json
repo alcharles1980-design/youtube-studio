@@ -200,15 +200,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p04_02.jpg",
-   "sha256": "df4be8dcdfc4510f5b81ce0800178917cebd0faa788f8f9600b47e8b46ea0a22",
-   "size": 450118,
+   "sha256": "dbb1b869529b0d36732bca4a6ef81a8f74721dae675e9b0329a07f009f6e9831",
+   "size": 421535,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p04_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p04_03.jpg",
-   "sha256": "694807ed5b0dfa2375a5a228ed66c306ea5d301e8eec1df3bfe6b18240945221",
-   "size": 603101,
+   "sha256": "f4cedbbf77cdd86060d3cb02704db265d86759f658c0f99e78a7c1a6f1557fbd",
+   "size": 315687,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p04_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -522,8 +522,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p13_03.jpg",
-   "sha256": "abb062bda8d63416e62d5def9647d75caed58cec327a659e8887dd001ead7b22",
-   "size": 532118,
+   "sha256": "979f0d02935d5c9f04ae8365ffbfb2c8be1f8f0d3658137d3235fd796ba8e2a5",
+   "size": 169012,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p13_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -571,8 +571,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p15_03.jpg",
-   "sha256": "51ef963f41b60a651390354e1f9aeaec126b3c5e365ffafddc3f3e196c154f3a",
-   "size": 109841,
+   "sha256": "9bbb9f7d1ae10f8f6ec110830f9ee879472d66da37f9af7ab78cb09ad7f4599d",
+   "size": 228978,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p15_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -613,8 +613,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p17_02.jpg",
-   "sha256": "94233f3aaa81d3aa8500d30320b250263059e638b5d6d9f39452b4821ebd45a9",
-   "size": 318997,
+   "sha256": "625a775e35397694bd43cd7e14cdd7035a1944081b2d36293fc906ea2045a77a",
+   "size": 247348,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p17_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -641,15 +641,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p18_02.jpg",
-   "sha256": "17747b354c34596b2a2d516d0e5036aa32b565f89bee360e6842ad2d0dafc9eb",
-   "size": 399748,
+   "sha256": "96163209ecbde0b73d453a3dc6c646e64b60df341e808903833b54716372cc07",
+   "size": 350321,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p18_03.jpg",
-   "sha256": "4ccc72949e65d118807175bfa7be5f4c62ec2f86017b3f0e0ae82ad84544c93c",
-   "size": 479854,
+   "sha256": "85eb17e75ee1e27d51d1771595bbd84f845111a4b7f8ad9c11160f627e704083",
+   "size": 238832,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -704,8 +704,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p19_05.jpg",
-   "sha256": "bff7d25f00c454dca8e54f3b03345487bff746bc9e9af4ff3afdee11f3e8ba70",
-   "size": 624108,
+   "sha256": "e22b8a6f39a077a981ee400f428ec0487165406537779aa846302ba45c5557fc",
+   "size": 311139,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p19_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -739,15 +739,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p20_05.jpg",
-   "sha256": "f0e2b8e3f2b664f4b85cd8980df4ed89e2a9b88cdb7de3365e10419f34d897c0",
-   "size": 483581,
+   "sha256": "d1308843a37831b697fbae3dc1ab88603c388e6f0e2996c48a595c82fba9f660",
+   "size": 245313,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p20_06.jpg",
-   "sha256": "af161644f2ff30db161367bc3f1dff3bc6bd4834ce62c8003d123718a7d34c70",
-   "size": 383091,
+   "sha256": "38e0d053e43cd67fa3e40c380c4b308e0b852626579f2653c6657284f64f4f0a",
+   "size": 322465,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -767,15 +767,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p20_31.jpg",
-   "sha256": "3a59242e50022d94053ffd70956710d5e49e8a5a96f9793bca39aa3c9cdf4cd5",
-   "size": 99153,
+   "sha256": "068ae8a06dd971965fb05f2f2f6a83f75a5f6432314310044e14fd3eba15c59d",
+   "size": 190164,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_31.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p20_32.jpg",
-   "sha256": "e01e66c242ebfc4a879569a2d411e0e6af9ac2474d23bed1b3d798af1f3466c6",
-   "size": 100726,
+   "sha256": "03e566f66ef41d57283b52de092c0df9cf72fc3c65229e7d7c317b80d33c3acc",
+   "size": 300545,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_32.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -795,8 +795,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p21_03.jpg",
-   "sha256": "fcc7bbd9eab9d8f372b50ec4f481022b76095350ac50d1418b904847734c369d",
-   "size": 336085,
+   "sha256": "a288cb232245d036525edc2f24625bf6668a800e21f5cae1ebd9b5f585c380d8",
+   "size": 217236,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -816,8 +816,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p21_06.jpg",
-   "sha256": "216d5ea9459a81c5162cbce0134447685fb91d8f0dcb90293a972f577c5f4b5d",
-   "size": 113462,
+   "sha256": "7f9e6f0d8ffe3a46c67d92e41d514fa64e4c73e3d3948d9acca8ebefaf7506f1",
+   "size": 292021,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -942,15 +942,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p24_03.jpg",
-   "sha256": "34ade12d1da3c11887c16ac5a2ce0437ebae284ab293df52d8561196185816a0",
-   "size": 829290,
+   "sha256": "0f9aee28d69dbcc1abab70bcb9ca0cda74ebb6eaf9804617ce809cee4ea04619",
+   "size": 357058,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p24_04.jpg",
-   "sha256": "924672806a9d9a1b770ac202385a08e6572fe853946b24538a70dc06ff8863ee",
-   "size": 115704,
+   "sha256": "790ee4e75cc267549c1dd215cc25b01156d99773e2cb7053cdace016a562d08b",
+   "size": 370617,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1110,8 +1110,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p27_04.jpg",
-   "sha256": "285fc5f61d825c10d80cdc2d61609c440bc290522f21821dbaf146d6db45e681",
-   "size": 152151,
+   "sha256": "241dfc7a6ec3d4f1b59a067a8a154b9222ddeed7a46e9028b2314ecf0dd6b8b9",
+   "size": 297461,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p27_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1124,8 +1124,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p28_01.jpg",
-   "sha256": "efa8a1f8d759279b49b90b3c3445927765be4b5b1fcbaf0bb109ceb0973b7ff6",
-   "size": 124263,
+   "sha256": "21a6d302bd8b3a5db5715192f4e5992156fd073a5f50c661ceed1a70f4ac2e9d",
+   "size": 357217,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1201,8 +1201,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p29_01.jpg",
-   "sha256": "bb11a501889d432e98bcef272925fb8f565997afcd7a52421a174250aa4c6a45",
-   "size": 111461,
+   "sha256": "8aebfcdd461e6d0f30b685d1917cf92eeb4731166a243e2e6eb351e8c468b5ae",
+   "size": 191939,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1215,8 +1215,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p29_03.jpg",
-   "sha256": "a2d4cd5b6047b83b0bb13b71abf9d2c3cff8c5b0b0445add5a2636ec966f6226",
-   "size": 819341,
+   "sha256": "536d082d30f0c6ed0f34f12df5accaa179fa2edca55d1d350010723fafe3ac25",
+   "size": 212253,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1236,8 +1236,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p29_06.jpg",
-   "sha256": "0315452eb6b1f3b156de92548aaf5224a4514e4942678d95447d86cebf198264",
-   "size": 493386,
+   "sha256": "5ff07d049ab7f4e78cc5f94936c539a85c69a308def77ff9236863a3a0b2a1ea",
+   "size": 273760,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1257,22 +1257,22 @@
   },
   {
    "path": "visuals/backgrounds/mv_p29_09.jpg",
-   "sha256": "ba582c4f89720a53a4c62b6cadbf1335f3cdd910a35fece3f4c0198f63e2840c",
-   "size": 113259,
+   "sha256": "6543e8fa340df66c7c7ad07b74994d89e8c4fd67fe9d5ab064facab66642396c",
+   "size": 286707,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_09.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p29_10.jpg",
-   "sha256": "772121b8ee5f3dc444a2d0a4349db76875d89fc395c5bf5390f4978b0a4e21c0",
-   "size": 473863,
+   "sha256": "8a18a441dc634f80329cc14b968704d30cf660c0a2622b73dbee971425ffb186",
+   "size": 402923,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_10.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p30_01.jpg",
-   "sha256": "5ec0b384a26f328b07dd7034430987ac84bbac7d632881a0816677998d78faea",
-   "size": 142003,
+   "sha256": "995c9bde508a44eb106b11b1e3b4ef7d2cd1fcc00f4a148055ff282031e5f566",
+   "size": 314656,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1292,8 +1292,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p30_04.jpg",
-   "sha256": "74030edd0d6f5d21fc71102510fd7977c143c5f357658610ca53d63e79ebaaf5",
-   "size": 979301,
+   "sha256": "1e7b3edbaa0755f456049f7b88c1649478389763f37fb33111e581d71d1c74e8",
+   "size": 411655,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1320,8 +1320,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p30_08.jpg",
-   "sha256": "d2ee53245a4b4c3bf0f8b6b16c8bd553d7f7b83194f1ac2a0c4107458be1d885",
-   "size": 87955,
+   "sha256": "22834667b736c0e14b11bc1c6b58051068ffc2c46266b338f2690eda5fa230e7",
+   "size": 269992,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1390,15 +1390,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p31_08.jpg",
-   "sha256": "951c4c4de72ca679ce5d43bec81fa87eb8ba20cac7ce32db77dbea905a2dd7c1",
-   "size": 464370,
+   "sha256": "0089bfa5a8c8d1831e59cd0d0ee35d2f3cedebdb8f5ad23fc02f53f5612f4b46",
+   "size": 386981,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p31_09.jpg",
-   "sha256": "6322ab1c1978a7df9911c4b4a050c75c32c37e499b3dd93477104af57e0e26ce",
-   "size": 493379,
+   "sha256": "f019a9c792a658d0e3184628e41d656580ee9a920e1e2f7f03faed97de932da0",
+   "size": 304410,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_09.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1418,15 +1418,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p32_02.jpg",
-   "sha256": "18089c3b0dd75b0145ad110ac64a61fc5ffb1db5f87005b55c5216b9f31e2e31",
-   "size": 929930,
+   "sha256": "2060b19eef2ca07c8660f754c28ed2be375c8450fc7413bf6450a3a719ce5216",
+   "size": 251436,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p32_03.jpg",
-   "sha256": "12fa33f89c0b63feb16759e9fec60d4dfa9a37fcc5779af915652ed5646dcbda",
-   "size": 369526,
+   "sha256": "66e278c0c793629bab7fc6fb8710c20b03949f7265f6546c1d50f79a07f299ff",
+   "size": 350663,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1446,8 +1446,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p32_06.jpg",
-   "sha256": "5c2bba82eedaf3f7542ca28d6dc46f480273bacbfc3d1322dfcf0f0a81119cab",
-   "size": 368958,
+   "sha256": "a6038f325daadcef91fc19a6a86698c8ecc447dba5d562734e2ec4669585da6b",
+   "size": 182419,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1488,8 +1488,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p32_12.jpg",
-   "sha256": "57e6d8b910f7b3a41675a36421d91c1396d40cf0c1980253f73736214d5bf48a",
-   "size": 697933,
+   "sha256": "bf8146695d89bb307a7824203634b1796e6dc109a2b6f8bd4f3a29fb257970c6",
+   "size": 269860,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_12.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1502,22 +1502,22 @@
   },
   {
    "path": "visuals/backgrounds/mv_p32_30.jpg",
-   "sha256": "038b565da86281a449441b61def6d2acaf395e4fd3ced50c57d61d7a3104fd85",
-   "size": 100177,
+   "sha256": "4217110a9a2df5f151bce071605d6ef6d61628910b6d7be7fa7fb72c9e51205f",
+   "size": 485301,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_30.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p33_01.jpg",
-   "sha256": "03f5af8b1b499cb42b064bc2958d97fcac551d92dea2a322b2e73cb52342a78f",
-   "size": 112338,
+   "sha256": "a7411f03ad38558c16d06776dd9251bd8ffe9332c123f8a4686e4dff1456b992",
+   "size": 207515,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p33_02.jpg",
-   "sha256": "013f8fe3bc0cf3ada23f73b5509b635680a203dc2c30874bd86923e8cfb8da2d",
-   "size": 554239,
+   "sha256": "8e403f432a5d823d3d278ba5ffe3e8a97947038f8ed69183b6e6ab33b0bd7b26",
+   "size": 239881,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1544,8 +1544,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p33_06.jpg",
-   "sha256": "6ab4e044c2da0b0a9604765c0ea5c56e36a92761fbc62fbfc003c6f4c5f49592",
-   "size": 95340,
+   "sha256": "528b3b757ec496c80cf69bdd9c5b6e9aba0c0ff52516cfd09df3015119eeb995",
+   "size": 235661,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1579,8 +1579,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p34_02.jpg",
-   "sha256": "59cfcc674a96c4b8d2916631938bed06a772ef60d878059eaeb904b912a9d7b2",
-   "size": 529816,
+   "sha256": "cc965debd6ee822d89dac14930758f34291da420529326e8a3c07189b703b414",
+   "size": 264438,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p34_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1593,50 +1593,50 @@
   },
   {
    "path": "visuals/backgrounds/mv_p35_02.jpg",
-   "sha256": "257650694c0d81b9db1b08779fa036243d26f721744a99285b0e983405754049",
-   "size": 118231,
+   "sha256": "5cda895825be77e126e81a28a2f973e57f618fce816f6b05b01e92e2a02dbbd8",
+   "size": 332645,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p35_03.jpg",
-   "sha256": "0721368bd91b1ad0358e4cb465fa5bf765eaf252983d996a93f6b1454b80cc0a",
-   "size": 375077,
+   "sha256": "3dfb8248baf331dc3813fdf4e72c9e80571360ba332b362978379ec52c4a3e75",
+   "size": 366996,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p35_04.jpg",
-   "sha256": "330398abf68b15ef52f66ad4826378a6b0ba0d76e39dc8ccd177a2108857110b",
-   "size": 854300,
+   "sha256": "6195e97f02240edc54f2c1d720cb2fd74e2d1b71c837a2501ee796fc72b3bfdc",
+   "size": 226986,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p35_05.jpg",
-   "sha256": "3639add1bb77d82f5e1c917cc4be219c9ff5958b85ea8c115b237ea8ecb1a4a9",
-   "size": 112169,
+   "sha256": "69c4ba632d5cb261c5d5af5f361542518785878fee1aee0bb11fcabadb3948b5",
+   "size": 368576,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p35_06.jpg",
-   "sha256": "0e70bc5f304311a0bf9bd37a002da54bc13a46a5852774a3acd3b7f8e668df7a",
-   "size": 697906,
+   "sha256": "a13294135927bc31408be0f08e0e67033542f70389a92287061cc38465cb7c50",
+   "size": 260543,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p35_07.jpg",
-   "sha256": "50863ed8ef211d0cd63a6fa9150220f4bc45281cd4eca997033f365f883966fe",
-   "size": 671536,
+   "sha256": "f01cb60046d5c401331c8b2a34c21b9aa742df4ea93937627784dbb1056850ee",
+   "size": 193807,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_07.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p35_08.jpg",
-   "sha256": "905913d2d17524f16497770fef9e49a5bfc99fcca7990b49d7285718cc00c802",
-   "size": 329852,
+   "sha256": "360f29cffe5cd8e588155a718d0c6a4d874ee44653054311310afc97f6bee229",
+   "size": 314230,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1663,15 +1663,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p36_03.jpg",
-   "sha256": "b36ef8922f0653f1d9a4c35f848368a2e16a1705112d6f0aad33a85b8cc31e40",
-   "size": 905489,
+   "sha256": "757ad9eae7344ffb95f2577b5ffc604686f5ed72497d635de20076f220c5abdf",
+   "size": 281403,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p36_04.jpg",
-   "sha256": "c53b67a53bab5bd0147670a6be11a4ef7d1576cfd3c16ba5ef0eeaf627e1d30e",
-   "size": 329640,
+   "sha256": "393631732ea5271fd9485053172eed698c24c911ac03de12f077435162c61634",
+   "size": 434912,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1705,8 +1705,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p37_04.jpg",
-   "sha256": "e57618dd8e1efa78542750a4f3105fd4a7fb52bd37d6a72201f3b49c74998b34",
-   "size": 574322,
+   "sha256": "cbbba80b303e7e7eb979b25b1ead0d345c2fe64ed83a8bf5834b4b257499ff95",
+   "size": 244581,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1747,8 +1747,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p39_01.jpg",
-   "sha256": "b0901216ee2f0a4a22028bb6ed3930c44da4c099d99def439164c79a8677397e",
-   "size": 126480,
+   "sha256": "9b556485a5b177b00d69b1eb025bcc2c234b71490145f4e9d80bc5d9c6fffa3e",
+   "size": 251534,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1789,8 +1789,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p39_07.jpg",
-   "sha256": "b7e118fff8c5bf004c88a73223deb800ca929f5c02a1df9ee2bd381e9660daff",
-   "size": 94029,
+   "sha256": "45a2a4eb20a045ea4b43d8833c61f99b9321b779ca06a5a08eb0bc793b961a00",
+   "size": 221437,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_07.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1894,15 +1894,15 @@
   },
   {
    "path": "visuals/backgrounds/mv_p41_08.jpg",
-   "sha256": "f0c2d2cd54521a567373cafc267ee01af061aa6b6bf57026afa0086ba12d30b0",
-   "size": 80818,
+   "sha256": "923621f94bd20d29c128cc0260fecb17644d08469785b7ca3d574a1741b5d52d",
+   "size": 224421,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/mv_p41_09.jpg",
-   "sha256": "0567cf66aef69fd7eef6367930ae7af488c2d6d5899d99b5ace67f7e30c05c0a",
-   "size": 110440,
+   "sha256": "ec13288c69eca55d6ba1bdc8c9824c353b667b613418193f154f8c94da9e5a8e",
+   "size": 230838,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_09.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1943,8 +1943,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p42_31.jpg",
-   "sha256": "685867a6c0a24c11e1a5b99dc9920ac6efa911ebaf0f5ab719840992b239fea4",
-   "size": 107762,
+   "sha256": "840cc3f90dd5a44438e8e60af30cfbd09073d4061df65adb772f76f039112907",
+   "size": 267711,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_31.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1964,8 +1964,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p43_03.jpg",
-   "sha256": "128f79c8da8cf6a8286d08ab1c5e42e249993222d13faf4dbc657d5f7c053bce",
-   "size": 109620,
+   "sha256": "5f4adc7582ac0ceaed52042beeb3e4eb9edf580343c36a6216ed156aef26af48",
+   "size": 198421,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2188,15 +2188,15 @@
   },
   {
    "path": "visuals/depth/mv_p04_02.png",
-   "sha256": "0d2ac9e9a96dc8926f040521def08b2d07f8b8c186efb542447d8a97bb64e160",
-   "size": 220038,
+   "sha256": "82d143e9430d84e2c530c78b63b604f1fbc523e7cc0062580ae7e30db228c5a1",
+   "size": 208920,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p04_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p04_03.png",
-   "sha256": "9ace86a652334e7ec6040f1741a6476d7fafc0fba44cff91b43c633f68273fd3",
-   "size": 151235,
+   "sha256": "3bba82d1198c62bf55440988d1896e554e23c0647957452800214c74d4e52fde",
+   "size": 207250,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p04_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2510,8 +2510,8 @@
   },
   {
    "path": "visuals/depth/mv_p13_03.png",
-   "sha256": "dcb17064bd096390ecf1bcf18172d4d5eb5bb30a159aa1cf4127ecd2a5478a66",
-   "size": 198430,
+   "sha256": "c08211af0de18f499ba1a5dfcce4218eeeeaf2b56a6a459a45bfb83519d2a1d2",
+   "size": 74004,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p13_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2559,8 +2559,8 @@
   },
   {
    "path": "visuals/depth/mv_p15_03.png",
-   "sha256": "7c7b28facdb336714452b9eddf8ebe91b0825840cfd416227247bf79b2b59f5f",
-   "size": 133819,
+   "sha256": "a30396734b1fee3a0386659372c9d47e1d9139907b4c3141effe9dedcad0f785",
+   "size": 142034,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p15_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2601,8 +2601,8 @@
   },
   {
    "path": "visuals/depth/mv_p17_02.png",
-   "sha256": "596e8b7ea9a01e65916332e392b4a1edb87b00c1da7109938140e9ffde3a2edd",
-   "size": 58506,
+   "sha256": "39208cfcf316d7fda54c3be6701336376695c1229170015f6ac3e1cd62f6f8dc",
+   "size": 111077,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p17_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2629,15 +2629,15 @@
   },
   {
    "path": "visuals/depth/mv_p18_02.png",
-   "sha256": "c37e10a4e15042c6fc32e7e9f21f9930f5f6f398fce4cff2197db5ff9b1a7792",
-   "size": 149710,
+   "sha256": "3d15d7ad23c390520ac064e8026dbc207988b29153b5fa0354bf3ef730d359dd",
+   "size": 168464,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p18_03.png",
-   "sha256": "42e7492170fea11a4499d022159a5709cbeb8896f2c7056ffbdcfdad88982c30",
-   "size": 141090,
+   "sha256": "f62436b5bd554bef5e72bd903b3f1eb530ab254a624abf8713fb46b23d5a5517",
+   "size": 133710,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2692,8 +2692,8 @@
   },
   {
    "path": "visuals/depth/mv_p19_05.png",
-   "sha256": "83e1adc992cec952eea58d63c0413374c94a87801ad9517a609d3f30694ed9b4",
-   "size": 141120,
+   "sha256": "097f0fb63b4e7cbc98869eb3c3302277e0af22ab73a926787883842ea928a45e",
+   "size": 52892,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p19_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2727,15 +2727,15 @@
   },
   {
    "path": "visuals/depth/mv_p20_05.png",
-   "sha256": "16adbebf5ccc784020ddf0417d24cebdc304b46afed9ee2a1b5636c7589d36a1",
-   "size": 194086,
+   "sha256": "561d4397c958b94333291586ef6240c297dea57bb560278f804a6c7f3726aacd",
+   "size": 129897,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p20_06.png",
-   "sha256": "49af0ff6752f6234dcd4065c01ced36ede05e6b6abeac5dae3a04fab8c065a58",
-   "size": 114957,
+   "sha256": "780672f2bf4437888333d1c079339a9bfa66dc4b921bbc0207e453f79475a099",
+   "size": 99422,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2755,15 +2755,15 @@
   },
   {
    "path": "visuals/depth/mv_p20_31.png",
-   "sha256": "8244a5222cd5993c5b84d7e3c1c88ded15aba7f774517696a6e7868bc97c5434",
-   "size": 175269,
+   "sha256": "3711df715d32a0b063a4fd1ec77a37a0d3fef8c3101bdfae5a906bd040c7aec8",
+   "size": 168998,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_31.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p20_32.png",
-   "sha256": "f882155b8bc168a4d65fee7dcdd7849d653131a1d6b328acad87c228ee05b60c",
-   "size": 115043,
+   "sha256": "964b61ef08d1f2468c985370ac2e3525ac9468ccc2af5869328c97fd30b16ed1",
+   "size": 229450,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_32.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2783,8 +2783,8 @@
   },
   {
    "path": "visuals/depth/mv_p21_03.png",
-   "sha256": "7d9deb005ac122ec18f2d04e3bbfe5dd55ec941dcc944e5bac665b8d522fd9ca",
-   "size": 135942,
+   "sha256": "065b540b1d226339640bf0db57f07b280982aa0ee591773f78bf99bb3ced28a8",
+   "size": 212226,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2804,8 +2804,8 @@
   },
   {
    "path": "visuals/depth/mv_p21_06.png",
-   "sha256": "8900627c0234f61ba3bfa909cef828b3fb09a2b2ed05e2e07effc589b2507c8b",
-   "size": 120912,
+   "sha256": "5fe0cacb092bfd7b67db08d0c78d106bb617830dfef9e1ffa63980dd62d48092",
+   "size": 155821,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2930,15 +2930,15 @@
   },
   {
    "path": "visuals/depth/mv_p24_03.png",
-   "sha256": "d864486af11d698b8c012495bfbddf53c1dc745c532f446a8433c94575e9b34d",
-   "size": 196539,
+   "sha256": "3172d8ea620eb093de6b8d884ff6f503e0d456eea058986ab455f73010783e66",
+   "size": 194919,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p24_04.png",
-   "sha256": "771c7c566f6f927b21bc1da02616139b75a702282f584df62a09b4ba98faad0c",
-   "size": 353819,
+   "sha256": "585c09b6a8426f384e3d90abdafb38212e4563443bcfb27ae8204cc2ee7edd09",
+   "size": 167727,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3098,8 +3098,8 @@
   },
   {
    "path": "visuals/depth/mv_p27_04.png",
-   "sha256": "2a26416ba706147372732ca9b5421e20611aadeb01527fc3943f5b3d5280c2aa",
-   "size": 232390,
+   "sha256": "611155bdbc4090274a568a73e325a3a16a17b7ad4043240292d74c9f0805bbde",
+   "size": 152612,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p27_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3112,8 +3112,8 @@
   },
   {
    "path": "visuals/depth/mv_p28_01.png",
-   "sha256": "26c63278bf3acbdb472293f85d395cf4207c22f19062cdb231b3ab33383fb81c",
-   "size": 158200,
+   "sha256": "39117c4a8c97e784d7a556f79d194662b5b2af95f11a9103b422dac35e225698",
+   "size": 84798,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3189,8 +3189,8 @@
   },
   {
    "path": "visuals/depth/mv_p29_01.png",
-   "sha256": "aa048ed6cb7bcd34e91cd04529a6ce4b911e0857760b7bc1e36f1dd2814df467",
-   "size": 129591,
+   "sha256": "2909dcbc97ef56262c6f98382a5c305bae54480cb570196fa5b56d6e2084bec3",
+   "size": 145071,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3203,8 +3203,8 @@
   },
   {
    "path": "visuals/depth/mv_p29_03.png",
-   "sha256": "7d40843c38557069cb5cca45fa6d4d52177dd83769fd6df8152221f4b979f253",
-   "size": 206968,
+   "sha256": "de9c45c036124b95b16eef4ac764a8abb63f622bebb48d410e58a79341e96ef0",
+   "size": 69998,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3224,8 +3224,8 @@
   },
   {
    "path": "visuals/depth/mv_p29_06.png",
-   "sha256": "cc75150d4104b4134c29b2047819f0776c142072406abfae6c39f21142ecc4a7",
-   "size": 167031,
+   "sha256": "9b4cccc31115fc27df203f7864ce84a147bcaad5a1f926a5e1f8a837ff72337b",
+   "size": 194076,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3245,22 +3245,22 @@
   },
   {
    "path": "visuals/depth/mv_p29_09.png",
-   "sha256": "72b0127652fd9c69399db916e567b51da21cb57962c339a180518c142ab78d26",
-   "size": 53673,
+   "sha256": "3a467fcc655348e9ae91e8d864cd86cfda1eba08d8b749a65ff656c685845c2a",
+   "size": 215427,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_09.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p29_10.png",
-   "sha256": "34c6b4aa2b4c883c09d5f60f07ba6fdd5960a6d34adc09141d00ab3488b0260e",
-   "size": 106159,
+   "sha256": "3cdc1b31f5341203bcdc3c2bd4b0ed6b78e00e11b00661884c20cd419b962df0",
+   "size": 351207,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_10.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p30_01.png",
-   "sha256": "327fdd9b46fe18c29bdd24e4195913ac21d0dbd13b446c9c1e3d1d2e7fc12023",
-   "size": 190048,
+   "sha256": "8251b1581d950bc785666d8cda26571a025299640c969d5f7c61f3c4cf7bf2e1",
+   "size": 398753,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3280,8 +3280,8 @@
   },
   {
    "path": "visuals/depth/mv_p30_04.png",
-   "sha256": "adceb02a9436429f68d775bd30aa31b92cdfd634e004a3abeea3ffe784c62ebc",
-   "size": 96001,
+   "sha256": "ab299e06ea0d6bf85211fc528006e7406b18b0e5191cde5be33d7e6dace583a2",
+   "size": 208755,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3308,8 +3308,8 @@
   },
   {
    "path": "visuals/depth/mv_p30_08.png",
-   "sha256": "65a03d217369e698901a31035564fe6f208fab8986f1195880475241c4d21a62",
-   "size": 161541,
+   "sha256": "5917f8f9ba1cf372bab93abbe4bef1c89cf100fcae26bb6f5af8ba483932f0ff",
+   "size": 180012,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3378,15 +3378,15 @@
   },
   {
    "path": "visuals/depth/mv_p31_08.png",
-   "sha256": "f954f86a0af977c34c7de8dd5310dd8bcd44601a6253553a90b32ab8b549a13e",
-   "size": 147724,
+   "sha256": "c1480f868ccc0e1bb120fe73ed43f370048b0918ee855809a7be51e62938a2df",
+   "size": 308837,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p31_09.png",
-   "sha256": "ff15dc27e341f0f57fac3ecc8c9acfff8c2c10674afadf897123a3951ca5f287",
-   "size": 155251,
+   "sha256": "f2b314d1b0f8b40626281b5b9dd524bc6e96859c98c81ac91940773991309af3",
+   "size": 349744,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_09.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3406,15 +3406,15 @@
   },
   {
    "path": "visuals/depth/mv_p32_02.png",
-   "sha256": "8776d76ab2301c9c73dbc1df53be994a40fa91826917102d754608270cf3d5e8",
-   "size": 103657,
+   "sha256": "48785ac80376b83bf33665a8bdad05fa55c5a7bcabfd1c3515fb4879a89475b1",
+   "size": 110331,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p32_03.png",
-   "sha256": "c1e9dbde076c6b5325344c21ecc7fdd2ff70241ae8060fddcf4565395bcbe052",
-   "size": 167820,
+   "sha256": "8d4d6b40f947ff82b460203c67684eb71bd0220a9e6ad233cc64ba3a1d30d6e2",
+   "size": 262442,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3434,8 +3434,8 @@
   },
   {
    "path": "visuals/depth/mv_p32_06.png",
-   "sha256": "9bd4ca6d797bcdec7c3fb3879ee5b439837696c02172618e030389ee1ab17373",
-   "size": 89197,
+   "sha256": "b7f4114f942bb439775b6754fe3f1ad9ea169dfa81f15e79d5a1b2be2961a1cb",
+   "size": 126593,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3476,8 +3476,8 @@
   },
   {
    "path": "visuals/depth/mv_p32_12.png",
-   "sha256": "637ee5c905ad65425058316bdb3aa5727fdb22a6effbc322419adcd6ae5f7cf9",
-   "size": 157742,
+   "sha256": "2416e94dbd7e7f84e19fcf4b6b507ebd554fe91912a81a9ad04c106f256bcbd0",
+   "size": 212407,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_12.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3490,22 +3490,22 @@
   },
   {
    "path": "visuals/depth/mv_p32_30.png",
-   "sha256": "1ea72d0e9e98d29317136d926395a18bc318f495c2b71084f0970bced2c8af76",
-   "size": 116247,
+   "sha256": "7eb8112de4640c2336b9fdcf23a81c32de7ca6baed7b90a9b48518df945185a8",
+   "size": 240024,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_30.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p33_01.png",
-   "sha256": "5bf5264b6becaf1d1eb5b9428f2ac6a6eb367138518606c567e8f69c7bea31f3",
-   "size": 153762,
+   "sha256": "551bf18be2b0c601db58624ede3f8a691fd60aa02920ed2762614be0e02b6137",
+   "size": 126224,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p33_02.png",
-   "sha256": "5932e8a99283d53af57d615573fa0ca9460a5e4d7230b3658edee99c33b17b06",
-   "size": 151976,
+   "sha256": "4b49a4a8deae7fbc647105293439a1f55d4c1d64d821941aaea8001afeb25a87",
+   "size": 281630,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3532,8 +3532,8 @@
   },
   {
    "path": "visuals/depth/mv_p33_06.png",
-   "sha256": "ba30ce9923bbb84181175c3dae77c8ae25ab1b6e44e58d88dc542e37db0ff384",
-   "size": 137987,
+   "sha256": "3c0f8612c9753857b280879b3554143f67a39aa2101ee8f96c18af1b296509a7",
+   "size": 258641,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3567,8 +3567,8 @@
   },
   {
    "path": "visuals/depth/mv_p34_02.png",
-   "sha256": "bf82f14e4190d2276139a207b753609319dbdde7a827ace9dd7b3e5aaf1cd483",
-   "size": 113774,
+   "sha256": "35fc73b6c432037c3411ca002c1894e4a7468f11bdbb6cb22395d443ef162a7e",
+   "size": 271896,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p34_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3581,50 +3581,50 @@
   },
   {
    "path": "visuals/depth/mv_p35_02.png",
-   "sha256": "6046c7f90670b7aa37bc81eb8f539cdbb0e5394643d7f4b25f96a6b1a9d54c01",
-   "size": 178554,
+   "sha256": "724ae8d61b6a6e241f2fcf49b80791dd6d188461a051c7f2db062b40287277e0",
+   "size": 141480,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p35_03.png",
-   "sha256": "e4be224c2aa9af9153ccb3dfe1643dcce7583252af650fb1dadf9016ba27fc8f",
-   "size": 146993,
+   "sha256": "524fbfe2ae2f0ea273cf68968bf6b29f4598cf035123851c412f2e46d8cf570a",
+   "size": 93084,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p35_04.png",
-   "sha256": "18e76e4612f0c2368e17c67513d7fcb5921394c1943dbcea1378827510d2eba6",
-   "size": 104816,
+   "sha256": "105d60fd43f19890852242d27c5e504a82872000643b2beafb5207f1b5d8be5d",
+   "size": 220680,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p35_05.png",
-   "sha256": "f6bec4746beb436f02b6a0ceae544648e98424dbe60e5457e515dd4e215be825",
-   "size": 104481,
+   "sha256": "d81d55acbcc6df5008b97dd1ef77aa99a32e46195614d8808443856dd533402b",
+   "size": 146229,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p35_06.png",
-   "sha256": "1425061c9610061ed2b775df4969176e60bb86c4abf5404cf8baf1ca5c10ed7e",
-   "size": 81960,
+   "sha256": "372c449ab698b6c0f3fa145a2e2a41569fa2459a27a5bcc476eb39054825d5d4",
+   "size": 203287,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p35_07.png",
-   "sha256": "2d52c429a106694122c81bc1bf71f76f78b3376d89e872716ece172ad02b3b09",
-   "size": 159368,
+   "sha256": "8855aad11e226647f80cbe2ed568c488db1eaaae397529c09100770f13999f8d",
+   "size": 80448,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_07.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p35_08.png",
-   "sha256": "6d84a51aefe1bb204fb7085908bc721987ef749220f18f1c7c6bf3802f3587c0",
-   "size": 126391,
+   "sha256": "e975d6080939fc75fbe19639b4a70fa9d6fbd0ffb05211809f4dcf29dc15f88c",
+   "size": 99139,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3651,15 +3651,15 @@
   },
   {
    "path": "visuals/depth/mv_p36_03.png",
-   "sha256": "6669aadb1c687fe0c59a3f20bf0cb87ee3fed58167cb1c679ef50399f5e0f245",
-   "size": 167550,
+   "sha256": "6e7786e90149f3ada76f8db9b220e535c25d1f522485f17d40c108da62f0d477",
+   "size": 158479,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p36_04.png",
-   "sha256": "f19bab6ba5302d30b08f380cb187170716497e7a8f6eefb89193f60f5db84440",
-   "size": 114109,
+   "sha256": "cccfddba9c1c2256def0f091bede5d72a3b810b2fd3a76659cac71cfd8cdab45",
+   "size": 166148,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3693,8 +3693,8 @@
   },
   {
    "path": "visuals/depth/mv_p37_04.png",
-   "sha256": "6c5ecd6d1c78afb4b23fd6f7c3244b36a2bbd76ee52117b7dcfde561f696caa2",
-   "size": 84828,
+   "sha256": "06fd1af122202fb39c904be11da2d736995b075cfb399014dc0432902220eba6",
+   "size": 54857,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3735,8 +3735,8 @@
   },
   {
    "path": "visuals/depth/mv_p39_01.png",
-   "sha256": "211191db47b77e08fc8968e47160fbd6a9e2b39481ef593fbea316ca2919a012",
-   "size": 176191,
+   "sha256": "8655c7e6f981c48ce688b5037da2c27c3c93b5269f17eaa71357e3fea8682b37",
+   "size": 108834,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3777,8 +3777,8 @@
   },
   {
    "path": "visuals/depth/mv_p39_07.png",
-   "sha256": "affc0df294399c13b87fca5e03a85ae6335b33554b2df203eb813b7e714d457c",
-   "size": 206025,
+   "sha256": "961e8e1d222c3d2ef592215ab28434f156e3b7a1e6fc86f15e9cc4d4e327232a",
+   "size": 168504,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_07.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3882,15 +3882,15 @@
   },
   {
    "path": "visuals/depth/mv_p41_08.png",
-   "sha256": "a1de51a1b75b9d19f2f6695eb28d20440f70d7af40b72cc7ccc1b85b5c514280",
-   "size": 122969,
+   "sha256": "ab22750495c46ec5fdd0597084591c325ac09d93b598d51ef83545321f88bc25",
+   "size": 72908,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/mv_p41_09.png",
-   "sha256": "e9bea5dc19d6841b04c2458c33f8c9a0bf3dbbedb22846683613f22ce48d2784",
-   "size": 128080,
+   "sha256": "79bce583eb96f5e0a3ce9abbf2b768de73ccaa719f4d82b9fc39c8f0682c2837",
+   "size": 190186,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_09.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3931,8 +3931,8 @@
   },
   {
    "path": "visuals/depth/mv_p42_31.png",
-   "sha256": "fa41d975faabcf97e5d02b034fe37aefd77d9cf15395e24fd4c36f5df4b98859",
-   "size": 162772,
+   "sha256": "ef8a90ca1f7e65d1cbe0ceddfbf7e6595c2702864fde40cca962b21bb22953bf",
+   "size": 279329,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_31.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3952,8 +3952,8 @@
   },
   {
    "path": "visuals/depth/mv_p43_03.png",
-   "sha256": "28bddab2a840a07c59b2a9b386935f39fd1435d785d7034034bfbcf80d4efea8",
-   "size": 120429,
+   "sha256": "09cfbba07493be4c012f6298d816d3bcd4259adc44e20b221a1716e6bf77a432",
+   "size": 109000,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },

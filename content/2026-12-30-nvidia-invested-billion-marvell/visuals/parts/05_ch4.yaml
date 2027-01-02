@@ -205,12 +205,12 @@ scenes:
     id: "mv_p24_02"
   - f: "ordinary ones,"
     'on': "2.4 percent"
-    t: "About 2.4% of Marvell\u2019s shares"
+    t: "About 2.4% of Marvell’s shares"
     k: "figure"
     at: "LB"
-    sh: c i g p w
-    set: "tiny slice of a cake"
-    s: "a large round cake with one very thin slice pulled out, seen from above"
+    sh: m i g p w
+    set: "custom chips boxed for an order, mirrored backdrop"
+    s: "open shipping cartons lined with grey foam holding rows of square black computer chips on a warehouse table, bright daylight.."
     rows: ["c45", "c43"]
     g: {"rings": [{"share": 0.024, "shown": "About 2.4%", "label": "if converted, mid-Dec 2026 (our sum)", "claim": "c45", "on": "2.4 percent", "colour": "yellow"}]}
     id: "mv_p24_03"
@@ -224,9 +224,9 @@ scenes:
     t: "Not a loan: no right to the money back"
     k: "label"
     at: "BL"
-    sh: m i g p c
-    set: "closed round vault door"
-    s: "a massive round steel bank vault door firmly shut, polished spokes and bolts, cool light"
+    sh: w o a p c
+    set: "tech campus with trees, mirrored backdrop"
+    s: "aerial view of a modern glass technology campus surrounded by trees, overcast."
     rows: ["c08"]
     id: "mv_p24_04"
     g: {"title": "PREFERRED SHARES", "list": [{"n": 1, "text": "Not a loan", "on": "It isn't"}, {"n": 2, "text": "Nvidia cannot ask for the money back", "on": "can't ask"}]}
@@ -504,8 +504,8 @@ scenes:
     t: "Not his reason for investing"
     k: "key phrase"
     at: "BL"
-    sh: c i g p w
-    set: "one apple from a crate"
-    s: "a hand picking one red apple from a full wooden crate, sunlight, the right half soft"
+    sh: w o g p c
+    set: "laser factory exterior, mirrored backdrop"
+    s: "a modern optics factory with tall windows under a clear evening sky."
     rows: ["c16"]
     g: {"title": "HIS REMARK ON STAGE", "list": [{"n": 1, "text": "Not about the investment", "on": "He wasn't"}, {"n": 2, "text": "But it fits his CNBC answer", "on": "fits"}]}

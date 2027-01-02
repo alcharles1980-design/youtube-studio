@@ -185,19 +185,19 @@
  },
  "mv_p04_02": {
   "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "wafer factory clean room"
+  "tone": "warm",
+  "setting": "data hall campus at golden hour, mirrored backdrop"
  },
  "mv_p04_03": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "coins in two piles"
+  "setting": "cash bundles edge on, mirrored backdrop"
  },
  "mv_p04_04": {
   "framing": "wide",
@@ -528,12 +528,12 @@
   "setting": "dim assembly hall"
  },
  "mv_p13_03": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "half stopped chip packing line"
+  "setting": "wifi router on a shelf, mirrored backdrop"
  },
  "mv_p14_01": {
   "framing": "wide",
@@ -576,12 +576,12 @@
   "setting": "long data hall aisle"
  },
  "mv_p15_03": {
-  "framing": "close",
-  "place": "inside",
+  "framing": "medium",
+  "place": "outside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "single gold coin among silver"
+  "tone": "cool",
+  "setting": "controller chip under a hard drive, mirrored backdrop"
  },
  "mv_p16_01": {
   "framing": "wide",
@@ -627,9 +627,9 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
-  "setting": "boardroom screen with four blank company tiles"
+  "setting": "server hall starting to light up, mirrored backdrop"
  },
  "mv_p17_04": {
   "framing": "wide",
@@ -648,20 +648,20 @@
   "setting": "two chip buildings side by side"
  },
  "mv_p18_02": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "armoured cash truck"
+  "tone": "warm",
+  "setting": "huge cloud data halls at dawn, mirrored backdrop"
  },
  "mv_p18_03": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "coins almost all moved"
+  "tone": "cool",
+  "setting": "design lab bench with wafer, mirrored backdrop"
  },
  "mv_p18_04": {
   "framing": "medium",
@@ -720,12 +720,12 @@
   "setting": "glass fibre carrying light"
  },
  "mv_p19_05": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "ship loaded with crates"
+  "setting": "long data hall aisle, mirrored backdrop"
  },
  "mv_p20_30": {
   "framing": "medium",
@@ -764,24 +764,24 @@
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "coins draining through a funnel"
+  "tone": "warm",
+  "setting": "reporter typing in a newsroom, mirrored backdrop"
  },
  "mv_p20_06": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
   "tone": "warm",
-  "setting": "half deflated red balloon"
+  "setting": "three cloud campuses, mirrored backdrop"
  },
  "mv_p20_32": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "closed wallet on a desk"
+  "tone": "cool",
+  "setting": "server rack with cables pulled out, mirrored backdrop"
  },
  "mv_p21_01": {
   "framing": "wide",
@@ -792,12 +792,12 @@
   "setting": "expanding factory with cranes"
  },
  "mv_p20_31": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "small sapling beside a tall young tree"
+  "tone": "cool",
+  "setting": "rack of many maker boxes, mirrored backdrop"
  },
  "mv_p21_02": {
   "framing": "close",
@@ -808,12 +808,12 @@
   "setting": "two circuit board halves being joined"
  },
  "mv_p21_03": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "gold coins filling a glass vase"
+  "tone": "warm",
+  "setting": "laser beam across bench, mirrored backdrop"
  },
  "mv_p21_04": {
   "framing": "close",
@@ -832,12 +832,12 @@
   "setting": "tall stacks of boxes at a dock"
  },
  "mv_p21_06": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "wobbling stack of coins"
+  "setting": "one engineer at night in a big lab, mirrored backdrop"
  },
  "mv_p21_07": {
   "framing": "close",
@@ -976,20 +976,20 @@
   "setting": "vault shelves of documents"
  },
  "mv_p24_03": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "tiny slice of a cake"
- },
- "mv_p24_04": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
+  "tone": "warm",
+  "setting": "custom chips boxed for an order, mirrored backdrop"
+ },
+ "mv_p24_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
   "tone": "cool",
-  "setting": "closed round vault door"
+  "setting": "tech campus with trees, mirrored backdrop"
  },
  "mv_p24_05": {
   "framing": "medium",
@@ -1168,20 +1168,20 @@
   "setting": "wall of small wooden parts drawers"
  },
  "mv_p27_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "laser factory exterior, mirrored backdrop"
+ },
+ "mv_p28_01": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "one apple from a crate"
- },
- "mv_p28_01": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "hand putting last coin on a counter"
+  "tone": "cool",
+  "setting": "silicon wafer in a stand, mirrored backdrop"
  },
  "mv_p28_02": {
   "framing": "medium",
@@ -1256,12 +1256,12 @@
   "setting": "four server cabinets in a row"
  },
  "mv_p29_01": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "sealed envelope on dark wood"
+  "setting": "red laser on optics bench, mirrored backdrop"
  },
  "mv_p29_02": {
   "framing": "wide",
@@ -1277,7 +1277,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "one slice of a loaf"
+  "setting": "row of laser beams in the dark, mirrored backdrop"
  },
  "mv_p29_04": {
   "framing": "close",
@@ -1297,11 +1297,11 @@
  },
  "mv_p29_06": {
   "framing": "medium",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "stacked trays of chips"
+  "tone": "warm",
+  "setting": "loading dock full of outgoing chip cartons, mirrored backdrop"
  },
  "mv_p29_08": {
   "framing": "wide",
@@ -1312,28 +1312,28 @@
   "setting": "endless production line"
  },
  "mv_p29_09": {
-  "framing": "close",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "long empty road to a far horizon"
- },
- "mv_p29_10": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "giant container ship beside a small boat"
- },
- "mv_p30_01": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "shopper passing full shelves"
+  "setting": "empty chip trays on a line, mirrored backdrop"
+ },
+ "mv_p29_10": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "new factory under construction, mirrored backdrop"
+ },
+ "mv_p30_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "glass fibre carrying light, mirrored backdrop"
  },
  "mv_p30_02": {
   "framing": "wide",
@@ -1356,8 +1356,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "ladder against a wall"
+  "tone": "cool",
+  "setting": "clean room worker with a mirror disc, mirrored backdrop"
  },
  "mv_p30_05": {
   "framing": "medium",
@@ -1384,12 +1384,12 @@
   "setting": "accountant study with ledgers"
  },
  "mv_p30_08": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "scissors cutting a paper strip"
+  "tone": "warm",
+  "setting": "four data halls from above at twilight, mirrored backdrop"
  },
  "mv_p30_09": {
   "framing": "wide",
@@ -1472,20 +1472,20 @@
   "setting": "row of laser beams in the dark"
  },
  "mv_p31_08": {
-  "framing": "wide",
-  "place": "inside",
+  "framing": "medium",
+  "place": "outside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "long table two chair colours"
+  "setting": "new data centre shell under construction, mirrored backdrop"
  },
  "mv_p31_09": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "stack of casino tokens pushed in"
+  "tone": "cool",
+  "setting": "fibre cables of many colours into one switch, mirrored backdrop"
  },
  "mv_p32_01": {
   "framing": "medium",
@@ -1496,20 +1496,20 @@
   "setting": "empty trading floor at dawn"
  },
  "mv_p32_02": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "sheer cliff dropping to the sea"
- },
- "mv_p32_03": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
+  "tone": "warm",
+  "setting": "four server cabinets in a row, mirrored backdrop"
+ },
+ "mv_p32_03": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
   "tone": "cool",
-  "setting": "wrapped parcel on scales"
+  "setting": "optics laboratory building at night, mirrored backdrop"
  },
  "mv_p32_20": {
   "framing": "wide",
@@ -1520,12 +1520,12 @@
   "setting": "plain headquarters building at dawn"
  },
  "mv_p32_30": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "wooden door key in a lock"
+  "tone": "cool",
+  "setting": "technology park aerial, mirrored backdrop"
  },
  "mv_p32_04": {
   "framing": "wide",
@@ -1536,12 +1536,12 @@
   "setting": "open doors to an empty hall"
  },
  "mv_p32_06": {
-  "framing": "wide",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "conference stage with microphone and empty seats"
+  "tone": "warm",
+  "setting": "two microphones face to face, mirrored backdrop"
  },
  "mv_p32_07": {
   "framing": "close",
@@ -1589,23 +1589,23 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "green shoot in cracked earth"
+  "setting": "open hard disk drives, mirrored backdrop"
  },
  "mv_p33_01": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "chip beside a small tree, mirrored backdrop"
+ },
+ "mv_p33_02": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "bridge between two banks"
- },
- "mv_p33_02": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "two identical silver cases"
+  "setting": "fibre bundle glowing, mirrored backdrop"
  },
  "mv_p33_03": {
   "framing": "close",
@@ -1636,8 +1636,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "two white chess knights"
+  "tone": "cool",
+  "setting": "glowing fibre cable into a switch, mirrored backdrop"
  },
  "mv_p33_07": {
   "framing": "medium",
@@ -1664,12 +1664,12 @@
   "setting": "two jars with coins"
  },
  "mv_p34_02": {
-  "framing": "wide",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "auditorium few seats lit"
+  "tone": "warm",
+  "setting": "yellow network cables in a switch, mirrored backdrop"
  },
  "mv_p35_01": {
   "framing": "medium",
@@ -1680,52 +1680,52 @@
   "setting": "hand with pencil on sheet"
  },
  "mv_p35_02": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
   "tone": "warm",
-  "setting": "molten gold poured into small moulds"
+  "setting": "desert data centre from above, mirrored backdrop"
  },
  "mv_p35_03": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "coins heaped on ledger"
+  "tone": "cool",
+  "setting": "chip layout on a large monitor, mirrored backdrop"
  },
  "mv_p35_04": {
-  "framing": "wide",
-  "place": "inside",
+  "framing": "close",
+  "place": "outside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "two rivers joining into one"
+  "setting": "chips on a balance scale, mirrored backdrop"
  },
  "mv_p35_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "chart",
+  "tone": "warm",
+  "setting": "Taipei skyline morning, mirrored backdrop"
+ },
+ "mv_p35_06": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "two padlocks on one gate"
- },
- "mv_p35_06": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "chart",
   "tone": "warm",
-  "setting": "filled grain silo"
+  "setting": "one green module in rack, mirrored backdrop"
  },
  "mv_p35_07": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "four tied canvas bank bags"
+  "tone": "cool",
+  "setting": "two laser modules beam to beam, mirrored backdrop"
  },
  "mv_p35_08": {
   "framing": "close",
@@ -1733,7 +1733,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "one seed on spoon"
+  "setting": "silicon wafer on a display stand, mirrored backdrop"
  },
  "mv_p35_09": {
   "framing": "wide",
@@ -1760,20 +1760,20 @@
   "setting": "loading dock full of outgoing chip cartons"
  },
  "mv_p36_03": {
-  "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "stone path up a hill"
- },
- "mv_p36_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "short and tall glass"
+  "setting": "processor handed across a table, mirrored backdrop"
+ },
+ "mv_p36_04": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "data campus from a hill, mirrored backdrop"
  },
  "mv_p36_05": {
   "framing": "medium",
@@ -1817,11 +1817,11 @@
  },
  "mv_p37_04": {
   "framing": "wide",
-  "place": "inside",
-  "angle": "ground",
+  "place": "outside",
+  "angle": "aerial",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "two towers over low houses"
+  "tone": "warm",
+  "setting": "two halls linked by road, mirrored backdrop"
  },
  "mv_p37_05": {
   "framing": "medium",
@@ -1861,7 +1861,7 @@
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "chess king handed across the board"
+  "setting": "certificate beside a processor, mirrored backdrop"
  },
  "mv_p39_02": {
   "framing": "wide",
@@ -1904,12 +1904,12 @@
   "setting": "hand sketching chip square"
  },
  "mv_p39_07": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "medium",
+  "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "bridge halves nearly meeting"
+  "setting": "magnifying glass over a chip on files, mirrored backdrop"
  },
  "mv_p40_02": {
   "framing": "medium",
@@ -2008,20 +2008,20 @@
   "setting": "share papers in a fan"
  },
  "mv_p41_08": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "two keys on two hooks"
- },
- "mv_p41_09": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
-  "setting": "rival runner taking the baton"
+  "setting": "three big loading doors in a long warehouse, mirrored backdrop"
+ },
+ "mv_p41_09": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "chart",
+  "tone": "cool",
+  "setting": "television studio camera and lights, mirrored backdrop"
  },
  "mv_p42_01": {
   "framing": "medium",
@@ -2056,12 +2056,12 @@
   "setting": "empty speaker podium"
  },
  "mv_p42_31": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "open blank diary with ribbon"
+  "tone": "cool",
+  "setting": "cluster of press microphones, mirrored backdrop"
  },
  "mv_p42_04": {
   "framing": "wide",
@@ -2088,12 +2088,12 @@
   "setting": "handshake in bright lobby"
  },
  "mv_p43_03": {
-  "framing": "medium",
-  "place": "inside",
+  "framing": "wide",
+  "place": "outside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "three coloured threads"
+  "tone": "cool",
+  "setting": "two rival network switches face to face, mirrored backdrop"
  },
  "mv_p43_04": {
   "framing": "close",

@@ -29,33 +29,27 @@ scenes:
   headline: A raised forecast
   src: 'Facts: Marvell earnings call, 1 Dec 2026; Form 10-K, 11 Mar 2026; our sum.'
   pics:
-  - f: and he'd raised
-    'on': 22 billion
-    t: 'Forecast to January 2028: over $22bn'
-    k: figure
-    at: LB
-    sh: w i g p c
-    set: stone path up a hill
-    s: a winding stone path climbing a steep hill toward a bright summit
-    rows: [c185]
-    g:
-      terms:
-      - {big: Over $22bn, small: 'sales forecast, year to January 2028', claim: c185, 'on': 22 billion, colour: yellow}
-      title: MURPHY'S FORECAST
-  - f: That would be
-    'on': two and a half times
-    t: Over two and a half times, if it happens
-    k: sum
-    at: LB
+  - f: "and he'd raised"
+    'on': "22 billion"
+    t: "Forecast to January 2028: over $22bn"
+    k: "figure"
+    at: "LB"
     sh: c i g p w
-    set: short and tall glass
-    s: a short glass and a very tall glass of water on a counter side by side
-    rows: [c185, c140, c299]
-    g:
-      title: SALES
-      bars:
-      - {label: 'Sold, year to Jan 2026', value: 8194600000, shown: $8.19bn, claim: c140, 'on': That would, colour: cyan}
-      - {label: 'Forecast, year to Jan 2028', value: 22000000000, shown: over $22bn, claim: c185, 'on': two and a half, colour: yellow}
+    set: "processor handed across a table, mirrored backdrop"
+    s: "one hand in a dark suit sleeve sliding one large shining square computer processor across a polished dark wooden table toward a second open hand at the far side, warm low light, close, no faces, no writing."
+    rows: ["c185"]
+    g: {"terms": [{"big": "Over $22bn", "small": "sales forecast, year to January 2028", "claim": "c185", "on": "22 billion", "colour": "yellow"}], "title": "MURPHY'S FORECAST"}
+    people: true
+  - f: "That would be"
+    'on': "two and a half times"
+    t: "Over two and a half times, if it happens"
+    k: "sum"
+    at: "LB"
+    sh: w o g p c
+    set: "data campus from a hill, mirrored backdrop"
+    s: "a vast data centre campus at night with thousands of small blue lights seen from a hill."
+    rows: ["c185", "c140", "c299"]
+    g: {"title": "SALES", "bars": [{"label": "Sold, year to Jan 2026", "value": 8194600000, "shown": "$8.19bn", "claim": "c140", "on": "That would", "colour": "cyan"}, {"label": "Forecast, year to Jan 2028", "value": 22000000000, "shown": "over $22bn", "claim": "c185", "on": "two and a half", "colour": "yellow"}]}
   - f: "forecast, and"
     'on': "forecast"
     t: "A forecast; buyers still have to come"
@@ -121,9 +115,9 @@ scenes:
     t: "68% of sales from two names"
     k: "figure"
     at: "LB"
-    sh: w i g p c
-    set: "two towers over low houses"
-    s: "two enormous glass towers rising side by side far above a town of small low houses, clear light, wide view"
+    sh: w o a p w
+    set: "two halls linked by road, mirrored backdrop"
+    s: "two huge data halls linked by one long straight road seen from above at dusk."
     rows: ["c232"]
     g: {"rings": [{"share": 0.68, "shown": "68%", "label": "of sales: two names, Aug to Oct 2026 (our sum)", "claim": "c232", "on": "two thirds", "colour": "orange"}]}
     id: "mv_p37_04"
@@ -193,8 +187,8 @@ scenes:
     k: "key phrase"
     at: "LB"
     sh: m i g d c
-    set: "chess king handed across the board"
-    s: "a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close"
+    set: "certificate beside a processor, mirrored backdrop"
+    s: "one single large plain blank cream share certificate with a dark green ornamental border and a red wax seal, lying on a dark walnut table next to one unmarked square computer processor, bright warm side light, close, absolutely no writing anywhere, no people."
     rows: ["c02", "c23"]
     g: {"title": "WHO PAID WHOM", "terms": [{"big": "NVIDIA", "small": "paid $2 billion", "claim": "c02", "on": "did Nvidia", "colour": "green"}, {"big": "MARVELL", "small": "on its competitor list", "claim": "c23", "on": "competitor", "colour": "cyan"}], "ops": ["", ">"]}
   - f: "Huang's own"
@@ -259,9 +253,9 @@ scenes:
     t: "It fits the deal and Taipei"
     k: "key phrase"
     at: "TR"
-    sh: w o g p w
-    set: "bridge halves nearly meeting"
-    s: "a bridge under construction with both halves nearly meeting, warm light"
+    sh: m i g p w
+    set: "magnifying glass over a chip on files, mirrored backdrop"
+    s: "a large brass magnifying glass standing over one square computer processor that lies on a pile of plain blank cream paper files, warm desk lamp, deep shadow, close, no writing, no people."
     rows: ["c10", "c16"]
     g: {"title": "WHAT THE READING FITS", "list": [{"n": 1, "text": "What the two agreed to build", "on": "It fits"}, {"n": 2, "text": "What Huang said in Taipei", "on": "Huang said"}, {"n": 3, "text": "Still not proof", "on": "That still"}]}
 - p: 40
@@ -412,9 +406,9 @@ scenes:
     t: "Amazon and Google: rights to buy in"
     k: "label"
     at: "TR"
-    sh: c i g p w
-    set: "two keys on two hooks"
-    s: "two brass keys hanging on two separate hooks on a dark wood board"
+    sh: w o g p c
+    set: "three big loading doors in a long warehouse, mirrored backdrop"
+    s: "a very long warehouse wall with many closed loading doors and only three open with lit trucks in them, dusk, wide.."
     rows: ["c81", "c63"]
     g: {"title": "RIGHTS TO BUY IN", "terms": [{"big": "AMAZON", "small": "a right to buy shares", "claim": "c81", "on": "Amazon", "colour": "yellow"}, {"big": "GOOGLE", "small": "a right to buy shares", "claim": "c63", "on": "Google", "colour": "green"}, {"big": "MARVELL", "small": "mostly earned by chip orders", "claim": "c63", "on": "mostly", "colour": "cyan"}], "ops": ["", "+", ">"]}
   - f: "And a competitor"
@@ -422,8 +416,8 @@ scenes:
     t: "And a competitor got a stake"
     k: "key phrase"
     at: "BL"
-    sh: w o g p c
-    set: "rival runner taking the baton"
-    s: "two runners in different coloured plain kit, one hand passing a baton to the other, close on the hands and baton, athletics track, sunlight"
+    sh: c i g p c
+    set: "television studio camera and lights, mirrored backdrop"
+    s: "a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond."
     rows: ["c01", "c23"]
     g: {"title": "", "terms": [{"big": "NVIDIA", "small": "its rival", "claim": "c23", "on": "And a", "colour": "green"}, {"big": "MARVELL", "small": "gave a stake", "claim": "c01", "on": "stake", "colour": "cyan"}], "ops": ["", ">"]}

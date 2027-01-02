@@ -600,10 +600,10 @@ scenes:
       about: true
     shot:
       framing: wide
-      place: inside
-      angle: ground
+      place: outside
+      angle: aerial
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026.'
 - paragraph: 4
   scene: pr2
@@ -636,7 +636,7 @@ scenes:
         'on': '84'
         colour: yellow
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: chart
@@ -1703,7 +1703,7 @@ scenes:
       ops:
       - ''
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: chart
@@ -1855,11 +1855,10 @@ scenes:
     seconds: 6.67
     text:
       type: figure
-      words: 'Data centres: under 10% of sales'
+      words: 'Data centres: under a tenth of sales'
       arrives_on: 10 percent
       place: lower band, full width
       at_about_s: 260.85
-      number_style: T
     layout: sum
     rows:
     - c134
@@ -1867,7 +1866,7 @@ scenes:
     graphic:
       title: BY HIS COUNT
       terms:
-      - big: under 10%
+      - big: under a tenth
         small: of sales came from data centres
         claim: c134
         'on': less than
@@ -1875,11 +1874,11 @@ scenes:
       ops:
       - ''
     shot:
-      framing: close
-      place: inside
+      framing: medium
+      place: outside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026.'
 - paragraph: 16
   scene: c2f
@@ -2028,15 +2027,25 @@ scenes:
       arrives_on: says, he
       place: top right
       at_about_s: 286.06
-    layout: photo
+    layout: sum
     rows:
     - c138
     credit: ILLUSTRATION
+    graphic:
+      title: HIS SLIDE
+      terms:
+      - big: FOUR
+        small: companies to consider buying
+        claim: c138
+        'on': four names
+        colour: yellow
+      ops:
+      - ''
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: photo
+      kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p17_04.jpg
     from_words: and Marvell went
@@ -2111,11 +2120,11 @@ scenes:
       places: 0
       about: true
     shot:
-      framing: medium
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Marvell and Cavium joint release, Form 8-K, 20 Nov 2017.'
 - paragraph: 18
   scene: c3c
@@ -2152,7 +2161,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p18_04.jpg
     from_words: whole company
     words: whole company is worth, counting its debts and taking off its cash.
@@ -2353,7 +2362,7 @@ scenes:
         'on': 10 billion
         colour: yellow
     shot:
-      framing: medium
+      framing: wide
       place: inside
       angle: ground
       kind: chart
@@ -2531,7 +2540,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Marvell Forms 10-K, 9 Mar 2023, 13 Mar 2024, 12 Mar 2025 and 11 Mar 2026; our sum.'
 - paragraph: 20
   scene: c3h
@@ -2585,9 +2594,9 @@ scenes:
         'on': bought
         colour: orange
     shot:
-      framing: close
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p20_32.jpg
@@ -2616,11 +2625,11 @@ scenes:
         text: No cash goes out
         'on': no cash
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: Marvell Form 10-K, 11 Mar 2026; our sum.'
 - paragraph: 21
   scene: c3i
@@ -2685,11 +2694,11 @@ scenes:
         'on': three and
         colour: yellow
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p21_02.jpg
     from_words: in his first year
     words: in his first year, helped by companies he bought.
@@ -2740,11 +2749,11 @@ scenes:
       places: 2
       about: true
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p21_04.jpg
     from_words: much of
     words: much of that came from selling its business in chips for car networks.
@@ -2821,7 +2830,7 @@ scenes:
         text: No steady profit yet
         'on': steady
     shot:
-      framing: close
+      framing: wide
       place: inside
       angle: ground
       kind: chart
@@ -3279,7 +3288,7 @@ scenes:
         'on': 2.4 percent
         colour: yellow
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: chart
@@ -3316,9 +3325,9 @@ scenes:
         text: Nvidia cannot ask for the money back
         'on': can't ask
     shot:
-      framing: medium
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
       tone: cool
   - file: visuals/backgrounds/mv_p24_05.jpg
@@ -3898,11 +3907,11 @@ scenes:
         text: But it fits his CNBC answer
         'on': fits
     shot:
-      framing: close
-      place: inside
+      framing: wide
+      place: outside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: Marvell''s keynote video, 2 Jun 2026; CNBC, 31 Mar 2026; Marvell Form 8-K, 31 Mar 2026; our reading.'
 - paragraph: 28
   scene: c5a
@@ -3943,11 +3952,11 @@ scenes:
       - ''
       - '>'
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p28_02.jpg
     from_words: Google was offered
     words: Google was offered a right to buy Marvell shares, earned mostly by ordering Marvell's chips.
@@ -4172,18 +4181,17 @@ scenes:
       arrives_on: 2026, Marvell
       place: top right
       at_about_s: 602.99
-      number_style: T
     layout: chart
     rows:
     - c63
     credit: ILLUSTRATION
     graphic:
-      title: MARVELL'S FORM 8-K, 19 AUG 2026
+      title: MARVELL'S OWN FILING
       lines:
       - text: the Company issued to Google a warrant
         'on': Google
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: chart
@@ -4324,10 +4332,10 @@ scenes:
       - ''
     shot:
       framing: medium
-      place: inside
+      place: outside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Marvell Form 8-K, 19 Aug 2026.'
 - paragraph: 29
   scene: c5f
@@ -4410,8 +4418,8 @@ scenes:
         claim: c309
         'on': January
     shot:
-      framing: close
-      place: outside
+      framing: medium
+      place: inside
       angle: ground
       kind: chart
       tone: cool
@@ -4455,7 +4463,7 @@ scenes:
         'on': everyone
         colour: cyan
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: chart
@@ -4488,11 +4496,11 @@ scenes:
       - text: vest based on discretionary purchases
         'on': The filing
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p30_02.jpg
     from_words: so Google
     words: so Google doesn't have to make them,
@@ -4579,7 +4587,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p30_05.jpg
     from_words: right only pays
     words: right only pays off if Marvell's shares rise.
@@ -4667,22 +4675,21 @@ scenes:
       arrives_on: that off
       place: bottom left
       at_about_s: 673.81
-      number_style: T
     layout: chart
     rows:
     - c71
     credit: ILLUSTRATION
     graphic:
-      title: THE 10-Q
+      title: THE QUARTERLY REPORT
       lines:
       - text: a reduction to revenue
         'on': that off
     shot:
-      framing: close
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; Form 8-K, 19 Aug 2026.'
 - paragraph: 30
   scene: c5j
@@ -4952,8 +4959,8 @@ scenes:
         'on': third
         colour: yellow
     shot:
-      framing: wide
-      place: inside
+      framing: medium
+      place: outside
       angle: ground
       kind: chart
       tone: warm
@@ -4993,7 +5000,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: joint prospectus, 22 Dec 2026; Marvell and Cavium joint release (Form 8-K), 20 Nov 2017.'
 - paragraph: 32
   scene: c6c
@@ -5057,11 +5064,11 @@ scenes:
         'on': 51 percent
         colour: orange
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p32_03.jpg
     from_words: That put
     words: That put Lumentum's price at about 52 billion dollars.
@@ -5084,8 +5091,8 @@ scenes:
       places: 0
       about: true
     shot:
-      framing: close
-      place: inside
+      framing: wide
+      place: outside
       angle: ground
       kind: chart
       tone: cool
@@ -5152,11 +5159,11 @@ scenes:
         claim: c322
         'on': reinstated
     shot:
-      framing: close
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: Nvidia Forms 8-K, filed 12 and 23 Nov and 9 Dec 2026.'
 - paragraph: 32
   scene: c6d
@@ -5208,11 +5215,11 @@ scenes:
     - c259
     credit: ILLUSTRATION
     shot:
-      framing: wide
+      framing: medium
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   source_line: 'Facts: UBS conference transcript, 2 Dec 2026; Marvell Form 10-Q, 1 Dec 2026.'
 - paragraph: 32
   scene: c6e
@@ -5412,11 +5419,11 @@ scenes:
       - '>'
       - '>'
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p33_02.jpg
     from_words: Four weeks before
     words: Four weeks before it paid Marvell, it had put the same amount, 2 billion
@@ -5450,11 +5457,11 @@ scenes:
         'on': 2 billion
         colour: yellow
     shot:
-      framing: wide
+      framing: medium
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026.'
 - paragraph: 33
   scene: c6g
@@ -5584,7 +5591,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p33_07.jpg
     from_words: and now one
     words: and now one wants to buy the other. "
@@ -5701,11 +5708,11 @@ scenes:
         colour: cyan
       title: NVIDIA'S VOTES, 15 DEC 2026
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: joint prospectus, 22 Dec 2026; our sum.'
 - paragraph: 35
   scene: c6j
@@ -5767,9 +5774,9 @@ scenes:
       - ''
       - '>'
     shot:
-      framing: close
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
       tone: warm
   - file: visuals/backgrounds/mv_p35_03.jpg
@@ -5798,7 +5805,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: Lumentum Form 8-K, 2 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
 - paragraph: 35
   scene: c6jb
@@ -5840,8 +5847,8 @@ scenes:
       - +
       title: MARVELL SHARES (OUR SUM)
     shot:
-      framing: wide
-      place: inside
+      framing: close
+      place: outside
       angle: ground
       kind: chart
       tone: cool
@@ -5877,11 +5884,11 @@ scenes:
         text: Both stakes become ordinary shares
         'on': both stakes
     shot:
-      framing: close
-      place: inside
-      angle: ground
+      framing: wide
+      place: outside
+      angle: aerial
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p35_06.jpg
     from_words: Nvidia would hold
     words: Nvidia would hold up to about 34.7 million Marvell shares,
@@ -5904,8 +5911,8 @@ scenes:
       places: 1
       about: true
     shot:
-      framing: wide
-      place: outside
+      framing: close
+      place: inside
       angle: ground
       kind: chart
       tone: warm
@@ -5915,11 +5922,10 @@ scenes:
     seconds: 3.33
     text:
       type: figure
-      words: For the $4bn already paid
+      words: For the four billion already paid
       arrives_on: 4 billion
       place: top right
       at_about_s: 851.0
-      number_style: T
     layout: sum
     rows:
     - c257
@@ -5927,8 +5933,8 @@ scenes:
     graphic:
       title: ALREADY PAID BY NVIDIA
       terms:
-      - big: $4bn
-        small: for the two stakes
+      - big: FOUR BILLION
+        small: dollars, for the two stakes
         claim: c257
         'on': for the
         colour: yellow
@@ -5939,7 +5945,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   source_line: 'Facts: joint prospectus, 22 Dec 2026; Marvell Form 8-K, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026; our sums.'
 - paragraph: 35
   scene: c6kb
@@ -6079,11 +6085,11 @@ scenes:
         colour: yellow
       title: MURPHY'S FORECAST
     shot:
-      framing: wide
+      framing: close
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p36_04.jpg
     from_words: That would be
     words: That would be more than two and a half times what it sold in its last full year. It's only a
@@ -6117,11 +6123,11 @@ scenes:
         'on': two and a half
         colour: yellow
     shot:
-      framing: close
-      place: inside
+      framing: wide
+      place: outside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p36_05.jpg
     from_words: forecast, and
     words: forecast, and somebody has to do the buying.
@@ -6275,10 +6281,10 @@ scenes:
         colour: orange
     shot:
       framing: wide
-      place: inside
-      angle: ground
+      place: outside
+      angle: aerial
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Marvell Form 10-Q, 1 Dec 2026; our sum.'
 - paragraph: 37
   scene: c7c
@@ -6583,8 +6589,8 @@ scenes:
         text: Still not proof
         'on': That still
     shot:
-      framing: wide
-      place: outside
+      framing: medium
+      place: inside
       angle: ground
       kind: chart
       tone: warm
@@ -6921,11 +6927,11 @@ scenes:
       - +
       - '>'
     shot:
-      framing: close
-      place: inside
+      framing: wide
+      place: outside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p41_09.jpg
     from_words: And a competitor
     words: And a competitor got a stake.
@@ -6958,8 +6964,8 @@ scenes:
       - ''
       - '>'
     shot:
-      framing: wide
-      place: outside
+      framing: close
+      place: inside
       angle: ground
       kind: chart
       tone: cool
@@ -7085,11 +7091,11 @@ scenes:
         text: As of 30 December 2026
         'on': 30th
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p42_04.jpg
     from_words: They'll show
     words: They'll show whether sales still run through so few names.
@@ -7197,11 +7203,11 @@ scenes:
         'on': competitor
       title: NVIDIA, ALL AT ONCE
     shot:
-      framing: medium
-      place: inside
+      framing: wide
+      place: outside
       angle: ground
       kind: chart
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p43_04.jpg
     from_words: for education
     words: for education only, not investment advice.
