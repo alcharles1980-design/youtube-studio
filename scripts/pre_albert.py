@@ -242,6 +242,7 @@ def main():
         for l, m in cj['lines']:
             if m.startswith('REVIEWED-VERSION') and l != 'PASS': bad.append(f'REVIEWED: {m[:220]}')
             if m.startswith('LEDGER-CHANGED') and l != 'PASS': notes.append(m[:300])
+            if 'opening approved by Albert' in m: notes.append(m.removeprefix('NOTE ')[:300])
     # 4. pace
     if video.is_file():
         scene = None if opening else scene_pace(folder, video)

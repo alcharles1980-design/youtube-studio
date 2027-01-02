@@ -129,6 +129,7 @@ here is stricter, this file wins. Change a rule only with Albert's yes, and reco
   falling, and the gaps follow the meaning (short when the next line continues the thought, longer at a turn).
 - Effects stay sparse and under the voice: a hit on the biggest numbers, a whoosh only where the story turns,
   nothing over sad or serious lines. Slammed key words appear as the phrase starts and leave before the scene cuts.
+- **No sound effects for now** (Albert, 1 Jan 2027: "don't add sounds for now"): none is added to a new mix, recorded or made in code (`sfx.py`), until he says so; the punches on screen stay, and an opening he approved stays as he heard it.
 - Added 14 Dec 2026 (Albert): "we need a smooth presentation, documentary style delivery that is natural and not AI".
   The narrator tells one joined-up story: sentences lean on each other in the writing (F12), and in the voice a passage
   that belongs together is read in one go, not sentence by sentence (V13). Albert's ear on the opening test decides.

@@ -42,3 +42,54 @@ its own note among all the video's notes. No captioner was tried. It catches a p
   four known words is not measured.
 - Legibility reads the body page, not the hook page, and the words the drawing code writes; `ch_`/`cv_` pictures made by
   other code are reported as unmeasured.
+
+## The approved opening is pinned (1 Jan 2027; ours, from the main chat's brief)
+
+The opening has its own gate: its checks, its fresh review and Albert's word. Once he says yes to an opening film, that
+film's own parts are pinned for the video in `visuals/opening_pin/`: `hook.html` and `hook_meta.json` (committed) and
+`hook_v.mp4`, the frames he watched (on Hugging Face, not in git), with `pin.json`. Code: `pipeline/qa/opening_pin.py`.
+
+- Pin (after `approve.py record`): `python3 pipeline/qa/opening_pin.py pin content/<folder> --film <sha256> --from <dir>`.
+  `<sha256>` is the film he was sent, as its PASS record of `pre_albert.py --opening` in `audits/` names it. `<dir>` is
+  the WORK folder that made it (the film, `hook_v.mp4`, `hook_v.html.last`, `hook.html`, `hook_meta.json`).
+- `hook_v.mp4` must be in that film frame for frame. For a phone copy the full-size `opening-test.mp4` must be beside it,
+  hold those frames and give the phone copy back byte for byte. The record must be from before his answer; if his row
+  names no "HH:MM ET" and the film is of that day, add `--answered "HH:MM"`.
+- The render uses the pinned `hook_v.mp4` and never films the hook again: `--opening` the whole file, the full film only up
+  to the end of the hook's narration (an opening test can hold on after it). The frames are copied, none changed; the cut
+  falls on the first frame where a copy can stop, so at most 0.1 s after that end. A fresh clone gets it with
+  `python3 pipeline/qa/opening_pin.py fetch content/<folder>`.
+- The checks and the pictures pack judge the pinned `hook.html`, not a hook built today. So the push-in of MOTION,
+  UNIQUE and the v5 rules of SHOTS (scene films only; no number is changed) print a finding about hook pictures alone as
+  `NOTE opening approved by Albert <date>, film <sha>: ...`, also in the pack's `map.md`, not as a FAIL.
+- A finding that names a body picture or paragraph stays a FAIL, and so does a last hook picture that stays on screen
+  past the end of the hook. Flashing, 3D, text overlap, facts and every other check run on the pinned page as before.
+
+A pin stands only while all of this holds; else the checks are strict and the render refuses and says why:
+- the very row of his yes the pin was made from still stands (a later no or not yet ends it; a topic-message yes never
+  counts), and the film is still named by a PASS record in `audits/`;
+- the pinned files are unchanged, and for the render `hook_v.mp4`, the hook's narration and the finished-sound setting
+  of `voice_sound.py` are the pinned ones;
+- `visuals/SCENES.yaml` names the same hook pictures as the pinned page, and `voice/hook_durs.json` has the same length,
+  so the body starts where the hook ends.
+
+To change the opening: `python3 pipeline/qa/opening_pin.py unpin content/<folder>`. Everything is then as strict as for
+any film, and it needs a new film and a new yes.
+
+Not covered: stills of the pinned page use today's picture files, so a hook picture replaced under the same name shows
+in the stills and not in the film. A cloud pictures pack built before the pin was committed counts as old: make a new
+one.
+
+## The self-check before a pictures review (2 Jan 2027; ours, from the first reviews of three films)
+
+`python3 pipeline/qa/screen_selfcheck.py content/<folder> [--work WORK]` finds what a machine can find, before a review
+is asked for: source lines against `claims.yaml`, highlighted words against the row's quote, labels up under 1 s,
+mirrored copies (also in `near_copy.py`), a figure on screen against the figure the voice says, word cards in a row and
+labels in the player bar fail; bare months, pronoun labels, a person beside a real name and the smaller cases warn.
+`precheck.py --stage pictures` runs it (scene films dated 30 Dec 2026 or later) and lists every line. Build the pictures
+pack first: timing and edge read its page and `textfit.json`. A finding read and found fine goes in
+`visuals/screen_selfcheck_ok.yaml` (`- {check, where, text, reason}`: `text` is the message as printed, so changed words
+or another picture bring the FAIL back; never for "not measured"). A mirrored pair inside a pinned opening is a NOTE.
+A source line fails only when it contradicts the rows of its screen; what cannot be matched is a WARN. A release named with a date
+fails when the only row of that date on its screen is a list of releases. It does not look at what a picture
+shows (hands, lettering, wrong object, the year), or judge whether a label says something untrue.

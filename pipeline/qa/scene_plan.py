@@ -179,8 +179,10 @@ def built_pages(video, work=None):
     if work: folder = pathlib.Path(work)
     elif pack is None: return out
     else: folder = pack.parent / (pack.name + '_work')
+    import opening_pin
+    pin = opening_pin.gate(video)      # a pinned opening: the page he watched is judged, whatever was built since
     for page, meta in (('hook.html', 'hook_meta.json'), ('page.html', 'meta.json')):
-        f = folder / page
+        f = pin.page if pin and page == 'hook.html' else folder / page
         if not f.is_file(): continue
         s = f.read_text(); i = s.find('const BEATS=')
         try: beats = json.JSONDecoder().raw_decode(s[i + len('const BEATS='):])[0] if i >= 0 else []
@@ -293,12 +295,29 @@ def _source_rows(video):
     return {str(r.get('id')): r for r in d.get('items') or []}
 
 
+def standing_source(beats, keys, end_by):
+    """-> the words of the source lines drawn on earlier pictures of a scene (keys) that are still on screen at end_by (page seconds): the opening builder
+    draws a scene's source line on its first picture and leaves it up to the scene's end (graphics `source_all`). A credit is not a source line."""
+    return _tokens([drawn_texts(o) for k in keys for o in beats.get(k, {}).get('add', [])
+                    if o.get('k') == 'src' and not o.get('cr') and float(o.get('t1', -1e9)) >= end_by])
+
+
+def held_card(beats, items, n, end_by):
+    """-> the words of a quotation card put up on an earlier picture and held over picture n: the builder writes one card for neighbouring pictures of a
+    scene with the same speaker and words (its same_quote) and draws no second one."""
+    said = lambda pic: ((pic.get('text') or {}).get('who'), (pic.get('text') or {}).get('words'))
+    first = n
+    while first and said(items[n][2])[0] and said(items[first - 1][2]) == said(items[n][2]): first -= 1
+    return _tokens([drawn_texts(o) for k, _, _, _ in items[first:n] for o in beats.get(k, {}).get('add', []) if o.get('k') == 'say' and float(o.get('t1', -1e9)) >= end_by])
+
+
 def page_faults(video, notes=None):
     """Is the built film the scene file's? -> (fails, how many pictures matched). Every picture of the plan is on a built page with its own file, its words,
     credit, headline and source line; no page picture is missing from the plan; the page draws no word that no plan file holds.
     Two omissions are the film's design and nothing else is: the takeaway line under a full-frame graphic when the builder's own takeaway() says it only
     repeats; and the on-screen "Photo: NASA" credit on a full-frame graphic (the photo is a blurred background), if the picture's credit line is in
-    visuals/sources.yaml. notes (a list) is filled with what was left out."""
+    visuals/sources.yaml. notes (a list) is filled with what was left out.
+    A scene's source line and a quotation card may be put up on an earlier picture of the scene, if they are still there when the picture ends."""
     if not builder(video): return ['visuals/spec.py names no BUILDER, so the film is built from spec.py and not from visuals/SCENES.yaml: the scene checks judged a film that is not made'], 0
     pages = built_pages(video)
     if not pages: return ['no built page to compare with visuals/SCENES.yaml (python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round> builds it)'], 0
@@ -306,7 +325,9 @@ def page_faults(video, notes=None):
     takeaway, rows = _takeaway(video), _source_rows(video); no_line, no_credit, split_bars, unlabelled = [], [], [], []
     splits = _graphics_file(video).get('split') or {}
     import yaml
-    end = str(((yaml.safe_load((pathlib.Path(video) / FILE).read_text()) or {}).get('end') or {}).get('line') or '')      # the line on the last picture
+    ending = (yaml.safe_load((pathlib.Path(video) / FILE).read_text()) or {}).get('end') or {}
+    end = str(ending.get('line') or '')      # the line on the last picture
+    tail = float(ending.get('tail_s') or 0); last_key = next((f'{sc.get("scene")}.{i}' for sc, i, _, _ in reversed(pictures(video))), None)
     # the plan's files: the scene file, the builder's graphics file, and the section names of the narration (the chapter kicker)
     held = _tokens(scenes(video)) | _tokens(end) | _tokens(_graphics_file(video)) | _tokens([r.get('sec') for r in lines(video)])
     per = {}
@@ -341,9 +362,13 @@ def page_faults(video, notes=None):
                 else: fails.append(f'{key}: no on-screen credit on this full-frame graphic (blurred photo), so {stem} needs its NASA credit_line in visuals/sources.yaml for the description, and has none')
             elif credit == 'ILLUSTRATION' and absent: unlabelled.append(key)      # P32 (Albert, 28 Dec 2026): not on each picture; one line at the end says it for all
             else: want |= _tokens(credit)
-            lost = want - here - _tokens(str(sc.get('headline') or ''))
+            end_by = float(b.get('t0') or 0) + float(b.get('dur') or 0) - 0.1      # what was put up earlier counts only while it is still there when this picture ends
+            lost = want - here - _tokens(str(sc.get('headline') or '')) - held_card(beats, items, n, end_by)
             if n == 0: lost |= _tokens(str(sc.get('headline') or '')) - whole
-            if n == len(items) - 1: lost |= _tokens(str(sc.get('source_line') or '')) - here
+            if n == len(items) - 1:
+                # on this picture, or put up earlier and still there when this one ends (in the film's tail every line leaves after the last word)
+                stood = standing_source(beats, [k for k, _, _, _ in items[:-1]], end_by - (tail if key == last_key else 0))
+                lost |= _tokens(str(sc.get('source_line') or '')) - here - stood
             if lost: fails.append(f'{key}: words of the plan that the built page does not show: {", ".join(sorted(lost)[:6])}')
     if unlabelled:
         last = max((b for _, bs, m in pages if m.get('mode') != 'hook' for b in bs), key=lambda b: float(b.get('t0') or 0), default={})
@@ -441,6 +466,53 @@ def people(scene, pic):
     return out
 
 
+def _yaml_of(path):
+    """-> the file's mapping, {} when there is no file, None when it cannot be read."""
+    import yaml
+    if not path.is_file(): return {}
+    try: d = yaml.safe_load(path.read_text())
+    except (OSError, ValueError, yaml.YAMLError): return None
+    return (d or {}) if isinstance(d, dict) or d is None else None      # an empty file says nothing; another shape cannot be read
+
+
+def shown_records(video):
+    """-> what the video's own files say about its pictures, read once for shown_names(): the picture notes, the sources rows, the portrait sheets and the
+    small payer pictures. None when one of them cannot be read: then no name can be said to be only a name."""
+    v = pathlib.Path(video) / 'visuals'
+    notes, rows = _yaml_of(v / 'image_notes.yaml'), _yaml_of(v / 'sources.yaml')
+    graphs = [_yaml_of(f) for f in sorted(v.glob('v5/*graphics.yaml'))]
+    sheets = {f.stem: _yaml_of(f) for f in sorted(v.glob('refs/*.yaml'))}
+    if any(d is None for d in [notes, rows, *graphs, *sheets.values()]): return None
+    try:
+        payers = {}
+        for g in graphs: payers.update(g.get('payer_pictures') or {})
+        pics = dict(notes.get('images') or {})
+        if not all(isinstance(n, dict) for n in pics.values()): return None
+        return dict(notes=pics, rows={str(r.get('id')): r for r in rows.get('items') or []}, sheets=sheets, payers=payers)
+    except (AttributeError, TypeError, ValueError): return None
+
+
+def shown_names(pic, records, names):
+    """-> which of these people this picture SHOWS: a painted portrait (its credit or its note), or its note, file name, sources row, portrait sheet words or
+    small payer picture is that person, or the scene file's own real_subjects says so. Every name when the video's files cannot be read."""
+    if records is None or str(pic.get('credit') or '').strip().upper().startswith('PAINTED PORTRAIT'): return set(names)
+    stem = pathlib.PurePosixPath(str(pic.get('file'))).stem
+    note = records['notes'].get(stem) or {}; row = records['rows'].get(stem) or {}
+    if note.get('portrait'): return set(names)
+    flat = lambda t: ' '.join(str(t or '').split()).lower()
+    said = flat(' '.join(str(x or '') for x in (note.get('note'), note.get('setting'), row.get('title'), row.get('looked'), stem)))
+    graphic = pic.get('graphic') if isinstance(pic.get('graphic'), dict) else {}
+    said += ' ' + flat(' '.join(str(records['payers'].get(p.get('name')) or '') for p in graphic.get('payers') or [] if p.get('state') != 'empty'))
+    tagged = {str(x) for x in pic.get('real_subjects') or []}
+
+    def shown(name):
+        has = lambda text: re.search(rf'(?<![a-z]){re.escape(name.lower())}(?![a-z])', text)
+        if name in tagged or has(said): return True
+        return any((has(flat(s.get('name'))) or has(who.replace('_', ' ').lower())) and flat((s or {}).get('description')) and flat(s['description']) in said
+                   for who, s in records['sheets'].items() if s)
+    return {n for n in names if shown(n)}
+
+
 def page_t0(video):
     """The second of the video where the body page's clock starts (the hook is its own page): from the built page's meta, else the hook sound's length."""
     for f, _, meta in built_pages(video):
@@ -455,6 +527,8 @@ def plan(video):
     import imagery_plan as ip
     v = pathlib.Path(video); pics = pictures(v); starts, end, notes = times(v); tags = ip.scene_tags(v)
     sec = {r['p']: r.get('sec') for r in lines(v)}; steps, layouts, j_of = [], [], {}
+    records = shown_records(v); listed = set(ip.targets()['archive'].get('real_people', [])); shown = {}      # chapter -> the people some picture of it shows
+    for sc, i, pic, _ in pics: shown.setdefault(sec.get(sc.get('paragraph')) or sc.get('paragraph'), set()).update(shown_names(pic, records, listed))
     for n, (sc, i, pic, panel) in enumerate(pics):
         p = sc.get('paragraph'); j = j_of.get(p, 0); j_of[p] = j + 1
         t0 = starts[n]; dur = None if t0 is None else round((starts[n + 1] if n + 1 < len(pics) else end) - t0, 3)
@@ -465,7 +539,8 @@ def plan(video):
         if not lay: lay = 'quote' if text.get('type') == 'quote' else 'chart' if text.get('type') == 'small chart' and ' / ' in str(text.get('words')) else 'full-bleed photo'
         number = any(re.search(r'\d', s) for s in shown_text(pic, panel))
         steps.append({'p': p, 'j': j, 't0': t0, 'dur': dur, 'chapter': sec.get(p), 'images': [name], 'motion': 'camera', 'static_ok': False,
-                      'real_subjects': sorted(({(tags.get(name) or {}).get('real_subject')} - {None}) | people(sc, pic)), 'layout': lay, 'number': number,
+                      'real_subjects': sorted(({(tags.get(name) or {}).get('real_subject')} - {None}) | people(sc, pic)),
+                      'named_only': sorted((people(sc, pic) & listed) - shown[sec.get(p) or p] - {(tags.get(name) or {}).get('real_subject')}), 'layout': lay, 'number': number,
                       'number_style': (text.get('number_style') or pic.get('number_style') or style) if number else None, 'white_card': False, 'unknown_overlays': []})
         layouts.append({'p': p, 't0': t0, 'dur': dur, 'type': lay})
     return {'steps': steps, 'layouts': layouts, 'source': FILE, 'notes': notes, 'page_t0': page_t0(v)}

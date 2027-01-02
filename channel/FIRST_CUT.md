@@ -67,6 +67,13 @@ Anthropic's opening took seven films; each fault below was found by a review or 
         alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.
   (Added 17 Dec 2026, agent audit: PL71 -> `plan_holds.py` before `seam_stills.py`, no filming (contract_check); hold numbers: `channel/AGENT_STANDARDS.md` section 3a.)
 
+- [ ] **Relevance table before any picture is paid for** (1 Jan 2027: the Marvell and Credo bodies were drawn with eggs, a hiker, coffee cups, a lighthouse; many had to be made again). One line per picture: the words spoken while it is up, what it shows, and DIRECT (the thing named), SAID (a metaphor the words themselves use) or UNRELATED. Test: with the sound off, would a viewer guess the subject? No UNRELATED line goes to the picture maker. "No picture twice" is met with other views of the same story (the product, the people who make or use it, the place, the filing, a chart), never with a symbol.
+- [ ] A loss, a fall or any minus number is drawn BELOW the line (1 Jan 2027, Credo: minus $48M stood as a bar going up). The picture behind a chart is from this story too, also when it is blurred.
+- [ ] One full review pack per round, built in the cloud after every fix has been checked on stills (1 Jan 2027: six packs for Credo's body, half an hour each on the local machine).
+- [ ] No "?" placeholder on a chart or card: what isn't known yet isn't drawn yet.
+- [ ] Charts (1 Jan 2027, from the `chart-animation` skill): the chart's shape shows the point before a label is read; one thing moves at a time; slower at the turning point; the final state holds 2 to 3 s; a counted number eases to its end with digits of one width.
+- [ ] No sound effects in the body or the opening for now (Albert, 1 Jan 2027: "don't add sounds for now").
+
 ## Voice (gate 8): no take Albert would catch
 - [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
 (30 Dec 2026, P117: the listen-back runs in the cloud; the main chat runs `python3 pipeline/cloud_checks.py listen content/<folder>`, not this machine.)
@@ -126,3 +133,23 @@ R19b -> no near-copies: every picture its own picture, not an edit of another (n
 R19c -> different scenes: 12+ scene types, none over 15%, nothing alike within 30 s (scene_similarity)
 R19d -> label every picture (framing, place, angle, kind, tone) in the plan; rotate framing and kind (shot_kind)
 The pack's map.md header shows COUNT, NEARCOPY, SCENES and SHOTS: all PASS before any hand-off.
+
+## Added 2 Jan 2027: the picture self-check before ANY pictures review (Albert, 2 Jan 2027 04:40 ET: "we must learn and implement straight away"; ours, from the reviews of Marvell, Credo and Oracle)
+First reviews found 8, 13 and 7 REAL faults of the same few kinds. The art-director goes through the whole film for each kind, fixes what it finds, and puts the count beside each line in the hand-off. A review is not asked for without this list. Run `python3 pipeline/qa/screen_selfcheck.py content/<folder>` first; then do by eye what it cannot see.
+1. **Source lines:** each one names the right company, document and event date for the facts on that screen (claims.yaml); the document exists. (Found in all three films: more than 20 wrong.)
+2. **Who does what to whom:** read every label without the voice. "Right to buy Marvell" is not "right to buy Marvell shares". "He", "it" and "its" name the owner instead.
+3. **Number and voice together:** no figure stands while the voice says another one or is already on the next thought; a headline starts with its own subject.
+4. **Periods:** two bars side by side cover the same length of time, or the label says they do not ("a year then, 3 months now").
+5. **Yellow highlight on a document card:** only the source's own words.
+6. **Hands:** count them in every picture that has hands. Three hands, or hands nobody owns: redraw without hands.
+7. **Lettering:** zoom in on banknotes, papers, clipboards, calendars, keyboards, calculators, cameras and screens. Ask for blank sheets and edge-on notes in the first place; the lettering check misses large invented words.
+8. **Invented people:** nobody with a visible face, or posed as somebody, beside a real name or while the voice speaks about named people. Use hands, a place or an object.
+9. **The same picture twice:** compare mirrored copies too.
+10. **Cards:** no two single-line word cards in a row; no list that splits one fact in two; no label up for less than 1 s.
+11. **The year:** no smartphone, flat screen or modern camera in a scene from before its time.
+12. **The object itself:** is it what the words name, whole and real (a cable plug, not a pen tip; one handle on a magnifier; a real rocket or none)?
+13. **Labels near the edge:** every line of a label, the small one too, is inside the frame and above the player bar (the bottom 8% of the height).
+14. **The subject fills the frame:** no half-empty wall or floor, and the label never lies on the only subject.
+15. **Dates on cards** say what they are: a day, a month or a whole year of business ("year to May 2025", never "May 2025").
+16. **The product looks the same everywhere:** its colour, size and plug match the real one in every picture (Credo's cable is thin and purple with a flat metal data plug, never a mains lead).
+The art-director answers these for EVERY picture in one table (id, time, words spoken, yes / no), because each reviewer notices something different: Credo's four reviews found 13, 4, 3 and 6 REAL faults, mostly new ones each time.

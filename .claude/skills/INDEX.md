@@ -7,6 +7,8 @@
 | design | charts, dashboards, decks, screens | all | 1.0 | 2026-12-09 |
 | check | "check" / "run check" flaw hunt | all | 1.2.0 | 2026-12-09 |
 | handover | end of a session or a chat switch | all | 2.0.0 | 2026-12-09 |
+| chart-animation | planning or reviewing a chart or a number on screen | youtube-studio | 1.0 (upstream eaa7341, MIT, our note on top) | 2027-01-01 |
+| animation-principles | motion looks stiff, floaty or mechanical; setting a transition | youtube-studio | 1.0 (upstream eaa7341, MIT, our note on top) | 2027-01-01 |
 | skill-authoring | create or update a skill | all | 1.1.0 | 2027-01-01 |
 | integration-onboarding | add an API or MCP | all | 1.0 | 2026-12-09 |
 | data-feed-onboarding | add a data source or feed | all | 1.0 | 2026-12-09 |

@@ -6,7 +6,7 @@ Read with your row in `channel/AGENT_STANDARDS.md`. Own failures, then Albert's 
 - i593 NEW -> have check_words.py list every headline beside each label it stays over, and flag "biggest"... -> no check yet
 - i615 N13 -> have contract_check warn when a changed sentence says one business "can pay for" or... -> no check yet
 - i616 NEW -> but the row has no link or saved copy for it. -> no check yet
+- i1018 NEW -> NEW: have card_sources warn when a scene's source line leaves out a document its... -> no check yet
 - i666 NEW -> have contract_check fail when a card's number appears only in a row's note, and... -> no check yet
 - i668 NEW -> have contract_check warn when a deal row's filing uses "assigned" or "assignee" near that... -> no check yet
-- i671 NEW -> NEW: have contract_check list every superlative in the script's bracketed cards that has no... -> no check yet
 - ... and 44 more (open first): `evals/INBOX.md`, `learning/agent_failures.yaml`
