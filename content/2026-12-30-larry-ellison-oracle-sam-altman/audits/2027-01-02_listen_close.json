@@ -1,0 +1,667 @@
+[
+ {
+  "t0": 0.0,
+  "sim": 0.963,
+  "flags": "",
+  "text": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them.",
+  "heard": "In that partnership, Ellison's Oracle builds the data centers, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them."
+ },
+ {
+  "t0": 14.78,
+  "sim": 0.933,
+  "flags": "",
+  "text": "Much of what Oracle sells is still support for software its customers already have.",
+  "heard": "Much of what Oracle sells is still support for software its customers already have.  What OpenAI"
+ },
+ {
+  "t0": 20.14,
+  "sim": 0.933,
+  "flags": "",
+  "text": "What OpenAI uses is a newer part of the business, renting out computing power.",
+  "heard": "already have. What OpenAI uses is a newer part of the business, renting out computing power."
+ },
+ {
+  "t0": 25.58,
+  "sim": 1.0,
+  "flags": "",
+  "text": "At 82, Ellison is still Oracle's executive chair and technology chief.",
+  "heard": "At 82, Ellison is still Oracle's Executive Chair and Technology Chief."
+ },
+ {
+  "t0": 31.15,
+  "sim": 0.979,
+  "flags": "",
+  "text": "In September 2026 he held 38.2 percent of the company, more than a third, so what happens to Oracle happens to him.",
+  "heard": "Chief. In September 2026, he held 38.2% of the company, more than a third, so what happens  to Oracle happens to him."
+ },
+ {
+  "t0": 44.97,
+  "sim": 0.857,
+  "flags": "",
+  "text": "Larry Ellison was born in New York City in 1944.",
+  "heard": "Larry Ellison was born in New York City in 1944.  His mother was 19..."
+ },
+ {
+  "t0": 49.13,
+  "sim": 0.927,
+  "flags": "",
+  "text": "His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him.",
+  "heard": "44. His mother was 19 and unmarried, and at 9 months old he went to relatives in Chicago  who adopted him."
+ },
+ {
+  "t0": 71.78,
+  "sim": 0.906,
+  "flags": "",
+  "text": "\"So I decided to stop trying.\" He was 21 when he left college, packed everything he owned into his car and drove to California.",
+  "heard": "what he did about it. So I decided to stop trying. He was 21 when he left college, packed  everything he owned into his car, and drove to California."
+ },
+ {
+  "t0": 98.38,
+  "sim": 0.958,
+  "flags": "",
+  "text": "IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again.",
+  "heard": "worth trying.  IBM had published the idea for a new kind of database, a better way for computers to  store facts and find them again."
+ },
+ {
+  "t0": 105.08,
+  "sim": 0.741,
+  "flags": "",
+  "text": "Ellison and three other men set out to build one.",
+  "heard": "find them again. Ellison and three other men set out to build one. He put in twelve"
+ },
+ {
+  "t0": 117.47,
+  "sim": 0.889,
+  "flags": "",
+  "text": "\"I thought all those so-called computer experts were wrong,\" Ellison said.",
+  "heard": "to be useful. I thought all those so-called computer experts were wrong,\" Ellison said."
+ },
+ {
+  "t0": 124.39,
+  "sim": 0.875,
+  "flags": "",
+  "text": "The four men wanted to reach the market before IBM, with IBM's own idea.",
+  "heard": "only wants to beat. The four men wanted to reach the market before IBM with IBM's own  idea."
+ },
+ {
+  "t0": 130.07,
+  "sim": 0.984,
+  "flags": "",
+  "text": "Years later, Ellison could say, \"And in fact we did.\" Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982.",
+  "heard": "idea. Years later, Ellison could say, and in fact we did. Oracle brought out its database  in June 1979, and IBM's first one didn't follow until February 1982."
+ },
+ {
+  "t0": 143.75,
+  "sim": 0.824,
+  "flags": "",
+  "text": "The first customer, in 1979, was the CIA, the US spy agency.",
+  "heard": "bills though. The first customer in 1979 was the CIA, the US spy agency. The first copy sold"
+ },
+ {
+  "t0": 148.79,
+  "sim": 0.941,
+  "flags": "",
+  "text": "The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.",
+  "heard": "by agency. The first copy sold for $48,000, and Ellison said the money took nine months  to arrive."
+ },
+ {
+  "t0": 156.75,
+  "sim": 0.788,
+  "flags": "",
+  "text": "\"I never expected the company to grow beyond 50 people,\" Ellison told the graduates.",
+  "heard": "company grew. I never expected the company to grow beyond fifty people, Ellison told  the graduates, yet Mike Humphrey"
+ },
+ {
+  "t0": 161.84,
+  "sim": 0.884,
+  "flags": "FORM? name: Humphries",
+  "text": "Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.",
+  "heard": "told the graduates, yet Mike Humphreys, who worked there  in the 1980s, remembered Ellison's goal, which  was to double sales every year."
+ },
+ {
+  "t0": 168.72,
+  "sim": 0.93,
+  "flags": "",
+  "text": "Ellison remembered running a company with thousands of people, \"growing so fast that it was impossible for anyone to control\".",
+  "heard": "Ellison remembered running a company with thousands of people growing so fast that it was impossible for anyone to control it was like"
+ },
+ {
+  "t0": 177.96,
+  "sim": 0.941,
+  "flags": "",
+  "text": "Then, in 1986, Oracle sold its shares to the public for the first time.",
+  "heard": "he said. Then, in 1986, Oracle sold its shares to the public for the first time."
+ },
+ {
+  "t0": 183.52,
+  "sim": 0.88,
+  "flags": "",
+  "text": "Four years later, in 1990, Oracle's numbers stopped adding up.",
+  "heard": "Four years later, in 1990, Oracle's numbers stopped adding up.  It had first..."
+ },
+ {
+  "t0": 204.8,
+  "sim": 1.0,
+  "flags": "",
+  "text": "In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million.",
+  "heard": "In the year to May 1991, the debt Oracle had to repay soon went from $42.5 million to $180.1 million."
+ },
+ {
+  "t0": 220.17,
+  "sim": 0.949,
+  "flags": "",
+  "text": "Ken Jacobs, an early employee, later said the company had \"a near death experience because of its aggressive accounting\", and that it needed cash just to meet payroll.",
+  "heard": "more than half. Ken Jacobs, an early employee, later said the company had a near-death experience  because of its aggressive accounting and that it needed cash just to meet payroll."
+ },
+ {
+  "t0": 229.25,
+  "sim": 0.895,
+  "flags": "",
+  "text": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy.",
+  "heard": "It got so close that Ellison's own finance chief told him the company was teetering  on bankruptcy.  That's how one rep-"
+ },
+ {
+  "t0": 247.31,
+  "sim": 0.838,
+  "flags": "",
+  "text": "\"We were having serious management problems all over the place.\" The managers were still the people who had built Oracle with him when it was small, and it had outgrown them.",
+  "heard": "what had gone wrong. We were having serious management problems all over the place. The  managers were still the people who had built oracle with him when it was small and it  had outgrown them. I had to ask people to help me."
+ },
+ {
+  "t0": 261.67,
+  "sim": 0.848,
+  "flags": "",
+  "text": "\"I had no choice,\" he said, because otherwise there wouldn't be any Oracle left.",
+  "heard": "I had no choice, he said, because otherwise, there wouldn't be any oracle left.  And if I couldn't make"
+ },
+ {
+  "t0": 269.71,
+  "sim": 0.95,
+  "flags": "",
+  "text": "Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year.",
+  "heard": "oracle ended the year to may 1991 with a loss of 12.4 million dollars its first losing year that year"
+ },
+ {
+  "t0": 276.47,
+  "sim": 0.842,
+  "flags": "",
+  "text": "That year, Ellison gave Forbes his own verdict.",
+  "heard": "first losing year. That year, Ellison gave Forbes his own verdict."
+ },
+ {
+  "t0": 282.02,
+  "sim": 0.75,
+  "flags": "",
+  "text": "But Oracle lived.",
+  "heard": "But Oracle lived in December"
+ },
+ {
+  "t0": 283.96,
+  "sim": 0.954,
+  "flags": "FORM? name: Jacobs",
+  "text": "In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.",
+  "heard": "lived. In December 1991, a Japanese steel maker, Nippon Steel, lent it money  and in 1992 came the new version of its database that Jacob says saved the  company."
+ },
+ {
+  "t0": 298.19,
+  "sim": 0.8,
+  "flags": "",
+  "text": "In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.",
+  "heard": "lasted longer. In 1993, Oracle settled with the SEC, the U.S.  Markets Regulator, without admitting any wrongdoing.  The SEC had."
+ },
+ {
+  "t0": 304.79,
+  "sim": 0.95,
+  "flags": "",
+  "text": "The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said.",
+  "heard": "any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports  inaccurate, but it alleged no fraud, Oracle said."
+ },
+ {
+  "t0": 312.32,
+  "sim": 1.0,
+  "flags": "",
+  "text": "By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994.",
+  "heard": "By then, Oracle was making money again with a profit of $283.7 million in the year to  May 1994."
+ },
+ {
+  "t0": 321.05,
+  "sim": 0.945,
+  "flags": "",
+  "text": "Ellison wanted the top spot too, and in 1997 he said his job was \"to become the number one software company in the world.",
+  "heard": "1994. Ellison wanted the top spot too, and in 1997 he said his job was to become the  number one software company in the world."
+ },
+ {
+  "t0": 337.8,
+  "sim": 0.933,
+  "flags": "",
+  "text": "In September 2008, Ellison said what he made of all the talk.",
+  "heard": "the internet. In September 2008, Ellison said what he made of all the talk,"
+ },
+ {
+  "t0": 354.32,
+  "sim": 0.93,
+  "flags": "",
+  "text": "In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief.",
+  "heard": "In September 2014, after 37 years,  Ellison gave up the chief executive's job  and became chairman and technology chief.  That summer, Ren..."
+ },
+ {
+  "t0": 362.44,
+  "sim": 1.0,
+  "flags": "",
+  "text": "That summer, renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold.",
+  "heard": "That summer, renting out computing power, the business OpenAI now uses brought in less than 2 cents of every dollar Oracle sold."
+ },
+ {
+  "t0": 370.91,
+  "sim": 0.923,
+  "flags": "",
+  "text": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings.",
+  "heard": "To see how Oracle had done since the wall we pulled its yearly sales out of its filings from about one"
+ },
+ {
+  "t0": 387.94,
+  "sim": 0.976,
+  "flags": "",
+  "text": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.",
+  "heard": "7%. Our reading is that Oracle was paying for coming late to the cloud, though the  figures alone can't show why."
+ },
+ {
+  "t0": 394.25,
+  "sim": 0.931,
+  "flags": "",
+  "text": "Then, in June 2024, Ellison put his name to a statement that began, \"The race to build the world's greatest large language model is on\".",
+  "heard": "Then, in June 2024, Ellison put his name to a statement that began,  the race to build the world's greatest large language model is on.  That's the kind of"
+ },
+ {
+  "t0": 403.27,
+  "sim": 0.974,
+  "flags": "",
+  "text": "That's the kind of software behind ChatGPT, and the race, he said, was \"fueling unlimited demand\" for Oracle's machines.",
+  "heard": "on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited  demand for Oracle's machines."
+ },
+ {
+  "t0": 410.91,
+  "sim": 1.0,
+  "flags": "",
+  "text": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.",
+  "heard": "OpenAI turned to them that month, but only by a side door as extra room for Microsoft's."
+ },
+ {
+  "t0": 415.81,
+  "sim": 0.9,
+  "flags": "",
+  "text": "Seven months later, Oracle came in by the front door.",
+  "heard": "7 months later, Oracle came in by the front door."
+ },
+ {
+  "t0": 419.06,
+  "sim": 0.065,
+  "flags": "FORM? date: the 21st of January; name: Ellison; name: White; name: House; name: Sam; name: Altman; name: Stargate; name: OpenAI",
+  "text": "On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+  "heard": "the front door."
+ },
+ {
+  "t0": 428.37,
+  "sim": 0.737,
+  "flags": "",
+  "text": "Oracle was one of its first funders.",
+  "heard": "for OpenAI. Oracle was one of its first funders. There were already"
+ },
+ {
+  "t0": 430.73,
+  "sim": 0.944,
+  "flags": "",
+  "text": "There were already 10 buildings going up in Texas, Ellison said, \"but that will expand to 20\".",
+  "heard": "first funders. There were already 10 buildings going up in Texas, Ellison said, but that  will expand to 20."
+ },
+ {
+  "t0": 437.13,
+  "sim": 0.857,
+  "flags": "",
+  "text": "And Texas was only the start.",
+  "heard": "and Texas was only the start.  That July."
+ },
+ {
+  "t0": 439.03,
+  "sim": 0.923,
+  "flags": "",
+  "text": "That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more for Stargate.",
+  "heard": "only the start.  That July, OpenAI and Oracle made the agreement behind the 300 billion to build much more  for Stargate."
+ },
+ {
+  "t0": 445.83,
+  "sim": 0.8,
+  "flags": "",
+  "text": "Ellison, at 80, was still Oracle's chairman and technology chief.",
+  "heard": "more for Stargate.  Ellison, at 80, was still Oracle's chairman and technology  chief.  In September,"
+ },
+ {
+  "t0": 450.72,
+  "sim": 0.0,
+  "flags": "FORM? name: Oracle",
+  "text": "In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before.",
+  "heard": "technology chief."
+ },
+ {
+  "t0": 460.36,
+  "sim": 0.847,
+  "flags": "",
+  "text": "\"People are running out of inferencing capacity,\" Ellison told them on a call that day, meaning computers to run AI once it has been trained.",
+  "heard": "a year before. People are running out of inferencing capacity,\" Ellison told them on  a call that day, meaning computers to run AI once it has been trained. The man who had called the"
+ },
+ {
+  "t0": 474.52,
+  "sim": 0.914,
+  "flags": "",
+  "text": "On 22 September 2025, Oracle named two new chief executives, and Ellison stayed on.",
+  "heard": "On the 22nd of September 2025, Oracle named two new chief executives, and Ellison stayed on."
+ },
+ {
+  "t0": 482.19,
+  "sim": 0.865,
+  "flags": "",
+  "text": "\"Humanity is investing enormous resources in the race to advance Artificial Intelligence,\" he wrote that day.",
+  "heard": "stayed on.  Humanity is investing enormous resources in the race to advance artificial intelligence,  he wrote that day.  Oracle Cloud in"
+ },
+ {
+  "t0": 488.24,
+  "sim": 0.846,
+  "flags": "",
+  "text": "\"Oracle Cloud Infrastructure is playing a major part in that effort.\"",
+  "heard": "he wrote that day.  Oracle Cloud Infrastructure is playing a major part in that effort."
+ },
+ {
+  "t0": 492.01,
+  "sim": 0.842,
+  "flags": "",
+  "text": "The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.",
+  "heard": "The next day, OpenAI made public its own number for July's agreement, more than $300 billion.  That's the size of the agreement."
+ },
+ {
+  "t0": 497.69,
+  "sim": 0.973,
+  "flags": "",
+  "text": "That's the size of a partnership between the two companies, and not the money Stargate intends to invest.",
+  "heard": "billion dollars. That's the size of a partnership between the two companies  and not the money Stargate intends to invest."
+ },
+ {
+  "t0": 507.5,
+  "sim": 0.93,
+  "flags": "",
+  "text": "OpenAI, by its own count, ended 2025 selling at a pace of more than 20 billion dollars a year.",
+  "heard": "billion a year. OpenAI, by its own count, ended 2025 selling at a pace of more than  $20 billion a year."
+ },
+ {
+  "t0": 514.7,
+  "sim": 0.84,
+  "flags": "",
+  "text": "So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace.",
+  "heard": "dollars a year. So one average year of this partnership is about three times what OpenAI  was selling in a year, at that pace. That's why we call it OpenAI."
+ },
+ {
+  "t0": 523.72,
+  "sim": 0.72,
+  "flags": "",
+  "text": "Why would Ellison build on this scale, in his eighties?",
+  "heard": "Why would Ellison build on this scale in his 80s? The reason he gave"
+ },
+ {
+  "t0": 538.11,
+  "sim": 0.933,
+  "flags": "",
+  "text": "The 300 billion is announced, but it isn't in the Oracle filings we searched.",
+  "heard": "The 300 billion is announced, but it isn't in the oracle filings we searched.  Oracle's report"
+ },
+ {
+  "t0": 543.27,
+  "sim": 0.9,
+  "flags": "",
+  "text": "Oracle's report of December 2026 never mentions OpenAI and speaks only of \"certain significant cloud contracts\".",
+  "heard": "we searched. Oracle's report of December 2026 never mentions OpenAI and speaks  only of certain significant cloud contracts. That month"
+ },
+ {
+  "t0": 550.79,
+  "sim": 0.973,
+  "flags": "",
+  "text": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+  "heard": "contracts. That month, Oracle's finance chief Hilary Maxson said OpenAI is  counted in the orders but gave no figure."
+ },
+ {
+  "t0": 567.03,
+  "sim": 0.966,
+  "flags": "",
+  "text": "But Oracle has to build before it can sell, and the bill was growing.",
+  "heard": "27%, but Oracle has to build before it can sell, and the bill was growing."
+ },
+ {
+  "t0": 571.56,
+  "sim": 0.875,
+  "flags": "",
+  "text": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.",
+  "heard": "against that bill stood a pile of signed orders work that customers have agreed  to buy and Oracle hasn't delivered yet by the 30th of no"
+ },
+ {
+  "t0": 578.77,
+  "sim": 0.87,
+  "flags": "",
+  "text": "By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.",
+  "heard": "hasn't delivered yet. By the 30th of November 2026, the pile stood at $638 billion from  all its customers and not just OpenAI."
+ },
+ {
+  "t0": 587.66,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Oracle itself expects most of it to become sales only after more than a year.",
+  "heard": "Oracle itself expects most of it to become sales only after more than a year."
+ },
+ {
+  "t0": 593.07,
+  "sim": 0.568,
+  "flags": "",
+  "text": "In 1991, Ellison had said \"you pay a price for growing too rapidly\", and this time Oracle is paying up front.",
+  "heard": "In 1991, Ellison had said you pay a price for growing too rapidly, and this time Oracle  is paying up-front.  From June to November, this year, we're going to be paying up-front.  From June to November, we're going to be paying up-front.  From June to November, we're going to be paying up-front."
+ },
+ {
+  "t0": 600.49,
+  "sim": 0.0,
+  "flags": "FORM? name: Oracle",
+  "text": "From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.",
+  "heard": "upfront."
+ },
+ {
+  "t0": 616.16,
+  "sim": 0.769,
+  "flags": "",
+  "text": "So Oracle turned to investors.",
+  "heard": "So, Oracle turned to investors after years of"
+ },
+ {
+  "t0": 628.1,
+  "sim": 0.894,
+  "flags": "",
+  "text": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now.",
+  "heard": "To see how heavy that load is,  we divided what Oracle owed by a year of its sales,  then and now.  At the end of May..."
+ },
+ {
+  "t0": 633.36,
+  "sim": 0.595,
+  "flags": "",
+  "text": "At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.",
+  "heard": "Then and now, at the end of May 1991, with Ellison as chief executive, Oracle owed $0.19  for every dollar it sold in a year.  At the end of November 20th, 2019, we'll be back to you.  Thanks for watching.  We'll see you next time."
+ },
+ {
+  "t0": 640.39,
+  "sim": 0.81,
+  "flags": "",
+  "text": "At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents.",
+  "heard": "in a year. At the end of November 2026, with Ellison still at the top, it owed $1.73. Back then,"
+ },
+ {
+  "t0": 657.16,
+  "sim": 0.857,
+  "flags": "",
+  "text": "It's the whole company's, and it was already well over half that size before OpenAI used its computers.",
+  "heard": "one deal though. It's the whole company's, and it was already well over half that size  before OpenAI used its computers. And there's one"
+ },
+ {
+  "t0": 666.79,
+  "sim": 0.776,
+  "flags": "",
+  "text": "Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026.",
+  "heard": "1991. Oracle is making money now with a profit of 9.7 billion dollars in the 6 months to  November 2026. It can do that while the"
+ },
+ {
+  "t0": 682.71,
+  "sim": 0.93,
+  "flags": "",
+  "text": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't.",
+  "heard": "A profit like that depends on customers paying, and oracle's yearly report says what happens  if a big one can't.  Oracle it says."
+ },
+ {
+  "t0": 689.85,
+  "sim": 0.811,
+  "flags": "",
+  "text": "Oracle, it says, \"could be locked into multi-year commitments for excess data center space\".",
+  "heard": "one can't. Oracle, it says, could be locked into multi-year commitments for excess data  center space, so it could be stuck..."
+ },
+ {
+  "t0": 698.52,
+  "sim": 0.714,
+  "flags": "",
+  "text": "As well as building data centres, Oracle rents them from others.",
+  "heard": "as well as building data centers,  Oracle rents them from others.  Think of a man who rents."
+ },
+ {
+  "t0": 710.02,
+  "sim": 0.0,
+  "flags": "FORM? date: the 30th of November; name: Oracle",
+  "text": "By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres.",
+  "heard": "O's the rent."
+ },
+ {
+  "t0": 724.71,
+  "sim": 0.765,
+  "flags": "",
+  "text": "The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.",
+  "heard": "27. The lease is run for 15 to 19 years, while the partnership OpenAI announced covers  5. Oracle itself"
+ },
+ {
+  "t0": 729.59,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Oracle itself says its leases and customers' contracts typically don't line up.",
+  "heard": "Oracle itself says its leases and customers' contracts typically don't line up."
+ },
+ {
+  "t0": 734.35,
+  "sim": 0.667,
+  "flags": "",
+  "text": "Oracle has answers.",
+  "heard": "Oracle has answers. It's yearly report"
+ },
+ {
+  "t0": 745.77,
+  "sim": 0.842,
+  "flags": "",
+  "text": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned.",
+  "heard": "the years ahead. And when Microsoft gave back a group of chips, Oracle says it resold them  at a higher price before they had even been returned. That was one group of chips."
+ },
+ {
+  "t0": 756.32,
+  "sim": 0.936,
+  "flags": "",
+  "text": "In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others.",
+  "heard": "stopped in the three months to November 2026 Oracle signed 42 billion dollars  of new cloud contracts with Google meta and others even so"
+ },
+ {
+  "t0": 771.58,
+  "sim": 0.667,
+  "flags": "",
+  "text": "Oracle gives two reasons.",
+  "heard": "billion dollars. Oracle gives two reasons. Some orders to"
+ },
+ {
+  "t0": 777.42,
+  "sim": 0.909,
+  "flags": "",
+  "text": "And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.",
+  "heard": "every quarter. And it took some contracts out, because a U.S. rule of November 2026  restricts some advanced computing services for customers based in certain places."
+ },
+ {
+  "t0": 798.69,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Ellison has his own fortune riding on this.",
+  "heard": "Ellison has his own fortune riding on this."
+ },
+ {
+  "t0": 801.81,
+  "sim": 0.0,
+  "flags": "FORM? name: Oracle",
+  "text": "In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.",
+  "heard": "on this."
+ },
+ {
+  "t0": 809.79,
+  "sim": 0.98,
+  "flags": "",
+  "text": "Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.",
+  "heard": "loans. Some shareholders have told Oracle that worries them, while a  committee of its board sees no material risk, so none big enough to matter."
+ },
+ {
+  "t0": 817.89,
+  "sim": 0.8,
+  "flags": "",
+  "text": "And Ellison has said what has to happen.",
+  "heard": "and Ellison has said what has to happen on that same call."
+ },
+ {
+  "t0": 833.8,
+  "sim": 0.821,
+  "flags": "",
+  "text": "Back in 2016, talking about his first big idea, Ellison gave those graduates a warning.",
+  "heard": "that will happen. Back in 2016, talking about his first big idea, Ellison gave those graduates a  warning. When people start telling\u2014"
+ },
+ {
+  "t0": 849.74,
+  "sim": 0.818,
+  "flags": "",
+  "text": "So is Larry Ellison heading for the same wall?",
+  "heard": "So is Larry Ellison heading for the same wall? On this record our"
+ },
+ {
+  "t0": 885.67,
+  "sim": 0.929,
+  "flags": "",
+  "text": "Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes.",
+  "heard": "answer. Oracle expects that in the second half of its year to May 2028,  its business will bring in more cash than its building takes. Its next result"
+ },
+ {
+  "t0": 893.07,
+  "sim": 0.976,
+  "flags": "FORM? date: the 11th of March",
+  "text": "Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.",
+  "heard": "takes. Its next results, expected on 11 March 2027, could show whether orders are leaving  because customers can't pay."
+ },
+ {
+  "t0": 901.04,
+  "sim": 1.0,
+  "flags": "",
+  "text": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.",
+  "heard": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
+ },
+ {
+  "t0": 907.98,
+  "sim": 1.0,
+  "flags": "",
+  "text": "In that 2016 speech, Ellison looked back on his own years in Silicon Valley.",
+  "heard": "In that 2016 speech, Ellison looked back on his own years in Silicon Valley."
+ },
+ {
+  "t0": 926.88,
+  "sim": 1.0,
+  "flags": "",
+  "text": "Do you think Oracle will get paid in time?",
+  "heard": "Do you think Oracle will get paid in time?"
+ }
+]

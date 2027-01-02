@@ -1,0 +1,289 @@
+# Close listen (medium.en): 8 of 95 date / name sentences not heard in their spoken form
+
+Stamp: sentences body_sentences.json sha256 ecc485dd9fcea7d5; model medium.en; mode close; sound body.wav sha256 0e25d254dc836eace2291a565bfeef9187ad8919511857aadfa2127f34518886
+
+- 2:41.8 FORM? name: Humphries
+  - script: Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.
+  - heard:  told the graduates, yet Mike Humphreys, who worked there  in the 1980s, remembered Ellison's goal, which  was to double sales every year.
+- 4:44.0 FORM? name: Jacobs
+  - script: In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.
+  - heard:  lived. In December 1991, a Japanese steel maker, Nippon Steel, lent it money  and in 1992 came the new version of its database that Jacob says saved the  company.
+- 6:59.1 FORM? date: the 21st of January; name: Ellison; name: White; name: House; name: Sam; name: Altman; name: Stargate; name: OpenAI
+  - script: On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.
+  - heard:  the front door.
+- 7:30.7 FORM? name: Oracle
+  - script: In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before.
+  - heard:  technology chief.
+- 10:00.5 FORM? name: Oracle
+  - script: From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.
+  - heard:  upfront.
+- 11:50.0 FORM? date: the 30th of November; name: Oracle
+  - script: By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres.
+  - heard:  O's the rent.
+- 13:21.8 FORM? name: Oracle
+  - script: In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.
+  - heard:  on this.
+- 14:53.1 FORM? date: the 11th of March
+  - script: Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.
+  - heard:  takes. Its next results, expected on 11 March 2027, could show whether orders are leaving  because customers can't pay.
+- 0:00.0 OK
+  - script: In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them.
+  - heard:  In that partnership, Ellison's Oracle builds the data centers, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them.
+- 0:14.8 OK
+  - script: Much of what Oracle sells is still support for software its customers already have.
+  - heard:  Much of what Oracle sells is still support for software its customers already have.  What OpenAI
+- 0:20.1 OK
+  - script: What OpenAI uses is a newer part of the business, renting out computing power.
+  - heard:  already have. What OpenAI uses is a newer part of the business, renting out computing power.
+- 0:25.6 OK
+  - script: At 82, Ellison is still Oracle's executive chair and technology chief.
+  - heard:  At 82, Ellison is still Oracle's Executive Chair and Technology Chief.
+- 0:31.1 OK
+  - script: In September 2026 he held 38.2 percent of the company, more than a third, so what happens to Oracle happens to him.
+  - heard:  Chief. In September 2026, he held 38.2% of the company, more than a third, so what happens  to Oracle happens to him.
+- 0:45.0 OK
+  - script: Larry Ellison was born in New York City in 1944.
+  - heard:  Larry Ellison was born in New York City in 1944.  His mother was 19...
+- 0:49.1 OK
+  - script: His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him.
+  - heard:  44. His mother was 19 and unmarried, and at 9 months old he went to relatives in Chicago  who adopted him.
+- 1:11.8 OK
+  - script: "So I decided to stop trying." He was 21 when he left college, packed everything he owned into his car and drove to California.
+  - heard:  what he did about it. So I decided to stop trying. He was 21 when he left college, packed  everything he owned into his car, and drove to California.
+- 1:38.4 OK
+  - script: IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again.
+  - heard:  worth trying.  IBM had published the idea for a new kind of database, a better way for computers to  store facts and find them again.
+- 1:45.1 OK
+  - script: Ellison and three other men set out to build one.
+  - heard:  find them again. Ellison and three other men set out to build one. He put in twelve
+- 1:57.5 OK
+  - script: "I thought all those so-called computer experts were wrong," Ellison said.
+  - heard:  to be useful. I thought all those so-called computer experts were wrong," Ellison said.
+- 2:04.4 OK
+  - script: The four men wanted to reach the market before IBM, with IBM's own idea.
+  - heard:  only wants to beat. The four men wanted to reach the market before IBM with IBM's own  idea.
+- 2:10.1 OK
+  - script: Years later, Ellison could say, "And in fact we did." Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982.
+  - heard:  idea. Years later, Ellison could say, and in fact we did. Oracle brought out its database  in June 1979, and IBM's first one didn't follow until February 1982.
+- 2:23.8 OK
+  - script: The first customer, in 1979, was the CIA, the US spy agency.
+  - heard:  bills though. The first customer in 1979 was the CIA, the US spy agency. The first copy sold
+- 2:28.8 OK
+  - script: The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.
+  - heard:  by agency. The first copy sold for $48,000, and Ellison said the money took nine months  to arrive.
+- 2:36.8 OK
+  - script: "I never expected the company to grow beyond 50 people," Ellison told the graduates.
+  - heard:  company grew. I never expected the company to grow beyond fifty people, Ellison told  the graduates, yet Mike Humphrey
+- 2:48.7 OK
+  - script: Ellison remembered running a company with thousands of people, "growing so fast that it was impossible for anyone to control".
+  - heard:  Ellison remembered running a company with thousands of people growing so fast that it was impossible for anyone to control it was like
+- 2:58.0 OK
+  - script: Then, in 1986, Oracle sold its shares to the public for the first time.
+  - heard:  he said. Then, in 1986, Oracle sold its shares to the public for the first time.
+- 3:03.5 OK
+  - script: Four years later, in 1990, Oracle's numbers stopped adding up.
+  - heard:  Four years later, in 1990, Oracle's numbers stopped adding up.  It had first...
+- 3:24.8 OK
+  - script: In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million.
+  - heard:  In the year to May 1991, the debt Oracle had to repay soon went from $42.5 million to $180.1 million.
+- 3:40.2 OK
+  - script: Ken Jacobs, an early employee, later said the company had "a near death experience because of its aggressive accounting", and that it needed cash just to meet payroll.
+  - heard:  more than half. Ken Jacobs, an early employee, later said the company had a near-death experience  because of its aggressive accounting and that it needed cash just to meet payroll.
+- 3:49.2 OK
+  - script: It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy.
+  - heard:  It got so close that Ellison's own finance chief told him the company was teetering  on bankruptcy.  That's how one rep-
+- 4:07.3 OK
+  - script: "We were having serious management problems all over the place." The managers were still the people who had built Oracle with him when it was small, and it had outgrown them.
+  - heard:  what had gone wrong. We were having serious management problems all over the place. The  managers were still the people who had built oracle with him when it was small and it  had outgrown them. I had to ask people to help me.
+- 4:21.7 OK
+  - script: "I had no choice," he said, because otherwise there wouldn't be any Oracle left.
+  - heard:  I had no choice, he said, because otherwise, there wouldn't be any oracle left.  And if I couldn't make
+- 4:29.7 OK
+  - script: Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year.
+  - heard:  oracle ended the year to may 1991 with a loss of 12.4 million dollars its first losing year that year
+- 4:36.5 OK
+  - script: That year, Ellison gave Forbes his own verdict.
+  - heard:  first losing year. That year, Ellison gave Forbes his own verdict.
+- 4:42.0 OK
+  - script: But Oracle lived.
+  - heard:  But Oracle lived in December
+- 4:58.2 OK
+  - script: In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.
+  - heard:  lasted longer. In 1993, Oracle settled with the SEC, the U.S.  Markets Regulator, without admitting any wrongdoing.  The SEC had.
+- 5:04.8 OK
+  - script: The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said.
+  - heard:  any wrongdoing. The SEC had alleged that weak accounting controls made Oracle's reports  inaccurate, but it alleged no fraud, Oracle said.
+- 5:12.3 OK
+  - script: By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994.
+  - heard:  By then, Oracle was making money again with a profit of $283.7 million in the year to  May 1994.
+- 5:21.1 OK
+  - script: Ellison wanted the top spot too, and in 1997 he said his job was "to become the number one software company in the world.
+  - heard:  1994. Ellison wanted the top spot too, and in 1997 he said his job was to become the  number one software company in the world.
+- 5:37.8 OK
+  - script: In September 2008, Ellison said what he made of all the talk.
+  - heard:  the internet. In September 2008, Ellison said what he made of all the talk,
+- 5:54.3 OK
+  - script: In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief.
+  - heard:  In September 2014, after 37 years,  Ellison gave up the chief executive's job  and became chairman and technology chief.  That summer, Ren...
+- 6:02.4 OK
+  - script: That summer, renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold.
+  - heard:  That summer, renting out computing power, the business OpenAI now uses brought in less than 2 cents of every dollar Oracle sold.
+- 6:10.9 OK
+  - script: To see how Oracle had done since the wall, we pulled its yearly sales out of its filings.
+  - heard:  To see how Oracle had done since the wall we pulled its yearly sales out of its filings from about one
+- 6:27.9 OK
+  - script: Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.
+  - heard:  7%. Our reading is that Oracle was paying for coming late to the cloud, though the  figures alone can't show why.
+- 6:34.2 OK
+  - script: Then, in June 2024, Ellison put his name to a statement that began, "The race to build the world's greatest large language model is on".
+  - heard:  Then, in June 2024, Ellison put his name to a statement that began,  the race to build the world's greatest large language model is on.  That's the kind of
+- 6:43.3 OK
+  - script: That's the kind of software behind ChatGPT, and the race, he said, was "fueling unlimited demand" for Oracle's machines.
+  - heard:  on. That's the kind of software behind ChatGPT, and the race, he said, was fueling unlimited  demand for Oracle's machines.
+- 6:50.9 OK
+  - script: OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.
+  - heard:  OpenAI turned to them that month, but only by a side door as extra room for Microsoft's.
+- 6:55.8 OK
+  - script: Seven months later, Oracle came in by the front door.
+  - heard:  7 months later, Oracle came in by the front door.
+- 7:08.4 OK
+  - script: Oracle was one of its first funders.
+  - heard:  for OpenAI. Oracle was one of its first funders. There were already
+- 7:10.7 OK
+  - script: There were already 10 buildings going up in Texas, Ellison said, "but that will expand to 20".
+  - heard:  first funders. There were already 10 buildings going up in Texas, Ellison said, but that  will expand to 20.
+- 7:17.1 OK
+  - script: And Texas was only the start.
+  - heard:  and Texas was only the start.  That July.
+- 7:19.0 OK
+  - script: That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more for Stargate.
+  - heard:  only the start.  That July, OpenAI and Oracle made the agreement behind the 300 billion to build much more  for Stargate.
+- 7:25.8 OK
+  - script: Ellison, at 80, was still Oracle's chairman and technology chief.
+  - heard:  more for Stargate.  Ellison, at 80, was still Oracle's chairman and technology  chief.  In September,
+- 7:40.4 OK
+  - script: "People are running out of inferencing capacity," Ellison told them on a call that day, meaning computers to run AI once it has been trained.
+  - heard:  a year before. People are running out of inferencing capacity," Ellison told them on  a call that day, meaning computers to run AI once it has been trained. The man who had called the
+- 7:54.5 OK
+  - script: On 22 September 2025, Oracle named two new chief executives, and Ellison stayed on.
+  - heard:  On the 22nd of September 2025, Oracle named two new chief executives, and Ellison stayed on.
+- 8:02.2 OK
+  - script: "Humanity is investing enormous resources in the race to advance Artificial Intelligence," he wrote that day.
+  - heard:  stayed on.  Humanity is investing enormous resources in the race to advance artificial intelligence,  he wrote that day.  Oracle Cloud in
+- 8:08.2 OK
+  - script: "Oracle Cloud Infrastructure is playing a major part in that effort."
+  - heard:  he wrote that day.  Oracle Cloud Infrastructure is playing a major part in that effort.
+- 8:12.0 OK
+  - script: The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.
+  - heard:  The next day, OpenAI made public its own number for July's agreement, more than $300 billion.  That's the size of the agreement.
+- 8:17.7 OK
+  - script: That's the size of a partnership between the two companies, and not the money Stargate intends to invest.
+  - heard:  billion dollars. That's the size of a partnership between the two companies  and not the money Stargate intends to invest.
+- 8:27.5 OK
+  - script: OpenAI, by its own count, ended 2025 selling at a pace of more than 20 billion dollars a year.
+  - heard:  billion a year. OpenAI, by its own count, ended 2025 selling at a pace of more than  $20 billion a year.
+- 8:34.7 OK
+  - script: So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace.
+  - heard:  dollars a year. So one average year of this partnership is about three times what OpenAI  was selling in a year, at that pace. That's why we call it OpenAI.
+- 8:43.7 OK
+  - script: Why would Ellison build on this scale, in his eighties?
+  - heard:  Why would Ellison build on this scale in his 80s? The reason he gave
+- 8:58.1 OK
+  - script: The 300 billion is announced, but it isn't in the Oracle filings we searched.
+  - heard:  The 300 billion is announced, but it isn't in the oracle filings we searched.  Oracle's report
+- 9:03.3 OK
+  - script: Oracle's report of December 2026 never mentions OpenAI and speaks only of "certain significant cloud contracts".
+  - heard:  we searched. Oracle's report of December 2026 never mentions OpenAI and speaks  only of certain significant cloud contracts. That month
+- 9:10.8 OK
+  - script: That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.
+  - heard:  contracts. That month, Oracle's finance chief Hilary Maxson said OpenAI is  counted in the orders but gave no figure.
+- 9:27.0 OK
+  - script: But Oracle has to build before it can sell, and the bill was growing.
+  - heard:  27%, but Oracle has to build before it can sell, and the bill was growing.
+- 9:31.6 OK
+  - script: Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.
+  - heard:  against that bill stood a pile of signed orders work that customers have agreed  to buy and Oracle hasn't delivered yet by the 30th of no
+- 9:38.8 OK
+  - script: By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.
+  - heard:  hasn't delivered yet. By the 30th of November 2026, the pile stood at $638 billion from  all its customers and not just OpenAI.
+- 9:47.7 OK
+  - script: Oracle itself expects most of it to become sales only after more than a year.
+  - heard:  Oracle itself expects most of it to become sales only after more than a year.
+- 9:53.1 OK
+  - script: In 1991, Ellison had said "you pay a price for growing too rapidly", and this time Oracle is paying up front.
+  - heard:  In 1991, Ellison had said you pay a price for growing too rapidly, and this time Oracle  is paying up-front.  From June to November, this year, we're going to be paying up-front.  From June to November, we're going to be paying up-front.  From June to November, we're going to be paying up-front.
+- 10:16.2 OK
+  - script: So Oracle turned to investors.
+  - heard:  So, Oracle turned to investors after years of
+- 10:28.1 OK
+  - script: To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now.
+  - heard:  To see how heavy that load is,  we divided what Oracle owed by a year of its sales,  then and now.  At the end of May...
+- 10:33.4 OK
+  - script: At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.
+  - heard:  Then and now, at the end of May 1991, with Ellison as chief executive, Oracle owed $0.19  for every dollar it sold in a year.  At the end of November 20th, 2019, we'll be back to you.  Thanks for watching.  We'll see you next time.
+- 10:40.4 OK
+  - script: At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents.
+  - heard:  in a year. At the end of November 2026, with Ellison still at the top, it owed $1.73. Back then,
+- 10:57.2 OK
+  - script: It's the whole company's, and it was already well over half that size before OpenAI used its computers.
+  - heard:  one deal though. It's the whole company's, and it was already well over half that size  before OpenAI used its computers. And there's one
+- 11:06.8 OK
+  - script: Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026.
+  - heard:  1991. Oracle is making money now with a profit of 9.7 billion dollars in the 6 months to  November 2026. It can do that while the
+- 11:22.7 OK
+  - script: A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't.
+  - heard:  A profit like that depends on customers paying, and oracle's yearly report says what happens  if a big one can't.  Oracle it says.
+- 11:29.9 OK
+  - script: Oracle, it says, "could be locked into multi-year commitments for excess data center space".
+  - heard:  one can't. Oracle, it says, could be locked into multi-year commitments for excess data  center space, so it could be stuck...
+- 11:38.5 OK
+  - script: As well as building data centres, Oracle rents them from others.
+  - heard:  as well as building data centers,  Oracle rents them from others.  Think of a man who rents.
+- 12:04.7 OK
+  - script: The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.
+  - heard:  27. The lease is run for 15 to 19 years, while the partnership OpenAI announced covers  5. Oracle itself
+- 12:09.6 OK
+  - script: Oracle itself says its leases and customers' contracts typically don't line up.
+  - heard:  Oracle itself says its leases and customers' contracts typically don't line up.
+- 12:14.4 OK
+  - script: Oracle has answers.
+  - heard:  Oracle has answers. It's yearly report
+- 12:25.8 OK
+  - script: And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned.
+  - heard:  the years ahead. And when Microsoft gave back a group of chips, Oracle says it resold them  at a higher price before they had even been returned. That was one group of chips.
+- 12:36.3 OK
+  - script: In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others.
+  - heard:  stopped in the three months to November 2026 Oracle signed 42 billion dollars  of new cloud contracts with Google meta and others even so
+- 12:51.6 OK
+  - script: Oracle gives two reasons.
+  - heard:  billion dollars. Oracle gives two reasons. Some orders to
+- 12:57.4 OK
+  - script: And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.
+  - heard:  every quarter. And it took some contracts out, because a U.S. rule of November 2026  restricts some advanced computing services for customers based in certain places.
+- 13:18.7 OK
+  - script: Ellison has his own fortune riding on this.
+  - heard:  Ellison has his own fortune riding on this.
+- 13:29.8 OK
+  - script: Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.
+  - heard:  loans. Some shareholders have told Oracle that worries them, while a  committee of its board sees no material risk, so none big enough to matter.
+- 13:37.9 OK
+  - script: And Ellison has said what has to happen.
+  - heard:  and Ellison has said what has to happen on that same call.
+- 13:53.8 OK
+  - script: Back in 2016, talking about his first big idea, Ellison gave those graduates a warning.
+  - heard:  that will happen. Back in 2016, talking about his first big idea, Ellison gave those graduates a  warning. When people start telling—
+- 14:09.7 OK
+  - script: So is Larry Ellison heading for the same wall?
+  - heard:  So is Larry Ellison heading for the same wall? On this record our
+- 14:45.7 OK
+  - script: Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes.
+  - heard:  answer. Oracle expects that in the second half of its year to May 2028,  its business will bring in more cash than its building takes. Its next result
+- 15:01.0 OK
+  - script: And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.
+  - heard:  And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.
+- 15:08.0 OK
+  - script: In that 2016 speech, Ellison looked back on his own years in Silicon Valley.
+  - heard:  In that 2016 speech, Ellison looked back on his own years in Silicon Valley.
+- 15:26.9 OK
+  - script: Do you think Oracle will get paid in time?
+  - heard:  Do you think Oracle will get paid in time?

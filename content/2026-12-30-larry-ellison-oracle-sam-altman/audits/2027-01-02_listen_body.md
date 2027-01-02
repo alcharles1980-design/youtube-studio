@@ -1,0 +1,80 @@
+# Listen-back check: 25 of 171 sentences to listen to (worst first)
+
+Stamp: sentences body_sentences.json sha256 ecc485dd9fcea7d5; model small.en; mode full; sound body.wav sha256 0e25d254dc836eace2291a565bfeef9187ad8919511857aadfa2127f34518886
+95 sentences carry a date or a known name: this pass (Whisper small) cannot prove how they were said; run the close listen (--close).
+
+- 13:21.8 (0.00)
+  - script: NUMBER? | In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.
+  - heard:  In  September  2026,  about  36  of  every  hundred  of  his  Oracle  shares  were  pledged  as  security  for  his  personal  loans.
+- 15:17.1 (0.90)
+  - script: UNCLEAR? OnScreen, | Every figure here comes from a source named on screen, or is our own sum.
+  - heard:  Every  figure  here  comes  from  a  source  named  OnScreen,  or  is  our  own  sum.
+- 4:58.2 (0.91)
+  - script: UNCLEAR? markets | In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.
+  - heard:  In  1993,  Oracle  settled  with  the  SEC,  the  U .S.  markets  regulator,  without  admitting  any  wrongdoing.
+- 12:09.6 (0.92)
+  - script: UNCLEAR? contracts | Oracle itself says its leases and customers' contracts typically don't line up.
+  - heard:  Oracle  itself  says  its  leases  and  customers  contracts  typically  don't  line  up.
+- 6:43.3 (0.92)
+  - script: UNCLEAR? chat RUSHED END? "machines." 0.40s | That's the kind of software behind ChatGPT, and the race, he said, was "fueling unlimited demand" for Oracle's machines.
+  - heard:  That's  the  kind  of  software  behind  chat  GPT,  and  the  race,  he  said,  was  fueling  unlimited  demand  for  Oracle's  machines.
+- 9:38.8 (0.93)
+  - script: UNCLEAR? 2026, | By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.
+  - heard:  By  the  30th  of  November  2026,  the  pile  stood  at  $638  billion  from  all  its  customers  and  not  just  OpenAI.
+- 4:44.0 (0.95)
+  - script: UNCLEAR? saved RUSHED END? "company." 0.34s | In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.
+  - heard:  In  December  1991,  a  Japanese  steelmaker,  Nippon  Steel,  lent  it  money.  And  in  1992  came  the  new  version  of  its  database  that  Jacobs  says  saved  the  company.
+- 2:36.8 (0.97)
+  - script: ENDS RISING? pitch +56% | "I never expected the company to grow beyond 50 people," Ellison told the graduates.
+  - heard:  I  never  expected  the  company  to  grow  beyond  50  people,  Ellison  told  the  graduates.  Yet
+- 1:11.8 (0.98)
+  - script: RUSHED END? "California." 0.48s | "So I decided to stop trying." He was 21 when he left college, packed everything he owned into his car and drove to California.
+  - heard:  it.  So  I  decided  to  stop  trying.  He  was  21  when  he  left  college,  packed  everything  he  owned  into  his  car,  and  drove  to  California.
+- 1:51.9 (1.00)
+  - script: RUSHED END? "useful." 0.38s ENDS RISING? pitch +12% | The experts said that such a database could be built, but that it would never be fast enough to be useful.
+  - heard:  The  experts  said  that  such  a  database  could  be  built,  but  that  it  would  never  be  fast  enough  to  be  useful.
+- 4:36.5 (1.00)
+  - script: ENDS RISING? pitch +23% | That year, Ellison gave Forbes his own verdict.
+  - heard:  That  year,  Ellison  gave  Forbes  his  own  verdict.
+- 8:48.7 (1.00)
+  - script: ENDS RISING? pitch +53% | But back in 1997, he also said what keeps him working.
+  - heard:  but  back  in  1997  he  also  said  what  keeps  him  working.
+- 10:16.2 (1.00)
+  - script: ENDS RISING? pitch +56% | So Oracle turned to investors.
+  - heard:  So  Oracle  turned  to  investors.
+- 6:16.3 (1.00)
+  - script: UNCLEAR? year | From about 1 billion dollars in the year to May 1991, they had grown to 37.8 billion by the year to May 2017.
+  - heard:  From  about  $1  billion  in  the  year  to  May  1991,  they  had  grown  to  $37 .8  billion  by  the  year  to  May  2017,
+- 7:48.4 (1.00)
+  - script: UNCLEAR? round. | The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round.
+  - heard:  The  man  who  had  called  the  talk  of  the  cloud  gibberish  was  now  telling  investors  there  weren't  enough  computers  to  go  round.
+- 8:12.0 (1.00)
+  - script: UNCLEAR? more | The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.
+  - heard:  The  next  day,  OpenAI  made  public  its  own  number  for  July's  agreement,  more  than  $300  billion.
+- 9:10.8 (1.00)
+  - script: UNCLEAR? finance ENDS FLAT? pitch -1% | That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.
+  - heard:  That  month,  Oracle's  finance  chief  Hilary  Maxson  said  OpenAI  is  counted  in  the  orders,  but  gave  no  figure.
+- 9:31.6 (1.00)
+  - script: UNCLEAR? work | Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.
+  - heard:  Against  that  bill  stood  a  pile  of  signed  orders,  work  that  customers  have  agreed  to  buy,  and  Oracle  hasn't  delivered  yet.
+- 10:54.5 (1.00)
+  - script: UNCLEAR? though. | That debt isn't the cost of one deal, though.
+  - heard:  That  debt  isn't  the  cost  of  one  deal  though.
+- 12:04.7 (1.00)
+  - script: UNCLEAR? while | The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.
+  - heard:  The  leases  run  for  15  to  19  years  while  the  partnership  OpenAI  announced  covers  five.
+- 15:01.0 (1.00)
+  - script: UNCLEAR? still | And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.
+  - heard:  And  OpenAI  has  filed  papers  to  sell  its  shares,  still  confidential,  which  could  show  the  real  terms  of  the  deal.
+- 2:21.3 (1.00)
+  - script: RUSHED END? "though." 0.06s | Being first didn't pay the bills, though.
+  - heard:  Being  first  didn't  pay  the  bills,  though.
+- 10:50.5 (1.00)
+  - script: RUSHED END? "leases." 0.20s | Now it wouldn't cover it once, and that leaves out today's leases.
+  - heard:  Now  it  wouldn't  cover  it  once,  and  that  leaves  out  today's  leases.
+- 10:57.2 (1.00)
+  - script: RUSHED END? "computers." 0.38s | It's the whole company's, and it was already well over half that size before OpenAI used its computers.
+  - heard:  It's  the  whole  company's,  and  it  was  already  well  over  half  that  size  before  OpenAI  used  its  computers.
+- 11:42.0 (1.00)
+  - script: RUSHED END? "fewer." 0.26s | Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer.
+  - heard:  Think  of  a  man  who  rents  a  whole  building  for  many  years  and  lets  it  out  to  guests  who  have  signed  for  fewer.
