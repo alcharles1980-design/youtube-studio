@@ -1,0 +1,1347 @@
+1
+00:00:00,000 --> 00:00:03,881
+Nvidia paid 2 billion
+dollars in cash for a stake
+
+2
+00:00:03,881 --> 00:00:07,920
+in another chip company,
+Marvell, on 31 March 2026.
+
+3
+00:00:07,920 --> 00:00:10,958
+That's about a quarter of
+the 8.2 billion dollars'
+
+4
+00:00:10,958 --> 00:00:13,450
+worth Marvell sold in its last full year.
+
+5
+00:00:13,450 --> 00:00:18,420
+About five weeks before that deal, Nvidia's
+own annual report had put Marvell on
+
+6
+00:00:18,420 --> 00:00:23,265
+its list of competitors in networking,
+the gear that links computers together.
+
+7
+00:00:23,265 --> 00:00:25,920
+So why would Nvidia put
+that much money into
+
+8
+00:00:25,920 --> 00:00:28,575
+a company its own report
+calls a competitor?
+
+9
+00:00:28,575 --> 00:00:31,060
+The announcement gave
+no reason for the cash.
+
+10
+00:00:31,060 --> 00:00:33,084
+But Jensen Huang, who runs Nvidia,
+
+11
+00:00:33,084 --> 00:00:36,120
+was asked about it on
+television that same morning.
+
+12
+00:00:36,120 --> 00:00:39,157
+By the end, you'll know what
+Nvidia got for its money,
+
+13
+00:00:39,157 --> 00:00:43,320
+why we think it paid, and what Marvell's
+boss gives up in deals like this.
+
+14
+00:00:43,320 --> 00:00:45,235
+His name is Matt Murphy.
+
+15
+00:00:45,235 --> 00:00:49,504
+On 2 June 2026, on a stage in
+Taipei, he said that in many ways,
+
+16
+00:00:49,504 --> 00:00:54,373
+"we are the Switzerland of the industry,
+and we work with everybody." But
+
+17
+00:00:54,373 --> 00:00:58,775
+how neutral can Marvell be, once
+a competitor holds a piece of it?
+
+18
+00:00:58,775 --> 00:01:02,460
+Marvell designs chips and has
+other companies make them.
+
+19
+00:01:02,460 --> 00:01:10,160
+In the three months to 31 October 2026 it
+sold about 3.16 billion dollars' worth.
+
+20
+00:01:10,160 --> 00:01:14,412
+Out of every 100 dollars of
+that, 84 came from data centres,
+
+21
+00:01:14,412 --> 00:01:18,310
+the huge halls of computers
+behind the internet and AI.
+
+22
+00:01:18,310 --> 00:01:21,097
+You might guess that means
+AI chips, but Murphy says
+
+23
+00:01:21,097 --> 00:01:23,884
+that in the data centre
+business, "the vast majority
+
+24
+00:01:23,884 --> 00:01:26,510
+of our revenue actually
+comes from connectivity".
+
+25
+00:01:26,510 --> 00:01:30,900
+He meant the parts that carry data
+from one machine to the next.
+
+26
+00:01:30,900 --> 00:01:35,039
+To see what Nvidia was buying into,
+we'll follow what Murphy bet on,
+
+27
+00:01:35,039 --> 00:01:37,900
+and what he handed over
+to keep that bet going.
+
+28
+00:01:37,900 --> 00:01:41,945
+The company he took over
+began at a kitchen table.
+
+29
+00:01:41,945 --> 00:01:44,506
+Sehat Sutardja grew up in Indonesia,
+
+30
+00:01:44,506 --> 00:01:48,845
+and by 13 he was already a
+certified radio repair technician.
+
+31
+00:01:48,845 --> 00:01:52,592
+In February 1995, he started
+Marvell with his wife,
+
+32
+00:01:52,592 --> 00:01:55,090
+Weili Dai, and his brother Pantas.
+
+33
+00:01:55,090 --> 00:01:58,720
+By Christmas they had working
+chips but nobody to sell them to.
+
+34
+00:01:58,720 --> 00:02:01,658
+So Dai rang directory
+information and got the number
+
+35
+00:02:01,658 --> 00:02:04,200
+of every disk drive maker
+she could think of.
+
+36
+00:02:04,200 --> 00:02:06,805
+Seagate became Marvell's first customer.
+
+37
+00:02:06,805 --> 00:02:09,642
+Marvell grew to billions in yearly sales,
+
+38
+00:02:09,642 --> 00:02:13,725
+but by early 2016 trouble was
+arriving from two directions.
+
+39
+00:02:13,725 --> 00:02:17,096
+A jury had found against it
+about three years earlier,
+
+40
+00:02:17,096 --> 00:02:20,530
+in a patent case brought by
+Carnegie Mellon University.
+
+41
+00:02:20,530 --> 00:02:23,778
+In February 2016, Marvell
+agreed to pay the
+
+42
+00:02:23,778 --> 00:02:26,875
+university 750 million dollars to settle.
+
+43
+00:02:26,875 --> 00:02:31,130
+That was more than a quarter of a
+year's sales, and sales were shrinking.
+
+44
+00:02:31,130 --> 00:02:33,839
+Two weeks later, Marvell
+said a board committee had
+
+45
+00:02:33,839 --> 00:02:36,760
+finished looking into how
+some sales had been recorded.
+
+46
+00:02:36,760 --> 00:02:39,515
+The committee "identified
+no fraudulent activity".
+
+47
+00:02:39,515 --> 00:02:43,030
+But it did find some sales booked
+too early, and "significant
+
+48
+00:02:43,030 --> 00:02:46,775
+pressure on sales and finance
+personnel to meet revenue targets".
+
+49
+00:02:46,775 --> 00:02:51,007
+In 2019, Marvell settled a charge
+by the US markets regulator that it
+
+50
+00:02:51,007 --> 00:02:55,055
+had misled investors about how it
+was meeting its sales forecasts.
+
+51
+00:02:55,055 --> 00:02:57,695
+It neither admitted nor denied it.
+
+52
+00:02:57,695 --> 00:03:02,192
+Back on 1 April 2016, the board
+ended the employment of both
+
+53
+00:03:02,192 --> 00:03:06,615
+founders who ran the company,
+Sehat Sutardja and Weili Dai.
+
+54
+00:03:06,615 --> 00:03:08,555
+The filing gave no cause.
+
+55
+00:03:08,555 --> 00:03:11,395
+So who would want to run the company next?
+
+56
+00:03:11,395 --> 00:03:13,155
+Matt Murphy said yes.
+
+57
+00:03:13,155 --> 00:03:18,545
+When Marvell announced him as its next
+chief executive in June 2016, he was 43,
+
+58
+00:03:18,545 --> 00:03:23,525
+and he'd spent the past 22 years at
+another chip maker, Maxim Integrated.
+
+59
+00:03:23,525 --> 00:03:29,073
+On the podcast A Bit Personal, in an episode
+from February 2026, he said he'd felt
+
+60
+00:03:29,073 --> 00:03:34,485
+that Marvell needed him more than Maxim
+did, and that he was betting on himself.
+
+61
+00:03:34,485 --> 00:03:40,057
+In the year to January 2017, Marvell
+sold about 2.3 billion dollars'
+
+62
+00:03:40,057 --> 00:03:45,465
+worth of chips, down from about
+3.6 billion two years before that.
+
+63
+00:03:45,465 --> 00:03:48,485
+More than a third of its sales had gone.
+
+64
+00:03:48,485 --> 00:03:51,340
+In his first week, he
+says, the team briefed
+
+65
+00:03:51,340 --> 00:03:54,130
+him on their big success,
+and it was a toy.
+
+66
+00:03:54,130 --> 00:03:57,976
+"Marvell was designed into the first
+Wi-Fi-connected Barbie Dreamhouse",
+
+67
+00:03:57,976 --> 00:04:00,380
+he said in that Taipei
+talk, ten years later.
+
+68
+00:04:00,380 --> 00:04:02,750
+"That was our big design win."
+
+69
+00:04:02,750 --> 00:04:06,312
+What he wanted to sell instead was
+chips for the big data centres
+
+70
+00:04:06,312 --> 00:04:09,545
+that companies like Google,
+Amazon, Microsoft and Meta run.
+
+71
+00:04:09,545 --> 00:04:12,484
+But by his count, data
+centres brought in less than
+
+72
+00:04:12,484 --> 00:04:15,135
+10 percent of Marvell's
+sales when he started.
+
+73
+00:04:15,135 --> 00:04:19,223
+In November 2016, four
+months in, Marvell announced
+
+74
+00:04:19,223 --> 00:04:23,150
+a plan to cut about 900
+jobs, roughly one in six.
+
+75
+00:04:23,150 --> 00:04:27,040
+Murphy also chose where the company
+would go next, the data centre.
+
+76
+00:04:27,040 --> 00:04:32,395
+"So we decided to bet the whole future of
+Marvell on it", he said, looking back.
+
+77
+00:04:32,395 --> 00:04:34,750
+To get there, he went
+shopping for companies.
+
+78
+00:04:34,750 --> 00:04:38,418
+In December 2016, he says,
+he took a slide to his board
+
+79
+00:04:38,418 --> 00:04:42,220
+with 4 names on it, and Marvell
+went on to buy 3 of them.
+
+80
+00:04:42,220 --> 00:04:46,196
+In November 2017, Marvell announced
+that it was buying Cavium,
+
+81
+00:04:46,196 --> 00:04:49,275
+another chip maker, for
+about 6 billion dollars.
+
+82
+00:04:49,275 --> 00:04:53,460
+Murphy puts that at 85 percent
+of Marvell's enterprise value.
+
+83
+00:04:53,460 --> 00:04:57,770
+That's what a whole company is worth,
+counting its debts and taking off its cash.
+
+84
+00:04:57,770 --> 00:05:00,591
+He's called it a huge
+risk, and says nobody
+
+85
+00:05:00,591 --> 00:05:03,675
+spends that much of their
+company on one thing.
+
+86
+00:05:03,675 --> 00:05:08,915
+Once that deal had closed, in July
+2018, he kept reshaping the company.
+
+87
+00:05:08,915 --> 00:05:11,555
+The next year Marvell
+sold its Wi-Fi business.
+
+88
+00:05:11,555 --> 00:05:14,225
+In October 2020 it agreed to buy Inphi,
+
+89
+00:05:14,225 --> 00:05:17,990
+whose parts help carry data
+as light between computers.
+
+90
+00:05:17,990 --> 00:05:22,855
+Murphy puts the price at 10 billion
+dollars, paid partly in Marvell shares.
+
+91
+00:05:22,855 --> 00:05:27,735
+Murphy later said Cavium and Inphi "both
+worked out as homerun combinations for us".
+
+92
+00:05:27,735 --> 00:05:30,110
+The accounts tell a slower story.
+
+93
+00:05:30,110 --> 00:05:33,335
+We pulled Marvell's results from
+its filings and added them up.
+
+94
+00:05:33,335 --> 00:05:38,377
+It made a net loss five years in a
+row, from the year to January 2021
+
+95
+00:05:38,377 --> 00:05:43,420
+through the year to February 2025,
+about 2.68 billion dollars in all.
+
+96
+00:05:43,420 --> 00:05:46,751
+In each of the last two of
+those years, writing down the
+
+97
+00:05:46,751 --> 00:05:50,200
+value of what it had bought
+cost more than the whole loss.
+
+98
+00:05:50,200 --> 00:05:53,840
+That's a charge on paper,
+with no cash going out.
+
+99
+00:05:53,840 --> 00:05:58,268
+By the year to January 2026, yearly
+sales had grown to about three and a
+
+100
+00:05:58,268 --> 00:06:02,880
+half times what they were in his first
+year, helped by companies he bought.
+
+101
+00:06:02,880 --> 00:06:07,920
+That same year Marvell made a net
+profit of about 2.67 billion dollars.
+
+102
+00:06:07,920 --> 00:06:12,045
+But much of that came from selling its
+business in chips for car networks.
+
+103
+00:06:12,045 --> 00:06:15,670
+To us, that looks like a bet that
+had brought in far more sales,
+
+104
+00:06:15,670 --> 00:06:17,765
+but hadn't yet shown a steady profit.
+
+105
+00:06:17,765 --> 00:06:20,730
+So why would Nvidia want a part of it?
+
+106
+00:06:20,730 --> 00:06:25,095
+One part of Murphy's bet pointed
+straight at Nvidia's own customers.
+
+107
+00:06:25,095 --> 00:06:30,304
+By 2017 or 2018, he says, he and a
+colleague had concluded that AI was coming,
+
+108
+00:06:30,304 --> 00:06:34,845
+and that the biggest cloud companies
+would build their own AI chips.
+
+109
+00:06:34,845 --> 00:06:37,911
+So Marvell bet on custom,
+which means chips
+
+110
+00:06:37,911 --> 00:06:40,905
+designed around a single customer's needs.
+
+111
+00:06:40,905 --> 00:06:45,165
+In 2019 it bought a company called
+Avera to build that business.
+
+112
+00:06:45,165 --> 00:06:49,152
+In December 2024, Marvell
+announced a 5-year agreement
+
+113
+00:06:49,152 --> 00:06:53,435
+with Amazon Web Services that
+includes custom AI products.
+
+114
+00:06:53,435 --> 00:06:58,714
+And just after Nvidia's deal, the news
+site Tom's Hardware gave its view of why
+
+115
+00:06:58,714 --> 00:07:03,860
+companies like Amazon, Microsoft and
+Google use the AI chips Marvell designs.
+
+116
+00:07:03,860 --> 00:07:09,195
+It's "to reduce their dependence on
+Nvidia GPUs", the AI chips Nvidia sells.
+
+117
+00:07:09,195 --> 00:07:13,311
+So on that reading, Nvidia had
+just put 2 billion dollars into
+
+118
+00:07:13,311 --> 00:07:17,360
+a company that helps Nvidia's
+customers buy less from Nvidia.
+
+119
+00:07:17,360 --> 00:07:21,363
+For its 2 billion dollars,
+Nvidia got preferred shares,
+
+120
+00:07:21,363 --> 00:07:25,584
+a special kind that can turn
+into at most about 22 million
+
+121
+00:07:25,584 --> 00:07:29,660
+ordinary ones, or about 2.4
+percent of Marvell's shares.
+
+122
+00:07:29,660 --> 00:07:33,700
+It isn't a loan, because Nvidia
+can't ask for the money back.
+
+123
+00:07:33,700 --> 00:07:35,340
+Nor does it bring control.
+
+124
+00:07:35,340 --> 00:07:40,240
+These shares count in some votes, but not
+in the one that picks Marvell's board.
+
+125
+00:07:40,240 --> 00:07:43,015
+The two also announced a partnership.
+
+126
+00:07:43,015 --> 00:07:48,317
+Marvell brings custom chips and networking,
+Nvidia brings other parts of the system,
+
+127
+00:07:48,317 --> 00:07:52,105
+and an Nvidia technology called
+NVLink Fusion links the two.
+
+128
+00:07:52,105 --> 00:07:55,619
+So a customer could design
+its own AI chip with Marvell,
+
+129
+00:07:55,619 --> 00:07:58,255
+and still have Nvidia parts all around it.
+
+130
+00:07:58,255 --> 00:08:01,015
+They'll also work on
+sending data by light.
+
+131
+00:08:01,015 --> 00:08:04,835
+Murphy worked on the partnership
+personally, Marvell's board later said.
+
+132
+00:08:04,835 --> 00:08:08,010
+But the announcement gives
+no reason for the cash.
+
+133
+00:08:08,010 --> 00:08:11,995
+Huang gave one himself, on
+CNBC, the morning of the deal.
+
+134
+00:08:11,995 --> 00:08:16,275
+The interviewer asked why he kept investing
+alongside announcements like this one.
+
+135
+00:08:16,275 --> 00:08:19,859
+Huang answered that each of them
+"is an expansion of our ecosystem",
+
+136
+00:08:19,859 --> 00:08:22,810
+the circle of companies building
+on Nvidia's technology.
+
+137
+00:08:22,810 --> 00:08:26,810
+With Marvell, he said, it was about
+chips made to a customer's own needs.
+
+138
+00:08:26,810 --> 00:08:31,780
+Asked about the 2 billion dollars of stock,
+he said Nvidia wanted to be an investor.
+
+139
+00:08:31,780 --> 00:08:35,433
+"We want to have a stake in that
+future." Murphy, on the same programme,
+
+140
+00:08:35,433 --> 00:08:39,035
+called the money "an infusion of
+capital" that would help Marvell grow.
+
+141
+00:08:39,035 --> 00:08:42,790
+Both men have an interest
+in how the deal looks.
+
+142
+00:08:42,790 --> 00:08:45,985
+Two months later, Huang joined
+Murphy on stage in Taipei,
+
+143
+00:08:45,985 --> 00:08:49,405
+and spoke about customers who
+want to design their own chips.
+
+144
+00:08:49,405 --> 00:08:51,535
+"You don't have to buy
+everything from us", he said.
+
+145
+00:08:51,535 --> 00:08:54,737
+"Just buy something from
+us." He wasn't explaining
+
+146
+00:08:54,737 --> 00:08:57,940
+the investment there, but
+it fits his CNBC answer.
+
+147
+00:08:57,940 --> 00:08:59,880
+Nvidia had paid for its stake.
+
+148
+00:08:59,880 --> 00:09:02,667
+Google was offered a right
+to buy Marvell shares,
+
+149
+00:09:02,667 --> 00:09:05,055
+earned mostly by ordering Marvell's chips.
+
+150
+00:09:05,055 --> 00:09:10,240
+In July 2026, Google and Marvell made a
+commercial agreement for custom chips.
+
+151
+00:09:10,240 --> 00:09:14,095
+Those chips aren't Google's
+own AI chip, the TPU.
+
+152
+00:09:14,095 --> 00:09:16,593
+Broadcom says it has a
+long-term agreement to
+
+153
+00:09:16,593 --> 00:09:18,980
+develop and supply
+future versions of that.
+
+154
+00:09:18,980 --> 00:09:22,300
+Marvell's chips work alongside the TPU.
+
+155
+00:09:22,300 --> 00:09:25,595
+Some run AI, and others
+handle storage and memory.
+
+156
+00:09:25,595 --> 00:09:28,029
+Marvell calls it an
+"expanded partnership",
+
+157
+00:09:28,029 --> 00:09:30,350
+so the two were already working together.
+
+158
+00:09:30,350 --> 00:09:33,514
+By December 2026, Murphy
+said, work like this
+
+159
+00:09:33,514 --> 00:09:37,100
+reached all four of the
+biggest US cloud companies.
+
+160
+00:09:37,100 --> 00:09:42,983
+In August 2026, Marvell gave Google a warrant,
+a right to buy up to about 59 million
+
+161
+00:09:42,983 --> 00:09:48,585
+Marvell shares, which would be about 6
+percent of the company, at a fixed price.
+
+162
+00:09:48,585 --> 00:09:50,000
+It works a bit like a loyalty card.
+
+163
+00:09:51,000 --> 00:09:54,764
+For each 500 million dollars'
+worth of these chips it buys,
+
+164
+00:09:54,764 --> 00:09:59,740
+Google earns the right to one more batch
+of shares, and there are 240 batches.
+
+165
+00:09:59,740 --> 00:10:01,300
+We multiplied that out.
+
+166
+00:10:01,300 --> 00:10:04,932
+To fill the whole card,
+Google would have to buy 120
+
+167
+00:10:04,932 --> 00:10:08,425
+billion dollars' worth by
+the end of January 2033.
+
+168
+00:10:08,425 --> 00:10:11,229
+Spread evenly, that's
+about 18 billion a year,
+
+169
+00:10:11,229 --> 00:10:15,375
+more than twice what Marvell sold
+to everyone in its last full year.
+
+170
+00:10:15,375 --> 00:10:16,775
+That's a ceiling.
+
+171
+00:10:16,775 --> 00:10:22,153
+The filing calls the purchases "discretionary",
+so Google doesn't have to make them,
+
+172
+00:10:22,153 --> 00:10:26,315
+and by the end of October 2026
+none of the right had been earned.
+
+173
+00:10:26,315 --> 00:10:31,196
+In mid-December 2026, Google's fixed
+price was higher than the market price,
+
+174
+00:10:31,196 --> 00:10:34,535
+so the right only pays off
+if Marvell's shares rise.
+
+175
+00:10:34,535 --> 00:10:39,585
+Even so, to us it works as a
+discount, paid in rights to shares.
+
+176
+00:10:39,585 --> 00:10:42,947
+The accounts valued the right
+at 8.1 billion dollars the
+
+177
+00:10:42,947 --> 00:10:46,370
+day it was given, and take
+that off sales as Google buys.
+
+178
+00:10:46,370 --> 00:10:49,212
+Amazon got a right like this in 2024,
+
+179
+00:10:49,212 --> 00:10:52,975
+and later so did a customer
+Marvell doesn't name.
+
+180
+00:10:52,975 --> 00:10:55,857
+Murphy, meanwhile, was
+already in talks that
+
+181
+00:10:55,857 --> 00:10:58,935
+would end with him offering
+a far bigger piece.
+
+182
+00:10:58,935 --> 00:11:01,675
+A week before Google got its
+warrant, he'd had dinner
+
+183
+00:11:01,675 --> 00:11:04,881
+with Michael Hurlston, who runs
+a laser maker called Lumentum,
+
+184
+00:11:04,881 --> 00:11:07,415
+and they'd discussed
+combining the two companies.
+
+185
+00:11:07,415 --> 00:11:11,037
+Less than three months later,
+Marvell agreed to buy the
+
+186
+00:11:11,037 --> 00:11:14,395
+whole of Lumentum and pay
+for it in Marvell shares.
+
+187
+00:11:14,395 --> 00:11:17,490
+Murphy's case is that AI
+is moving to light to
+
+188
+00:11:17,490 --> 00:11:21,055
+connect its computers, and
+Lumentum makes the lasers.
+
+189
+00:11:21,055 --> 00:11:25,985
+If the deal closes, Lumentum's owners will
+hold about a third of the joined company.
+
+190
+00:11:25,985 --> 00:11:29,885
+Murphy was betting Marvell
+again, as he had on Cavium.
+
+191
+00:11:29,885 --> 00:11:36,313
+But from 28 October 2026, the last trading
+day before talk of the deal began,
+
+192
+00:11:36,313 --> 00:11:41,990
+to 20 November 2026, Marvell's share
+price fell by about 51 percent.
+
+193
+00:11:41,990 --> 00:11:46,000
+That put Lumentum's price at
+about 52 billion dollars.
+
+194
+00:11:46,000 --> 00:11:50,533
+In those same weeks, Nvidia's
+own chief executive resigned,
+
+195
+00:11:50,533 --> 00:11:53,760
+and he was reinstated on 22 November 2026.
+
+196
+00:11:53,760 --> 00:11:55,687
+A month after agreeing the deal,
+
+197
+00:11:55,687 --> 00:11:59,180
+Murphy sat on a stage facing
+an analyst from the bank UBS.
+
+198
+00:11:59,180 --> 00:12:03,115
+"The market reacted fairly negatively
+to the deal", the analyst told him.
+
+199
+00:12:03,115 --> 00:12:06,953
+The whole market had been down,
+he said, but Marvell's valuation,
+
+200
+00:12:06,953 --> 00:12:11,735
+its share price measured against its
+business, had come down about twice as much.
+
+201
+00:12:11,735 --> 00:12:14,369
+Asked why now, Murphy said customers were
+
+202
+00:12:14,369 --> 00:12:17,195
+already deciding on this
+kind of technology.
+
+203
+00:12:17,195 --> 00:12:21,675
+"I don't think there's any sense
+in waiting." By mid-December 2026,
+
+204
+00:12:21,675 --> 00:12:24,885
+the shares had won back
+some of the lost ground.
+
+205
+00:12:24,885 --> 00:12:28,245
+But one investor was on both
+sides of this deal: Nvidia.
+
+206
+00:12:28,245 --> 00:12:32,193
+Four weeks before it paid Marvell,
+it had put the same amount,
+
+207
+00:12:32,193 --> 00:12:34,803
+2 billion dollars in cash, into Lumentum,
+
+208
+00:12:34,803 --> 00:12:37,605
+on that same list of
+networking competitors.
+
+209
+00:12:37,605 --> 00:12:41,446
+That time, the announcement did
+say what the money was for,
+
+210
+00:12:41,446 --> 00:12:43,985
+including research and future capacity.
+
+211
+00:12:43,985 --> 00:12:48,430
+It also came with a promise by Nvidia
+to buy billions of dollars' worth.
+
+212
+00:12:48,430 --> 00:12:52,357
+So Nvidia had paid two companies
+on its own list within a month,
+
+213
+00:12:52,357 --> 00:12:54,505
+and now one wants to buy the other.
+
+214
+00:12:54,505 --> 00:12:58,305
+"There's mutual investment, right?",
+Murphy said on that UBS stage.
+
+215
+00:12:58,305 --> 00:13:00,870
+"They put into us and to them."
+
+216
+00:13:00,870 --> 00:13:05,730
+That gives Nvidia a vote on both sides
+when shareholders decide on the deal.
+
+217
+00:13:05,730 --> 00:13:10,505
+It's only two or three percent at
+each company, so control of neither.
+
+218
+00:13:10,505 --> 00:13:15,365
+No filing we read adds Nvidia's two
+stakes together, so we did it ourselves.
+
+219
+00:13:15,365 --> 00:13:19,918
+Take Nvidia's shares in Lumentum,
+swap each one for 4.5 Marvell shares,
+
+220
+00:13:19,918 --> 00:13:23,125
+and they become about 12.9
+million Marvell shares.
+
+221
+00:13:23,125 --> 00:13:27,185
+Then add the 22 million or so that
+its Marvell stake can turn into.
+
+222
+00:13:27,185 --> 00:13:31,899
+If the deal closes, and if both stakes
+are turned into ordinary shares,
+
+223
+00:13:31,899 --> 00:13:35,751
+Nvidia would hold up to about
+34.7 million Marvell shares,
+
+224
+00:13:35,751 --> 00:13:38,805
+for the 4 billion dollars
+it has already paid.
+
+225
+00:13:38,805 --> 00:13:43,590
+That'd be only about 2.6 percent of
+the joined company's ordinary shares.
+
+226
+00:13:43,590 --> 00:13:49,050
+So Nvidia would own more of Marvell, and
+still be a long way from running it.
+
+227
+00:13:49,050 --> 00:13:51,454
+The day before he faced that UBS analyst,
+
+228
+00:13:51,454 --> 00:13:54,385
+Murphy had brought better
+news about the business.
+
+229
+00:13:54,385 --> 00:13:58,802
+Marvell had just had a record quarter
+for sales, and he'd raised his
+
+230
+00:13:58,802 --> 00:14:03,025
+forecast for the year to January
+2028 to over 22 billion dollars.
+
+231
+00:14:03,025 --> 00:14:07,940
+That would be more than two and a half
+times what it sold in its last full year.
+
+232
+00:14:07,940 --> 00:14:11,425
+It's only a forecast, and
+somebody has to do the buying.
+
+233
+00:14:11,425 --> 00:14:15,725
+Marvell's report from that day
+shows how few names do that buying.
+
+234
+00:14:15,725 --> 00:14:21,753
+In that same record quarter, one unnamed
+customer made up 22 percent of its sales,
+
+235
+00:14:21,753 --> 00:14:27,780
+and one unnamed distributor, which sells
+on to others, made up another 46 percent.
+
+236
+00:14:27,780 --> 00:14:30,810
+Together, that's about two
+thirds of everything it sold.
+
+237
+00:14:30,810 --> 00:14:35,122
+The report also warns that large customers
+may start making their own chips,
+
+238
+00:14:35,122 --> 00:14:38,810
+and that many orders can be cancelled
+at relatively short notice.
+
+239
+00:14:38,810 --> 00:14:43,930
+On that day's call, Murphy spoke to
+investors' worry that AI spending won't last.
+
+240
+00:14:43,930 --> 00:14:47,175
+"We think we've got it captured
+in terms of the risks",
+
+241
+00:14:47,175 --> 00:14:48,945
+he said, "but you never know".
+
+242
+00:14:48,945 --> 00:14:53,125
+So why did Nvidia put 2 billion
+dollars into a competitor?
+
+243
+00:14:53,125 --> 00:14:57,069
+Huang's own answer is that the
+partnership expands Nvidia's ecosystem,
+
+244
+00:14:57,069 --> 00:14:59,605
+and that he wanted a
+stake in where it leads.
+
+245
+00:14:59,605 --> 00:15:03,136
+The reading we think fits best,
+and one Tom's Hardware shares,
+
+246
+00:15:03,136 --> 00:15:05,414
+is that Nvidia keeps a place in the data
+
+247
+00:15:05,414 --> 00:15:08,205
+centre even when a customer
+designs its own chip.
+
+248
+00:15:08,205 --> 00:15:10,648
+It fits what the two
+companies agreed to build,
+
+249
+00:15:10,648 --> 00:15:13,040
+and what Huang said about
+customers in Taipei.
+
+250
+00:15:13,040 --> 00:15:15,245
+That still isn't proof.
+
+251
+00:15:15,245 --> 00:15:17,025
+A second reading is about light.
+
+252
+00:15:17,025 --> 00:15:20,511
+Nvidia and Marvell agreed to work
+on it together, and Nvidia bought
+
+253
+00:15:20,511 --> 00:15:23,685
+its stake in a laser maker in
+the same month it paid Marvell.
+
+254
+00:15:23,685 --> 00:15:28,410
+The third is the plain one, that Nvidia
+expects to make money on its Marvell stake.
+
+255
+00:15:28,410 --> 00:15:31,995
+Huang himself called it "a
+fantastic investment for us".
+
+256
+00:15:31,995 --> 00:15:34,665
+Nothing we read rules any of them out.
+
+257
+00:15:34,665 --> 00:15:36,045
+That's Nvidia's side.
+
+258
+00:15:36,045 --> 00:15:38,045
+The other half of the answer is Murphy.
+
+259
+00:15:38,045 --> 00:15:41,056
+He took over a company whose
+big win, by his account,
+
+260
+00:15:41,056 --> 00:15:44,010
+was a toy, and he bet its
+future on the data centre.
+
+261
+00:15:44,010 --> 00:15:48,885
+By 2026, both Amazon and Google had
+custom chip agreements with his company.
+
+262
+00:15:48,885 --> 00:15:52,121
+So whichever reading is right,
+we think his bet is what
+
+263
+00:15:52,121 --> 00:15:55,298
+gave Nvidia something to buy
+into, and that to keep it
+
+264
+00:15:55,298 --> 00:15:58,710
+going he's handed over one
+piece of Marvell after another.
+
+265
+00:15:58,710 --> 00:16:02,355
+Cavium's and Inphi's owners
+were paid partly in its shares.
+
+266
+00:16:02,355 --> 00:16:07,435
+Amazon and Google got rights to buy
+in, mostly earned by ordering chips.
+
+267
+00:16:07,435 --> 00:16:10,130
+And a competitor got a stake.
+
+268
+00:16:10,130 --> 00:16:12,210
+Two moments should tell us more.
+
+269
+00:16:12,210 --> 00:16:15,295
+One is 9 February 2027,
+when shareholders on
+
+270
+00:16:15,295 --> 00:16:18,660
+both sides are due to vote
+on the Lumentum deal.
+
+271
+00:16:18,660 --> 00:16:21,787
+The other is Marvell's
+next set of results,
+
+272
+00:16:21,787 --> 00:16:25,060
+which had no date yet
+as of 30 December 2026.
+
+273
+00:16:25,060 --> 00:16:29,330
+They'll show whether sales
+still run through so few names.
+
+274
+00:16:29,330 --> 00:16:33,250
+Nvidia's stake hasn't stopped
+Marvell working with others so far.
+
+275
+00:16:33,250 --> 00:16:36,470
+Four months after taking the money,
+it made that agreement with Google.
+
+276
+00:16:36,470 --> 00:16:41,015
+But Nvidia is now a part-owner, a
+partner and a competitor, all at once.
+
+277
+00:16:41,015 --> 00:16:44,810
+This video is for education
+only, not investment advice.
+
+278
+00:16:44,810 --> 00:16:47,850
+In Taipei, Murphy said,
+"we work with everybody".
+
+279
+00:16:47,850 --> 00:16:51,509
+Do you think Marvell can still be
+the Switzerland of its industry?

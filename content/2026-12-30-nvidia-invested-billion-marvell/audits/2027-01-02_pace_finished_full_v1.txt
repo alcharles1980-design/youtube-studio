@@ -1,0 +1,23 @@
+# Pace, finished film full-v1 (phone copy), run on the chat machine: the cloud job said PACE NOT RUN
+511 visible changes in 953.0 s = 32.2 a minute (target 30+; a change counts when 25%+ of the pixels move)
+longest stretch without a change: 5.0 s (target <= 5 s)
+  allowed inside building graphics (up to 12 s): 17 stretch(es), longest 9.4 s, from 70.0, 196.2, 219.2, 257.6, 332.8, 344.2, 405.4, 599.2, 608.6, 684.4, 695.4, 753.6, 782.6, 819.0, 837.2, 879.0, 908.6 s
+  allowed on one normal picture (up to 6 s): 5 stretch(es), longest 5.6 s, from 238.0, 423.8, 554.4, 634.6, 717.8 s
+  2 picture change(s) of the scene plan counted that the scene score missed, at 444.9, 815.4 s
+  minute 1: 38
+  minute 2: 40
+  minute 3: 26  <- under target
+  minute 4: 32
+  minute 5: 27  <- under target
+  minute 6: 33
+  minute 7: 29  <- under target
+  minute 8: 38
+  minute 9: 26  <- under target
+  minute 10: 32
+  minute 11: 33
+  minute 12: 33
+  minute 13: 32
+  minute 14: 31
+  minute 15: 29  <- under target
+PACE: PASS
+PACE FINISHED RENDER: PASS
