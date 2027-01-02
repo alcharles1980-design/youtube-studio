@@ -117,6 +117,17 @@ scenes:
         colour: yellow
         claim: c63
         'on': '180.1'
+  - f: 42.5 million
+    'on': 42.5 million
+    t: $42.5m to $180.1m
+    k: key phrase
+    at: TR
+    sh: c i g p c
+    set: a brass desk clock on a dark wooden desk
+    s: a brass desk clock on a dark wooden desk beside a thick bundle of sealed envelopes tied with string, warm lamp light, nothing written
+    rows:
+    - c62
+    - c63
   - f: That January, its
     'on': That January, its
     t: 'January 1991: the banks step back'
@@ -340,6 +351,16 @@ scenes:
         claim: c49
         'on': loss
         state: new
+  - f: its first
+    'on': its first
+    t: Its first losing year
+    k: key phrase
+    at: LB
+    sh: m i g p w
+    set: a red pencil lying across a ruled 1991 accounting
+    s: a red pencil lying across a ruled 1991 accounting ledger page with one long red stroke, entries too small to read, lamp light
+    rows:
+    - c54
   - f: That year, Ellison
     'on': That year, Ellison
     t: '1991: his own verdict'

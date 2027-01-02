@@ -587,11 +587,19 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a brass desk clock on a dark wooden desk"
+ },
+ "or_p18_04": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
   "kind": "chart",
   "tone": "cool",
   "setting": "a heavy round steel bank vault door swinging shut,"
  },
- "or_p18_04": {
+ "or_p18_05": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -599,7 +607,7 @@
   "tone": "warm",
   "setting": "a quiet 1990 corridor at dusk with empty desks"
  },
- "or_p18_05": {
+ "or_p18_06": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -607,7 +615,7 @@
   "tone": "cool",
   "setting": "a small round green oscilloscope screen in a dark"
  },
- "or_p18_06": {
+ "or_p18_07": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -705,13 +713,21 @@
  },
  "or_p22_02": {
   "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a red pencil lying across a ruled 1991 accounting"
+ },
+ "or_p22_03": {
+  "framing": "medium",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
   "setting": "close view of the spinning rollers of a large"
  },
- "or_p22_03": {
+ "or_p22_04": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
@@ -976,6 +992,14 @@
   "setting": "tail light trails of fast cars sweeping round a"
  },
  "or_p30_03": {
+  "framing": "medium",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "long exposure of thousands of thin blue and orange"
+ },
+ "or_p30_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -983,7 +1007,7 @@
   "tone": "cool",
   "setting": "close view of fingers typing on a laptop keyboard"
  },
- "or_p30_04": {
+ "or_p30_05": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
@@ -991,7 +1015,7 @@
   "tone": "warm",
   "setting": "delivery trucks queued bumper to bumper at the loading"
  },
- "or_p30_05": {
+ "or_p30_06": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
@@ -1080,6 +1104,14 @@
   "setting": "a mountain of stacked sealed contract folders filling a"
  },
  "or_p32_05": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "looking steeply down on a floor crowded with dozens"
+ },
+ "or_p32_06": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1087,7 +1119,7 @@
   "tone": "warm",
   "setting": "four tall stacks of folders beside one single short"
  },
- "or_p32_06": {
+ "or_p32_07": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
@@ -1095,7 +1127,7 @@
   "tone": "cool",
   "setting": "a dark hall of machines with every rack slot"
  },
- "or_p32_07": {
+ "or_p32_08": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1103,7 +1135,7 @@
   "tone": "cool",
   "setting": "close view of a row of graphics processors with"
  },
- "or_p32_08": {
+ "or_p32_09": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
@@ -1111,7 +1143,7 @@
   "tone": "warm",
   "setting": "the same kind of 2008 convention stage with two"
  },
- "or_p32_09": {
+ "or_p32_10": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
@@ -1239,6 +1271,14 @@
   "tone": "warm",
   "setting": "a single lit window high in a dark glass"
  },
+ "or_p35_05": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "a single desk lamp still lit over a desk"
+ },
  "or_p36_01": {
   "framing": "close",
   "place": "inside",
@@ -1289,13 +1329,21 @@
  },
  "or_p37_03": {
   "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "technicians' pallets of new boxed servers being unwrapped in"
+ },
+ "or_p37_04": {
+  "framing": "medium",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
   "setting": "a single wooden survey stake with an orange ribbon"
  },
- "or_p37_04": {
+ "or_p37_05": {
   "framing": "close",
   "place": "outside",
   "angle": "ground",
@@ -1352,6 +1400,14 @@
   "setting": "thick wet grey liquid concrete pouring from a mixer"
  },
  "or_p39_02": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "tall yellow construction cranes lifting steel beams for a"
+ },
+ "or_p39_03": {
   "framing": "close",
   "place": "outside",
   "angle": "ground",
@@ -1359,7 +1415,7 @@
   "tone": "cool",
   "setting": "muddy gloved hands smoothing wet concrete with a steel"
  },
- "or_p39_03": {
+ "or_p39_04": {
   "framing": "wide",
   "place": "outside",
   "angle": "aerial",
@@ -1367,7 +1423,7 @@
   "tone": "warm",
   "setting": "a huge data centre under construction at noon, dozens"
  },
- "or_p39_04": {
+ "or_p39_05": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1375,7 +1431,7 @@
   "tone": "cool",
   "setting": "the rear ends of a long row of white"
  },
- "or_p39_05": {
+ "or_p39_06": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1424,6 +1480,14 @@
   "setting": "a 1991 desk with a beige phone and a"
  },
  "or_p41_03": {
+  "framing": "close",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "a small neat pile of copper coins on a"
+ },
+ "or_p41_04": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
@@ -1431,7 +1495,7 @@
   "tone": "cool",
   "setting": "an enormous open bank vault door with tall stacks"
  },
- "or_p41_04": {
+ "or_p41_05": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1439,7 +1503,7 @@
   "tone": "warm",
   "setting": "a tall thick stack of banded banknotes seen exactly"
  },
- "or_p41_05": {
+ "or_p41_06": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
@@ -1453,7 +1517,7 @@
   "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a group of cylindrical blue glass office towers beside"
+  "setting": "a group of cylindrical blue glass towers beside a"
  },
  "or_p42_02": {
   "framing": "close",
@@ -1482,12 +1546,20 @@
  "or_p42_05": {
   "framing": "wide",
   "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "an aerial view of a large new data centre"
+ },
+ "or_p42_06": {
+  "framing": "wide",
+  "place": "outside",
   "angle": "ground",
   "kind": "chart",
   "tone": "cool",
   "setting": "an accounting ledger with twenty identical ruled rows under"
  },
- "or_p42_06": {
+ "or_p42_07": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
@@ -1568,6 +1640,14 @@
   "setting": "many empty building plots pegged out with ropes on"
  },
  "or_p44_06": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a long new windowless data centre building with a"
+ },
+ "or_p44_07": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1575,7 +1655,7 @@
   "tone": "cool",
   "setting": "three tall identical stacks of sealed boxes beside a"
  },
- "or_p44_07": {
+ "or_p44_08": {
   "framing": "medium",
   "place": "outside",
   "angle": "ground",
@@ -1583,7 +1663,7 @@
   "tone": "cool",
   "setting": "a long straight row of identical new data centre"
  },
- "or_p44_08": {
+ "or_p44_09": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1637,9 +1717,17 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a handshake between two people in dark jackets over"
+  "setting": "two fountain pens lying on two closed leather contract"
  },
  "or_p46_03": {
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a handshake between two people in dark jackets over"
+ },
+ "or_p46_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1647,7 +1735,7 @@
   "tone": "cool",
   "setting": "loose papers lifting off the top of a tall"
  },
- "or_p46_04": {
+ "or_p46_05": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1655,7 +1743,7 @@
   "tone": "warm",
   "setting": "finished server racks with all green lights being handed"
  },
- "or_p46_05": {
+ "or_p46_06": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
@@ -1663,7 +1751,7 @@
   "tone": "cool",
   "setting": "the domed US Capitol building at dusk under heavy"
  },
- "or_p46_06": {
+ "or_p46_07": {
   "framing": "close",
   "place": "outside",
   "angle": "ground",
@@ -1671,7 +1759,7 @@
   "tone": "warm",
   "setting": "a world globe close up with a red pin"
  },
- "or_p46_07": {
+ "or_p46_08": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1679,7 +1767,7 @@
   "tone": "warm",
   "setting": "gaps in a row of folders on a shelf"
  },
- "or_p46_08": {
+ "or_p46_09": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1709,9 +1797,17 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "rows of empty seats at a shareholder meeting hall"
+  "setting": "the heavy round steel door of a bank vault"
  },
  "or_p47_04": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "rows of empty seats at a shareholder meeting hall"
+ },
+ "or_p47_05": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1725,7 +1821,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a modern black three pointed conference speakerphone with small"
+  "setting": "a modern black three pointed speakerphone with small green"
  },
  "or_p48_02": {
   "framing": "medium",
@@ -1833,19 +1929,43 @@
  },
  "or_p50_05": {
   "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a 1991 bank counter with its metal shutter pulled"
+ },
+ "or_p50_06": {
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
   "setting": "a busy bright server hall with every rack lit"
  },
- "or_p50_06": {
+ "or_p50_07": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a tall glass stock exchange building front lit from"
+ },
+ "or_p50_08": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
   "tone": "warm",
   "setting": "a heavy chain with thick iron links coiled on"
+ },
+ "or_p50_09": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "an empty unused data hall with bare floor tiles"
  },
  "or_p51_01": {
   "framing": "wide",
@@ -1864,6 +1984,14 @@
   "setting": "a finished data centre campus at dawn with no"
  },
  "or_p51_03": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "tall columns of stacked gold coins rising in steps"
+ },
+ "or_p51_04": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1871,7 +1999,15 @@
   "tone": "cool",
   "setting": "a close view of an old brass date stamp"
  },
- "or_p51_04": {
+ "or_p51_05": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "a single server rack being wheeled on a dolly"
+ },
+ "or_p51_06": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
@@ -1879,7 +2015,7 @@
   "tone": "warm",
   "setting": "a thick sealed cream envelope with a plain red"
  },
- "or_p51_05": {
+ "or_p51_07": {
   "framing": "close",
   "place": "outside",
   "angle": "ground",

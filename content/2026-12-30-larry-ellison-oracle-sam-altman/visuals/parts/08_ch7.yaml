@@ -120,6 +120,16 @@ scenes:
         'on': '263'
         colour: yellow
     small: $288bn three months before, no reason given
+  - f: nearly all
+    'on': nearly all
+    t: Nearly all for data centres
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: a long new windowless data centre building with a
+    s: a long new windowless data centre building with a security fence and a plain closed steel gate, overcast morning
+    rows:
+    - c133
   - f: That's nearly three
     'on': That's nearly three
     t: Against one year's expected sales
@@ -269,6 +279,16 @@ scenes:
     s: a long signing table with fresh contract folders and black pens set out in a bright room
     rows:
     - c194
+  - f: of new cloud
+    'on': of new cloud
+    t: New contracts kept coming
+    k: key phrase
+    at: TR
+    sh: c i g p w
+    set: two fountain pens lying on two closed leather contract
+    s: two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written
+    rows:
+    - c194
   - f: with Google, Meta
     'on': Google
     t: Google, Meta and others
@@ -414,6 +434,16 @@ scenes:
         'on': '36'
         colour: yellow
     small: His holding includes options usable within 60 days
+  - f: were pledged
+    'on': were pledged
+    t: Shares pledged as security
+    k: key phrase
+    at: TR
+    sh: w i g p c
+    set: the heavy round steel door of a bank vault
+    s: the heavy round steel door of a bank vault standing half open, brass bars behind it, cool light
+    rows:
+    - c101
   - f: Some shareholders have
     'on': Some shareholders have
     t: 'Some shareholders: worried'
@@ -460,8 +490,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a modern black three pointed conference speakerphone with small
-    s: a modern black three pointed conference speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light
+    set: a modern black three pointed speakerphone with small green
+    s: a modern black three pointed speakerphone with small green lights in the middle of a long dark table, city night behind a window, cool blue light
     rows:
     - c238
   - f: On that same

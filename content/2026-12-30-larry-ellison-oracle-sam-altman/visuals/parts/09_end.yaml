@@ -171,6 +171,16 @@ scenes:
         claim: c163
         'on': Last
         state: lit
+  - f: losing money
+    'on': losing money
+    t: Losing money, banks pulling back
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: a 1991 bank counter with its metal shutter pulled
+    s: a 1991 bank counter with its metal shutter pulled down and a closed brass grille, dim marble hall, nobody there
+    rows:
+    - c54
   - f: This time it's
     'on': This time it's
     t: 'Now: $9.7bn profit, $39.7bn from investors'
@@ -181,6 +191,16 @@ scenes:
     s: a busy bright server hall with every rack lit and cables neat
     rows:
     - c180
+    - c173
+  - f: investors put
+    'on': investors put
+    t: Investors put more in, at a price
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: a tall glass stock exchange building front lit from
+    s: a tall glass stock exchange building front lit from inside at dusk, people small and far off, no signs
+    rows:
     - c173
   - f: But it owes
     'on': But it owes
@@ -243,6 +263,16 @@ scenes:
         claim: c183
         'on': never come
         state: new
+  - f: the danger
+    'on': the danger
+    t: The danger is still ahead
+    k: key phrase
+    at: TR
+    sh: w o a p w
+    set: an empty unused data hall with bare floor tiles
+    s: an empty unused data hall with bare floor tiles and empty server racks under cold light, nobody there
+    rows:
+    - c183
   src: 'Facts: Oracle 10-K filings; 10-Q, 15 December 2026; company history; our sums.'
 - p: 51
   id: k3
@@ -281,6 +311,16 @@ scenes:
         claim: c262
         'on': second half
         state: 'on'
+  - f: its business
+    'on': its business
+    t: More cash in than building takes
+    k: key phrase
+    at: TR
+    sh: m i a p c
+    set: tall columns of stacked gold coins rising in steps
+    s: tall columns of stacked gold coins rising in steps on a wooden site table beside a yellow hard hat, golden light, close view
+    rows:
+    - c262
   - f: Its next results
     'on': Its next results
     t: 11 March 2027, expected
@@ -299,6 +339,16 @@ scenes:
         claim: c233
         'on': 11 March
         colour: yellow
+  - f: could show
+    'on': could show
+    t: Could orders be leaving?
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: a single server rack being wheeled on a dolly
+    s: a single server rack being wheeled on a dolly toward an open loading dock door in a dim hall, nobody facing the camera
+    rows:
+    - c233
   - f: And OpenAI has
     'on': And OpenAI has
     t: 3. OpenAI's share sale papers

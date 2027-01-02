@@ -32,6 +32,20 @@ scenes:
       who: Larry Ellison
       when: 11 June 2024
       where: Written statement
+  - f: greatest large
+    'on': greatest large
+    t: '"The race to build the world''s greatest large language model is on"'
+    k: quote
+    at: R
+    sh: m o g d c
+    set: long exposure of thousands of thin blue and orange
+    s: long exposure of thousands of thin blue and orange data cables fanning out from the back of a row of servers, bright glowing plugs, no panels, no labels
+    rows:
+    - c112
+    q:
+      who: Larry Ellison
+      when: 11 June 2024
+      where: Written statement
   - f: That's the kind
     'on': That's the kind
     t: The kind of software behind ChatGPT
@@ -186,10 +200,20 @@ scenes:
       title: Signed orders, August 2025
       terms:
       - big: $455bn
-        small: more than four times a year before
+        small: told to investors in September
         claim: c235
         'on': '455'
         colour: yellow
+  - f: 455 billion
+    'on': 455 billion
+    t: Signed orders, $455bn
+    k: key phrase
+    at: TR
+    sh: w o g p w
+    set: looking steeply down on a floor crowded with dozens
+    s: looking steeply down on a floor crowded with dozens of uneven piles of stapled contract pages in coloured covers, filling the whole room
+    rows:
+    - c235
   - f: more than four
     'on': more than four
     t: Up 359% on a year before
@@ -458,6 +482,20 @@ scenes:
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
+  - f: I can't
+    'on': I can't
+    t: '"at risk of failure, I can''t stop working"'
+    k: quote
+    at: R
+    sh: c i g d w
+    set: a single desk lamp still lit over a desk
+    s: a single desk lamp still lit over a desk heaped with folders at dawn, grey morning light through a window, empty chair pushed back
+    rows:
+    - c10
+    q:
+      who: Larry Ellison
+      when: 22 May 1997
+      where: Interview, Academy of Achievement
   src: 'Facts: Academy of Achievement interview, 22 May 1997.'
 - p: 36
   id: b7
@@ -533,6 +571,16 @@ scenes:
     sh: w o a p c
     set: aerial view of a very large finished data centre
     s: aerial view of a very large finished data centre campus in morning light with cooling plants steaming
+    rows:
+    - c213
+  - f: rose 77
+    'on': rose 77
+    t: 'Renting computing power: up 77%'
+    k: key phrase
+    at: TR
+    sh: m i g p w
+    set: technicians' pallets of new boxed servers being unwrapped in
+    s: technicians' pallets of new boxed servers being unwrapped in a bright loading bay, plain cartons, forklift, nobody facing the camera
     rows:
     - c213
   - f: But Oracle has

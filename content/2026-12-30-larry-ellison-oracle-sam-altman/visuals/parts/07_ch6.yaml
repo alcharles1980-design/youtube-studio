@@ -67,7 +67,7 @@ scenes:
     rows:
     - c143
     g:
-      title: When the $638bn becomes sales
+      title: When it becomes sales
       rings:
       - share: 0.15
         shown: 15%
@@ -95,6 +95,16 @@ scenes:
       who: Larry Ellison
       when: '1991'
       where: In Forbes, as quoted in a company history
+  - f: growing too
+    'on': growing too
+    t: Growing fast
+    k: key phrase
+    at: LB
+    sh: w i g p w
+    set: tall yellow construction cranes lifting steel beams for a
+    s: tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
+    rows:
+    - c76
   - f: and this time
     'on': this time
     t: This time, paid up front
@@ -279,6 +289,16 @@ scenes:
         'on': 19 cents
         max: 173
       max: 173
+  - f: 19 cents
+    'on': 19 cents
+    t: 19 cents for each dollar
+    k: key phrase
+    at: TR
+    sh: c o g p c
+    set: a small neat pile of copper coins on a
+    s: a small neat pile of copper coins on a 1991 desk calculator keypad, warm lamp light, close view
+    rows:
+    - c259
   - f: At the end of November
     'on': 1 dollar
     t: November 2026, Ellison still at the top
@@ -345,8 +365,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o a p c
-    set: a group of cylindrical blue glass office towers beside
-    s: a group of cylindrical blue glass office towers beside a lagoon in Redwood City California, clear morning sky, no signs, no lettering
+    set: a group of cylindrical blue glass towers beside a
+    s: a group of cylindrical blue glass towers beside a lagoon in Redwood City California, clear morning sky, no signs, no lettering
     rows:
     - c156
   - f: It's the whole
@@ -449,6 +469,16 @@ scenes:
         claim: c163
         'on': making
         state: lit
+  - f: in the six
+    'on': in the six
+    t: Six months to November 2026
+    k: date
+    at: TR
+    sh: w o a p c
+    set: an aerial view of a large new data centre
+    s: an aerial view of a large new data centre campus at sunset with all its lights on, cooling units on the roofs
+    rows:
+    - c180
   - f: It can do
     'on': because
     t: Its cost is charged bit by bit

@@ -468,7 +468,7 @@ scenes:
         colour: cyan
         claim: c215
         'on': support
-      - label: Renting computing power
+      - label: Computer rental
         value: 18.101
         shown: $18.1bn
         colour: yellow
@@ -1793,7 +1793,7 @@ scenes:
   spoken: Then the cash ran short. In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million. That January, its banks cut its line of credit, the most they
     would lend it, by more than half. Ken Jacobs, an early employee, later said the company had "a near death experience because of its aggressive accounting", and that it needed cash just to meet payroll.
   t0: 238.76
-  dur: 26.55
+  dur: 26.54
   pictures:
   - file: visuals/backgrounds/or_p18_01.jpg
     from_words: Then the cash
@@ -1817,8 +1817,8 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/or_p18_02.jpg
     from_words: In the year
-    words: In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million.
-    seconds: 7.64
+    words: In the year to May 1991, the debt Oracle had to repay soon went from
+    seconds: 5.45
     text:
       type: key phrase
       words: To be repaid soon
@@ -1853,6 +1853,28 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p18_03.jpg
+    from_words: 42.5 million
+    words: 42.5 million dollars to 180.1 million.
+    seconds: 2.18
+    text:
+      type: key phrase
+      words: $42.5m to $180.1m
+      arrives_on: 42.5 million
+      place: top right
+      at_about_s: 246.03
+      number_style: O
+    layout: photo
+    rows:
+    - c62
+    - c63
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/or_p18_04.jpg
     from_words: That January, its
     words: That January, its banks cut its line of credit, the most they would lend it, by more than half.
     seconds: 6.91
@@ -1861,8 +1883,8 @@ scenes:
       words: 'January 1991: the banks step back'
       arrives_on: That January, its
       place: lower band, full width
-      at_about_s: 248.22
-      number_style: P
+      at_about_s: 248.21
+      number_style: B
     layout: chart
     rows:
     - c59
@@ -1888,7 +1910,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p18_04.jpg
+  - file: visuals/backgrounds/or_p18_05.jpg
     from_words: Ken Jacobs, an
     words: Ken Jacobs, an early employee, later said the company had
     seconds: 3.64
@@ -1897,7 +1919,7 @@ scenes:
       words: Ken Jacobs, early Oracle employee
       arrives_on: Ken Jacobs, an
       place: top right
-      at_about_s: 255.13
+      at_about_s: 255.12
     layout: photo
     rows:
     - c60
@@ -1908,7 +1930,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p18_05.jpg
+  - file: visuals/backgrounds/or_p18_06.jpg
     from_words: '"a near death'
     words: '"a near death experience because of its aggressive accounting",'
     seconds: 3.27
@@ -1917,7 +1939,7 @@ scenes:
       words: '"a near death experience because of its aggressive accounting"'
       arrives_on: near death
       place: right third
-      at_about_s: 258.88
+      at_about_s: 258.87
       who: Ken Jacobs
       when: 12 June 2007
       where: Oral history, Computer History Museum
@@ -1932,7 +1954,7 @@ scenes:
       angle: ground
       kind: document
       tone: cool
-  - file: visuals/backgrounds/or_p18_06.jpg
+  - file: visuals/backgrounds/or_p18_07.jpg
     from_words: and that it
     words: and that it needed cash just to meet payroll.
     seconds: 3.27
@@ -1941,7 +1963,7 @@ scenes:
       words: Cash needed just to meet payroll
       arrives_on: and that it
       place: bottom left
-      at_about_s: 262.04
+      at_about_s: 262.03
     layout: photo
     rows:
     - c61
@@ -1957,7 +1979,7 @@ scenes:
   scene: w3
   headline: Close to the edge
   spoken: It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy. That's how one reporter heard him tell it, at that 2007 conference.
-  t0: 265.31
+  t0: 265.3
   dur: 10.59
   pictures:
   - file: visuals/backgrounds/or_p19_01.jpg
@@ -1969,7 +1991,7 @@ scenes:
       words: His finance chief's warning
       arrives_on: It got so
       place: bottom left
-      at_about_s: 265.31
+      at_about_s: 265.3
     layout: photo
     rows:
     - c254
@@ -1989,7 +2011,7 @@ scenes:
       words: '"teetering on bankruptcy": as a reporter heard it'
       arrives_on: teetering
       place: top right
-      at_about_s: 270.3
+      at_about_s: 270.29
     layout: photo
     rows:
     - c254
@@ -2009,7 +2031,7 @@ scenes:
       words: No Oracle filing we've seen uses the word
       arrives_on: 2007 conference
       place: top right
-      at_about_s: 274.92
+      at_about_s: 274.91
     layout: photo
     rows:
     - c254
@@ -2026,7 +2048,7 @@ scenes:
   headline: He took the blame
   spoken: He took the blame, too, as the man who had driven it into that wall. And in 1997, he said what had gone wrong. "We were having serious management problems all over the place." The managers were
     still the people who had built Oracle with him when it was small, and it had outgrown them. "I had to ask people who I had worked with for a decade to leave. I had to fire people."
-  t0: 275.9
+  t0: 275.89
   dur: 27.27
   pictures:
   - file: visuals/backgrounds/or_p20_01.jpg
@@ -2038,7 +2060,7 @@ scenes:
       words: '"I drove the company into a brick wall"'
       arrives_on: He took the
       place: bottom left
-      at_about_s: 275.9
+      at_about_s: 275.89
     layout: photo
     rows:
     - c253
@@ -2058,7 +2080,7 @@ scenes:
       words: In 1997, what had gone wrong
       arrives_on: And in 1997
       place: top right
-      at_about_s: 281.35
+      at_about_s: 281.34
       number_style: O
     layout: photo
     rows:
@@ -2079,7 +2101,7 @@ scenes:
       words: '"serious management problems all over the place"'
       arrives_on: '"We were having'
       place: right third
-      at_about_s: 284.62
+      at_about_s: 284.61
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
@@ -2103,7 +2125,7 @@ scenes:
       words: The company had outgrown its managers
       arrives_on: The managers were
       place: bottom left
-      at_about_s: 288.26
+      at_about_s: 288.25
     layout: photo
     rows:
     - c275
@@ -2123,7 +2145,7 @@ scenes:
       words: '"I had to fire people"'
       arrives_on: '"I had to'
       place: bottom left
-      at_about_s: 295.9
+      at_about_s: 295.89
     layout: photo
     rows:
     - c73
@@ -2139,7 +2161,7 @@ scenes:
   scene: w5
   headline: No choice
   spoken: '"I had no choice," he said, because otherwise there wouldn''t be any Oracle left. "And if I couldn''t make that decision, then I had to go."'
-  t0: 303.17
+  t0: 303.16
   dur: 9.45
   pictures:
   - file: visuals/backgrounds/or_p21_01.jpg
@@ -2151,7 +2173,7 @@ scenes:
       words: '"I had no choice"'
       arrives_on: '"I had no'
       place: right third
-      at_about_s: 303.17
+      at_about_s: 303.16
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
@@ -2175,7 +2197,7 @@ scenes:
       words: '"then I had to go"'
       arrives_on: '"And if I'
       place: right third
-      at_about_s: 308.26
+      at_about_s: 308.25
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
@@ -2195,19 +2217,19 @@ scenes:
   scene: w6
   headline: The first loss
   spoken: Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year. That year, Ellison gave Forbes his own verdict. "You pay a price for growing too rapidly."
-  t0: 312.62
-  dur: 12.37
+  t0: 312.61
+  dur: 12.41
   pictures:
   - file: visuals/backgrounds/or_p22_01.jpg
     from_words: Oracle ended the
-    words: Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year.
-    seconds: 6.55
+    words: Oracle ended the year to May 1991 with a loss of 12.4 million dollars,
+    seconds: 5.09
     text:
       type: figure
       words: 'Year to May 1991: a loss'
       arrives_on: Oracle ended the
       place: lower band, full width
-      at_about_s: 312.62
+      at_about_s: 312.61
       number_style: S
     layout: chart
     rows:
@@ -2242,6 +2264,26 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p22_02.jpg
+    from_words: its first
+    words: its first losing year.
+    seconds: 1.5
+    text:
+      type: key phrase
+      words: Its first losing year
+      arrives_on: its first
+      place: lower band, full width
+      at_about_s: 317.7
+    layout: photo
+    rows:
+    - c54
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p22_03.jpg
     from_words: That year, Ellison
     words: That year, Ellison gave Forbes his own verdict.
     seconds: 2.91
@@ -2250,7 +2292,7 @@ scenes:
       words: '1991: his own verdict'
       arrives_on: That year, Ellison
       place: top right
-      at_about_s: 319.17
+      at_about_s: 319.2
       number_style: O
     layout: photo
     rows:
@@ -2262,7 +2304,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p22_03.jpg
+  - file: visuals/backgrounds/or_p22_04.jpg
     from_words: '"You pay a'
     words: '"You pay a price for growing too rapidly."'
     seconds: 2.91
@@ -2271,7 +2313,7 @@ scenes:
       words: '"You pay a price for growing too rapidly"'
       arrives_on: '"You pay a'
       place: right third
-      at_about_s: 322.08
+      at_about_s: 322.11
       who: Larry Ellison
       when: '1991'
       where: In Forbes, as quoted in a company history
@@ -2291,7 +2333,7 @@ scenes:
   scene: w7
   headline: Rescue
   spoken: But Oracle lived. In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.
-  t0: 324.99
+  t0: 325.02
   dur: 11.27
   pictures:
   - file: visuals/backgrounds/or_p23_01.jpg
@@ -2303,7 +2345,7 @@ scenes:
       words: 'December 1991: Nippon Steel'
       arrives_on: December 1991
       place: top right
-      at_about_s: 326.31
+      at_about_s: 326.34
       number_style: C
     layout: photo
     rows:
@@ -2324,7 +2366,7 @@ scenes:
       words: Nippon Steel, Japan
       arrives_on: Japanese steel
       place: top right
-      at_about_s: 327.3
+      at_about_s: 327.33
     layout: photo
     rows:
     - c66
@@ -2344,7 +2386,7 @@ scenes:
       words: '1992: a new version of the database'
       arrives_on: '1992'
       place: top right
-      at_about_s: 330.97
+      at_about_s: 331.0
       number_style: O
     layout: photo
     rows:
@@ -2365,7 +2407,7 @@ scenes:
       words: Jacobs says it saved the company
       arrives_on: Jacobs says
       place: bottom left
-      at_about_s: 334.4
+      at_about_s: 334.43
     layout: photo
     rows:
     - c78
@@ -2382,7 +2424,7 @@ scenes:
   headline: The books
   spoken: The trouble over its books lasted longer. In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing. The SEC had alleged that weak accounting controls made
     Oracle's reports inaccurate, but it alleged no fraud, Oracle said.
-  t0: 336.26
+  t0: 336.29
   dur: 14.96
   pictures:
   - file: visuals/backgrounds/or_p24_01.jpg
@@ -2394,7 +2436,7 @@ scenes:
       words: 'The books: a longer trouble'
       arrives_on: The trouble over
       place: bottom left
-      at_about_s: 336.26
+      at_about_s: 336.29
     layout: photo
     rows:
     - c68
@@ -2414,7 +2456,7 @@ scenes:
       words: '1993: Oracle settles with the SEC'
       arrives_on: In 1993, Oracle
       place: top right
-      at_about_s: 338.81
+      at_about_s: 338.84
       number_style: C
     layout: photo
     rows:
@@ -2435,7 +2477,7 @@ scenes:
       words: No wrongdoing admitted
       arrives_on: admitting
       place: top right
-      at_about_s: 343.18
+      at_about_s: 343.22
       small: $100,000 civil penalty
     layout: photo
     rows:
@@ -2456,7 +2498,7 @@ scenes:
       words: What the SEC alleged, Oracle said
       arrives_on: The SEC had
       place: lower band, full width
-      at_about_s: 344.31
+      at_about_s: 344.34
       small: 'Shareholders'' suit: settled for $23.25m'
       number_style: O
     layout: chart
@@ -2485,7 +2527,7 @@ scenes:
       words: No fraud alleged, Oracle said
       arrives_on: but it alleged
       place: bottom left
-      at_about_s: 348.67
+      at_about_s: 348.7
     layout: photo
     rows:
     - c69
@@ -2502,7 +2544,7 @@ scenes:
   headline: Winning again
   spoken: By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994. Ellison wanted the top spot too, and in 1997 he said his job was "to become the number one
     software company in the world. That's my job, that's what I'm paid for."
-  t0: 351.22
+  t0: 351.25
   dur: 18.92
   pictures:
   - file: visuals/backgrounds/or_p25_01.jpg
@@ -2514,7 +2556,7 @@ scenes:
       words: Making money again
       arrives_on: By then, Oracle
       place: bottom left
-      at_about_s: 351.22
+      at_about_s: 351.25
     layout: photo
     rows:
     - c79
@@ -2534,7 +2576,7 @@ scenes:
       words: Year to May 1994
       arrives_on: '283.7'
       place: lower band, full width
-      at_about_s: 355.09
+      at_about_s: 355.12
       number_style: T
     layout: sum
     rows:
@@ -2563,7 +2605,7 @@ scenes:
       words: He wanted the top spot
       arrives_on: Ellison wanted the
       place: bottom left
-      at_about_s: 358.5
+      at_about_s: 358.53
     layout: photo
     rows:
     - c82
@@ -2583,7 +2625,7 @@ scenes:
       words: '"to become the number one software company in the world"'
       arrives_on: '"to become the'
       place: right third
-      at_about_s: 363.59
+      at_about_s: 363.62
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
@@ -2607,7 +2649,7 @@ scenes:
       words: '"That''s what I''m paid for"'
       arrives_on: That's my job
       place: right third
-      at_about_s: 367.23
+      at_about_s: 367.26
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
@@ -2627,7 +2669,7 @@ scenes:
   scene: g2
   headline: The cloud
   spoken: Then another new idea came along, cloud computing, which means renting computers over the internet. In September 2008, Ellison said what he made of all the talk. "It's really complete gibberish."
-  t0: 370.14
+  t0: 370.17
   dur: 11.31
   pictures:
   - file: visuals/backgrounds/or_p26_01.jpg
@@ -2639,7 +2681,7 @@ scenes:
       words: Another new idea
       arrives_on: Then another new
       place: bottom left
-      at_about_s: 370.14
+      at_about_s: 370.17
     layout: photo
     rows:
     - c85
@@ -2659,7 +2701,7 @@ scenes:
       words: 'Cloud computing: renting computers over the internet'
       arrives_on: cloud computing, which
       place: top right
-      at_about_s: 372.32
+      at_about_s: 372.35
     layout: photo
     rows:
     - c85
@@ -2679,7 +2721,7 @@ scenes:
       words: September 2008
       arrives_on: In September 2008
       place: bottom left
-      at_about_s: 375.59
+      at_about_s: 375.62
       number_style: O
     layout: photo
     rows:
@@ -2700,7 +2742,7 @@ scenes:
       words: '"It''s really complete gibberish"'
       arrives_on: '"It''s really complete'
       place: right third
-      at_about_s: 379.95
+      at_about_s: 379.98
       who: Larry Ellison
       when: September 2008
       where: As transcribed by InformationWeek
@@ -2720,7 +2762,7 @@ scenes:
   scene: g3
   headline: Now the expert
   spoken: The man who had made his name by ignoring the experts was now the expert himself. In fairness, by 2012 he had stopped fighting the word cloud.
-  t0: 381.45
+  t0: 381.48
   dur: 9.82
   pictures:
   - file: visuals/backgrounds/or_p27_01.jpg
@@ -2732,7 +2774,7 @@ scenes:
       words: Once he ignored the experts
       arrives_on: The man who
       place: bottom left
-      at_about_s: 381.45
+      at_about_s: 381.48
     layout: photo
     rows:
     - c36
@@ -2752,7 +2794,7 @@ scenes:
       words: 'Now he was the expert: our reading'
       arrives_on: expert himself
       place: top right
-      at_about_s: 386.29
+      at_about_s: 386.32
     layout: photo
     rows:
     - c85
@@ -2772,7 +2814,7 @@ scenes:
       words: '2012: "I''m no longer resisting the name"'
       arrives_on: In fairness, by
       place: top right
-      at_about_s: 387.27
+      at_about_s: 387.3
       small: Said 30 May 2012, as reported by TechCrunch
       number_style: C
     layout: photo
@@ -2791,7 +2833,7 @@ scenes:
   headline: Stepping back
   spoken: In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought
     in less than 2 cents of every dollar Oracle sold.
-  t0: 391.27
+  t0: 391.3
   dur: 14.91
   pictures:
   - file: visuals/backgrounds/or_p28_01.jpg
@@ -2803,7 +2845,7 @@ scenes:
       words: September 2014, after 37 years
       arrives_on: In September 2014
       place: bottom left
-      at_about_s: 391.27
+      at_about_s: 391.3
       number_style: O
     layout: photo
     rows:
@@ -2825,7 +2867,7 @@ scenes:
       words: Now chairman and technology chief
       arrives_on: chairman
       place: bottom left
-      at_about_s: 396.6
+      at_about_s: 396.63
     layout: photo
     rows:
     - c93
@@ -2845,7 +2887,7 @@ scenes:
       words: 'Summer 2014: still tiny'
       arrives_on: That summer, renting
       place: lower band, full width
-      at_about_s: 398.18
+      at_about_s: 398.21
       small: What Oracle counts in this line has changed
       number_style: B
     layout: chart
@@ -2883,7 +2925,7 @@ scenes:
       words: 'Under 2 cents of each dollar, 2014: our sum'
       arrives_on: less than
       place: bottom left
-      at_about_s: 402.97
+      at_about_s: 403.0
       number_style: O
     layout: photo
     rows:
@@ -2902,7 +2944,7 @@ scenes:
   headline: Since the wall
   spoken: To see how Oracle had done since the wall, we pulled its yearly sales out of its filings. From about 1 billion dollars in the year to May 1991, they had grown to 37.8 billion by the year to May
     2017. But the next four years added only 7 percent. Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.
-  t0: 406.18
+  t0: 406.21
   dur: 25.46
   pictures:
   - file: visuals/backgrounds/or_p29_01.jpg
@@ -2914,7 +2956,7 @@ scenes:
       words: Yearly sales, years to 31 May
       arrives_on: pulled its
       place: top right
-      at_about_s: 409.57
+      at_about_s: 409.6
       number_style: B
     layout: chart
     rows:
@@ -2970,7 +3012,7 @@ scenes:
       words: 'The years in between: not in our figures'
       arrives_on: From about 1
       place: lower band, full width
-      at_about_s: 412.73
+      at_about_s: 412.76
       number_style: P
     layout: chart
     rows:
@@ -3012,7 +3054,7 @@ scenes:
       words: 'Four years: up only 7%, our sum'
       arrives_on: But the next
       place: lower band, full width
-      at_about_s: 421.09
+      at_about_s: 421.12
       number_style: B
     layout: chart
     rows:
@@ -3068,7 +3110,7 @@ scenes:
       words: 'Our reading: late to the cloud'
       arrives_on: Our reading is
       place: top right
-      at_about_s: 424.36
+      at_about_s: 424.39
       small: 'Up 66% in the five years after 2021: our sum'
     layout: photo
     rows:
@@ -3089,7 +3131,7 @@ scenes:
       words: The figures alone can't show why
       arrives_on: figures alone
       place: lower band, full width
-      at_about_s: 429.83
+      at_about_s: 429.86
     layout: photo
     rows:
     - c245
@@ -3106,7 +3148,7 @@ scenes:
   headline: A new race
   spoken: Then, in June 2024, Ellison put his name to a statement that began, "The race to build the world's greatest large language model is on". That's the kind of software behind ChatGPT, and the race,
     he said, was "fueling unlimited demand" for Oracle's machines. OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.
-  t0: 431.64
+  t0: 431.67
   dur: 22.18
   pictures:
   - file: visuals/backgrounds/or_p30_01.jpg
@@ -3118,7 +3160,7 @@ scenes:
       words: June 2024
       arrives_on: Then, in June
       place: bottom left
-      at_about_s: 431.64
+      at_about_s: 431.67
       number_style: O
     layout: photo
     rows:
@@ -3132,14 +3174,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p30_02.jpg
     from_words: '"The race to'
-    words: '"The race to build the world''s greatest large language model is on".'
-    seconds: 4.36
+    words: '"The race to build the world''s'
+    seconds: 2.18
     text:
       type: quote
       words: '"The race to build the world''s greatest large language model is on"'
       arrives_on: '"The race to'
       place: right third
-      at_about_s: 436.37
+      at_about_s: 436.4
       who: Larry Ellison
       when: 11 June 2024
       where: Written statement
@@ -3155,6 +3197,30 @@ scenes:
       kind: document
       tone: warm
   - file: visuals/backgrounds/or_p30_03.jpg
+    from_words: greatest large
+    words: greatest large language model is on".
+    seconds: 2.18
+    text:
+      type: quote
+      words: '"The race to build the world''s greatest large language model is on"'
+      arrives_on: greatest large
+      place: right third
+      at_about_s: 438.58
+      who: Larry Ellison
+      when: 11 June 2024
+      where: Written statement
+      design: side
+    layout: photo
+    rows:
+    - c112
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: outside
+      angle: ground
+      kind: document
+      tone: cool
+  - file: visuals/backgrounds/or_p30_04.jpg
     from_words: That's the kind
     words: That's the kind of software behind ChatGPT,
     seconds: 2.55
@@ -3163,7 +3229,7 @@ scenes:
       words: The kind of software behind ChatGPT
       arrives_on: That's the kind
       place: bottom left
-      at_about_s: 440.73
+      at_about_s: 440.76
     layout: photo
     rows:
     - c264
@@ -3175,7 +3241,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p30_04.jpg
+  - file: visuals/backgrounds/or_p30_05.jpg
     from_words: and the race
     words: and the race, he said, was "fueling unlimited demand" for Oracle's machines.
     seconds: 4.36
@@ -3184,7 +3250,7 @@ scenes:
       words: '"fueling unlimited demand"'
       arrives_on: and the race
       place: right third
-      at_about_s: 443.28
+      at_about_s: 443.31
       who: Larry Ellison
       when: 11 June 2024
       where: Written statement
@@ -3199,7 +3265,7 @@ scenes:
       angle: ground
       kind: document
       tone: warm
-  - file: visuals/backgrounds/or_p30_05.jpg
+  - file: visuals/backgrounds/or_p30_06.jpg
     from_words: OpenAI turned to
     words: OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.
     seconds: 6.18
@@ -3208,7 +3274,7 @@ scenes:
       words: Through Microsoft, as extra room
       arrives_on: side door
       place: bottom left
-      at_about_s: 451.06
+      at_about_s: 451.09
     layout: photo
     rows:
     - c110
@@ -3225,7 +3291,7 @@ scenes:
   headline: The front door
   spoken: Seven months later, Oracle came in by the front door. On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.
     Oracle was one of its first funders. There were already 10 buildings going up in Texas, Ellison said, "but that will expand to 20".
-  t0: 453.82
+  t0: 453.85
   dur: 21.82
   pictures:
   - file: visuals/backgrounds/or_p31_01.jpg
@@ -3237,7 +3303,7 @@ scenes:
       words: Seven months later
       arrives_on: Seven months later
       place: bottom left
-      at_about_s: 453.82
+      at_about_s: 453.85
     layout: photo
     rows:
     - c260
@@ -3257,7 +3323,7 @@ scenes:
       words: 21 January 2025, the White House
       arrives_on: On 21 January
       place: top right
-      at_about_s: 457.46
+      at_about_s: 457.49
       number_style: C
     layout: photo
     rows:
@@ -3278,7 +3344,7 @@ scenes:
       words: Ellison and Altman, side by side
       arrives_on: Sam Altman
       place: top right
-      at_about_s: 461.44
+      at_about_s: 461.47
     layout: photo
     rows:
     - c260
@@ -3298,7 +3364,7 @@ scenes:
       words: Data centres for OpenAI; Oracle a first funder
       arrives_on: would build
       place: top right
-      at_about_s: 464.7
+      at_about_s: 464.73
     layout: photo
     rows:
     - c114
@@ -3318,7 +3384,7 @@ scenes:
       words: 'Texas: 10 buildings going up'
       arrives_on: There were already
       place: bottom left
-      at_about_s: 469.46
+      at_about_s: 469.49
       number_style: O
     layout: photo
     rows:
@@ -3339,7 +3405,7 @@ scenes:
       words: '"but that will expand to 20"'
       arrives_on: Ellison said, "but
       place: right third
-      at_about_s: 472.73
+      at_about_s: 472.76
       who: Larry Ellison
       when: 21 January 2025
       where: At the White House
@@ -3363,8 +3429,8 @@ scenes:
     chief. In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before. "People are running out of inferencing capacity,"
     Ellison told them on a call that day, meaning computers to run AI once it has been trained. The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers
     to go round.
-  t0: 475.64
-  dur: 38.55
+  t0: 475.67
+  dur: 38.96
   pictures:
   - file: visuals/backgrounds/or_p32_01.jpg
     from_words: And Texas was
@@ -3375,7 +3441,7 @@ scenes:
       words: 'July 2025: up to 4.5 gigawatts of power more'
       arrives_on: And Texas was
       place: lower band, full width
-      at_about_s: 475.64
+      at_about_s: 475.67
       number_style: O
     layout: photo
     rows:
@@ -3396,7 +3462,7 @@ scenes:
       words: Much more building for Stargate
       arrives_on: build much
       place: top right
-      at_about_s: 482.4
+      at_about_s: 482.43
     layout: photo
     rows:
     - c120
@@ -3416,7 +3482,7 @@ scenes:
       words: 'Ellison, 80: chairman and technology chief'
       arrives_on: Ellison, at 80
       place: bottom left
-      at_about_s: 484.37
+      at_about_s: 484.4
       number_style: C
     layout: photo
     rows:
@@ -3430,14 +3496,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p32_04.jpg
     from_words: In September, Oracle
-    words: In September, Oracle told investors that its signed orders had jumped to 455 billion dollars,
-    seconds: 5.45
+    words: In September, Oracle told investors that its signed orders had jumped to
+    seconds: 4.36
     text:
       type: date
       words: Told to investors in September
       arrives_on: In September, Oracle
       place: lower band, full width
-      at_about_s: 488.01
+      at_about_s: 488.04
       number_style: T
     layout: sum
     rows:
@@ -3447,7 +3513,7 @@ scenes:
       title: Signed orders, August 2025
       terms:
       - big: $455bn
-        small: more than four times a year before
+        small: told to investors in September
         claim: c235
         'on': '455'
         colour: yellow
@@ -3458,6 +3524,27 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p32_05.jpg
+    from_words: 455 billion
+    words: 455 billion dollars,
+    seconds: 1.5
+    text:
+      type: key phrase
+      words: Signed orders, $455bn
+      arrives_on: 455 billion
+      place: top right
+      at_about_s: 492.4
+      number_style: O
+    layout: photo
+    rows:
+    - c235
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p32_06.jpg
     from_words: more than four
     words: more than four times what they were a year before.
     seconds: 3.64
@@ -3466,8 +3553,8 @@ scenes:
       words: Up 359% on a year before
       arrives_on: more than four
       place: bottom left
-      at_about_s: 493.46
-      number_style: O
+      at_about_s: 493.9
+      number_style: C
     layout: photo
     rows:
     - c235
@@ -3478,7 +3565,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p32_06.jpg
+  - file: visuals/backgrounds/or_p32_07.jpg
     from_words: '"People are running'
     words: '"People are running out of inferencing capacity," Ellison told them on a call that day,'
     seconds: 5.45
@@ -3487,7 +3574,7 @@ scenes:
       words: '"People are running out of inferencing capacity"'
       arrives_on: '"People are running'
       place: right third
-      at_about_s: 497.1
+      at_about_s: 497.54
       who: Larry Ellison
       when: 9 September 2025
       where: On the results call, as reported by CRN
@@ -3502,7 +3589,7 @@ scenes:
       angle: ground
       kind: document
       tone: cool
-  - file: visuals/backgrounds/or_p32_07.jpg
+  - file: visuals/backgrounds/or_p32_08.jpg
     from_words: meaning computers to
     words: meaning computers to run AI once it has been trained.
     seconds: 3.64
@@ -3511,7 +3598,7 @@ scenes:
       words: 'Inferencing: running an AI once it is trained'
       arrives_on: computers to
       place: top right
-      at_about_s: 503.11
+      at_about_s: 503.55
     layout: photo
     rows:
     - c237
@@ -3522,7 +3609,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p32_08.jpg
+  - file: visuals/backgrounds/or_p32_09.jpg
     from_words: The man who
     words: The man who had called the talk of the cloud gibberish was now telling investors there weren't
     seconds: 6.18
@@ -3531,8 +3618,8 @@ scenes:
       words: '2008: "gibberish"'
       arrives_on: The man who
       place: bottom left
-      at_about_s: 506.19
-      number_style: C
+      at_about_s: 506.63
+      number_style: O
     layout: photo
     rows:
     - c85
@@ -3543,7 +3630,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p32_09.jpg
+  - file: visuals/backgrounds/or_p32_10.jpg
     from_words: enough computers
     words: enough computers to go round.
     seconds: 1.82
@@ -3552,7 +3639,7 @@ scenes:
       words: Not enough computers to go round
       arrives_on: enough computers
       place: bottom left
-      at_about_s: 512.37
+      at_about_s: 512.81
     layout: photo
     rows:
     - c190
@@ -3569,7 +3656,7 @@ scenes:
   headline: New chiefs
   spoken: On 22 September 2025, Oracle named two new chief executives, and Ellison stayed on. "Humanity is investing enormous resources in the race to advance Artificial Intelligence," he wrote that day.
     "Oracle Cloud Infrastructure is playing a major part in that effort."
-  t0: 514.19
+  t0: 514.63
   dur: 14.91
   pictures:
   - file: visuals/backgrounds/or_p33_01.jpg
@@ -3581,8 +3668,8 @@ scenes:
       words: 22 September 2025
       arrives_on: On 22 September
       place: bottom left
-      at_about_s: 514.19
-      number_style: O
+      at_about_s: 514.63
+      number_style: C
     layout: photo
     rows:
     - c97
@@ -3602,7 +3689,7 @@ scenes:
       words: Two new chief executives
       arrives_on: two new
       place: top right
-      at_about_s: 516.39
+      at_about_s: 516.83
     layout: photo
     rows:
     - c97
@@ -3622,7 +3709,7 @@ scenes:
       words: '"Humanity is investing enormous resources in the race"'
       arrives_on: '"Humanity is investing'
       place: right third
-      at_about_s: 519.28
+      at_about_s: 519.72
       who: Larry Ellison
       when: 22 September 2025
       where: Written statement
@@ -3646,7 +3733,7 @@ scenes:
       words: '"Humanity is investing enormous resources in the race"'
       arrives_on: in the race
       place: right third
-      at_about_s: 521.1
+      at_about_s: 521.54
       who: Larry Ellison
       when: 22 September 2025
       where: Written statement
@@ -3670,7 +3757,7 @@ scenes:
       words: '"playing a major part in that effort"'
       arrives_on: '"Oracle Cloud Infrastructure'
       place: right third
-      at_about_s: 525.1
+      at_about_s: 525.54
       who: Larry Ellison
       when: 22 September 2025
       where: Written statement
@@ -3692,7 +3779,7 @@ scenes:
   spoken: The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars. That's the size of a partnership between the two companies, and not the money Stargate intends
     to invest. Over five years, by our sum, it averages 60 billion a year. OpenAI, by its own count, ended 2025 selling at a pace of more than 20 billion dollars a year. So one average year of this partnership
     is about three times what OpenAI was selling in a year, at that pace. That's why we call it a bet.
-  t0: 529.1
+  t0: 529.54
   dur: 34.18
   pictures:
   - file: visuals/backgrounds/or_p34_01.jpg
@@ -3704,7 +3791,7 @@ scenes:
       words: OpenAI's number, not a filing
       arrives_on: July's agreement
       place: lower band, full width
-      at_about_s: 532.38
+      at_about_s: 532.82
       number_style: T
     layout: sum
     rows:
@@ -3733,7 +3820,7 @@ scenes:
       words: A partnership, not Stargate's $500bn
       arrives_on: That's the size
       place: top right
-      at_about_s: 535.28
+      at_about_s: 535.72
       number_style: O
     layout: photo
     rows:
@@ -3755,7 +3842,7 @@ scenes:
       words: 'Five years, spread evenly: our sum'
       arrives_on: Over five years
       place: lower band, full width
-      at_about_s: 541.83
+      at_about_s: 542.27
       number_style: T
     layout: sum
     rows:
@@ -3784,7 +3871,7 @@ scenes:
       words: OpenAI's own count, end of 2025
       arrives_on: OpenAI, by its
       place: top right
-      at_about_s: 546.19
+      at_about_s: 546.63
       number_style: O
     layout: photo
     rows:
@@ -3805,7 +3892,7 @@ scenes:
       words: More than $20bn a year
       arrives_on: selling at
       place: bottom left
-      at_about_s: 548.74
+      at_about_s: 549.18
       number_style: C
     layout: photo
     rows:
@@ -3826,7 +3913,7 @@ scenes:
       words: 'About three times: our sum'
       arrives_on: So one average
       place: lower band, full width
-      at_about_s: 553.1
+      at_about_s: 553.54
       number_style: B
     layout: chart
     rows:
@@ -3859,8 +3946,8 @@ scenes:
   headline: Why?
   spoken: We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in 1997, he did say what keeps him working. "Whenever I feel
     even remotely close to being at risk of failure, I can't stop working."
-  t0: 563.28
-  dur: 18.19
+  t0: 563.72
+  dur: 18.23
   pictures:
   - file: visuals/backgrounds/or_p35_01.jpg
     from_words: We haven't found
@@ -3871,7 +3958,7 @@ scenes:
       words: Why now? We found no answer
       arrives_on: We haven't found
       place: top right
-      at_about_s: 563.28
+      at_about_s: 563.72
     layout: photo
     rows:
     - c239
@@ -3891,7 +3978,7 @@ scenes:
       words: And if a customer can't pay?
       arrives_on: happens if
       place: bottom left
-      at_about_s: 569.46
+      at_about_s: 569.9
     layout: photo
     rows:
     - c182
@@ -3911,7 +3998,7 @@ scenes:
       words: '1997: what keeps him working'
       arrives_on: But back in
       place: top right
-      at_about_s: 571.65
+      at_about_s: 572.09
       number_style: C
     layout: photo
     rows:
@@ -3925,14 +4012,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/or_p35_04.jpg
     from_words: '"Whenever I feel'
-    words: '"Whenever I feel even remotely close to being at risk of failure, I can''t stop working."'
-    seconds: 5.82
+    words: '"Whenever I feel even remotely close to being at risk of failure,'
+    seconds: 4.36
     text:
       type: quote
       words: '"at risk of failure, I can''t stop working"'
       arrives_on: '"Whenever I feel'
       place: right third
-      at_about_s: 575.65
+      at_about_s: 576.09
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
@@ -3947,13 +4034,37 @@ scenes:
       angle: ground
       kind: document
       tone: warm
+  - file: visuals/backgrounds/or_p35_05.jpg
+    from_words: I can't
+    words: I can't stop working."
+    seconds: 1.5
+    text:
+      type: quote
+      words: '"at risk of failure, I can''t stop working"'
+      arrives_on: I can't
+      place: right third
+      at_about_s: 580.45
+      who: Larry Ellison
+      when: 22 May 1997
+      where: Interview, Academy of Achievement
+      design: side
+    layout: photo
+    rows:
+    - c10
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: document
+      tone: warm
   source_line: 'Facts: Academy of Achievement interview, 22 May 1997.'
 - paragraph: 36
   scene: b7
   headline: In the filings?
   spoken: The 300 billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December 2026 never mentions OpenAI and speaks only of "certain significant cloud contracts". That
     month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.
-  t0: 581.47
+  t0: 581.95
   dur: 17.46
   pictures:
   - file: visuals/backgrounds/or_p36_01.jpg
@@ -3965,7 +4076,7 @@ scenes:
       words: Announced, but not in the filings we searched
       arrives_on: The 300 billion
       place: bottom left
-      at_about_s: 581.47
+      at_about_s: 581.95
     layout: photo
     rows:
     - c122
@@ -3985,7 +4096,7 @@ scenes:
       words: 'December 2026: no mention of OpenAI'
       arrives_on: Oracle's report of
       place: lower band, full width
-      at_about_s: 586.56
+      at_about_s: 587.04
       small: 'The word OpenAI: 0 times'
       number_style: O
     layout: chart
@@ -4013,7 +4124,7 @@ scenes:
       words: Hilary Maxson, Oracle's finance chief
       arrives_on: That month, Oracle's
       place: top right
-      at_about_s: 592.38
+      at_about_s: 592.86
     layout: photo
     rows:
     - c124
@@ -4033,7 +4144,7 @@ scenes:
       words: OpenAI counted in the orders, no figure given
       arrives_on: counted in
       place: bottom left
-      at_about_s: 596.02
+      at_about_s: 596.5
     layout: photo
     rows:
     - c124
@@ -4049,8 +4160,8 @@ scenes:
   scene: b8
   headline: Growth
   spoken: What the filings do show is growth. In the year to May 2026, sales from renting out computing power rose 77 percent. But Oracle has to build before it can sell, and the bill was growing.
-  t0: 598.93
-  dur: 13.09
+  t0: 599.41
+  dur: 13.5
   pictures:
   - file: visuals/backgrounds/or_p37_01.jpg
     from_words: What the filings
@@ -4061,7 +4172,7 @@ scenes:
       words: What the filings show
       arrives_on: What the filings
       place: bottom left
-      at_about_s: 598.93
+      at_about_s: 599.41
     layout: photo
     rows:
     - c300
@@ -4074,14 +4185,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p37_02.jpg
     from_words: In the year
-    words: In the year to May 2026, sales from renting out computing power rose 77 percent.
-    seconds: 5.45
+    words: In the year to May 2026, sales from renting out computing power
+    seconds: 4.36
     text:
       type: figure
       words: Up 77%, to $18.1bn, year to May 2026
       arrives_on: In the year
       place: lower band, full width
-      at_about_s: 601.48
+      at_about_s: 601.96
       number_style: C
     layout: photo
     rows:
@@ -4094,6 +4205,27 @@ scenes:
       kind: photo
       tone: cool
   - file: visuals/backgrounds/or_p37_03.jpg
+    from_words: rose 77
+    words: rose 77 percent.
+    seconds: 1.5
+    text:
+      type: key phrase
+      words: 'Renting computing power: up 77%'
+      arrives_on: rose 77
+      place: top right
+      at_about_s: 606.32
+      number_style: O
+    layout: photo
+    rows:
+    - c213
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p37_04.jpg
     from_words: But Oracle has
     words: But Oracle has to build before it can sell,
     seconds: 3.27
@@ -4102,7 +4234,7 @@ scenes:
       words: Build first, sell later
       arrives_on: But Oracle has
       place: top right
-      at_about_s: 606.93
+      at_about_s: 607.82
     layout: photo
     rows:
     - c208
@@ -4113,7 +4245,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p37_04.jpg
+  - file: visuals/backgrounds/or_p37_05.jpg
     from_words: and the bill
     words: and the bill was growing.
     seconds: 1.82
@@ -4122,7 +4254,7 @@ scenes:
       words: And the bill was growing
       arrives_on: the bill
       place: bottom left
-      at_about_s: 610.5
+      at_about_s: 611.39
     layout: photo
     rows:
     - c164
@@ -4139,7 +4271,7 @@ scenes:
   headline: Signed orders
   spoken: Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By 30 November 2026, the pile stood at 638 billion dollars, from all its
     customers and not just OpenAI. Oracle itself expects most of it to become sales only after more than a year.
-  t0: 612.02
+  t0: 612.91
   dur: 19.99
   pictures:
   - file: visuals/backgrounds/or_p38_01.jpg
@@ -4151,7 +4283,7 @@ scenes:
       words: 'Against it: signed orders'
       arrives_on: Against that bill
       place: bottom left
-      at_about_s: 612.02
+      at_about_s: 612.91
     layout: photo
     rows:
     - c142
@@ -4171,7 +4303,7 @@ scenes:
       words: Agreed to be bought, not yet delivered
       arrives_on: work that customers
       place: top right
-      at_about_s: 615.29
+      at_about_s: 616.18
     layout: photo
     rows:
     - c142
@@ -4191,7 +4323,7 @@ scenes:
       words: 30 November 2026
       arrives_on: By 30 November
       place: lower band, full width
-      at_about_s: 619.65
+      at_about_s: 620.54
       number_style: T
     layout: sum
     rows:
@@ -4220,7 +4352,7 @@ scenes:
       words: All customers, not only OpenAI
       arrives_on: from all its
       place: bottom left
-      at_about_s: 623.65
+      at_about_s: 624.54
     layout: photo
     rows:
     - c142
@@ -4240,7 +4372,7 @@ scenes:
       words: Most is more than a year away
       arrives_on: Oracle itself expects
       place: lower band, full width
-      at_about_s: 626.56
+      at_about_s: 627.45
       small: 39% more in the two years after
       number_style: G
     layout: chart
@@ -4248,7 +4380,7 @@ scenes:
     - c143
     credit: ILLUSTRATION
     graphic:
-      title: When the $638bn becomes sales
+      title: When it becomes sales
       rings:
       - share: 0.15
         shown: 15%
@@ -4268,19 +4400,19 @@ scenes:
   headline: Paying up front
   spoken: In 1991, Ellison had said "you pay a price for growing too rapidly", and this time Oracle is paying up front. From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars
     on equipment and buildings. Even with some customers paying in advance, the building took far more cash than the business brought in.
-  t0: 632.01
-  dur: 21.1
+  t0: 632.9
+  dur: 21.51
   pictures:
   - file: visuals/backgrounds/or_p39_01.jpg
     from_words: In 1991, Ellison
-    words: In 1991, Ellison had said "you pay a price for growing too rapidly",
-    seconds: 4.73
+    words: In 1991, Ellison had said "you pay a price for
+    seconds: 3.64
     text:
       type: quote
       words: '1991: "a price for growing too rapidly"'
       arrives_on: In 1991, Ellison
       place: right third
-      at_about_s: 632.01
+      at_about_s: 632.9
       who: Larry Ellison
       when: '1991'
       where: In Forbes, as quoted in a company history
@@ -4297,6 +4429,26 @@ scenes:
       kind: document
       tone: cool
   - file: visuals/backgrounds/or_p39_02.jpg
+    from_words: growing too
+    words: growing too rapidly",
+    seconds: 1.5
+    text:
+      type: key phrase
+      words: Growing fast
+      arrives_on: growing too
+      place: lower band, full width
+      at_about_s: 636.54
+    layout: photo
+    rows:
+    - c76
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p39_03.jpg
     from_words: and this time
     words: and this time Oracle is paying up front.
     seconds: 2.91
@@ -4305,7 +4457,7 @@ scenes:
       words: This time, paid up front
       arrives_on: this time
       place: bottom left
-      at_about_s: 637.04
+      at_about_s: 638.34
     layout: photo
     rows:
     - c164
@@ -4316,7 +4468,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p39_03.jpg
+  - file: visuals/backgrounds/or_p39_04.jpg
     from_words: From June to
     words: From June to November 2026, for every 100 dollars of sales,
     seconds: 4.0
@@ -4325,7 +4477,7 @@ scenes:
       words: June to November 2026
       arrives_on: From June to
       place: lower band, full width
-      at_about_s: 639.65
+      at_about_s: 640.95
       number_style: B
     layout: chart
     rows:
@@ -4353,7 +4505,7 @@ scenes:
       angle: aerial
       kind: chart
       tone: warm
-  - file: visuals/backgrounds/or_p39_04.jpg
+  - file: visuals/backgrounds/or_p39_05.jpg
     from_words: Oracle spent 143
     words: Oracle spent 143 dollars on equipment and buildings.
     seconds: 2.91
@@ -4362,7 +4514,7 @@ scenes:
       words: '$143 on building: our sum'
       arrives_on: Oracle spent 143
       place: top right
-      at_about_s: 643.65
+      at_about_s: 644.95
       number_style: O
     layout: photo
     rows:
@@ -4374,7 +4526,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p39_05.jpg
+  - file: visuals/backgrounds/or_p39_06.jpg
     from_words: Even with some
     words: Even with some customers paying in advance, the building took far more cash than the business brought in.
     seconds: 6.55
@@ -4383,7 +4535,7 @@ scenes:
       words: More out than came in
       arrives_on: building took
       place: lower band, full width
-      at_about_s: 649.55
+      at_about_s: 650.85
       small: 'Gap: $29.8bn'
       number_style: B
     layout: chart
@@ -4416,7 +4568,7 @@ scenes:
   scene: i3
   headline: Turning to investors
   spoken: So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on.
-  t0: 653.11
+  t0: 654.41
   dur: 12.36
   pictures:
   - file: visuals/backgrounds/or_p40_01.jpg
@@ -4428,7 +4580,7 @@ scenes:
       words: 'Then: investors'
       arrives_on: So Oracle turned
       place: bottom left
-      at_about_s: 653.11
+      at_about_s: 654.41
     layout: photo
     rows:
     - c173
@@ -4448,7 +4600,7 @@ scenes:
       words: Years of buying back its own shares
       arrives_on: After years of
       place: lower band, full width
-      at_about_s: 654.93
+      at_about_s: 656.23
       number_style: P
     layout: chart
     rows:
@@ -4485,7 +4637,7 @@ scenes:
       words: And borrowing more
       arrives_on: and borrowing more
       place: lower band, full width
-      at_about_s: 660.02
+      at_about_s: 661.32
       small: The costliest new bonds pay 8.65% a year
       number_style: B
     layout: chart
@@ -4526,8 +4678,8 @@ scenes:
   spoken: To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar
     it sold in a year. At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't
     cover it once, and that leaves out today's leases.
-  t0: 665.47
-  dur: 32.36
+  t0: 666.77
+  dur: 32.37
   pictures:
   - file: visuals/backgrounds/or_p41_01.jpg
     from_words: To see how
@@ -4538,7 +4690,7 @@ scenes:
       words: The same sum, then and now
       arrives_on: divided
       place: top right
-      at_about_s: 668.18
+      at_about_s: 669.48
     layout: photo
     rows:
     - c65
@@ -4552,14 +4704,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/or_p41_02.jpg
     from_words: At the end
-    words: At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.
-    seconds: 8.36
+    words: At the end of May 1991, with Ellison as chief executive, Oracle owed
+    seconds: 4.73
     text:
       type: date
       words: May 1991, Ellison chief executive
       arrives_on: At the end
       place: lower band, full width
-      at_about_s: 673.11
+      at_about_s: 674.41
       number_style: P
     layout: chart
     rows:
@@ -4583,6 +4735,27 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p41_03.jpg
+    from_words: 19 cents
+    words: 19 cents for every dollar it sold in a year.
+    seconds: 3.64
+    text:
+      type: key phrase
+      words: 19 cents for each dollar
+      arrives_on: 19 cents
+      place: top right
+      at_about_s: 679.14
+      number_style: O
+    layout: photo
+    rows:
+    - c259
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: outside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/or_p41_04.jpg
     from_words: At the end of November
     words: At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents.
     seconds: 6.91
@@ -4591,7 +4764,7 @@ scenes:
       words: November 2026, Ellison still at the top
       arrives_on: 1 dollar
       place: lower band, full width
-      at_about_s: 686.71
+      at_about_s: 688.02
       number_style: B
     layout: chart
     rows:
@@ -4619,7 +4792,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p41_04.jpg
+  - file: visuals/backgrounds/or_p41_05.jpg
     from_words: Back then, a
     words: Back then, a year of sales would have covered the debt several times over.
     seconds: 5.09
@@ -4628,7 +4801,7 @@ scenes:
       words: '1991: a year''s sales covered it several times'
       arrives_on: Back then, a
       place: bottom left
-      at_about_s: 688.38
+      at_about_s: 689.69
       number_style: O
     layout: photo
     rows:
@@ -4640,7 +4813,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p41_05.jpg
+  - file: visuals/backgrounds/or_p41_06.jpg
     from_words: Now it wouldn't
     words: Now it wouldn't cover it once, and that leaves out today's leases.
     seconds: 4.36
@@ -4649,7 +4822,7 @@ scenes:
       words: '2026: not even once'
       arrives_on: Now it wouldn't
       place: lower band, full width
-      at_about_s: 693.47
+      at_about_s: 694.78
       number_style: T
     layout: sum
     rows:
@@ -4677,7 +4850,7 @@ scenes:
   spoken: That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from 1991.
     Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026. It can do that while the building takes all that cash, because a building's cost is counted against
     profit bit by bit, over the years it's in use.
-  t0: 697.83
+  t0: 699.14
   dur: 29.46
   pictures:
   - file: visuals/backgrounds/or_p42_01.jpg
@@ -4689,7 +4862,7 @@ scenes:
       words: The whole company's debt
       arrives_on: That debt isn't
       place: bottom left
-      at_about_s: 697.83
+      at_about_s: 699.14
     layout: photo
     rows:
     - c156
@@ -4709,7 +4882,7 @@ scenes:
       words: All notes and loans
       arrives_on: It's the whole
       place: lower band, full width
-      at_about_s: 701.1
+      at_about_s: 702.41
       small: Plus $8.1bn due within a year, 30 November 2025
       number_style: B
     layout: chart
@@ -4755,7 +4928,7 @@ scenes:
       words: One big difference from 1991
       arrives_on: And there's one
       place: top right
-      at_about_s: 707.65
+      at_about_s: 708.96
       number_style: O
     layout: photo
     rows:
@@ -4770,14 +4943,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/or_p42_04.jpg
     from_words: Oracle is making
-    words: Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026.
-    seconds: 6.91
+    words: Oracle is making money now, with a profit of 9.7 billion dollars
+    seconds: 4.36
     text:
       type: key phrase
       words: Making money now
       arrives_on: Oracle is making
       place: lower band, full width
-      at_about_s: 710.2
+      at_about_s: 711.51
       number_style: S
     layout: chart
     rows:
@@ -4834,6 +5007,27 @@ scenes:
       kind: chart
       tone: warm
   - file: visuals/backgrounds/or_p42_05.jpg
+    from_words: in the six
+    words: in the six months to November 2026.
+    seconds: 2.55
+    text:
+      type: date
+      words: Six months to November 2026
+      arrives_on: in the six
+      place: top right
+      at_about_s: 715.87
+      number_style: C
+    layout: photo
+    rows:
+    - c180
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: aerial
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/or_p42_06.jpg
     from_words: It can do
     words: It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit,
     seconds: 8.0
@@ -4842,7 +5036,7 @@ scenes:
       words: Its cost is charged bit by bit
       arrives_on: because
       place: lower band, full width
-      at_about_s: 720.87
+      at_about_s: 722.18
     layout: chart
     rows:
     - c296
@@ -4864,7 +5058,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p42_06.jpg
+  - file: visuals/backgrounds/or_p42_07.jpg
     from_words: over the years
     words: over the years it's in use.
     seconds: 2.18
@@ -4873,7 +5067,7 @@ scenes:
       words: Counted while it is in use
       arrives_on: years it's
       place: top right
-      at_about_s: 725.89
+      at_about_s: 727.2
     layout: photo
     rows:
     - c296
@@ -4890,7 +5084,7 @@ scenes:
   headline: If they can't pay
   spoken: A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, "could be locked into multi-year commitments for excess data center
     space". So it could be stuck paying for buildings it doesn't need.
-  t0: 727.29
+  t0: 728.6
   dur: 16.36
   pictures:
   - file: visuals/backgrounds/or_p43_01.jpg
@@ -4902,7 +5096,7 @@ scenes:
       words: It depends on customers paying
       arrives_on: A profit like
       place: bottom left
-      at_about_s: 727.29
+      at_about_s: 728.6
     layout: photo
     rows:
     - c183
@@ -4922,7 +5116,7 @@ scenes:
       words: What the yearly report warns
       arrives_on: and Oracle's yearly
       place: top right
-      at_about_s: 730.2
+      at_about_s: 731.51
     layout: photo
     rows:
     - c183
@@ -4942,7 +5136,7 @@ scenes:
       words: Oracle's own words, June 2026
       arrives_on: Oracle, it says
       place: lower band, full width
-      at_about_s: 734.56
+      at_about_s: 735.87
       small: Names no customer
       number_style: O
     layout: chart
@@ -4970,7 +5164,7 @@ scenes:
       words: Paying for buildings it may not need
       arrives_on: So it could
       place: bottom left
-      at_about_s: 739.65
+      at_about_s: 740.96
     layout: photo
     rows:
     - c183
@@ -4988,7 +5182,7 @@ scenes:
   spoken: As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he
     still owes the rent. By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its
     year to May 2027. The leases run for 15 to 19 years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up.
-  t0: 743.65
+  t0: 744.96
   dur: 38.17
   pictures:
   - file: visuals/backgrounds/or_p44_01.jpg
@@ -5000,7 +5194,7 @@ scenes:
       words: Oracle also rents data centres
       arrives_on: As well as
       place: bottom left
-      at_about_s: 743.65
+      at_about_s: 744.96
     layout: photo
     rows:
     - c297
@@ -5020,7 +5214,7 @@ scenes:
       words: A man rents a whole building
       arrives_on: Think of a
       place: top right
-      at_about_s: 747.65
+      at_about_s: 748.96
     layout: photo
     rows:
     - c297
@@ -5040,7 +5234,7 @@ scenes:
       words: Guests sign for fewer
       arrives_on: and lets it
       place: top right
-      at_about_s: 752.01
+      at_about_s: 753.32
     layout: photo
     rows:
     - c184
@@ -5060,7 +5254,7 @@ scenes:
       words: If they leave, he still owes
       arrives_on: If they leave
       place: bottom left
-      at_about_s: 756.01
+      at_about_s: 757.32
     layout: photo
     rows:
     - c184
@@ -5073,14 +5267,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p44_05.jpg
     from_words: By 30 November
-    words: By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres.
-    seconds: 7.64
+    words: By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet,
+    seconds: 5.82
     text:
       type: date
       words: '30 November 2026: not started yet'
       arrives_on: By 30 November
       place: lower band, full width
-      at_about_s: 758.92
+      at_about_s: 760.23
       small: $288bn three months before, no reason given
       number_style: T
     layout: sum
@@ -5102,6 +5296,26 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p44_06.jpg
+    from_words: nearly all
+    words: nearly all for data centres.
+    seconds: 1.82
+    text:
+      type: key phrase
+      words: Nearly all for data centres
+      arrives_on: nearly all
+      place: top right
+      at_about_s: 766.05
+    layout: photo
+    rows:
+    - c133
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p44_07.jpg
     from_words: That's nearly three
     words: That's nearly three times what it expects to sell in its year to May 2027.
     seconds: 5.45
@@ -5110,7 +5324,7 @@ scenes:
       words: Against one year's expected sales
       arrives_on: That's nearly three
       place: lower band, full width
-      at_about_s: 766.56
+      at_about_s: 767.87
       small: 'Nearly three years of sales: our sum'
       number_style: B
     layout: chart
@@ -5138,7 +5352,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p44_07.jpg
+  - file: visuals/backgrounds/or_p44_08.jpg
     from_words: The leases run
     words: The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.
     seconds: 5.45
@@ -5147,7 +5361,7 @@ scenes:
       words: Leases against the deal
       arrives_on: The leases run
       place: lower band, full width
-      at_about_s: 772.01
+      at_about_s: 773.32
       number_style: P
     layout: chart
     rows:
@@ -5175,7 +5389,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p44_08.jpg
+  - file: visuals/backgrounds/or_p44_09.jpg
     from_words: Oracle itself says
     words: Oracle itself says its leases and customers' contracts typically don't line up.
     seconds: 4.36
@@ -5184,7 +5398,7 @@ scenes:
       words: Leases and contracts typically don't line up
       arrives_on: Oracle itself says
       place: top right
-      at_about_s: 777.46
+      at_about_s: 778.77
     layout: photo
     rows:
     - c184
@@ -5201,7 +5415,7 @@ scenes:
   headline: Oracle's answer
   spoken: Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026. But that says nothing about the years ahead. And when Microsoft gave
     back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though.
-  t0: 781.82
+  t0: 783.13
   dur: 23.27
   pictures:
   - file: visuals/backgrounds/or_p45_01.jpg
@@ -5213,7 +5427,7 @@ scenes:
       words: No customer a tenth of sales
       arrives_on: no customer
       place: lower band, full width
-      at_about_s: 785.0
+      at_about_s: 786.31
       number_style: L
     layout: chart
     rows:
@@ -5252,7 +5466,7 @@ scenes:
       words: Nothing about the years ahead
       arrives_on: But that says
       place: top right
-      at_about_s: 790.91
+      at_about_s: 792.22
     layout: photo
     rows:
     - c261
@@ -5272,7 +5486,7 @@ scenes:
       words: Microsoft gave a group of chips back
       arrives_on: And when Microsoft
       place: bottom left
-      at_about_s: 793.82
+      at_about_s: 795.13
     layout: photo
     rows:
     - c191
@@ -5292,7 +5506,7 @@ scenes:
       words: Resold at 12% more, Oracle says
       arrives_on: says it
       place: lower band, full width
-      at_about_s: 797.58
+      at_about_s: 798.89
       number_style: T
     layout: sum
     rows:
@@ -5320,19 +5534,19 @@ scenes:
     in, and it shrank by about 26 billion dollars. Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a US rule of November
     2026 restricts some advanced computing services for customers based in certain places. Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early
     December, too late for this count. So an order can leave the pile without becoming a sale.
-  t0: 805.09
-  dur: 43.28
+  t0: 806.4
+  dur: 43.32
   pictures:
   - file: visuals/backgrounds/or_p46_01.jpg
     from_words: Demand hasn't
-    words: Demand hasn't stopped. In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts,
-    seconds: 6.91
+    words: Demand hasn't stopped. In the three months to November 2026, Oracle signed 42 billion dollars
+    seconds: 5.45
     text:
       type: figure
       words: $42bn of new cloud contracts, September to November 2026
       arrives_on: '42'
       place: lower band, full width
-      at_about_s: 809.49
+      at_about_s: 810.76
       number_style: O
     layout: photo
     rows:
@@ -5345,15 +5559,15 @@ scenes:
       kind: photo
       tone: warm
   - file: visuals/backgrounds/or_p46_02.jpg
-    from_words: with Google, Meta
-    words: with Google, Meta and others.
-    seconds: 1.82
+    from_words: of new cloud
+    words: of new cloud contracts,
+    seconds: 1.5
     text:
       type: key phrase
-      words: Google, Meta and others
-      arrives_on: Google
-      place: bottom left
-      at_about_s: 812.34
+      words: New contracts kept coming
+      arrives_on: of new cloud
+      place: top right
+      at_about_s: 811.85
     layout: photo
     rows:
     - c194
@@ -5365,6 +5579,26 @@ scenes:
       kind: photo
       tone: warm
   - file: visuals/backgrounds/or_p46_03.jpg
+    from_words: with Google, Meta
+    words: with Google, Meta and others.
+    seconds: 1.82
+    text:
+      type: key phrase
+      words: Google, Meta and others
+      arrives_on: Google
+      place: bottom left
+      at_about_s: 813.69
+    layout: photo
+    rows:
+    - c194
+    credit: ILLUSTRATION
+    shot:
+      framing: close
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p46_04.jpg
     from_words: Even so, more
     words: Even so, more orders left the pile than came in, and it shrank by about 26 billion dollars.
     seconds: 6.55
@@ -5373,7 +5607,7 @@ scenes:
       words: More left than came in
       arrives_on: Even so, more
       place: lower band, full width
-      at_about_s: 813.82
+      at_about_s: 815.17
       small: 'Down $26bn: our sum'
       number_style: B
     layout: chart
@@ -5403,7 +5637,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p46_04.jpg
+  - file: visuals/backgrounds/or_p46_05.jpg
     from_words: Oracle gives two
     words: Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter.
     seconds: 5.45
@@ -5412,7 +5646,7 @@ scenes:
       words: 'First: orders became sales'
       arrives_on: Oracle gives two
       place: bottom left
-      at_about_s: 820.37
+      at_about_s: 821.72
     layout: photo
     rows:
     - c295
@@ -5423,7 +5657,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p46_05.jpg
+  - file: visuals/backgrounds/or_p46_06.jpg
     from_words: And it took
     words: And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services
     seconds: 6.55
@@ -5432,7 +5666,7 @@ scenes:
       words: A US rule, November 2026
       arrives_on: restricts some
       place: lower band, full width
-      at_about_s: 829.82
+      at_about_s: 831.17
       number_style: O
     layout: chart
     rows:
@@ -5450,7 +5684,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p46_06.jpg
+  - file: visuals/backgrounds/or_p46_07.jpg
     from_words: for customers based
     words: for customers based in certain places.
     seconds: 2.18
@@ -5459,7 +5693,7 @@ scenes:
       words: Customers headquartered in certain places
       arrives_on: customers based
       place: bottom left
-      at_about_s: 832.61
+      at_about_s: 833.96
     layout: photo
     rows:
     - c287
@@ -5470,7 +5704,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p46_07.jpg
+  - file: visuals/backgrounds/or_p46_08.jpg
     from_words: Its finance chief
     words: Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count.
     seconds: 9.82
@@ -5479,7 +5713,7 @@ scenes:
       words: Most by the end of November, the rest in December
       arrives_on: end of November
       place: lower band, full width
-      at_about_s: 839.56
+      at_about_s: 840.91
       number_style: L
     layout: chart
     rows:
@@ -5504,7 +5738,7 @@ scenes:
       angle: ground
       kind: chart
       tone: warm
-  - file: visuals/backgrounds/or_p46_08.jpg
+  - file: visuals/backgrounds/or_p46_09.jpg
     from_words: So an order
     words: So an order can leave the pile without becoming a sale.
     seconds: 4.0
@@ -5513,7 +5747,7 @@ scenes:
       words: An order can leave without becoming a sale
       arrives_on: So an order
       place: top right
-      at_about_s: 844.37
+      at_about_s: 845.72
       small: 'About $46bn left another way: our rough sum'
     layout: photo
     rows:
@@ -5531,7 +5765,7 @@ scenes:
   headline: His own fortune
   spoken: Ellison has his own fortune riding on this. In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that
     worries them, while a committee of its board sees no material risk, so none big enough to matter.
-  t0: 848.37
+  t0: 849.72
   dur: 18.91
   pictures:
   - file: visuals/backgrounds/or_p47_01.jpg
@@ -5543,7 +5777,7 @@ scenes:
       words: His own fortune rides on it
       arrives_on: Ellison has his
       place: bottom left
-      at_about_s: 848.37
+      at_about_s: 849.72
     layout: photo
     rows:
     - c99
@@ -5556,14 +5790,14 @@ scenes:
       tone: warm
   - file: visuals/backgrounds/or_p47_02.jpg
     from_words: In September 2026
-    words: In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.
-    seconds: 7.27
+    words: In September 2026, about 36 of every 100 of his Oracle shares
+    seconds: 4.36
     text:
       type: key phrase
       words: Pledged for personal loans
       arrives_on: In September 2026
       place: lower band, full width
-      at_about_s: 851.28
+      at_about_s: 852.63
       small: His holding includes options usable within 60 days
       number_style: G
     layout: chart
@@ -5587,6 +5821,26 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p47_03.jpg
+    from_words: were pledged
+    words: were pledged as security for his personal loans.
+    seconds: 2.91
+    text:
+      type: key phrase
+      words: Shares pledged as security
+      arrives_on: were pledged
+      place: top right
+      at_about_s: 856.99
+    layout: photo
+    rows:
+    - c101
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/or_p47_04.jpg
     from_words: Some shareholders have
     words: Some shareholders have told Oracle that worries them,
     seconds: 2.91
@@ -5595,7 +5849,7 @@ scenes:
       words: 'Some shareholders: worried'
       arrives_on: Some shareholders have
       place: bottom left
-      at_about_s: 858.55
+      at_about_s: 859.9
     layout: photo
     rows:
     - c103
@@ -5606,7 +5860,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p47_04.jpg
+  - file: visuals/backgrounds/or_p47_05.jpg
     from_words: while a committee
     words: while a committee of its board sees no material risk, so none big enough to matter.
     seconds: 5.82
@@ -5615,7 +5869,7 @@ scenes:
       words: '"Material": big enough to matter'
       arrives_on: big
       place: bottom left
-      at_about_s: 865.84
+      at_about_s: 867.19
       number_style: U
     layout: chart
     rows:
@@ -5648,7 +5902,7 @@ scenes:
   headline: What has to happen
   spoken: And Ellison has said what has to happen. On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence " is going to have
     to be translated into products that are sold".
-  t0: 867.28
+  t0: 868.63
   dur: 16.0
   pictures:
   - file: visuals/backgrounds/or_p48_01.jpg
@@ -5660,7 +5914,7 @@ scenes:
       words: What has to happen, in his words
       arrives_on: And Ellison has
       place: bottom left
-      at_about_s: 867.28
+      at_about_s: 868.63
     layout: photo
     rows:
     - c238
@@ -5680,7 +5934,7 @@ scenes:
       words: The call of September 2025
       arrives_on: On that same
       place: top right
-      at_about_s: 870.19
+      at_about_s: 871.54
       number_style: O
     layout: photo
     rows:
@@ -5701,7 +5955,7 @@ scenes:
       words: Money spent training AI
       arrives_on: all the money
       place: bottom left
-      at_about_s: 875.28
+      at_about_s: 876.63
     layout: photo
     rows:
     - c238
@@ -5721,7 +5975,7 @@ scenes:
       words: '"translated into products that are sold"'
       arrives_on: is going to
       place: right third
-      at_about_s: 878.92
+      at_about_s: 880.27
       who: Larry Ellison
       when: 9 September 2025
       where: On the results call, as reported by CRN
@@ -5742,7 +5996,7 @@ scenes:
   headline: Nobody knows yet
   spoken: Nobody knows yet whether that will happen. Back in 2016, talking about his first big idea, Ellison gave those graduates a warning. "When people start telling you that you're crazy, you just might
     be on to the most important innovation in your life. Of course, the other possibility is you're crazy."
-  t0: 883.28
+  t0: 884.63
   dur: 19.33
   pictures:
   - file: visuals/backgrounds/or_p49_01.jpg
@@ -5754,7 +6008,7 @@ scenes:
       words: Nobody knows yet
       arrives_on: Nobody knows yet
       place: bottom left
-      at_about_s: 883.28
+      at_about_s: 884.63
     layout: photo
     rows:
     - c238
@@ -5774,7 +6028,7 @@ scenes:
       words: '2016: his first big idea'
       arrives_on: Back in 2016
       place: top right
-      at_about_s: 885.83
+      at_about_s: 887.18
       number_style: C
     layout: photo
     rows:
@@ -5795,7 +6049,7 @@ scenes:
       words: A warning to graduates. Not about AI
       arrives_on: a warning
       place: bottom left
-      at_about_s: 890.56
+      at_about_s: 891.91
     layout: photo
     rows:
     - c37
@@ -5815,7 +6069,7 @@ scenes:
       words: '"When people start telling you that you''re crazy"'
       arrives_on: '"When people start'
       place: right third
-      at_about_s: 892.06
+      at_about_s: 893.41
       who: Larry Ellison
       when: 13 May 2016
       where: Speaking at the University of Southern California
@@ -5839,7 +6093,7 @@ scenes:
       words: '"you just might be on to the most important innovation"'
       arrives_on: you just might
       place: right third
-      at_about_s: 894.97
+      at_about_s: 896.32
       who: Larry Ellison
       when: 13 May 2016
       where: Speaking at the University of Southern California
@@ -5863,7 +6117,7 @@ scenes:
       words: '"the other possibility is you''re crazy"'
       arrives_on: Of course, the
       place: right third
-      at_about_s: 899.7
+      at_about_s: 901.05
       who: Larry Ellison
       when: 13 May 2016
       where: Speaking at the University of Southern California
@@ -5885,7 +6139,7 @@ scenes:
   spoken: So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it. What's different is
     where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November 2026 investors
     put more in, at a price. But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.
-  t0: 902.61
+  t0: 903.96
   dur: 38.92
   pictures:
   - file: visuals/backgrounds/or_p50_01.jpg
@@ -5897,7 +6151,7 @@ scenes:
       words: Heading for the same wall?
       arrives_on: So is Larry
       place: bottom left
-      at_about_s: 902.61
+      at_about_s: 903.96
     layout: photo
     rows:
     - c253
@@ -5917,7 +6171,7 @@ scenes:
       words: 'Same: fast growth, other people''s money'
       arrives_on: What's the same
       place: bottom left
-      at_about_s: 908.43
+      at_about_s: 909.78
     layout: photo
     rows:
     - c299
@@ -5937,7 +6191,7 @@ scenes:
       words: 'Different: where the danger lies'
       arrives_on: What's different is
       place: top right
-      at_about_s: 914.98
+      at_about_s: 916.33
     layout: photo
     rows:
     - c183
@@ -5950,14 +6204,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p50_04.jpg
     from_words: Last time, sales
-    words: Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back.
-    seconds: 7.27
+    words: Last time, sales it had already reported came back out, it was
+    seconds: 4.36
     text:
       type: date
       words: '1991'
       arrives_on: Last time, sales
       place: lower band, full width
-      at_about_s: 917.53
+      at_about_s: 918.88
       number_style: S
     layout: chart
     rows:
@@ -6016,15 +6270,35 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p50_05.jpg
+    from_words: losing money
+    words: losing money, and its banks were pulling back.
+    seconds: 2.91
+    text:
+      type: key phrase
+      words: Losing money, banks pulling back
+      arrives_on: losing money
+      place: top right
+      at_about_s: 923.24
+    layout: photo
+    rows:
+    - c54
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p50_06.jpg
     from_words: This time it's
-    words: This time it's making money, and from June to November 2026 investors put more in, at a price.
-    seconds: 6.55
+    words: This time it's making money, and from June to November 2026
+    seconds: 4.0
     text:
       type: figure
       words: 'Now: $9.7bn profit, $39.7bn from investors'
       arrives_on: This time it's
       place: lower band, full width
-      at_about_s: 924.8
+      at_about_s: 926.15
       number_style: O
     layout: photo
     rows:
@@ -6037,16 +6311,36 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  - file: visuals/backgrounds/or_p50_06.jpg
+  - file: visuals/backgrounds/or_p50_07.jpg
+    from_words: investors put
+    words: investors put more in, at a price.
+    seconds: 2.55
+    text:
+      type: key phrase
+      words: Investors put more in, at a price
+      arrives_on: investors put
+      place: top right
+      at_about_s: 930.15
+    layout: photo
+    rows:
+    - c173
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p50_08.jpg
     from_words: But it owes
-    words: But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.
-    seconds: 10.18
+    words: But it owes far more for each dollar it sells, and
+    seconds: 4.0
     text:
       type: key phrase
       words: 'Heavier debt, danger still ahead: our reading'
       arrives_on: But it owes
       place: lower band, full width
-      at_about_s: 931.35
+      at_about_s: 932.7
       number_style: S
     layout: chart
     rows:
@@ -6109,13 +6403,33 @@ scenes:
       angle: ground
       kind: chart
       tone: warm
+  - file: visuals/backgrounds/or_p50_09.jpg
+    from_words: the danger
+    words: the danger is still ahead, in sales that may never come after the buildings are paid for.
+    seconds: 6.18
+    text:
+      type: key phrase
+      words: The danger is still ahead
+      arrives_on: the danger
+      place: top right
+      at_about_s: 936.7
+    layout: photo
+    rows:
+    - c183
+    credit: ILLUSTRATION
+    shot:
+      framing: wide
+      place: outside
+      angle: aerial
+      kind: photo
+      tone: warm
   source_line: 'Facts: Oracle 10-K filings; 10-Q, 15 December 2026; company history; our sums.'
 - paragraph: 51
   scene: k3
   headline: What could change it
   spoken: Three things could change that answer. Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes. Its next results, expected
     on 11 March 2027, could show whether orders are leaving because customers can't pay. And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.
-  t0: 941.53
+  t0: 942.88
   dur: 24.73
   pictures:
   - file: visuals/backgrounds/or_p51_01.jpg
@@ -6127,7 +6441,7 @@ scenes:
       words: Three things to watch
       arrives_on: Three things could
       place: bottom left
-      at_about_s: 941.53
+      at_about_s: 942.88
     layout: photo
     rows:
     - c262
@@ -6140,14 +6454,14 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p51_02.jpg
     from_words: Oracle expects that
-    words: Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes.
-    seconds: 8.73
+    words: Oracle expects that in the second half of its year to May 2028,
+    seconds: 4.73
     text:
       type: date
       words: Second half of the year to May 2028
       arrives_on: Oracle expects that
       place: lower band, full width
-      at_about_s: 943.71
+      at_about_s: 945.06
       number_style: L
     layout: chart
     rows:
@@ -6173,15 +6487,35 @@ scenes:
       kind: chart
       tone: cool
   - file: visuals/backgrounds/or_p51_03.jpg
+    from_words: its business
+    words: its business will bring in more cash than its building takes.
+    seconds: 4.0
+    text:
+      type: key phrase
+      words: More cash in than building takes
+      arrives_on: its business
+      place: top right
+      at_about_s: 949.79
+    layout: photo
+    rows:
+    - c262
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: aerial
+      kind: photo
+      tone: cool
+  - file: visuals/backgrounds/or_p51_04.jpg
     from_words: Its next results
-    words: Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.
-    seconds: 6.55
+    words: Its next results, expected on 11 March 2027,
+    seconds: 2.91
     text:
       type: date
       words: 11 March 2027, expected
       arrives_on: Its next results
       place: lower band, full width
-      at_about_s: 952.44
+      at_about_s: 953.79
       number_style: T
     layout: sum
     rows:
@@ -6201,7 +6535,27 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p51_04.jpg
+  - file: visuals/backgrounds/or_p51_05.jpg
+    from_words: could show
+    words: could show whether orders are leaving because customers can't pay.
+    seconds: 3.64
+    text:
+      type: key phrase
+      words: Could orders be leaving?
+      arrives_on: could show
+      place: top right
+      at_about_s: 956.7
+    layout: photo
+    rows:
+    - c233
+    credit: ILLUSTRATION
+    shot:
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: warm
+  - file: visuals/backgrounds/or_p51_06.jpg
     from_words: And OpenAI has
     words: And OpenAI has filed papers to sell its shares, still confidential,
     seconds: 4.0
@@ -6210,7 +6564,7 @@ scenes:
       words: 3. OpenAI's share sale papers
       arrives_on: And OpenAI has
       place: bottom left
-      at_about_s: 958.99
+      at_about_s: 960.34
       number_style: O
     layout: photo
     rows:
@@ -6222,7 +6576,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p51_05.jpg
+  - file: visuals/backgrounds/or_p51_07.jpg
     from_words: which could show
     words: which could show the real terms of the deal.
     seconds: 3.27
@@ -6231,7 +6585,7 @@ scenes:
       words: They could show the real terms
       arrives_on: could show
       place: bottom left
-      at_about_s: 963.45
+      at_about_s: 964.8
     layout: photo
     rows:
     - c234
@@ -6248,7 +6602,7 @@ scenes:
   headline: How it ends
   spoken: In that 2016 speech, Ellison looked back on his own years in Silicon Valley. "Like any ongoing adventure, I have no idea how it ends," he said. Every figure here comes from a source named on screen,
     or is our own sum. This video is for education only, not investment advice. Do you think Oracle will get paid in time?
-  t0: 966.26
+  t0: 967.61
   dur: 21.81
   pictures:
   - file: visuals/backgrounds/or_p52_01.jpg
@@ -6260,7 +6614,7 @@ scenes:
       words: Looking back, 13 May 2016
       arrives_on: In that 2016
       place: bottom left
-      at_about_s: 966.26
+      at_about_s: 967.61
       number_style: C
     layout: photo
     rows:
@@ -6281,7 +6635,7 @@ scenes:
       words: '"I have no idea how it ends"'
       arrives_on: '"Like any ongoing'
       place: right third
-      at_about_s: 971.35
+      at_about_s: 972.7
       who: Larry Ellison
       when: 13 May 2016
       where: On his years in Silicon Valley
@@ -6305,7 +6659,7 @@ scenes:
       words: A named source, or our own sum
       arrives_on: Every figure here
       place: lower band, full width
-      at_about_s: 976.08
+      at_about_s: 977.43
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6323,7 +6677,7 @@ scenes:
       words: Educational only. Not investment advice.
       arrives_on: This video is
       place: lower band, full width
-      at_about_s: 981.53
+      at_about_s: 982.88
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6341,7 +6695,7 @@ scenes:
       words: 'Your turn: will Oracle get paid in time?'
       arrives_on: Do you think
       place: left third
-      at_about_s: 984.8
+      at_about_s: 986.15
     layout: photo
     credit: ILLUSTRATION
     shot:

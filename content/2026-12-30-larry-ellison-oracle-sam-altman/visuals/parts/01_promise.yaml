@@ -92,7 +92,7 @@ scenes:
         colour: cyan
         claim: c215
         'on': support
-      - label: Renting computing power
+      - label: Computer rental
         value: 18.101
         shown: $18.1bn
         colour: yellow
