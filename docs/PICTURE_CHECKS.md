@@ -90,5 +90,6 @@ labels in the player bar fail; bare months, pronoun labels, a person beside a re
 pack first: timing and edge read its page and `textfit.json`. A finding read and found fine goes in
 `visuals/screen_selfcheck_ok.yaml` (`- {check, where, text, reason}`: `text` is the message as printed, so changed words
 or another picture bring the FAIL back; never for "not measured"). A mirrored pair inside a pinned opening is a NOTE.
-A source line fails only when it contradicts the rows of its screen; what cannot be matched is a WARN. It does not look at what a picture
+A source line fails only when it contradicts the rows of its screen; what cannot be matched is a WARN. A release named with a date
+fails when the only row of that date on its screen is a list of releases. It does not look at what a picture
 shows (hands, lettering, wrong object, the year), or judge whether a label says something untrue.
