@@ -460,7 +460,7 @@ def run_listen(run, repo, spec, token, work, res=None):
         elif c['sound'] in refused: state, why = 'NOT RUN', refused[c['sound']]
         else:
             if f.is_file(): heard = hashlib.sha256(f.read_bytes()).hexdigest()
-            if heard == c['sha']: rc, text = run.sh(c['cmd'], cwd=repo, env=env, limit=1500)
+            if heard == c['sha']: rc, text = run.sh(c['cmd'], cwd=repo, env=env, limit=max(1500, run.deadline - time.time()))      # what is left of the job (sh caps it; the deadline keeps 3 min for the reports): a long film's checks pass 1500 s
             state, why = listen_all.judge(c, rc, heard)
         step = dict(name=c['name'], rc=rc, ok=state == 'DONE', seconds=round(time.time() - t0, 1), failing=[] if state == 'DONE' else (tail(text)[-8:] if text else []) + [f'{state}: {why}'])
         if state == 'NOT RUN': step['none'] = 'NOT RUN: ' + why; res['skipped'].append(f"{c['name']} NOT RUN: {why}")

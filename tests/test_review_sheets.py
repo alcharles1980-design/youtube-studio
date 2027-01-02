@@ -39,7 +39,7 @@ try:
         ok(j['pictures'][1]['words'] == 'word1', 'the words a picture runs under: ' + j['pictures'][1]['words'])
     else: ok(False, 'no sheets.json')
     (c / 'visuals/backgrounds/p3.jpg').rename(T.tmp / 'p3.jpg'); r = tool()
-    ok(r.returncode != 0 and 'p3.jpg' in r.stdout, 'a missing picture must fail: ' + r.stdout)
+    ok(r.returncode != 0 and 'p3.jpg' in r.stdout and 'media_sync.py fetch content/x' in r.stdout, 'a missing picture must fail with the command that fetches it: ' + r.stdout)
     (T.tmp / 'p3.jpg').rename(c / 'visuals/backgrounds/p3.jpg')
 
     # the untouched template
@@ -54,10 +54,29 @@ try:
     r = tool('--check'); ok(r.returncode == 0, 'a filled record must pass: ' + r.stdout)
 
     # serious rows
-    sub('|---|---|---|---|---|', '|---|---|---|---|---|\n| p2 | word2 | a bent hand | serious | will see |\n| p4 | word4 | dull | small | left: fine on a phone |')
+    sub('|---|---|---|---|---|', '|---|---|---|---|---|\n| p2 | word2 | a bent hand | serious | fixed? not yet |\n| p4 | word4 | dull | small | no: fine on a phone |')
     r = tool('--check'); ok(r.returncode == 1 and 'open serious fault: p2' in r.stdout and 'p4' not in r.stdout, 'an open serious row: ' + r.stdout)
-    sub('will see', 'fixed, redrawn')
-    r = tool('--check'); ok(r.returncode == 0, 'a fixed serious row passes: ' + r.stdout)
+    for cell, closed in (('fixed', False), ('yes, nearly', False), ('no:', False), ('no', False), ('no: a reflection, seen full size', True), ('yes', True)):
+        before = rec.read_text(); sub('fixed? not yet', cell); r = tool('--check')
+        ok((r.returncode == 0) == closed, f'last column {cell!r} of a serious row: ' + r.stdout)
+        if cell != 'yes': rec.write_text(before)
+
+    # a row anywhere in the file counts: at the end (cat >>), indented, without its first bar; --seen writes nothing away
+    clean = rec.read_text()
+    for name, row in (('at the end', '| p6 | word6 | six fingers | serious | open |'), ('indented at the end', '  | p6 | word6 | six fingers | serious | open |'), ('with no first bar', 'p6 | word6 | six fingers | serious | open |')):
+        rec.write_text(clean + row + '\n'); n = len(rec.read_text().splitlines())
+        r = tool('--check'); ok(r.returncode == 1 and 'open serious fault: p6' in r.stdout and f'line(s) {n} below' in r.stdout, f'a row {name}: ' + r.stdout)
+        before = rec.read_text(); r = tool('--seen', 'p6'); ok(r.returncode != 0 and str(n) in r.stdout and rec.read_text() == before, f'--seen with a row {name} must write nothing: ' + r.stdout)
+    rec.write_text(clean + 'p6 has six fingers\n'); r = tool('--check'); ok(r.returncode == 1 and 'no picture line' in r.stdout, 'a stray sentence below the list: ' + r.stdout)
+    rec.write_text(clean.replace('|---|---|---|---|---|', '|---|---|---|---|---|\n   | p6 | word6 | six fingers | serious | open |'))
+    r = tool('--check'); ok(r.returncode == 1 and 'open serious fault: p6' in r.stdout, 'an indented row in the table: ' + r.stdout)
+    rec.write_text(clean)
+
+    # two pictures swapped under each other's words are asked for again, no picture file having changed
+    plan = c / 'visuals/SCENES.yaml'; was = plan.read_text()
+    plan.write_text(was.replace('p1.jpg', 'pX.jpg').replace('p6.jpg', 'p1.jpg').replace('pX.jpg', 'p6.jpg'))
+    r = tool('--check'); ok(r.returncode == 1 and 'under other words since it was looked at: p6' in r.stdout and 'p1 (sheet' in r.stdout and 'p4 (sheet' not in r.stdout, 'swapped pictures: ' + r.stdout)
+    plan.write_text(was)
 
     # a changed picture asks for that one only
     draw(5, (250, 250, 20))

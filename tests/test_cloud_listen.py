@@ -235,6 +235,22 @@ def test_an_earlier_jobs_files_are_not_left_under_a_later_jobs_tag():
     assert not folder.exists(), j.notes
 
 
+def test_a_sound_check_gets_what_is_left_of_the_job_never_less_than_1500_s():
+    """2 Jan 2027: Anthropic's quotes_joins was cut at a fixed 1500 s with most of the job's hour unused, so its listen job ended with no verdict"""
+    import time
+    for left, low, high in ((3420, 3300, 3420), (600, 1500, 1500)):      # 600: sh() itself still stops it at the job's deadline
+        m = base.runner(); d = tmp(); repo = d / 'repo'; film(repo, sounds=('hook_mix.wav', 'body.wav', 'narration.wav'))
+        work = d / 'w'; work.mkdir(); run = m.Run(work, time.time() + left, {}); run.tag = 't'; run.mark = None; limits = []
+        def sh(cmd, **kv):
+            if 'limit' in kv: limits.append(kv['limit'])
+            return None, ''
+        run.sh = sh; run.must = lambda cmd, **kv: ''; saved = list(sys.path)
+        try: m.run_listen(run, repo, dict(video='x', date='2026-12-29'), 'tok', work)
+        finally: sys.path[:] = saved
+        assert len(limits) == 7 and all(low <= x <= high for x in limits), (left, limits)
+        assert all(s['none'].startswith('NOT RUN') for s in run.steps), 'a check that is really cut still says NOT RUN'
+
+
 def test_the_command_expects_every_check():
     src = (ROOT / 'pipeline/cloud_checks.py').read_text()
     assert "list(listen_all.NAMES)" in src and "'listen'" in src
