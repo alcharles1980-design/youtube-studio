@@ -110,7 +110,7 @@ scenes:
     at: "TR"
     sh: m i g d c
     set: "thick legal files on two sides of a desk"
-    s: "a company desk buried under two separate tall piles of legal case files, one on the left and one on the right, a computer chip alone in the middle, grey window light."
+    s: "a company desk with two separate tall piles of case files, one on the left and one on the right, a dark screen between them, grey window light."
     rows: ["c112"]
     id: "mv_p09_02"
   - f: "A jury"

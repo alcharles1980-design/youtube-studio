@@ -271,7 +271,7 @@ images:
     setting: technology park aerial
   mv_p09_02:
     p: 9
-    note: a company desk buried under two separate tall piles of legal case files, one on the left and one on the right, a computer chip alone in the middle, grey window light..
+    note: a company desk with two separate tall piles of case files, one on the left and one on the right, a dark screen between them, grey window light..
     w: 1920
     h: 1088
     setting: thick legal files on two sides of a desk
@@ -497,7 +497,7 @@ images:
     setting: server hall starting to light up, mirrored backdrop
   mv_p17_04:
     p: 17
-    note: three different square computer chips, each in its own small open black tray, in a row on a white laboratory bench, seen from above..
+    note: three different square computer chips with plain unmarked faces, each in its own small open black tray, in a row on a white laboratory bench, seen from above..
     w: 1920
     h: 1088
     setting: three chips in three trays
@@ -583,10 +583,10 @@ images:
     setting: baseball bat meeting a ball
   mv_p20_03:
     p: 20
-    note: a wooden desk with five thick stacks of bound paper reports side by side and an old mechanical adding machine with a long curl of blank paper tape, warm desk lamp..
+    note: a wooden desk with five thick stacks of bound paper reports side by side, a brass lamp base and a roll of blank paper tape, warm light..
     w: 1920
     h: 1088
-    setting: stacks of reports and adding machine
+    setting: stacks of bound reports on a desk
   mv_p20_04:
     p: 20
     note: a large mostly dark open office at night with a few desk lamps and city lights outside.
@@ -942,11 +942,10 @@ images:
     setting: one large processor on a board
   mv_p28_05:
     p: 28
-    note: a clean room worker in a full white suit, mask and goggles looking closely at a large thin round mirror plate covered in a fine grid of tiny square microchips, yellow light.
+    note: part of a large silicon wafer with its metal rim, a fine grid of small square chips in yellow light..
     w: 1920
     h: 1088
-    setting: clean room worker with a mirror disc
-    people: true
+    setting: rim and chip grid of a wafer
   mv_p28_06:
     p: 28
     note: top down flat view of one whole long server circuit board on a white bench, a big silver finned heatsink in the middle, two slim add-in cards beside it, black fans at one end, bright even daylight,
@@ -998,10 +997,10 @@ images:
     setting: row of laser beams in the dark, mirrored backdrop
   mv_p29_04:
     p: 29
-    note: a small cream card with two rows of round coffee brown ink dots, half the circles still empty, beside a cup of coffee and a wooden stamp on a café counter, close.
+    note: a small cream stamp card with two even rows of five places, six stamped with coffee bean stamps and four still empty, beside cups of coffee and a wooden stamp..
     w: 1920
     h: 1088
-    setting: stamp card on a café counter
+    setting: stamp card with ten places
   mv_p29_05:
     p: 29
     note: one shrink wrapped pallet of sealed plain boxes on a factory floor, warm light.
@@ -1489,10 +1488,10 @@ images:
     setting: two laser modules beam to beam
   mv_p40_03:
     p: 40
-    note: a bright laser head cutting a steel plate with a shower of orange sparks in a dark factory, close.
+    note: one flat triangular glass prism on a dark table with a narrow white beam of light passing into it and a faint rainbow, close..
     w: 1920
     h: 1088
-    setting: laser cutting steel with sparks
+    setting: a beam of light through a prism
   mv_p40_04:
     p: 40
     note: a laptop on a bright desk showing a plain rising blue line with no numbers or words, a computer processor resting beside the trackpad, close..

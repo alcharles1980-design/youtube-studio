@@ -35,7 +35,7 @@ scenes:
     at: "BL"
     sh: w i g p c
     set: "three chips in three trays"
-    s: "three different square computer chips, each in its own small open black tray, in a row on a white laboratory bench, seen from above."
+    s: "three different square computer chips with plain unmarked faces, each in its own small open black tray, in a row on a white laboratory bench, seen from above."
     rows: ["c138"]
 - p: 18
   id: c3b
@@ -209,8 +209,8 @@ scenes:
     k: "key phrase"
     at: "TR"
     sh: m i g d w
-    set: "stacks of reports and adding machine"
-    s: "a wooden desk with five thick stacks of bound paper reports side by side and an old mechanical adding machine with a long curl of blank paper tape, warm desk lamp."
+    set: "stacks of bound reports on a desk"
+    s: "a wooden desk with five thick stacks of bound paper reports side by side, a brass lamp base and a roll of blank paper tape, warm light."
     rows: ["c163"]
 - p: 20
   id: c3gb

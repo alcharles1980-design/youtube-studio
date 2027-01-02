@@ -4029,7 +4029,7 @@ scenes:
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   source_line: 'Facts: Broadcom Form 8-K, 6 Apr 2026; Marvell Form 8-K, 19 Aug 2026.'
 - paragraph: 28
   scene: c5bb
@@ -6625,7 +6625,7 @@ scenes:
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   source_line: 'Facts: joint release, 31 Mar 2026; Lumentum Form 8-K, 2 Mar 2026.'
 - paragraph: 40
   scene: c7fb

@@ -275,9 +275,9 @@ scenes:
     t: Nvidia bought into a laser maker in March
     k: date
     at: TR
-    sh: c i g p w
-    set: laser cutting steel with sparks
-    s: a bright laser head cutting a steel plate with a shower of orange sparks in a dark factory, close
+    sh: c i g p c
+    set: "a beam of light through a prism"
+    s: "one flat triangular glass prism on a dark table with a narrow white beam of light passing into it and a faint rainbow, close."
     rows: [c37, c39]
 - p: 40
   id: c7fb

@@ -57,11 +57,11 @@ scenes:
     t: 'Broadcom: to develop and supply future TPUs'
     k: name
     at: BL
-    sh: m i g p c
-    set: clean room worker with a mirror disc
-    s: a clean room worker in a full white suit, mask and goggles looking closely at a large thin round mirror plate covered in a fine grid of tiny square microchips, yellow light
+    sh: m i g p w
+    set: "rim and chip grid of a wafer"
+    s: "part of a large silicon wafer with its metal rim, a fine grid of small square chips in yellow light."
     rows: [c62]
-    people: true
+    people: false
 - p: 28
   id: c5bb
   headline: What Marvell’s chips do
@@ -174,8 +174,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g d c
-    set: stamp card on a café counter
-    s: a small cream card with two rows of round coffee brown ink dots, half the circles still empty, beside a cup of coffee and a wooden stamp on a café counter, close
+    set: "stamp card with ten places"
+    s: "a small cream stamp card with two even rows of five places, six stamped with coffee bean stamps and four still empty, beside cups of coffee and a wooden stamp."
     rows: [c65]
   - f: For each 500
     id: mv_p29_05
