@@ -273,7 +273,7 @@ scenes:
     rows:
     - c59
     - c45
-  src: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
+  src: 'Facts: Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
 - p: 29
   id: c4j
   headline: A buyer's orders can swing back
@@ -355,7 +355,7 @@ scenes:
   src: 'Facts: Credo Form 10-K, 15 Jun 2026; Credo Forms 10-K and 10-Q; Credo Form 10-Q, 2 Dec 2026; our sum.'
 - p: 31
   id: c4l
-  headline: '"Nothing new"'
+  headline: Swings are not new
   pics:
   - f: Brennan has an
     'on': an answer
@@ -478,7 +478,7 @@ scenes:
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Credo Form 8-K, 14 Feb 2023.'
 - p: 32
   id: c4o
-  headline: No long-term promise
+  headline: Generally no long-term promise
   pics:
   - f: And in general
     'on': tied down

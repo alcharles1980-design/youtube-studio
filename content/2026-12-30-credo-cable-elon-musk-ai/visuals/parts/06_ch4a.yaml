@@ -62,7 +62,7 @@ scenes:
   src: 'Facts: Credo release, 2 Dec 2024.'
 - p: 25
   id: c4b
-  headline: Seven times in two years
+  headline: Nearly seven times in two years
   pics:
   - f: Credo sold 193
     'on': 193 million
@@ -133,7 +133,7 @@ scenes:
     rows:
     - c134
     - c249
-  src: 'Facts: Credo Form 10-K, 15 Jun 2026; SEC EDGAR company facts (XBRL) for Credo; our sum.'
+  src: 'Facts: Credo Form 10-K, 15 Jun 2026; our sum.'
 - p: 26
   id: c4c
   headline: The latest quarter

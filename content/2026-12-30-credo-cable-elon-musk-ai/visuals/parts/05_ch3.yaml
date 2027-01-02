@@ -451,7 +451,7 @@ scenes:
   src: 'Facts: Credo Form 8-K, 31 May 2023.'
 - p: 23
   id: c3h
-  headline: Many customers, not one
+  headline: 'Multiple customers, he said'
   pics:
   - f: And after a
     'on': one buyer had
@@ -494,7 +494,7 @@ scenes:
   pics:
   - f: Even so
     'on': lost money
-    t: 'Net loss: $28.4M'
+    t: 'Later year: net loss $28.4M'
     k: figure
     at: LB
     sh: w o g p c

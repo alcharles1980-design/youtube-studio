@@ -41,7 +41,7 @@ scenes:
     - c15
   - f: One engineer praised
     'on': in public
-    t: One engineer praised it; xAI hasn't
+    t: One engineer praised it in public
     k: key phrase
     at: BL
     sh: c i g p w
@@ -177,7 +177,7 @@ scenes:
     - c166
   - f: and in some
     'on': cancel orders
-    t: Can cancel
+    t: 'In some cases: can cancel'
     k: key phrase
     at: TR
     sh: c i a d c

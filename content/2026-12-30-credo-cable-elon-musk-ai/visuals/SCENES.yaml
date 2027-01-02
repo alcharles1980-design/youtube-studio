@@ -646,7 +646,7 @@ scenes:
     graphic:
       note: Credo website, 28 April 2026
       lines:
-      - text: displacing optical rack-to-rack connections
+      - text: displacing optical rack-to-rack connections up to 7 meters
         claim: c62
         'on': Credo says
     shot:
@@ -1361,16 +1361,14 @@ scenes:
     seconds: 6.92
     text:
       type: key phrase
-      words: Small problem, ten times the size
+      words: No problem at 2,000, a big one at 20,000
       arrives_on: ten times
       place: lower band, full width
       at_about_s: 185.2
+      number_style: O
     layout: photo
     rows:
     - c72
-    - c247
-    - c248
-    - c235
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -1378,7 +1376,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: cool
-  source_line: 'Facts: Credo website, 10 Dec 2025; our sum.'
+  source_line: 'Facts: Credo website, 10 Dec 2025.'
 - paragraph: 10
   scene: c1k
   headline: Buckets of optics
@@ -1456,7 +1454,7 @@ scenes:
     seconds: 4.23
     text:
       type: key phrase
-      words: Nobody can say what's wrong
+      words: Nobody can tell him what's wrong
       arrives_on: wrong with
       place: top right
       at_about_s: 199.12
@@ -1694,7 +1692,7 @@ scenes:
   source_line: 'Facts: BofA conference transcript, 4 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2025.'
 - paragraph: 11
   scene: c1o
-  headline: 'Six racks: 7 metres reaches'
+  headline: 'Six racks: 7 would reach'
   spoken: But in xAI's new row of just six racks, seven metres would reach every link. The trouble was that the cable Credo was offering reached only three.
   t0: 230.92
   dur: 10.39
@@ -1705,7 +1703,7 @@ scenes:
     seconds: 4.23
     text:
       type: figure
-      words: 7 metres reaches every link
+      words: 7 metres would reach every link
       arrives_on: six racks
       place: lower band, full width
       at_about_s: 233.29
@@ -1727,7 +1725,7 @@ scenes:
     seconds: 1.54
     text:
       type: key phrase
-      words: 'Seven metres: every link'
+      words: 'Seven metres: it would reach all'
       arrives_on: every link
       place: bottom left
       at_about_s: 235.99
@@ -1862,6 +1860,7 @@ scenes:
     rows:
     - c220
     - c225
+    - c236
     credit: ILLUSTRATION
     graphic:
       bars:
@@ -2023,7 +2022,6 @@ scenes:
       at_about_s: 279.47
     layout: photo
     rows:
-    - c13
     - c20
     credit: ILLUSTRATION
     shot:
@@ -2061,7 +2059,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Barclays conference transcript, 10 Dec 2025.'
+  source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026.'
 - paragraph: 13
   scene: c1t
   headline: Almost no time lost
@@ -2131,13 +2129,12 @@ scenes:
     layout: chart
     rows:
     - c09
-    - c12
     credit: ILLUSTRATION
     graphic:
       list:
       - n: •
         text: No figure found for xAI on these cables
-        claim: c12
+        claim: c09
         'on': We found
     shot:
       framing: medium
@@ -2151,7 +2148,7 @@ scenes:
     seconds: 2.69
     text:
       type: key phrase
-      words: Nothing from Musk
+      words: No words from Musk found
       arrives_on: Musk
       place: bottom left
       at_about_s: 295.08
@@ -2165,7 +2162,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Credo call, 1 Jun 2026 (third-party transcript); Barclays conference transcript, 10 Dec 2025.'
+  source_line: 'Facts: Credo call, 1 Jun 2026 (third-party transcript).'
 - paragraph: 14
   scene: c1v
   headline: One voice from xAI's side
@@ -2330,7 +2327,7 @@ scenes:
   source_line: 'Facts: Barclays conference transcript, 10 Dec 2025.'
 - paragraph: 15
   scene: c2b
-  headline: Founded 2008
+  headline: Two of the founders
   spoken: Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both helped found Credo that year.
   t0: 321.69
   dur: 8.07
@@ -2341,7 +2338,7 @@ scenes:
     seconds: 1.92
     text:
       type: name
-      words: The founders
+      words: Two of the founders
       arrives_on: Job Lam
       place: top right
       at_about_s: 321.69
@@ -2934,8 +2931,9 @@ scenes:
       number_style: G
     layout: chart
     rows:
-    - c44
     - c98
+    - c37
+    - c223
     credit: ILLUSTRATION
     graphic:
       rings:
@@ -3018,7 +3016,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 11 Dec 2024; our sum.'
+  source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Barclays conference transcript, 11 Dec 2024; our sum.'
 - paragraph: 18
   scene: c3a
   headline: A big number
@@ -3788,7 +3786,7 @@ scenes:
   source_line: 'Facts: Credo Form 8-K, 31 May 2023.'
 - paragraph: 23
   scene: c3h
-  headline: Many customers, not one
+  headline: Multiple customers, he said
   spoken: 'And after a year in which one buyer had mattered so much, he described a different kind of growth. In August 2023, Brennan wrote: "We believe our growth will be led by multiple customers".'
   t0: 504.69
   dur: 13.09
@@ -3871,7 +3869,7 @@ scenes:
     seconds: 7.69
     text:
       type: figure
-      words: 'Net loss: $28.4M'
+      words: 'Later year: net loss $28.4M'
       arrives_on: lost money
       place: lower band, full width
       at_about_s: 524.69
@@ -4004,7 +4002,7 @@ scenes:
   source_line: 'Facts: Credo release, 2 Dec 2024.'
 - paragraph: 25
   scene: c4b
-  headline: Seven times in two years
+  headline: Nearly seven times in two years
   spoken: Credo sold 193 million dollars' worth in the year to April 2024, and 1.3 billion in the year to May 2026. That's nearly seven times as much in two years, and along the way its loss turned into
     a profit.
   t0: 542.02
@@ -4123,7 +4121,7 @@ scenes:
       angle: aerial
       kind: chart
       tone: warm
-  source_line: 'Facts: Credo Form 10-K, 15 Jun 2026; SEC EDGAR company facts (XBRL) for Credo; our sum.'
+  source_line: 'Facts: Credo Form 10-K, 15 Jun 2026; our sum.'
 - paragraph: 26
   scene: c4c
   headline: The latest quarter
@@ -4878,7 +4876,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
+  source_line: 'Facts: Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
 - paragraph: 29
   scene: c4j
   headline: A buyer's orders can swing back
@@ -5018,7 +5016,7 @@ scenes:
   source_line: 'Facts: Credo Form 10-K, 15 Jun 2026; Credo Forms 10-K and 10-Q; Credo Form 10-Q, 2 Dec 2026; our sum.'
 - paragraph: 31
   scene: c4l
-  headline: '"Nothing new"'
+  headline: Swings are not new
   spoken: Brennan has an answer for swings like these. On the December 2026 call he said they're nothing new, and that they come when a customer is racing to switch on a big batch of machines.
   t0: 684.7
   dur: 13.47
@@ -5231,7 +5229,7 @@ scenes:
   source_line: 'Facts: Credo call, 1 Dec 2026 (third-party transcript); Credo Form 8-K, 14 Feb 2023.'
 - paragraph: 32
   scene: c4o
-  headline: No long-term promise
+  headline: Generally no long-term promise
   spoken: 'And in general, Credo''s customers aren''t tied down by much. Credo''s annual report from June 2026 puts it this way: "We generally do not obtain long-term commitments with our customers".'
   t0: 713.18
   dur: 11.55
@@ -5356,7 +5354,7 @@ scenes:
     seconds: 9.23
     text:
       type: figure
-      words: The maximum
+      words: Brennan, September 2025
       arrives_on: seven metres
       place: lower band, full width
       at_about_s: 734.87
@@ -5420,8 +5418,7 @@ scenes:
       at_about_s: 745.11
     layout: photo
     rows:
-    - c149
-    - c151
+    - c241
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -5465,7 +5462,7 @@ scenes:
       angle: ground
       kind: chart
       tone: warm
-  source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; Credo release, 25 Feb 2026; Credo prospectus, 27 Jan 2022; Credo website, 28 Apr 2026.'
+  source_line: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; Credo website, 28 Apr 2026.'
 - paragraph: 34
   scene: c5c
   headline: Too short for some
@@ -5818,7 +5815,7 @@ scenes:
         colour: cyan
         claim: c01
         'on': reaches seven
-      - label: Marvell claim
+      - label: Marvell claim, with extra
         value: 12
         shown: 12 metres
         colour: yellow
@@ -5905,7 +5902,7 @@ scenes:
     seconds: 4.62
     text:
       type: key phrase
-      words: His pay
+      words: Part of his pay
       arrives_on: pay rides
       place: top right
       at_about_s: 821.47
@@ -6021,7 +6018,7 @@ scenes:
       at_about_s: 834.24
     layout: photo
     rows:
-    - c140
+    - c120
     credit: ILLUSTRATION
     shot:
       framing: close
@@ -6029,7 +6026,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo call, 1 Sep 2026 (third-party transcript).'
+  source_line: 'Facts: Barclays conference transcript, 9 Dec 2026.'
 - paragraph: 38
   scene: c6a
   headline: A second bet
@@ -6759,7 +6756,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Credo call, 1 Sep 2026 (third-party transcript); SEC EDGAR company facts (XBRL) for Credo; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
+  source_line: 'Facts: Credo call, 1 Sep 2026 (third-party transcript); SEC EDGAR company facts (XBRL) for Credo; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
 - paragraph: 42
   scene: c6i
   headline: Will buyers move to light?
@@ -7003,7 +7000,7 @@ scenes:
     seconds: 2.69
     text:
       type: key phrase
-      words: One engineer praised it; xAI hasn't
+      words: One engineer praised it in public
       arrives_on: in public
       place: bottom left
       at_about_s: 982.6
@@ -7239,7 +7236,7 @@ scenes:
     seconds: 5.0
     text:
       type: key phrase
-      words: Can cancel
+      words: 'In some cases: can cancel'
       arrives_on: cancel orders
       place: top right
       at_about_s: 1014.61

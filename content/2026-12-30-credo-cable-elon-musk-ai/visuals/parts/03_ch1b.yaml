@@ -126,11 +126,11 @@ scenes:
   src: 'Facts: BofA conference transcript, 4 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2025.'
 - p: 11
   id: c1o
-  headline: 'Six racks: 7 metres reaches'
+  headline: 'Six racks: 7 would reach'
   pics:
   - f: But in xAI's
     'on': six racks
-    t: 7 metres reaches every link
+    t: 7 metres would reach every link
     k: figure
     at: LB
     sh: w i g p w
@@ -141,7 +141,7 @@ scenes:
     - c23
   - f: would reach
     'on': every link
-    t: 'Seven metres: every link'
+    t: 'Seven metres: it would reach all'
     k: key phrase
     at: BL
     sh: c i g p w
@@ -232,6 +232,7 @@ scenes:
     rows:
     - c220
     - c225
+    - c236
   - f: Copper tends to
     'on': lose reach
     t: Faster signal, shorter reach
@@ -312,7 +313,6 @@ scenes:
     set: a bright yellow cord
     s: extreme close view of two thin purple cables ending in flat rectangular silver metal data plugs pushed into two ports on the front of a black server, small green lights
     rows:
-    - c13
     - c20
   - f: 99.9 percent
     'on': '99.9'
@@ -332,7 +332,7 @@ scenes:
         colour: yellow
     rows:
     - c20
-  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026; Barclays conference transcript, 10 Dec 2025.'
+  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2026.'
 - p: 13
   id: c1t
   headline: Almost no time lost
@@ -375,14 +375,13 @@ scenes:
       list:
       - n: •
         text: No figure found for xAI on these cables
-        claim: c12
+        claim: c09
         'on': We found
     rows:
     - c09
-    - c12
   - f: and no words
     'on': Musk
-    t: Nothing from Musk
+    t: No words from Musk found
     k: key phrase
     at: BL
     sh: w i g p c
@@ -390,7 +389,7 @@ scenes:
     s: an empty microphone on a stand alone in a dark press room with rows of empty chairs
     rows:
     - c09
-  src: 'Facts: Credo call, 1 Jun 2026 (third-party transcript); Barclays conference transcript, 10 Dec 2025.'
+  src: 'Facts: Credo call, 1 Jun 2026 (third-party transcript).'
 - p: 14
   id: c1v
   headline: One voice from xAI's side

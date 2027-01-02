@@ -30,11 +30,11 @@ scenes:
   src: 'Facts: Barclays conference transcript, 10 Dec 2025.'
 - p: 15
   id: c2b
-  headline: Founded 2008
+  headline: Two of the founders
   pics:
   - f: Job Lam and
     'on': Job Lam
-    t: The founders
+    t: Two of the founders
     k: name
     at: TR
     sh: w o a p w
@@ -390,8 +390,9 @@ scenes:
         'on': about a fifth
         colour: yellow
     rows:
-    - c44
     - c98
+    - c37
+    - c223
   - f: AI would later
     'on': AI would
     t: AI came later
@@ -429,4 +430,4 @@ scenes:
         'on': December 2024
     rows:
     - c99
-  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Barclays conference transcript, 11 Dec 2024; our sum.'
+  src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo Form 10-Q, 2 Dec 2026; Barclays conference transcript, 11 Dec 2024; our sum.'

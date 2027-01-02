@@ -29,7 +29,7 @@ scenes:
     - c74
   - f: In September 2025
     'on': seven metres
-    t: The maximum
+    t: 'Brennan, September 2025'
     k: figure
     at: LB
     sh: m i a p c
@@ -72,8 +72,7 @@ scenes:
     set: two unequal lengths
     s: close view from above of two lengths of thin purple cable laid parallel on a black rubber mat filling the frame, the upper one longer than the lower one, each ending in a small flat rectangular silver metal data plug, no round pins
     rows:
-    - c149
-    - c151
+    - c241
   - f: Neither is further
     'on': further than today
     t: No further
@@ -99,7 +98,7 @@ scenes:
     rows:
     - c241
     - c62
-  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; Credo release, 25 Feb 2026; Credo prospectus, 27 Jan 2022; Credo website, 28 Apr 2026.'
+  src: 'Facts: Goldman Sachs conference transcript, 10 Sep 2025; Barclays conference transcript, 9 Dec 2026; Credo website, 28 Apr 2026.'
 - p: 34
   id: c5c
   headline: Too short for some
@@ -291,7 +290,7 @@ scenes:
         colour: cyan
         claim: c01
         'on': reaches seven
-      - label: Marvell claim
+      - label: Marvell claim, with extra
         value: 12
         shown: 12 metres
         colour: yellow
@@ -337,7 +336,7 @@ scenes:
     - c119
   - f: Part of his
     'on': pay rides
-    t: His pay
+    t: Part of his pay
     k: key phrase
     at: TR
     sh: c i a d w
@@ -410,5 +409,5 @@ scenes:
     set: the gleaming cut end
     s: the gleaming cut end of a bare copper wire bundle on a dark workbench, warm light
     rows:
-    - c140
-  src: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo call, 1 Sep 2026 (third-party transcript).'
+    - c120
+  src: 'Facts: Barclays conference transcript, 9 Dec 2026.'

@@ -149,7 +149,7 @@ scenes:
     g:
       note: Credo website, 28 April 2026
       lines:
-      - text: displacing optical rack-to-rack connections
+      - text: displacing optical rack-to-rack connections up to 7 meters
         claim: c62
         'on': Credo says
     rows:

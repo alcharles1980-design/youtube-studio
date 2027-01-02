@@ -389,7 +389,7 @@ scenes:
     - c256
   - f: says what wasn't
     'on': ten times
-    t: Small problem, ten times the size
+    t: No problem at 2,000, a big one at 20,000
     k: key phrase
     at: LB
     sh: w i a p c
@@ -397,10 +397,7 @@ scenes:
     s: a data hall seen from a high balcony with a small cluster of lit racks in front and a far larger field of racks stretching behind
     rows:
     - c72
-    - c247
-    - c248
-    - c235
-  src: 'Facts: Credo website, 10 Dec 2025; our sum.'
+  src: 'Facts: Credo website, 10 Dec 2025.'
 - p: 10
   id: c1k
   headline: Buckets of optics
@@ -441,7 +438,7 @@ scenes:
     - c73
   - f: and nobody can
     'on': wrong with
-    t: Nobody can say what's wrong
+    t: Nobody can tell him what's wrong
     k: key phrase
     at: TR
     sh: c i a p w
