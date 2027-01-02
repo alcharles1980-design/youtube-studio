@@ -5076,7 +5076,7 @@ scenes:
       lines:
       - text: this is not something that's new
         claim: c123
-        'on': said
+        'on': On the
     shot:
       framing: medium
       place: outside
