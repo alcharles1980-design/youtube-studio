@@ -50,11 +50,10 @@ scenes:
     k: figure
     at: LB
     sh: c i g p c
-    set: close view of a small pink pencil rubber held
-    s: close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page
+    set: a thick round wooden disc cut into exactly three
+    s: a thick round wooden disc cut into exactly three equal wedges on a dark green table, one wedge pulled clearly away from the other two, soft side light, nothing else
     rows:
     - c53
-    people: true
     g:
       title: Of the profit first reported
       rings:
@@ -327,8 +326,8 @@ scenes:
     k: figure
     at: LB
     sh: c i g p c
-    set: a red inked accounting ledger page under a cold
-    s: a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read
+    set: an empty grey steel cash box with its lid
+    s: an empty grey steel cash box with its lid standing open, nothing inside, beside a closed red cloth bound book on a dark desk under a cold lamp, no writing anywhere
     rows:
     - c54
     - c59

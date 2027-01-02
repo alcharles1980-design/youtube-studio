@@ -3,7 +3,7 @@
 Four years later | = | 1990: the numbers stop adding up | date | BL | cigw | c48,c50 | D | an open green accounting ledger with ruled columns under a brass desk lamp, a red pencil lying across it, the entries too small to read
 It had first | = | First reported profit | key phrase | LB | migw | c48 | D | a 1990 accountant's desk with a heavy ledger book held shut, sharpened pencils, a pocket calculator and a desk lamp, warm light
 G {"title":"Profit, year to May 1990","bars":[{"label":"First reported","value":117.4,"shown":"$117.4m","colour":"yellow","claim":"c48","on":"117.4"},{"label":"Later filing","value":80.9,"shown":"$80.9m","colour":"cyan","claim":"c50","on":"May 1990"}]}
-Almost a third | = | Almost a third of the profit, taken back: our sum | figure | LB | cigc | c53 | D | close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page !P
+Almost a third | = | Almost a third of the profit, taken back: our sum | figure | LB | cigc | c53 | D | a thick round wooden disc cut into exactly three equal wedges on a dark green table, one wedge pulled clearly away from the other two, soft side light, nothing else
 G {"title":"Of the profit first reported","rings":[{"share":0.311,"shown":"31%","label":"later taken back out","claim":"c53","on":"third","colour":"yellow"}]}
 along with sales | = | Sales came back out too | key phrase | BL | cigc | c47,c49 | D | a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light
 S $970.8m of sales first, $916.4m later
@@ -36,7 +36,7 @@ Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 "And if I | = | "then I had to go" | quote | R | migw | c75 | D | an old high backed brown leather swivel chair of the 1990s pushed back from a large wooden desk, an open door behind with warm light spilling in
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 22 | w6 | The first loss | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories.
-Oracle ended the | = | Year to May 1991: a loss | figure | LB | cigc | c54,c59,c49 | D | a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read
+Oracle ended the | = | Year to May 1991: a loss | figure | LB | cigc | c54,c59,c49 | D | an empty grey steel cash box with its lid standing open, nothing inside, beside a closed red cloth bound book on a dark desk under a cold lamp, no writing anywhere
 G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"12.4","state":"new"},{"row":1,"col":0,"text":"Banks cut its credit","claim":"c59","on":"ended","state":"lit"},{"row":3,"col":0,"text":"Booked sales came back out","claim":"c49","on":"loss","state":"new"}]}
 That year, Ellison | = | 1991: his own verdict | date | TR | mogc | c76 | D | close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light
 ID or_p22_03

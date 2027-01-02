@@ -171,12 +171,11 @@ scenes:
     k: date
     at: BL
     sh: c i g p w
-    set: a hand unscrewing a blank brass name plate from
-    s: a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light
+    set: one completely blank brass name plate lying unscrewed on
+    s: one completely blank brass name plate lying unscrewed on a dark wooden desk beside a small screwdriver and four loose brass screws, close view, warm light, no hands
     rows:
     - c93
     - c95
-    people: true
   - f: and became chairman
     'on': chairman
     t: Now chairman and technology chief
@@ -225,7 +224,7 @@ scenes:
     rows:
     - c298
     - c269
-  src: 'Facts: Oracle releases, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
+  src: 'Facts: Oracle releases and results 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
 - p: 29
   id: g5
   headline: Since the wall
@@ -249,13 +248,12 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: close view of a hand pulling one thick plain
-    s: close view of a hand pulling one thick plain blue report binder out from a full archive shelf of identical binders with blank spines, warm side light
+    set: an open grey steel filing cabinet drawer full of
+    s: an open grey steel filing cabinet drawer full of plain dark green hanging folders, seen from the front and above, one single upright buff yellow folder standing taller than all the green ones, warm side light, no tabs, no writing, no hands
     rows:
     - c276
     - c277
     - c278
-    people: true
     id: or_p29_06
   - f: From about 1
     'on': From about 1

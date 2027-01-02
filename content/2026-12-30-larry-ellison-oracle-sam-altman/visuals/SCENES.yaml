@@ -2919,7 +2919,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle releases, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
+  source_line: 'Facts: Oracle releases and results 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
 - paragraph: 29
   scene: g5
   headline: Since the wall
@@ -4625,7 +4625,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026; SEC company data; our sums.'
+  source_line: 'Facts: Oracle 10-Q, 15 December 2026; SEC company data; our sums.'
 - paragraph: 41
   scene: i4
   headline: Then and now

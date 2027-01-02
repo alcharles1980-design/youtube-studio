@@ -24,8 +24,8 @@ scenes:
     k: quote
     at: R
     sh: w o g d w
-    set: tail light trails of fast cars sweeping round a
-    s: tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure
+    set: long glowing red and white light trails sweeping round
+    s: long glowing red and white light trails sweeping round the bends of a floodlit racing circuit at night, very long exposure, no cars visible, no boards
     rows:
     - c112
     q:
@@ -403,11 +403,10 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: close view of a hand tapping a phone flat
-    s: close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible
+    set: a dark smartphone resting on a small smooth white
+    s: a dark smartphone resting on a small smooth white square contactless card reader with no buttons and no screen, on a cafe table beside a cup of coffee, completely blank phone screen, no hands
     rows:
     - c127
-    people: true
   - f: So one average
     'on': So one average
     t: 'About 3 times OpenAI''s sales pace: our sum'

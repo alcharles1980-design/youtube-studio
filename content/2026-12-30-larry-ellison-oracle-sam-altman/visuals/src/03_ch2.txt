@@ -2,10 +2,10 @@
 = 13 | h1 | A race with IBM | Facts: Oracle 10-K for the year to May 1994; Academy of Achievement interview, 22 May 1997.
 The experts weren't | = | A second rival | key phrase | BL | wogc | c34 | D | a large 1970s corporate research laboratory with long rows of tall computer cabinets and empty white coats on hooks, bright cold light
 The four men | = | Four men against IBM | key phrase | TR | cigw | c34 | D | exactly four coffee mugs, no more, and one 1970s computer terminal with a tangle of cables on a crowded small desk at night
-with IBM's own | = | With IBM's own idea | key phrase | BL | cigc | c29,c32 | D | a tall plain blue grey 1970s mainframe computer cabinet with rows of small lights in a large cold machine room, nobody there
+with IBM's own | = | With IBM's own idea | key phrase | BL | cigc | c29,c32 | D | a 1970s computer room with two waist high orange and cream steel cabinets with rows of round red indicator lamps and two tall tape drive cabinets with large round open reels, raised white floor, no screens, nobody there
 Years later, Ellison | = | "And in fact we did" | quote | R | cigw | c34 | D | close view of the finish line of a running track with a snapped white tape lying on the red surface, golden light
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
-Oracle brought out | = | On sale: June 1979 | date | LB | migw | c31,c32 | D | a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light !P
+Oracle brought out | = | On sale: June 1979 | date | LB | migw | c31,c32 | D | two large open reels of brown computer tape lying flat on a dark wooden 1970s office desk, plain metal reels with completely blank hubs, warm lamp light, nobody there, no hands
 G {"title":"Who sold it, and when","points":[{"when":"June 1979","what":"Oracle","claim":"c31","on":"June 1979","state":"on"},{"when":"February 1982","what":"IBM","claim":"c32","on":"February 1982","state":""}]}
 and IBM's first | IBM's first | IBM came later: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s computer hall with long rows of tall beige mainframe cabinets and reel to reel tape drives under white ceiling lights, no screens, no keyboards, nobody there
 = 14 | h2 | The first sale | Facts: Oracle 10-K for the year to May 1994; Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.

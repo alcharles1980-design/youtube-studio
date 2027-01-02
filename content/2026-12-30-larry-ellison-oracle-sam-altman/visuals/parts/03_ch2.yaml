@@ -34,8 +34,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a tall plain blue grey 1970s mainframe computer cabinet
-    s: a tall plain blue grey 1970s mainframe computer cabinet with rows of small lights in a large cold machine room, nobody there
+    set: a 1970s computer room with two waist high orange
+    s: a 1970s computer room with two waist high orange and cream steel cabinets with rows of round red indicator lamps and two tall tape drive cabinets with large round open reels, raised white floor, no screens, nobody there
     rows:
     - c29
     - c32
@@ -59,12 +59,11 @@ scenes:
     k: date
     at: LB
     sh: m i g p w
-    set: a reel of half inch computer tape in a
-    s: a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light
+    set: two large open reels of brown computer tape lying
+    s: two large open reels of brown computer tape lying flat on a dark wooden 1970s office desk, plain metal reels with completely blank hubs, warm lamp light, nobody there, no hands
     rows:
     - c31
     - c32
-    people: true
     g:
       title: Who sold it, and when
       points:

@@ -148,8 +148,8 @@ scenes:
     k: figure
     at: TR
     sh: c i g p c
-    set: the rear ends of a long row of white
-    s: the rear ends of a long row of white concrete mixer drums lined up at a huge building site, seen from behind, cranes above, golden light
+    set: a half built new data centre with a long
+    s: a half built new data centre with a long bare steel frame and large grey concrete wall panels being fitted by a mobile crane, golden evening light, no chimneys, no towers, no lettering
     rows:
     - c165
   - f: Even with some
@@ -199,12 +199,11 @@ scenes:
     k: key phrase
     at: LB
     sh: c i g p w
-    set: a pair of hands in suit sleeves gathering a
-    s: a pair of hands in suit sleeves gathering a fan of share certificates with green ornate borders into a brown leather case on a long dark table, seen close, paper edges only
+    set: a neat fan of completely blank cream certificates with
+    s: a neat fan of completely blank cream certificates with thin green borders spread beside a closed brown leather case on a long dark wooden table, no writing, no hands
     rows:
     - c250
     - c246
-    people: true
     g:
       title: Four years to May 2022
       bars:
@@ -252,7 +251,7 @@ scenes:
         colour: yellow
         claim: c173
         'on': bonds
-  src: 'Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026; SEC company data; our sums.'
+  src: 'Facts: Oracle 10-Q, 15 December 2026; SEC company data; our sums.'
 - p: 41
   id: i4
   headline: Then and now
@@ -274,8 +273,8 @@ scenes:
     k: date
     at: LB
     sh: c i g p c
-    set: a 1991 desk with a beige phone and a
-    s: a 1991 desk with a beige phone and a small stack of nineteen copper pennies, warm lamp
+    set: a bare wooden writing desk holding only a green
+    s: a bare wooden writing desk holding only a green shaded brass lamp and one closed grey ring binder, a wooden swivel chair pushed back, early 1990s venetian blinds in evening light, no writing
     rows:
     - c259
     g:
@@ -305,8 +304,8 @@ scenes:
     k: date
     at: LB
     sh: w i g p c
-    set: an enormous open bank vault door with tall stacks
-    s: an enormous open bank vault door with tall stacks of banded notes inside, cold light
+    set: one very large smooth black cast iron weight with
+    s: one very large smooth black cast iron weight with a ring handle pressing down on a thick sagging stack of blank white paper on a dark desk, hard side light, no numbers on the weight
     rows:
     - c163
     g:
@@ -476,8 +475,8 @@ scenes:
     k: key phrase
     at: LB
     sh: w o g p c
-    set: an accounting ledger with twenty identical ruled rows under
-    s: an accounting ledger with twenty identical ruled rows under a lamp beside a small wooden architect model of a long building
+    set: a long straight row of many small identical plain
+    s: a long straight row of many small identical plain wooden cubes on a pale table leading up to a small wooden architect model of a long building, soft daylight, no lamp, no paper, no hands
     rows:
     - c296
     g:

@@ -194,10 +194,10 @@ images:
     setting: a small empty 1950s child's bedroom at night, narrow
   or_p07_05:
     p: 7
-    note: extreme close view of the two turning reels and tape of an old reel to reel recorder beside a glass of water on a table, no labels, warm studio light.
+    note: one black studio microphone on a short stand and a full glass of water on a small round wooden table facing an empty brown leather armchair, warm studio light, no cables.
     w: 1920
     h: 1088
-    setting: extreme close view of the two turning reels and
+    setting: one black studio microphone on a short stand and
   or_p08_01:
     p: 8
     note: a stethoscope and a white doctor's coat folded neatly on a wooden chair, warm window light, in cool blue light.
@@ -279,10 +279,10 @@ images:
     people: true
   or_p11_04:
     p: 11
-    note: four plain wooden desks with 1970s typewriters and coffee mugs in a small bare rented room seen from above, morning light, nobody there.
+    note: four plain wooden chairs pulled round one bare wooden table with four coffee mugs in a small empty rented room, seen from above, morning light, nobody there.
     w: 1920
     h: 1088
-    setting: four plain wooden desks with 1970s typewriters and coffee
+    setting: four plain wooden chairs pulled round one bare wooden
   or_p11_05:
     p: 11
     note: an old brown leather wallet lying on a scratched wooden desk beside one thick folded bundle of cash held by a rubber band, seen exactly edge on so that only the thin layered paper edges show and
@@ -329,10 +329,11 @@ images:
     setting: exactly four coffee mugs, no more, and one 1970s
   or_p13_03:
     p: 13
-    note: a tall plain blue grey 1970s mainframe computer cabinet with rows of small lights in a large cold machine room, nobody there.
+    note: a 1970s computer room with two waist high orange and cream steel cabinets with rows of round red indicator lamps and two tall tape drive cabinets with large round open reels, raised white floor,
+      no screens, nobody there.
     w: 1920
     h: 1088
-    setting: a tall plain blue grey 1970s mainframe computer cabinet
+    setting: a 1970s computer room with two waist high orange
   or_p13_04:
     p: 13
     note: close view of the finish line of a running track with a snapped white tape lying on the red surface, golden light.
@@ -341,11 +342,10 @@ images:
     setting: close view of the finish line of a running
   or_p13_05:
     p: 13
-    note: a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light.
+    note: two large open reels of brown computer tape lying flat on a dark wooden 1970s office desk, plain metal reels with completely blank hubs, warm lamp light, nobody there, no hands.
     w: 1920
     h: 1088
-    setting: a reel of half inch computer tape in a
-    people: true
+    setting: two large open reels of brown computer tape lying
   or_p13_06:
     p: 13
     note: a huge 1980s computer hall with long rows of tall beige mainframe cabinets and reel to reel tape drives under white ceiling lights, no screens, no keyboards, nobody there.
@@ -451,11 +451,10 @@ images:
     setting: a 1990 accountant's desk with a heavy ledger book
   or_p17_03:
     p: 17
-    note: close view of a small pink pencil rubber held in fingers rubbing out faint pencil strokes on ruled ledger paper, rubber crumbs on the page.
+    note: a thick round wooden disc cut into exactly three equal wedges on a dark green table, one wedge pulled clearly away from the other two, soft side light, nothing else.
     w: 1920
     h: 1088
-    setting: close view of a small pink pencil rubber held
-    people: true
+    setting: a thick round wooden disc cut into exactly three
   or_p17_04:
     p: 17
     note: a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light.
@@ -567,10 +566,10 @@ images:
     setting: an old high backed brown leather swivel chair of
   or_p22_01:
     p: 22
-    note: a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read.
+    note: an empty grey steel cash box with its lid standing open, nothing inside, beside a closed red cloth bound book on a dark desk under a cold lamp, no writing anywhere.
     w: 1920
     h: 1088
-    setting: a red inked accounting ledger page under a cold
+    setting: an empty grey steel cash box with its lid
   or_p22_03:
     p: 22
     note: close view of the spinning rollers of a large printing press with a blurred ribbon of coloured magazine paper racing through it, warm industrial light.
@@ -712,11 +711,10 @@ images:
     setting: a long data centre building with one solid plain
   or_p28_01:
     p: 28
-    note: a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light.
+    note: one completely blank brass name plate lying unscrewed on a dark wooden desk beside a small screwdriver and four loose brass screws, close view, warm light, no hands.
     w: 1920
     h: 1088
-    setting: a hand unscrewing a blank brass name plate from
-    people: true
+    setting: one completely blank brass name plate lying unscrewed on
   or_p28_02:
     p: 28
     note: an engineer's work table with a server circuit board, a soldering iron and hand sketches of boxes without words, lamp light.
@@ -743,11 +741,11 @@ images:
     setting: overhead view of a desk with several closed annual
   or_p29_06:
     p: 29
-    note: close view of a hand pulling one thick plain blue report binder out from a full archive shelf of identical binders with blank spines, warm side light.
+    note: an open grey steel filing cabinet drawer full of plain dark green hanging folders, seen from the front and above, one single upright buff yellow folder standing taller than all the green ones,
+      warm side light, no tabs, no writing, no hands.
     w: 1920
     h: 1088
-    setting: close view of a hand pulling one thick plain
-    people: true
+    setting: an open grey steel filing cabinet drawer full of
   or_p29_02:
     p: 29
     note: a very large modern Californian campus of round glass company buildings around a lake seen from high above at noon.
@@ -780,10 +778,10 @@ images:
     setting: a capped black fountain pen resting on top of
   or_p30_02:
     p: 30
-    note: tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure.
+    note: long glowing red and white light trails sweeping round the bends of a floodlit racing circuit at night, very long exposure, no cars visible, no boards.
     w: 1920
     h: 1088
-    setting: tail light trails of fast cars sweeping round a
+    setting: long glowing red and white light trails sweeping round
   or_p30_03:
     p: 30
     note: long exposure of thousands of thin blue and orange data cables fanning out from the back of a row of servers, bright glowing plugs, no panels, no labels.
@@ -961,11 +959,10 @@ images:
     setting: a busy modern open plan work floor with rows
   or_p34_05:
     p: 34
-    note: close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible.
+    note: a dark smartphone resting on a small smooth white square contactless card reader with no buttons and no screen, on a cafe table beside a cup of coffee, completely blank phone screen, no hands.
     w: 1920
     h: 1088
-    setting: close view of a hand tapping a phone flat
-    people: true
+    setting: a dark smartphone resting on a small smooth white
   or_p34_06:
     p: 34
     note: two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above.
@@ -1107,10 +1104,10 @@ images:
     setting: a huge data centre under construction at noon, dozens
   or_p39_05:
     p: 39
-    note: the rear ends of a long row of white concrete mixer drums lined up at a huge building site, seen from behind, cranes above, golden light.
+    note: a half built new data centre with a long bare steel frame and large grey concrete wall panels being fitted by a mobile crane, golden evening light, no chimneys, no towers, no lettering.
     w: 1920
     h: 1088
-    setting: the rear ends of a long row of white
+    setting: a half built new data centre with a long
   or_p39_06:
     p: 39
     note: a thin stream of coins falling from one funnel and a wide torrent of coins pouring out of another into darkness.
@@ -1125,11 +1122,10 @@ images:
     setting: a busy modern stock trading room with rows of
   or_p40_02:
     p: 40
-    note: a pair of hands in suit sleeves gathering a fan of share certificates with green ornate borders into a brown leather case on a long dark table, seen close, paper edges only.
+    note: a neat fan of completely blank cream certificates with thin green borders spread beside a closed brown leather case on a long dark wooden table, no writing, no hands.
     w: 1920
     h: 1088
-    setting: a pair of hands in suit sleeves gathering a
-    people: true
+    setting: a neat fan of completely blank cream certificates with
   or_p40_03:
     p: 40
     note: the tall stone columns of a large New York bank building at evening, no signs.
@@ -1144,10 +1140,10 @@ images:
     setting: a deep steel bank vault aisle with rows of
   or_p41_02:
     p: 41
-    note: a 1991 desk with a beige phone and a small stack of nineteen copper pennies, warm lamp.
+    note: a bare wooden writing desk holding only a green shaded brass lamp and one closed grey ring binder, a wooden swivel chair pushed back, early 1990s venetian blinds in evening light, no writing.
     w: 1920
     h: 1088
-    setting: a 1991 desk with a beige phone and a
+    setting: a bare wooden writing desk holding only a green
   or_p41_03:
     p: 41
     note: a small neat pile of worn copper pennies on the green leather top of a dark wooden writing desk, warm lamp light, close view, nothing else, no machines.
@@ -1156,10 +1152,10 @@ images:
     setting: a small neat pile of worn copper pennies on
   or_p41_04:
     p: 41
-    note: an enormous open bank vault door with tall stacks of banded notes inside, cold light.
+    note: one very large smooth black cast iron weight with a ring handle pressing down on a thick sagging stack of blank white paper on a dark desk, hard side light, no numbers on the weight.
     w: 1920
     h: 1088
-    setting: an enormous open bank vault door with tall stacks
+    setting: one very large smooth black cast iron weight with
   or_p41_05:
     p: 41
     note: one very tall thick column of stacked gold coins towering over one very thin grey cardboard folder lying on a wooden desk, warm light, no paper money.
@@ -1204,10 +1200,10 @@ images:
     setting: an aerial view of a large new data centre
   or_p42_06:
     p: 42
-    note: an accounting ledger with twenty identical ruled rows under a lamp beside a small wooden architect model of a long building.
+    note: a long straight row of many small identical plain wooden cubes on a pale table leading up to a small wooden architect model of a long building, soft daylight, no lamp, no paper, no hands.
     w: 1920
     h: 1088
-    setting: an accounting ledger with twenty identical ruled rows under
+    setting: a long straight row of many small identical plain
   or_p42_07:
     p: 42
     note: a long finished plain windowless warehouse building in use at dawn with large cooling fans turning on its flat roof, lorries parked, no people.

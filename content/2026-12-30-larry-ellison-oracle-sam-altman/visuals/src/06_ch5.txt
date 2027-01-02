@@ -1,7 +1,7 @@
 #CH Chapter 5: The bet | 30 | 37
 = 30 | b1 | A new race | Facts: Oracle release, 11 June 2024; UK National Cyber Security Centre, March 2023.
 Then, in June | = | June 2024 | date | BL | wogc | c112 | D | a capped black fountain pen resting on top of a thin stack of stapled pages seen edge on, beside a closed laptop on a dark desk, summer morning light, nothing written anywhere
-"The race to | = | "The race to build the world's greatest large language model is on" | quote | R | wogw | c112 | S | tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure
+"The race to | = | "The race to build the world's greatest large language model is on" | quote | R | wogw | c112 | S | long glowing red and white light trails sweeping round the bends of a floodlit racing circuit at night, very long exposure, no cars visible, no boards
 Q Larry Ellison;11 June 2024;Written statement
 greatest large | = | "The race to build the world's greatest large language model is on" | quote | R | mogc | c112 | S | long exposure of thousands of thin blue and orange data cables fanning out from the back of a row of servers, bright glowing plugs, no panels, no labels
 Q Larry Ellison;11 June 2024;Written statement
@@ -46,7 +46,7 @@ That's the size | = | A partnership, not Stargate's $500bn | key phrase | TR | c
 Over five years | = | Five years, spread evenly: our sum | key phrase | LB | miac | c129 | D | five identical plain blocks of concrete laid out in a row on a building site seen from above
 G {"title":"Spread evenly over five years","terms":[{"big":"$60bn","small":"a year, on average (our sum, not a schedule)","claim":"c129","on":"60","colour":"yellow"}]}
 OpenAI, by its | = | OpenAI's own count, end of 2025 | key phrase | TR | wigc | c127 | D | a busy modern open plan work floor with rows of glowing monitors at night seen from a balcony, nobody in focus
-selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 | D | close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible !P
+selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 | D | a dark smartphone resting on a small smooth white square contactless card reader with no buttons and no screen, on a cafe table beside a cup of coffee, completely blank phone screen, no hands
 So one average | = | About 3 times OpenAI's sales pace: our sum | key phrase | LB | cigc | c132 | D | two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above
 G {"title":"One year, side by side","bars":[{"label":"Partnership, a year","value":60,"shown":"$60bn","colour":"yellow","claim":"c129","on":"average year"},{"label":"OpenAI sales pace, end 2025","value":20,"shown":"$20bn+","colour":"cyan","claim":"c127","on":"OpenAI was"}]}
 = 35 | b6 | Why? | Facts: diginomica, 12 June 2025; CRN Asia, September 2025; Academy of Achievement interview, 22 May 1997.
