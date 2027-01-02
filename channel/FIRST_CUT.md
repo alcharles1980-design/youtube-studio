@@ -65,6 +65,8 @@ Anthropic's opening took seven films; each fault below was found by a review or 
         alone; no overlaps (P5, P19). Fix, rebuild `--stills`, run again.
   (Added 17 Dec 2026, agent audit: PL71 -> `plan_holds.py` before `seam_stills.py`, no filming (contract_check); hold numbers: `channel/AGENT_STANDARDS.md` section 3a.)
 
+- [ ] Scene films: our own look at every picture on large sheets comes before the fresh picture review (`pipeline/qa/review_sheets.py`; `review.py launch pictures` refuses without it).
+
 ## Voice (gate 8): no take Albert would catch
 - [ ] Four takes a line at R13; `pick_takes.py` over all of them; hook gaps by meaning; at most 4% speed-up.
 (30 Dec 2026, P117: the listen-back runs in the cloud; the main chat runs `python3 pipeline/cloud_checks.py listen content/<folder>`, not this machine.)

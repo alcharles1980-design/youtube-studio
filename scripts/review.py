@@ -343,6 +343,14 @@ def precheck_gate(kind, folder, args):
     return f'SKIPPED by --skip-precheck ({head}: {truth}). Reason given: {skip.strip()}'
 
 
+def sheets_gate(folder):
+    """A pictures review is launched only after our own look at every picture large (pipeline/qa/review_sheets.py; no round is exempt)."""
+    import review_sheets
+    try: bad, cmd = review_sheets.check(folder)
+    except review_sheets.Problem as e: die(str(e))
+    if bad: die('our own look at the pictures is not done: ' + '; '.join(bad[:5]) + (f' (and {len(bad) - 5} more)' if len(bad) > 5 else '') + f'. Next: {cmd}')
+
+
 def clean_frozen(kind, frozen):
     """29 Dec 2026 (INBOX i027, i087, i107, i119): a fresh reviewer never sees what earlier rounds found. The frozen script.md loses its "## Changes" log (and, for the
     viewer test, "## Sources"); a cold or viewer reviewer's copy also has no audits/, drafts/ or handoff/. The file in the repo is untouched."""
@@ -351,6 +359,7 @@ def clean_frozen(kind, frozen):
     for name in ('Changes', 'Sources') if kind == 'viewer' else ('Changes',):
         t = re.sub(rf'^## {name}\b.*?(?=^## |\Z)', '', t, flags=re.M | re.S)
     if f.is_file(): f.write_text(t)
+    (pathlib.Path(frozen) / 'audits/sheets_selfcheck.md').unlink(missing_ok=True)      # our own faults list is not the fresh reviewer's
     for d in ('audits', 'drafts', 'handoff') if kind in ('cold', 'viewer') else (): shutil.rmtree(pathlib.Path(frozen) / d, ignore_errors=True)
 
 
@@ -371,6 +380,8 @@ def launch(kind, folder, args):
     if dirty: die('uncommitted changes in files the reviewer reads (' + ', '.join(dirty[:6]) + (' ...' if len(dirty) > 6 else '') + '). A reviewer reads the exact commit, not a moving file, and the tools read the same version: commit them first (post-mortem N21).')
     gone = versions.missing_round_files(folder, kind)
     if gone: die(f'an audit file of an earlier {kind} round is missing from the folder ({", ".join(gone[:4])}): the round count would drop. Restore it (git checkout -- <file>) before another review is launched.')
+    sheet_film = kind == 'pictures' and (folder / 'visuals/SCENES.yaml').is_file()      # large sheets, checked by ourselves first (scene films)
+    if sheet_film: sheets_gate(folder)
     draft = derive_draft(folder, args)
     scope = args.get('scope', 'full'); parent = None
     if scope == 'changed-lines':
@@ -411,13 +422,18 @@ def launch(kind, folder, args):
     rpath = audits(folder) / report
     blob = versions.git('hash-object', '-w', str(folder / 'script.md')).stdout.strip()
     frames = cut_frames(pathlib.Path(args['cut']).resolve(), pathlib.Path('/tmp/review') / rid / 'frames') if args.get('cut') else []   # before the round is counted: a cut ffmpeg cannot read stops the launch with no round used
+    sheets = None
+    if sheet_film:
+        import review_sheets
+        try: sheets = str(review_sheets.build(folder, pathlib.Path('/tmp/review') / rid / 'sheets')[0])
+        except review_sheets.Problem as e: die(str(e))
     log_launch(kind, k, folder, draft, rnd, rel(rpath), pre)      # the round is counted NOW, saved or not (final fixes G4); HEAD recorded below is the commit after it
     rec = dict(kind=kind, key=k['key'], video=folder.name, draft=draft, round=rnd, scored_rounds_before=rounds_before, report=rel(rpath), prompt=k['prompt'],
                agent=k['agent'], log_agent=k['log_agent'], section=k['label'], stamp=versions.stamp_block(folder, kind, scope, parent), scope=scope, parent=parent,
                frozen=(str(frozen / rel(folder)) if frozen else None), script_sha=versions.sha(folder / 'script.md'), script_blob=blob,
                tools=tools, attach=[str(pathlib.Path(a).resolve()) for a in args['attach']], cut=(str(pathlib.Path(args['cut']).resolve()) if args.get('cut') else None),
                head=head_sha(), precheck=pre, tree=snapshot(), ignored=ignored_listing(folder), launched=clock.stamp(), state='launched', albert_word=(f'{word[0]} {word[1]}' if word else None),
-               frames=frames)
+               frames=frames, sheets=sheets)
     recf = audits(folder) / '_launch' / (rpath.stem + '.json'); recf.parent.mkdir(parents=True, exist_ok=True)
     recf.write_text(json.dumps(rec, indent=2))
     print(brief(rec, folder))
@@ -440,6 +456,7 @@ def brief(rec, folder):
     L += [f'   - {n}: {p}' for n, p in rec['tools'].items()] or ['   - (this review needs no tool output)']
     for a in rec['attach']: L.append(f'   - attached: {a}')
     if rec['cut']: L.append(f'   - the opening cut: {rec["cut"]}')
+    if rec.get('sheets'): L.append(f'   - picture sheets, every picture large in film order: {rec["sheets"]} (look at all sheets, open full size only for suspects, at most 30)')
     for f in rec.get('frames') or []: L.append(f'   - stills of the cut every 0.5 s (Read each sheet): {f}')
     heads = ', '.join(f'"{h}"' for h in req['headings'])
     L += ['', f'4. Put your verdict on its own line at the start of a line: {k["verdict"]}. Add "Suggestion: <one idea that would make the next review or the checks better>" as a last line.',

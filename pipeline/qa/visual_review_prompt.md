@@ -14,6 +14,8 @@ Read these:
   - hook.jpg: the opening.
 - `channel/RULES.md` (R1-R13) and `channel/SCRIPT_FLAWS.md`, especially section E. Check every entry in section E.
 
+If the brief names a folder of picture sheets, look at all sheets, open full size only for suspects, at most 30.
+
 Timings may be estimated. A card a beat early or late is not a finding, unless it sits on the wrong sentence.
 
 Find:
