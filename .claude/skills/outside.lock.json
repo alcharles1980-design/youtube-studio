@@ -95,6 +95,22 @@
    "computedHash": "2f4f8395f4847cafb439b8ae5feb9ac4b30aa9a545c53abb4be433a54dd3ad8a",
    "date": "2027-01-01",
    "why": "first fingerprint, of our copy as it stands today"
+  },
+  "chart-animation": {
+   "source": "iart-ai/motion-skills",
+   "commit": "eaa7341",
+   "licence": "MIT",
+   "computedHash": "771b6a4aa376804c71385c441c0b57bb2ce968ac278484c9a7f45bbe16771095",
+   "date": "2027-01-01",
+   "why": "two lines named tools of its home repo (scripts/contact-sheet.sh, out/): reworded to ours"
+  },
+  "animation-principles": {
+   "source": "iart-ai/motion-skills",
+   "commit": "eaa7341",
+   "licence": "MIT",
+   "computedHash": "366086759fd99768d23a08a396b0f5f862c816dfb4b908bc2b082d789c1b5ebc",
+   "date": "2027-01-02",
+   "why": "one garbled table row removed (After Effects shortcut, not used here), from the first review"
   }
  }
 }

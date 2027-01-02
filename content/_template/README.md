@@ -66,7 +66,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 | `visuals/backgrounds/*.jpg` | the drawn backgrounds ; prompts and the maker in `visuals/background_prompts.py` | a picture is wrong |
 | `thumbnail/make_thumbnail.py`, `make_thumbnail_b.py` | rebuild `thumbnail.png` (A) and `thumbnail-b.png` (B); both draw the old look, see PACKAGING section 2 | thumbnail words change |
 | `metadata.json`, `UPLOAD.md` | title, description, chapters, tags, upload settings | packaging changes; chapters after any re-time |
-| `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps between lines, key-word punches, sound effects | the hook's timing or effects change |
+| `voice/hook_gaps.json`, `hook_punch.json`, `hook_sfx.json` | the hook's gaps between lines, key-word punches, sound effects (none for now: a file holding `[]`, Albert 1 Jan 2027) | the hook's timing or effects change |
 | `media.json` | where the big files are on Hugging Face | after every upload |
 | `captions.srt` | the captions file for YouTube, made from the voice timings by `pipeline/publish/publish_prep.py` | rebuilt after any re-voice |
 | `audits/` | every review and check: scorecards, fact diffs, listen-backs, seam check, final check, QA report | record of checks |
@@ -94,6 +94,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 4. `python pipeline/qa/listen_check.py OUT/hook.wav OUT/hook_sentences.json content/<this folder>/audits/<date>_listen_hook.md` and the same
    for body (each also writes a .json; 0 NUMBER? lines); then `voice/hook_punch.json` and
    `python pipeline/audio/sfx.py content/<this folder>/voice/hook_sfx.json OUT/hook.wav content/<this folder>/voice/hook_mix.wav` for the hook's punches and effects.
+   R13 -> no sound effects for now: `sfx.py` gets a file holding `[]` (Albert, 1 Jan 2027); an opening he approved is never re-mixed
 
 **A picture**
 - Wrong background: change its prompt in `visuals/background_prompts.py` and run `python content/<this folder>/visuals/background_prompts.py NAME`
@@ -104,7 +105,7 @@ Rules that apply to every video: `channel/QUALITY_STANDARD.md` first, then `chan
 **Re-render**
 1. `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --stills` and LOOK at the stills.
 2. `python pipeline/qa/seam_stills.py /tmp/work` (gate 7b, ~9 min): hold map 0 HIGH; look at every seam sheet.
-3. Copy `voice/hook_mix.wav` over `/tmp/work/voice/hook.wav` (the punches and effects), then
+3. Copy `voice/hook_mix.wav` over `/tmp/work/voice/hook.wav` (the levelled mix), then
    `python pipeline/render/engine/render_video.py content/<this folder> /tmp/work --chunks` -> `master-1080p.mp4`,
    `upload-1080p.mp4` (under 400 MB), `phone-720p.mp4`, and `final_check.md`. A new version of an old video: seed the
    cache first (`chunks.py seed`, engine README) so only changed paragraphs are filmed (~80 min for all, minutes for a few).

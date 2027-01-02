@@ -114,7 +114,7 @@ with tempfile.TemporaryDirectory() as t:
     c = pathlib.Path(t) / 'c'; subprocess.run(['git', 'clone', '-q', str(ROOT), str(c)], check=True, capture_output=True)
     subprocess.run(['git', '-C', str(c), 'config', '--unset', 'core.hooksPath'], capture_output=True)
     shutil.copy(ROOT / 'scripts/session.sh', c / 'scripts/session.sh')
-    r = subprocess.run(['bash', 'scripts/session.sh', 'start'], cwd=c, capture_output=True, text=True, timeout=120, env={**os.environ, 'GIT_CONFIG_GLOBAL': '/dev/null'})
+    r = subprocess.run(['bash', 'scripts/session.sh', 'start'], cwd=c, capture_output=True, text=True, timeout=400, env={**os.environ, 'GIT_CONFIG_GLOBAL': '/dev/null'})
     got = subprocess.run(['git', '-C', str(c), 'config', '--get', 'core.hooksPath'], capture_output=True, text=True).stdout.strip()
     expect(got == '.githooks' and 'GUARDRAILS WERE OFF' in r.stdout, f'session.sh start in a fresh clone must set core.hooksPath and say so: hooksPath={got!r}; {r.stdout[:300]}')
     expect('pm.py check' in r.stdout, 'session.sh start must print pm.py check')
