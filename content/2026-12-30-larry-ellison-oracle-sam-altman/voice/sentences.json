@@ -1195,7 +1195,7 @@
 "text": "That's why we call it a bet.",
 "say": "That's why we call it a bet.",
 "t0": 521.705,
-"dur": 1.795,
+"dur": 2.015,
 "take": "045_01",
 "passage": 45
 },
@@ -1203,36 +1203,48 @@
 "p": 35,
 "s": 0,
 "sec": "Chapter 5: The bet",
-"vis": "An empty leather chair before a window full of cranes; card WHY? NOT SAID, IN ANYTHING WE FOUND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: Academy interview, 22 May 1997.",
-"text": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay.",
-"say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay.",
-"t0": 523.5,
-"dur": 6.96,
-"take": "046_04",
+"vis": "An empty leather chair before a window full of cranes; card WHY? THE REASON HE GIVES: DEMAND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: diginomica, 12 Jun 2025; CRN Asia, September 2025; Academy interview, 22 May 1997.",
+"text": "Why would Ellison build on this scale, in his eighties?",
+"say": "Why would Ellison build on this scale, in his eighties?",
+"t0": 523.72,
+"dur": 2.895,
+"take": "046_09r7",
 "passage": 46
 },
 {
 "p": 35,
 "s": 1,
 "sec": "Chapter 5: The bet",
-"vis": "An empty leather chair before a window full of cranes; card WHY? NOT SAID, IN ANYTHING WE FOUND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: Academy interview, 22 May 1997.",
-"text": "But back in 1997, he did say what keeps him working.",
-"say": "But back in nineteen ninety-seven, he did say what keeps him working.",
-"t0": 530.46,
-"dur": 3.66,
-"take": "046_04",
+"vis": "An empty leather chair before a window full of cranes; card WHY? THE REASON HE GIVES: DEMAND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: diginomica, 12 Jun 2025; CRN Asia, September 2025; Academy interview, 22 May 1997.",
+"text": "The reason he gives is demand.",
+"say": "The reason he gives is demand.",
+"t0": 526.615,
+"dur": 2.11,
+"take": "046_09r7",
 "passage": 46
 },
 {
 "p": 35,
 "s": 2,
 "sec": "Chapter 5: The bet",
-"vis": "An empty leather chair before a window full of cranes; card WHY? NOT SAID, IN ANYTHING WE FOUND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: Academy interview, 22 May 1997.",
+"vis": "An empty leather chair before a window full of cranes; card WHY? THE REASON HE GIVES: DEMAND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: diginomica, 12 Jun 2025; CRN Asia, September 2025; Academy interview, 22 May 1997.",
+"text": "But back in 1997, he also said what keeps him working.",
+"say": "But back in nineteen ninety-seven, he also said what keeps him working.",
+"t0": 528.725,
+"dur": 3.72,
+"take": "046_09r7",
+"passage": 46
+},
+{
+"p": 35,
+"s": 3,
+"sec": "Chapter 5: The bet",
+"vis": "An empty leather chair before a window full of cranes; card WHY? THE REASON HE GIVES: DEMAND; then a desk lamp burning at three in the morning over an empty chair, his words across it, \"WHENEVER I FEEL EVEN REMOTELY CLOSE TO BEING AT RISK OF FAILURE, I CAN'T STOP WORKING\", LARRY ELLISON, 22 MAY 1997. Source: diginomica, 12 Jun 2025; CRN Asia, September 2025; Academy interview, 22 May 1997.",
 "text": "\"Whenever I feel even remotely close to being at risk of failure, I can't stop working.\"",
 "say": "Whenever I feel even remotely close to being at risk of failure, I can't stop working.",
-"t0": 534.12,
-"dur": 5.31,
-"take": "046_04",
+"t0": 532.445,
+"dur": 5.665,
+"take": "046_09r7",
 "passage": 46
 },
 {
@@ -1242,7 +1254,7 @@
 "vis": "A two-column document sheet, ANNOUNCED BY OPENAI: A PARTNERSHIP OF MORE THAN $300B / FILED: SIGNED ORDERS, \"CERTAIN SIGNIFICANT CLOUD CONTRACTS\", THE WORD OPENAI: 0 TIMES; between them AN ORACLE RELEASE OF 1 FEB 2026 LISTS OPENAI AMONG ITS LARGEST CLOUD CUSTOMERS and \"OUR AUDITED RPO\", HILARY MAXSON, FINANCE CHIEF, 14 DECEMBER 2026; small print RPO: SIGNED ORDERS; OPENAI'S PART: NO FIGURE GIVEN. Source: Oracle 10-Q, 15 Dec 2026; Oracle, 1 Feb 2026; Oracle call transcript, 14 Dec 2026.",
 "text": "The 300 billion is announced, but it isn't in the Oracle filings we searched.",
 "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched.",
-"t0": 539.43,
+"t0": 538.11,
 "dur": 5.16,
 "take": "047_04",
 "passage": 47
@@ -1254,7 +1266,7 @@
 "vis": "A two-column document sheet, ANNOUNCED BY OPENAI: A PARTNERSHIP OF MORE THAN $300B / FILED: SIGNED ORDERS, \"CERTAIN SIGNIFICANT CLOUD CONTRACTS\", THE WORD OPENAI: 0 TIMES; between them AN ORACLE RELEASE OF 1 FEB 2026 LISTS OPENAI AMONG ITS LARGEST CLOUD CUSTOMERS and \"OUR AUDITED RPO\", HILARY MAXSON, FINANCE CHIEF, 14 DECEMBER 2026; small print RPO: SIGNED ORDERS; OPENAI'S PART: NO FIGURE GIVEN. Source: Oracle 10-Q, 15 Dec 2026; Oracle, 1 Feb 2026; Oracle call transcript, 14 Dec 2026.",
 "text": "Oracle's report of December 2026 never mentions OpenAI and speaks only of \"certain significant cloud contracts\".",
 "say": "Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts.",
-"t0": 544.59,
+"t0": 543.27,
 "dur": 7.52,
 "take": "047_04",
 "passage": 47
@@ -1266,7 +1278,7 @@
 "vis": "A two-column document sheet, ANNOUNCED BY OPENAI: A PARTNERSHIP OF MORE THAN $300B / FILED: SIGNED ORDERS, \"CERTAIN SIGNIFICANT CLOUD CONTRACTS\", THE WORD OPENAI: 0 TIMES; between them AN ORACLE RELEASE OF 1 FEB 2026 LISTS OPENAI AMONG ITS LARGEST CLOUD CUSTOMERS and \"OUR AUDITED RPO\", HILARY MAXSON, FINANCE CHIEF, 14 DECEMBER 2026; small print RPO: SIGNED ORDERS; OPENAI'S PART: NO FIGURE GIVEN. Source: Oracle 10-Q, 15 Dec 2026; Oracle, 1 Feb 2026; Oracle call transcript, 14 Dec 2026.",
 "text": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
 "say": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
-"t0": 552.11,
+"t0": 550.79,
 "dur": 6.96,
 "take": "047_04",
 "passage": 47
@@ -1278,7 +1290,7 @@
 "vis": "A long hall of computers lighting up row by row, card RENTING OUT COMPUTING POWER, YEAR TO 31 MAY 2026: $18.1B, UP 77%; then bare Texas ground, a single survey stake in it, card THE $300B FIGURE: OPENAI'S STATEMENT / THE BUILDING: ORACLE'S. Source: Oracle 10-K, 22 Jun 2026.",
 "text": "What the filings do show is growth.",
 "say": "What the filings do show is growth.",
-"t0": 559.07,
+"t0": 557.75,
 "dur": 2.84,
 "take": "048_03",
 "passage": 48
@@ -1290,7 +1302,7 @@
 "vis": "A long hall of computers lighting up row by row, card RENTING OUT COMPUTING POWER, YEAR TO 31 MAY 2026: $18.1B, UP 77%; then bare Texas ground, a single survey stake in it, card THE $300B FIGURE: OPENAI'S STATEMENT / THE BUILDING: ORACLE'S. Source: Oracle 10-K, 22 Jun 2026.",
 "text": "In the year to May 2026, sales from renting out computing power rose 77 percent.",
 "say": "In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent.",
-"t0": 561.91,
+"t0": 560.59,
 "dur": 6.44,
 "take": "048_03",
 "passage": 48
@@ -1302,7 +1314,7 @@
 "vis": "A long hall of computers lighting up row by row, card RENTING OUT COMPUTING POWER, YEAR TO 31 MAY 2026: $18.1B, UP 77%; then bare Texas ground, a single survey stake in it, card THE $300B FIGURE: OPENAI'S STATEMENT / THE BUILDING: ORACLE'S. Source: Oracle 10-K, 22 Jun 2026.",
 "text": "But Oracle has to build before it can sell, and the bill was growing.",
 "say": "But Oracle has to build before it can sell, and the bill was growing.",
-"t0": 568.35,
+"t0": 567.03,
 "dur": 4.53,
 "take": "048_03",
 "passage": 48
@@ -1314,7 +1326,7 @@
 "vis": "Chapter name THE BILL; the mountain of paper contracts from the air, card SIGNED ORDERS, 30 NOVEMBER 2026: $638B, tag ALL CUSTOMERS, NOT ONLY OPENAI; then a thin slice lights, card ABOUT 15% DUE AS SALES IN 12 MONTHS, 39% IN THE TWO YEARS AFTER; small print TWO YEARS EARLIER: $97.3B; THREE MONTHS EARLIER: $664B; MEANS line: MOST OF THESE SALES ARE MORE THAN A YEAR AWAY. Source: Oracle 10-Qs, 15 Dec 2026, 11 Sep 2026 and 11 Dec 2025.",
 "text": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.",
 "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.",
-"t0": 572.88,
+"t0": 571.56,
 "dur": 7.21,
 "take": "049_01",
 "passage": 49
@@ -1326,7 +1338,7 @@
 "vis": "Chapter name THE BILL; the mountain of paper contracts from the air, card SIGNED ORDERS, 30 NOVEMBER 2026: $638B, tag ALL CUSTOMERS, NOT ONLY OPENAI; then a thin slice lights, card ABOUT 15% DUE AS SALES IN 12 MONTHS, 39% IN THE TWO YEARS AFTER; small print TWO YEARS EARLIER: $97.3B; THREE MONTHS EARLIER: $664B; MEANS line: MOST OF THESE SALES ARE MORE THAN A YEAR AWAY. Source: Oracle 10-Qs, 15 Dec 2026, 11 Sep 2026 and 11 Dec 2025.",
 "text": "By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.",
 "say": "By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI.",
-"t0": 580.09,
+"t0": 578.77,
 "dur": 8.895,
 "take": "049_01",
 "passage": 49
@@ -1338,7 +1350,7 @@
 "vis": "Chapter name THE BILL; the mountain of paper contracts from the air, card SIGNED ORDERS, 30 NOVEMBER 2026: $638B, tag ALL CUSTOMERS, NOT ONLY OPENAI; then a thin slice lights, card ABOUT 15% DUE AS SALES IN 12 MONTHS, 39% IN THE TWO YEARS AFTER; small print TWO YEARS EARLIER: $97.3B; THREE MONTHS EARLIER: $664B; MEANS line: MOST OF THESE SALES ARE MORE THAN A YEAR AWAY. Source: Oracle 10-Qs, 15 Dec 2026, 11 Sep 2026 and 11 Dec 2025.",
 "text": "Oracle itself expects most of it to become sales only after more than a year.",
 "say": "Oracle itself expects most of it to become sales only after more than a year.",
-"t0": 588.985,
+"t0": 587.665,
 "dur": 5.405,
 "take": "050_03",
 "passage": 50
@@ -1350,7 +1362,7 @@
 "vis": "Concrete pouring at night under floodlights, his words across it, \"YOU PAY A PRICE FOR GROWING TOO RAPIDLY\", LARRY ELLISON, FORBES, 1991, small print AS QUOTED IN A COMPANY HISTORY; then two bars to scale, JUNE TO NOVEMBER 2026: SALES $41.4B, EQUIPMENT AND BUILDINGS $59.3B; tag $143 FOR EVERY $100 OF SALES, OUR SUM; MEANS line: BUILDING COSTS MORE THAN EVERYTHING IT SELLS. Then a thin stream of coins from a shop till and a wide one pouring into wet concrete, card CASH GAP: $29.8B MORE FOR BUILDING THAN THE BUSINESS BROUGHT IN, SIX MONTHS TO 30 NOVEMBER 2026; small print CUSTOMERS' $11.9B PAID IN ADVANCE IS ALREADY COUNTED IN WHAT THE BUSINESS BROUGHT IN. Source: Oracle 10-Q, 15 Dec 2026; International Directory of Company Histories; our sum.",
 "text": "In 1991, Ellison had said \"you pay a price for growing too rapidly\", and this time Oracle is paying up front.",
 "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front.",
-"t0": 594.39,
+"t0": 593.07,
 "dur": 7.42,
 "take": "051_00",
 "passage": 51
@@ -1362,7 +1374,7 @@
 "vis": "Concrete pouring at night under floodlights, his words across it, \"YOU PAY A PRICE FOR GROWING TOO RAPIDLY\", LARRY ELLISON, FORBES, 1991, small print AS QUOTED IN A COMPANY HISTORY; then two bars to scale, JUNE TO NOVEMBER 2026: SALES $41.4B, EQUIPMENT AND BUILDINGS $59.3B; tag $143 FOR EVERY $100 OF SALES, OUR SUM; MEANS line: BUILDING COSTS MORE THAN EVERYTHING IT SELLS. Then a thin stream of coins from a shop till and a wide one pouring into wet concrete, card CASH GAP: $29.8B MORE FOR BUILDING THAN THE BUSINESS BROUGHT IN, SIX MONTHS TO 30 NOVEMBER 2026; small print CUSTOMERS' $11.9B PAID IN ADVANCE IS ALREADY COUNTED IN WHAT THE BUSINESS BROUGHT IN. Source: Oracle 10-Q, 15 Dec 2026; International Directory of Company Histories; our sum.",
 "text": "From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.",
 "say": "From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings.",
-"t0": 601.81,
+"t0": 600.49,
 "dur": 8.875,
 "take": "051_00",
 "passage": 51
@@ -1374,7 +1386,7 @@
 "vis": "Concrete pouring at night under floodlights, his words across it, \"YOU PAY A PRICE FOR GROWING TOO RAPIDLY\", LARRY ELLISON, FORBES, 1991, small print AS QUOTED IN A COMPANY HISTORY; then two bars to scale, JUNE TO NOVEMBER 2026: SALES $41.4B, EQUIPMENT AND BUILDINGS $59.3B; tag $143 FOR EVERY $100 OF SALES, OUR SUM; MEANS line: BUILDING COSTS MORE THAN EVERYTHING IT SELLS. Then a thin stream of coins from a shop till and a wide one pouring into wet concrete, card CASH GAP: $29.8B MORE FOR BUILDING THAN THE BUSINESS BROUGHT IN, SIX MONTHS TO 30 NOVEMBER 2026; small print CUSTOMERS' $11.9B PAID IN ADVANCE IS ALREADY COUNTED IN WHAT THE BUSINESS BROUGHT IN. Source: Oracle 10-Q, 15 Dec 2026; International Directory of Company Histories; our sum.",
 "text": "Even with some customers paying in advance, the building took far more cash than the business brought in.",
 "say": "Even with some customers paying in advance, the building took far more cash than the business brought in.",
-"t0": 610.685,
+"t0": 609.365,
 "dur": 6.795,
 "take": "052_00",
 "passage": 52
@@ -1386,7 +1398,7 @@
 "vis": "A tall stack of share certificates on a boardroom table, card $92.6B ON ITS OWN SHARES, FOUR YEARS TO MAY 2022, OUR SUM, beside it to scale ONE YEAR'S SALES, TO MAY 2021: $40.5B; then the same stack sliding back across the table the other way, card THEN: BUYING ITS OWN SHARES / NOW: SELLING NEW ONES; card RAISED FROM INVESTORS, SIX MONTHS: $39.7B, OUR SUM ($29.8B FROM NEW SHARES + $9.95B FROM NEW BONDS), small print THE $29.8B HERE IS SHARES SOLD, NOT THE CASH GAP; small print A SUPPLIER WILL LEND UP TO $15.7B, NOTHING DRAWN YET. THE BOARD, NOW column: WHO TRUSTS IT fills (INVESTORS PUT IN $39.7B, THE COSTLIEST NEW BONDS PAY 8.65% A YEAR). Source: Oracle 10-Q, 15 Dec 2026; SEC company data, our pull; our sums.",
 "text": "So Oracle turned to investors.",
 "say": "So Oracle turned to investors.",
-"t0": 617.48,
+"t0": 616.16,
 "dur": 2.48,
 "take": "053_00",
 "passage": 53
@@ -1398,7 +1410,7 @@
 "vis": "A tall stack of share certificates on a boardroom table, card $92.6B ON ITS OWN SHARES, FOUR YEARS TO MAY 2022, OUR SUM, beside it to scale ONE YEAR'S SALES, TO MAY 2021: $40.5B; then the same stack sliding back across the table the other way, card THEN: BUYING ITS OWN SHARES / NOW: SELLING NEW ONES; card RAISED FROM INVESTORS, SIX MONTHS: $39.7B, OUR SUM ($29.8B FROM NEW SHARES + $9.95B FROM NEW BONDS), small print THE $29.8B HERE IS SHARES SOLD, NOT THE CASH GAP; small print A SUPPLIER WILL LEND UP TO $15.7B, NOTHING DRAWN YET. THE BOARD, NOW column: WHO TRUSTS IT fills (INVESTORS PUT IN $39.7B, THE COSTLIEST NEW BONDS PAY 8.65% A YEAR). Source: Oracle 10-Q, 15 Dec 2026; SEC company data, our pull; our sums.",
 "text": "After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on.",
 "say": "After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on.",
-"t0": 619.96,
+"t0": 618.64,
 "dur": 9.46,
 "take": "053_00",
 "passage": 53
@@ -1410,7 +1422,7 @@
 "vis": "THE BOARD's third row, both cells, built in steps over a dark vault. 1991: ALL DEBT $180.1M + $18.0M, SALES $1,027.9M, YEAR TO MAY 1991 = 19 CENTS. NOW: BORROWED $134.9B, 30 NOVEMBER 2026, SALES $77.8B, TWELVE MONTHS TO THAT DAY = $1.73. Label WHOLE COMPANY, BOTH YEARS, OUR SUM; small print 1991: DEBT AS THE FILING LISTS IT, CAPITAL LEASES INCLUDED, 1991 AMOUNT NOT STATED; NOW: BORROWINGS ONLY, LEASES LEFT OUT. Tags ELLISON: CHIEF EXECUTIVE (1991) and ELLISON: EXECUTIVE CHAIR (2026). The first cell lands on \"19 cents\", the second on \"73 cents\"; tag ABOUT NINE TIMES AS MUCH FOR EACH DOLLAR OF SALES, OUR SUM. Source: Oracle 10-K for the year to May 1994; Oracle 10-K, 22 Jun 2026; Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now.",
 "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now.",
-"t0": 629.42,
+"t0": 628.1,
 "dur": 5.26,
 "take": "054_00",
 "passage": 54
@@ -1422,7 +1434,7 @@
 "vis": "THE BOARD's third row, both cells, built in steps over a dark vault. 1991: ALL DEBT $180.1M + $18.0M, SALES $1,027.9M, YEAR TO MAY 1991 = 19 CENTS. NOW: BORROWED $134.9B, 30 NOVEMBER 2026, SALES $77.8B, TWELVE MONTHS TO THAT DAY = $1.73. Label WHOLE COMPANY, BOTH YEARS, OUR SUM; small print 1991: DEBT AS THE FILING LISTS IT, CAPITAL LEASES INCLUDED, 1991 AMOUNT NOT STATED; NOW: BORROWINGS ONLY, LEASES LEFT OUT. Tags ELLISON: CHIEF EXECUTIVE (1991) and ELLISON: EXECUTIVE CHAIR (2026). The first cell lands on \"19 cents\", the second on \"73 cents\"; tag ABOUT NINE TIMES AS MUCH FOR EACH DOLLAR OF SALES, OUR SUM. Source: Oracle 10-K for the year to May 1994; Oracle 10-K, 22 Jun 2026; Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.",
 "say": "At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year.",
-"t0": 634.68,
+"t0": 633.36,
 "dur": 7.03,
 "take": "054_00",
 "passage": 54
@@ -1434,7 +1446,7 @@
 "vis": "THE BOARD's third row, both cells, built in steps over a dark vault. 1991: ALL DEBT $180.1M + $18.0M, SALES $1,027.9M, YEAR TO MAY 1991 = 19 CENTS. NOW: BORROWED $134.9B, 30 NOVEMBER 2026, SALES $77.8B, TWELVE MONTHS TO THAT DAY = $1.73. Label WHOLE COMPANY, BOTH YEARS, OUR SUM; small print 1991: DEBT AS THE FILING LISTS IT, CAPITAL LEASES INCLUDED, 1991 AMOUNT NOT STATED; NOW: BORROWINGS ONLY, LEASES LEFT OUT. Tags ELLISON: CHIEF EXECUTIVE (1991) and ELLISON: EXECUTIVE CHAIR (2026). The first cell lands on \"19 cents\", the second on \"73 cents\"; tag ABOUT NINE TIMES AS MUCH FOR EACH DOLLAR OF SALES, OUR SUM. Source: Oracle 10-K for the year to May 1994; Oracle 10-K, 22 Jun 2026; Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents.",
 "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents.",
-"t0": 641.71,
+"t0": 640.39,
 "dur": 5.925,
 "take": "055_01",
 "passage": 55
@@ -1446,7 +1458,7 @@
 "vis": "THE BOARD's third row, both cells, built in steps over a dark vault. 1991: ALL DEBT $180.1M + $18.0M, SALES $1,027.9M, YEAR TO MAY 1991 = 19 CENTS. NOW: BORROWED $134.9B, 30 NOVEMBER 2026, SALES $77.8B, TWELVE MONTHS TO THAT DAY = $1.73. Label WHOLE COMPANY, BOTH YEARS, OUR SUM; small print 1991: DEBT AS THE FILING LISTS IT, CAPITAL LEASES INCLUDED, 1991 AMOUNT NOT STATED; NOW: BORROWINGS ONLY, LEASES LEFT OUT. Tags ELLISON: CHIEF EXECUTIVE (1991) and ELLISON: EXECUTIVE CHAIR (2026). The first cell lands on \"19 cents\", the second on \"73 cents\"; tag ABOUT NINE TIMES AS MUCH FOR EACH DOLLAR OF SALES, OUR SUM. Source: Oracle 10-K for the year to May 1994; Oracle 10-K, 22 Jun 2026; Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "Back then, a year of sales would have covered the debt several times over.",
 "say": "Back then, a year of sales would have covered the debt several times over.",
-"t0": 647.635,
+"t0": 646.315,
 "dur": 4.14,
 "take": "055_01",
 "passage": 55
@@ -1458,7 +1470,7 @@
 "vis": "THE BOARD's third row, both cells, built in steps over a dark vault. 1991: ALL DEBT $180.1M + $18.0M, SALES $1,027.9M, YEAR TO MAY 1991 = 19 CENTS. NOW: BORROWED $134.9B, 30 NOVEMBER 2026, SALES $77.8B, TWELVE MONTHS TO THAT DAY = $1.73. Label WHOLE COMPANY, BOTH YEARS, OUR SUM; small print 1991: DEBT AS THE FILING LISTS IT, CAPITAL LEASES INCLUDED, 1991 AMOUNT NOT STATED; NOW: BORROWINGS ONLY, LEASES LEFT OUT. Tags ELLISON: CHIEF EXECUTIVE (1991) and ELLISON: EXECUTIVE CHAIR (2026). The first cell lands on \"19 cents\", the second on \"73 cents\"; tag ABOUT NINE TIMES AS MUCH FOR EACH DOLLAR OF SALES, OUR SUM. Source: Oracle 10-K for the year to May 1994; Oracle 10-K, 22 Jun 2026; Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "Now it wouldn't cover it once, and that leaves out today's leases.",
 "say": "Now it wouldn't cover it once, and that leaves out today's leases.",
-"t0": 651.775,
+"t0": 650.455,
 "dur": 3.995,
 "take": "055_01",
 "passage": 55
@@ -1470,7 +1482,7 @@
 "vis": "Three bars to scale, ALL ORACLE'S NOTES AND LOANS, OUR SUMS: 31 MAY 2024, BEFORE OPENAI CAME, $86.9B; 30 NOVEMBER 2025, $100.0B DUE LATER AND $8.1B DUE WITHIN A YEAR; 30 NOVEMBER 2026, $134.9B; card NOT THE COST OF ONE DEAL. Then THE BOARD: PROFIT OR LOSS, NOW, fills (A PROFIT OF $9.7B, SIX MONTHS TO NOVEMBER 2026); then one building drawn as a row of equal slices, card THE CASH: PAID NOW / THE COST IN THE PROFIT: SPREAD OVER THE YEARS OF USE; seven of eight cells lit. Source: Oracle 10-K, 20 Jun 2024; Oracle 10-Qs, 11 Dec 2025 and 15 Dec 2026; Oracle 10-K, 22 Jun 2026 (how building costs are spread); our sums.",
 "text": "That debt isn't the cost of one deal, though.",
 "say": "That debt isn't the cost of one deal, though.",
-"t0": 655.77,
+"t0": 654.45,
 "dur": 2.71,
 "take": "056_03",
 "passage": 56
@@ -1482,7 +1494,7 @@
 "vis": "Three bars to scale, ALL ORACLE'S NOTES AND LOANS, OUR SUMS: 31 MAY 2024, BEFORE OPENAI CAME, $86.9B; 30 NOVEMBER 2025, $100.0B DUE LATER AND $8.1B DUE WITHIN A YEAR; 30 NOVEMBER 2026, $134.9B; card NOT THE COST OF ONE DEAL. Then THE BOARD: PROFIT OR LOSS, NOW, fills (A PROFIT OF $9.7B, SIX MONTHS TO NOVEMBER 2026); then one building drawn as a row of equal slices, card THE CASH: PAID NOW / THE COST IN THE PROFIT: SPREAD OVER THE YEARS OF USE; seven of eight cells lit. Source: Oracle 10-K, 20 Jun 2024; Oracle 10-Qs, 11 Dec 2025 and 15 Dec 2026; Oracle 10-K, 22 Jun 2026 (how building costs are spread); our sums.",
 "text": "It's the whole company's, and it was already well over half that size before OpenAI used its computers.",
 "say": "It's the whole company's, and it was already well over half that size before OpenAI used its computers.",
-"t0": 658.48,
+"t0": 657.16,
 "dur": 6.465,
 "take": "056_03",
 "passage": 56
@@ -1494,7 +1506,7 @@
 "vis": "Three bars to scale, ALL ORACLE'S NOTES AND LOANS, OUR SUMS: 31 MAY 2024, BEFORE OPENAI CAME, $86.9B; 30 NOVEMBER 2025, $100.0B DUE LATER AND $8.1B DUE WITHIN A YEAR; 30 NOVEMBER 2026, $134.9B; card NOT THE COST OF ONE DEAL. Then THE BOARD: PROFIT OR LOSS, NOW, fills (A PROFIT OF $9.7B, SIX MONTHS TO NOVEMBER 2026); then one building drawn as a row of equal slices, card THE CASH: PAID NOW / THE COST IN THE PROFIT: SPREAD OVER THE YEARS OF USE; seven of eight cells lit. Source: Oracle 10-K, 20 Jun 2024; Oracle 10-Qs, 11 Dec 2025 and 15 Dec 2026; Oracle 10-K, 22 Jun 2026 (how building costs are spread); our sums.",
 "text": "And there's one big difference from 1991.",
 "say": "And there's one big difference from nineteen ninety-one.",
-"t0": 664.945,
+"t0": 663.625,
 "dur": 3.165,
 "take": "056_03",
 "passage": 56
@@ -1506,7 +1518,7 @@
 "vis": "Three bars to scale, ALL ORACLE'S NOTES AND LOANS, OUR SUMS: 31 MAY 2024, BEFORE OPENAI CAME, $86.9B; 30 NOVEMBER 2025, $100.0B DUE LATER AND $8.1B DUE WITHIN A YEAR; 30 NOVEMBER 2026, $134.9B; card NOT THE COST OF ONE DEAL. Then THE BOARD: PROFIT OR LOSS, NOW, fills (A PROFIT OF $9.7B, SIX MONTHS TO NOVEMBER 2026); then one building drawn as a row of equal slices, card THE CASH: PAID NOW / THE COST IN THE PROFIT: SPREAD OVER THE YEARS OF USE; seven of eight cells lit. Source: Oracle 10-K, 20 Jun 2024; Oracle 10-Qs, 11 Dec 2025 and 15 Dec 2026; Oracle 10-K, 22 Jun 2026 (how building costs are spread); our sums.",
 "text": "Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026.",
 "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six.",
-"t0": 668.11,
+"t0": 666.79,
 "dur": 7.68,
 "take": "057_04",
 "passage": 57
@@ -1518,7 +1530,7 @@
 "vis": "Three bars to scale, ALL ORACLE'S NOTES AND LOANS, OUR SUMS: 31 MAY 2024, BEFORE OPENAI CAME, $86.9B; 30 NOVEMBER 2025, $100.0B DUE LATER AND $8.1B DUE WITHIN A YEAR; 30 NOVEMBER 2026, $134.9B; card NOT THE COST OF ONE DEAL. Then THE BOARD: PROFIT OR LOSS, NOW, fills (A PROFIT OF $9.7B, SIX MONTHS TO NOVEMBER 2026); then one building drawn as a row of equal slices, card THE CASH: PAID NOW / THE COST IN THE PROFIT: SPREAD OVER THE YEARS OF USE; seven of eight cells lit. Source: Oracle 10-K, 20 Jun 2024; Oracle 10-Qs, 11 Dec 2025 and 15 Dec 2026; Oracle 10-K, 22 Jun 2026 (how building costs are spread); our sums.",
 "text": "It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.",
 "say": "It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.",
-"t0": 675.79,
+"t0": 674.47,
 "dur": 8.24,
 "take": "057_04",
 "passage": 57
@@ -1530,7 +1542,7 @@
 "vis": "Chapter name IF THEY CAN'T PAY; a vast finished data hall with every light off; a document sheet, ORACLE'S YEARLY REPORT, JUNE 2026, its words lit, \"COULD BE LOCKED INTO MULTI-YEAR COMMITMENTS FOR EXCESS DATA CENTER SPACE\"; tag NAMES NO CUSTOMER. Source: Oracle 10-K, 22 Jun 2026.",
 "text": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't.",
 "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't.",
-"t0": 684.03,
+"t0": 682.71,
 "dur": 7.14,
 "take": "058_00",
 "passage": 58
@@ -1542,7 +1554,7 @@
 "vis": "Chapter name IF THEY CAN'T PAY; a vast finished data hall with every light off; a document sheet, ORACLE'S YEARLY REPORT, JUNE 2026, its words lit, \"COULD BE LOCKED INTO MULTI-YEAR COMMITMENTS FOR EXCESS DATA CENTER SPACE\"; tag NAMES NO CUSTOMER. Source: Oracle 10-K, 22 Jun 2026.",
 "text": "Oracle, it says, \"could be locked into multi-year commitments for excess data center space\".",
 "say": "Oracle, it says, could be locked into multi-year commitments for excess data center space.",
-"t0": 691.17,
+"t0": 689.85,
 "dur": 5.52,
 "take": "058_00",
 "passage": 58
@@ -1554,7 +1566,7 @@
 "vis": "Chapter name IF THEY CAN'T PAY; a vast finished data hall with every light off; a document sheet, ORACLE'S YEARLY REPORT, JUNE 2026, its words lit, \"COULD BE LOCKED INTO MULTI-YEAR COMMITMENTS FOR EXCESS DATA CENTER SPACE\"; tag NAMES NO CUSTOMER. Source: Oracle 10-K, 22 Jun 2026.",
 "text": "So it could be stuck paying for buildings it doesn't need.",
 "say": "So it could be stuck paying for buildings it doesn't need.",
-"t0": 696.69,
+"t0": 695.37,
 "dur": 3.15,
 "take": "058_00",
 "passage": 58
@@ -1566,7 +1578,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "As well as building data centres, Oracle rents them from others.",
 "say": "As well as building data centres, Oracle rents them from others.",
-"t0": 699.84,
+"t0": 698.52,
 "dur": 3.46,
 "take": "059_00",
 "passage": 59
@@ -1578,7 +1590,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer.",
 "say": "Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer.",
-"t0": 703.3,
+"t0": 701.98,
 "dur": 5.58,
 "take": "059_00",
 "passage": 59
@@ -1590,7 +1602,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "If they leave, he still owes the rent.",
 "say": "If they leave, he still owes the rent.",
-"t0": 708.88,
+"t0": 707.56,
 "dur": 2.46,
 "take": "059_00",
 "passage": 59
@@ -1602,7 +1614,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres.",
 "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres.",
-"t0": 711.34,
+"t0": 710.02,
 "dur": 9.413,
 "take": "060_04",
 "passage": 60
@@ -1614,7 +1626,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "That's nearly three times what it expects to sell in its year to May 2027.",
 "say": "That's nearly three times what it expects to sell in its year to May twenty twenty-seven.",
-"t0": 720.753,
+"t0": 719.433,
 "dur": 5.277,
 "take": "060_04",
 "passage": 60
@@ -1626,7 +1638,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.",
 "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five.",
-"t0": 726.03,
+"t0": 724.71,
 "dur": 4.875,
 "take": "061_03",
 "passage": 61
@@ -1638,7 +1650,7 @@
 "vis": "A building in evening light, a long lease unrolling from its door like a carpet, card RENTED FOR MANY YEARS; guests with suitcases at the desk, card SIGNED FOR FEWER; then two bars to scale, LEASES NOT YET STARTED: 15 TO 19 YEARS / THE PARTNERSHIP WITH OPENAI, BY OPENAI'S STATEMENT: FIVE YEARS; tag $263B OF LEASES, 30 NOVEMBER 2026, ALL CUSTOMERS, NONE NAMED; tag ALMOST THREE YEARS OF SALES AT THE PACE ORACLE EXPECTS IN THE YEAR TO MAY 2027 (ABOVE $90B), OUR SUM; small print $288B THREE MONTHS BEFORE, NO REASON GIVEN; tag THE COMPARISON WITH A BUILDING IS OURS. Source: Oracle 10-Qs, 15 Dec 2026 and 11 Sep 2026; Oracle 10-K, 22 Jun 2026; Oracle 8-K, 14 Dec 2026; OpenAI, 23 Sep 2025; our sum.",
 "text": "Oracle itself says its leases and customers' contracts typically don't line up.",
 "say": "Oracle itself says its leases and customers' contracts typically don't line up.",
-"t0": 730.905,
+"t0": 729.585,
 "dur": 4.76,
 "take": "061_03",
 "passage": 61
@@ -1650,7 +1662,7 @@
 "vis": "Three doors in a long corridor open one after another. Door one: NO CUSTOMER WAS A TENTH OF SALES, YEARS TO MAY 2024, 2025 AND 2026. Door two: racks of chips wheeled from one hall to another, card RESOLD AT 12% MORE, ORACLE'S ACCOUNT; tag ONE GROUP OF CHIPS. Card ORACLE SAYS ITS \"INVESTMENT CYCLE\", THE YEARS TO MAY 2027 THROUGH MAY 2030, IS FULLY FUNDED, NOT COUNTING THE REFINANCING OF OLD DEBT, tag ORACLE'S CLAIM, 14 DECEMBER 2026. Source: Oracle 10-K, 22 Jun 2026; Oracle call transcript and 8-K, 14 Dec 2026.",
 "text": "Oracle has answers.",
 "say": "Oracle has answers.",
-"t0": 735.665,
+"t0": 734.345,
 "dur": 1.835,
 "take": "062_03",
 "passage": 62
@@ -1662,7 +1674,7 @@
 "vis": "Three doors in a long corridor open one after another. Door one: NO CUSTOMER WAS A TENTH OF SALES, YEARS TO MAY 2024, 2025 AND 2026. Door two: racks of chips wheeled from one hall to another, card RESOLD AT 12% MORE, ORACLE'S ACCOUNT; tag ONE GROUP OF CHIPS. Card ORACLE SAYS ITS \"INVESTMENT CYCLE\", THE YEARS TO MAY 2027 THROUGH MAY 2030, IS FULLY FUNDED, NOT COUNTING THE REFINANCING OF OLD DEBT, tag ORACLE'S CLAIM, 14 DECEMBER 2026. Source: Oracle 10-K, 22 Jun 2026; Oracle call transcript and 8-K, 14 Dec 2026.",
 "text": "Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026.",
 "say": "Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six.",
-"t0": 737.5,
+"t0": 736.18,
 "dur": 6.94,
 "take": "062_03",
 "passage": 62
@@ -1674,7 +1686,7 @@
 "vis": "Three doors in a long corridor open one after another. Door one: NO CUSTOMER WAS A TENTH OF SALES, YEARS TO MAY 2024, 2025 AND 2026. Door two: racks of chips wheeled from one hall to another, card RESOLD AT 12% MORE, ORACLE'S ACCOUNT; tag ONE GROUP OF CHIPS. Card ORACLE SAYS ITS \"INVESTMENT CYCLE\", THE YEARS TO MAY 2027 THROUGH MAY 2030, IS FULLY FUNDED, NOT COUNTING THE REFINANCING OF OLD DEBT, tag ORACLE'S CLAIM, 14 DECEMBER 2026. Source: Oracle 10-K, 22 Jun 2026; Oracle call transcript and 8-K, 14 Dec 2026.",
 "text": "But that says nothing about the years ahead.",
 "say": "But that says nothing about the years ahead.",
-"t0": 744.44,
+"t0": 743.12,
 "dur": 2.65,
 "take": "062_03",
 "passage": 62
@@ -1686,7 +1698,7 @@
 "vis": "Three doors in a long corridor open one after another. Door one: NO CUSTOMER WAS A TENTH OF SALES, YEARS TO MAY 2024, 2025 AND 2026. Door two: racks of chips wheeled from one hall to another, card RESOLD AT 12% MORE, ORACLE'S ACCOUNT; tag ONE GROUP OF CHIPS. Card ORACLE SAYS ITS \"INVESTMENT CYCLE\", THE YEARS TO MAY 2027 THROUGH MAY 2030, IS FULLY FUNDED, NOT COUNTING THE REFINANCING OF OLD DEBT, tag ORACLE'S CLAIM, 14 DECEMBER 2026. Source: Oracle 10-K, 22 Jun 2026; Oracle call transcript and 8-K, 14 Dec 2026.",
 "text": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned.",
 "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned.",
-"t0": 747.09,
+"t0": 745.77,
 "dur": 6.58,
 "take": "063_04",
 "passage": 63
@@ -1698,7 +1710,7 @@
 "vis": "Three doors in a long corridor open one after another. Door one: NO CUSTOMER WAS A TENTH OF SALES, YEARS TO MAY 2024, 2025 AND 2026. Door two: racks of chips wheeled from one hall to another, card RESOLD AT 12% MORE, ORACLE'S ACCOUNT; tag ONE GROUP OF CHIPS. Card ORACLE SAYS ITS \"INVESTMENT CYCLE\", THE YEARS TO MAY 2027 THROUGH MAY 2030, IS FULLY FUNDED, NOT COUNTING THE REFINANCING OF OLD DEBT, tag ORACLE'S CLAIM, 14 DECEMBER 2026. Source: Oracle 10-K, 22 Jun 2026; Oracle call transcript and 8-K, 14 Dec 2026.",
 "text": "That was one group of chips, though.",
 "say": "That was one group of chips, though.",
-"t0": 753.67,
+"t0": 752.35,
 "dur": 1.835,
 "take": "063_04",
 "passage": 63
@@ -1710,7 +1722,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "Demand hasn't stopped.",
 "say": "Demand hasn't stopped.",
-"t0": 755.505,
+"t0": 754.185,
 "dur": 2.135,
 "take": "064_03",
 "passage": 64
@@ -1722,7 +1734,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others.",
 "say": "In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others.",
-"t0": 757.64,
+"t0": 756.32,
 "dur": 8.93,
 "take": "064_03",
 "passage": 64
@@ -1734,7 +1746,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "Even so, more orders left the pile than came in, and it shrank by about 26 billion dollars.",
 "say": "Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars.",
-"t0": 766.57,
+"t0": 765.25,
 "dur": 6.33,
 "take": "064_03",
 "passage": 64
@@ -1746,7 +1758,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "Oracle gives two reasons.",
 "say": "Oracle gives two reasons.",
-"t0": 772.9,
+"t0": 771.58,
 "dur": 1.975,
 "take": "065_01",
 "passage": 65
@@ -1758,7 +1770,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "Some orders turned into sales, as it says happens every quarter.",
 "say": "Some orders turned into sales, as it says happens every quarter.",
-"t0": 774.875,
+"t0": 773.555,
 "dur": 3.865,
 "take": "065_01",
 "passage": 65
@@ -1770,7 +1782,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.",
 "say": "And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places.",
-"t0": 778.74,
+"t0": 777.42,
 "dur": 9.9,
 "take": "065_01",
 "passage": 65
@@ -1782,7 +1794,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count.",
 "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count.",
-"t0": 788.64,
+"t0": 787.32,
 "dur": 8.26,
 "take": "066_01",
 "passage": 66
@@ -1794,7 +1806,7 @@
 "vis": "Door three: a signing table with fresh contracts, card $42B OF NEW CLOUD CONTRACTS, SEPTEMBER TO NOVEMBER 2026, GOOGLE, META AND OTHERS; then the mountain of orders with papers lifting off its top, bars to scale $664B, 31 AUGUST 2026, and $638B, 30 NOVEMBER 2026, tag DOWN $26B, OUR SUM; small print 664 + 42 NEW - 22.1 OF SALES - 638 = ABOUT $46B LEFT ANOTHER WAY, OUR ROUGH SUM, NOT ORACLE'S FIGURE; card MOST REPLACED WITHIN THE QUARTER, THE REST IN EARLY DECEMBER, ORACLE'S FINANCE CHIEF, 14 DECEMBER 2026; card A US RULE OF NOVEMBER 2026 RESTRICTS SOME ADVANCED COMPUTING SERVICES FOR CUSTOMERS WITH THEIR HEAD OFFICE, OR THEIR TOP PARENT COMPANY'S, IN \"DESIGNATED LOCATIONS\", tag ORACLE'S REPORT, 15 DECEMBER 2026; card ORACLE WILL REFUND CERTAIN CUSTOMER ADVANCES AFTER THE US RULE; small print NOT ABOUT OPENAI, OUR READING; MEANS line: AN ORDER CAN LEAVE THE PILE WITHOUT BECOMING A SALE. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 10-Qs, 11 Sep and 15 Dec 2026.",
 "text": "So an order can leave the pile without becoming a sale.",
 "say": "So an order can leave the pile without becoming a sale.",
-"t0": 796.9,
+"t0": 795.58,
 "dur": 3.11,
 "take": "066_01",
 "passage": 66
@@ -1806,7 +1818,7 @@
 "vis": "A safe with its door half open, share certificates inside behind a lender's red cord; a ring, 36 OF EVERY 100 OF HIS SHARES PLEDGED, SEPTEMBER 2026, OUR SUM, small print HIS HOLDING INCLUDES OPTIONS HE COULD USE WITHIN 60 DAYS; cards SOME SHAREHOLDERS: CONCERNED / THE BOARD'S COMMITTEE: NO MATERIAL RISK; then a silent card, both sides, A SHAREHOLDER SUIT ALLEGES MISLEADING STATEMENTS ABOUT THE CLOUD BUSINESS AND NAMES THE TECHNOLOGY CHIEF AMONG OTHERS / ORACLE: \"WE BELIEVE THAT WE HAVE MERITORIOUS DEFENSES\", tag NO FINDING. Source: Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026.",
 "text": "Ellison has his own fortune riding on this.",
 "say": "Ellison has his own fortune riding on this.",
-"t0": 800.01,
+"t0": 798.69,
 "dur": 3.12,
 "take": "067_04",
 "passage": 67
@@ -1818,7 +1830,7 @@
 "vis": "A safe with its door half open, share certificates inside behind a lender's red cord; a ring, 36 OF EVERY 100 OF HIS SHARES PLEDGED, SEPTEMBER 2026, OUR SUM, small print HIS HOLDING INCLUDES OPTIONS HE COULD USE WITHIN 60 DAYS; cards SOME SHAREHOLDERS: CONCERNED / THE BOARD'S COMMITTEE: NO MATERIAL RISK; then a silent card, both sides, A SHAREHOLDER SUIT ALLEGES MISLEADING STATEMENTS ABOUT THE CLOUD BUSINESS AND NAMES THE TECHNOLOGY CHIEF AMONG OTHERS / ORACLE: \"WE BELIEVE THAT WE HAVE MERITORIOUS DEFENSES\", tag NO FINDING. Source: Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026.",
 "text": "In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.",
 "say": "In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans.",
-"t0": 803.13,
+"t0": 801.81,
 "dur": 7.98,
 "take": "067_04",
 "passage": 67
@@ -1830,7 +1842,7 @@
 "vis": "A safe with its door half open, share certificates inside behind a lender's red cord; a ring, 36 OF EVERY 100 OF HIS SHARES PLEDGED, SEPTEMBER 2026, OUR SUM, small print HIS HOLDING INCLUDES OPTIONS HE COULD USE WITHIN 60 DAYS; cards SOME SHAREHOLDERS: CONCERNED / THE BOARD'S COMMITTEE: NO MATERIAL RISK; then a silent card, both sides, A SHAREHOLDER SUIT ALLEGES MISLEADING STATEMENTS ABOUT THE CLOUD BUSINESS AND NAMES THE TECHNOLOGY CHIEF AMONG OTHERS / ORACLE: \"WE BELIEVE THAT WE HAVE MERITORIOUS DEFENSES\", tag NO FINDING. Source: Oracle proxy, 25 Sep 2026; Oracle 10-Q, 15 Dec 2026.",
 "text": "Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.",
 "say": "Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.",
-"t0": 811.11,
+"t0": 809.79,
 "dur": 8.1,
 "take": "067_04",
 "passage": 67
@@ -1842,7 +1854,7 @@
 "vis": "One lit shop counter in front of a dark hall of machines, his words across it, \"ALL THIS MONEY WE'RE SPENDING ON (AI MODEL) TRAINING IS GOING TO HAVE TO BE TRANSLATED INTO PRODUCTS THAT ARE SOLD\", LARRY ELLISON, tag CALL WITH INVESTORS, 9 SEPTEMBER 2025, AS REPORTED BY CRN, THE WORDS IN BRACKETS ARE CRN'S. Source: CRN Asia, September 2025.",
 "text": "And Ellison has said what has to happen.",
 "say": "And Ellison has said what has to happen.",
-"t0": 819.21,
+"t0": 817.89,
 "dur": 2.2,
 "take": "068_04",
 "passage": 68
@@ -1854,7 +1866,7 @@
 "vis": "One lit shop counter in front of a dark hall of machines, his words across it, \"ALL THIS MONEY WE'RE SPENDING ON (AI MODEL) TRAINING IS GOING TO HAVE TO BE TRANSLATED INTO PRODUCTS THAT ARE SOLD\", LARRY ELLISON, tag CALL WITH INVESTORS, 9 SEPTEMBER 2025, AS REPORTED BY CRN, THE WORDS IN BRACKETS ARE CRN'S. Source: CRN Asia, September 2025.",
 "text": "On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence \"is going to have to be translated into products that are sold\".",
 "say": "On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold.",
-"t0": 821.41,
+"t0": 820.09,
 "dur": 10.945,
 "take": "068_04",
 "passage": 68
@@ -1866,7 +1878,7 @@
 "vis": "An empty graduation field at sunset, rows of white chairs, his words across it, \"OF COURSE, THE OTHER POSSIBILITY IS YOU'RE CRAZY\", LARRY ELLISON, 13 MAY 2016, small print NOT ABOUT AI. Source: speech transcript, 13 May 2016.",
 "text": "Nobody knows yet whether that will happen.",
 "say": "Nobody knows yet whether that will happen.",
-"t0": 832.355,
+"t0": 831.035,
 "dur": 2.765,
 "take": "069_05",
 "passage": 69
@@ -1878,7 +1890,7 @@
 "vis": "An empty graduation field at sunset, rows of white chairs, his words across it, \"OF COURSE, THE OTHER POSSIBILITY IS YOU'RE CRAZY\", LARRY ELLISON, 13 MAY 2016, small print NOT ABOUT AI. Source: speech transcript, 13 May 2016.",
 "text": "Back in 2016, talking about his first big idea, Ellison gave those graduates a warning.",
 "say": "Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning.",
-"t0": 835.12,
+"t0": 833.8,
 "dur": 6.38,
 "take": "069_05",
 "passage": 69
@@ -1890,7 +1902,7 @@
 "vis": "An empty graduation field at sunset, rows of white chairs, his words across it, \"OF COURSE, THE OTHER POSSIBILITY IS YOU'RE CRAZY\", LARRY ELLISON, 13 MAY 2016, small print NOT ABOUT AI. Source: speech transcript, 13 May 2016.",
 "text": "\"When people start telling you that you're crazy, you just might be on to the most important innovation in your life.",
 "say": "When people start telling you that you're crazy, you just might be on to the most important innovation in your life.",
-"t0": 841.5,
+"t0": 840.18,
 "dur": 5.995,
 "take": "069_05",
 "passage": 69
@@ -1902,7 +1914,7 @@
 "vis": "An empty graduation field at sunset, rows of white chairs, his words across it, \"OF COURSE, THE OTHER POSSIBILITY IS YOU'RE CRAZY\", LARRY ELLISON, 13 MAY 2016, small print NOT ABOUT AI. Source: speech transcript, 13 May 2016.",
 "text": "Of course, the other possibility is you're crazy.\"",
 "say": "Of course, the other possibility is you're crazy.",
-"t0": 847.495,
+"t0": 846.175,
 "dur": 3.56,
 "take": "070_01",
 "passage": 70
@@ -1914,7 +1926,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "So is Larry Ellison heading for the same wall?",
 "say": "So is Larry Ellison heading for the same wall?",
-"t0": 851.055,
+"t0": 849.735,
 "dur": 2.675,
 "take": "071_00",
 "passage": 71
@@ -1926,7 +1938,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "On this record, our answer is no.",
 "say": "On this record, our answer is no.",
-"t0": 853.73,
+"t0": 852.41,
 "dur": 2.195,
 "take": "071_00",
 "passage": 71
@@ -1938,7 +1950,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "What's the same is that his company is growing fast and needs other people's money to do it.",
 "say": "What's the same is that his company is growing fast and needs other people's money to do it.",
-"t0": 855.925,
+"t0": 854.605,
 "dur": 4.45,
 "take": "071_00",
 "passage": 71
@@ -1950,7 +1962,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "What's different is where the danger lies.",
 "say": "What's different is where the danger lies.",
-"t0": 860.375,
+"t0": 859.055,
 "dur": 3.045,
 "take": "072_05",
 "passage": 72
@@ -1962,7 +1974,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back.",
 "say": "Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back.",
-"t0": 863.42,
+"t0": 862.1,
 "dur": 6.345,
 "take": "072_05",
 "passage": 72
@@ -1974,7 +1986,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "This time it's making money, and from June to November 2026 investors put more in, at a price.",
 "say": "This time it's making money, and from June to November twenty twenty-six investors put more in, at a price.",
-"t0": 869.765,
+"t0": 868.445,
 "dur": 6.65,
 "take": "072_05",
 "passage": 72
@@ -1986,7 +1998,7 @@
 "vis": "THE BOARD, whole, over the brick wall from the opening; the last cell, WHAT COULD GO WRONG, NOW, fills (SALES STILL TO COME MAY NOT ARRIVE); each row lights as it is told, verdicts BETTER / IT RAISED MONEY IN 2026, AT A PRICE / A DIFFERENT DANGER / HEAVIER, tag OUR READING; headline ON THIS RECORD: NOT THE SAME WALL. Source: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Oracle 10-K, 22 Jun 2026; Oracle 10-Q, 15 Dec 2026; our sums.",
 "text": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.",
 "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.",
-"t0": 876.415,
+"t0": 875.095,
 "dur": 8.21,
 "take": "073_01",
 "passage": 73
@@ -1998,7 +2010,7 @@
 "vis": "A road at night, headlights reaching only a short way; three signposts come into the light in turn: SECOND HALF OF THE YEAR TO MAY 2028: THE BUSINESS BRINGS IN MORE CASH THAN THE BUILDING TAKES, ORACLE EXPECTS; NEXT RESULTS, 11 MARCH 2027, EXPECTED: DO ORDERS LEAVE BECAUSE A CUSTOMER CAN'T PAY?; OPENAI'S SHARE-SALE PAPERS: NO DATE. Side card WHAT ORACLE SAYS COMES NEXT: SALES ABOVE $90B IN THE YEAR TO MAY 2027, $225B IN THE YEAR TO MAY 2030; $90B TO $95B OF BUILDING IN THE YEAR TO MAY 2027; BUILDING PEAKS IN THE YEARS TO MAY 2027 AND 2028; GROWTH \"SELF-FUNDED\" FROM THE YEAR TO MAY 2029; tag ORACLE'S PLANS AND FORECASTS, 28 OCTOBER AND 14 DECEMBER 2026. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 8-K, 28 Oct 2026; OpenAI, 2026.",
 "text": "Three things could change that answer.",
 "say": "Three things could change that answer.",
-"t0": 884.625,
+"t0": 883.305,
 "dur": 2.365,
 "take": "074_00",
 "passage": 74
@@ -2010,7 +2022,7 @@
 "vis": "A road at night, headlights reaching only a short way; three signposts come into the light in turn: SECOND HALF OF THE YEAR TO MAY 2028: THE BUSINESS BRINGS IN MORE CASH THAN THE BUILDING TAKES, ORACLE EXPECTS; NEXT RESULTS, 11 MARCH 2027, EXPECTED: DO ORDERS LEAVE BECAUSE A CUSTOMER CAN'T PAY?; OPENAI'S SHARE-SALE PAPERS: NO DATE. Side card WHAT ORACLE SAYS COMES NEXT: SALES ABOVE $90B IN THE YEAR TO MAY 2027, $225B IN THE YEAR TO MAY 2030; $90B TO $95B OF BUILDING IN THE YEAR TO MAY 2027; BUILDING PEAKS IN THE YEARS TO MAY 2027 AND 2028; GROWTH \"SELF-FUNDED\" FROM THE YEAR TO MAY 2029; tag ORACLE'S PLANS AND FORECASTS, 28 OCTOBER AND 14 DECEMBER 2026. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 8-K, 28 Oct 2026; OpenAI, 2026.",
 "text": "Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes.",
 "say": "Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes.",
-"t0": 886.99,
+"t0": 885.67,
 "dur": 7.395,
 "take": "074_00",
 "passage": 74
@@ -2022,7 +2034,7 @@
 "vis": "A road at night, headlights reaching only a short way; three signposts come into the light in turn: SECOND HALF OF THE YEAR TO MAY 2028: THE BUSINESS BRINGS IN MORE CASH THAN THE BUILDING TAKES, ORACLE EXPECTS; NEXT RESULTS, 11 MARCH 2027, EXPECTED: DO ORDERS LEAVE BECAUSE A CUSTOMER CAN'T PAY?; OPENAI'S SHARE-SALE PAPERS: NO DATE. Side card WHAT ORACLE SAYS COMES NEXT: SALES ABOVE $90B IN THE YEAR TO MAY 2027, $225B IN THE YEAR TO MAY 2030; $90B TO $95B OF BUILDING IN THE YEAR TO MAY 2027; BUILDING PEAKS IN THE YEARS TO MAY 2027 AND 2028; GROWTH \"SELF-FUNDED\" FROM THE YEAR TO MAY 2029; tag ORACLE'S PLANS AND FORECASTS, 28 OCTOBER AND 14 DECEMBER 2026. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 8-K, 28 Oct 2026; OpenAI, 2026.",
 "text": "Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.",
 "say": "Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay.",
-"t0": 894.385,
+"t0": 893.065,
 "dur": 7.98,
 "take": "074_00",
 "passage": 74
@@ -2034,7 +2046,7 @@
 "vis": "A road at night, headlights reaching only a short way; three signposts come into the light in turn: SECOND HALF OF THE YEAR TO MAY 2028: THE BUSINESS BRINGS IN MORE CASH THAN THE BUILDING TAKES, ORACLE EXPECTS; NEXT RESULTS, 11 MARCH 2027, EXPECTED: DO ORDERS LEAVE BECAUSE A CUSTOMER CAN'T PAY?; OPENAI'S SHARE-SALE PAPERS: NO DATE. Side card WHAT ORACLE SAYS COMES NEXT: SALES ABOVE $90B IN THE YEAR TO MAY 2027, $225B IN THE YEAR TO MAY 2030; $90B TO $95B OF BUILDING IN THE YEAR TO MAY 2027; BUILDING PEAKS IN THE YEARS TO MAY 2027 AND 2028; GROWTH \"SELF-FUNDED\" FROM THE YEAR TO MAY 2029; tag ORACLE'S PLANS AND FORECASTS, 28 OCTOBER AND 14 DECEMBER 2026. Source: Oracle 8-K and call transcript, 14 Dec 2026; Oracle 8-K, 28 Oct 2026; OpenAI, 2026.",
 "text": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.",
 "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.",
-"t0": 902.365,
+"t0": 901.045,
 "dur": 6.935,
 "take": "075_05",
 "passage": 75
@@ -2046,7 +2058,7 @@
 "vis": "The same road, further on, still dark beyond the lights; his words across it, \"I HAVE NO IDEA HOW IT ENDS ...\", LARRY ELLISON, 13 MAY 2016, small print ON HIS YEARS IN SILICON VALLEY; then the end card EDUCATIONAL ONLY. NOT INVESTMENT ADVICE, card YOUR TURN: WILL ORACLE GET PAID IN TIME?, line MOST PICTURES IN THIS VIDEO ARE ILLUSTRATIONS MADE WITH AI. Held 15 to 20 s; no next video is named. Source: speech transcript, 13 May 2016.",
 "text": "In that 2016 speech, Ellison looked back on his own years in Silicon Valley.",
 "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley.",
-"t0": 909.3,
+"t0": 907.98,
 "dur": 5.15,
 "take": "076_05",
 "passage": 76
@@ -2058,7 +2070,7 @@
 "vis": "The same road, further on, still dark beyond the lights; his words across it, \"I HAVE NO IDEA HOW IT ENDS ...\", LARRY ELLISON, 13 MAY 2016, small print ON HIS YEARS IN SILICON VALLEY; then the end card EDUCATIONAL ONLY. NOT INVESTMENT ADVICE, card YOUR TURN: WILL ORACLE GET PAID IN TIME?, line MOST PICTURES IN THIS VIDEO ARE ILLUSTRATIONS MADE WITH AI. Held 15 to 20 s; no next video is named. Source: speech transcript, 13 May 2016.",
 "text": "\"Like any ongoing adventure, I have no idea how it ends,\" he said.",
 "say": "Like any ongoing adventure, I have no idea how it ends, he said.",
-"t0": 914.45,
+"t0": 913.13,
 "dur": 3.935,
 "take": "076_05",
 "passage": 76
@@ -2070,7 +2082,7 @@
 "vis": "The same road, further on, still dark beyond the lights; his words across it, \"I HAVE NO IDEA HOW IT ENDS ...\", LARRY ELLISON, 13 MAY 2016, small print ON HIS YEARS IN SILICON VALLEY; then the end card EDUCATIONAL ONLY. NOT INVESTMENT ADVICE, card YOUR TURN: WILL ORACLE GET PAID IN TIME?, line MOST PICTURES IN THIS VIDEO ARE ILLUSTRATIONS MADE WITH AI. Held 15 to 20 s; no next video is named. Source: speech transcript, 13 May 2016.",
 "text": "Every figure here comes from a source named on screen, or is our own sum.",
 "say": "Every figure here comes from a source named on screen, or is our own sum.",
-"t0": 918.385,
+"t0": 917.065,
 "dur": 5.03,
 "take": "076_05",
 "passage": 76
@@ -2082,7 +2094,7 @@
 "vis": "The same road, further on, still dark beyond the lights; his words across it, \"I HAVE NO IDEA HOW IT ENDS ...\", LARRY ELLISON, 13 MAY 2016, small print ON HIS YEARS IN SILICON VALLEY; then the end card EDUCATIONAL ONLY. NOT INVESTMENT ADVICE, card YOUR TURN: WILL ORACLE GET PAID IN TIME?, line MOST PICTURES IN THIS VIDEO ARE ILLUSTRATIONS MADE WITH AI. Held 15 to 20 s; no next video is named. Source: speech transcript, 13 May 2016.",
 "text": "This video is for education only, not investment advice.",
 "say": "This video is for education only, not investment advice.",
-"t0": 923.415,
+"t0": 922.095,
 "dur": 4.78,
 "take": "077_04",
 "passage": 77
@@ -2094,7 +2106,7 @@
 "vis": "The same road, further on, still dark beyond the lights; his words across it, \"I HAVE NO IDEA HOW IT ENDS ...\", LARRY ELLISON, 13 MAY 2016, small print ON HIS YEARS IN SILICON VALLEY; then the end card EDUCATIONAL ONLY. NOT INVESTMENT ADVICE, card YOUR TURN: WILL ORACLE GET PAID IN TIME?, line MOST PICTURES IN THIS VIDEO ARE ILLUSTRATIONS MADE WITH AI. Held 15 to 20 s; no next video is named. Source: speech transcript, 13 May 2016.",
 "text": "Do you think Oracle will get paid in time?",
 "say": "Do you think Oracle will get paid in time?",
-"t0": 928.195,
+"t0": 926.875,
 "dur": 2.439,
 "take": "077_04",
 "passage": 77

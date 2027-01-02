@@ -142,6 +142,56 @@
    "what": "narration v3: narration_words.json",
    "sha256": "7b648543b27c1c45065b4aa2f1bb07374fc09446c10e44800c0c238d12137fc7",
    "size": 84836
+  },
+  "voice/v4/final/hook.wav": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): hook.wav (hook unchanged from v1)",
+   "sha256": "48896e34c2a0c579e9df9c1102f6903c1a3745e15b6a0bad7174a021a874a3e2",
+   "size": 3100390
+  },
+  "voice/v4/final/hook_mix.wav": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): hook_mix.wav (hook unchanged from v1)",
+   "sha256": "48896e34c2a0c579e9df9c1102f6903c1a3745e15b6a0bad7174a021a874a3e2",
+   "size": 3100390
+  },
+  "voice/v4/final/hook_sentences.json": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): hook_sentences.json (hook unchanged from v1)",
+   "sha256": "54fa771ed6103a1108fa5a7b4ba3e332b8c51cda28a162bbd79dda15f123549c",
+   "size": 3508
+  },
+  "voice/v4/final/hook_durs.json": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): hook_durs.json (hook unchanged from v1)",
+   "sha256": "81598f059db0092bd802bcd61737820294633379853f73d7a4886cea06934757",
+   "size": 558
+  },
+  "voice/v4/final/body.wav": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): body.wav",
+   "sha256": "0e25d254dc836eace2291a565bfeef9187ad8919511857aadfa2127f34518886",
+   "size": 89214196
+  },
+  "voice/v4/final/narration.wav": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): narration.wav",
+   "sha256": "dbb804e45665de44c08b401e95ba9ce2d2ca5d016b1999027fa8c19081d01208",
+   "size": 92314508
+  },
+  "voice/v4/final/body_sentences.json": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): body_sentences.json",
+   "sha256": "ecc485dd9fcea7d56bde3cee1cd1f928a02ea0e68bd3ad430b66d39767a5b25d",
+   "size": 141053
+  },
+  "voice/v4/final/sentences.json": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): sentences.json",
+   "sha256": "0d528d7e5bfa68a73958e16da141e3c3e8246ab49124af33dfabfad1deb9352a",
+   "size": 144559
+  },
+  "voice/v4/final/narration_words.json": {
+   "what": "narration v4 (passage 46 remade, take 046_09r7): narration_words.json",
+   "sha256": "cd0040e65a262ea4051d308ffe8365e28e4d65541fb74765bdbb359414ea550e",
+   "size": 84546
+  },
+  "voice/picks/obv2/p46_takes.tar": {
+   "what": "12 takes of passage 46 (job 7), rows, word times, analysis; the other takes: voice/picks/obv1/body_takes.tar",
+   "sha256": "8462bbf7b0e93fd7c4d87f88f2e0e163e6cd587028d96fde71c86d41381f8634",
+   "size": 16076800
   }
  },
  "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."

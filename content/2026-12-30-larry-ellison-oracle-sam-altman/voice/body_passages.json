@@ -358,265 +358,266 @@
 "idx": [
 100,
 101,
-102
+102,
+103
 ],
-"say": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay. But back in nineteen ninety-seven, he did say what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
+"say": "Why would Ellison build on this scale, in his eighties? The reason he gives is demand. But back in nineteen ninety-seven, he also said what keeps him working. Whenever I feel even remotely close to being at risk of failure, I can't stop working."
 },
 {
 "passage": 47,
 "idx": [
-103,
 104,
-105
+105,
+106
 ],
 "say": "The three hundred billion is announced, but it isn't in the Oracle filings we searched. Oracle's report of December twenty twenty-six never mentions OpenAI and speaks only of certain significant cloud contracts. That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure."
 },
 {
 "passage": 48,
 "idx": [
-106,
 107,
-108
+108,
+109
 ],
 "say": "What the filings do show is growth. In the year to May twenty twenty-six, sales from renting out computing power rose seventy-seven percent. But Oracle has to build before it can sell, and the bill was growing."
 },
 {
 "passage": 49,
 "idx": [
-109,
-110
+110,
+111
 ],
 "say": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet. By the thirtieth of November twenty twenty-six, the pile stood at six hundred and thirty-eight billion dollars, from all its customers and not just OpenAI."
 },
 {
 "passage": 50,
 "idx": [
-111
+112
 ],
 "say": "Oracle itself expects most of it to become sales only after more than a year."
 },
 {
 "passage": 51,
 "idx": [
-112,
-113
+113,
+114
 ],
 "say": "In nineteen ninety-one, Ellison had said you pay a price for growing too rapidly, and this time Oracle is paying up front. From June to November twenty twenty-six, for every hundred dollars of sales, Oracle spent a hundred and forty-three dollars on equipment and buildings."
 },
 {
 "passage": 52,
 "idx": [
-114
+115
 ],
 "say": "Even with some customers paying in advance, the building took far more cash than the business brought in."
 },
 {
 "passage": 53,
 "idx": [
-115,
-116
+116,
+117
 ],
 "say": "So Oracle turned to investors. After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on."
 },
 {
 "passage": 54,
 "idx": [
-117,
-118
+118,
+119
 ],
 "say": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now. At the end of May nineteen ninety-one, with Ellison as chief executive, Oracle owed nineteen cents for every dollar it sold in a year."
 },
 {
 "passage": 55,
 "idx": [
-119,
 120,
-121
+121,
+122
 ],
 "say": "At the end of November twenty twenty-six, with Ellison still at the top, it owed one dollar and seventy-three cents. Back then, a year of sales would have covered the debt several times over. Now it wouldn't cover it once, and that leaves out today's leases."
 },
 {
 "passage": 56,
 "idx": [
-122,
 123,
-124
+124,
+125
 ],
 "say": "That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from nineteen ninety-one."
 },
 {
 "passage": 57,
 "idx": [
-125,
-126
+126,
+127
 ],
 "say": "Oracle is making money now, with a profit of nine point seven billion dollars in the six months to November twenty twenty-six. It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use."
 },
 {
 "passage": 58,
 "idx": [
-127,
 128,
-129
+129,
+130
 ],
 "say": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't. Oracle, it says, could be locked into multi-year commitments for excess data center space. So it could be stuck paying for buildings it doesn't need."
 },
 {
 "passage": 59,
 "idx": [
-130,
 131,
-132
+132,
+133
 ],
 "say": "As well as building data centres, Oracle rents them from others. Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer. If they leave, he still owes the rent."
 },
 {
 "passage": 60,
 "idx": [
-133,
-134
+134,
+135
 ],
 "say": "By the thirtieth of November twenty twenty-six, Oracle had signed two hundred and sixty-three billion dollars of leases that hadn't started yet, nearly all for data centres. That's nearly three times what it expects to sell in its year to May twenty twenty-seven."
 },
 {
 "passage": 61,
 "idx": [
-135,
-136
+136,
+137
 ],
 "say": "The leases run for fifteen to nineteen years, while the partnership OpenAI announced covers five. Oracle itself says its leases and customers' contracts typically don't line up."
 },
 {
 "passage": 62,
 "idx": [
-137,
 138,
-139
+139,
+140
 ],
 "say": "Oracle has answers. Its yearly report says no customer made up a tenth of its sales in any of the three years to May twenty twenty-six. But that says nothing about the years ahead."
 },
 {
 "passage": 63,
 "idx": [
-140,
-141
+141,
+142
 ],
 "say": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned. That was one group of chips, though."
 },
 {
 "passage": 64,
 "idx": [
-142,
 143,
-144
+144,
+145
 ],
 "say": "Demand hasn't stopped. In the three months to November twenty twenty-six, Oracle signed forty-two billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came in, and it shrank by about twenty-six billion dollars."
 },
 {
 "passage": 65,
 "idx": [
-145,
 146,
-147
+147,
+148
 ],
 "say": "Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a U.S. rule of November twenty twenty-six restricts some advanced computing services for customers based in certain places."
 },
 {
 "passage": 66,
 "idx": [
-148,
-149
+149,
+150
 ],
 "say": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count. So an order can leave the pile without becoming a sale."
 },
 {
 "passage": 67,
 "idx": [
-150,
 151,
-152
+152,
+153
 ],
 "say": "Ellison has his own fortune riding on this. In September twenty twenty-six, about thirty-six of every hundred of his Oracle shares were pledged as security for his personal loans. Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter."
 },
 {
 "passage": 68,
 "idx": [
-153,
-154
+154,
+155
 ],
 "say": "And Ellison has said what has to happen. On that same call in September twenty twenty-five, he told investors that in the end, all the money being spent on training artificial intelligence is going to have to be translated into products that are sold."
 },
 {
 "passage": 69,
 "idx": [
-155,
 156,
-157
+157,
+158
 ],
 "say": "Nobody knows yet whether that will happen. Back in twenty sixteen, talking about his first big idea, Ellison gave those graduates a warning. When people start telling you that you're crazy, you just might be on to the most important innovation in your life."
 },
 {
 "passage": 70,
 "idx": [
-158
+159
 ],
 "say": "Of course, the other possibility is you're crazy."
 },
 {
 "passage": 71,
 "idx": [
-159,
 160,
-161
+161,
+162
 ],
 "say": "So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it."
 },
 {
 "passage": 72,
 "idx": [
-162,
 163,
-164
+164,
+165
 ],
 "say": "What's different is where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November twenty twenty-six investors put more in, at a price."
 },
 {
 "passage": 73,
 "idx": [
-165
+166
 ],
 "say": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for."
 },
 {
 "passage": 74,
 "idx": [
-166,
 167,
-168
+168,
+169
 ],
 "say": "Three things could change that answer. Oracle expects that in the second half of its year to May twenty twenty-eight, its business will bring in more cash than its building takes. Its next results, expected on the eleventh of March twenty twenty-seven, could show whether orders are leaving because customers can't pay."
 },
 {
 "passage": 75,
 "idx": [
-169
+170
 ],
 "say": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal."
 },
 {
 "passage": 76,
 "idx": [
-170,
 171,
-172
+172,
+173
 ],
 "say": "In that twenty sixteen speech, Ellison looked back on his own years in Silicon Valley. Like any ongoing adventure, I have no idea how it ends, he said. Every figure here comes from a source named on screen, or is our own sum."
 },
 {
 "passage": 77,
 "idx": [
-173,
-174
+174,
+175
 ],
 "say": "This video is for education only, not investment advice. Do you think Oracle will get paid in time?"
 }

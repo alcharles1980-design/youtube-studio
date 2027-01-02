@@ -560,13 +560,24 @@
  },
  {
   "passage": 46,
-  "take": "046_04",
-  "acc": 0.981,
+  "take": "046_09r7",
+  "acc": 0.978,
   "minp": 1.0,
-  "clarity": 9.03,
-  "breaths": [],
-  "level": -17.0,
-  "scraps": []
+  "clarity": 9.73,
+  "breaths": [
+   [
+    0.02,
+    -24
+   ],
+   [
+    12.45,
+    -27
+   ]
+  ],
+  "level": -16.95,
+  "scraps": [
+   "head"
+  ]
  },
  {
   "passage": 47,

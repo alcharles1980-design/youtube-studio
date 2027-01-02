@@ -1,0 +1,1555 @@
+{
+ "note": "hook paragraphs as v1; body directed 1 Jan 2027",
+ "paragraphs": [
+  {
+   "p": 0,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In September 2025, ChatGPT's maker, OpenAI, said its partnership with Larry Ellison's Oracle was worth more than 300 billion dollars over five years.",
+     "tone": "land the figure",
+     "pace": 0.98,
+     "pause_after_s": 0.45
+    },
+    {
+     "s": 1,
+     "text": "By our sum, an average year of it nearly matches Oracle's last full year of sales.",
+     "tone": "our own sum, lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 1,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Ellison told a 2007 conference how he'd nearly lost Oracle, when he \"drove the company into a brick wall at 150 miles per hour\".",
+     "tone": "a story; Ellison's words inside it",
+     "pace": 0.96,
+     "pause_after_s": 0.5
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "section": "Hook",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Now OpenAI is the customer, and Oracle builds first.",
+     "tone": "the turn, plain",
+     "pace": 0.97,
+     "pause_after_s": 0.35
+    },
+    {
+     "s": 1,
+     "text": "Is Ellison heading for the same wall?",
+     "tone": "a real question",
+     "pace": 0.96,
+     "pause_after_s": 0.3
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In that partnership, Ellison's Oracle builds the data centres, great halls of computers, and OpenAI, which Sam Altman runs, is the customer that pays to use them.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The terms aren't public, so we can't say who pays how much, or when.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Much of what Oracle sells is still support for software its customers already have.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "What OpenAI uses is a newer part of the business, renting out computing power.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "At 82, Ellison is still Oracle's executive chair and technology chief.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In September 2026 he held 38.2 percent of the company, more than a third, so what happens to Oracle happens to him.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "section": "Promise",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "His story starts with a young man giving up on what everyone wanted him to be.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 7,
+   "section": "Chapter 1: The quitter",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Larry Ellison was born in New York City in 1944.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "His mother was 19 and unmarried, and at nine months old he went to relatives in Chicago, who adopted him.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"I believed until I was twelve years old that I was not adopted,\" he said in an interview in 1997.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 8,
+   "section": "Chapter 1: The quitter",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Almost everyone who mattered to him wanted him to be a doctor, and he couldn't turn himself into that person.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In 2016, speaking to a crowd of graduates, he told them what he did about it.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"So I decided to stop trying.\" He was 21 when he left college, packed everything he owned into his car and drove to California.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 9,
+   "section": "Chapter 1: The quitter",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "His marriage didn't last either.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"She told me I lacked ambition,\" he told the graduates, about the wife who divorced him.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 10,
+   "section": "Chapter 1: The quitter",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "What he could do was write programs.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "As a teenager, he said, he'd found that it paid him more than a tenured professor was making.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 11,
+   "section": "Chapter 1: The quitter",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In 1977, he found something worth trying.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "IBM had published the idea for a new kind of database, a better way for computers to store facts and find them again.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Ellison and three other men set out to build one.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "He put in 1,200 dollars, all the money in his pocket.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 12,
+   "section": "Chapter 1: The quitter",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The experts said that such a database could be built, but that it would never be fast enough to be useful.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"I thought all those so-called computer experts were wrong,\" Ellison said.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 13,
+   "section": "Chapter 2: The hurricane",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The experts weren't the only ones to beat.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The four men wanted to reach the market before IBM, with IBM's own idea.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Years later, Ellison could say, \"And in fact we did.\" Oracle brought out its database in June 1979, and IBM's first one didn't follow until February 1982.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 14,
+   "section": "Chapter 2: The hurricane",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Being first didn't pay the bills, though.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The first customer, in 1979, was the CIA, the US spy agency.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The first copy sold for 48,000 dollars, and Ellison said the money took nine months to arrive.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 15,
+   "section": "Chapter 2: The hurricane",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then the company grew.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"I never expected the company to grow beyond 50 people,\" Ellison told the graduates.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Yet Mike Humphries, who worked there in the 1980s, remembered Ellison's goal, which was to double sales every year.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 16,
+   "section": "Chapter 2: The hurricane",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Ellison remembered running a company with thousands of people, \"growing so fast that it was impossible for anyone to control\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"It was like sailing in a hurricane,\" he said.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Then, in 1986, Oracle sold its shares to the public for the first time.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Four years later, in 1990, Oracle's numbers stopped adding up.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It had first reported a profit of 117.4 million dollars for the year to May 1990.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Almost a third of that profit was later taken back out, along with sales it had already counted.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 18,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then the cash ran short.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That January, its banks cut its line of credit, the most they would lend it, by more than half.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Ken Jacobs, an early employee, later said the company had \"a near death experience because of its aggressive accounting\", and that it needed cash just to meet payroll.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 19,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "It got so close that Ellison's own finance chief told him the company was teetering on bankruptcy.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That's how one reporter heard him tell it, at that 2007 conference.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 20,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "He took the blame, too, as the man who had driven it into that wall.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "And in 1997, he said what had gone wrong.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"We were having serious management problems all over the place.\" The managers were still the people who had built Oracle with him when it was small, and it had outgrown them.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "\"I had to ask people who I had worked with for a decade to leave.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "I had to fire people.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 21,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "\"I had no choice,\" he said, because otherwise there wouldn't be any Oracle left.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"And if I couldn't make that decision, then I had to go.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 22,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That year, Ellison gave Forbes his own verdict.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"You pay a price for growing too rapidly.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 23,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "But Oracle lived.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In December 1991, a Japanese steel maker, Nippon Steel, lent it money, and in 1992 came the new version of its database that Jacobs says saved the company.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 24,
+   "section": "Chapter 3: The wall",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The trouble over its books lasted longer.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In 1993, Oracle settled with the SEC, the US markets regulator, without admitting any wrongdoing.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "The SEC had alleged that weak accounting controls made Oracle's reports inaccurate, but it alleged no fraud, Oracle said.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 25,
+   "section": "Chapter 4: Gibberish",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "By then, Oracle was making money again, with a profit of 283.7 million dollars in the year to May 1994.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Ellison wanted the top spot too, and in 1997 he said his job was \"to become the number one software company in the world.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That's my job, that's what I'm paid for.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 26,
+   "section": "Chapter 4: Gibberish",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then another new idea came along, cloud computing, which means renting computers over the internet.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In September 2008, Ellison said what he made of all the talk.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"It's really complete gibberish.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 27,
+   "section": "Chapter 4: Gibberish",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The man who had made his name by ignoring the experts was now the expert himself.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In fairness, by 2012 he had stopped fighting the word cloud.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 28,
+   "section": "Chapter 4: Gibberish",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That summer, renting out computing power, the business OpenAI now uses, brought in less than 2 cents of every dollar Oracle sold.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "section": "Chapter 4: Gibberish",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "To see how Oracle had done since the wall, we pulled its yearly sales out of its filings.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "From about 1 billion dollars in the year to May 1991, they had grown to 37.8 billion by the year to May 2017.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But the next four years added only 7 percent.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Our reading is that Oracle was paying for coming late to the cloud, though the figures alone can't show why.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 30,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Then, in June 2024, Ellison put his name to a statement that began, \"The race to build the world's greatest large language model is on\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That's the kind of software behind ChatGPT, and the race, he said, was \"fueling unlimited demand\" for Oracle's machines.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "OpenAI turned to them that month, but only by a side door, as extra room for Microsoft's.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 31,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Seven months later, Oracle came in by the front door.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On 21 January 2025, Ellison stood at the White House with Sam Altman to launch Stargate, a new company that would build data centres for OpenAI.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Oracle was one of its first funders.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "There were already 10 buildings going up in Texas, Ellison said, \"but that will expand to 20\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 32,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "And Texas was only the start.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That July, OpenAI and Oracle made the agreement behind the 300 billion, to build much more for Stargate.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Ellison, at 80, was still Oracle's chairman and technology chief.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "In September, Oracle told investors that its signed orders had jumped to 455 billion dollars, more than four times what they were a year before.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "\"People are running out of inferencing capacity,\" Ellison told them on a call that day, meaning computers to run AI once it has been trained.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "The man who had called the talk of the cloud gibberish was now telling investors there weren't enough computers to go round.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 33,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "On 22 September 2025, Oracle named two new chief executives, and Ellison stayed on.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"Humanity is investing enormous resources in the race to advance Artificial Intelligence,\" he wrote that day.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"Oracle Cloud Infrastructure is playing a major part in that effort.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 34,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "That's the size of a partnership between the two companies, and not the money Stargate intends to invest.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Over five years, by our sum, it averages 60 billion a year.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "OpenAI, by its own count, ended 2025 selling at a pace of more than 20 billion dollars a year.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "So one average year of this partnership is about three times what OpenAI was selling in a year, at that pace.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "That's why we call it a bet.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 35,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Why would Ellison build on this scale, in his eighties?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "The reason he gives is demand.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But back in 1997, he also said what keeps him working.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "\"Whenever I feel even remotely close to being at risk of failure, I can't stop working.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 36,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "The 300 billion is announced, but it isn't in the Oracle filings we searched.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Oracle's report of December 2026 never mentions OpenAI and speaks only of \"certain significant cloud contracts\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "That month, Oracle's finance chief, Hilary Maxson, said OpenAI is counted in the orders, but gave no figure.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 37,
+   "section": "Chapter 5: The bet",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "What the filings do show is growth.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In the year to May 2026, sales from renting out computing power rose 77 percent.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But Oracle has to build before it can sell, and the bill was growing.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 38,
+   "section": "Chapter 6: The bill",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Against that bill stood a pile of signed orders, work that customers have agreed to buy and Oracle hasn't delivered yet.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "By 30 November 2026, the pile stood at 638 billion dollars, from all its customers and not just OpenAI.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Oracle itself expects most of it to become sales only after more than a year.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 39,
+   "section": "Chapter 6: The bill",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In 1991, Ellison had said \"you pay a price for growing too rapidly\", and this time Oracle is paying up front.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars on equipment and buildings.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Even with some customers paying in advance, the building took far more cash than the business brought in.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 40,
+   "section": "Chapter 6: The bill",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So Oracle turned to investors.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "After years of buying back its own shares, it was now selling new ones, and borrowing more through bonds, which are loans from investors that it pays interest on.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 41,
+   "section": "Chapter 6: The bill",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "To see how heavy that load is, we divided what Oracle owed by a year of its sales, then and now.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "At the end of May 1991, with Ellison as chief executive, Oracle owed 19 cents for every dollar it sold in a year.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "At the end of November 2026, with Ellison still at the top, it owed 1 dollar and 73 cents.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Back then, a year of sales would have covered the debt several times over.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Now it wouldn't cover it once, and that leaves out today's leases.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 42,
+   "section": "Chapter 6: The bill",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "That debt isn't the cost of one deal, though.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "It's the whole company's, and it was already well over half that size before OpenAI used its computers.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "And there's one big difference from 1991.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "It can do that while the building takes all that cash, because a building's cost is counted against profit bit by bit, over the years it's in use.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 43,
+   "section": "Chapter 7: If they can't pay",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "A profit like that depends on customers paying, and Oracle's yearly report says what happens if a big one can't.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Oracle, it says, \"could be locked into multi-year commitments for excess data center space\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "So it could be stuck paying for buildings it doesn't need.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 44,
+   "section": "Chapter 7: If they can't pay",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "As well as building data centres, Oracle rents them from others.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Think of a man who rents a whole building for many years and lets it out to guests who have signed for fewer.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "If they leave, he still owes the rent.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "That's nearly three times what it expects to sell in its year to May 2027.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "The leases run for 15 to 19 years, while the partnership OpenAI announced covers five.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "Oracle itself says its leases and customers' contracts typically don't line up.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 45,
+   "section": "Chapter 7: If they can't pay",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Oracle has answers.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Its yearly report says no customer made up a tenth of its sales in any of the three years to May 2026.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "But that says nothing about the years ahead.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "And when Microsoft gave back a group of chips, Oracle says it resold them at a higher price before they had even been returned.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "That was one group of chips, though.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 46,
+   "section": "Chapter 7: If they can't pay",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Demand hasn't stopped.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Even so, more orders left the pile than came in, and it shrank by about 26 billion dollars.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Oracle gives two reasons.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Some orders turned into sales, as it says happens every quarter.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "And it took some contracts out, because a US rule of November 2026 restricts some advanced computing services for customers based in certain places.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 7,
+     "text": "So an order can leave the pile without becoming a sale.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 47,
+   "section": "Chapter 7: If they can't pay",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Ellison has his own fortune riding on this.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "In September 2026, about 36 of every 100 of his Oracle shares were pledged as security for his personal loans.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Some shareholders have told Oracle that worries them, while a committee of its board sees no material risk, so none big enough to matter.",
+     "tone": "sober",
+     "pace": 0.95,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 48,
+   "section": "Chapter 7: If they can't pay",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "And Ellison has said what has to happen.",
+     "tone": "lean in",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence \"is going to have to be translated into products that are sold\".",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 49,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Nobody knows yet whether that will happen.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Back in 2016, talking about his first big idea, Ellison gave those graduates a warning.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "\"When people start telling you that you're crazy, you just might be on to the most important innovation in your life.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "Of course, the other possibility is you're crazy.\"",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 50,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "So is Larry Ellison heading for the same wall?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "On this record, our answer is no.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "What's the same is that his company is growing fast and needs other people's money to do it.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "What's different is where the danger lies.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 5,
+     "text": "This time it's making money, and from June to November 2026 investors put more in, at a price.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 6,
+     "text": "But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.",
+     "tone": "land it",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 51,
+   "section": "Payoff",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "Three things could change that answer.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Its next results, expected on 11 March 2027, could show whether orders are leaving because customers can't pay.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.",
+     "tone": "keep it moving",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  },
+  {
+   "p": 52,
+   "section": "Close",
+   "sentences": [
+    {
+     "s": 0,
+     "text": "In that 2016 speech, Ellison looked back on his own years in Silicon Valley.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 1,
+     "text": "\"Like any ongoing adventure, I have no idea how it ends,\" he said.",
+     "tone": "the quote: his words, plainly",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 2,
+     "text": "Every figure here comes from a source named on screen, or is our own sum.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
+     "text": "This video is for education only, not investment advice.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 4,
+     "text": "Do you think Oracle will get paid in time?",
+     "tone": "a real question",
+     "pace": 0.97,
+     "pause_after_s": 0.45
+    }
+   ]
+  }
+ ]
+}
