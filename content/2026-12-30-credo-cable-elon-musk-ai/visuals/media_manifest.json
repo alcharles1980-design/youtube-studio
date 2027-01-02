@@ -914,8 +914,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p18_04.jpg",
-   "sha256": "ada4a82054c06ea1ad351521effa8b8f1eec39a814896eea8484ef5c9875d878",
-   "size": 707607,
+   "sha256": "8620501c1af3b010a226a550c4c21fe591e8973e6788b77578cc857b3681d93c",
+   "size": 743008,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p18_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
