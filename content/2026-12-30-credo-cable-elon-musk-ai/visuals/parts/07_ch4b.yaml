@@ -267,9 +267,9 @@ scenes:
     t: Then doubled in one quarter
     k: key phrase
     at: TR
-    sh: m i g p w
-    set: a forklift setting a 2
-    s: a forklift setting a second pallet of boxed purple cables on top of a first equal one, doubling the stack
+    sh: c i a p w
+    set: hands lifting coils in a box
+    s: two pairs of hands putting thick coils of purple cable into an open cardboard box, one coil on top of another
     rows:
     - c59
     - c45
@@ -496,8 +496,8 @@ scenes:
     k: date
     at: TR
     sh: c i a d w
-    set: printed filing pages with 2
-    s: printed filing pages with rows of a table, two hands drawing a highlighter line linking one row to another on the next page, no readable words
+    set: two hands holding report sheets
+    s: two hands holding two blank sheets of paper over each other, no readable words
     rows:
     - c166
   - f: '"We generally do'

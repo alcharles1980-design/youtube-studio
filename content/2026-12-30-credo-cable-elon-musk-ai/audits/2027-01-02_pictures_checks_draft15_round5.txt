@@ -1,58 +1,35 @@
 == near_copy
-rc 1
-FAIL NEARCOPY: cr_p06_02 (shown at 80.9 s) and cr_p33_05 (shown at 661.2 s) are near-copies (pHash distance 24, dHash distance 9 of 64; the limit is 10 / 10)
-WARN NEARCOPY: no built page holds these pictures, so their times are ESTIMATED from the narration words (the builder may set them differently)
-NEARCOPY: 293 pictures fingerprinted, 1 near-copy pair(s) (limit 10 / 10 of 64)
-NEAR_COPY: FAIL (1 FAIL, 1 WARN; R19 strict)
-== scene_similarity --embed
-rc 1
-WARN SCENES: advice: 202 pair(s) anywhere in the film look like one setting used twice (cosine over 0.8; look, keep or redraw one): cr_p11_11 + cr_p33_06 0.98, cr_p19_06 + cr_p32_02 0.96, cr_p12_03 + cr_p42_02 0.96, cr_p04_04 + cr_p37_05 0.96, cr_p17_05 + cr_p39_04 0.96, cr_p21_02 + cr_p26_02 0.95, cr_p20_01 + cr_p47_04 0.95, cr_p17_06 + cr_p28_02 0.95, cr_p06_01 + cr_p35_02 0.95, cr_p17_08 + cr_p29_02 0.95, cr_p18_08 + cr_p26_01 0.94, cr_p17_02 + cr_p25_01 0.94
-WARN SCENES: no built page holds these pictures, so their times are ESTIMATED from the narration words (the builder may set them differently)
-SCENES: 293 pictures, 104 scene types (biggest 12%), 1 same-scene pair(s) within 30 s, 202 pair(s) anywhere look alike (advice)
-SCENE_SIMILARITY: FAIL (1 FAIL, 2 WARN; R19 strict)
+NEAR_COPY: PASS (0 FAIL, 1 WARN; R19 strict)
+== scene_similarity
+SCENE_SIMILARITY: PASS (0 FAIL, 2 WARN; R19 strict)
 == shot_kind
-rc 1
-FAIL v5: two neighbouring number steps in one style: 1, e.g. P31 step 4 and P32 step 3 (T)
-WARN SHOTS: no built page holds these pictures, so their times are ESTIMATED from the narration words (the builder may set them differently)
-SHOTS: 293 of 293 pictures labelled, 10 chapter(s), 9 framing+kind combinations
-SHOT_KIND: FAIL (2 FAIL, 1 WARN; R19 strict)
+FAIL v5: neighbouring passages must differ in framing or light at the cut: 1, e.g. P1 to P2 (cr_p01_hall, cr_p02_boxed: wide, cool)
+SHOT_KIND: FAIL (1 FAIL, 1 WARN; R19 strict)
+== unique_images
+FAIL UNIQUE: how long pictures stay was NOT measured on a built page (build it: python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)
+UNIQUE_IMAGES: FAIL (1 FAIL, 5 WARN; R18 strict)
 == card_sources
-rc 0
+WARN CARD-SOURCES c1h: the source of rows c21 names no document we know; not judged
+WARN CARD-SOURCES c1s: the source of rows c20 names no document we know; not judged
+WARN CARD-SOURCES c2j: the source of rows c98 names no document we know; not judged
+WARN CARD-SOURCES c3a: the source of rows c208 names no document we know; not judged
+WARN CARD-SOURCES c3f: the source of rows c112, c208, c213 names no document we know; not judged
+WARN CARD-SOURCES c3i: the source of rows c112, c134, c249 names no document we know; not judged
+WARN CARD-SOURCES c3i: the source of rows c112, c208, c213 names no document we know; not judged
+WARN CARD-SOURCES c3i: the source of rows c112 names no document we know; not judged
+WARN CARD-SOURCES c4b: the source of rows c112 names no document we know; not judged
+WARN CARD-SOURCES c4b: the source of rows c44 names no document we know; not judged
+WARN CARD-SOURCES c4b: the source of rows c112, c134, c249 names no document we know; not judged
+WARN CARD-SOURCES c4b: the source of rows c134 names no document we know; not judged
 WARN CARD-SOURCES c6d: the source of rows c44 names no document we know; not judged
 WARN CARD-SOURCES c6h: the source of rows c141 names no document we know; not judged
 WARN CARD-SOURCES po2: the source of rows c134 names no document we know; not judged
 CARD-SOURCES: 65 figure(s) on screen judged in the scene file
-== unique_images
-rc 1
-WARN UNIQUE: graphic c5g.0 stays about 8.0 s; whether it keeps building is measured on the built page
-WARN UNIQUE: graphic c6h.0 stays about 7.7 s; whether it keeps building is measured on the built page
-UNIQUE: 6.10 different pictures a paragraph, 208 scene pictures; longest scene picture 5.97 s, longest graphic 8.01 s; times ESTIMATED
-UNIQUE_IMAGES: FAIL (2 FAIL, 5 WARN; R18 strict)
-== variety_check
-rc 1
-PICTURES PACK NOT READ: pictures_cloud_2026-12-30-credo-cable-elon-musk-ai_2356417b: it was built from commit 2356417b91a0 and 18 file(s) the film is made from differ now, e.g. content/2026-12-30-credo-cable-elon-musk-ai/visuals/SCENES.yaml. Run the pictures pack again for this commit.
-VARIETY layout share of pictures: full-bleed photo 66%, chart 28%, quote 5%, ?card 1%, timeline 0%
-FAIL VARIETY MOTION: no built page holds the scene file's pictures, so movement was NOT measured
-VARIETY: FAIL: 1 problems in 293 pictures
-== archive_sources
-rc 1
-FAIL ARCHIVE: chapter "Hook" shows real subjects (Musk) but has 0 archive item(s); at least 1 is needed
-WARN ARCHIVE: no package description yet, so the credit line of nasa_ksc_20200306_ph_awg07_0001 was not checked in it
-ARCHIVE: 1 archive item(s), 1 file(s), 2 chapter(s) with a real subject
-ARCHIVE_SOURCES: FAIL (2 FAIL, 1 WARN; R18 strict)
 == plan_holds
-rc 0
-WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (11:53.4-11:58.6): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 4.1 s into the chapter break (4:32.8-4:36.9): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 3.7 s into the chapter break (5:57.0-6:00.6): add a step or a `frac` reveal on the last line (P20)
 0 FAIL, 5 WARN, 0 LOW (plan holds: 4.5 s+ into a chapter break fails, 3.5 s+ warns; 5 s+ elsewhere warns)
 == note_screen
-rc 0
-WARN  NOTE-SCREEN: p45 (Payoff): 41 is in the note but not on screen (note: "The 2023 bars return, $54.3M falling to $32.1M, DOWN 41% IN ...")
-WARN  NOTE-SCREEN: p46 (Payoff): $645M is in the note but not on screen (note: "Two calendar pages: MARVELL'S CABLES, GENERAL SALE EXPECTED ...")
-WARN  NOTE-SCREEN: p46 (Payoff): $655M is in the note but not on screen (note: "Two calendar pages: MARVELL'S CABLES, GENERAL SALE EXPECTED ...")
 NOTE-SCREEN: 0 FAIL, 69 WARN (44 body paragraphs read)
 == ocr_check
-rc 0
-PASS  OCR-PICTURES: no unasked lettering read in 292 pictures
 2026-12-30-credo-cable-elon-musk-ai: 0 FAIL, 0 WARN
+== note_match
+2026-12-30-credo-cable-elon-musk-ai: 0 FAIL, 1 WARN

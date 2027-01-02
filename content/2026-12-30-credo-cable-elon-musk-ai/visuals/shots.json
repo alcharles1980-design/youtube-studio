@@ -1448,12 +1448,12 @@
   "setting": "a long packing line 2"
  },
  "cr_p29_06": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a forklift setting a 2"
+  "setting": "hands lifting coils in a box"
  },
  "cr_p29_07": {
   "framing": "wide",
@@ -1573,7 +1573,7 @@
   "angle": "aerial",
   "kind": "document",
   "tone": "warm",
-  "setting": "printed filing pages with 2"
+  "setting": "two hands holding report sheets"
  },
  "cr_p32_05": {
   "framing": "close",

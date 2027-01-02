@@ -4873,9 +4873,9 @@ scenes:
     - c45
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
       tone: warm
   source_line: 'Facts: Credo Form 10-Q, 2 Dec 2025; Credo Form 10-Q, 3 Mar 2026; Credo Form 10-K, 15 Jun 2026; Credo Form 10-Q, 2 Sep 2026; Credo Form 10-Q, 2 Dec 2026; our sum.'
