@@ -163,11 +163,10 @@ scenes:
     t: "On that reading: $2bn to its buyers' helper"
     k: "figure"
     at: "TR"
-    sh: w i g p w
-    set: "hand giving coins to a market stall"
-    s: "one hand pouring a stream of gold coins into another person’s open cupped hands, dark background, warm side light"
+    sh: m i g p w
+    set: "fan of banknotes beside a server board"
+    s: "a thick stack of plain banded banknotes being set down next to an open server circuit board on a grey desk, no readable print, side light."
     rows: ["c02", "c27"]
-    g: {"title": "ON THAT READING", "list": [{"n": 1, "text": "Nvidia puts $2bn in", "on": "So on"}, {"n": 2, "text": "Into a helper of its own buyers", "on": "a company"}]}
   - f: "that helps"
     id: "mv_p23_06"
     'on': "helps Nvidia's"
@@ -175,10 +174,9 @@ scenes:
     k: "key phrase"
     at: "BL"
     sh: m i g p c
-    set: "half filled shopping trolley"
-    s: "a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light"
+    set: "server rack with cables pulled out"
+    s: "an open data centre server rack with two of its server units pulled out and replaced by smaller custom boards, technician tool cart beside it, blue light."
     rows: ["c27"]
-    g: {"title": "ON THAT READING", "list": [{"n": 1, "text": "The company helps Nvidia's customers", "on": "that helps"}, {"n": 2, "text": "So they buy less from Nvidia", "on": "buy less"}]}
 - p: 24
   id: c4e
   headline: What Nvidia got for $2 billion

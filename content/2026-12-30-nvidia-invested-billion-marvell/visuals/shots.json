@@ -176,12 +176,12 @@
   "setting": "chip layout on a large monitor"
  },
  "mv_p01_31": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "medium",
+  "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "autumn leaves on a quiet road"
+  "setting": "open wall planner with autumn months"
  },
  "mv_p04_02": {
   "framing": "wide",
@@ -251,9 +251,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "keys passed between hands"
+  "setting": "share certificate passed across a desk"
  },
  "mv_p06_03": {
   "framing": "wide",
@@ -336,12 +336,12 @@
   "setting": "technology park aerial"
  },
  "mv_p09_02": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "medium",
+  "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "document",
   "tone": "cool",
-  "setting": "storm clouds over two roads"
+  "setting": "thick legal files on two sides of a desk"
  },
  "mv_p09_03": {
   "framing": "medium",
@@ -412,8 +412,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "clock hands pushed forward"
+  "tone": "cool",
+  "setting": "dated delivery boxes stacked too early"
  },
  "mv_p10_05": {
   "framing": "medium",
@@ -528,12 +528,12 @@
   "setting": "dim assembly hall"
  },
  "mv_p13_03": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "warm",
-  "setting": "two full jars and one empty"
+  "tone": "cool",
+  "setting": "half stopped chip packing line"
  },
  "mv_p14_01": {
   "framing": "wide",
@@ -627,9 +627,9 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "four closed folders on a table"
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "boardroom screen with four blank company tiles"
  },
  "mv_p17_04": {
   "framing": "wide",
@@ -666,26 +666,26 @@
  "mv_p18_04": {
   "framing": "medium",
   "place": "inside",
-  "angle": "ground",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "model factory, weights and coins"
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "ledger with calculator and company model"
  },
  "mv_p18_05": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "empty tightrope above a street"
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "one engineer at night in a big lab"
  },
  "mv_p18_06": {
   "framing": "close",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "all eggs one basket"
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "one very large processor among small chips"
  },
  "mv_p19_01": {
   "framing": "medium",
@@ -800,12 +800,12 @@
   "setting": "small sapling beside a tall young tree"
  },
  "mv_p21_02": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "puzzle pieces joining"
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two circuit board halves being joined"
  },
  "mv_p21_03": {
   "framing": "wide",
@@ -944,20 +944,20 @@
   "setting": "green graphics chip board"
  },
  "mv_p23_05": {
-  "framing": "wide",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "hand giving coins to a market stall"
+  "setting": "fan of banknotes beside a server board"
  },
  "mv_p23_06": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "half filled shopping trolley"
+  "setting": "server rack with cables pulled out"
  },
  "mv_p24_01": {
   "framing": "close",
@@ -1184,12 +1184,12 @@
   "setting": "hand putting last coin on a counter"
  },
  "mv_p28_02": {
-  "framing": "wide",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "hand holding a plain golden ticket"
+  "setting": "custom chips boxed for an order"
  },
  "mv_p28_03": {
   "framing": "wide",
@@ -1299,7 +1299,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "cool",
   "setting": "stacked trays of chips"
  },
@@ -1360,20 +1360,20 @@
   "setting": "ladder against a wall"
  },
  "mv_p30_05": {
-  "framing": "wide",
-  "place": "outside",
+  "framing": "medium",
+  "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "hot air balloon leaving the ground"
+  "setting": "trading screen with a rising line"
  },
  "mv_p30_06": {
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "price tag on a shelf"
+  "tone": "warm",
+  "setting": "chip trays with a blank discount sleeve"
  },
  "mv_p30_07": {
   "framing": "wide",
@@ -1416,12 +1416,12 @@
   "setting": "candle lit dinner table for two"
  },
  "mv_p31_30": {
-  "framing": "close",
+  "framing": "wide",
   "place": "inside",
-  "angle": "aerial",
-  "kind": "chart",
+  "angle": "ground",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "blank envelope and pen on leather"
+  "setting": "architects model of two linked tech buildings"
  },
  "mv_p31_02": {
   "framing": "close",
@@ -1451,9 +1451,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
-  "tone": "warm",
-  "setting": "stack of share certificates handed over"
+  "kind": "document",
+  "tone": "cool",
+  "setting": "two company folders being combined"
  },
  "mv_p31_06": {
   "framing": "medium",
@@ -1536,12 +1536,12 @@
   "setting": "open doors to an empty hall"
  },
  "mv_p32_06": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "speaker chair and glass"
+  "tone": "cool",
+  "setting": "conference stage with microphone and empty seats"
  },
  "mv_p32_07": {
   "framing": "close",
@@ -1563,9 +1563,9 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "two anchors one deeper"
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two trading screens with falling lines"
  },
  "mv_p32_10": {
   "framing": "medium",
@@ -1723,7 +1723,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "photo",
+  "kind": "chart",
   "tone": "warm",
   "setting": "four tied canvas bank bags"
  },
@@ -1736,12 +1736,12 @@
   "setting": "one seed on spoon"
  },
  "mv_p35_09": {
-  "framing": "medium",
+  "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "empty captain chair at wheel"
+  "setting": "empty head chair facing a server hall window"
  },
  "mv_p36_01": {
   "framing": "wide",
@@ -1753,11 +1753,11 @@
  },
  "mv_p36_02": {
   "framing": "medium",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "gold trophy cup on a shelf"
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "loading dock full of outgoing chip cartons"
  },
  "mv_p36_03": {
   "framing": "wide",
@@ -1784,12 +1784,12 @@
   "setting": "empty chip trays on a line"
  },
  "mv_p37_01": {
-  "framing": "medium",
-  "place": "inside",
+  "framing": "wide",
+  "place": "outside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "two large keys on ring"
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "three big loading doors in a long warehouse"
  },
  "mv_p37_02": {
   "framing": "close",
@@ -1911,14 +1911,6 @@
   "tone": "warm",
   "setting": "bridge halves nearly meeting"
  },
- "mv_p39_08": {
-  "framing": "close",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "jigsaw with one gap"
- },
  "mv_p40_02": {
   "framing": "medium",
   "place": "inside",
@@ -1939,9 +1931,9 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "savings jar with sprout"
+  "setting": "investor laptop with rising chart beside a chip"
  },
  "mv_p40_05": {
   "framing": "close",
@@ -1952,12 +1944,12 @@
   "setting": "finished accelerator boards in racks"
  },
  "mv_p40_06": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "three closed doors in row"
+  "kind": "document",
+  "tone": "warm",
+  "setting": "stack of filings with three colour tabs"
  },
  "mv_p41_01": {
   "framing": "wide",
@@ -1993,19 +1985,19 @@
  },
  "mv_p41_05": {
   "framing": "medium",
-  "place": "inside",
+  "place": "outside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "young tree in empty lot"
+  "setting": "new data centre shell under construction"
  },
  "mv_p41_06": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "tart slices on plates"
+  "angle": "aerial",
+  "kind": "document",
+  "tone": "warm",
+  "setting": "share certificates laid out in separate pieces"
  },
  "mv_p41_07": {
   "framing": "medium",
@@ -2074,18 +2066,18 @@
  "mv_p42_04": {
   "framing": "wide",
   "place": "outside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "river through a few dam gates"
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "delivery bay with very few trucks"
  },
  "mv_p43_01": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "chart",
+  "framing": "close",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
   "tone": "cool",
-  "setting": "ships leaving harbour"
+  "setting": "fibre cables of many colours into one switch"
  },
  "mv_p43_02": {
   "framing": "medium",

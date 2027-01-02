@@ -108,9 +108,9 @@ scenes:
     t: "Early 2016: trouble from two sides"
     k: "date"
     at: "TR"
-    sh: w o g p c
-    set: "storm clouds over two roads"
-    s: "a road forking in open country under two heavy dark storm fronts, dramatic light"
+    sh: m i g d c
+    set: "thick legal files on two sides of a desk"
+    s: "a company desk buried under two separate tall piles of legal case files, one on the left and one on the right, a computer chip alone in the middle, grey window light."
     rows: ["c112"]
     id: "mv_p09_02"
   - f: "A jury"
@@ -218,11 +218,10 @@ scenes:
     t: "But: some sales booked too early"
     k: "label"
     at: "BL"
-    sh: c i g p w
-    set: "clock hands pushed forward"
-    s: "a hand pushing forward the minute hand of a large old wall clock with plain marks instead of numbers, close, warm light"
+    sh: c i g p c
+    set: "dated delivery boxes stacked too early"
+    s: "a warehouse clerk hands stamping a sealed plain carton on a half packed line while the next cartons are still open and empty, cool light, close."
     rows: ["c114"]
-    people: true
   - f: "and \"significant"
     id: "mv_p10_05"
     'on': "significant pressure"

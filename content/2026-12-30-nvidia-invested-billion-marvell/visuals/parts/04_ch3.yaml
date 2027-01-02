@@ -22,11 +22,10 @@ scenes:
     t: "He says: four names on a slide"
     k: "date"
     at: "TR"
-    sh: m i g p w
-    set: "four closed folders on a table"
-    s: "exactly four closed coloured folders laid in a straight evenly spaced row on a polished dark boardroom table, leather chairs behind, warm light."
+    sh: m i g p c
+    set: "boardroom screen with four blank company tiles"
+    s: "a boardroom seen from the back with a large wall screen showing four plain empty coloured rectangles in a row, empty chairs, dim light, no lettering."
     rows: ["c138"]
-    g: {"title": "HIS SLIDE", "list": [{"n": 1, "text": "Four companies to consider", "on": "In December"}]}
   - f: "and Marvell went"
     id: "mv_p17_04"
     'on': "and Marvell"
@@ -84,15 +83,15 @@ scenes:
     g:
       rings:
       - {share: 0.85, shown: 85%, label: 'of Marvell''s enterprise value, by his account', claim: c145, 'on': '85', colour: yellow}
-  - f: whole company
-    'on': whole company
-    t: 'Enterprise value: debts added, cash off'
-    k: key phrase
-    at: BL
-    sh: m i g p c
-    set: model factory, weights and coins
-    s: a small model factory building on a wooden table between a heavy black iron weight on its left and a small pile of gold coins on its right, clean side light
-    rows: [c145, c317]
+  - f: "whole company"
+    'on': "whole company"
+    t: "Enterprise value: debts added, cash off"
+    k: "key phrase"
+    at: "BL"
+    sh: m i a d w
+    set: "ledger with calculator and company model"
+    s: "an accountants desk from above with an open ledger of blank ruled lines, a calculator, a stack of loan papers on one side and a small stack of cash on the other, a chip in the middle."
+    rows: ["c145", "c317"]
 - p: 18
   id: c3cb
   headline: Why he calls it a huge risk
@@ -103,21 +102,19 @@ scenes:
     t: "He has called it a huge risk"
     k: "key phrase"
     at: "TR"
-    sh: w o a p w
-    set: "empty tightrope above a street"
-    s: "a single empty thick steel cable stretched tight high above a city street at dusk, running from the near foreground far into the distance to another rooftop, long drop below, car lights blurred."
+    sh: w i g p c
+    set: "one engineer at night in a big lab"
+    s: "a single anonymous engineer seen from far behind, small in a large dark chip laboratory at night, one bench lamp on, huge empty room, wide."
     rows: ["c146"]
-    g: {"title": "IN HIS WORDS", "list": [{"n": 1, "text": "A huge risk", "on": "He's called"}]}
   - f: "and says nobody"
     'on': "nobody spends"
     t: "Most of the company on one deal"
     k: "key phrase"
     at: "BL"
-    sh: c o g p c
-    set: "all eggs one basket"
-    s: "a wicker basket holding all of many eggs on a narrow ledge, cool light"
+    sh: c i g p w
+    set: "one very large processor among small chips"
+    s: "one very large computer processor standing out in the middle of a green board with only tiny components around it, strong side light, close macro."
     rows: ["c146"]
-    g: {"title": "ONE DEAL", "list": [{"n": 1, "text": "Few spend so much of a company on one thing", "on": "and says"}]}
 - p: 19
   id: c3d
   headline: Reshaping the company
@@ -303,18 +300,17 @@ scenes:
     set: "small sapling beside a tall young tree"
     s: "a small sapling in a clay pot standing beside a much taller young tree in a larger clay pot, against a plain blue wall in bright sunlight, no lettering."
     rows: ["c139", "c140", "c141"]
-    g: {"title": "YEARLY SALES (OUR SUM)", "list": [{"n": 1, "text": "About three and a half times his first year", "on": "yearly sales"}]}
+    g: {"title": "YEARLY SALES", "bars": [{"label": "Year to Jan 2017", "value": 2317674000, "shown": "$2.3bn", "claim": "c139", "on": "yearly sales", "colour": "cyan"}, {"label": "Year to Jan 2026", "value": 8194600000, "shown": "$8.19bn", "claim": "c140", "on": "three and", "colour": "yellow"}]}
   - f: "in his first year"
     'on': "in his first"
     t: "Partly bought: Cavium added sales"
     k: "label"
     at: "TR"
-    sh: m i g p w
-    set: "puzzle pieces joining"
-    s: "large wooden puzzle pieces being pushed together on a table by two hands, warm light"
+    sh: c i g p c
+    set: "two circuit board halves being joined"
+    s: "two gloved hands sliding two green circuit board modules together into one longer board on a test bench, bright lab light, close."
     rows: ["c291"]
     id: "mv_p21_02"
-    g: {"title": "HOW SALES GREW", "list": [{"n": 1, "text": "Helped by companies he bought", "on": "in his"}]}
 - p: 21
   id: c3ib
   headline: A profit, with a one-off inside

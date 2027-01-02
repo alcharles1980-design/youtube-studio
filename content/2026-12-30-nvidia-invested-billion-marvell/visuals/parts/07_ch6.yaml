@@ -21,11 +21,10 @@ scenes:
     t: "A far bigger piece, in the end"
     k: "key phrase"
     at: "TR"
-    sh: c i a p w
-    set: "blank envelope and pen on leather"
-    s: "a large closed cream envelope with a red wax seal and a black fountain pen lying on a brown leather desk mat, seen from above, warm lamp."
+    sh: w i g p w
+    set: "architects model of two linked tech buildings"
+    s: "an architects white scale model of a technology campus, one building much larger than the other, joined by a new walkway, on a table under a lamp."
     rows: ["c210"]
-    g: {"title": "WHERE THE TALKS ENDED", "list": [{"n": 1, "text": "A far bigger piece of Marvell", "on": "that would"}]}
   - f: A week before
     id: mv_p31_02
     'on': he'd had
@@ -61,17 +60,16 @@ scenes:
     set: laser factory exterior
     s: a modern optics factory with tall windows under a clear evening sky
     rows: [c194]
-  - f: and pay for it
-    id: mv_p31_05
-    'on': pay for
-    t: 'Each Lumentum share: 4.5 Marvell shares'
-    k: figure
-    at: LB
-    sh: c i g p w
-    set: stack of share certificates handed over
-    s: a hand passing a thick stack of plain blank cream certificates tied with a red ribbon to another hand over a polished table, close
-    rows: [c48]
-    people: true
+  - f: "and pay for it"
+    id: "mv_p31_05"
+    'on': "pay for"
+    t: "Each Lumentum share: 4.5 Marvell shares"
+    k: "figure"
+    at: "LB"
+    sh: c i g d c
+    set: "two company folders being combined"
+    s: "two thick plain company document folders, one blue one grey, being tied together with a single band by two hands on a lawyers table, laser module beside them."
+    rows: ["c48"]
 - p: 31
   id: c6b
   headline: 'His case: AI is moving to light'
@@ -222,7 +220,7 @@ scenes:
     set: "wooden door key in a lock"
     s: "close view of a single brass key turning in the lock of a plain wooden office door, warm morning light."
     rows: ["c319", "c320", "c321", "c322"]
-    g: {"title": "NVIDIA'S CHIEF EXECUTIVE", "list": [{"n": 1, "text": "Reinstated 22 November 2026", "on": "and he"}]}
+    g: {"title": "NVIDIA'S CHIEF EXECUTIVE", "points": [{"when": "11 Nov 2026", "what": "resigns", "claim": "c321", "on": "and he"}, {"when": "22 Nov 2026", "what": "reinstated", "state": "on", "claim": "c322", "on": "reinstated"}]}
 - p: 32
   id: c6d
   headline: On stage with a UBS analyst
@@ -238,18 +236,18 @@ scenes:
     set: "open doors to an empty hall"
     s: "open double wooden doors of a hotel conference hall seen from the corridor, rows of empty chairs inside and a softly lit bare stage with a lectern at the far end."
     rows: [c203, c194]
-  - id: mv_p32_06
-    f: from the bank
-    'on': fairly negatively
-    t: '"The market reacted fairly negatively to the deal"'
-    k: quote
-    at: R
-    sh: m i g p w
-    set: speaker chair and glass
-    s: a single empty stage chair with a water glass on a side table, the right half dark curtain
-    rows: [c203, c259]
-    q: {who: UBS analyst, when: 2 December 2026, where: UBS conference}
-    small: 'Lumentum''s chief: "down in line with the market" (no company named)'
+  - id: "mv_p32_06"
+    f: "from the bank"
+    'on': "fairly negatively"
+    t: "\"The market reacted fairly negatively to the deal\""
+    k: "quote"
+    at: "R"
+    sh: w i g p c
+    set: "conference stage with microphone and empty seats"
+    s: "a small conference stage seen from the audience with two microphones on a table with water glasses, a plain blue backdrop, rows of seats in front."
+    rows: ["c203", "c259"]
+    q: {"who": "UBS analyst", "when": "2 December 2026", "where": "UBS conference"}
+    small: "Lumentum's chief: \"down in line with the market\" (no company named)"
 - p: 32
   id: c6e
   headline: Down more than the market, he said
@@ -281,11 +279,10 @@ scenes:
     t: "Fell about twice as much, he said"
     k: "figure"
     at: "TR"
-    sh: m i g p w
-    set: "two anchors one deeper"
-    s: "two iron anchors lying on a harbour floor seen through clear water, one much deeper"
+    sh: m i g p c
+    set: "two trading screens with falling lines"
+    s: "two large monitors side by side on a trading desk, each with one plain red falling line, the right one falling far steeper, no numbers and no words, dark room."
     rows: ["c258"]
-    g: {"title": "HE SAID", "list": [{"n": 1, "text": "Marvell's valuation fell about twice as much", "on": "had come"}]}
 - p: 32
   id: c6eb
   headline: 'Murphy: no sense waiting'
@@ -346,7 +343,7 @@ scenes:
     set: "bridge between two banks"
     s: "a single steel footbridge joining two river banks at dusk, cool light"
     rows: ["c42", "c283"]
-    g: {"title": "BOTH SIDES OF THE DEAL", "list": [{"n": 1, "text": "Nvidia had a stake in Marvell", "on": "But one"}, {"n": 2, "text": "And in Lumentum", "on": "Nvidia"}]}
+    g: {"title": "ONE INVESTOR, BOTH SIDES", "terms": [{"big": "NVIDIA", "small": "one investor", "claim": "c42", "on": "one investor", "colour": "green"}, {"big": "MARVELL", "small": "holds a stake", "claim": "c42", "on": "both sides", "colour": "cyan"}, {"big": "LUMENTUM", "small": "holds a stake", "claim": "c283", "on": "of this", "colour": "yellow"}], "ops": ["", ">", ">"]}
   - f: Four weeks before
     'on': 2 billion
     t: $2bn each, in March 2026
@@ -429,7 +426,7 @@ scenes:
     set: "two white chess knights"
     s: "exactly two white chess knights standing side by side alone on a plain dark table, nothing else, cool light, close"
     rows: ["c01", "c37", "c23"]
-    g: {"title": "WITHIN A MONTH", "list": [{"n": 1, "text": "Nvidia paid Lumentum", "on": "So Nvidia"}, {"n": 2, "text": "Nvidia paid Marvell", "on": "its own list"}]}
+    g: {"title": "ONE MONTH", "terms": [{"big": "NVIDIA", "small": "paid both", "claim": "c23", "on": "So Nvidia", "colour": "green"}, {"big": "LUMENTUM", "small": "a rival", "claim": "c37", "on": "two companies", "colour": "yellow"}, {"big": "MARVELL", "small": "a rival too", "claim": "c01", "on": "own list", "colour": "cyan"}], "ops": ["", ">", ">"]}
   - f: "and now one"
     'on': "one wants"
     t: "Now one wants to buy the other"
@@ -508,7 +505,7 @@ scenes:
     set: "molten gold poured into small moulds"
     s: "close side view of glowing molten gold being poured from one dark crucible into a row of small plain iron moulds on a workshop bench, bright orange glow, dark background, no person"
     rows: ["c48"]
-    g: {"title": "HOW THE SWAP WORKS", "list": [{"n": 1, "text": "Each Lumentum share becomes four and a half Marvell shares", "on": "Take Nvidia's"}]}
+    g: {"title": "HOW THE SWAP WORKS", "terms": [{"big": "LUMENTUM", "small": "each share", "claim": "c48", "on": "swap", "colour": "cyan"}, {"big": "4.5", "small": "Marvell shares", "claim": "c48", "on": "4.5", "colour": "yellow"}], "ops": ["", ">"]}
   - f: Marvell shares,
     'on': 12.9 million
     t: About 12.9m Marvell shares
@@ -576,15 +573,16 @@ scenes:
     s: a tall grain silo with a pyramid of grain at its foot under a warm sky
     rows: [c50]
     g: {design: number, id: c50, label: 'Marvell shares, at most (our sum)', places: 1, about: true}
-  - f: for the 4 billion
-    'on': 4 billion
-    t: For the $4bn already paid
-    k: figure
-    at: TR
+  - f: "for the 4 billion"
+    'on': "4 billion"
+    t: "For the $4bn already paid"
+    k: "figure"
+    at: "TR"
     sh: m i g p w
-    set: four tied canvas bank bags
-    s: four full plain canvas money bags tied shut with rope in one row on a stone floor, warm light
-    rows: [c257]
+    set: "four tied canvas bank bags"
+    s: "four full plain canvas money bags tied shut with rope in one row on a stone floor, warm light"
+    rows: ["c257"]
+    g: {"title": "ALREADY PAID BY NVIDIA", "terms": [{"big": "$4bn", "small": "for the two stakes", "claim": "c257", "on": "for the", "colour": "yellow"}], "ops": [""]}
 - p: 35
   id: c6kb
   headline: Still a small slice
@@ -608,8 +606,7 @@ scenes:
     t: "More of Marvell, far from running it"
     k: "key phrase"
     at: "BL"
-    sh: m i g p c
-    set: "empty captain chair at wheel"
-    s: "an empty captain chair at a ship wheel on a bright bridge"
+    sh: w i g p c
+    set: "empty head chair facing a server hall window"
+    s: "an empty black executive chair facing a wide window that looks down into a bright data centre hall, seen from behind the chair."
     rows: ["c296"]
-    g: {"title": "WHAT IT WOULD MEAN", "list": [{"n": 1, "text": "More of Marvell", "on": "more of"}, {"n": 2, "text": "A long way from running it", "on": "long way"}]}

@@ -23,11 +23,10 @@ scenes:
     t: "The latest quarter"
     k: "date"
     at: "BL"
-    sh: w o g p w
-    set: "autumn leaves on a quiet road"
-    s: "a quiet country road covered in orange autumn leaves between bare trees, low morning sun, nobody there."
+    sh: m i g p w
+    set: "open wall planner with autumn months"
+    s: "a large paper wall planner with empty day squares, three neighbouring month columns highlighted in yellow marker, on an office wall beside a chip wafer in a frame, morning light, no letters or numbers."
     rows: ["c170"]
-    g: {"title": "THE QUARTER", "list": [{"n": 1, "text": "Its latest three months", "on": "In the"}]}
   - f: "it sold"
     'on': "3.16 billion"
     t: "$3.16bn of sales, Aug to Oct 2026"
@@ -131,9 +130,8 @@ scenes:
     k: "key phrase"
     at: "BL"
     sh: c i g p w
-    set: "keys passed between hands"
-    s: "two hands passing a ring of plain brass keys across a dark wooden counter, close"
-    g: {"title": "THE SECOND QUESTION", "list": [{"n": 1, "text": "What did he hand over to keep it going?", "on": "and what"}]}
+    set: "share certificate passed across a desk"
+    s: "one hand passing a cream share certificate with a gold border and no lettering across a dark desk to another hand, a computer chip lying on the desk, warm lamp, close."
   - f: The company he
     'on': over began
     t: It began at a kitchen table

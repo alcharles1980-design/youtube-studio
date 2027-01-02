@@ -16,18 +16,17 @@ scenes:
     set: "hand putting last coin on a counter"
     s: "a hand sliding one tall stack of gold coins across a dark polished counter toward the viewer, warm light, close"
     rows: ["c02"]
-    g: {"title": "TWO DEALS", "list": [{"n": 1, "text": "Nvidia paid for its stake", "on": "Nvidia had"}]}
+    g: {"title": "IN CASH", "terms": [{"big": "NVIDIA", "small": "paid", "claim": "c02", "on": "Nvidia had", "colour": "green"}, {"big": "MARVELL", "small": "sold a stake", "claim": "c02", "on": "paid for", "colour": "cyan"}], "ops": ["", ">"]}
   - f: "Google was offered"
     id: "mv_p28_02"
     'on': "Marvell shares"
     t: "Google: a right to buy Marvell shares"
     k: "figure"
     at: "TR"
-    sh: w i g p w
-    set: "hand holding a plain golden ticket"
-    s: "a hand holding up one plain shiny golden ticket with empty surface in front of a closed glass door at night, warm glow behind"
+    sh: m i g p w
+    set: "custom chips boxed for an order"
+    s: "open shipping cartons lined with grey foam holding rows of square black computer chips on a warehouse table, bright daylight."
     rows: ["c63"]
-    g: {"title": "GOOGLE", "list": [{"n": 1, "text": "A right to buy Marvell shares", "on": "Google was"}, {"n": 2, "text": "Earned mostly by ordering chips", "on": "ordering"}]}
   - f: In July 2026
     id: mv_p28_03
     'on': a commercial
@@ -139,7 +138,7 @@ scenes:
     set: "sealed envelope on dark wood"
     s: "a closed thick cream envelope with a smooth gold wax seal being handed from one person to another over dark wood, only the hands visible, close"
     rows: ["c63"]
-    g: {"title": "A WARRANT", "list": [{"n": 1, "text": "A right to buy Marvell shares", "on": "In August"}]}
+    g: {"title": "MARVELL'S FORM 8-K, 19 AUG 2026", "lines": [{"text": "the Company issued to Google a warrant", "on": "Google"}]}
   - f: a right to buy
     id: mv_p29_02
     'on': 59 million
@@ -202,6 +201,7 @@ scenes:
     set: "stacked trays of chips"
     s: "many black plastic trays filled with neat rows of identical small square chips, trays stacked in a factory store, close up, warm light."
     rows: ["c65"]
+    g: {"title": "THE LOYALTY CARD", "terms": [{"big": "240", "small": "steps, one batch of shares each", "claim": "c65", "on": "240", "colour": "yellow"}], "ops": [""]}
 - p: 29
   id: c5f
   headline: Filling the whole card
@@ -234,7 +234,7 @@ scenes:
     set: "long empty road to a far horizon"
     s: "a dead straight empty road running through snow covered plains to a far distant horizon, January morning light, wide view"
     rows: ["c309"]
-    g: {"title": "THE DEADLINE", "list": [{"n": 1, "text": "End of January 2033", "on": "by the"}]}
+    g: {"title": "", "points": [{"when": "Aug 2026", "what": "starts", "claim": "c309", "on": "by the"}, {"when": "Jan 2033", "what": "deadline", "state": "on", "claim": "c309", "on": "January"}]}
 - p: 29
   id: c5fb
   headline: A year of that beats all its sales
@@ -281,7 +281,7 @@ scenes:
     set: "shopper passing full shelves"
     s: "a shopper seen from behind standing still with an empty basket in front of long shelves of plain white boxes, hands at sides, undecided, cool light"
     rows: ["c67"]
-    g: {"title": "THE FILING'S WORD", "list": [{"n": 1, "text": "The purchases are discretionary", "on": "That's a"}]}
+    g: {"title": "THE FILING", "lines": [{"text": "vest based on discretionary purchases", "on": "The filing"}]}
   - f: "so Google"
     'on': "Google doesn't"
     t: "Google does not have to buy"
@@ -324,20 +324,19 @@ scenes:
     t: "It pays only if the shares rise"
     k: "key phrase"
     at: "TR"
-    sh: w o g p c
-    set: "hot air balloon leaving the ground"
-    s: "one bright red hot air balloon just lifting off a green field under a cloudy morning sky, burner flame glowing, plain cloth"
-    rows: ["c76"]
-    g: {"title": "WHEN IT PAYS", "list": [{"n": 1, "text": "Only if Marvell's shares rise", "on": "right only"}]}
-  - f: Even so
-    'on': discount
-    t: 'Our view: a discount, paid in rights'
-    k: key phrase
-    at: BL
     sh: m i g p c
-    set: price tag on a shelf
-    s: a blank price tag with a string tied around a plain box on a shop shelf
-    rows: [c71, c75]
+    set: "trading screen with a rising line"
+    s: "a single computer monitor on a dark desk showing one simple rising green line chart with no numbers and no words, keyboard below, cool room."
+    rows: ["c76"]
+  - f: "Even so"
+    'on': "discount"
+    t: "Our view: a discount, paid in rights"
+    k: "key phrase"
+    at: "BL"
+    sh: m i g p w
+    set: "chip trays with a blank discount sleeve"
+    s: "a sales counter in an electronics distributor with a tray of computer chips and a plain contract folder being pushed across it by one hand, warm light."
+    rows: ["c71", "c75"]
 - p: 30
   id: c5i
   headline: What the accounts valued it at
@@ -362,7 +361,7 @@ scenes:
     set: "scissors cutting a paper strip"
     s: "scissors cutting the end off a long strip of paper, close"
     rows: ["c71"]
-    g: {"title": "IN THE ACCOUNTS", "list": [{"n": 1, "text": "Taken off sales as Google buys", "on": "that off"}]}
+    g: {"title": "THE 10-Q", "lines": [{"text": "a reduction to revenue", "on": "that off"}]}
 - p: 30
   id: c5j
   headline: Others got rights too

@@ -96,11 +96,11 @@ scenes:
     t: "More than a third had gone"
     k: "figure"
     at: "LB"
-    sh: m i g p w
-    set: "two full jars and one empty"
-    s: "three identical large glass jars in a straight row on a wooden shelf, the left and middle jars full of coins, the right jar completely empty, warm side light."
+    sh: w i g p c
+    set: "half stopped chip packing line"
+    s: "a chip packing factory line where half the conveyor is empty and dark and half carries trays of black chips, cool light, wide."
     rows: ["c270"]
-    g: {"title": "SALES", "list": [{"n": 1, "text": "More than a third had gone", "on": "third of"}]}
+    g: {"title": "SALES HAD BEEN FALLING", "terms": [{"big": "36%", "small": "of sales gone (our sum)", "claim": "c270", "on": "third", "colour": "orange"}], "ops": [""]}
 - p: 14
   id: c2d
   headline: The big success was a toy
@@ -180,7 +180,7 @@ scenes:
     set: "single gold coin among silver"
     s: "one small gold coin alone beside a long row of silver coins on dark slate"
     rows: ["c134"]
-    g: {"title": "BY HIS COUNT", "list": [{"n": 1, "text": "Data centres: under 10% of sales", "on": "But by"}]}
+    g: {"title": "BY HIS COUNT", "terms": [{"big": "under 10%", "small": "of sales came from data centres", "claim": "c134", "on": "less than", "colour": "yellow"}], "ops": [""]}
 - p: 16
   id: c2f
   headline: A plan to cut about 900 jobs

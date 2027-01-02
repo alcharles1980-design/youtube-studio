@@ -147,10 +147,11 @@ images:
     people: true
   mv_p01_31:
     p: 4
-    note: a quiet country road covered in orange autumn leaves between bare trees, low morning sun, nobody there..
+    note: a large paper wall planner with empty day squares, three neighbouring month columns highlighted in yellow marker, on an office wall beside a chip wafer in a frame, morning light, no letters or
+      numbers..
     w: 1920
     h: 1088
-    setting: autumn leaves on a quiet road
+    setting: open wall planner with autumn months
   mv_p04_02:
     p: 4
     note: a long chip factory clean room with yellow light, robot arms carrying shiny round silicon wafers, workers in white suits far off.
@@ -202,10 +203,10 @@ images:
     setting: processor placed on a test board
   mv_p06_02:
     p: 6
-    note: two hands passing a ring of plain brass keys across a dark wooden counter, close.
+    note: one hand passing a cream share certificate with a gold border and no lettering across a dark desk to another hand, a computer chip lying on the desk, warm lamp, close..
     w: 1920
     h: 1088
-    setting: keys passed between hands
+    setting: share certificate passed across a desk
   mv_p06_03:
     p: 6
     note: a 1990s suburban kitchen at night, one warm lamp over an empty wooden table, dark window.
@@ -269,10 +270,10 @@ images:
     setting: technology park aerial
   mv_p09_02:
     p: 9
-    note: a road forking in open country under two heavy dark storm fronts, dramatic light.
+    note: a company desk buried under two separate tall piles of legal case files, one on the left and one on the right, a computer chip alone in the middle, grey window light..
     w: 1920
     h: 1088
-    setting: storm clouds over two roads
+    setting: thick legal files on two sides of a desk
   mv_p09_03:
     p: 9
     note: an empty wood panelled American courtroom, judge bench and jury box, late sun through tall windows.
@@ -324,11 +325,10 @@ images:
     setting: magnifier over ledger pages
   mv_p10_04:
     p: 10
-    note: a hand pushing forward the minute hand of a large old wall clock with plain marks instead of numbers, close, warm light.
+    note: a warehouse clerk hands stamping a sealed plain carton on a half packed line while the next cartons are still open and empty, cool light, close..
     w: 1920
     h: 1088
-    setting: clock hands pushed forward
-    people: true
+    setting: dated delivery boxes stacked too early
   mv_p10_05:
     p: 10
     note: one tired office worker seen from behind alone at a desk late at night, head in hands, towers of plain folders on both sides, one lamp, dark window on the right.
@@ -418,10 +418,10 @@ images:
     setting: dim assembly hall
   mv_p13_03:
     p: 13
-    note: three identical large glass jars in a straight row on a wooden shelf, the left and middle jars full of coins, the right jar completely empty, warm side light..
+    note: a chip packing factory line where half the conveyor is empty and dark and half carries trays of black chips, cool light, wide..
     w: 1920
     h: 1088
-    setting: two full jars and one empty
+    setting: half stopped chip packing line
   mv_p14_01:
     p: 14
     note: a long meeting room table set for a briefing with closed notebooks, glasses of water and a coffee pot, empty chairs pushed back, morning light through tall windows..
@@ -490,10 +490,10 @@ images:
     setting: shop window of circuit boards
   mv_p17_02:
     p: 17
-    note: exactly four closed coloured folders laid in a straight evenly spaced row on a polished dark boardroom table, leather chairs behind, warm light..
+    note: a boardroom seen from the back with a large wall screen showing four plain empty coloured rectangles in a row, empty chairs, dim light, no lettering..
     w: 1920
     h: 1088
-    setting: four closed folders on a table
+    setting: boardroom screen with four blank company tiles
   mv_p17_04:
     p: 17
     note: three different square computer chips, each in its own small open black tray, in a row on a white laboratory bench, seen from above..
@@ -520,22 +520,22 @@ images:
     setting: coins almost all moved
   mv_p18_04:
     p: 18
-    note: a small model factory building on a wooden table between a heavy black iron weight on its left and a small pile of gold coins on its right, clean side light.
+    note: an accountants desk from above with an open ledger of blank ruled lines, a calculator, a stack of loan papers on one side and a small stack of cash on the other, a chip in the middle..
     w: 1920
     h: 1088
-    setting: model factory, weights and coins
+    setting: ledger with calculator and company model
   mv_p18_05:
     p: 18
-    note: a single empty thick steel cable stretched tight high above a city street at dusk, running from the near foreground far into the distance to another rooftop, long drop below, car lights blurred..
+    note: a single anonymous engineer seen from far behind, small in a large dark chip laboratory at night, one bench lamp on, huge empty room, wide..
     w: 1920
     h: 1088
-    setting: empty tightrope above a street
+    setting: one engineer at night in a big lab
   mv_p18_06:
     p: 18
-    note: a wicker basket holding all of many eggs on a narrow ledge, cool light.
+    note: one very large computer processor standing out in the middle of a green board with only tiny components around it, strong side light, close macro..
     w: 1920
     h: 1088
-    setting: all eggs one basket
+    setting: one very large processor among small chips
   mv_p19_01:
     p: 19
     note: two hands shaking over signed blank contracts on a glass table, morning light.
@@ -624,10 +624,10 @@ images:
     setting: small sapling beside a tall young tree
   mv_p21_02:
     p: 21
-    note: large wooden puzzle pieces being pushed together on a table by two hands, warm light.
+    note: two gloved hands sliding two green circuit board modules together into one longer board on a test bench, bright lab light, close..
     w: 1920
     h: 1088
-    setting: puzzle pieces joining
+    setting: two circuit board halves being joined
   mv_p21_03:
     p: 21
     note: a tall clear glass vase filled to the brim with gold coins on a bright sunlit office desk, warm morning light.
@@ -737,16 +737,16 @@ images:
     setting: green graphics chip board
   mv_p23_05:
     p: 23
-    note: one hand pouring a stream of gold coins into another person’s open cupped hands, dark background, warm side light.
+    note: a thick stack of plain banded banknotes being set down next to an open server circuit board on a grey desk, no readable print, side light..
     w: 1920
     h: 1088
-    setting: hand giving coins to a market stall
+    setting: fan of banknotes beside a server board
   mv_p23_06:
     p: 23
-    note: a shopping trolley holding only a few circuit boards in an empty warehouse aisle, cool light.
+    note: an open data centre server rack with two of its server units pulled out and replaced by smaller custom boards, technician tool cart beside it, blue light..
     w: 1920
     h: 1088
-    setting: half filled shopping trolley
+    setting: server rack with cables pulled out
   mv_p24_01:
     p: 24
     note: one sheet of thick plain cream paper with a red ribbon and a smooth blank red wax seal, a black fountain pen beside it, warm light, close.
@@ -920,10 +920,10 @@ images:
     setting: hand putting last coin on a counter
   mv_p28_02:
     p: 28
-    note: a hand holding up one plain shiny golden ticket with empty surface in front of a closed glass door at night, warm glow behind.
+    note: open shipping cartons lined with grey foam holding rows of square black computer chips on a warehouse table, bright daylight..
     w: 1920
     h: 1088
-    setting: hand holding a plain golden ticket
+    setting: custom chips boxed for an order
   mv_p28_03:
     p: 28
     note: aerial view of a modern glass technology campus surrounded by trees, overcast.
@@ -1054,16 +1054,16 @@ images:
     setting: ladder against a wall
   mv_p30_05:
     p: 30
-    note: one bright red hot air balloon just lifting off a green field under a cloudy morning sky, burner flame glowing, plain cloth.
+    note: a single computer monitor on a dark desk showing one simple rising green line chart with no numbers and no words, keyboard below, cool room..
     w: 1920
     h: 1088
-    setting: hot air balloon leaving the ground
+    setting: trading screen with a rising line
   mv_p30_06:
     p: 30
-    note: a blank price tag with a string tied around a plain box on a shop shelf.
+    note: a sales counter in an electronics distributor with a tray of computer chips and a plain contract folder being pushed across it by one hand, warm light..
     w: 1920
     h: 1088
-    setting: price tag on a shelf
+    setting: chip trays with a blank discount sleeve
   mv_p30_07:
     p: 30
     note: a warm accountant’s study with stacked ledgers and a brass lamp.
@@ -1097,10 +1097,10 @@ images:
     setting: candle lit dinner table for two
   mv_p31_30:
     p: 31
-    note: a large closed cream envelope with a red wax seal and a black fountain pen lying on a brown leather desk mat, seen from above, warm lamp..
+    note: an architects white scale model of a technology campus, one building much larger than the other, joined by a new walkway, on a table under a lamp..
     w: 1920
     h: 1088
-    setting: blank envelope and pen on leather
+    setting: architects model of two linked tech buildings
   mv_p31_02:
     p: 31
     note: two small espresso cups on saucers and two folded napkins on a round cafe table beside a rain streaked window at night, two empty chairs pulled out, warm amber lamp..
@@ -1121,11 +1121,10 @@ images:
     setting: laser factory exterior
   mv_p31_05:
     p: 31
-    note: a hand passing a thick stack of plain blank cream certificates tied with a red ribbon to another hand over a polished table, close.
+    note: two thick plain company document folders, one blue one grey, being tied together with a single band by two hands on a lawyers table, laser module beside them..
     w: 1920
     h: 1088
-    setting: stack of share certificates handed over
-    people: true
+    setting: two company folders being combined
   mv_p31_06:
     p: 31
     note: a thick bundle of optical fibre glowing bright white blue in a dark server rack.
@@ -1189,10 +1188,10 @@ images:
     setting: open doors to an empty hall
   mv_p32_06:
     p: 32
-    note: a single empty stage chair with a water glass on a side table, the right half dark curtain.
+    note: a small conference stage seen from the audience with two microphones on a table with water glasses, a plain blue backdrop, rows of seats in front..
     w: 1920
     h: 1088
-    setting: speaker chair and glass
+    setting: conference stage with microphone and empty seats
   mv_p32_07:
     p: 32
     note: several trading desk monitors in a dim room showing only falling red line charts with no numbers and no words, empty chair, shallow focus..
@@ -1207,10 +1206,10 @@ images:
     setting: analyst desk with calculator and charts
   mv_p32_09:
     p: 32
-    note: two iron anchors lying on a harbour floor seen through clear water, one much deeper.
+    note: two large monitors side by side on a trading desk, each with one plain red falling line, the right one falling far steeper, no numbers and no words, dark room..
     w: 1920
     h: 1088
-    setting: two anchors one deeper
+    setting: two trading screens with falling lines
   mv_p32_10:
     p: 32
     note: two different green circuit boards side by side on a white table with a pencil lying across an open blank notepad between them, seen from above..
@@ -1340,10 +1339,10 @@ images:
     setting: one seed on spoon
   mv_p35_09:
     p: 35
-    note: an empty captain chair at a ship wheel on a bright bridge.
+    note: an empty black executive chair facing a wide window that looks down into a bright data centre hall, seen from behind the chair..
     w: 1920
     h: 1088
-    setting: empty captain chair at wheel
+    setting: empty head chair facing a server hall window
   mv_p36_01:
     p: 36
     note: a telephone headset resting on a tidy office desk beside a laptop showing a rising plain line chart with no words or numbers, early morning window light..
@@ -1352,10 +1351,10 @@ images:
     setting: headset on a results call desk
   mv_p36_02:
     p: 36
-    note: one large shining gold trophy cup with two handles on a dark wooden shelf, bright light from above, plain surface.
+    note: a busy loading dock stacked high with sealed plain cartons on pallets being wheeled into open trucks, morning sun, wide..
     w: 1920
     h: 1088
-    setting: gold trophy cup on a shelf
+    setting: loading dock full of outgoing chip cartons
   mv_p36_03:
     p: 36
     note: a winding stone path climbing a steep hill toward a bright summit.
@@ -1376,10 +1375,10 @@ images:
     setting: empty chip trays on a line
   mv_p37_01:
     p: 37
-    note: two large old keys on a thin ring, on dark slate.
+    note: a very long warehouse wall with many closed loading doors and only three open with lit trucks in them, dusk, wide..
     w: 1920
     h: 1088
-    setting: two large keys on ring
+    setting: three big loading doors in a long warehouse
   mv_p37_02:
     p: 37
     note: one enormous plain cardboard box standing among many tiny plain boxes on a warehouse floor, warm light, wide.
@@ -1472,12 +1471,6 @@ images:
     w: 1920
     h: 1088
     setting: bridge halves nearly meeting
-  mv_p39_08:
-    p: 39
-    note: a nearly finished plain jigsaw with one piece missing, cool light.
-    w: 1920
-    h: 1088
-    setting: jigsaw with one gap
   mv_p40_02:
     p: 40
     note: two small black laser modules bolted to a metal optical bench facing each other from opposite sides, their two thin green beams meeting in the middle, dark laboratory..
@@ -1492,10 +1485,10 @@ images:
     setting: laser cutting steel with sparks
   mv_p40_04:
     p: 40
-    note: a glass jar nearly full of coins with a little green plant growing from it.
+    note: a laptop on a bright desk showing a plain rising blue line with no numbers or words, a computer processor resting beside the trackpad, close..
     w: 1920
     h: 1088
-    setting: savings jar with sprout
+    setting: investor laptop with rising chart beside a chip
   mv_p40_05:
     p: 40
     note: rows of finished green computer accelerator boards standing in a factory test rack with small green lights, long perspective, bright light..
@@ -1504,10 +1497,10 @@ images:
     setting: finished accelerator boards in racks
   mv_p40_06:
     p: 40
-    note: three identical closed wooden doors side by side in a pale corridor.
+    note: a tall neat stack of plain printed filing booklets with three coloured page tabs sticking out, reading glasses on top, lamp light, close..
     w: 1920
     h: 1088
-    setting: three closed doors in row
+    setting: stack of filings with three colour tabs
   mv_p41_01:
     p: 41
     note: one empty black executive chair at the head of a long polished boardroom table, turned toward a bright wide window, seen from the far end of the table..
@@ -1534,16 +1527,16 @@ images:
     setting: two halls linked by road
   mv_p41_05:
     p: 41
-    note: a sturdy young tree grown in a former empty lot, golden light.
+    note: a new data centre building under construction with steel frame, cranes and cooling units being lifted in, clear evening sky, wide..
     w: 1920
     h: 1088
-    setting: young tree in empty lot
+    setting: new data centre shell under construction
   mv_p41_06:
     p: 41
-    note: a round tart with several slices already lifted onto small plates, side light.
+    note: several cream share certificates with gold borders and no lettering spread apart across a dark boardroom table, a few computer chips between them, overhead view..
     w: 1920
     h: 1088
-    setting: tart slices on plates
+    setting: share certificates laid out in separate pieces
   mv_p41_07:
     p: 41
     note: several plain share certificates fanned out on a dark table.
@@ -1595,16 +1588,16 @@ images:
     setting: open blank diary with ribbon
   mv_p42_04:
     p: 42
-    note: a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light.
+    note: a large distribution centre yard at night with only two trucks at a long row of bays, floodlights, seen from above..
     w: 1920
     h: 1088
-    setting: river through a few dam gates
+    setting: delivery bay with very few trucks
   mv_p43_01:
     p: 43
-    note: a busy harbour with ships leaving in many directions seen from above at morning.
+    note: bundles of many different coloured network cables arriving from several directions into one central network switch, close, clean light..
     w: 1920
     h: 1088
-    setting: ships leaving harbour
+    setting: fibre cables of many colours into one switch
   mv_p43_02:
     p: 43
     note: two people seen from behind shaking hands in a bright modern lobby.

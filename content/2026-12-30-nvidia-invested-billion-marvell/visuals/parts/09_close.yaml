@@ -67,11 +67,10 @@ scenes:
     t: "Do sales still run through a few names?"
     k: "key phrase"
     at: "TR"
-    sh: w o g p w
-    set: "river through a few dam gates"
-    s: "a whole wide river forced through just three open gates of a big concrete dam, white water, seen from above, clear light"
+    sh: w o a p c
+    set: "delivery bay with very few trucks"
+    s: "a large distribution centre yard at night with only two trucks at a long row of bays, floodlights, seen from above."
     rows: ["c232"]
-    g: {"title": "WHAT THEY WILL SHOW", "list": [{"n": 1, "text": "Do sales still run through few names?", "on": "They'll show"}]}
 - p: 43
   id: cz2
   headline: Still the Switzerland?
@@ -82,11 +81,10 @@ scenes:
     t: "Nvidia's stake hasn't stopped other work"
     k: "key phrase"
     at: "BL"
-    sh: w o a p c
-    set: "ships leaving harbour"
-    s: "a busy harbour with ships leaving in many directions seen from above at morning"
+    sh: c i g p c
+    set: "fibre cables of many colours into one switch"
+    s: "bundles of many different coloured network cables arriving from several directions into one central network switch, close, clean light."
     rows: ["c01", "c60"]
-    g: {"title": "SINCE THE STAKE", "list": [{"n": 1, "text": "Marvell still works with others", "on": "Nvidia's stake"}]}
   - f: Four months
     'on': it made
     t: 'Four months later: the Google deal'

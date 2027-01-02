@@ -20,11 +20,10 @@ scenes:
     t: "A record quarter for sales"
     k: "figure"
     at: "TR"
-    sh: m i g p c
-    set: "gold trophy cup on a shelf"
-    s: "one large shining gold trophy cup with two handles on a dark wooden shelf, bright light from above, plain surface"
+    sh: m o g p w
+    set: "loading dock full of outgoing chip cartons"
+    s: "a busy loading dock stacked high with sealed plain cartons on pallets being wheeled into open trucks, morning sun, wide."
     rows: ["c170"]
-    g: {"title": "THE QUARTER", "list": [{"n": 1, "text": "Record sales for Marvell", "on": "Marvell had"}]}
 - p: 36
   id: c7ab
   headline: A raised forecast
@@ -76,12 +75,11 @@ scenes:
     t: "Its report that day"
     k: "label"
     at: "TR"
-    sh: m i g p w
-    set: "two large keys on ring"
-    s: "two large old keys on a thin ring, on dark slate"
+    sh: w o g p c
+    set: "three big loading doors in a long warehouse"
+    s: "a very long warehouse wall with many closed loading doors and only three open with lit trucks in them, dusk, wide."
     rows: ["c230", "c231"]
     id: "mv_p37_01"
-    g: {"title": "THE REPORT THAT DAY", "list": [{"n": 1, "text": "How few names do the buying", "on": "Marvell's report"}]}
   - f: "In that same"
     'on': "22 percent"
     t: "One unnamed customer: 22% of sales"
@@ -198,7 +196,7 @@ scenes:
     set: "chess king handed across the board"
     s: "a hand handing a gold chess king across the board to the opponent, dark background, one lamp, close"
     rows: ["c02", "c23"]
-    g: {"title": "THE PUZZLE", "list": [{"n": 1, "text": "Nvidia put money into a competitor", "on": "So why"}]}
+    g: {"title": "WHO PAID WHOM", "terms": [{"big": "NVIDIA", "small": "paid $2 billion", "claim": "c02", "on": "did Nvidia", "colour": "green"}, {"big": "MARVELL", "small": "on its competitor list", "claim": "c23", "on": "competitor", "colour": "cyan"}], "ops": ["", ">"]}
   - f: "Huang's own"
     'on': "is that"
     t: "Huang's answer: it grows Nvidia's ecosystem"
@@ -265,16 +263,7 @@ scenes:
     set: "bridge halves nearly meeting"
     s: "a bridge under construction with both halves nearly meeting, warm light"
     rows: ["c10", "c16"]
-    g: {"title": "WHAT THE READING FITS", "list": [{"n": 1, "text": "What the two agreed to build", "on": "It fits"}, {"n": 2, "text": "What Huang said in Taipei", "on": "Huang said"}]}
-  - f: "That still"
-    'on': "That still"
-    t: "Still not proof"
-    k: "key phrase"
-    at: "BL"
-    sh: c i g p c
-    set: "jigsaw with one gap"
-    s: "a nearly finished plain jigsaw with one piece missing, cool light"
-    g: {"title": "OUR READING", "list": [{"n": 1, "text": "Still not proof", "on": "That still"}]}
+    g: {"title": "WHAT THE READING FITS", "list": [{"n": 1, "text": "What the two agreed to build", "on": "It fits"}, {"n": 2, "text": "What Huang said in Taipei", "on": "Huang said"}, {"n": 3, "text": "Still not proof", "on": "That still"}]}
 - p: 40
   id: c7f
   headline: Two more readings
@@ -312,10 +301,9 @@ scenes:
     k: "key phrase"
     at: "BL"
     sh: m i g p w
-    set: "savings jar with sprout"
-    s: "a glass jar nearly full of coins with a little green plant growing from it"
+    set: "investor laptop with rising chart beside a chip"
+    s: "a laptop on a bright desk showing a plain rising blue line with no numbers or words, a computer processor resting beside the trackpad, close."
     rows: ["c276"]
-    g: {"title": "READING THREE", "list": [{"n": 1, "text": "Nvidia expects to make money on the stake", "on": "The third"}]}
   - f: "Huang himself"
     id: "mv_p40_05"
     'on': "fantastic"
@@ -333,11 +321,10 @@ scenes:
     t: "Nothing we read rules any out"
     k: "key phrase"
     at: "TR"
-    sh: m i g p c
-    set: "three closed doors in row"
-    s: "three identical closed wooden doors side by side in a pale corridor"
+    sh: c i g d w
+    set: "stack of filings with three colour tabs"
+    s: "a tall neat stack of plain printed filing booklets with three coloured page tabs sticking out, reading glasses on top, lamp light, close."
     rows: ["c276", "c28"]
-    g: {"title": "THREE READINGS", "list": [{"n": 1, "text": "Nothing we read rules any out", "on": "Nothing we"}]}
 - p: 41
   id: c7g
   headline: 'The other half: Murphy'
@@ -393,21 +380,19 @@ scenes:
     t: "Our view: the bet gave something to buy"
     k: "key phrase"
     at: "LB"
-    sh: m i g p w
-    set: "young tree in empty lot"
-    s: "a sturdy young tree grown in a former empty lot, golden light"
+    sh: m o g p w
+    set: "new data centre shell under construction"
+    s: "a new data centre building under construction with steel frame, cranes and cooling units being lifted in, clear evening sky, wide."
     rows: ["c01"]
-    g: {"title": "OUR VIEW", "list": [{"n": 1, "text": "His bet gave Nvidia something to buy into", "on": "So whichever"}]}
   - f: "and that to keep"
     'on': "one piece"
     t: "He keeps handing over pieces of Marvell"
     k: "key phrase"
     at: "TR"
-    sh: c i g p c
-    set: "tart slices on plates"
-    s: "a round tart with several slices already lifted onto small plates, side light"
+    sh: m i a d w
+    set: "share certificates laid out in separate pieces"
+    s: "several cream share certificates with gold borders and no lettering spread apart across a dark boardroom table, a few computer chips between them, overhead view."
     rows: ["c85"]
-    g: {"title": "TO KEEP IT GOING", "list": [{"n": 1, "text": "He has handed over pieces of Marvell", "on": "and that"}]}
 - p: 41
   id: c7hb
   headline: Shares and rights, deal by deal
@@ -431,7 +416,7 @@ scenes:
     set: "two keys on two hooks"
     s: "two brass keys hanging on two separate hooks on a dark wood board"
     rows: ["c81", "c63"]
-    g: {"title": "AMAZON AND GOOGLE", "list": [{"n": 1, "text": "Rights to buy in", "on": "Amazon and"}, {"n": 2, "text": "Mostly earned by ordering chips", "on": "ordering"}]}
+    g: {"title": "RIGHTS TO BUY IN", "terms": [{"big": "AMAZON", "small": "a right to buy shares", "claim": "c81", "on": "Amazon", "colour": "yellow"}, {"big": "GOOGLE", "small": "a right to buy shares", "claim": "c63", "on": "Google", "colour": "green"}, {"big": "MARVELL", "small": "mostly earned by chip orders", "claim": "c63", "on": "mostly", "colour": "cyan"}], "ops": ["", "+", ">"]}
   - f: "And a competitor"
     'on': "And a"
     t: "And a competitor got a stake"
@@ -441,4 +426,4 @@ scenes:
     set: "rival runner taking the baton"
     s: "two runners in different coloured plain kit, one hand passing a baton to the other, close on the hands and baton, athletics track, sunlight"
     rows: ["c01", "c23"]
-    g: {"title": "AND NVIDIA", "list": [{"n": 1, "text": "A competitor got a stake", "on": "And a"}]}
+    g: {"title": "", "terms": [{"big": "NVIDIA", "small": "its rival", "claim": "c23", "on": "And a", "colour": "green"}, {"big": "MARVELL", "small": "gave a stake", "claim": "c01", "on": "stake", "colour": "cyan"}], "ops": ["", ">"]}
