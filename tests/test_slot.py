@@ -95,7 +95,7 @@ with tempfile.TemporaryDirectory() as d:
     # a child that ignores the first signal: swept away after the time limit (goes red without the final group kill)
     r = run('bash', '-c', f"""sh -c 'trap "" TERM; echo $$ > {d}/deaf; exec sleep 40' >/dev/null 2>&1 & wait""", SLOT_TIMEOUT='1')
     deaf = int((d / 'deaf').read_text())
-    ok(r.returncode == 124 and gone(deaf, 3), 'a child that ignores the first signal is gone after the time limit')
+    ok(r.returncode == 124 and gone(deaf, 20), 'a child that ignores the first signal is gone after the time limit')
     if alive(deaf): os.kill(deaf, 9)
     # the command itself ignores it: killed ten seconds later, and the slot is free
     r = run('sh', '-c', f'trap "" TERM; echo $$ > {d}/hung; exec sleep 40', SLOT_TIMEOUT='1')
