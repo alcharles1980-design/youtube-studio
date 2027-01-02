@@ -125,7 +125,6 @@ scenes:
         claim: c22
         'on': on a page
         state: 'on'
-    small: dated December 2025
     rows:
     - c22
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Credo website, 10 Dec 2025.'

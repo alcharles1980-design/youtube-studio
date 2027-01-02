@@ -187,7 +187,7 @@ These are the maker's own verdicts; the fresh pictures review has not judged the
 | p31_02 | On the December 2026 call he said they're nothing new, | filing or quote card: this is not something that's new | DIRECT | UNRELATED |
 | p31_03 | and that they come when a customer is racing to switch on | photo: a long row of newly installed server racks lighting up one after another in a dark hall. | DIRECT | DIRECT |
 | p31_04 | a big batch of machines. | photo: many new server racks wrapped in clear plastic lined up at a loading dock in bright sun. | DIRECT | DIRECT |
-| p31_05 | His finance chief said to expect three to five customers, | big figure: 3 to 5 customers each above a tenth of sales, he expects | DIRECT | UNRELATED |
+| p31_05 | His finance chief said to expect three to five customers, | big figure: 3 to 5 customers each above a tenth of sales, finance chief expects | DIRECT | UNRELATED |
 | p31_06 | each worth more than a tenth of sales, in the coming quarters. | ring: a tenth+ of sales, each of those customers | DIRECT | UNRELATED |
 | p32_01 | But Brennan was talking about customers who speed up, | photo: technicians seen from behind rolling many new server racks at once into a bright data hall. | DIRECT | UNRELATED |
 | p32_02 | and in February 2023 one had slowed down. | text card: One buyer had already slowed down | DIRECT | UNRELATED |
@@ -265,7 +265,7 @@ These are the maker's own verdicts; the fresh pictures review has not judged the
 | p43_04 | One engineer praised the cables in public, | photo: extreme close view of a hand plugging the small flat silver metal plug of a thin flexible purple cable about as thick as a finger into a server | DIRECT | UNRELATED |
 | p43_05 | but xAI itself hasn't told that story anywhere we could find. | photo: an unplugged microphone lying on its side on an empty press table, its cord coiled up, nobody speaking. | DIRECT | UNRELATED |
 | p44_01 | As for how safe Credo is, | photo: a quality inspector in gloves, seen from behind at a bright work bench, checking a thin flexible purple cable about as thick as a finger under  | DIRECT | UNRELATED |
-| p44_02 | it's growing fast and it makes a profit, | big figure: +101.5% sales, Aug-Oct 2026; $472.3M profit, year to May 2026 | DIRECT | UNRELATED |
+| p44_02 | it's growing fast and it makes a profit, | big figure: +101.5% sales growth on a year before, Aug-Oct 2026; $472.3M profit, year to May 2026 | DIRECT | UNRELATED |
 | p44_03 | but our reading is that it's about as safe as the next orders | photo: one single carton waiting at the end of a long empty roller conveyor in a busy warehouse. | SAID | SAID |
 | p44_04 | from a few very large buyers. | photo: three enormous data centre buildings filling the horizon at blue dusk, seen across flat fields. | DIRECT | DIRECT |
 | p44_05 | One customer made up about half of Credo's sales in the latest quarter, | big figure: about half of sales, August to October 2026 | DIRECT | DIRECT |

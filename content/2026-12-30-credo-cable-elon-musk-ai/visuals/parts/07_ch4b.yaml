@@ -417,7 +417,7 @@ scenes:
   pics:
   - f: His finance chief
     'on': three to five
-    t: His forecast
+    t: The forecast
     k: figure
     at: TR
     sh: w o a p c
@@ -426,7 +426,7 @@ scenes:
     g:
       terms:
       - big: 3 to 5
-        small: customers each above a tenth of sales, he expects
+        small: customers each above a tenth of sales, finance chief expects
         claim: c124
         'on': three to five
         colour: yellow

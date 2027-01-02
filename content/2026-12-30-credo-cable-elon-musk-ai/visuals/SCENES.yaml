@@ -866,7 +866,6 @@ scenes:
       arrives_on: a page
       place: top right
       at_about_s: 113.82
-      small: dated December 2025
       number_style: T
     layout: chart
     rows:
@@ -5202,7 +5201,7 @@ scenes:
     seconds: 3.85
     text:
       type: figure
-      words: His forecast
+      words: The forecast
       arrives_on: three to five
       place: top right
       at_about_s: 700.43
@@ -5215,7 +5214,7 @@ scenes:
     graphic:
       terms:
       - big: 3 to 5
-        small: customers each above a tenth of sales, he expects
+        small: customers each above a tenth of sales, finance chief expects
         claim: c124
         'on': three to five
         colour: yellow
@@ -7203,7 +7202,7 @@ scenes:
     graphic:
       terms:
       - big: +101.5%
-        small: sales, Aug-Oct 2026
+        small: sales growth on a year before, Aug-Oct 2026
         claim: c39
         'on': growing
         colour: yellow

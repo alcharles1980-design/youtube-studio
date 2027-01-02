@@ -87,7 +87,7 @@ scenes:
     g:
       terms:
       - big: +101.5%
-        small: sales, Aug-Oct 2026
+        small: sales growth on a year before, Aug-Oct 2026
         claim: c39
         'on': growing
         colour: yellow
