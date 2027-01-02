@@ -5937,9 +5937,9 @@ scenes:
     text:
       type: quote
       words: '"translated into products that are sold"'
-      arrives_on: is going to
+      arrives_on: translated into
       place: right third
-      at_about_s: 880.13
+      at_about_s: 881.77
       who: Larry Ellison
       when: 9 September 2025
       where: On the results call, as reported by CRN
