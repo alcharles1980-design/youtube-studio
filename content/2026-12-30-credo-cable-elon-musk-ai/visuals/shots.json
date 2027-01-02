@@ -755,7 +755,7 @@
   "framing": "medium",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "document",
   "tone": "cool",
   "setting": "a small bare workshop"
  },
@@ -1251,7 +1251,7 @@
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
-  "kind": "chart",
+  "kind": "photo",
   "tone": "warm",
   "setting": "a forklift setting a"
  },
@@ -1571,7 +1571,7 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "chart",
+  "kind": "document",
   "tone": "warm",
   "setting": "printed filing pages with 2"
  },

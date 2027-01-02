@@ -545,7 +545,7 @@ scenes:
       type: label
       words: A chip inside cleans the signal
       arrives_on: a chip
-      place: bottom left
+      place: top right
       at_about_s: 65.56
     layout: photo
     rows:
@@ -721,7 +721,7 @@ scenes:
       type: key phrase
       words: 'Brennan''s account: he sells the cable'
       arrives_on: Brennan
-      place: bottom left
+      place: top right
       at_about_s: 90.18
       small: weigh it that way
     layout: photo
@@ -770,7 +770,7 @@ scenes:
       type: label
       words: 'Plain copper: short and thick'
       arrives_on: short and thick
-      place: bottom left
+      place: top right
       at_about_s: 100.56
       small: as Credo describes it
     layout: photo
@@ -1940,7 +1940,7 @@ scenes:
       type: date
       words: '10 October 2024: launch'
       arrives_on: 10 October 2024
-      place: bottom left
+      place: top right
       at_about_s: 266.14
       number_style: L
     layout: photo
@@ -2395,26 +2395,20 @@ scenes:
     seconds: 2.69
     text:
       type: date
-      words: Credo founded
+      words: '2008: Credo founded'
       arrives_on: found Credo
       place: top right
       at_about_s: 328.23
-      number_style: T
-    layout: chart
+      number_style: O
+    layout: photo
     rows:
     - c79
     credit: ILLUSTRATION
-    graphic:
-      note: Credo Form 10-K, filed 15 June 2026
-      lines:
-      - text: Founded in 2008
-        claim: c79
-        'on': founded Credo
     shot:
       framing: medium
       place: inside
       angle: ground
-      kind: chart
+      kind: document
       tone: cool
   source_line: 'Facts: Credo proxy statement, 25 Aug 2026; Credo Form 10-K, 15 Jun 2026.'
 - paragraph: 15
@@ -2591,7 +2585,7 @@ scenes:
       type: key phrase
       words: 'Now: the whole cable'
       arrives_on: and now
-      place: bottom left
+      place: top right
       at_about_s: 353.22
       small: not only the chip inside
     layout: photo
@@ -2660,7 +2654,7 @@ scenes:
       type: key phrase
       words: People laughed at Credo
       arrives_on: laughed
-      place: bottom left
+      place: top right
       at_about_s: 363.32
     layout: photo
     rows:
@@ -3478,7 +3472,7 @@ scenes:
     seconds: 5.77
     text:
       type: key phrase
-      words: Things can change
+      words: 'Orders in hand: more confident'
       arrives_on: The orders
       place: bottom left
       at_about_s: 467.07
@@ -3566,13 +3560,13 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       bars:
-      - label: To Jan 2023
+      - label: Quarter to Jan 2023
         value: 54.27
         shown: $54.3M
         colour: cyan
         claim: c105
         'on': 54 million
-      - label: To April 2023
+      - label: Quarter to April 2023
         value: 32.088
         shown: $32.1M
         colour: yellow
@@ -4055,13 +4049,13 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       bars:
-      - label: to April 2024
+      - label: year to April 2024
         value: 192.97
         shown: $193.0M
         colour: cyan
         claim: c112
         'on': and 1.3
-      - label: to May 2026
+      - label: year to May 2026
         value: 1335.116
         shown: $1,335.1M
         colour: yellow
@@ -4079,28 +4073,21 @@ scenes:
     seconds: 3.46
     text:
       type: figure
-      words: In two years
+      words: 6.9 times in two years
       arrives_on: seven times
       place: bottom left
       at_about_s: 551.1
       small: our sum
-      number_style: T
-    layout: sum
+      number_style: C
+    layout: photo
     rows:
     - c215
     credit: ILLUSTRATION
-    graphic:
-      terms:
-      - big: 6.9x
-        small: sales in two years, our sum
-        claim: c215
-        'on': seven times
-        colour: yellow
     shot:
       framing: wide
       place: inside
       angle: ground
-      kind: chart
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p25_08.jpg
     from_words: and along the
@@ -4625,7 +4612,6 @@ scenes:
       arrives_on: everyone else
       place: bottom right
       at_about_s: 635.32
-      small: our sum
       number_style: B
     layout: chart
     rows:
@@ -4693,7 +4679,7 @@ scenes:
     seconds: 3.85
     text:
       type: label
-      words: Six quarters
+      words: Six quarters, by end month
       arrives_on: six quarters
       place: top right
       at_about_s: 643.16
@@ -4779,7 +4765,7 @@ scenes:
     seconds: 6.54
     text:
       type: figure
-      words: Smallest quarter
+      words: Quarters, by end month
       arrives_on: smallest of the six
       place: lower band, full width
       at_about_s: 653.12
@@ -4795,37 +4781,37 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       bars:
-      - label: Aug 25
+      - label: Aug '25
         value: 78.1
         shown: $78M
         colour: cyan
         claim: c54
         'on': The quarter
-      - label: Nov 25
+      - label: Nov '25
         value: 42.9
         shown: $43M
         colour: yellow
         claim: c55
         'on': smallest
-      - label: Jan 26
+      - label: Jan '26
         value: 158.7
         shown: $159M
         colour: cyan
         claim: c56
         'on': The quarter
-      - label: May 26
+      - label: May '26
         value: 147.5
         shown: $148M
         colour: cyan
         claim: c57
         'on': The quarter
-      - label: Aug 26
+      - label: Aug '26
         value: 134.1
         shown: $134M
         colour: cyan
         claim: c58
         'on': The quarter
-      - label: Oct 26
+      - label: Oct '26
         value: 275.5
         shown: $275M
         colour: cyan
@@ -4908,7 +4894,7 @@ scenes:
       type: key phrase
       words: What swings up can swing down
       arrives_on: swing down
-      place: lower band, full width
+      place: top right
       at_about_s: 665.77
     layout: photo
     credit: ILLUSTRATION
@@ -4997,8 +4983,8 @@ scenes:
         claim: c231
         'on': nearly two
         colour: yellow
-      - big: May 2025
-        small: the year those dollars came in
+      - big: Year to May 2025
+        small: when those dollars came in
         claim: c231
         'on': in every
         colour: cyan
@@ -5276,25 +5262,20 @@ scenes:
     seconds: 3.85
     text:
       type: date
-      words: The annual report
+      words: Annual report, filed June 2026
       arrives_on: June 2026
       place: top right
       at_about_s: 718.95
-    layout: chart
+      number_style: L
+    layout: photo
     rows:
     - c166
     credit: ILLUSTRATION
-    graphic:
-      list:
-      - n: •
-        text: Credo's annual report, filed in June
-        claim: c166
-        'on': June 2026
     shot:
       framing: close
       place: inside
       angle: aerial
-      kind: chart
+      kind: document
       tone: warm
   - file: visuals/backgrounds/cr_p32_05.jpg
     from_words: '"We generally do'
@@ -5413,9 +5394,9 @@ scenes:
       type: figure
       words: 'December 2026: 7 or 6 metres'
       arrives_on: By December
-      place: bottom left
+      place: top right
       at_about_s: 741.65
-      small: at the next speed, Brennan's estimate
+      small: next speed, Brennan's estimate
       number_style: C
     layout: photo
     rows:
@@ -5936,11 +5917,11 @@ scenes:
     graphic:
       list:
       - n: '1'
-        text: Credo's sales
+        text: 'Brennan''s pay rides on: Credo''s sales'
         claim: c156
         'on': Part of
       - n: '2'
-        text: Credo's share price
+        text: 'Brennan''s pay rides on: its share price'
         claim: c156
         'on': share price
     shot:
@@ -6126,7 +6107,7 @@ scenes:
       type: key phrase
       words: 'Credo: buying a chip developer'
       arrives_on: was buying
-      place: bottom left
+      place: top right
       at_about_s: 849.99
     layout: photo
     rows:
@@ -6475,7 +6456,6 @@ scenes:
       arrives_on: owned xAI
       place: top right
       at_about_s: 898.69
-      small: 'A Falcon 9 in 2020. Photo: NASA / Tony Gray and Tim Terry'
       number_style: O
     layout: photo
     rows:
@@ -7356,13 +7336,13 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       bars:
-      - label: To Jan 2023
+      - label: Quarter to Jan 2023
         value: 54.27
         shown: $54.3M
         colour: cyan
         claim: c105
         'on': sales fell
-      - label: To April 2023
+      - label: Quarter to April 2023
         value: 32.088
         shown: $32.1M
         colour: yellow
@@ -7614,7 +7594,7 @@ scenes:
       type: figure
       words: 7 metres of copper, Brennan says
       arrives_on: copper cable, seven
-      place: bottom left
+      place: top right
       at_about_s: 1064.82
       number_style: C
     layout: photo

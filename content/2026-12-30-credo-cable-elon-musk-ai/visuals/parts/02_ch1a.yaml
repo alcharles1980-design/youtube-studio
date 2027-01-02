@@ -37,7 +37,7 @@ scenes:
     'on': Brennan
     t: 'Brennan''s account: he sells the cable'
     k: key phrase
-    at: BL
+    at: TR
     sh: m i g p w
     set: a brass balance scale
     s: a brass balance scale holding a small coil of thin purple cable in one pan, on a dark wooden desk, warm light
@@ -63,7 +63,7 @@ scenes:
     'on': short and thick
     t: 'Plain copper: short and thick'
     k: label
-    at: BL
+    at: TR
     sh: c i g p w
     set: extreme close view of 2
     s: extreme close view of a short very thick stiff black copper cable bent with difficulty on a workbench, its chunky metal connector, warm light
@@ -384,7 +384,7 @@ scenes:
     at: TR
     sh: m i g p c
     set: an engineers tool cart
-    s: an engineer's tool cart with a laptop turned away, coiled cables and a headlamp in a data hall aisle, nobody there
+    s: an engineer's tool cart in a data hall aisle holding coiled cables, a handheld cable tester with a blank screen and screwdrivers, close view filling the frame, nobody there
     rows:
     - c256
   - f: says what wasn't

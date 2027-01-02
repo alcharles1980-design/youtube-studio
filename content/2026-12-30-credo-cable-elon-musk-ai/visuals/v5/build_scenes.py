@@ -354,12 +354,13 @@ def full_el(shot, pic, key, t, end):
     if key in GRAPH.get('at_once', []): t0, delays = t, {k_: -GROW[kind] for k_ in delays}          # already drawn as the graphic before it leaves
     whole = max(delays.values(), default=STEP) + GROW[kind]
     BUILDUP.append((key, kind, round(t0 - t, 2), round(t0 - t + min(delays.values(), default=STEP), 2)))
-    B = 880 if takeaway(shot['sc']['headline'], pic) else 1008
+    FOOT = 988 if shot['p'] >= HOOK_N else 1008      # body: nothing to read in the player bar's bottom 8% (2 Jan 2027)
+    B = 880 if takeaway(shot['sc']['headline'], pic) else FOOT
     e = dict(t0=round(t0, 3), t1=round(end - 0.02, 3), title=esc(g.get('title', '')), box=[120, 232, 1680, B - 232])
     if kind == 'who':
         e.update(k='gwho', items=[[esc(x['name']), esc(x.get('when', '')), PAY[i], x.get('state', 'empty'), delays.get(id(x), 0.1), *payer_picture(x)] for i, x in enumerate(g['payers'])], vsize=54, box=[70, 232, 1780, min(B, 962) - 232])
     elif kind == 'chart':
-        e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot['sc']['headline'], pic) else 1010) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
+        e.update(k='gchart', box=[140, 215, 1640, (900 if takeaway(shot['sc']['headline'], pic) else FOOT + 2) - 215], items=[[esc(x['label']), x['value'], esc(x['shown']), x.get('colour', 'cyan'), delays[id(x)]] for x in ps])
         if g.get('max'): e['max'] = g['max']
         if any(x['value'] < 0 for x in ps): e['vsize'] = 110
     elif kind == 'ring' and len(g['rings']) > 1:
@@ -449,7 +450,9 @@ for j, i in enumerate(use):
         add.append(dict(shot, t0=round(at_ - T0, 3), tr=rf.get('tr', 'wipe'), z=rf['z'], fx=rf['fx'], fy=rf['fy'], **{k_: rf[k_] for k_ in ('soft', 'bright') if k_ in rf}))
     hy = 0
     if s['scene_first'] or j == 0:
-        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - (0.5 if T0 > 0 and sc['headline'] in ('Who surged?', 'An even bigger lean') else 0.02), 3))      # these two leave early so they never cross the next headline; -0.6: the film's first frame carries its headline
+        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - (0.5 if T0 > 0 and sc['headline'] in ('Who surged?', 'An even bigger lean', 'Founded 2008') else 0.02), 3))      # these two leave early so they never cross the next headline; -0.6: the film's first frame carries its headline
+        cut = GRAPH.get('head_ends', {}).get(sc['scene'])
+        if cut is not None: head['t1'] = round(next(x['t'] for x in shots if x['sc'] is sc and x['pi'] == cut) - T0 - 0.02, 3)
         if s['chapter'] and kicker(SEC[s['p']]): head['kick'] = esc(kicker(SEC[s['p']]))
         add.append(head)
     has_kick = any(kicker(SEC[x['p']]) for x in shots if x['sc'] is sc and x['chapter'])
@@ -473,9 +476,16 @@ for j, i in enumerate(use):
     if isfull:      # the plan's words are the graphic's takeaway line, under the graphic
         n_ = len(pic['text']['words'])
         el = dict(k='tag', t=esc(pic['text']['words']), size=58 if n_ <= 48 else 48, c='yellow' if pic['text']['type'] in ('figure', 'sum', 'date') else 'cyan', center=True, y=912 if s['p'] < HOOK_N else 884, w=1700)      # body: clear of the source line (1 Jan 2027)
+    if s['p'] >= HOOK_N and el['k'] == 'tag' and el.get('y') in (780, 850):      # body: a label stays above the player bar
+        el['y'] = 720 if el['y'] == 780 else 800
+    # body: a takeaway under a graphic moves up when the scene's source line shares the picture (2 Jan 2027)
+    lifted = isfull and s['p'] >= HOOK_N and takeaway(sc['headline'], pic) and sc.get('source_line') and (sc['scene'] in GRAPH.get('source_all', []) or s['pi'] == len(sc['pictures']) - 1)
+    two_ = lifted and len(sc['source_line']) > 88      # a source line on two rows reaches higher: the takeaway and the graphic move up with it
+    if lifted: el['y'] = 786 if two_ else 820
     if lay.get('box') and el['k'] == 'tag':
         for k_ in ('r', 'center'): el.pop(k_, None)
         el['x'], el['y'], el['w'] = lay['box']
+    if two_ and el['k'] == 'tag': el['y'] = min(el['y'], 786)
     if side and el['k'] in ('tag', 'qcard'):
         for k_ in ('r', 'center'): el.pop(k_, None)
         el.update(x=1030 if side == 'left' else 70, y=470, w=820)
@@ -497,7 +507,7 @@ for j, i in enumerate(use):
         ew, eh = el['w'], 190
         ex = (1920 - ew) / 2 if el.get('center') else (1920 - el['r'] - ew) if el.get('r') is not None else el.get('x', 70)
         if ex - 30 < px < ex + ew + 30 and el['y'] - 30 < py < el['y'] + eh:      # a tag never covers its own target
-            el['y'] = 200 if el['y'] > 500 else 780
+            el['y'] = 200 if el['y'] > 500 else (720 if s['p'] >= HOOK_N else 780)
         el['px'], el['py'] = px, py
     if lay.get('panel') and el['k'] == 'panel': el['x'], el['y'] = lay['panel'][:2]
     def hold_panel(e_):     # a chart is whole for at least HOLD seconds
@@ -517,6 +527,7 @@ for j, i in enumerate(use):
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 70]                    # the words beside the ring stay above the source line
         if ge['k'] == 'glist' and sc.get('source_line') and sc['scene'] in GRAPH.get('source_all', []):
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 70]                    # the rows stay clear of the source line
+        if lifted and ge.get('box'): ge['box'] = [*ge['box'][:3], min(ge['box'][3], (772 if two_ else 806) - ge['box'][1])]
         if has_kick and ge.get('box'): x_, y_, w_, h_ = ge['box']; ge['box'] = [x_, y_ + 36, w_, h_ - 36]      # air under a two-storey headline
         if ge['k'] == 'gchart' and sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1:
             ge['box'] = [*ge['box'][:3], ge['box'][3] - 60]                    # a bar label on two lines stays above the source line
@@ -555,6 +566,9 @@ for j, i in enumerate(use):
         two = dict(shot, t0=round(mid, 3), tr='dis', z=1.18)
         if px is not None: two['fx'], two['fy'] = round(px / 19.2, 1), round(py / 10.8, 1)
         add.insert(1, two)
+    if s['p'] >= HOOK_N:                       # body: source and small-print lines sit above the player bar (2 Jan 2027)
+        for o in add:
+            if o['k'] == 'src' and not o.get('cr'): o['up'] = 1
     BEATS.append(dict(t0=round(t, 3), dur=round(end - t, 3), para=paras_in.index(s['p']), add=add, id=key))
 
 if TAIL:          # every overlay leaves just after the last word, then the frame is clear for the end screen but for one quiet line
@@ -563,7 +577,7 @@ if TAIL:          # every overlay leaves just after the last word, then the fram
     for o in (o for b in BEATS for o in b['add']):
         if o in ask: o['t1'] = round(TOTAL + 1.0, 3)
         elif o.get('t1', 0) > gone: o['t1'] = round(gone, 3)
-    if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', left=True, size=36, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
+    if ENDING.get('line'): BEATS[-1]['add'].append(dict(k='src', up=1, left=True, size=36, t=esc(ENDING['line']), t0=round(gone, 3), t1=round(TOTAL + 1.0, 3)))    # past the end: no fade-out on the last frame
 
 if UNSPOKEN: sys.exit('V5 BUILD FAIL: a label whose own noun is not spoken while its picture shows: ' + '; '.join(UNSPOKEN))
 bare = title_only(BUILDUP)

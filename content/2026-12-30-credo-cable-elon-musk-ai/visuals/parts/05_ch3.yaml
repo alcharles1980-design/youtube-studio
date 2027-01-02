@@ -260,7 +260,7 @@ scenes:
     - c111
   - f: The orders and
     'on': The orders
-    t: Things can change
+    t: 'Orders in hand: more confident'
     k: key phrase
     at: BL
     sh: c i a p w
@@ -311,13 +311,13 @@ scenes:
     s: a warehouse with a tall stack of boxes on the left and a clearly shorter stack on the right
     g:
       bars:
-      - label: To Jan 2023
+      - label: Quarter to Jan 2023
         value: 54.27
         shown: $54.3M
         colour: cyan
         claim: c105
         'on': 54 million
-      - label: To April 2023
+      - label: Quarter to April 2023
         value: 32.088
         shown: $32.1M
         colour: yellow
@@ -344,7 +344,7 @@ scenes:
     at: TR
     sh: w i g p w
     set: low stack under red line
-    s: one small low stack of six cartons on a pallet in front of a plain white warehouse wall that has one thick red horizontal line painted far above the top of the stack, a wide empty gap between them
+    s: close view of one warehouse rack bay with cartons stacked only two thirds of the way up, a thick red tape band stuck across the empty rack upright high above them, rack and cartons filling the frame
     rows:
     - c208
   - f: at least 200
@@ -470,7 +470,7 @@ scenes:
     at: TR
     sh: m i a p w
     set: a clean dark desk
-    s: a clean dark desk seen from above, a closed black fountain pen lying on a blank sheet of paper at the top left, and five separate thin flexible purple cable about as thick as a finger fanning out from the lower left toward five different directions, each with its own small flat silver metal plug, warm desk lamp light
+    s: close view of several thin purple cables fanning out in different directions across a white sheet of paper
     rows:
     - c209
   - f: '"We believe our'

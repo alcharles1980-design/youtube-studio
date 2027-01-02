@@ -141,7 +141,8 @@ images:
     setting: a single thin flexible
   cr_p05_03:
     p: 5
-    note: a small silver metal cable plug opened up, a tiny green circuit board with one small black chip inside, extreme close view on a dark mat.
+    note: extreme close view of the flat rectangular silver metal data plug at the end of a thin flexible purple cable, the plug's metal lid lifted off to show a tiny green circuit board with one small
+      black chip inside, the purple cable entering it from the side, dark work mat, no mains plug, no prongs.
     w: 1920
     h: 1088
     setting: a small silver metal
@@ -154,7 +155,8 @@ images:
     people: true
   cr_p05_05:
     p: 5
-    note: close view of two hands holding a crumpled smudged paper note beside a fresh clean white sheet, outdoors in warm light, no writing.
+    note: close view of two hands, one holding a crumpled sheet covered in smeared grey pencil smudges and blurred scribbles, the other holding a fresh clean white sheet with neat straight grey lines, filling
+      the frame, warm light, no readable words.
     w: 1920
     h: 1088
     setting: close view of two
@@ -337,7 +339,7 @@ images:
     setting: three separate large plain
   cr_p10_05:
     p: 10
-    note: an engineer's tool cart with a laptop turned away, coiled cables and a headlamp in a data hall aisle, nobody there.
+    note: an engineer's tool cart in a data hall aisle holding coiled cables, a handheld cable tester with a blank screen and screwdrivers, close view filling the frame, nobody there.
     w: 1920
     h: 1088
     setting: an engineers tool cart
@@ -416,7 +418,7 @@ images:
     setting: a long aisle with
   cr_p11_08:
     p: 11
-    note: extreme close view of yellow tape marking an empty floor bay beside the end of a short row of server racks, where more racks used to stand.
+    note: close low view of a short row of tall server racks filling most of the frame, beside them one empty rack space marked out on the floor with yellow tape.
     w: 1920
     h: 1088
     setting: extreme close view of 8
@@ -502,7 +504,7 @@ images:
     setting: a desk phone with
   cr_p13_04:
     p: 13
-    note: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above.
+    note: extreme close view of two thin purple cables ending in flat rectangular silver metal data plugs pushed into two ports on the front of a black server, small green lights.
     w: 1920
     h: 1088
     setting: a bright yellow cord
@@ -647,19 +649,19 @@ images:
     setting: extreme close view of 9
   cr_p16_05:
     p: 16
-    note: a single thin purple cable with a metal plug resting on a dark velvet stand under a bright cool spotlight.
+    note: a thin flexible purple cable ending in a small flat rectangular silver metal data plug, squared off, resting on a dark velvet stand under a bright cool spotlight, the plug large in the foreground.
     w: 1920
     h: 1088
     setting: a single thin purple
   cr_p16_06:
     p: 16
-    note: a long empty meeting table with chairs pushed back and one thin flexible purple cable about as thick as a finger lying in the middle of the table, warm light.
+    note: close low view along a meeting table, a thin purple cable ending in a small flat rectangular silver metal data plug large in the foreground, empty chairs pushed back close behind it, warm light.
     w: 1920
     h: 1088
     setting: empty meeting table
   cr_p16_07:
     p: 16
-    note: one short thick black cable displayed on a small white plinth at a plain trade show stand, an empty carpeted aisle behind it, cool light.
+    note: a thin purple cable ending in a small flat rectangular silver metal data plug lying across a chess board in the middle of a game, close view, cool light.
     w: 1920
     h: 1088
     setting: cable on a show plinth
@@ -867,8 +869,8 @@ images:
     setting: a warehouse packing station
   cr_p21_04:
     p: 21
-    note: one small low stack of six cartons on a pallet in front of a plain white warehouse wall that has one thick red horizontal line painted far above the top of the stack, a wide empty gap between
-      them.
+    note: close view of one warehouse rack bay with cartons stacked only two thirds of the way up, a thick red tape band stuck across the empty rack upright high above them, rack and cartons filling the
+      frame.
     w: 1920
     h: 1088
     setting: low stack under red line
@@ -916,8 +918,7 @@ images:
     setting: one enormous stack of
   cr_p23_02:
     p: 23
-    note: a clean dark desk seen from above, a closed black fountain pen lying on a blank sheet of paper at the top left, and five separate thin flexible purple cable about as thick as a finger fanning
-      out from the lower left toward five different directions, each with its own small flat silver metal plug, warm desk lamp light.
+    note: close view of several thin purple cables fanning out in different directions across a white sheet of paper.
     w: 1920
     h: 1088
     setting: a clean dark desk
@@ -1033,7 +1034,8 @@ images:
     setting: a blank unsigned long
   cr_p27_05:
     p: 27
-    note: a very large plain industrial data centre with white cooling units beside a wide brown river, evening light.
+    note: a very large plain industrial data centre with rows of white cooling units on its flat roof, standing on a dry gravel site with a fence, seen from a low drone, filling the frame, evening light,
+      no water, no river.
     w: 1920
     h: 1088
     setting: a very large plain
@@ -1094,7 +1096,7 @@ images:
     setting: aerial view of many 2
   cr_p29_01:
     p: 29
-    note: a low river valley in morning mist with a steep hill rising on the right.
+    note: a single small coil of thin purple cable lying at the bottom of a large wooden shipping crate that is otherwise empty, seen from above, the crate filling the frame, side light.
     w: 1920
     h: 1088
     setting: a low river valley
@@ -1131,7 +1133,7 @@ images:
     setting: a forklift setting a 2
   cr_p29_07:
     p: 29
-    note: a large brass pendulum at the top of its swing in a dim tall hall.
+    note: close view of a large brass clock pendulum swung far to one side inside a tall wooden clock case, the pendulum and case filling the frame, warm light.
     w: 1920
     h: 1088
     setting: a large brass pendulum
@@ -1197,7 +1199,7 @@ images:
     setting: a thick neat bundle 2
   cr_p32_01:
     p: 32
-    note: a wide bright data hall where one half is filled with server racks and the other half of the floor is still bare with cable trays waiting, warm light.
+    note: an aisle in a data hall where tall new server racks, still partly wrapped in clear plastic, are being rolled in on trolleys, racks filling the frame, warm light, nobody there.
     w: 1920
     h: 1088
     setting: half-filled data hall
@@ -1209,7 +1211,7 @@ images:
     setting: a cable factory assembly 2
   cr_p32_03:
     p: 32
-    note: a loose unfastened mooring rope lying on a wooden quay beside open water.
+    note: close view of a bundle of thin purple cables in a server rack with its black hook and loop strap hanging open and loose, one cable unplugged with its flat silver metal data plug dangling.
     w: 1920
     h: 1088
     setting: a loose unfastened mooring
@@ -1221,7 +1223,8 @@ images:
     setting: printed filing pages with 2
   cr_p32_05:
     p: 32
-    note: an open brass padlock with its shackle unlocked, lying beside a loose coil of thin purple cable on a yellow table, close view.
+    note: an open brass padlock with its shackle unlocked lying on a yellow table beside a loose coil of thin purple cable ending in a small flat rectangular silver metal data plug, close view, the padlock
+      and plug on the left half.
     w: 1920
     h: 1088
     setting: open padlock beside cable
@@ -1245,13 +1248,14 @@ images:
     setting: a coiled thin purple
   cr_p33_04:
     p: 33
-    note: one thick purple cable laid out in a long straight diagonal line across a wide empty dark polished concrete floor, seen from high above, hard side light.
+    note: many straight parallel runs of one thin purple cable laid side by side across a dark concrete floor filling the whole frame, its flat rectangular silver metal data plug large in the foreground.
     w: 1920
     h: 1088
     setting: long cable on concrete
   cr_p33_05:
     p: 33
-    note: two straight lengths of thin purple cable laid parallel on a black rubber mat, the upper one clearly longer than the lower one, small metal plugs lined up at the left end, seen from above.
+    note: close view from above of two lengths of thin purple cable laid parallel on a black rubber mat filling the frame, the upper one longer than the lower one, each ending in a small flat rectangular
+      silver metal data plug, no round pins.
     w: 1920
     h: 1088
     setting: two unequal lengths
@@ -1293,7 +1297,7 @@ images:
     setting: light module with glowing fibre
   cr_p35_01:
     p: 35
-    note: a server hall where thin bright beams of blue fibre light cross between two distant rows of racks.
+    note: close view of many thin yellow glass fibre cables running across from one server rack to the next one, both racks filling the frame, cool light.
     w: 1920
     h: 1088
     setting: a server hall where
@@ -1413,7 +1417,7 @@ images:
     setting: empty clean room bench
   cr_p38_04:
     p: 38
-    note: extreme close view of gloved fingers holding a round silicon wafer covered in tiny chips, yellow laboratory light.
+    note: close view of two gloved fingers holding a small green circuit board with one shiny square chip on it, filling the frame, white laboratory light.
     w: 1920
     h: 1088
     setting: extreme close view of 12
@@ -1583,7 +1587,8 @@ images:
     setting: a server hall with
   cr_p42_04:
     p: 42
-    note: one thin purple cable with a small metal plug lying in front of a loose bundle of yellow glass fibres on a grey metal tray, seen from above, warm light.
+    note: one thin purple cable ending in a small flat rectangular silver metal data plug lying across a thick bundle of yellow glass fibres on a grey metal tray, close view from above filling the frame,
+      warm light.
     w: 1920
     h: 1088
     setting: one thin purple cable
@@ -1602,7 +1607,8 @@ images:
     setting: a data hall seen 2
   cr_p42_07:
     p: 42
-    note: an orderly display tray of different cables and optical parts in a row seen from above, warm light.
+    note: 'a neat row of data centre parts on a dark mat seen from above: thin purple cables with flat silver data plugs, small green circuit boards each with a black chip, and small silver metal optical
+      modules, filling the frame.'
     w: 1920
     h: 1088
     setting: an orderly display tray
@@ -1713,7 +1719,8 @@ images:
     setting: three separate large lorries
   cr_p45_05:
     p: 45
-    note: a very large hall with a purple cable ending short while glowing fibres carry on to far racks.
+    note: close view inside a data hall, a thin purple cable ending with a small flat rectangular silver metal data plug that stops short on a cable tray, while thin yellow glass fibres carry on past it
+      to far server racks.
     w: 1920
     h: 1088
     setting: a very large hall
@@ -1743,7 +1750,8 @@ images:
     setting: new plain cartons stacked
   cr_p46_03:
     p: 46
-    note: a grey cable and a purple cable laid side by side down a very long empty hall toward bright doors.
+    note: a thin purple cable and a grey cable laid side by side running away from the camera along the floor of a long hall, both ending near the camera in flat rectangular silver metal data plugs, low
+      close view.
     w: 1920
     h: 1088
     setting: a grey cable and
@@ -1761,7 +1769,8 @@ images:
     setting: a warehouse packing station 2
   cr_p47_01:
     p: 47
-    note: one thin purple cable with a small silver metal plug at each end, coiled in one neat loop and hung on a wooden wall peg against a plain cream wall.
+    note: one thin purple cable coiled in a large neat loop that fills most of the frame, hung on a thick wooden peg against a dark brick wall, both ends hanging down with a small flat rectangular silver
+      metal data plug on each.
     w: 1920
     h: 1088
     setting: cable hung on peg

@@ -66,18 +66,12 @@ scenes:
     - c81
   - f: and both helped
     'on': found Credo
-    t: Credo founded
+    t: '2008: Credo founded'
     k: date
     at: TR
     sh: m i g d c
     set: a small bare workshop
     s: a small bare workshop with two plain wooden desks, a desk lamp, a soldering iron and coils of wire, morning light
-    g:
-      note: Credo Form 10-K, filed 15 June 2026
-      lines:
-      - text: Founded in 2008
-        claim: c79
-        'on': founded Credo
     rows:
     - c79
   src: 'Facts: Credo proxy statement, 25 Aug 2026; Credo Form 10-K, 15 Jun 2026.'
@@ -180,7 +174,7 @@ scenes:
     'on': and now
     t: 'Now: the whole cable'
     k: key phrase
-    at: BL
+    at: TR
     sh: m i a p w
     set: one complete thin flexible
     s: one complete thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end lying in a neat loop on a wooden bench seen from above, warm light
@@ -209,17 +203,17 @@ scenes:
     at: TR
     sh: m i g p c
     set: a single thin purple
-    s: a single thin purple cable with a metal plug resting on a dark velvet stand under a bright cool spotlight
+    s: a thin flexible purple cable ending in a small flat rectangular silver metal data plug, squared off, resting on a dark velvet stand under a bright cool spotlight, the plug large in the foreground
     rows:
     - c91
   - f: People laughed
     'on': laughed
     t: People laughed at Credo
     k: key phrase
-    at: BL
+    at: TR
     sh: w i g p w
     set: empty meeting table
-    s: a long empty meeting table with chairs pushed back and one thin flexible purple cable about as thick as a finger lying in the middle of the table, warm light
+    s: close low view along a meeting table, a thin purple cable ending in a small flat rectangular silver metal data plug large in the foreground, empty chairs pushed back close behind it, warm light
     rows:
     - c92
   - f: and even friendly
@@ -229,7 +223,7 @@ scenes:
     at: TR
     sh: m i g p c
     set: cable on a show plinth
-    s: one short thick black cable displayed on a small white plinth at a plain trade show stand, an empty carpeted aisle behind it, cool light
+    s: a thin purple cable ending in a small flat rectangular silver metal data plug lying across a chess board in the middle of a game, close view, cool light
     rows:
     - c234
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'

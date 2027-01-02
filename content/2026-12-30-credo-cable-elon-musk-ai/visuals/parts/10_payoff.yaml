@@ -235,13 +235,13 @@ scenes:
     s: a tall stack of boxes beside a much shorter one in a dim warehouse
     g:
       bars:
-      - label: To Jan 2023
+      - label: Quarter to Jan 2023
         value: 54.27
         shown: $54.3M
         colour: cyan
         claim: c105
         'on': sales fell
-      - label: To April 2023
+      - label: Quarter to April 2023
         value: 32.088
         shown: $32.1M
         colour: yellow
@@ -274,7 +274,7 @@ scenes:
     at: TR
     sh: w i a p c
     set: a very large hall
-    s: a very large hall with a purple cable ending short while glowing fibres carry on to far racks
+    s: close view inside a data hall, a thin purple cable ending with a small flat rectangular silver metal data plug that stops short on a cable tray, while thin yellow glass fibres carry on past it to far server racks
     rows:
     - c121
   - f: But if that
@@ -336,7 +336,7 @@ scenes:
     at: TR
     sh: w i a p c
     set: a grey cable and
-    s: a grey cable and a purple cable laid side by side down a very long empty hall toward bright doors
+    s: a thin purple cable and a grey cable laid side by side running away from the camera along the floor of a long hall, both ending near the camera in flat rectangular silver metal data plugs, low close view
     rows:
     - c128
     - c127

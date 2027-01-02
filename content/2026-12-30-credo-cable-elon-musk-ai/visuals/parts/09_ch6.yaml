@@ -41,10 +41,10 @@ scenes:
     'on': was buying
     t: 'Credo: buying a chip developer'
     k: key phrase
-    at: BL
+    at: TR
     sh: c i a p w
     set: extreme close view of 12
-    s: extreme close view of gloved fingers holding a round silicon wafer covered in tiny chips, yellow laboratory light
+    s: close view of two gloved fingers holding a small green circuit board with one shiny square chip on it, filling the frame, white laboratory light
     rows:
     - c142
   - f: which develops chips
@@ -242,7 +242,6 @@ scenes:
     - c182
     id: nasa_ksc_20200306_ph_awg07_0001
     arch: A Falcon 9 on its pad, NASA photo, 6 March 2020
-    small: 'A Falcon 9 in 2020. Photo: NASA / Tony Gray and Tim Terry'
   - f: On 6 July
     'on': Mesh Optical
     t: '6 July 2026: Mesh Optical'
@@ -461,7 +460,7 @@ scenes:
     at: TR
     sh: c i g p w
     set: one thin purple cable
-    s: one thin purple cable with a small metal plug lying in front of a loose bundle of yellow glass fibres on a grey metal tray, seen from above, warm light
+    s: one thin purple cable ending in a small flat rectangular silver metal data plug lying across a thick bundle of yellow glass fibres on a grey metal tray, close view from above filling the frame, warm light
     rows:
     - c06
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'
@@ -498,7 +497,7 @@ scenes:
     at: TR
     sh: m i a p w
     set: an orderly display tray
-    s: an orderly display tray of different cables and optical parts in a row seen from above, warm light
+    s: 'a neat row of data centre parts on a dark mat seen from above: thin purple cables with flat silver data plugs, small green circuit boards each with a black chip, and small silver metal optical modules, filling the frame'
     rows:
     - c121
     - c122

@@ -93,10 +93,10 @@ scenes:
     'on': a chip
     t: A chip inside cleans the signal
     k: label
-    at: BL
+    at: TR
     sh: c i a p c
     set: a small silver metal
-    s: a small silver metal cable plug opened up, a tiny green circuit board with one small black chip inside, extreme close view on a dark mat
+    s: extreme close view of the flat rectangular silver metal data plug at the end of a thin flexible purple cable, the plug's metal lid lifted off to show a tiny green circuit board with one small black chip inside, the purple cable entering it from the side, dark work mat, no mains plug, no prongs
     rows:
     - c61
   src: 'Facts: Credo website, 28 Apr 2026.'
@@ -121,7 +121,7 @@ scenes:
     at: BR
     sh: c o g d w
     set: close view of two
-    s: close view of two hands holding a crumpled smudged paper note beside a fresh clean white sheet, outdoors in warm light, no writing
+    s: close view of two hands, one holding a crumpled sheet covered in smeared grey pencil smudges and blurred scribbles, the other holding a fresh clean white sheet with neat straight grey lines, filling the frame, warm light, no readable words
     people: true
     rows: []
 - p: 5

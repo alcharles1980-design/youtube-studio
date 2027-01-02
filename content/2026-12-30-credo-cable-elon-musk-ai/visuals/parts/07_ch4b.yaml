@@ -104,7 +104,6 @@ scenes:
         colour: lime
         claim: c201
         'on': grew
-    small: our sum
     rows:
     - c201
     - c199
@@ -121,12 +120,12 @@ scenes:
     at: BL
     sh: w o g p c
     set: a low river valley
-    s: a low river valley in morning mist with a steep hill rising on the right
+    s: a single small coil of thin purple cable lying at the bottom of a large wooden shipping crate that is otherwise empty, seen from above, the crate filling the frame, side light
     rows:
     - c55
   - f: We followed the
     'on': six quarters
-    t: Six quarters
+    t: Six quarters, by end month
     k: label
     at: TR
     sh: c i a d w
@@ -189,7 +188,7 @@ scenes:
   pics:
   - f: The quarter the
     'on': smallest of the six
-    t: Smallest quarter
+    t: Quarters, by end month
     k: figure
     at: LB
     sh: w o g p c
@@ -197,37 +196,37 @@ scenes:
     s: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above
     g:
       bars:
-      - label: Aug 25
+      - label: Aug '25
         value: 78.1
         shown: $78M
         colour: cyan
         claim: c54
         'on': The quarter
-      - label: Nov 25
+      - label: Nov '25
         value: 42.9
         shown: $43M
         colour: yellow
         claim: c55
         'on': smallest
-      - label: Jan 26
+      - label: Jan '26
         value: 158.7
         shown: $159M
         colour: cyan
         claim: c56
         'on': The quarter
-      - label: May 26
+      - label: May '26
         value: 147.5
         shown: $148M
         colour: cyan
         claim: c57
         'on': The quarter
-      - label: Aug 26
+      - label: Aug '26
         value: 134.1
         shown: $134M
         colour: cyan
         claim: c58
         'on': The quarter
-      - label: Oct 26
+      - label: Oct '26
         value: 275.5
         shown: $275M
         colour: cyan
@@ -283,10 +282,10 @@ scenes:
     'on': swing down
     t: What swings up can swing down
     k: key phrase
-    at: LB
+    at: TR
     sh: w i g p c
     set: a large brass pendulum
-    s: a large brass pendulum at the top of its swing in a dim tall hall
+    s: close view of a large brass clock pendulum swung far to one side inside a tall wooden clock case, the pendulum and case filling the frame, warm light
     rows: []
 - p: 30
   id: c4k
@@ -335,8 +334,8 @@ scenes:
         claim: c231
         'on': nearly two
         colour: yellow
-      - big: May 2025
-        small: the year those dollars came in
+      - big: Year to May 2025
+        small: when those dollars came in
         claim: c231
         'on': in every
         colour: cyan
@@ -457,7 +456,7 @@ scenes:
     at: BL
     sh: w i g p w
     set: half-filled data hall
-    s: a wide bright data hall where one half is filled with server racks and the other half of the floor is still bare with cable trays waiting, warm light
+    s: an aisle in a data hall where tall new server racks, still partly wrapped in clear plastic, are being rolled in on trolleys, racks filling the frame, warm light, nobody there
     rows:
     - c123
   - f: and in February
@@ -488,23 +487,17 @@ scenes:
     at: BL
     sh: c o g p c
     set: a loose unfastened mooring
-    s: a loose unfastened mooring rope lying on a wooden quay beside open water
+    s: close view of a bundle of thin purple cables in a server rack with its black hook and loop strap hanging open and loose, one cable unplugged with its flat silver metal data plug dangling
     rows:
     - c166
   - f: Credo's annual report
     'on': June 2026
-    t: The annual report
+    t: Annual report, filed June 2026
     k: date
     at: TR
     sh: c i a d w
     set: printed filing pages with 2
     s: printed filing pages with rows of a table, two hands drawing a highlighter line linking one row to another on the next page, no readable words
-    g:
-      list:
-      - n: •
-        text: Credo's annual report, filed in June
-        claim: c166
-        'on': June 2026
     rows:
     - c166
   - f: '"We generally do'
@@ -514,7 +507,7 @@ scenes:
     at: R
     sh: c i a p c
     set: open padlock beside cable
-    s: an open brass padlock with its shackle unlocked, lying beside a loose coil of thin purple cable on a yellow table, close view
+    s: an open brass padlock with its shackle unlocked lying on a yellow table beside a loose coil of thin purple cable ending in a small flat rectangular silver metal data plug, close view, the padlock and plug on the left half
     q:
       who: Credo's annual report
       when: 15 June 2026

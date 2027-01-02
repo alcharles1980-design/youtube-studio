@@ -56,11 +56,11 @@ scenes:
     'on': By December
     t: 'December 2026: 7 or 6 metres'
     k: figure
-    at: BL
+    at: TR
     sh: m i g p w
     set: long cable on concrete
-    s: one thick purple cable laid out in a long straight diagonal line across a wide empty dark polished concrete floor, seen from high above, hard side light
-    small: at the next speed, Brennan's estimate
+    s: many straight parallel runs of one thin purple cable laid side by side across a dark concrete floor filling the whole frame, its flat rectangular silver metal data plug large in the foreground
+    small: next speed, Brennan's estimate
     rows:
     - c241
   - f: or six for
@@ -70,7 +70,7 @@ scenes:
     at: BL
     sh: c i a p w
     set: two unequal lengths
-    s: two straight lengths of thin purple cable laid parallel on a black rubber mat, the upper one clearly longer than the lower one, small metal plugs lined up at the left end, seen from above
+    s: close view from above of two lengths of thin purple cable laid parallel on a black rubber mat filling the frame, the upper one longer than the lower one, each ending in a small flat rectangular silver metal data plug, no round pins
     rows:
     - c149
     - c151
@@ -166,7 +166,7 @@ scenes:
     at: BL
     sh: w i g p c
     set: a server hall where
-    s: a server hall where thin bright beams of blue fibre light cross between two distant rows of racks
+    s: close view of many thin yellow glass fibre cables running across from one server rack to the next one, both racks filling the frame, cool light
     rows:
     - c117
   - f: Broadcom is on
@@ -346,11 +346,11 @@ scenes:
     g:
       list:
       - n: '1'
-        text: Credo's sales
+        text: 'Brennan''s pay rides on: Credo''s sales'
         claim: c156
         'on': Part of
       - n: '2'
-        text: Credo's share price
+        text: 'Brennan''s pay rides on: its share price'
         claim: c156
         'on': share price
     rows:

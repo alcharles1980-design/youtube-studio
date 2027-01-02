@@ -36,3 +36,5 @@ ops:
   '-$28.4M': ['', '']
   '2': ['', '']
   '+101.5%': ['', '']
+# the closing question stands alone: the sources headline leaves with its own pictures
+head_ends: {cl2: 3}

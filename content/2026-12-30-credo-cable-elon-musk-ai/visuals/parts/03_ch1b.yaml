@@ -110,7 +110,7 @@ scenes:
     at: BL
     sh: c i a p c
     set: extreme close view of 8
-    s: extreme close view of yellow tape marking an empty floor bay beside the end of a short row of server racks, where more racks used to stand
+    s: close low view of a short row of tall server racks filling most of the frame, beside them one empty rack space marked out on the floor with yellow tape
     rows:
     - c259
   - f: His copper couldn't
@@ -263,7 +263,7 @@ scenes:
     'on': 10 October 2024
     t: '10 October 2024: launch'
     k: date
-    at: BL
+    at: TR
     sh: m i a d w
     set: a red curtain opening
     s: a red curtain opening on a small lit stage with a white pedestal holding a coiled thin purple cable, warm light
@@ -310,7 +310,7 @@ scenes:
     at: TR
     sh: c i g p w
     set: a bright yellow cord
-    s: a bright yellow cord stretched straight across the tops of a few server racks and tied off at each end, seen from above
+    s: extreme close view of two thin purple cables ending in flat rectangular silver metal data plugs pushed into two ports on the front of a black server, small green lights
     rows:
     - c13
     - c20
