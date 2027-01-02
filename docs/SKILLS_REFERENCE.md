@@ -42,3 +42,30 @@ A method for laying out a folder so one agent can work from it: numbered steps, 
 - **Worth taking: "what else moves if you change this".** A short list for our most shared files (the narration, the render, the engine): what a change hits and what it does not. On the day it was read, a review found the preview had been missed when the voice sound changed: that list would have named it. `scripts/affected.py` does this for tests only.
 - **Worth taking, small: a quote cut must not drop a "not".** Its quote checker fails a cut ("...") that removes a negation. Ours checks words against the source and has no such check.
 - **Left:** its folder layout (numbered stage folders, a contract file in every folder): moving our folders would break hundreds of paths for no gain. Its graph viewer and its company map: no use here.
+
+## Read on 1 Jan 2027, evening: fifteen video tools (Albert, 17:02 ET: "Review these and take and install and save whatever we can use to help us do things better etc")
+Ten were cloned into an empty folder outside this repo and scanned (no hidden text, nothing that fetches and runs by itself in what we took); their skill pages were read where they could matter to us. Nothing of theirs was run. The other five (yt-dlp, whisper, remotion, hyperframes, the directory) were judged from their own pages or from what we use already.
+
+| Tool | Licence | Verdict |
+|---|---|---|
+| Barty-Bart/motion-graphics (3d83d98) | MIT; its sounds CC0 | **Installed: 99 recorded sound effects**, `channel/sounds/cc0/`, sources in `channel/sounds/sources.csv`. Ours were made in code, and our film bodies have none. A sample on the Credo opening (a whoosh at three turns, a soft hit on three numbers, a pop on list lines) went to Albert: "No, I don't like these sounds" (1 Jan 2027 17:15 ET). Saved, not used; he may look at other types later |
+| iart-ai/motion-skills (eaa7341) | MIT | **Installed: two skills**, `chart-animation` and `animation-principles`, our note on top |
+| AgriciDaniel/claude-shorts (a369fad) | MIT | **For Shorts, when they start:** score a passage on hook 30%, stands alone 25%, emotion 20%, value 15%, payoff 10%; cut only where a sentence ends and a pause is measured, 0.3 s after the last word. Its face tracking and Remotion captions: no use here |
+| kajisho5/ffmpeg-skill (79cd9ec) | MIT | **For Shorts, when they start:** captions spelled from our script and timed by the voice, a check against a platform's limits, one picture per spoken line to compare words and pictures. Sends no usage data by its own privacy page. Not installed: our checks cover long films |
+| openai/whisper | MIT | Already in use: our listening checks run Whisper models in the cloud |
+| heygen-com/hyperframes | Apache 2.0 | Read this morning (above); same way of making films as ours. About 450 ready blocks: look there for how a transition or a map is built |
+| remotion-dev/remotion | its own licence, free for an individual or a company of up to 3 people | Not needed: it would replace a renderer that works |
+| yt-dlp | Unlicense | Not installed. YouTube's terms do not allow downloading its videos, and we never reuse others' footage; rivals are studied through transcripts and the watch tool |
+| CloudAI-X/threejs-skills (9dd1234), Impertio-Studio/Three.js package (6c190f0) | MIT | Not installed: 42 skills every session would carry, for 3D we don't use. If a film needs a globe or a 3D object, take the first one (r188, kept current) |
+| kurbaitaev/ghost-editor (d686153) | MIT, with parts from others | For talking-head phone videos, which we don't make. One idea: a news-style rundown that opens a film and comes back ticked off at the end |
+| ychoi-kr/claude-ffmpeg-skill (b88cb5c) | MIT | A list of common FFmpeg commands; nothing we lack |
+| mattypark/Motion-graphics-skill (5db5896) | none given, "all rights reserved" | Nothing taken |
+| LPengYang/MotionClone (8b3d937) | none given | Nothing taken: research code from 2024-25 that copies the movement of someone else's video |
+| zhuyansen/awesome-claude-video-skills | not read | A directory: a place to look |
+
+**In use from now on** (Albert, 17:15 ET: "use whatever is applicable to help us do things better, more efficiently, straight away"), first on the Oracle and Anthropic body pictures; finished pictures are not redone for it:
+- choose the chart from the shape of the data, so the point shows before a label is read;
+- one thing moves at a time; slow down at the turning point; hold the final state 2 to 3 seconds;
+- a counted number eases to its end and its digits keep one width;
+- before any picture is paid for, read the plan as one line per spoken sentence with its picture beside it, and fix what does not match there.
+**To try on one film first:** a rundown that opens a film and comes back ticked off at the end.

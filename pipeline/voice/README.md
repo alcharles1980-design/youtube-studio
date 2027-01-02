@@ -28,6 +28,7 @@ FOUR takes of every line, and the takes picked together so the read sounds like 
    numbers, at most 2-3 slammed phrases with `txt`, each starting as the phrase starts and gone before the scene cuts)
    and a sparse effects list mixed with `python pipeline/audio/sfx.py hook_sfx.json hook.wav hook_mix.wav`
    (hits on the biggest numbers, a whoosh only where the story turns, nothing over sad or serious lines).
+   R13 -> no sound effects for now: `sfx.py` gets a file holding `[]` (Albert, 1 Jan 2027); an opening he approved is never re-mixed
 
 8. No copying: the opening test and the full render both play `voice/hook_mix.wav` when it exists, else `voice/hook.wav`
    (`pipeline/qa/voice_check.py pick_narration`, prints the sha256), and stop when a narration file's length and its timing file

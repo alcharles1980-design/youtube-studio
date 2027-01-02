@@ -94,6 +94,7 @@ ffmpeg must exist. Fonts load from Google Fonts at render time (network needed).
   (`pipeline/audio/sfx.py`). Make a 45-second test of the opening for Albert before the full render (`render_video.py VIDEO WORK --opening`; a new
   video's hook starts from `content/_template/visuals/hook_page.py`, scene types listed in its header). Launch the
   voice with `pipeline/voice/launch_job.py PREFIX voice/lines.json` (dry run prints the cost; `--go` runs it; four jobs, one take each, each on its own prefix: plain, s2000, s3000, s4000; ~$1.40 in all). Steps: `pipeline/voice/README.md`.
+  R13 -> no sound effects for now: `sfx.py` gets a file holding `[]` (Albert, 1 Jan 2027); an opening he approved is never re-mixed
 - **Listen like a viewer (Albert's v5 notes, 13 Dec 2026):** `listen_check.py` now also flags UNCLEAR? words (a slurred
   word can still transcribe right), RUSHED END? and ENDS RISING/FLAT?; listen to every flag and swap the take.
   `pick_takes.py` now avoids takes with an unclear word or a squeezed last word. Every chapter opens with a bridge line;

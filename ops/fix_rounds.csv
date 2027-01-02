@@ -202,3 +202,6 @@ date,area,event,real,findings,source,sha
 2027-01-02,pictures,review,3,check-1;check-2;check-3,docs/reviews/picture-selfcheck_review1.md,b4c5a7e53dad8c739b62e3e6a104fda74ad0a878f5a5ce833a0489f3e1cc2f47
 2027-01-02,pictures,review,1,second-1,docs/reviews/picture-selfcheck_review2.md,66b15ea1eb2094f55195382d49444168a48145ab0ddd6ecc938e93c01d0df271
 2027-01-02,pictures,review,0,,docs/reviews/picture-selfcheck_review3.md,2e89f63653a717883e6e848419d2c969f2990cddae01a61315176550a7bf30ee
+2027-01-02,ship-checks,review,2,tools-1;tools-2,docs/reviews/outside-tools_review1.md,a47ab3d3e748e4bb3f8f97ce385ee7608b07801ad1e982e618ae05268d6a0f78
+2027-01-02,ship-checks,review,1,tools2-1,docs/reviews/outside-tools_review2.md,3193b75c58b0d0b9e5823f2df23a766712812f4c601f618dcb54714955ffbd4a
+2027-01-02,ship-checks,review,0,,docs/reviews/outside-tools_review3.md,2f829c237f861f6b9a7e248c32670ec63f1632bbf51021cd6d7a5e44e8185edf
