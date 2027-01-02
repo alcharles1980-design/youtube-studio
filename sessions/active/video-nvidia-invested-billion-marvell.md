@@ -3,20 +3,23 @@ Objective: build a faceless YouTube channel business
 Current task: 6. Pictures (gates 6-7b): P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind)
 Project: youtube-studio
 Branch: video/nvidia-invested-billion-marvell
-Status: building
+Status: blocked
 
 ## Next step
-- python3 scripts/engine.py next  (stage: 6. Pictures (gates 6-7b); then do the box named there)
+- HELD by a STOP: 2026-12-30-nvidia-invested-billion-marvell: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v1-phone-720p.mp4 (a full render); media.json previews/full-v1-upload-... Nothing is done on this video until it is cleared (python3 scripts/engine.py check).
 
 ## This video (from its status.md through scripts/engine.py)
-- 2026-12-30-nvidia-invested-billion-marvell: 6. Pictures (gates 6-7b) | agent: art-director | P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind)
+- 2026-12-30-nvidia-invested-billion-marvell: 6. Pictures (gates 6-7b) | HELD by a STOP | 2026-12-30-nvidia-invested-billion-marvell: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-...
 - (other videos: 3; `python3 scripts/state.py show`)
 
 ## Blockers / needs Albert (this video first; what blocks work now first)
+- [not asked yet; raised 2 Jan 2027] (marvell-full-v1) Watch the Marvell film to the end (phone copy of 2 Jan 2027, 16:59) and send your notes. Do the pictures stand as you see them? -> clears a STOP on nvidia-invested-billion-marvell: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video nvidia-invested-billion-marvell] [blocks: now]
 - [not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]
 - [asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]
-- [not asked yet; raised 14 Dec 2026] (brief-promise-3) The third promise in video 2’s brief was reworded so the viewer test would pass: “which two things will show what happens next (one has a date, the year-end; the other, the board’s investigation, has none in any filing)”. Is the new wording OK? [video nvidia-jensen-huang] [blocks: now]
-- (+87 more: ops/asks.yaml)
+- (+88 more: ops/asks.yaml)
+
+## STOP brakes (python3 scripts/engine.py check)
+- 2026-12-30-nvidia-invested-billion-marvell: status behind the work: 2 file(s) of a later stage exist (media.json previews/full-v1-phone-720p.mp4 (a full render); media.json previews/full-v1-upload-1080p.mp4 (a full re...
 
 Schedules: `python3 scripts/state.py show` (the list is in ops/SCHEDULES.md).
 
