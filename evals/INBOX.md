@@ -565,3 +565,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i802 | 2027-01-01 | retro c848aca41367 (gotcha) | coach | A fix commit whose test also passes on the old code stops the ship at the last gate: run the new test against the parent commit before committing | NEW |  | open | 2027-01-08 |
 | i856 | 2027-01-01 | retro 5e82429903ae (gotcha) | coach | When the sound or the picture of a film changes, grep every path that puts it into a file for Albert: the preview was missed the first time | NEW | near i565 | open | 2027-01-08 |
 | i882 | 2027-01-01 | retro 6e926fe3252c (gotcha) | coach | Our agent cards point to 29,000 to 82,000 tokens of pages each and none says what to skip: try one short page per step first | NEW |  | open | 2027-01-08 |
+| i917 | 2027-01-02 | retro da102479f9cf (gotcha) | coach | A check of what the page shows must follow how long a line is held, not which picture drew it | NEW |  | open | 2027-01-09 |
