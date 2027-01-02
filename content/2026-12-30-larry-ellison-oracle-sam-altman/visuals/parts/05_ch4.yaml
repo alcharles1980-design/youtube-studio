@@ -154,12 +154,13 @@ scenes:
     k: date
     at: TR
     sh: w o g p w
-    set: a long windowless data centre building on the ground
-    s: a long windowless data centre building on the ground under a bright blue sky filled with one enormous soft white cloud, cooling units on its roof, calm morning, no equipment standing outdoors
+    set: a long data centre building with one solid plain
+    s: a long data centre building with one solid plain white concrete wall with a few small windows, rows of cooling units on its flat roof, under a bright blue sky filled by one enormous soft white cloud, calm morning, bare gravel in front
     rows:
     - c87
+    id: or_p27_04
     small: Said 30 May 2012, as reported by TechCrunch
-  src: 'Facts: TechCrunch, 30 May 2012. Our reading.'
+  src: 'Facts: transcript of the USC speech, 13 May 2016; InformationWeek, 27 May 2010; TechCrunch, 30 May 2012. Our reading.'
 - p: 28
   id: g4
   headline: '2014'
@@ -224,7 +225,7 @@ scenes:
     rows:
     - c298
     - c269
-  src: 'Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
+  src: 'Facts: Oracle 8-K filings, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
 - p: 29
   id: g5
   headline: Since the wall
@@ -357,4 +358,4 @@ scenes:
     rows:
     - c245
     id: or_p29_05
-  src: 'Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.'
+  src: 'Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; SEC company data; our sums.'

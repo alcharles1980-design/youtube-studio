@@ -423,20 +423,20 @@ images:
     w: 1920
     h: 1088
     setting: a small sailing boat heeling hard under a towering
-  or_p16_04:
+  or_p16_06:
     p: 16
-    note: a crowded 1980s stock exchange trading floor seen from high behind, all the traders with their backs to the camera waving blank paper slips, wooden trading posts and deep grey box shaped glass
-      tube computer monitors with thick backs and dim green screens, corded telephones, warm light.
+    note: an empty 1980s stock exchange trading floor before the opening bell seen from high at one end, wooden trading posts, rows of deep grey box shaped glass tube computer monitors with thick backs
+      and dim green screens, corded telephones on the counters, loose blank paper slips on the floor, warm light, nobody there.
     w: 1920
     h: 1088
-    setting: a crowded 1980s stock exchange trading floor seen from
-    people: true
-  or_p16_05:
+    setting: an empty 1980s stock exchange trading floor before the
+  or_p16_07:
     p: 16
-    note: a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk.
+    note: one crisp share certificate with a dark green ornate border and a completely blank cream middle lying on a grey marble bank counter beside a black fountain pen and a brass bell, close view, cool
+      daylight.
     w: 1920
     h: 1088
-    setting: a vintage brass stock ticker machine under a glass
+    setting: one crisp share certificate with a dark green ornate
   or_p17_01:
     p: 17
     note: an open green accounting ledger with ruled columns under a brass desk lamp, a red pencil lying across it, the entries too small to read.
@@ -703,12 +703,13 @@ images:
     w: 1920
     h: 1088
     setting: a single microphone and an expert's armchair at the
-  or_p27_03:
+  or_p27_04:
     p: 27
-    note: a long windowless data centre building on the ground under a bright blue sky filled with one enormous soft white cloud, cooling units on its roof, calm morning, no equipment standing outdoors.
+    note: a long data centre building with one solid plain white concrete wall with a few small windows, rows of cooling units on its flat roof, under a bright blue sky filled by one enormous soft white
+      cloud, calm morning, bare gravel in front.
     w: 1920
     h: 1088
-    setting: a long windowless data centre building on the ground
+    setting: a long data centre building with one solid plain
   or_p28_01:
     p: 28
     note: a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light.
@@ -1360,12 +1361,13 @@ images:
     w: 1920
     h: 1088
     setting: the domed US Capitol building at dusk under heavy
-  or_p46_07:
+  or_p46_10:
     p: 46
-    note: one smooth frosted deep blue glass sphere on a brass stand, completely plain with no map and no markings, a small closed brass padlock resting against its base, plain dark background.
+    note: a flat printed map of the whole world spread on a dark wooden table, seen straight down, every continent in soft muted green and sand colours on pale blue sea, no pins, no markers, no country
+      singled out.
     w: 1920
     h: 1088
-    setting: one smooth frosted deep blue glass sphere on a
+    setting: a flat printed map of the whole world spread
   or_p46_08:
     p: 46
     note: gaps in a row of folders on a shelf being filled with new ones, warm light.
@@ -1434,12 +1436,13 @@ images:
     w: 1920
     h: 1088
     setting: extreme close view of rows of glowing AI accelerator
-  or_p48_04:
+  or_p48_05:
     p: 48
-    note: a hand holding a plain green card with no writing just above a small flat smooth black disc like a coaster with one glowing green dot of light in its centre, nothing else on it, on a yellow counter.
+    note: two hands passing one plain closed white cardboard product box with a completely blank lid across a pale wooden shop counter to two other hands, only hands and shirt sleeves, the box in the left
+      half of the frame, soft blurred empty shop shelves behind.
     w: 1920
     h: 1088
-    setting: a hand holding a plain green card with no
+    setting: two hands passing one plain closed white cardboard product
     people: true
   or_p49_01:
     p: 49

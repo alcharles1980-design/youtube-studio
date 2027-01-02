@@ -49,7 +49,7 @@ scenes:
     rows:
     - c123
     people: true
-  src: 'Facts: OpenAI, 23 September 2025; Oracle release, 1 February 2026.'
+  src: 'Facts: OpenAI, 23 September 2025; Oracle releases, 11 June 2024 and 1 February 2026.'
 - p: 3
   id: pr2
   headline: The terms are private

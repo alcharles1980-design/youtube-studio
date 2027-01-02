@@ -5,15 +5,14 @@ The four men | = | Four men against IBM | key phrase | TR | cigw | c34 | D | exa
 with IBM's own | = | With IBM's own idea | key phrase | BL | cigc | c29,c32 | D | a tall plain blue grey 1970s mainframe computer cabinet with rows of small lights in a large cold machine room, nobody there
 Years later, Ellison | = | "And in fact we did" | quote | R | cigw | c34 | D | close view of the finish line of a running track with a snapped white tape lying on the red surface, golden light
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
-Oracle brought out | = | First on sale: June 1979 | date | LB | migw | c31,c32 | D | a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light !P
-G {"title":"First database on sale","points":[{"when":"June 1979","what":"Oracle","claim":"c31","on":"June 1979","state":"on"},{"when":"February 1982","what":"IBM","claim":"c32","on":"February 1982","state":""}]}
+Oracle brought out | = | On sale: June 1979 | date | LB | migw | c31,c32 | D | a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light !P
+G {"title":"Who sold it, and when","points":[{"when":"June 1979","what":"Oracle","claim":"c31","on":"June 1979","state":"on"},{"when":"February 1982","what":"IBM","claim":"c32","on":"February 1982","state":""}]}
 and IBM's first | IBM's first | IBM came later: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s computer hall with long rows of tall beige mainframe cabinets and reel to reel tape drives under white ceiling lights, no screens, no keyboards, nobody there
-S from June 1979 to February 1982
-= 14 | h2 | The first sale | Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.
+= 14 | h2 | The first sale | Facts: Oracle 10-K for the year to May 1994; Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.
 Being first didn't | = | First, but short of money | key phrase | BL | cigw | c31 | D | an old desk spike stacked high with curled plain unpaid bill slips seen edge on, blank paper, cluttered 1970s desk, harsh lamp
 The first customer | = | First customer, 1979: the CIA | label | TR | wogc | c23 | D | a closed steel gate and a lit grey guard hut on a lonely road through a Virginia forest in winter, tall leafless oak and beech trees and dark pines, frost and brown fallen leaves, grey dusk, no signs
 The first copy | = | First copy: $48,000, Ellison said in 2007 | figure | TR | cigw | c25 | D | a single reel of magnetic computer tape in its round plastic case on a grey government steel desk, narrow beam of light
-and Ellison said | nine months | The payment took nine months, Ellison said | figure | BL | cigc | c24 | D | a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
+and Ellison said | nine months | The payment took nine months, Ellison said | figure | TR | cigc | c24 | D | a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
 = 15 | h3 | Growing | Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.
 Then the company | = | Then Oracle grew | key phrase | BL | wogw | c44 | D | a full busy 1980s work floor seen from behind and above, every wooden desk in use, many workers with their backs to the camera, beige box computers and corded telephones, papers, bright morning light through tall windows !P
 "I never expected | = | "I never expected the company to grow beyond 50 people" | quote | R | cigw | c42 | D | a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light
@@ -26,5 +25,7 @@ Ellison remembered running | = | Thousands of people | figure | BL | woaw | c45 
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 "It was like | = | "It was like sailing in a hurricane" | quote | R | wogc | c45 | S | a small sailing boat heeling hard under a towering wall of dark green water in a violent storm, spray everywhere
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
-Then, in 1986 | = | Public company, 1986 | date | TR | wigw | c43 | D | a crowded 1980s stock exchange trading floor seen from high behind, all the traders with their backs to the camera waving blank paper slips, wooden trading posts and deep grey box shaped glass tube computer monitors with thick backs and dim green screens, corded telephones, warm light !P
-to the public | the public | The public could now buy shares | key phrase | BL | cigc | c43 | D | a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk
+Then, in 1986 | = | Public company, 1986 | date | TR | wigw | c43 | D | an empty 1980s stock exchange trading floor before the opening bell seen from high at one end, wooden trading posts, rows of deep grey box shaped glass tube computer monitors with thick backs and dim green screens, corded telephones on the counters, loose blank paper slips on the floor, warm light, nobody there
+ID or_p16_06
+to the public | the public | The public could now buy shares | key phrase | BL | cigc | c43 | D | one crisp share certificate with a dark green ornate border and a completely blank cream middle lying on a grey marble bank counter beside a black fountain pen and a brass bell, close view, cool daylight
+ID or_p16_07

@@ -85,7 +85,7 @@ scenes:
     'on': Then the cash
     t: Then cash ran short
     k: key phrase
-    at: BL
+    at: TR
     sh: c i g p w
     set: an almost empty open steel cash box with only
     s: an almost empty open steel cash box with only three small plain copper pennies in the bottom on a dim writing desk, warm golden light
@@ -153,6 +153,7 @@ scenes:
         colour: yellow
         claim: c59
         'on': half
+    small: The banks also eased its loan terms
   - f: Ken Jacobs, an
     'on': Ken Jacobs, an
     t: Ken Jacobs, early Oracle employee
@@ -214,7 +215,7 @@ scenes:
     - c254
   - f: at that 2007
     'on': 2007 conference
-    t: No Oracle filing we've seen uses the word
+    t: Oracle's 1994 yearly report doesn't use the word
     k: key phrase
     at: TR
     sh: w i g p c
@@ -222,7 +223,8 @@ scenes:
     s: long metal archive shelves of identical closed grey record boxes in a cool basement, one box pulled slightly out
     rows:
     - c254
-  src: 'Facts: Network World, November 2007.'
+    - c43
+  src: 'Facts: Network World, November 2007; Oracle 10-K for the year to May 1994.'
 - p: 20
   id: w4
   headline: He took the blame

@@ -7,7 +7,7 @@ G {"title":"Signed orders, 30 November 2026","terms":[{"big":"$638bn","small":"a
 from all its | = | Not only OpenAI's orders | key phrase | BL | cigw | c142 | D | many different coloured closed folders spread across a large dark table seen close
 Oracle itself expects | = | Most is more than a year away | key phrase | LB | cigc | c143 | D | a large hourglass with almost all its sand still in the upper bulb on a dark desk
 G {"title":"When it becomes sales","rings":[{"share":0.15,"shown":"15%","label":"due within 12 months","claim":"c143","on":"most of it","colour":"yellow"}]}
-S 39% more in the two years after
+S Another 39% of it in the two years after
 = 39 | i2 | This time | Facts: Oracle 10-Q, 15 December 2026; company history quoting Forbes, 1991; our sums.
 In 1991, Ellison | = | 1991: what Ellison said | date | LB | wigw | c76 | D | tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
 you pay | = | "a price for growing too rapidly" | quote | R | wogc | c76 | D | thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights
@@ -16,17 +16,17 @@ and this time | this time | This time, paid up front | key phrase | BL | cogc | 
 From June to | = | June to November 2026 | date | LB | woaw | c160,c164 | D | a huge data centre under construction at noon, dozens of cranes and concrete mixers seen from above
 G {"title":"Six months to 30 November 2026","bars":[{"label":"Sales","value":41.4,"shown":"$41.4bn","colour":"cyan","claim":"c160","on":"June"},{"label":"Equipment and buildings","value":59.3,"shown":"$59.3bn","colour":"yellow","claim":"c164","on":"November"}]}
 Oracle spent 143 | = | $143 spent on building per $100 of sales: our sum | figure | TR | cigc | c165 | D | the rear ends of a long row of white concrete mixer drums lined up at a huge building site, seen from behind, cranes above, golden light
-Even with some | building took | More cash out than in | key phrase | LB | cigc | c169 | D | a thin stream of coins falling from one funnel and a wide torrent of coins pouring out of another into darkness
+Even with some | building took | Building took more than the business brought in | key phrase | LB | cigc | c169 | D | a thin stream of coins falling from one funnel and a wide torrent of coins pouring out of another into darkness
 G {"title":"Cash, six months to 30 November 2026","bars":[{"label":"Brought in by the business","value":29.5,"shown":"$29.5bn","colour":"cyan","claim":"c166","on":"building took"},{"label":"Spent on building","value":59.3,"shown":"$59.3bn","colour":"yellow","claim":"c164","on":"far more"}]}
 S Gap: $29.8bn
-= 40 | i3 | Turning to investors | Facts: Oracle 10-K, 22 June 2026 and earlier; Oracle 10-Q, 15 December 2026; our sums.
+= 40 | i3 | Turning to investors | Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026; SEC company data; our sums.
 So Oracle turned | = | Then: investors | key phrase | BL | wigc | c173 | D | a busy modern stock trading room with rows of glowing screens of soft coloured shapes seen from behind the chairs
 After years of | = | Years of buying back its own shares | key phrase | LB | cigw | c250,c246 | D | a pair of hands in suit sleeves gathering a fan of share certificates with green ornate borders into a brown leather case on a long dark table, seen close, paper edges only !P
 G {"title":"Four years to May 2022","bars":[{"label":"Spent on its own shares (our sum)","value":92.6,"shown":"$92.6bn","colour":"yellow","claim":"c250","on":"buying back"},{"label":"One year of sales, to May 2021","value":40.5,"shown":"$40.5bn","colour":"cyan","claim":"c242","on":"own shares"}]}
 and borrowing more | = | And borrowing more | key phrase | LB | mogc | c172 | D | the tall stone columns of a large New York bank building at evening, no signs
 S The costliest new bonds pay 8.65% a year
 G {"title":"From investors, six months to November 2026","bars":[{"label":"New shares","value":29.8,"shown":"$29.8bn","colour":"cyan","claim":"c171","on":"borrowing"},{"label":"New bonds","value":9.95,"shown":"$9.95bn","colour":"cyan","claim":"c172","on":"more through"},{"label":"Together (our sum)","value":39.7,"shown":"$39.7bn","colour":"yellow","claim":"c173","on":"bonds"}]}
-= 41 | i4 | Then and now | Facts: Oracle 10-K for the year to May 1994; Oracle 10-Q, 15 December 2026; our sums.
+= 41 | i4 | Then and now | Facts: Oracle 10-K, May 1994 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.
 To see how | divided | The same sum, then and now | key phrase | TR | migw | c65,c163 | D | a deep steel bank vault aisle with rows of small locked doors, cool light, in warm golden light
 At the end | = | May 1991, Ellison chief executive | date | LB | cigc | c259 | D | a 1991 desk with a beige phone and a small stack of nineteen copper pennies, warm lamp
 G {"title":"Owed per $1 of yearly sales","bars":[{"label":"31 May 1991","value":19,"shown":"19 cents","colour":"cyan","claim":"c259","on":"19 cents","max":173}],"max":173}
@@ -36,7 +36,7 @@ G {"title":"Owed per $1 of yearly sales (our sums)","max":173,"bars":[{"label":"
 Back then, a | = | 1991: a year's sales covered it several times | key phrase | BL | cigw | c65 | D | one very tall thick column of stacked gold coins towering over one very thin grey cardboard folder lying on a wooden desk, warm light, no paper money
 Now it wouldn't | = | 2026: not even once | key phrase | LB | mogc | c163,c268 | D | a very tall leaning stack of thick black loan binders on a dark table dwarfing one small banded bundle of notes seen edge on, cold light
 G {"title":"30 November 2026, our sum","terms":[{"big":"$1.73 owed","small":"for each $1 of yearly sales, leases left out","claim":"c163","on":"once","colour":"yellow"}]}
-= 42 | i5 | The whole company | Facts: Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.
+= 42 | i5 | The whole company | Facts: Oracle 10-K for the year to May 1994; company history; Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.
 That debt isn't | = | The whole company's debt | key phrase | BL | woac | c156 | D | a group of cylindrical blue glass towers beside a lagoon in Redwood City California, clear morning sky, no signs, no lettering
 It's the whole | = | All notes and loans | key phrase | LB | cigw | c272,c156 | D | shelves of thick loan binders with plain spines in a banker's archive, warm light
 G {"title":"All notes and loans (our sums)","bars":[{"label":"31 May 2024, before OpenAI","value":86.9,"shown":"$86.9bn","colour":"cyan","claim":"c272","on":"well over"},{"label":"30 November 2026","value":134.9,"shown":"$134.9bn","colour":"yellow","claim":"c156","on":"whole company's"}]}

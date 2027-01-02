@@ -55,7 +55,7 @@ scenes:
       where: Interview, Academy of Achievement
   - f: Oracle brought out
     'on': Oracle brought out
-    t: 'First on sale: June 1979'
+    t: 'On sale: June 1979'
     k: date
     at: LB
     sh: m i g p w
@@ -66,7 +66,7 @@ scenes:
     - c32
     people: true
     g:
-      title: First database on sale
+      title: Who sold it, and when
       points:
       - when: June 1979
         what: Oracle
@@ -89,7 +89,6 @@ scenes:
     rows:
     - c31
     - c32
-    small: from June 1979 to February 1982
   src: 'Facts: Oracle 10-K for the year to May 1994; Academy of Achievement interview, 22 May 1997.'
 - p: 14
   id: h2
@@ -129,13 +128,13 @@ scenes:
     'on': nine months
     t: The payment took nine months, Ellison said
     k: figure
-    at: BL
+    at: TR
     sh: c i g p c
     set: a rusty roadside mailbox on a wooden post at
     s: a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
     rows:
     - c24
-  src: 'Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.'
+  src: 'Facts: Oracle 10-K for the year to May 1994; Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.'
 - p: 15
   id: h3
   headline: Growing
@@ -234,20 +233,21 @@ scenes:
     k: date
     at: TR
     sh: w i g p w
-    set: a crowded 1980s stock exchange trading floor seen from
-    s: a crowded 1980s stock exchange trading floor seen from high behind, all the traders with their backs to the camera waving blank paper slips, wooden trading posts and deep grey box shaped glass tube computer monitors with thick backs and dim green
-      screens, corded telephones, warm light
+    set: an empty 1980s stock exchange trading floor before the
+    s: an empty 1980s stock exchange trading floor before the opening bell seen from high at one end, wooden trading posts, rows of deep grey box shaped glass tube computer monitors with thick backs and dim green screens, corded telephones on the counters,
+      loose blank paper slips on the floor, warm light, nobody there
     rows:
     - c43
-    people: true
+    id: or_p16_06
   - f: to the public
     'on': the public
     t: The public could now buy shares
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a vintage brass stock ticker machine under a glass
-    s: a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk
+    set: one crisp share certificate with a dark green ornate
+    s: one crisp share certificate with a dark green ornate border and a completely blank cream middle lying on a grey marble bank counter beside a black fountain pen and a brass bell, close view, cool daylight
     rows:
     - c43
+    id: or_p16_07
   src: 'Facts: transcript of the USC speech, 13 May 2016; Oracle 10-K for the year to May 1994.'

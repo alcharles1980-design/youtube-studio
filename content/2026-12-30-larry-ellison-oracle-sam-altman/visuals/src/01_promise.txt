@@ -1,5 +1,5 @@
 #CH Promise | 3 | 6
-= 3 | pr1 | Who builds, who pays | Facts: OpenAI, 23 September 2025; Oracle release, 1 February 2026.
+= 3 | pr1 | Who builds, who pays | Facts: OpenAI, 23 September 2025; Oracle releases, 11 June 2024 and 1 February 2026.
 In that partnership | builds | Oracle builds the data centres | key phrase | TR | mogw | c292 | D | construction workers in hard hats and orange vests bolting a tall steel column of a large new hall, seen from behind and far enough that no face shows, bright Texas sun !P
 great halls of computers | = | Data centre: a hall of computers | key phrase | BL | wigc |  | D | looking down from a high corner into a huge data hall, black server cabinets in long rows running diagonally across the floor, orange cable trays, blue and green lights, nobody there
 and OpenAI, which | OpenAI, which | Sam Altman, chief executive of OpenAI | key phrase | TR | migc | c111 | D | an empty modern convention stage with one armchair, one slim microphone and a soft blue light behind, dark hall, nobody there

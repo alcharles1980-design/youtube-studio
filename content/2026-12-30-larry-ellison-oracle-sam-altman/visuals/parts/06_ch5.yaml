@@ -111,7 +111,7 @@ scenes:
     'on': Sam Altman
     t: Ellison and Altman, side by side
     k: key phrase
-    at: TR
+    at: BL
     sh: c i g p w
     set: two slim microphones side by side on a white
     s: two slim microphones side by side on a white lectern in a warmly lit room, gold curtains behind, nobody there
@@ -268,7 +268,7 @@ scenes:
     s: a long hall of tall empty black server racks with nothing at all inside them, bare shelf rails and hanging loose cables, one single crated server on a pallet at the end, cold dawn light
     rows:
     - c237
-  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025; CRN Asia, 9 September 2025; InformationWeek, 27 May 2010.'
+  src: 'Facts: OpenAI, 22 July 2025; Oracle 8-Ks, September 2014 and 2025; CRN Asia, September 2025; InformationWeek, 27 May 2010.'
 - p: 33
   id: b4
   headline: New chiefs
@@ -351,7 +351,7 @@ scenes:
     rows:
     - c121
     g:
-      title: Agreed July 2025, announced 23 September
+      title: Agreed July 2025, size made public 23 September
       terms:
       - big: More than $300bn
         small: a partnership between the two, over five years
@@ -433,16 +433,16 @@ scenes:
         colour: cyan
         claim: c127
         'on': OpenAI was
-  src: 'Facts: OpenAI, 21 January 2025, 23 September 2025 and January 2026; our sums.'
+  src: 'Facts: OpenAI, 21 January, 22 July and 23 September 2025, and January 2026; our sums.'
 - p: 35
   id: b6
   headline: Why?
   pics:
   - f: We haven't found
     'on': We haven't found
-    t: Why now? We found no answer
+    t: We haven't found Ellison saying why
     k: key phrase
-    at: TR
+    at: BL
     sh: m i g p c
     set: an empty black leather chair with a completely bare
     s: an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects

@@ -519,21 +519,21 @@
   "tone": "cool",
   "setting": "a small sailing boat heeling hard under a towering"
  },
- "or_p16_04": {
+ "or_p16_06": {
   "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a crowded 1980s stock exchange trading floor seen from"
+  "setting": "an empty 1980s stock exchange trading floor before the"
  },
- "or_p16_05": {
+ "or_p16_07": {
   "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "a vintage brass stock ticker machine under a glass"
+  "setting": "one crisp share certificate with a dark green ornate"
  },
  "or_p17_01": {
   "framing": "close",
@@ -887,13 +887,13 @@
   "tone": "warm",
   "setting": "a single microphone and an expert's armchair at the"
  },
- "or_p27_03": {
+ "or_p27_04": {
   "framing": "wide",
   "place": "outside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a long windowless data centre building on the ground"
+  "setting": "a long data centre building with one solid plain"
  },
  "or_p28_01": {
   "framing": "close",
@@ -1751,13 +1751,13 @@
   "tone": "cool",
   "setting": "the domed US Capitol building at dusk under heavy"
  },
- "or_p46_07": {
-  "framing": "close",
-  "place": "outside",
-  "angle": "ground",
+ "or_p46_10": {
+  "framing": "wide",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "one smooth frosted deep blue glass sphere on a"
+  "tone": "cool",
+  "setting": "a flat printed map of the whole world spread"
  },
  "or_p46_08": {
   "framing": "close",
@@ -1847,13 +1847,13 @@
   "tone": "warm",
   "setting": "extreme close view of rows of glowing AI accelerator"
  },
- "or_p48_04": {
+ "or_p48_05": {
   "framing": "close",
-  "place": "outside",
+  "place": "inside",
   "angle": "ground",
   "kind": "document",
   "tone": "warm",
-  "setting": "a hand holding a plain green card with no"
+  "setting": "two hands passing one plain closed white cardboard product"
  },
  "or_p49_01": {
   "framing": "wide",

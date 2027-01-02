@@ -19,6 +19,12 @@ from scene_check import MADE
 if scene_check.main(['plan', str(video / 'visuals/SCENES.yaml'), '--video', str(video)]): sys.exit('V5 BUILD FAIL: scene_check.py plan failed on visuals/SCENES.yaml (lines above)')
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 esc = lambda s: s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+def two_lines(s, most=103):
+    """a source line too long for one line, broken near its middle: left to wrap by itself its box ran to the frame's left edge"""
+    cuts = [i + 2 for i in range(len(s)) if s.startswith('; ', i)]
+    if len(s) <= most or not cuts: return s
+    i = min(cuts, key=lambda c: abs(c - len(s) / 2))
+    return s[:i].rstrip() + '<br>' + s[i:]
 lines = json.load(open(video / 'voice/lines.json'))
 # 30 Dec 2026: the hook is voiced before the body (the opening test, gate 9). With no body.wav yet, --hook reads voice/hook_words.json and plans the hook's pictures alone
 HOOK_ONLY = mode == 'hook' and not (video / 'voice/body.wav').exists()
@@ -552,7 +558,7 @@ for j, i in enumerate(use):
     if sc.get('source_line') and s['pi'] == (0 if whole_ else len(sc['pictures']) - 1):
         # over a made picture a news outlet's name reads as a photo credit: "Facts: " says what the line is (safety review of v6)
         cited = ('Facts: ' if pic['credit'].startswith(MADE) and not sc['source_line'].startswith('Facts:') else '') + sc['source_line']
-        add.append(dict(k='src', s=1, size=36, t=esc(cited), left=bottom_right, t0=round(t + 0.05, 3), t1=round((min(scene_end[sc['scene']] - T0, TOTAL) if whole_ else end) - 0.02, 3)))
+        add.append(dict(k='src', s=1, size=36, t=two_lines(esc(cited)), left=bottom_right, t0=round(t + 0.05, 3), t1=round((min(scene_end[sc['scene']] - T0, TOTAL) if whole_ else end) - 0.02, 3)))
     if isfull and pic['text'].get('small'):     # a full-frame graphic has no card to hold the plan's small print: it gets its own line, in the free bottom corner
         add.append(dict(k='src', size=36, t=esc(pic['text']['small']), **({'top': True} if s['p'] >= HOOK_N else {'left': not (sc.get('source_line') and s['pi'] == len(sc['pictures']) - 1 and bottom_right)}), t0=round(t + 0.4, 3), t1=round(end - 0.02, 3)))
     said = min(end, VOICE_TOTAL)               # where the speech over this picture stops (the last picture runs on through the tail)

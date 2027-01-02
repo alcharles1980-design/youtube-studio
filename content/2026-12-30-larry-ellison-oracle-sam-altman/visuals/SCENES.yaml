@@ -405,7 +405,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: OpenAI, 23 September 2025; Oracle release, 1 February 2026.'
+  source_line: 'Facts: OpenAI, 23 September 2025; Oracle releases, 11 June 2024 and 1 February 2026.'
 - paragraph: 3
   scene: pr2
   headline: The terms are private
@@ -1061,7 +1061,7 @@ scenes:
     seconds: 4.36
     text:
       type: key phrase
-      words: Find any fact again, fast
+      words: Store facts, and find them again
       arrives_on: better way
       place: bottom left
       at_about_s: 139.14
@@ -1312,7 +1312,7 @@ scenes:
     seconds: 2.91
     text:
       type: date
-      words: 'First on sale: June 1979'
+      words: 'On sale: June 1979'
       arrives_on: Oracle brought out
       place: lower band, full width
       at_about_s: 174.33
@@ -1323,7 +1323,7 @@ scenes:
     - c32
     credit: ILLUSTRATION
     graphic:
-      title: First database on sale
+      title: Who sold it, and when
       points:
       - when: June 1979
         what: Oracle
@@ -1351,7 +1351,6 @@ scenes:
       arrives_on: IBM's first
       place: bottom left
       at_about_s: 177.5
-      small: from June 1979 to February 1982
       number_style: O
     layout: photo
     rows:
@@ -1442,7 +1441,7 @@ scenes:
       type: figure
       words: The payment took nine months, Ellison said
       arrives_on: nine months
-      place: bottom left
+      place: top right
       at_about_s: 192.17
     layout: photo
     rows:
@@ -1454,7 +1453,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.'
+  source_line: 'Facts: Oracle 10-K for the year to May 1994; Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.'
 - paragraph: 15
   scene: h3
   headline: Growing
@@ -1626,7 +1625,7 @@ scenes:
       angle: ground
       kind: document
       tone: cool
-  - file: visuals/backgrounds/or_p16_04.jpg
+  - file: visuals/backgrounds/or_p16_06.jpg
     from_words: Then, in 1986
     words: Then, in 1986, Oracle sold its shares
     seconds: 2.55
@@ -1647,7 +1646,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p16_05.jpg
+  - file: visuals/backgrounds/or_p16_07.jpg
     from_words: to the public
     words: to the public for the first time.
     seconds: 2.55
@@ -1803,7 +1802,7 @@ scenes:
       type: key phrase
       words: Then cash ran short
       arrives_on: Then the cash
-      place: bottom left
+      place: top right
       at_about_s: 238.76
     layout: photo
     rows:
@@ -1884,6 +1883,7 @@ scenes:
       arrives_on: That January, its
       place: lower band, full width
       at_about_s: 248.21
+      small: The banks also eased its loan terms
       number_style: B
     layout: chart
     rows:
@@ -2028,13 +2028,15 @@ scenes:
     seconds: 1.5
     text:
       type: key phrase
-      words: No Oracle filing we've seen uses the word
+      words: Oracle's 1994 yearly report doesn't use the word
       arrives_on: 2007 conference
       place: top right
       at_about_s: 274.91
+      number_style: O
     layout: photo
     rows:
     - c254
+    - c43
     credit: ILLUSTRATION
     shot:
       framing: wide
@@ -2042,7 +2044,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Network World, November 2007.'
+  source_line: 'Facts: Network World, November 2007; Oracle 10-K for the year to May 1994.'
 - paragraph: 20
   scene: w4
   headline: He took the blame
@@ -2081,7 +2083,7 @@ scenes:
       arrives_on: And in 1997
       place: top right
       at_about_s: 281.34
-      number_style: O
+      number_style: C
     layout: photo
     rows:
     - c72
@@ -2784,7 +2786,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p27_03.jpg
+  - file: visuals/backgrounds/or_p27_04.jpg
     from_words: In fairness, by
     words: In fairness, by 2012 he had stopped fighting the word cloud.
     seconds: 4.0
@@ -2806,7 +2808,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: TechCrunch, 30 May 2012. Our reading.'
+  source_line: 'Facts: transcript of the USC speech, 13 May 2016; InformationWeek, 27 May 2010; TechCrunch, 30 May 2012. Our reading.'
 - paragraph: 28
   scene: g4
   headline: '2014'
@@ -2917,7 +2919,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
+  source_line: 'Facts: Oracle 8-K filings, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.'
 - paragraph: 29
   scene: g5
   headline: Since the wall
@@ -3111,7 +3113,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.'
+  source_line: 'Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; SEC company data; our sums.'
 - paragraph: 30
   scene: b1
   headline: A new race
@@ -3312,7 +3314,7 @@ scenes:
       type: key phrase
       words: Ellison and Altman, side by side
       arrives_on: Sam Altman
-      place: top right
+      place: bottom left
       at_about_s: 461.42
     layout: photo
     rows:
@@ -3618,7 +3620,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-K, 9 September 2025; CRN Asia, 9 September 2025; InformationWeek, 27 May 2010.'
+  source_line: 'Facts: OpenAI, 22 July 2025; Oracle 8-Ks, September 2014 and 2025; CRN Asia, September 2025; InformationWeek, 27 May 2010.'
 - paragraph: 33
   scene: b4
   headline: New chiefs
@@ -3766,7 +3768,7 @@ scenes:
     - c121
     credit: ILLUSTRATION
     graphic:
-      title: Agreed July 2025, announced 23 September
+      title: Agreed July 2025, size made public 23 September
       terms:
       - big: More than $300bn
         small: a partnership between the two, over five years
@@ -3908,7 +3910,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: OpenAI, 21 January 2025, 23 September 2025 and January 2026; our sums.'
+  source_line: 'Facts: OpenAI, 21 January, 22 July and 23 September 2025, and January 2026; our sums.'
 - paragraph: 35
   scene: b6
   headline: Why?
@@ -3923,9 +3925,9 @@ scenes:
     seconds: 5.82
     text:
       type: key phrase
-      words: Why now? We found no answer
+      words: We haven't found Ellison saying why
       arrives_on: We haven't found
-      place: top right
+      place: bottom left
       at_about_s: 563.67
     layout: photo
     rows:
@@ -4344,7 +4346,7 @@ scenes:
       arrives_on: Oracle itself expects
       place: lower band, full width
       at_about_s: 627.4
-      small: 39% more in the two years after
+      small: Another 39% of it in the two years after
       number_style: G
     layout: chart
     rows:
@@ -4503,7 +4505,7 @@ scenes:
     seconds: 6.55
     text:
       type: key phrase
-      words: More cash out than in
+      words: Building took more than the business brought in
       arrives_on: building took
       place: lower band, full width
       at_about_s: 650.75
@@ -4642,7 +4644,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Oracle 10-K, 22 June 2026 and earlier; Oracle 10-Q, 15 December 2026; our sums.'
+  source_line: 'Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026; SEC company data; our sums.'
 - paragraph: 41
   scene: i4
   headline: Then and now
@@ -4814,7 +4816,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Oracle 10-K for the year to May 1994; Oracle 10-Q, 15 December 2026; our sums.'
+  source_line: 'Facts: Oracle 10-K, May 1994 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'
 - paragraph: 42
   scene: i5
   headline: The whole company
@@ -5040,7 +5042,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'
+  source_line: 'Facts: Oracle 10-K for the year to May 1994; company history; Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'
 - paragraph: 43
   scene: j1
   headline: If they can't pay
@@ -5332,11 +5334,11 @@ scenes:
     graphic:
       title: Length, in years
       list:
-      - n: 1
+      - n: ' '
         text: 'Leases not started: 15 to 19 years'
         claim: c134
         'on': 15 to 19
-      - n: 2
+      - n: ' '
         text: 'OpenAI partnership: five years'
         claim: c121
         'on': covers five
@@ -5366,7 +5368,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; Oracle results release, 14 December 2026; our sum.'
+  source_line: 'Facts: Oracle 10-Q, 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; Oracle results release, 14 December 2026; our sum.'
 - paragraph: 45
   scene: j3
   headline: Oracle's answer
@@ -5522,7 +5524,7 @@ scenes:
       type: key phrase
       words: $42bn of new cloud contracts, September to November 2026
       arrives_on: Oracle signed
-      place: top right
+      place: bottom left
       at_about_s: 809.94
       number_style: O
     layout: photo
@@ -5644,7 +5646,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/or_p46_07.jpg
+  - file: visuals/backgrounds/or_p46_10.jpg
     from_words: for customers based
     words: for customers based in certain places.
     seconds: 2.18
@@ -5659,11 +5661,11 @@ scenes:
     - c287
     credit: ILLUSTRATION
     shot:
-      framing: close
-      place: outside
-      angle: ground
+      framing: wide
+      place: inside
+      angle: aerial
       kind: photo
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/or_p46_08.jpg
     from_words: Its finance chief
     words: Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early December, too late for this count.
@@ -5930,7 +5932,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/or_p48_04.jpg
+  - file: visuals/backgrounds/or_p48_05.jpg
     from_words: is going to
     words: is going to have to be translated into products that are sold".
     seconds: 4.36
@@ -5950,7 +5952,7 @@ scenes:
     credit: ILLUSTRATION
     shot:
       framing: close
-      place: outside
+      place: inside
       angle: ground
       kind: document
       tone: warm
@@ -6259,7 +6261,7 @@ scenes:
     seconds: 4.0
     text:
       type: figure
-      words: 'Now: $9.7bn profit, $39.7bn from investors'
+      words: 'Six months: $9.7bn profit, $39.7bn from investors'
       arrives_on: This time it's
       place: lower band, full width
       at_about_s: 926.01
@@ -6339,7 +6341,7 @@ scenes:
         state: lit
       - row: 0
         col: 1
-        text: 'BETTER: $9.7bn profit'
+        text: 'BETTER: $9.7bn profit, six months'
         claim: c180
         'on': But it
         state: lit
@@ -6387,7 +6389,7 @@ scenes:
       angle: aerial
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle 10-K filings; 10-Q, 15 December 2026; company history; our sums.'
+  source_line: 'Facts: Oracle 10-K, May 1994 and 22 June 2026; Oracle 10-Q, 15 December 2026; company history; Network World, November 2007; our sums.'
 - paragraph: 51
   scene: k3
   headline: What could change it
@@ -6505,7 +6507,7 @@ scenes:
     seconds: 3.64
     text:
       type: key phrase
-      words: Could orders be leaving?
+      words: Are orders leaving unpaid?
       arrives_on: could show
       place: top right
       at_about_s: 956.56
@@ -6560,7 +6562,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Oracle results release and call transcript, 14 December 2026; OpenAI, June 2026.'
+  source_line: 'Facts: Oracle results release and call transcript, 14 December 2026; Oracle 10-Q, 15 December 2026; OpenAI, June 2026.'
 - paragraph: 52
   scene: z1
   headline: How it ends

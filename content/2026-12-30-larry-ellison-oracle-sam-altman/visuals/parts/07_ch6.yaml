@@ -75,7 +75,7 @@ scenes:
         claim: c143
         'on': most of it
         colour: yellow
-    small: 39% more in the two years after
+    small: Another 39% of it in the two years after
   src: 'Facts: Oracle 10-Q, 15 December 2026.'
 - p: 39
   id: i2
@@ -154,7 +154,7 @@ scenes:
     - c165
   - f: Even with some
     'on': building took
-    t: More cash out than in
+    t: Building took more than the business brought in
     k: key phrase
     at: LB
     sh: c i g p c
@@ -252,7 +252,7 @@ scenes:
         colour: yellow
         claim: c173
         'on': bonds
-  src: 'Facts: Oracle 10-K, 22 June 2026 and earlier; Oracle 10-Q, 15 December 2026; our sums.'
+  src: 'Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026; SEC company data; our sums.'
 - p: 41
   id: i4
   headline: Then and now
@@ -354,7 +354,7 @@ scenes:
         claim: c163
         'on': once
         colour: yellow
-  src: 'Facts: Oracle 10-K for the year to May 1994; Oracle 10-Q, 15 December 2026; our sums.'
+  src: 'Facts: Oracle 10-K, May 1994 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'
 - p: 42
   id: i5
   headline: The whole company
@@ -501,4 +501,4 @@ scenes:
     s: a long finished plain windowless warehouse building in use at dawn with large cooling fans turning on its flat roof, lorries parked, no people
     rows:
     - c296
-  src: 'Facts: Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'
+  src: 'Facts: Oracle 10-K for the year to May 1994; company history; Oracle 10-K, 20 June 2024 and 22 June 2026; Oracle 10-Q, 15 December 2026; our sums.'

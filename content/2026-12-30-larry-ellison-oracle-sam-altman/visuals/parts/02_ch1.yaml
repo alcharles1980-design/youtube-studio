@@ -214,7 +214,7 @@ scenes:
     - c30
   - f: a better way
     'on': better way
-    t: Find any fact again, fast
+    t: Store facts, and find them again
     k: key phrase
     at: BL
     sh: c i g p c

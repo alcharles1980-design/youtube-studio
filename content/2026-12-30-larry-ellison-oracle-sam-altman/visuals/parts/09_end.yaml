@@ -183,7 +183,7 @@ scenes:
     - c54
   - f: This time it's
     'on': This time it's
-    t: 'Now: $9.7bn profit, $39.7bn from investors'
+    t: 'Six months: $9.7bn profit, $39.7bn from investors'
     k: figure
     at: LB
     sh: w i g p c
@@ -241,7 +241,7 @@ scenes:
         state: lit
       - row: 0
         col: 1
-        text: 'BETTER: $9.7bn profit'
+        text: 'BETTER: $9.7bn profit, six months'
         claim: c180
         'on': But it
         state: lit
@@ -273,7 +273,7 @@ scenes:
     s: an empty unused data hall with bare floor tiles and empty server racks under cold light, nobody there
     rows:
     - c183
-  src: 'Facts: Oracle 10-K filings; 10-Q, 15 December 2026; company history; our sums.'
+  src: 'Facts: Oracle 10-K, May 1994 and 22 June 2026; Oracle 10-Q, 15 December 2026; company history; Network World, November 2007; our sums.'
 - p: 51
   id: k3
   headline: What could change it
@@ -341,7 +341,7 @@ scenes:
         colour: yellow
   - f: could show
     'on': could show
-    t: Could orders be leaving?
+    t: Are orders leaving unpaid?
     k: key phrase
     at: TR
     sh: m i g p w
@@ -370,4 +370,4 @@ scenes:
     rows:
     - c234
     people: true
-  src: 'Facts: Oracle results release and call transcript, 14 December 2026; OpenAI, June 2026.'
+  src: 'Facts: Oracle results release and call transcript, 14 December 2026; Oracle 10-Q, 15 December 2026; OpenAI, June 2026.'

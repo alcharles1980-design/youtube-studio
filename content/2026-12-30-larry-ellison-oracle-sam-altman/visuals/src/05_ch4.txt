@@ -14,19 +14,20 @@ cloud computing, which | = | Cloud computing: renting computers over the interne
 In September 2008 | = | September 2008 | date | BL | wigw | c85 | D | a bright 2008 convention hall seen from the last row, rows of empty seats and one empty lit stage with two white armchairs
 "It's really complete | = | "It's really complete gibberish" | quote | R | cigw | c85 | D | a white armchair under a spotlight on an empty convention stage with a glass of water on a small table beside it
 Q Larry Ellison;September 2008;As transcribed by InformationWeek
-= 27 | g3 | Now the expert | Facts: TechCrunch, 30 May 2012. Our reading.
+= 27 | g3 | Now the expert | Facts: transcript of the USC speech, 13 May 2016; InformationWeek, 27 May 2010; TechCrunch, 30 May 2012. Our reading.
 The man who | = | Once Ellison ignored the experts | key phrase | BL | cigc | c36 | D | an old green chalkboard from the 1970s with faded diagrams of boxes and arrows, a worn wooden chair in front of it
 was now the | expert himself | Now Ellison was the expert: our reading | key phrase | TR | migw | c85 | D | a single microphone and an expert's armchair at the front of a packed computer convention hall seen from the back of the stage, warm light, seats in soft blur
-In fairness, by | = | 2012: "I'm no longer resisting the name" | date | TR | wogw | c87 | D | a long windowless data centre building on the ground under a bright blue sky filled with one enormous soft white cloud, cooling units on its roof, calm morning, no equipment standing outdoors
+In fairness, by | = | 2012: "I'm no longer resisting the name" | date | TR | wogw | c87 | D | a long data centre building with one solid plain white concrete wall with a few small windows, rows of cooling units on its flat roof, under a bright blue sky filled by one enormous soft white cloud, calm morning, bare gravel in front
+ID or_p27_04
 S Said 30 May 2012, as reported by TechCrunch
-= 28 | g4 | 2014 | Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.
+= 28 | g4 | 2014 | Facts: Oracle 8-K filings, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.
 In September 2014 | = | September 2014, after 37 years | date | BL | cigw | c93,c95 | D | a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light !P
 and became chairman | chairman | Now chairman and technology chief | key phrase | BL | migw | c93 | D | an engineer's work table with a server circuit board, a soldering iron and hand sketches of boxes without words, lamp light
 That summer, renting | = | Summer 2014: still tiny | key phrase | LB | wigc | c89,c90 | D | one single small black server cabinet standing completely alone in the middle of a huge empty white room with a bare floor, nothing else, bright light from one side
 G {"title":"Renting out computing power, three months","bars":[{"label":"June to August 2014","value":0.138,"shown":"$138m","colour":"cyan","claim":"c89","on":"renting out"},{"label":"September to November 2026","value":10.037,"shown":"$10.0bn","colour":"yellow","claim":"c90","on":"OpenAI"}]}
 S What Oracle counts in this line has changed
 brought in less | less than | 2014: under 2 cents of each sales dollar, our sum | figure | BL | cigw | c298,c269 | D | two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view
-= 29 | g5 | Since the wall | Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.
+= 29 | g5 | Since the wall | Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; SEC company data; our sums.
 To see how | = | How Oracle has done since 1991 | key phrase | TR | miaw | c276,c277,c278 | D | overhead view of a desk with several closed annual report binders laid out in a row, a pencil and a pocket calculator
 ID or_p29_01
 we pulled | = | Yearly sales, years to 31 May, from its filings | key phrase | BL | cigc | c276,c277,c278 | D | close view of a hand pulling one thick plain blue report binder out from a full archive shelf of identical binders with blank spines, warm side light !P
