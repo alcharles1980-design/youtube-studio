@@ -152,6 +152,9 @@ def contradiction(item, who, kinds, ds, mine, items, leading):
     same = [r for r in ours if any(names_kind(r, k) for k in kinds)]
     spare = [r for r in same if row_dates(r) and not any(publisher_of(r, w) and kind_of(r, k) and dated(r, d) for _, w, k, d in items)]
     if spare and any(not dated_by(same, d) for d in ds): return f'the row this screen uses, {spare[0]["id"]}, is "{str(spare[0].get("source"))[:110]}"'
+    at = [r for r in ours if dated(r, ds)]
+    if 'release' in kinds and who and at and all(re.search(r'\blist of\b[^,;]*releases', str(r.get('source') or ''), re.I) for r in at):
+        return f'no release of that date: row {at[0]["id"]} is a list of releases, "{str(at[0].get("source"))[:110]}"'
     hard = [k for k in kinds if k not in SOFT]
     other_kind = [r for r in ours if who and dated(r, ds) and any(names_kind(r, k) for k in KINDS)]
     if hard and other_kind and not any(kind_of(r, kinds) for r in ours if dated(r, ds)): return f'the row this screen uses, {other_kind[0]["id"]}, is another kind of document: "{str(other_kind[0].get("source"))[:110]}"'

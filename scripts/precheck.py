@@ -30,7 +30,9 @@ def git(*a):
 
 def video_hash(folder):
     """sha256 over the tracked files of the video folder AS COMMITTED (git ls-tree: path and blob id), left out: audits/, handoff/, status.md, media.json. '' when not in git."""
-    folder = pathlib.Path(folder).resolve(); rel = str(folder.relative_to(ROOT))
+    folder = pathlib.Path(folder).resolve()
+    if not folder.is_relative_to(ROOT): return ''      # outside the repo: not in git (the command used to crash here after its table)
+    rel = str(folder.relative_to(ROOT))
     r = git('ls-tree', '-r', 'HEAD', '--', rel)
     if r.returncode: return ''
     rows = []
@@ -317,6 +319,7 @@ def checks(v, stage):
             ('screen_audit', screen_audit, scene, 'no scene plan yet'), ('reading_time', reading_time, scene, 'no scene plan yet')]
     if stage == 'script': return rows
     env_vis = lambda v_, c: [v_]
+    if str(QA) not in sys.path: sys.path.insert(0, str(QA))
     import screen_selfcheck as selfcheck_rules
     rows += [('screen_selfcheck', screen_selfcheck, selfcheck_rules.judged(v), 'scene films dated 30 Dec 2026 or later only'),
              ('scene_events', tool('scene_events', 'scene_events.py', env_vis), drawn, note),

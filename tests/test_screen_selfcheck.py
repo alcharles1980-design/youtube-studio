@@ -1,5 +1,5 @@
 """screen_selfcheck.py: the faults the first pictures reviews found by hand, each in both directions (2 Jan 2027). Small fixtures; no browser."""
-import json, pathlib, sys, tempfile
+import json, os, pathlib, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'pipeline/qa')); sys.path.insert(0, str(ROOT / 'scripts'))
 import yaml
@@ -44,13 +44,13 @@ def lines(line, ledger, used):
     return sc.source_lines(video([scene([pic(rows=[f'c{n}' for n in used])], line)]), rows)
 
 
-# the true catches of the reviews: (the line, the ledger, the rows the screen uses)
+# the true catches of the reviews, with the rows the real screen used: (the line, the ledger, the rows the screen uses)
 CREDO10K = 'Credo, Form 10-K for the year to 2 May 2026, filed 15 Jun 2026'
 BROADCOM = 'Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar 2026, transcript as printed by The Motley Fool'
 WRONG = [('Facts: Credo call, 4 Mar 2026 (third-party transcript); Credo Form 10-K, 15 Jun 2026.', [BROADCOM, CREDO10K], [0, 1]),
          ('Facts: Barclays conference transcript, 10 Dec 2025.', ['Barclays Global Technology Conference, 11 Dec 2024, Bill Brennan', 'Barclays Global Technology Conference, 10 Dec 2025'], [0]),
-         ('Facts: Credo release, 31 Dec 2026; Credo results, 1 Dec 2026.', ['Credo, second-quarter results, 1 Dec 2026 (Form 8-K)', 'Credo investor site, list of events and list of press releases, read 31 Dec 2026',
-                                                                            'Credo, press release "Credo Reports First Quarter Results", 1 Sep 2026'], [0, 1, 2]),
+         ('Facts: Credo release, 31 Dec 2026; Credo results, 1 Dec 2026.', ['Credo, second-quarter fiscal 2027 results, 1 Dec 2026 (Form 8-K)', 'Credo investor site, list of events and list of press releases, read 30 and 31 Dec 2026',
+                                                                            'Marvell Technology, Inc., press release, 8 Dec 2026'], [0, 1, 2]),
          ('Facts: Credo Form 8-K, 30 Nov 2022.', ['Credo, press release "Credo Reports Second Quarter Results", 30 Nov 2022'], [0])]
 
 
@@ -253,6 +253,23 @@ def test_precheck_runs_it_at_the_pictures_stage():
     warns = []
     status, detail = row(new, 'pictures')[1](new, {'warns': warns})
     assert status == 'FAIL' and 'not measured' in detail, (status, detail)
+
+
+def command(v, stage):
+    """the real command, in its own process, with PYTHONPATH unset: a test that puts pipeline/qa on the path itself cannot see a missing path (review 2, second-1)."""
+    env = {k: x for k, x in os.environ.items() if k != 'PYTHONPATH'}
+    return subprocess.run([sys.executable, str(ROOT / 'scripts/precheck.py'), str(v), '--stage', stage], cwd=ROOT, capture_output=True, text=True, env=env, timeout=600)
+
+
+def test_the_precheck_command_runs_on_its_own_old_and_new():
+    for name, skipped in (('2026-12-29-old', True), ('2026-12-31-new', False)):
+        v = video([scene([pic()])], name=name); (v / 'script.md').write_text('## Hook\n')
+        for stage in ('pictures', 'render'):
+            r = command(v, stage)
+            assert 'Traceback' not in r.stderr and f'PRECHECK {name}, stage {stage}' in r.stdout, (name, stage, r.stdout[-500:], r.stderr[-1500:])
+            row = next(l for l in r.stdout.splitlines() if ' screen_selfcheck ' in l)
+            assert row.split()[0] == ('SKIP' if skipped else 'FAIL'), row
+            if not skipped: assert 'not measured' in r.stdout, r.stdout
 
 
 if __name__ == '__main__':
