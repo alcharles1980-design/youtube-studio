@@ -98,7 +98,7 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [ ] P32 -> no ILLUSTRATION label on pictures; the last picture carries one line and holds 8 s (scene_plan)
 - [ ] P28-P30 -> Albert sees about one minute of a NEW look before the whole video is built (no check)
 - [ ] Backgrounds drawn (`visuals/background_prompts.py`); each looked at: no lettering, no empty halves, right era, drawn borders cropped
-- [ ] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page
+- [x] No background used more than twice (QUALITY_STANDARD 1.6), except the plain paper page (1 Jan 2027, art-director: UNIQUE/NEARCOPY on the art2 pack: 266 pictures, 0 near-copy pairs, each used once; the UNIQUE FAILs are hold times in the opening)
 - [ ] spec.py and hook_page.py written; at least 15 picture changes a minute (R1), 25+ in the first 45 s
   (Dated line, 15 Dec 2026 ET: "25+ in the first 45 s" is a rate, 25 a minute over the opening, as `pace_check.py --opening` measures it.)
 - [ ] **art-director** PL39 -> this video's figures and words live only in its own visuals/spec.py, never in the engine's scene kinds (no check) (added 18 Dec 2026, pre-flight)
