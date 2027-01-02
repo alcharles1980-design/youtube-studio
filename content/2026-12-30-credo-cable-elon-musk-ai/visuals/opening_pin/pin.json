@@ -1,0 +1,18 @@
+{
+ "yes": {
+  "row": 1,
+  "date": "1 Jan 2027",
+  "words": "Okay, all four are good so far except the Anthropic one.",
+  "source": "main chat, 1 Jan 2027 15:35 ET, about the four openings sent at 15:26 (this video: film v6)"
+ },
+ "film": "9c9a1456f105b617ce20e705c447ed23d62b5e002c3d15ef8fa38f82e9a7cac5",
+ "sound_setting": "19526b78126b",
+ "hook_v": {
+  "sha256": "d53a4b7b1c9aeb13d90395c06d1ca79560fd8f28d844b4018376717a5c0b38ea",
+  "path": "videos/2026-12-30-credo-cable-elon-musk-ai/opening_pin/d53a4b7b1c9a_hook_v.mp4"
+ },
+ "hook_html": "1e556b9cd0a8372460227c9d7969136013848ddffd9f69c1f8c10d45a831e5cd",
+ "hook_meta": "73310587e068f8e00ec60b49a7ac5acc98afa1a93e37d0a9a03353124c6df37d",
+ "sound": "d8811856ff0df7d8533c4c5930b42db6b543ed73605edc2e00808ff8f8f18147",
+ "durs_s": 37.805
+}
