@@ -4,7 +4,7 @@ scenes:
 - p: 4
   id: pr1
   headline: Marvell designs, others make
-  src: 'Facts: Marvell results release (Form 8-K) Form 10-Q, 1 Dec 2026, Form 10-K, 11 Mar 2026.'
+  src: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026; Form 10-K, 11 Mar 2026.'
   pics:
   - f: "Marvell designs"
     'on': "designs chips"

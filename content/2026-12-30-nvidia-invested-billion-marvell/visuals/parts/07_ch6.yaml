@@ -215,7 +215,7 @@ scenes:
     small: "Lumentum's chief: \"down in line with the market\" (no company named)"
 - p: 32
   id: c6e
-  headline: Down more than the market, he said
+  headline: Down more than the market, the analyst said
   src: 'Facts: UBS conference transcript, 2 Dec 2026; CFA Institute, price multiples.'
   pics:
   - id: "mv_p32_07"
@@ -241,7 +241,7 @@ scenes:
   - id: "mv_p32_09"
     f: "had come down"
     'on': "come down"
-    t: "Fell about twice as much, he said"
+    t: "Fell about twice as much, the analyst said"
     k: "figure"
     at: "TR"
     sh: m i g p c
@@ -284,7 +284,7 @@ scenes:
     set: "open hard disk drives, mirrored backdrop"
     s: "several opened 1990s hard disk drives with shiny platters and arms laid out on a bench."
     rows: ["c32", "c197", "c199"]
-    g: {"terms": [{"big": "$149.16", "small": "Marvell share price, 15 December 2026", "claim": "c32", "on": "mid-December", "colour": "yellow"}]}
+    g: {"title": "MARVELL'S SHARE PRICE", "bars": [{"label": "20 November 2026", "value": 122.28, "shown": "$122.28", "claim": "c197", "on": "By mid", "colour": "orange"}, {"label": "15 December 2026", "value": 149.16, "shown": "$149.16", "claim": "c32", "on": "mid-December", "colour": "cyan"}]}
 - p: 33
   id: c6f
   headline: Nvidia on both sides
@@ -302,14 +302,14 @@ scenes:
     g: {"title": "ONE INVESTOR, BOTH SIDES", "terms": [{"big": "NVIDIA", "small": "the investor", "claim": "c42", "on": "one investor", "colour": "green"}, {"big": "MARVELL", "small": "Nvidia owns a stake", "claim": "c42", "on": "both sides", "colour": "cyan"}, {"big": "LUMENTUM", "small": "Nvidia owns a stake", "claim": "c283", "on": "of this", "colour": "yellow"}], "ops": ["", ">", ">"]}
   - f: "Four weeks before"
     'on': "2 billion"
-    t: "$2bn each, in March 2026"
+    t: "The same sum to each company"
     k: "sum"
     at: "LB"
     sh: m i g p c
     set: "fibre bundle glowing, mirrored backdrop"
     s: "a thick bundle of optical fibre glowing bright white blue in a dark server rack."
     rows: ["c37", "c38", "c02"]
-    g: {"title": "NVIDIA PAID THE SAME", "bars": [{"label": "Lumentum, 2 March 2026", "value": 2000000000, "shown": "$2bn", "claim": "c38", "on": "Four weeks", "colour": "cyan"}, {"label": "Marvell, 31 March 2026", "value": 2000000000, "shown": "$2bn", "claim": "c02", "on": "2 billion", "colour": "yellow"}]}
+    g: {"title": "NVIDIA PAID THE SAME", "terms": [{"big": "TWO BILLION", "small": "dollars to each: Lumentum, then Marvell four weeks later", "claim": "c02", "on": "2 billion", "colour": "green"}], "ops": [""]}
 - p: 33
   id: c6g
   headline: 'Both on Nvidia''s rival list'
@@ -421,7 +421,7 @@ scenes:
     set: "yellow network cables in a switch, mirrored backdrop"
     s: "extreme close view of a thick bundle of yellow network cables plugged into a long row of ports on a switch inside a server cabinet, warm light, shallow focus.."
     rows: ["c45", "c47"]
-    g: {"rings": [{"share": 0.024, "shown": "2.4%", "label": "of Marvell's votes", "claim": "c45", "on": "two", "colour": "yellow"}, {"share": 0.031, "shown": "3.1%", "label": "of Lumentum's votes", "claim": "c47", "on": "three", "colour": "cyan"}], "title": "NVIDIA'S VOTES, 15 DEC 2026"}
+    g: {"rings": [{"share": 0.024, "shown": "2.4%", "label": "of Marvell's votes", "claim": "c45", "on": "two", "colour": "cyan"}, {"share": 0.031, "shown": "3.1%", "label": "of Lumentum's votes", "claim": "c47", "on": "three", "colour": "yellow"}], "title": "NVIDIA'S VOTES, 15 DEC 2026"}
 - p: 35
   id: c6j
   headline: Adding the two stakes
@@ -446,7 +446,7 @@ scenes:
     set: "desert data centre from above, mirrored backdrop"
     s: "drone view of several huge white data centre buildings with rows of rooftop cooling fans in a golden desert at sunset."
     rows: ["c48"]
-    g: {"title": "HOW THE SWAP WORKS", "terms": [{"big": "LUMENTUM", "small": "each share", "claim": "c48", "on": "swap", "colour": "cyan"}, {"big": "4.5", "small": "Marvell shares", "claim": "c48", "on": "4.5", "colour": "yellow"}], "ops": ["", ">"]}
+    g: {"title": "HOW THE SWAP WORKS", "terms": [{"big": "LUMENTUM", "small": "each share", "claim": "c48", "on": "swap", "colour": "yellow"}, {"big": "4.5", "small": "Marvell shares", "claim": "c48", "on": "4.5", "colour": "cyan"}], "ops": ["", ">"]}
   - f: "Marvell shares,"
     'on': "12.9 million"
     t: "About 12.9m Marvell shares"
@@ -472,7 +472,7 @@ scenes:
     set: "chips on a balance scale, mirrored backdrop"
     s: "a brass balance scale perfectly level with one large square computer processor lying in each of its two pans, deep blue background, warm rim light, close, no writing."
     rows: ["c49", "c03"]
-    g: {"terms": [{"big": "About 12.9m", "small": "from Lumentum", "claim": "c49", "on": "Then add", "colour": "cyan"}, {"big": "Up to 21.8m", "small": "from Marvell", "claim": "c03", "on": "22 million", "colour": "yellow"}], "ops": ["", "+"], "title": "MARVELL SHARES (OUR SUM)"}
+    g: {"terms": [{"big": "About 12.9m", "small": "from Lumentum", "claim": "c49", "on": "Then add", "colour": "yellow"}, {"big": "Up to 21.8m", "small": "from Marvell", "claim": "c03", "on": "22 million", "colour": "cyan"}], "ops": ["", "+"], "title": "MARVELL SHARES (OUR SUM)"}
 - p: 35
   id: c6k
   headline: Only if both things happen
@@ -480,14 +480,14 @@ scenes:
   pics:
   - f: "If the deal closes"
     'on': "closes"
+    id: mv_p20_02
     t: "Only if the deal closes and both convert"
     k: "key phrase"
     at: "BL"
-    sh: w o a p w
-    set: "Taipei skyline morning, mirrored backdrop"
-    s: "the city of Taipei with its tall tower and green hills in clear morning light seen from above."
+    sh: m i g p c
+    set: two hourglasses still running
+    s: two wooden hourglasses with red sand standing side by side on a dark office desk, both still running, window behind, no people
     rows: ["c296"]
-    g: {"title": "ONLY IF", "list": [{"n": 1, "text": "The deal closes", "on": "If the"}, {"n": 2, "text": "Both stakes become ordinary shares", "on": "both stakes"}]}
   - f: "Nvidia would hold"
     'on': "34.7 million"
     t: "Up to about 34.7m Marvell shares"

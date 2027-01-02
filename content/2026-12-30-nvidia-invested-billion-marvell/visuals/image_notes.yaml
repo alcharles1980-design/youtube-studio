@@ -258,10 +258,11 @@ images:
     setting: open hard disk drives
   mv_p08_04:
     p: 8
-    note: the underside of a computer hard disk drive showing its green circuit board with one black square controller chip in the middle, macro, soft daylight, no lettering..
+    note: one ordinary computer hard disk drive lying upside down on a white work mat, its flat green circuit board screwed to the plain metal case, one black square chip in the middle of the board, simple
+      real product photograph, soft daylight, no lettering.
     w: 1920
     h: 1088
-    setting: controller chip under a hard drive
+    setting: controller chip on the underside of a hard drive
   mv_p09_01:
     p: 9
     note: aerial view of a large modern technology office park with car parks in clear midday light.
@@ -855,10 +856,11 @@ images:
     setting: technology trade show hall
   mv_p26_04:
     p: 26
-    note: two hands pushing a long server computer full of circuit boards, fans and heat sinks into a black data centre rack, blue and green status lights, close up..
+    note: a long server computer board full of circuit chips, fans and heat sinks standing half pulled out of a black data centre rack on its metal rails, blue and green status lights, close up, nobody
+      there, no hands.
     w: 1920
     h: 1088
-    setting: sliding a server into a rack
+    setting: server board half out of a rack
   mv_p26_05:
     p: 26
     note: a precise machine tool placing one gold microchip onto a green circuit board, a small bright light at its tip, close, warm light.
@@ -1318,12 +1320,12 @@ images:
     w: 1920
     h: 1088
     setting: chips on a balance scale, mirrored backdrop
-  mv_p35_05:
+  mv_p20_02:
     p: 35
-    note: the city of Taipei with its tall tower and green hills in clear morning light seen from above..
+    note: two wooden hourglasses with red sand standing side by side on a dark office desk, both still running, window behind, no people.
     w: 1920
     h: 1088
-    setting: Taipei skyline morning, mirrored backdrop
+    setting: two hourglasses still running
   mv_p35_06:
     p: 35
     note: one single green lit module among grey ones in a tall rack, close..

@@ -232,7 +232,7 @@ scenes:
     g: {"title": "PREFERRED SHARES", "list": [{"n": 1, "text": "Not a loan", "on": "It isn't"}, {"n": 2, "text": "Nvidia cannot ask for the money back", "on": "can't ask"}]}
   - f: "Nor does it"
     'on': "These shares"
-    t: "Votes on other matters, not control"
+    t: "Some votes, not control"
     k: "key phrase"
     at: "TR"
     sh: m i g p w
@@ -397,8 +397,8 @@ scenes:
     k: "label"
     at: "BL"
     sh: m i g p c
-    set: "sliding a server into a rack"
-    s: "two hands pushing a long server computer full of circuit boards, fans and heat sinks into a black data centre rack, blue and green status lights, close up."
+    set: "server board half out of a rack"
+    s: "a long server computer board full of circuit chips, fans and heat sinks standing half pulled out of a black data centre rack on its metal rails, blue and green status lights, close up, nobody there, no hands"
     rows: ["c314"]
   - f: With Marvell
     'on': made to

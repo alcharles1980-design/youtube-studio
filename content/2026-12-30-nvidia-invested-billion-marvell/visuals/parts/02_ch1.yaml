@@ -85,8 +85,8 @@ scenes:
     k: "name"
     at: "TR"
     sh: m o g p c
-    set: "controller chip under a hard drive"
-    s: "the underside of a computer hard disk drive showing its green circuit board with one black square controller chip in the middle, macro, soft daylight, no lettering."
+    set: "controller chip on the underside of a hard drive"
+    s: "one ordinary computer hard disk drive lying upside down on a white work mat, its flat green circuit board screwed to the plain metal case, one black square chip in the middle of the board, simple real product photograph, soft daylight, no lettering"
     rows: ["c99"]
 - p: 9
   id: c1d

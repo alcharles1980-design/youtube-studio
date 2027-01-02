@@ -604,7 +604,7 @@ scenes:
       angle: aerial
       kind: chart
       tone: warm
-  source_line: 'Facts: Marvell results release (Form 8-K) Form 10-Q, 1 Dec 2026, Form 10-K, 11 Mar 2026.'
+  source_line: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026; Form 10-K, 11 Mar 2026.'
 - paragraph: 4
   scene: pr2
   headline: Mostly from data centres
@@ -3336,7 +3336,7 @@ scenes:
     seconds: 4.07
     text:
       type: key phrase
-      words: Votes on other matters, not control
+      words: Some votes, not control
       arrives_on: These shares
       place: top right
       at_about_s: 472.35
@@ -5207,7 +5207,7 @@ scenes:
   source_line: 'Facts: UBS conference transcript, 2 Dec 2026; Marvell Form 10-Q, 1 Dec 2026.'
 - paragraph: 32
   scene: c6e
-  headline: Down more than the market, he said
+  headline: Down more than the market, the analyst said
   spoken: The whole market had been down, he said, but Marvell's valuation, its share price measured against its business, had come down about twice as much.
   t0: 752.29
   dur: 9.25
@@ -5259,7 +5259,7 @@ scenes:
     seconds: 2.59
     text:
       type: figure
-      words: Fell about twice as much, he said
+      words: Fell about twice as much, the analyst said
       arrives_on: come down
       place: top right
       at_about_s: 759.26
@@ -5337,20 +5337,28 @@ scenes:
       arrives_on: mid-December
       place: top right
       at_about_s: 770.27
-      number_style: T
-    layout: sum
+      number_style: B
+    layout: chart
     rows:
     - c32
     - c197
     - c199
     credit: ILLUSTRATION
     graphic:
-      terms:
-      - big: $149.16
-        small: Marvell share price, 15 December 2026
+      title: MARVELL'S SHARE PRICE
+      bars:
+      - label: 20 November 2026
+        value: 122.28
+        shown: $122.28
+        claim: c197
+        'on': By mid
+        colour: orange
+      - label: 15 December 2026
+        value: 149.16
+        shown: $149.16
         claim: c32
         'on': mid-December
-        colour: yellow
+        colour: cyan
     shot:
       framing: medium
       place: inside
@@ -5414,12 +5422,11 @@ scenes:
     seconds: 5.19
     text:
       type: sum
-      words: $2bn each, in March 2026
+      words: The same sum to each company
       arrives_on: 2 billion
       place: lower band, full width
       at_about_s: 783.46
-      number_style: B
-    layout: chart
+    layout: sum
     rows:
     - c37
     - c38
@@ -5427,19 +5434,14 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       title: NVIDIA PAID THE SAME
-      bars:
-      - label: Lumentum, 2 March 2026
-        value: 2000000000
-        shown: $2bn
-        claim: c38
-        'on': Four weeks
-        colour: cyan
-      - label: Marvell, 31 March 2026
-        value: 2000000000
-        shown: $2bn
+      terms:
+      - big: TWO BILLION
+        small: 'dollars to each: Lumentum, then Marvell four weeks later'
         claim: c02
         'on': 2 billion
-        colour: yellow
+        colour: green
+      ops:
+      - ''
     shot:
       framing: medium
       place: inside
@@ -5690,13 +5692,13 @@ scenes:
         label: of Marvell's votes
         claim: c45
         'on': two
-        colour: yellow
+        colour: cyan
       - share: 0.031
         shown: 3.1%
         label: of Lumentum's votes
         claim: c47
         'on': three
-        colour: cyan
+        colour: yellow
       title: NVIDIA'S VOTES, 15 DEC 2026
     shot:
       framing: close
@@ -5755,12 +5757,12 @@ scenes:
         small: each share
         claim: c48
         'on': swap
-        colour: cyan
+        colour: yellow
       - big: '4.5'
         small: Marvell shares
         claim: c48
         'on': '4.5'
-        colour: yellow
+        colour: cyan
       ops:
       - ''
       - '>'
@@ -5827,12 +5829,12 @@ scenes:
         small: from Lumentum
         claim: c49
         'on': Then add
-        colour: cyan
+        colour: yellow
       - big: Up to 21.8m
         small: from Marvell
         claim: c03
         'on': 22 million
-        colour: yellow
+        colour: cyan
       ops:
       - ''
       - +
@@ -5851,7 +5853,7 @@ scenes:
   t0: 841.9
   dur: 11.84
   pictures:
-  - file: visuals/backgrounds/mv_p35_05.jpg
+  - file: visuals/backgrounds/mv_p20_02.jpg
     from_words: If the deal closes
     words: If the deal closes, and if both stakes are turned into ordinary shares,
     seconds: 4.81
@@ -5861,25 +5863,16 @@ scenes:
       arrives_on: closes
       place: bottom left
       at_about_s: 842.74
-    layout: chart
+    layout: photo
     rows:
     - c296
     credit: ILLUSTRATION
-    graphic:
-      title: ONLY IF
-      list:
-      - n: 1
-        text: The deal closes
-        'on': If the
-      - n: 2
-        text: Both stakes become ordinary shares
-        'on': both stakes
     shot:
-      framing: wide
-      place: outside
-      angle: aerial
-      kind: chart
-      tone: warm
+      framing: medium
+      place: inside
+      angle: ground
+      kind: photo
+      tone: cool
   - file: visuals/backgrounds/mv_p35_06.jpg
     from_words: Nvidia would hold
     words: Nvidia would hold up to about 34.7 million Marvell shares,

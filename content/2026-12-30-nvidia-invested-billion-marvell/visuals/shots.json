@@ -325,7 +325,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "controller chip under a hard drive"
+  "setting": "controller chip on the underside of a hard drive"
  },
  "mv_p09_01": {
   "framing": "wide",
@@ -1101,7 +1101,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "cool",
-  "setting": "sliding a server into a rack"
+  "setting": "server board half out of a rack"
  },
  "mv_p26_05": {
   "framing": "close",
@@ -1703,13 +1703,13 @@
   "tone": "cool",
   "setting": "chips on a balance scale, mirrored backdrop"
  },
- "mv_p35_05": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "aerial",
-  "kind": "chart",
-  "tone": "warm",
-  "setting": "Taipei skyline morning, mirrored backdrop"
+ "mv_p20_02": {
+  "framing": "medium",
+  "place": "inside",
+  "angle": "ground",
+  "kind": "photo",
+  "tone": "cool",
+  "setting": "two hourglasses still running"
  },
  "mv_p35_06": {
   "framing": "close",

@@ -319,8 +319,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p08_04.jpg",
-   "sha256": "b3d0b0e97d9d49dcb00e45f10fead38bcef030dd0ffacabf77ea3de1aa4288ee",
-   "size": 353505,
+   "sha256": "6d6eb19feda533b89839e7d6a50bad1babd25379d3ba2345ca0feb5ffaed6712",
+   "size": 307921,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p08_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1047,8 +1047,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p26_04.jpg",
-   "sha256": "1f9c59dcdadf2fa0040fcedfef065235dc257930427951369acca1bf636df196",
-   "size": 486352,
+   "sha256": "bd684c236afbd16bd03d5b8035693ad050e09281e2ba3c52512c03608de78f6c",
+   "size": 514921,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2307,8 +2307,8 @@
   },
   {
    "path": "visuals/depth/mv_p08_04.png",
-   "sha256": "4f6fb644e5f3227134411a1a30e043d8e6da78dadd5ba0fd3a03278a966c5cfc",
-   "size": 143672,
+   "sha256": "9987c240133d1320d2f6e39ac837ae510ac2e7b38dcd7ec1a2a73e5880c55c53",
+   "size": 113520,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p08_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3035,8 +3035,8 @@
   },
   {
    "path": "visuals/depth/mv_p26_04.png",
-   "sha256": "64de9daf2a6993516eb6e76da28883de3f0c5d869f5b753e851130572db07d3b",
-   "size": 219870,
+   "sha256": "7c1aeac7d30fa2950ce544b71c88986fed81a0e734ccb9767d5f22a6115a8201",
+   "size": 155242,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
