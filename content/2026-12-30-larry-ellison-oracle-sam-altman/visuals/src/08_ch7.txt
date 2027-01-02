@@ -14,7 +14,7 @@ If they leave | = | If they leave, he still owes | key phrase | BL | wigc | c184
 By 30 November | = | 30 November 2026: not started yet | date | LB | woac | c133 | D | many empty building plots pegged out with ropes on flat brown land seen from high above
 G {"title":"Leases signed, not yet started","terms":[{"big":"$263bn","small":"30 November 2026, nearly all for data centres","claim":"c133","on":"263","colour":"yellow"}]}
 S $288bn three months before, no reason given
-nearly all | = | Nearly all for data centres | key phrase | TR | migw | c133 | D | a long new windowless data centre building with a security fence and a plain closed steel gate, overcast morning
+of leases | nearly all | Nearly all for data centres | key phrase | TR | migw | c133 | D | a long new windowless data centre building with a security fence and a plain closed steel gate, overcast morning
 That's nearly three | = | Against one year's expected sales | key phrase | LB | cigc | c141 | D | three tall identical stacks of sealed boxes beside a single one on a warehouse floor
 G {"title":"Leases against sales","bars":[{"label":"Leases not yet started","value":263,"shown":"$263bn","colour":"yellow","claim":"c133","on":"nearly three"},{"label":"Sales expected, year to May 2027","value":90,"shown":"$90bn+","colour":"cyan","claim":"c140","on":"May 2027"}]}
 S Nearly three years of sales: our sum
@@ -29,8 +29,8 @@ And when Microsoft | = | Microsoft gave a group of chips back | key phrase | BL 
 Oracle says it | says it | Resold at 12% more, Oracle says | figure | LB | cigw | c191 | D | close view of a freshly installed AI server tray with gold heatsinks sliding into a lit rack
 G {"title":"One cluster of chips, Oracle's account","terms":[{"big":"12% more","small":"than Microsoft was paying, Oracle says","claim":"c191","on":"higher price","colour":"yellow"}]}
 = 46 | j4 | The pile shrank | Facts: Oracle 10-Q, 15 December 2026; Oracle results release and call, 14 December 2026; our sums.
-Demand hasn't | 42 | $42bn of new cloud contracts, September to November 2026 | figure | LB | migw | c194 | D | a long signing table with fresh contract folders and black pens set out in a bright room
-of new cloud | = | New contracts kept coming | key phrase | TR | cigw | c194 | D | two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written
+Demand hasn't | Oracle signed | $42bn of new cloud contracts, September to November 2026 | figure | LB | migw | c194 | D | a long signing table with fresh contract folders and black pens set out in a bright room
+42 billion | of new cloud | New contracts kept coming | key phrase | TR | cigw | c194 | D | two fountain pens lying on two closed leather contract folders on a polished table, morning light, nothing written
 with Google, Meta | Google | Google, Meta and others | key phrase | BL | cigw | c194 | D | a handshake between two people in dark jackets over a table with closed folders, only hands and sleeves !P
 Even so, more | = | More left than came in | key phrase | LB | cigc | c148,c142,c149 | D | loose papers lifting off the top of a tall stack of folders in a draught in a dim hall
 G {"title":"Signed orders","bars":[{"label":"31 August 2026","value":664,"shown":"$664bn","colour":"cyan","claim":"c148","on":"more orders"},{"label":"30 November 2026","value":638,"shown":"$638bn","colour":"yellow","claim":"c142","on":"shrank"}]}

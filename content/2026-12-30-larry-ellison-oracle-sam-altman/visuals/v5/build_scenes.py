@@ -366,7 +366,7 @@ def full_el(shot, pic, key, t, end):
         if g.get('max'): e['max'] = g['max']
         if any(x['value'] < 0 for x in ps): e['vsize'] = 110
     elif kind == 'ring' and len(g['rings']) > 1:
-        e.update(k='grings', box=[160, 232, 1600, B - 232], items=[[x['share'], esc(x['shown']), esc(x['label']), x.get('colour', 'yellow'), delays[id(x)]] for x in ps])
+        e.update(k='grings', box=[160, 262, 1600, B - 262], items=[[x['share'], esc(x['shown']), esc(x['label']), x.get('colour', 'yellow'), delays[id(x)]] for x in ps])
     elif kind == 'ring':
         x = g['rings'][0]; e.update(k='gshare', share=x['share'], big=esc(x['shown']), sub=esc(x['label']), col=x.get('colour', 'yellow'), d=delays[id(x)])
     elif kind == 'timeline':
@@ -452,7 +452,7 @@ for j, i in enumerate(use):
         add.append(dict(shot, t0=round(at_ - T0, 3), tr=rf.get('tr', 'wipe'), z=rf['z'], fx=rf['fx'], fy=rf['fy'], **{k_: rf[k_] for k_ in ('soft', 'bright') if k_ in rf}))
     hy = 0
     if s['scene_first'] or j == 0:
-        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - 0.02, 3))      # -0.6: the film's first frame carries its headline
+        head = dict(k='head', t=esc(sc['headline']), t0=round(t + 0.1, 3) if t + T0 > 0.01 else -0.6, t1=round(min(scene_end[sc['scene']] - T0, TOTAL) - (0.02 if s['p'] < HOOK_N else 0.25), 3))      # -0.6: the film's first frame carries its headline
         if s['chapter'] and kicker(SEC[s['p']]): head['kick'] = esc(kicker(SEC[s['p']]))
         add.append(head)
     has_kick = any(kicker(SEC[x['p']]) for x in shots if x['sc'] is sc and x['chapter'])

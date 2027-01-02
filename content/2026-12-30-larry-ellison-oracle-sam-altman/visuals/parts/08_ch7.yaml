@@ -120,7 +120,7 @@ scenes:
         'on': '263'
         colour: yellow
     small: $288bn three months before, no reason given
-  - f: nearly all
+  - f: of leases
     'on': nearly all
     t: Nearly all for data centres
     k: key phrase
@@ -270,7 +270,7 @@ scenes:
   headline: The pile shrank
   pics:
   - f: Demand hasn't
-    'on': '42'
+    'on': Oracle signed
     t: $42bn of new cloud contracts, September to November 2026
     k: figure
     at: LB
@@ -279,7 +279,7 @@ scenes:
     s: a long signing table with fresh contract folders and black pens set out in a bright room
     rows:
     - c194
-  - f: of new cloud
+  - f: 42 billion
     'on': of new cloud
     t: New contracts kept coming
     k: key phrase

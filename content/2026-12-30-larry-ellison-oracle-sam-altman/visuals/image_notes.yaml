@@ -1078,16 +1078,16 @@ images:
     setting: a large hourglass with almost all its sand still
   or_p39_01:
     p: 39
-    note: thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights.
-    w: 1920
-    h: 1088
-    setting: thick wet grey liquid concrete pouring from a mixer
-  or_p39_02:
-    p: 39
     note: tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky.
     w: 1920
     h: 1088
     setting: tall yellow construction cranes lifting steel beams for a
+  or_p39_02:
+    p: 39
+    note: thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights.
+    w: 1920
+    h: 1088
+    setting: thick wet grey liquid concrete pouring from a mixer
   or_p39_03:
     p: 39
     note: muddy gloved hands smoothing wet concrete with a steel float under a floodlight, close view.

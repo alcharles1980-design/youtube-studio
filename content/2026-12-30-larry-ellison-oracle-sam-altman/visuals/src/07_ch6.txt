@@ -9,9 +9,9 @@ Oracle itself expects | = | Most is more than a year away | key phrase | LB | ci
 G {"title":"When it becomes sales","rings":[{"share":0.15,"shown":"15%","label":"due within 12 months","claim":"c143","on":"most of it","colour":"yellow"}]}
 S 39% more in the two years after
 = 39 | i2 | Paying up front | Facts: Oracle 10-Q, 15 December 2026; company history quoting Forbes, 1991; our sums.
-In 1991, Ellison | = | 1991: "a price for growing too rapidly" | quote | R | wogc | c76 | D | thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights
+In 1991, Ellison | = | 1991: what Ellison said | date | LB | wigw | c76 | D | tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
+you pay | = | 1991: "a price for growing too rapidly" | quote | R | wogc | c76 | D | thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights
 Q Larry Ellison;1991;In Forbes, as quoted in a company history
-growing too | = | Growing fast | key phrase | LB | wigw | c76 | D | tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
 and this time | this time | This time, paid up front | key phrase | BL | cogc | c164 | D | muddy gloved hands smoothing wet concrete with a steel float under a floodlight, close view !P
 From June to | = | June to November 2026 | date | LB | woaw | c160,c164 | D | a huge data centre under construction at noon, dozens of cranes and concrete mixers seen from above
 G {"title":"Six months to 30 November 2026","bars":[{"label":"Sales","value":41.4,"shown":"$41.4bn","colour":"cyan","claim":"c160","on":"June"},{"label":"Equipment and buildings","value":59.3,"shown":"$59.3bn","colour":"yellow","claim":"c164","on":"November"}]}

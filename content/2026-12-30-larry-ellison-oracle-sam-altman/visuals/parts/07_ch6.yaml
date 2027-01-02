@@ -83,6 +83,16 @@ scenes:
   pics:
   - f: In 1991, Ellison
     'on': In 1991, Ellison
+    t: '1991: what Ellison said'
+    k: date
+    at: LB
+    sh: w i g p w
+    set: tall yellow construction cranes lifting steel beams for a
+    s: tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
+    rows:
+    - c76
+  - f: you pay
+    'on': you pay
     t: '1991: "a price for growing too rapidly"'
     k: quote
     at: R
@@ -95,16 +105,6 @@ scenes:
       who: Larry Ellison
       when: '1991'
       where: In Forbes, as quoted in a company history
-  - f: growing too
-    'on': growing too
-    t: Growing fast
-    k: key phrase
-    at: LB
-    sh: w i g p w
-    set: tall yellow construction cranes lifting steel beams for a
-    s: tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
-    rows:
-    - c76
   - f: and this time
     'on': this time
     t: This time, paid up front

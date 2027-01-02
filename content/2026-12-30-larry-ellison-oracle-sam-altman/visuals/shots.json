@@ -1393,19 +1393,19 @@
  },
  "or_p39_01": {
   "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
-  "kind": "document",
-  "tone": "cool",
-  "setting": "thick wet grey liquid concrete pouring from a mixer"
- },
- "or_p39_02": {
-  "framing": "wide",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
   "setting": "tall yellow construction cranes lifting steel beams for a"
+ },
+ "or_p39_02": {
+  "framing": "wide",
+  "place": "outside",
+  "angle": "ground",
+  "kind": "document",
+  "tone": "cool",
+  "setting": "thick wet grey liquid concrete pouring from a mixer"
  },
  "or_p39_03": {
   "framing": "close",
