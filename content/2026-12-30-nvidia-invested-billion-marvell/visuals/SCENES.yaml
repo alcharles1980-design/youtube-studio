@@ -572,11 +572,11 @@ scenes:
     - c170
     credit: ILLUSTRATION
     shot:
-      framing: medium
+      framing: close
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/mv_p04_02.jpg
     from_words: it sold
     words: it sold about 3.16 billion dollars' worth.

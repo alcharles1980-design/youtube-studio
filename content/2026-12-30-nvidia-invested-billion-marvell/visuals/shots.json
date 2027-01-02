@@ -176,12 +176,12 @@
   "setting": "chip layout on a large monitor"
  },
  "mv_p01_31": {
-  "framing": "medium",
+  "framing": "close",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "open wall planner with autumn months"
+  "tone": "cool",
+  "setting": "finished accelerator boards in racks, mirrored"
  },
  "mv_p04_02": {
   "framing": "wide",

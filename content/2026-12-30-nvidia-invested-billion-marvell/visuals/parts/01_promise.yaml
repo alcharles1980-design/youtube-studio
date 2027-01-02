@@ -23,9 +23,9 @@ scenes:
     t: "The latest quarter"
     k: "date"
     at: "BL"
-    sh: m i g p w
-    set: "open wall planner with autumn months"
-    s: "a large paper wall planner with empty day squares, three neighbouring month columns highlighted in yellow marker, on an office wall beside a chip wafer in a frame, morning light, no letters or numbers."
+    sh: c i g p c
+    set: "finished accelerator boards in racks, mirrored"
+    s: "rows of finished green computer accelerator boards standing in a factory test rack with small green lights, long perspective, bright light.."
     rows: ["c170"]
   - f: "it sold"
     'on': "3.16 billion"
