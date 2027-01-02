@@ -6,7 +6,7 @@ Branch: ops/redesign-second-report
 Status: building
 
 ## Next step
-- python3 scripts/state.py show
+- fresh review of ops/redesign-second-report, then: bash scripts/ship.sh "fix rounds: a later design review can approve; ship stops on a conflicting PR" --checks-changed "see review"
 
 ## Videos (from each status.md through scripts/engine.py)
 - 2026-12-12-buffett-real-engine: 10. Package (gate 11) | HELD by a STOP | 2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** "his words": "v5 ope...
@@ -25,6 +25,6 @@ Status: building
 Objective: build a faceless YouTube channel business
 Current task: review ops/redesign-second-report: second redesign report, conflicting PR stop, cost rows
 Status: building
-Next step: <the exact next command>
+Next step: fresh review of ops/redesign-second-report, then: bash scripts/ship.sh "fix rounds: a later design review can approve; ship stops on a conflicting PR" --checks-changed "see review"
 
 (Anything you want the next AI to know that the engine cannot tell it: write it here. Everything above this heading is rewritten by `python3 scripts/state.py write`.)
