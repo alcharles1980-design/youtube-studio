@@ -1,0 +1,1188 @@
+[
+ {
+  "passage": 6,
+  "take": "006_02",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.02,
+  "breaths": [],
+  "level": -16.78,
+  "scraps": []
+ },
+ {
+  "passage": 7,
+  "take": "007_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.61,
+  "breaths": [],
+  "level": -17.06,
+  "scraps": []
+ },
+ {
+  "passage": 8,
+  "take": "008_01",
+  "acc": 0.99,
+  "minp": 1.0,
+  "clarity": 9.33,
+  "breaths": [],
+  "level": -16.61,
+  "scraps": []
+ },
+ {
+  "passage": 9,
+  "take": "009_03",
+  "acc": 0.96,
+  "minp": 1.0,
+  "clarity": 8.68,
+  "breaths": [],
+  "level": -16.81,
+  "scraps": []
+ },
+ {
+  "passage": 10,
+  "take": "010_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.75,
+  "breaths": [
+   [
+    2.81,
+    -29
+   ]
+  ],
+  "level": -16.7,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 11,
+  "take": "011_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 7.93,
+  "breaths": [],
+  "level": -16.93,
+  "scraps": []
+ },
+ {
+  "passage": 12,
+  "take": "012_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.2,
+  "breaths": [
+   [
+    9.13,
+    -27
+   ]
+  ],
+  "level": -16.62,
+  "scraps": []
+ },
+ {
+  "passage": 13,
+  "take": "013_01",
+  "acc": 0.981,
+  "minp": 1.0,
+  "clarity": 8.52,
+  "breaths": [
+   [
+    4.06,
+    -29
+   ],
+   [
+    7.29,
+    -29
+   ]
+  ],
+  "level": -16.58,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 14,
+  "take": "014_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.16,
+  "breaths": [
+   [
+    7.01,
+    -29
+   ],
+   [
+    13.41,
+    -29
+   ]
+  ],
+  "level": -16.67,
+  "scraps": []
+ },
+ {
+  "passage": 15,
+  "take": "015_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.05,
+  "breaths": [
+   [
+    3.79,
+    -29
+   ]
+  ],
+  "level": -16.95,
+  "scraps": [
+   "head",
+   "head"
+  ]
+ },
+ {
+  "passage": 16,
+  "take": "016_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.41,
+  "breaths": [],
+  "level": -16.17,
+  "scraps": []
+ },
+ {
+  "passage": 17,
+  "take": "017_01",
+  "acc": 0.976,
+  "minp": 1.0,
+  "clarity": 8.38,
+  "breaths": [
+   [
+    13.92,
+    -25
+   ]
+  ],
+  "level": -16.92,
+  "scraps": []
+ },
+ {
+  "passage": 18,
+  "take": "018_01",
+  "acc": 0.95,
+  "minp": 1.0,
+  "clarity": 10.02,
+  "breaths": [
+   [
+    8.13,
+    -28
+   ]
+  ],
+  "level": -16.41,
+  "scraps": []
+ },
+ {
+  "passage": 19,
+  "take": "019_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.44,
+  "breaths": [
+   [
+    10.77,
+    -25
+   ]
+  ],
+  "level": -16.72,
+  "scraps": []
+ },
+ {
+  "passage": 20,
+  "take": "020_05",
+  "acc": 0.972,
+  "minp": 1.0,
+  "clarity": 8.74,
+  "breaths": [
+   [
+    12.5,
+    -24
+   ]
+  ],
+  "level": -16.83,
+  "scraps": []
+ },
+ {
+  "passage": 21,
+  "take": "021_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.15,
+  "breaths": [],
+  "level": -16.18,
+  "scraps": []
+ },
+ {
+  "passage": 22,
+  "take": "022_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 10.23,
+  "breaths": [
+   [
+    0.02,
+    -25
+   ],
+   [
+    6.28,
+    -29
+   ]
+  ],
+  "level": -17.17,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 23,
+  "take": "023_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.39,
+  "breaths": [],
+  "level": -17.09,
+  "scraps": []
+ },
+ {
+  "passage": 24,
+  "take": "024_02",
+  "acc": 0.935,
+  "minp": 1.0,
+  "clarity": 8.94,
+  "breaths": [
+   [
+    5.93,
+    -22
+   ]
+  ],
+  "level": -17.43,
+  "scraps": []
+ },
+ {
+  "passage": 25,
+  "take": "025_05",
+  "acc": 0.923,
+  "minp": 1.0,
+  "clarity": 8.01,
+  "breaths": [
+   [
+    0.02,
+    -25
+   ]
+  ],
+  "level": -17.74,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 26,
+  "take": "026_04",
+  "acc": 0.968,
+  "minp": 1.0,
+  "clarity": 8.75,
+  "breaths": [],
+  "level": -16.95,
+  "scraps": []
+ },
+ {
+  "passage": 27,
+  "take": "027_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.83,
+  "breaths": [],
+  "level": -17.26,
+  "scraps": []
+ },
+ {
+  "passage": 28,
+  "take": "028_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.56,
+  "breaths": [],
+  "level": -18.02,
+  "scraps": []
+ },
+ {
+  "passage": 29,
+  "take": "029_05",
+  "acc": 0.936,
+  "minp": 1.0,
+  "clarity": 8.8,
+  "breaths": [
+   [
+    5.73,
+    -29
+   ],
+   [
+    10.26,
+    -27
+   ]
+  ],
+  "level": -16.71,
+  "scraps": []
+ },
+ {
+  "passage": 30,
+  "take": "030_00",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.19,
+  "breaths": [],
+  "level": -15.53,
+  "scraps": []
+ },
+ {
+  "passage": 31,
+  "take": "031_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.96,
+  "breaths": [
+   [
+    8.69,
+    -29
+   ],
+   [
+    10.34,
+    -28
+   ],
+   [
+    12.63,
+    -29
+   ]
+  ],
+  "level": -16.26,
+  "scraps": []
+ },
+ {
+  "passage": 32,
+  "take": "032_05",
+  "acc": 0.987,
+  "minp": 1.0,
+  "clarity": 8.51,
+  "breaths": [],
+  "level": -16.84,
+  "scraps": []
+ },
+ {
+  "passage": 33,
+  "take": "033_03",
+  "acc": 0.982,
+  "minp": 1.0,
+  "clarity": 8.65,
+  "breaths": [
+   [
+    6.88,
+    -29
+   ],
+   [
+    9.48,
+    -27
+   ],
+   [
+    12.4,
+    -29
+   ]
+  ],
+  "level": -15.63,
+  "scraps": []
+ },
+ {
+  "passage": 34,
+  "take": "034_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.92,
+  "breaths": [],
+  "level": -17.25,
+  "scraps": []
+ },
+ {
+  "passage": 35,
+  "take": "035_02",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.78,
+  "breaths": [
+   [
+    14.23,
+    -29
+   ]
+  ],
+  "level": -16.86,
+  "scraps": []
+ },
+ {
+  "passage": 36,
+  "take": "036_00",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.93,
+  "breaths": [],
+  "level": -17.13,
+  "scraps": []
+ },
+ {
+  "passage": 37,
+  "take": "037_02",
+  "acc": 0.984,
+  "minp": 1.0,
+  "clarity": 8.58,
+  "breaths": [
+   [
+    12.66,
+    -29
+   ],
+   [
+    18.18,
+    -27
+   ]
+  ],
+  "level": -17.01,
+  "scraps": []
+ },
+ {
+  "passage": 38,
+  "take": "038_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.16,
+  "breaths": [
+   [
+    0.02,
+    -23
+   ]
+  ],
+  "level": -18.07,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 39,
+  "take": "039_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.27,
+  "breaths": [],
+  "level": -16.41,
+  "scraps": []
+ },
+ {
+  "passage": 40,
+  "take": "040_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.2,
+  "breaths": [],
+  "level": -16.44,
+  "scraps": []
+ },
+ {
+  "passage": 41,
+  "take": "041_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.24,
+  "breaths": [
+   [
+    0.16,
+    -27
+   ],
+   [
+    5.57,
+    -24
+   ],
+   [
+    11.31,
+    -26
+   ]
+  ],
+  "level": -15.75,
+  "scraps": [
+   "head",
+   "head"
+  ]
+ },
+ {
+  "passage": 42,
+  "take": "042_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.8,
+  "breaths": [],
+  "level": -16.76,
+  "scraps": []
+ },
+ {
+  "passage": 43,
+  "take": "043_01",
+  "acc": 0.988,
+  "minp": 1.0,
+  "clarity": 8.29,
+  "breaths": [
+   [
+    7.07,
+    -27
+   ]
+  ],
+  "level": -16.37,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 44,
+  "take": "044_03",
+  "acc": 0.972,
+  "minp": 1.0,
+  "clarity": 8.05,
+  "breaths": [
+   [
+    4.36,
+    -26
+   ],
+   [
+    7.96,
+    -26
+   ],
+   [
+    11.05,
+    -25
+   ]
+  ],
+  "level": -17.4,
+  "scraps": []
+ },
+ {
+  "passage": 45,
+  "take": "045_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.28,
+  "breaths": [],
+  "level": -17.26,
+  "scraps": []
+ },
+ {
+  "passage": 46,
+  "take": "046_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.91,
+  "breaths": [],
+  "level": -16.34,
+  "scraps": []
+ },
+ {
+  "passage": 47,
+  "take": "047_02",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.52,
+  "breaths": [
+   [
+    4.0,
+    -29
+   ],
+   [
+    7.74,
+    -29
+   ]
+  ],
+  "level": -16.15,
+  "scraps": []
+ },
+ {
+  "passage": 48,
+  "take": "048_00",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.4,
+  "breaths": [
+   [
+    3.05,
+    -27
+   ],
+   [
+    7.32,
+    -29
+   ]
+  ],
+  "level": -16.55,
+  "scraps": []
+ },
+ {
+  "passage": 49,
+  "take": "049_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.44,
+  "breaths": [
+   [
+    0.03,
+    -29
+   ]
+  ],
+  "level": -17.72,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 50,
+  "take": "050_01",
+  "acc": 0.983,
+  "minp": 1.0,
+  "clarity": 8.21,
+  "breaths": [
+   [
+    11.44,
+    -25
+   ]
+  ],
+  "level": -16.96,
+  "scraps": [
+   "head",
+   "head"
+  ]
+ },
+ {
+  "passage": 51,
+  "take": "051_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.26,
+  "breaths": [
+   [
+    11.53,
+    -25
+   ]
+  ],
+  "level": -16.56,
+  "scraps": []
+ },
+ {
+  "passage": 52,
+  "take": "052_00",
+  "acc": 0.99,
+  "minp": 1.0,
+  "clarity": 8.48,
+  "breaths": [
+   [
+    6.97,
+    -29
+   ],
+   [
+    9.12,
+    -24
+   ]
+  ],
+  "level": -16.69,
+  "scraps": []
+ },
+ {
+  "passage": 53,
+  "take": "053_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.84,
+  "breaths": [],
+  "level": -16.42,
+  "scraps": []
+ },
+ {
+  "passage": 54,
+  "take": "054_00",
+  "acc": 0.974,
+  "minp": 1.0,
+  "clarity": 7.85,
+  "breaths": [],
+  "level": -16.76,
+  "scraps": []
+ },
+ {
+  "passage": 55,
+  "take": "055_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.47,
+  "breaths": [
+   [
+    4.42,
+    -29
+   ]
+  ],
+  "level": -17.58,
+  "scraps": [
+   "tail"
+  ]
+ },
+ {
+  "passage": 56,
+  "take": "056_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.95,
+  "breaths": [],
+  "level": -17.67,
+  "scraps": []
+ },
+ {
+  "passage": 57,
+  "take": "057_03",
+  "acc": 0.973,
+  "minp": 1.0,
+  "clarity": 8.56,
+  "breaths": [
+   [
+    12.02,
+    -26
+   ]
+  ],
+  "level": -16.76,
+  "scraps": []
+ },
+ {
+  "passage": 58,
+  "take": "058_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.33,
+  "breaths": [],
+  "level": -16.3,
+  "scraps": []
+ },
+ {
+  "passage": 59,
+  "take": "059_01",
+  "acc": 0.929,
+  "minp": 1.0,
+  "clarity": 9.17,
+  "breaths": [],
+  "level": -16.34,
+  "scraps": []
+ },
+ {
+  "passage": 60,
+  "take": "060_02",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.42,
+  "breaths": [
+   [
+    3.11,
+    -29
+   ],
+   [
+    9.32,
+    -23
+   ],
+   [
+    12.17,
+    -23
+   ]
+  ],
+  "level": -15.82,
+  "scraps": []
+ },
+ {
+  "passage": 61,
+  "take": "061_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.51,
+  "breaths": [],
+  "level": -16.48,
+  "scraps": []
+ },
+ {
+  "passage": 62,
+  "take": "062_05",
+  "acc": 0.975,
+  "minp": 1.0,
+  "clarity": 9.5,
+  "breaths": [
+   [
+    12.31,
+    -28
+   ]
+  ],
+  "level": -16.34,
+  "scraps": []
+ },
+ {
+  "passage": 63,
+  "take": "063_01",
+  "acc": 0.976,
+  "minp": 1.0,
+  "clarity": 9.75,
+  "breaths": [
+   [
+    9.02,
+    -29
+   ]
+  ],
+  "level": -15.46,
+  "scraps": []
+ },
+ {
+  "passage": 64,
+  "take": "064_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 10.54,
+  "breaths": [],
+  "level": -17.85,
+  "scraps": []
+ },
+ {
+  "passage": 65,
+  "take": "065_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.72,
+  "breaths": [
+   [
+    5.49,
+    -29
+   ],
+   [
+    14.44,
+    -26
+   ],
+   [
+    15.81,
+    -26
+   ]
+  ],
+  "level": -16.83,
+  "scraps": []
+ },
+ {
+  "passage": 66,
+  "take": "066_01",
+  "acc": 0.979,
+  "minp": 1.0,
+  "clarity": 8.38,
+  "breaths": [
+   [
+    5.25,
+    -29
+   ],
+   [
+    13.11,
+    -28
+   ]
+  ],
+  "level": -16.97,
+  "scraps": []
+ },
+ {
+  "passage": 67,
+  "take": "067_02",
+  "acc": 0.976,
+  "minp": 1.0,
+  "clarity": 9.23,
+  "breaths": [
+   [
+    4.62,
+    -25
+   ]
+  ],
+  "level": -18.07,
+  "scraps": []
+ },
+ {
+  "passage": 68,
+  "take": "068_00",
+  "acc": 0.964,
+  "minp": 1.0,
+  "clarity": 9.05,
+  "breaths": [
+   [
+    6.74,
+    -26
+   ],
+   [
+    8.75,
+    -27
+   ]
+  ],
+  "level": -16.86,
+  "scraps": []
+ },
+ {
+  "passage": 69,
+  "take": "069_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.64,
+  "breaths": [],
+  "level": -17.17,
+  "scraps": []
+ },
+ {
+  "passage": 70,
+  "take": "070_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 7.98,
+  "breaths": [
+   [
+    9.46,
+    -25
+   ],
+   [
+    10.91,
+    -28
+   ]
+  ],
+  "level": -16.63,
+  "scraps": []
+ },
+ {
+  "passage": 71,
+  "take": "071_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.67,
+  "breaths": [
+   [
+    1.5,
+    -29
+   ]
+  ],
+  "level": -17.33,
+  "scraps": []
+ },
+ {
+  "passage": 72,
+  "take": "072_04",
+  "acc": 0.97,
+  "minp": 1.0,
+  "clarity": 9.5,
+  "breaths": [],
+  "level": -17.18,
+  "scraps": []
+ },
+ {
+  "passage": 73,
+  "take": "073_00",
+  "acc": 0.945,
+  "minp": 1.0,
+  "clarity": 9.12,
+  "breaths": [],
+  "level": -16.94,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 74,
+  "take": "074_05",
+  "acc": 0.98,
+  "minp": 1.0,
+  "clarity": 9.59,
+  "breaths": [
+   [
+    18.04,
+    -28
+   ]
+  ],
+  "level": -16.81,
+  "scraps": []
+ },
+ {
+  "passage": 75,
+  "take": "075_00",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.16,
+  "breaths": [
+   [
+    2.06,
+    -25
+   ]
+  ],
+  "level": -16.45,
+  "scraps": []
+ },
+ {
+  "passage": 76,
+  "take": "076_02",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.3,
+  "breaths": [
+   [
+    2.08,
+    -29
+   ],
+   [
+    5.82,
+    -25
+   ]
+  ],
+  "level": -17.24,
+  "scraps": []
+ },
+ {
+  "passage": 77,
+  "take": "077_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.96,
+  "breaths": [
+   [
+    3.35,
+    -29
+   ]
+  ],
+  "level": -17.23,
+  "scraps": []
+ },
+ {
+  "passage": 78,
+  "take": "078_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.1,
+  "breaths": [
+   [
+    0.03,
+    -29
+   ],
+   [
+    2.12,
+    -28
+   ]
+  ],
+  "level": -15.69,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 79,
+  "take": "079_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.75,
+  "breaths": [],
+  "level": -16.15,
+  "scraps": []
+ },
+ {
+  "passage": 80,
+  "take": "080_04",
+  "acc": 0.972,
+  "minp": 1.0,
+  "clarity": 8.75,
+  "breaths": [],
+  "level": -16.44,
+  "scraps": []
+ },
+ {
+  "passage": 81,
+  "take": "081_05",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 10.41,
+  "breaths": [],
+  "level": -16.29,
+  "scraps": []
+ },
+ {
+  "passage": 82,
+  "take": "082_00",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.61,
+  "breaths": [
+   [
+    17.06,
+    -25
+   ]
+  ],
+  "level": -16.48,
+  "scraps": []
+ },
+ {
+  "passage": 83,
+  "take": "083_04",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 8.31,
+  "breaths": [],
+  "level": -17.46,
+  "scraps": [
+   "head"
+  ]
+ },
+ {
+  "passage": 84,
+  "take": "084_01",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.73,
+  "breaths": [],
+  "level": -16.84,
+  "scraps": []
+ },
+ {
+  "passage": 85,
+  "take": "085_03",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 7.47,
+  "breaths": [
+   [
+    1.11,
+    -29
+   ]
+  ],
+  "level": -16.12,
+  "scraps": []
+ },
+ {
+  "passage": 86,
+  "take": "086_02",
+  "acc": 1.0,
+  "minp": 1.0,
+  "clarity": 9.57,
+  "breaths": [],
+  "level": -17.07,
+  "scraps": []
+ },
+ {
+  "passage": 87,
+  "take": "087_01",
+  "acc": 0.963,
+  "minp": 1.0,
+  "clarity": 8.32,
+  "breaths": [],
+  "level": -16.37,
+  "scraps": []
+ },
+ {
+  "passage": 88,
+  "take": "088_05",
+  "acc": 0.974,
+  "minp": 1.0,
+  "clarity": 8.69,
+  "breaths": [],
+  "level": -16.4,
+  "scraps": []
+ }
+]

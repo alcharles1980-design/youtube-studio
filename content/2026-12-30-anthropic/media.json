@@ -132,6 +132,51 @@
       "what": "opening v13: what Claude is, shown (draft 16 hook voice, 79.5 s); 1080p",
       "sha256": "8c74f6a593d40a3b73149509b115e6b7e7bfe0a163d8a74427656df630105194",
       "size": 71478766
+    },
+    "voice/v4/final/hook_mix.wav": {
+      "what": "narration",
+      "sha256": "f0d4f431baa77ad54f618d59a7fb6f13350a1633e0fdaff0e78ee10637030752",
+      "size": 7557186
+    },
+    "voice/v4/final/body.wav": {
+      "what": "narration",
+      "sha256": "2f4687be64d0def5db4e6903cc944eac9d304135fe3f9bf61b67e4e3e35f803d",
+      "size": 98395202
+    },
+    "voice/v4/final/hook_sentences.json": {
+      "what": "narration",
+      "sha256": "05c3bd4a9d921a98fdc4a320852efa4a01652fd958fe868583906c92497b8b05",
+      "size": 13321
+    },
+    "voice/v4/final/body_sentences.json": {
+      "what": "narration",
+      "sha256": "5016319f575b2c9ae2f99a5e5fe2f8ed34f627cafe56b69cd26aeb71944034b1",
+      "size": 168660
+    },
+    "voice/v4/final/sentences.json": {
+      "what": "narration",
+      "sha256": "9f5c362c97448fbfe06234ff1c5fc5b9a47a268878308ff3c564e4e67d27072c",
+      "size": 181979
+    },
+    "voice/v4/final/hook_durs.json": {
+      "what": "narration",
+      "sha256": "ee2e359f6a21497ad0959900b1edb3ad6cd1a93dd37675cca4091e50982cde45",
+      "size": 1425
+    },
+    "voice/v4/final/narration.wav": {
+      "what": "narration",
+      "sha256": "a4133d965fa42ba353c2a3cc89f30a192fd485c24d54d6ad47cbe9d1830f5300",
+      "size": 105952276
+    },
+    "voice/v4/final/narration_words.json": {
+      "what": "narration",
+      "sha256": "120db9bd490df83920b78607d245fe091a875977521e6ba6ab3b0c0a8065642a",
+      "size": 96329
+    },
+    "voice/v4/takes/body_takes.tar": {
+      "what": "body takes (j0-j6) for the assembly and retakes",
+      "sha256": "89b0233f764824af1ac011f675647e13872429a8491769ec535c85374c3bc439",
+      "size": 575631360
     }
   },
   "note": "folder: set to videos/<this folder's name>/ before anything is uploaded (engine.py start does it; every tool stops on the '<' placeholder). files: {\"voice/hook_mix.wav\": {\"what\": \"one line\", \"sha256\": \"...\", \"size\": 123}} - a plain string is still read, but pre_albert.py only passes a video whose sha256 is listed here and on Hugging Face."
