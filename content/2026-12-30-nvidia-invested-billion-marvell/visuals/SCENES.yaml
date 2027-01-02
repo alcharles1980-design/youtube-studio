@@ -1462,15 +1462,24 @@ scenes:
       arrives_on: The filing
       place: bottom left
       at_about_s: 192.48
-    layout: photo
+    layout: chart
     rows:
     - c115
     credit: ILLUSTRATION
+    graphic:
+      title: NO CAUSE GIVEN
+      list:
+      - n: 1
+        text: The filing gave no cause
+        'on': gave no cause
+      - n: 2
+        text: Who would want to run it next?
+        'on': who would
     shot:
       framing: close
       place: inside
       angle: ground
-      kind: document
+      kind: chart
       tone: cool
   source_line: 'Facts: Marvell Form 8-K, 5 Apr 2016.'
 - paragraph: 12
