@@ -198,3 +198,5 @@ date,area,event,real,findings,source,sha
 2027-01-02,pictures,review,2,R1;R2,docs/reviews/approved-opening_review2.md,3baffaca99b3d3e111a8de6114a378f49ccb27f68a75c4b37667ca5b8932248a
 2027-01-02,pictures,review,0,,docs/reviews/approved-opening_review3.md,3bdcc54b9fdf277fb6939e30b9a71a8026ed7cc19f548c5280cc6595f6c9eaad
 2027-01-02,pictures,review,3,check-1;check-2;check-3,docs/reviews/picture-selfcheck_review1.md,b4c5a7e53dad8c739b62e3e6a104fda74ad0a878f5a5ce833a0489f3e1cc2f47
+2027-01-02,pictures,review,0,,docs/reviews/scene-page-hook_review1.md,b61e04d760a290e7323b6f68098e073a6c787e7d5f4406841cd5f68e6a401086
+2027-01-02,pictures,review,0,,docs/reviews/scene-page-hook_review2.md,ca1f5694e7bbda65824c80674f1154cd0daeba26ad94bb197a1568a9c2e5e73f
