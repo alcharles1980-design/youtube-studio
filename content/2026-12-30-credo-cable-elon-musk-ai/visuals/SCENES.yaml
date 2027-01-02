@@ -2849,7 +2849,7 @@ scenes:
         'on': In between
         colour: yellow
       - big: $10
-        small: a share at the start
+        small: offer price per share
         claim: c97
         'on': January 2022
         colour: cyan
@@ -2865,11 +2865,11 @@ scenes:
     seconds: 3.46
     text:
       type: figure
-      words: 'Opening price: $10 a share'
+      words: Sold at listing for $10 a share
       arrives_on: shares started
       place: top right
       at_about_s: 386.55
-      small: the price at listing, 27 January 2022
+      small: the offer price, 27 January 2022
       number_style: C
     layout: photo
     rows:
@@ -3287,7 +3287,7 @@ scenes:
         claim: c101
         'on': 14 February
         colour: yellow
-      - big: 8-K
+      - big: Filed
         small: a short official notice
         claim: c101
         'on': Credo put
@@ -3873,19 +3873,20 @@ scenes:
   pictures:
   - file: visuals/backgrounds/cr_p24_01.jpg
     from_words: Even so
-    words: Even so, the whole year to April 2024 came in hardly higher than the one before,
-    seconds: 6.15
+    words: Even so, the whole year to April 2024 came in hardly higher than the one before, and Credo lost money.
+    seconds: 7.69
     text:
-      type: key phrase
-      words: Hardly higher
-      arrives_on: whole year
+      type: figure
+      words: 'Net loss: $28.4M'
+      arrives_on: lost money
       place: lower band, full width
-      at_about_s: 518.73
+      at_about_s: 524.69
       number_style: B
     layout: chart
     rows:
     - c112
     - c213
+    - c249
     credit: ILLUSTRATION
     graphic:
       bars:
@@ -3907,35 +3908,6 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  - file: visuals/backgrounds/cr_p24_02.jpg
-    from_words: and Credo lost
-    words: and Credo lost money.
-    seconds: 1.54
-    text:
-      type: figure
-      words: A loss
-      arrives_on: lost money
-      place: bottom left
-      at_about_s: 524.7
-      small: year to April 2024
-      number_style: T
-    layout: sum
-    rows:
-    - c249
-    credit: ILLUSTRATION
-    graphic:
-      terms:
-      - big: -$28.4M
-        small: net loss, year to April 2024
-        claim: c249
-        'on': lost money
-        colour: yellow
-    shot:
-      framing: close
-      place: inside
-      angle: ground
-      kind: chart
-      tone: warm
   source_line: 'Facts: Credo Form 10-K, 15 Jun 2026; SEC EDGAR company facts (XBRL) for Credo.'
 - paragraph: 25
   scene: c4a
@@ -5020,15 +4992,15 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       terms:
-      - big: '2'
-        small: dollars from one buyer
+      - big: Nearly two
+        small: of every three dollars from one buyer
         claim: c231
         'on': nearly two
         colour: yellow
-      - big: in 3
-        small: year to May 2025
+      - big: May 2025
+        small: the end of that year of sales
         claim: c231
-        'on': every three
+        'on': in every
         colour: cyan
     shot:
       framing: close
@@ -5104,7 +5076,7 @@ scenes:
       lines:
       - text: this is not something that's new
         claim: c123
-        'on': nothing new
+        'on': said
     shot:
       framing: medium
       place: outside
@@ -6493,37 +6465,17 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/cr_p40_02.jpg
-    from_words: the other side
-    words: the other side of this story bought into light as well.
-    seconds: 4.23
-    text:
-      type: key phrase
-      words: The other side of this story
-      arrives_on: other side
-      place: bottom left
-      at_about_s: 893.89
-    layout: photo
-    rows:
-    - c131
-    credit: ILLUSTRATION
-    shot:
-      framing: medium
-      place: inside
-      angle: ground
-      kind: photo
-      tone: cool
   - file: visuals/archive/nasa_ksc_20200306_ph_awg07_0001.jpg
-    from_words: SpaceX already owned
-    words: SpaceX already owned xAI.
-    seconds: 1.54
+    from_words: the other side
+    words: the other side of this story bought into light as well. SpaceX already owned xAI.
+    seconds: 5.77
     text:
       type: key phrase
       words: SpaceX has owned xAI since February 2026
       arrives_on: owned xAI
       place: top right
-      at_about_s: 898.77
-      small: 'Photo: a Falcon 9 rocket in 2020'
+      at_about_s: 898.69
+      small: 'A Falcon 9 in 2020. Photo: NASA / Tony Gray and Tim Terry'
       number_style: O
     layout: photo
     rows:
@@ -6734,7 +6686,7 @@ scenes:
     seconds: 3.46
     text:
       type: key phrase
-      words: 'His forecast: light alone beats FY2025'
+      words: 'His forecast: light alone beats the year to May 2025'
       arrives_on: light alone
       place: top right
       at_about_s: 931.53
@@ -7320,7 +7272,7 @@ scenes:
       lines:
       - text: on relatively short notice to us and without penalty
         claim: c168
-        'on': cancel
+        'on': some cases
     shot:
       framing: close
       place: inside

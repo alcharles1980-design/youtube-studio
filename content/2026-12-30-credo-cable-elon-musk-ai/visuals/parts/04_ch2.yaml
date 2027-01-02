@@ -332,7 +332,7 @@ scenes:
         'on': In between
         colour: yellow
       - big: $10
-        small: a share at the start
+        small: offer price per share
         claim: c97
         'on': January 2022
         colour: cyan
@@ -341,14 +341,14 @@ scenes:
     - c97
   - f: its shares started
     'on': shares started
-    t: 'Opening price: $10 a share'
+    t: Sold at listing for $10 a share
     k: figure
     at: TR
     sh: w i g p c
     set: a large stock exchange
     s: a large stock exchange trading floor with walls of bright screens showing rising coloured line charts, no words or numbers, people seen from behind
     people: true
-    small: the price at listing, 27 January 2022
+    small: the offer price, 27 January 2022
     rows:
     - c97
   src: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo prospectus, 27 Jan 2022.'

@@ -330,15 +330,15 @@ scenes:
     s: a warehouse floor with half of it filled by one big block of plain boxes and half empty
     g:
       terms:
-      - big: '2'
-        small: dollars from one buyer
+      - big: Nearly two
+        small: of every three dollars from one buyer
         claim: c231
         'on': nearly two
         colour: yellow
-      - big: in 3
-        small: year to May 2025
+      - big: May 2025
+        small: the end of that year of sales
         claim: c231
-        'on': every three
+        'on': in every
         colour: cyan
     rows:
     - c231
@@ -381,7 +381,7 @@ scenes:
       lines:
       - text: this is not something that's new
         claim: c123
-        'on': nothing new
+        'on': said
     rows:
     - c123
   - f: and that they

@@ -154,7 +154,7 @@ scenes:
         claim: c101
         'on': 14 February
         colour: yellow
-      - big: 8-K
+      - big: Filed
         small: a short official notice
         claim: c101
         'on': Credo put
@@ -222,9 +222,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a p c
-    set: hands removing boxes of
-    s: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light
-    people: true
+    set: nearly empty box
+    s: one large open empty cardboard box seen from above on a grey floor, cool light
     rows:
     - c102
     - c227
@@ -494,9 +493,9 @@ scenes:
   headline: A flat, losing year
   pics:
   - f: Even so
-    'on': whole year
-    t: Hardly higher
-    k: key phrase
+    'on': lost money
+    t: 'Net loss: $28.4M'
+    k: figure
     at: LB
     sh: w o g p c
     set: one very long straight 2
@@ -518,22 +517,6 @@ scenes:
     rows:
     - c112
     - c213
-  - f: and Credo lost
-    'on': lost money
-    t: A loss
-    k: figure
-    at: BL
-    sh: c i g p w
-    set: hands removing boxes of 2
-    s: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light
-    g:
-      terms:
-      - big: -$28.4M
-        small: net loss, year to April 2024
-        claim: c249
-        'on': lost money
-        colour: yellow
-    small: year to April 2024
-    rows:
     - c249
+    id: cr_p24_01
   src: 'Facts: Credo Form 10-K, 15 Jun 2026; SEC EDGAR company facts (XBRL) for Credo.'

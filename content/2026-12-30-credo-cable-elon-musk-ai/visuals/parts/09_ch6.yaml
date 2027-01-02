@@ -230,18 +230,8 @@ scenes:
     s: a very large plain data centre at night seen from across a dark field, its long walls lit by floodlights, one thin crescent moon high in a deep blue sky
     rows:
     - c233
+    id: cr_p40_01
   - f: the other side
-    'on': other side
-    t: The other side of this story
-    k: key phrase
-    at: BL
-    sh: m i g p c
-    set: a technician seen from 3
-    s: a technician seen from behind sliding a small glowing optical module into a server in a rack
-    people: true
-    rows:
-    - c131
-  - f: SpaceX already owned
     'on': owned xAI
     t: SpaceX has owned xAI since February 2026
     k: key phrase
@@ -253,7 +243,7 @@ scenes:
     - c182
     id: nasa_ksc_20200306_ph_awg07_0001
     arch: A Falcon 9 on its pad, NASA photo, 6 March 2020
-    small: 'Photo: a Falcon 9 rocket in 2020'
+    small: 'A Falcon 9 in 2020. Photo: NASA / Tony Gray and Tim Terry'
   - f: On 6 July
     'on': Mesh Optical
     t: '6 July 2026: Mesh Optical'
@@ -264,6 +254,7 @@ scenes:
     s: a small open black case holding a glowing optical transceiver module on a dark bench
     rows:
     - c131
+    id: cr_p40_04
   src: 'Facts: SpaceX Form 10-Q, 22 Oct 2026; SpaceX prospectus, 12 Jun 2026; our sum.'
 - p: 40
   id: c6f
@@ -279,6 +270,7 @@ scenes:
     s: thin yellow glass fibres plugged into a dense patch panel in a data hall, cool light
     rows:
     - c131
+    id: cr_p40_05
   - f: for 249 million
     'on': 249 million
     t: In shares
@@ -296,6 +288,7 @@ scenes:
         colour: yellow
     rows:
     - c131
+    id: cr_p40_06
   - f: SpaceX's filing
     'on': replace a single cable
     t: No cable named
@@ -312,6 +305,7 @@ scenes:
         'on': replace a single cable
     rows:
     - c131
+    id: cr_p40_07
   src: 'Facts: SpaceX Form 10-Q, 22 Oct 2026.'
 - p: 41
   id: c6g
@@ -365,7 +359,7 @@ scenes:
     - c140
   - f: If he's right
     'on': light alone
-    t: 'His forecast: light alone beats FY2025'
+    t: 'His forecast: light alone beats the year to May 2025'
     k: key phrase
     at: TR
     sh: w i g p c

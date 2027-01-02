@@ -823,11 +823,10 @@ images:
     setting: a cable factory assembly
   cr_p19_07:
     p: 19
-    note: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light.
+    note: one large open empty cardboard box seen from above on a grey floor, cool light.
     w: 1920
     h: 1088
-    setting: hands removing boxes of
-    people: true
+    setting: nearly empty box
   cr_p20_01:
     p: 20
     note: over-ear headphones beside a laptop showing an audio waveform and a printed transcript with highlighted unreadable lines.
@@ -939,12 +938,6 @@ images:
     w: 1920
     h: 1088
     setting: one very long straight 2
-  cr_p24_02:
-    p: 24
-    note: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light.
-    w: 1920
-    h: 1088
-    setting: hands removing boxes of 2
   cr_p25_01:
     p: 25
     note: a fast busy cable factory line with hundreds of thin flexible purple cable about as thick as a fingers moving past with motion blur, bright light.
@@ -1510,13 +1503,6 @@ images:
     w: 1920
     h: 1088
     setting: data centre under crescent moon
-  cr_p40_02:
-    p: 40
-    note: a technician seen from behind sliding a small glowing optical module into a server in a rack.
-    w: 1920
-    h: 1088
-    setting: a technician seen from 3
-    people: true
   cr_p40_04:
     p: 40
     note: a small open black case holding a glowing optical transceiver module on a dark bench.
