@@ -198,7 +198,7 @@ scenes:
     at: BL
     sh: c i g p c
     set: a sound thin flexible
-    s: 'one thin purple cable ending in one flat silver metal data plug resting on a black network box with small green lights, close view'
+    s: 'one thin purple cable ending in one flat silver metal data plug resting on a plain light grey table, close view'
     rows:
     - c101
   src: 'Facts: Credo Form 8-K, 14 Feb 2023.'

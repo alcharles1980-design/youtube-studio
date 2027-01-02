@@ -214,7 +214,7 @@ scenes:
     at: TR
     sh: m i a p w
     set: two coiled purple cables
-    s: 'two coils of thin purple cable of the same size lying side by side on a dark wooden workbench under a warm lamp, seen from above, their ends tucked into the coils'
+    s: 'two coils of thin purple cable of the same size lying side by side on a dark wooden workbench in warm light, seen from above, their ends tucked into the coils'
     g:
       bars:
       - label: '2018'

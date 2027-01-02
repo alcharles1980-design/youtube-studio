@@ -1464,12 +1464,12 @@
   "setting": "a large brass pendulum"
  },
  "cr_p30_01": {
-  "framing": "wide",
-  "place": "inside",
+  "framing": "medium",
+  "place": "outside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "a plank tipped by one big box"
+  "tone": "cool",
+  "setting": "many ropes tied to one post"
  },
  "cr_p30_02": {
   "framing": "wide",

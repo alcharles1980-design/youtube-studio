@@ -466,7 +466,7 @@ images:
     setting: a tight group of
   cr_p12_04:
     p: 12
-    note: two coils of thin purple cable of the same size lying side by side on a dark wooden workbench under a warm lamp, seen from above, their ends tucked into the coils.
+    note: two coils of thin purple cable of the same size lying side by side on a dark wooden workbench in warm light, seen from above, their ends tucked into the coils.
     w: 1920
     h: 1088
     setting: two coiled purple cables
@@ -810,7 +810,7 @@ images:
     setting: a long factory conveyor
   cr_p19_05:
     p: 19
-    note: one thin purple cable ending in one flat silver metal data plug resting on a black network box with small green lights, close view.
+    note: one thin purple cable ending in one flat silver metal data plug resting on a plain light grey table, close view.
     w: 1920
     h: 1088
     setting: a sound thin flexible
@@ -1141,10 +1141,10 @@ images:
     setting: a large brass pendulum
   cr_p30_01:
     p: 30
-    note: a wooden plank tipped like a seesaw on a warehouse floor, one big cardboard box holding its near end down and one small box lifted high at the far end.
+    note: many thick ropes all pulling tight on one single wooden mooring post on a stone quay, water behind, daylight.
     w: 1920
     h: 1088
-    setting: a plank tipped by one big box
+    setting: many ropes tied to one post
   cr_p30_02:
     p: 30
     note: thick neat bundles of blue and purple cables converging from many racks into one cabinet, seen from above.
