@@ -37,6 +37,7 @@
   "category_id": "27",
   "made_for_kids": false,
   "contains_synthetic_media": false,
+  "ai_disclosure": true,
   "privacy": "private",
   "publish_at": null,
   "language": "en"

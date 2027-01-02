@@ -131,8 +131,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p c
-    set: a 1979 wall calendar with its lower pages curling
-    s: a 1979 wall calendar with its lower pages curling and torn off sheets scattered on the floor below, plain grid squares without numbers
+    set: a 1970s American roadside mailbox on a wooden post
+    s: a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost
     rows:
     - c24
   src: 'Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.'

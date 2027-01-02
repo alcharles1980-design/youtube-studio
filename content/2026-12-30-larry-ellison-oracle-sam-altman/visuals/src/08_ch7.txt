@@ -8,7 +8,7 @@ S Names no customer
 So it could | = | Paying for buildings it may not need | key phrase | BL | wogc | c183 | D | a huge new data centre building standing dark and empty on the plain at dusk, empty car park
 = 44 | j2 | The leases | Facts: Oracle 10-Qs, 11 September and 15 December 2026; Oracle 10-K, 22 June 2026; OpenAI, 23 September 2025; our sum.
 As well as | = | Oracle also rents data centres | key phrase | BL | woaw | c297 | D | a long plain leased data centre warehouse with a chain link fence and a small gate lodge seen from above, morning
-Think of a | = | A man rents a whole building | key phrase | TR | mogw | c297 | S | a businessman in a dark suit seen from behind receiving a large ring of keys outside a handsome old apartment building !P
+Think of a | = | A man rents a whole building | key phrase | TR | mogw | c297 | S | a large ring of many keys hanging in the lock of the tall front door of a handsome old apartment building, morning light on the facade
 and lets it | = | Guests sign for fewer | key phrase | TR | migw | c184 | S | guests with suitcases checking in at a small warm hotel reception desk, faces turned away !P
 If they leave | = | If they leave, he still owes | key phrase | BL | wigc | c184 | S | a deserted hotel corridor with every room door standing open and beds stripped, cold morning light
 By 30 November | = | 30 November 2026: not started yet | date | LB | woac | c133 | D | many empty building plots pegged out with ropes on flat brown land seen from high above

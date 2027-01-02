@@ -3,7 +3,7 @@
 Larry Ellison was | = | New York City, 1944 | date | BL | wogc | c01,c02 | D | a New York street in the Bronx at dawn in 1944, brick apartment houses with fire escapes, two 1940s cars at the kerb, wet pavement, no signs
 His mother was | = | His mother: 19 and unmarried | key phrase | TR | cigc | c03 | D | an empty wooden baby cradle with a folded knitted blanket beside a rain streaked window in a plain 1940s rented room, cool light
 and at nine months | nine months | At nine months: to relatives in Chicago | date | BL | mogc | c03 | D | the window of a 1940s passenger train at night seen from inside the dim carriage, a small suitcase and a folded baby blanket on the seat, city lights sliding by
-"I believed until | twelve years | "I believed until I was twelve years old that I was not adopted" | quote | R | migw | c04 | D | a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a toy model aeroplane on the shelf
+"I believed until | twelve years | "I believed until I was twelve years old that I was not adopted" | quote | R | migw | c04 | D | a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a single toy model aeroplane on one small wall shelf above the bed
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 he said in | in 1997 | Said in 1997, looking back | date | BL | cigw | c263 | D | close view of a 1990s tape recorder with its reels turning beside a glass of water on a table, warm studio light
 = 8 | q2 | Wanted: a doctor | Facts: USC Today, 13 May 2016; transcript by The Singju Post.

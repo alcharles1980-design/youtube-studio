@@ -186,7 +186,7 @@ images:
     setting: the window of a 1940s passenger train at night
   or_p07_04:
     p: 7
-    note: a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a toy model aeroplane on the shelf.
+    note: a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a single toy model aeroplane on one small wall shelf above the bed.
     w: 1920
     h: 1088
     setting: a small empty 1950s child's bedroom at night, narrow
@@ -369,10 +369,10 @@ images:
     setting: a single reel of magnetic computer tape in its
   or_p14_04:
     p: 14
-    note: a 1979 wall calendar with its lower pages curling and torn off sheets scattered on the floor below, plain grid squares without numbers.
+    note: a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost.
     w: 1920
     h: 1088
-    setting: a 1979 wall calendar with its lower pages curling
+    setting: a 1970s American roadside mailbox on a wooden post
   or_p15_01:
     p: 15
     note: a 1980s work room being filled with brand new desks still in plastic wrap and stacked swivel chairs by the door, bright morning.
@@ -562,10 +562,10 @@ images:
     setting: a rainy 1991 city magazine stand with rows of
   or_p22_03:
     p: 22
-    note: a young tree snapped under the weight of its own oversized heavy fruit in an orchard after rain.
+    note: a New York street magazine stand in heavy rain in 1991, rows of business magazines under clear plastic sheets, covers too small and wet to read.
     w: 1920
     h: 1088
-    setting: a young tree snapped under the weight of its
+    setting: a New York street magazine stand in heavy rain
   or_p23_01:
     p: 23
     note: a Japanese steel mill at night pouring a glowing orange stream of molten steel into a giant ladle, sparks.
@@ -749,10 +749,10 @@ images:
     setting: a long row of tall bound ledgers ending beside
   or_p30_01:
     p: 30
-    note: a race starting gate at night under floodlights with the gate lamps just turned green, empty lanes ahead.
+    note: a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light.
     w: 1920
     h: 1088
-    setting: a race starting gate at night under floodlights with
+    setting: a fountain pen lying across the foot of a
   or_p30_02:
     p: 30
     note: tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure.
@@ -1001,10 +1001,10 @@ images:
     setting: a single wooden survey stake with an orange ribbon
   or_p37_04:
     p: 37
-    note: a very long curl of blank printed receipt paper spilling off a table to the floor, cold light.
+    note: a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light.
     w: 1920
     h: 1088
-    setting: a very long curl of blank printed receipt paper
+    setting: a very tall leaning pile of sealed window envelopes
   or_p38_01:
     p: 38
     note: aerial view over endless rows of sealed pallets of server crates waiting in a huge yard.
@@ -1182,11 +1182,10 @@ images:
     setting: a long plain leased data centre warehouse with a
   or_p44_02:
     p: 44
-    note: a businessman in a dark suit seen from behind receiving a large ring of keys outside a handsome old apartment building.
+    note: a large ring of many keys hanging in the lock of the tall front door of a handsome old apartment building, morning light on the facade.
     w: 1920
     h: 1088
-    setting: a businessman in a dark suit seen from behind
-    people: true
+    setting: a large ring of many keys hanging in the
   or_p44_03:
     p: 44
     note: guests with suitcases checking in at a small warm hotel reception desk, faces turned away.

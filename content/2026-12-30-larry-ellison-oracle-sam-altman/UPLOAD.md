@@ -4,6 +4,7 @@ File: final/upload-1080p.mp4 on Hugging Face (see media.json) (1920x1080, 30 fps
 Thumbnails: A thumbnail/thumbnail.png (make_thumbnail.py), B thumbnail/thumbnail-b.png (make_thumbnail_b.py); A/B test plan below
 Altered or synthetic content label (YouTube Studio): decide per video (channel/POLICY.md); a non-realistic cartoon with an AI
 narrator does not need it, and the description says the narration is synthetic anyway.
+Tick YouTube's "altered or synthetic content" box: this video has realistic AI-generated scenes (art-director, 1 Jan 2027).
 Category: Education. Audience: not made for kids. Paid promotion: none (unless there is one).
 
 

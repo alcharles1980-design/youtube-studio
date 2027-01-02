@@ -1,6 +1,6 @@
 #CH Chapter 5: The bet | 30 | 37
 = 30 | b1 | A new race | Facts: Oracle release, 11 June 2024.
-Then, in June | = | June 2024 | date | BL | wogc | c112 | S | a race starting gate at night under floodlights with the gate lamps just turned green, empty lanes ahead
+Then, in June | = | June 2024 | date | BL | wogc | c112 | D | a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light
 "The race to | = | "The race to build the world's greatest large language model is on" | quote | R | wogw | c112 | S | tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure
 Q Larry Ellison;11 June 2024;Written statement
 That's the kind | = | The kind of software behind ChatGPT | key phrase | BL | cigc | c264,c265 | D | close view of a laptop in a dark room showing a chat app with plain blank rounded message bubbles, no text, soft blue glow
@@ -63,4 +63,4 @@ said OpenAI is | counted in | OpenAI counted in the orders, no figure given | ke
 What the filings | = | What the filings show | key phrase | BL | wigc | c300 | D | a long dark server hall lighting up row by row from the far end
 In the year | = | Up 77%, to $18.1bn, year to May 2026 | figure | LB | woac | c213 | D | aerial view of a very large finished data centre campus in morning light with cooling plants steaming
 But Oracle has | = | Build first, sell later | key phrase | TR | mogw | c208 | D | a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour
-and the bill | the bill | And the bill was growing | key phrase | BL | cogc | c164 | D | a very long curl of blank printed receipt paper spilling off a table to the floor, cold light
+and the bill | the bill | And the bill was growing | key phrase | BL | cogc | c164 | D | a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light

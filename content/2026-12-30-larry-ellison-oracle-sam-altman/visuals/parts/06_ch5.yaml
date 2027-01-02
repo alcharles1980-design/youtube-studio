@@ -14,8 +14,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: a race starting gate at night under floodlights with
-    s: a race starting gate at night under floodlights with the gate lamps just turned green, empty lanes ahead
+    set: a fountain pen lying across the foot of a
+    s: a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light
     rows:
     - c112
   - f: '"The race to'
@@ -549,8 +549,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c o g p c
-    set: a very long curl of blank printed receipt paper
-    s: a very long curl of blank printed receipt paper spilling off a table to the floor, cold light
+    set: a very tall leaning pile of sealed window envelopes
+    s: a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light
     rows:
     - c164
   src: 'Facts: Oracle 10-K, 22 June 2026.'

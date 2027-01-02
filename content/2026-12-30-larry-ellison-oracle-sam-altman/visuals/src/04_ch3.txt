@@ -8,7 +8,7 @@ G {"title":"Of the profit first reported","rings":[{"share":0.311,"shown":"31%",
 along with sales | = | Sales came back out too | key phrase | BL | cigc | c47,c49 | D | a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light
 S $970.8m of sales first, $916.4m later
 = 18 | w2 | The cash | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum.
-Then the cash | = | Then cash ran short | key phrase | BL | cigw | c63 | S | an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light
+Then the cash | = | Then cash ran short | key phrase | BL | cigw | c63 | D | an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light
 In the year | = | To be repaid soon | key phrase | LB | wigc | c62,c63 | D | a grand dim 1990 bank hall with a long marble counter, brass lamps and nobody there, cool light
 G {"title":"Debt due soon, at 31 May","bars":[{"label":"1990","value":42.5,"shown":"$42.5m","colour":"cyan","claim":"c62","on":"42.5"},{"label":"1991","value":180.1,"shown":"$180.1m","colour":"yellow","claim":"c63","on":"180.1"}]}
 That January, its | = | January 1991: the banks step back | date | LB | cigc | c59 | D | a heavy round steel bank vault door swinging shut, cold blue light
@@ -37,7 +37,7 @@ Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 Oracle ended the | = | Year to May 1991: a loss | figure | LB | cigc | c54,c59,c49 | D | a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read
 G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"12.4","state":"new"},{"row":1,"col":0,"text":"Banks cut its credit","claim":"c59","on":"ended","state":"lit"},{"row":3,"col":0,"text":"Booked sales came back out","claim":"c49","on":"loss","state":"new"}]}
 That year, Ellison | = | 1991: his own verdict | date | TR | mogc | c76 | D | a rainy 1991 city magazine stand with rows of glossy business magazines with plain coloured covers, wet pavement, no lettering
-"You pay a | = | "You pay a price for growing too rapidly" | quote | R | wogc | c76 | S | a young tree snapped under the weight of its own oversized heavy fruit in an orchard after rain
+"You pay a | = | "You pay a price for growing too rapidly" | quote | R | wogc | c76 | D | a New York street magazine stand in heavy rain in 1991, rows of business magazines under clear plastic sheets, covers too small and wet to read
 Q Larry Ellison;1991;In Forbes, as quoted in a company history
 = 23 | w7 | Rescue | Facts: Oracle 10-K for the year to May 1994; International Directory of Company Histories; Computer History Museum.
 But Oracle lived | December 1991 | December 1991: Nippon Steel | date | TR | wigw | c66 | D | a Japanese steel mill at night pouring a glowing orange stream of molten steel into a giant ladle, sparks

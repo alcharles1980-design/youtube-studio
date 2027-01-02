@@ -76,11 +76,10 @@ scenes:
     k: key phrase
     at: TR
     sh: m o g p w
-    set: a businessman in a dark suit seen from behind
-    s: a businessman in a dark suit seen from behind receiving a large ring of keys outside a handsome old apartment building
+    set: a large ring of many keys hanging in the
+    s: a large ring of many keys hanging in the lock of the tall front door of a handsome old apartment building, morning light on the facade
     rows:
     - c297
-    people: true
   - f: and lets it
     'on': and lets it
     t: Guests sign for fewer

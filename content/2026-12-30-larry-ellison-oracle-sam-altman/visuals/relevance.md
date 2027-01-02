@@ -1,8 +1,8 @@
 # Body pictures against the spoken words (art-director, 1 Jan 2027)
 
-DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID: a metaphor the words themselves use or, for a sentence with no object, our one plain image of it. The maker's own verdicts; the independent pictures review has not judged them.
+DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID: a metaphor the words themselves use (the brick wall, the hurricane, the race, the front door, the rented building). The maker's own verdicts; the independent pictures review has not judged them.
 
-229 body pictures: DIRECT 212, SAID 17.
+229 body pictures: DIRECT 216, SAID 13.
 
 | Picture | Words spoken while it is up | What it shows | Verdict |
 |---|---|---|---|
@@ -21,7 +21,7 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p07_01 | Larry Ellison was born in New York City in 1944. | a New York street in the Bronx at dawn in 1944, brick apartment houses with fire escapes, two 1940s cars at the kerb, wet pavement, no signs | DIRECT |
 | or_p07_02 | His mother was 19 and unmarried, | an empty wooden baby cradle with a folded knitted blanket beside a rain streaked window in a plain 1940s rented room, cool light | DIRECT |
 | or_p07_03 | and at nine months old he went to relatives in Chicago, who adopted him. | the window of a 1940s passenger train at night seen from inside the dim carriage, a small suitcase and a folded baby blanket on the seat, city lights sliding by | DIRECT |
-| or_p07_04 | "I believed until I was twelve years old that I was not adopted," | a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a toy model aeroplane on the shelf | DIRECT |
+| or_p07_04 | "I believed until I was twelve years old that I was not adopted," | a small empty 1950s child's bedroom at night, narrow iron bed, one lit lamp, a single toy model aeroplane on one small wall shelf above the bed | DIRECT |
 | or_p07_05 | he said in an interview in 1997. | close view of a 1990s tape recorder with its reels turning beside a glass of water on a table, warm studio light | DIRECT |
 | or_p08_01 | Almost everyone who mattered to him wanted him to be a doctor, | a stethoscope and a white doctor's coat folded neatly on a wooden chair, warm window light, in cool blue light | DIRECT |
 | or_p08_02 | and he couldn't turn himself into that person. | an empty steeply tiered university lecture hall of the 1960s with wooden benches, one bench with a closed textbook left behind | DIRECT |
@@ -48,10 +48,10 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p13_04 | Years later, Ellison could say, "And in fact we did." | close view of the finish line of a running track with a snapped white tape lying on the red surface, golden light | DIRECT |
 | or_p13_05 | Oracle brought out its database in June 1979, | timeline: First on sale: June 1979; behind it, blurred: a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light | DIRECT |
 | or_p13_06 | and IBM's first one didn't follow until February 1982. | a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there | DIRECT |
-| or_p14_01 | Being first didn't pay the bills, though. | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable | SAID |
+| or_p14_01 | Being first didn't pay the bills, though. | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable | DIRECT |
 | or_p14_02 | The first customer, in 1979, was the CIA, the US spy agency. | a guarded steel gate and a lit guard hut on a lonely road through a dense Virginia wood at dusk, late 1970s, no signs | DIRECT |
 | or_p14_03 | The first copy sold for 48,000 dollars, | a single reel of magnetic computer tape in its round plastic case on a grey government steel desk, narrow beam of light | DIRECT |
-| or_p14_04 | and Ellison said the money took nine months to arrive. | a 1979 wall calendar with its lower pages curling and torn off sheets scattered on the floor below, plain grid squares without numbers | DIRECT |
+| or_p14_04 | and Ellison said the money took nine months to arrive. | a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost | DIRECT |
 | or_p15_01 | Then the company grew. | a 1980s work room being filled with brand new desks still in plastic wrap and stacked swivel chairs by the door, bright morning | DIRECT |
 | or_p15_02 | "I never expected the company to grow beyond 50 people," Ellison told the graduates. | a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light | DIRECT |
 | or_p15_03 | Yet Mike Humphries, who worked there in the 1980s, | a 1980s sales floor with rows of desks, beige telephones off their hooks and swivel chairs pushed back, late evening, nobody there | DIRECT |
@@ -65,7 +65,7 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p17_02 | It had first reported a profit of 117.4 million dollars for the year to May 1990. | bar chart: First reported profit; behind it, blurred: a 1990 accountant's desk with a mechanical adding machine trailing a long paper roll, calculator and sharpened pencils, lamp light | DIRECT |
 | or_p17_03 | Almost a third of that profit was later taken back out, | ring: Almost a third, taken back: our sum; behind it, blurred: close view of a rubber eraser rubbing out a pencilled line in an accounting ledger, crumbs on the page | DIRECT |
 | or_p17_04 | along with sales it had already counted. | a warehouse shelf of plain returned cardboard parcels being pushed back onto a loading dock, cold light | DIRECT |
-| or_p18_01 | Then the cash ran short. | an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light | SAID |
+| or_p18_01 | Then the cash ran short. | an almost empty open steel cash box with a few coins in the bottom on a dim writing desk, in warm golden light | DIRECT |
 | or_p18_02 | In the year to May 1991, the debt Oracle had to repay soon went from 42.5 million dollars to 180.1 million. | bar chart: To be repaid soon; behind it, blurred: a grand dim 1990 bank hall with a long marble counter, brass lamps and nobody there, cool light | DIRECT |
 | or_p18_03 | That January, its banks cut its line of credit, the most they would lend it, by more than half. | bar chart: January 1991: the banks step back; behind it, blurred: a heavy round steel bank vault door swinging shut, cold blue light | DIRECT |
 | or_p18_04 | Ken Jacobs, an early employee, later said the company had | a quiet 1990 corridor at dusk with empty desks and dark beige monitors, one desk lamp still on | DIRECT |
@@ -83,7 +83,7 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p21_02 | "And if I couldn't make that decision, then I had to go." | an empty high backed swivel chair pushed back from a large desk, an open door behind with warm light spilling in | DIRECT |
 | or_p22_01 | Oracle ended the year to May 1991 with a loss of 12.4 million dollars, its first losing year. | the 1991 / now board: Year to May 1991: a loss; behind it, blurred: a red inked accounting ledger page under a cold lamp, columns ruled in red, entries too small to read | DIRECT |
 | or_p22_02 | That year, Ellison gave Forbes his own verdict. | a rainy 1991 city magazine stand with rows of glossy business magazines with plain coloured covers, wet pavement, no lettering | DIRECT |
-| or_p22_03 | "You pay a price for growing too rapidly." | a young tree snapped under the weight of its own oversized heavy fruit in an orchard after rain | SAID |
+| or_p22_03 | "You pay a price for growing too rapidly." | a New York street magazine stand in heavy rain in 1991, rows of business magazines under clear plastic sheets, covers too small and wet to read | DIRECT |
 | or_p23_01 | But Oracle lived. In December 1991, | a Japanese steel mill at night pouring a glowing orange stream of molten steel into a giant ladle, sparks | DIRECT |
 | or_p23_02 | a Japanese steel maker, Nippon Steel, lent it money, | a large Japanese steelworks beside a harbour seen from high above at dawn, tall chimneys and rolls of steel on the quay | DIRECT |
 | or_p23_03 | and in 1992 came the new version of its database | a brand new half inch computer tape reel in a plain box being threaded onto a 1990s tape drive, cool light | DIRECT |
@@ -114,7 +114,7 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p29_03 | But the next four years added only 7 percent. | bar chart: Four years: up only 7%, our sum; behind it, blurred: a flat calm grey lake with one still rowing boat under an overcast sky | DIRECT |
 | or_p29_04 | Our reading is that Oracle was paying for coming late to the cloud, | one half finished data centre steel frame in the foreground and a long finished one with lit windows far behind it on a plain at dusk | DIRECT |
 | or_p29_05 | though the figures alone can't show why. | a long row of tall bound ledgers ending beside a bright window, dust in the light | DIRECT |
-| or_p30_01 | Then, in June 2024, Ellison put his name to a statement that began, | a race starting gate at night under floodlights with the gate lamps just turned green, empty lanes ahead | SAID |
+| or_p30_01 | Then, in June 2024, Ellison put his name to a statement that began, | a fountain pen lying across the foot of a closely printed press statement on a dark desk beside a laptop, print too fine to read, summer morning light | DIRECT |
 | or_p30_02 | "The race to build the world's greatest large language model is on". | tail light trails of fast cars sweeping round a floodlit racing circuit at night, long exposure | SAID |
 | or_p30_03 | That's the kind of software behind ChatGPT, | close view of a laptop in a dark room showing a chat app with plain blank rounded message bubbles, no text, soft blue glow | DIRECT |
 | or_p30_04 | and the race, he said, was "fueling unlimited demand" for Oracle's machines. | delivery trucks queued bumper to bumper at the loading docks of a data centre at dawn, crates of server equipment being wheeled in | DIRECT |
@@ -156,7 +156,7 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p37_01 | What the filings do show is growth. | a long dark server hall lighting up row by row from the far end | DIRECT |
 | or_p37_02 | In the year to May 2026, sales from renting out computing power rose 77 percent. | aerial view of a very large finished data centre campus in morning light with cooling plants steaming | DIRECT |
 | or_p37_03 | But Oracle has to build before it can sell, | a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour | DIRECT |
-| or_p37_04 | and the bill was growing. | a very long curl of blank printed receipt paper spilling off a table to the floor, cold light | DIRECT |
+| or_p37_04 | and the bill was growing. | a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light | DIRECT |
 | or_p38_01 | Against that bill stood a pile of signed orders, | aerial view over endless rows of sealed pallets of server crates waiting in a huge yard | DIRECT |
 | or_p38_02 | work that customers have agreed to buy and Oracle hasn't delivered yet. | plain crated server racks strapped on pallets in a loading bay with the lorry door still shut | DIRECT |
 | or_p38_03 | By 30 November 2026, the pile stood at 638 billion dollars, | figure card: 30 November 2026; behind it, blurred: a towering wall of closed archive folders in a dim warehouse reaching into darkness | DIRECT |
@@ -186,7 +186,7 @@ DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID
 | or_p43_03 | Oracle, it says, "could be locked into multi-year commitments for excess data center space". | lines from the named filing or page: Oracle's own words, June 2026; behind it, blurred: an empty server hall aisle with bare unfilled racks and dust sheets, grey light | DIRECT |
 | or_p43_04 | So it could be stuck paying for buildings it doesn't need. | a huge new data centre building standing dark and empty on the plain at dusk, empty car park | DIRECT |
 | or_p44_01 | As well as building data centres, Oracle rents them from others. | a long plain leased data centre warehouse with a chain link fence and a small gate lodge seen from above, morning | DIRECT |
-| or_p44_02 | Think of a man who rents a whole building for many years | a businessman in a dark suit seen from behind receiving a large ring of keys outside a handsome old apartment building | SAID |
+| or_p44_02 | Think of a man who rents a whole building for many years | a large ring of many keys hanging in the lock of the tall front door of a handsome old apartment building, morning light on the facade | SAID |
 | or_p44_03 | and lets it out to guests who have signed for fewer. | guests with suitcases checking in at a small warm hotel reception desk, faces turned away | SAID |
 | or_p44_04 | If they leave, he still owes the rent. | a deserted hotel corridor with every room door standing open and beds stripped, cold morning light | SAID |
 | or_p44_05 | By 30 November 2026, Oracle had signed 263 billion dollars of leases that hadn't started yet, nearly all for data centres. | figure card: 30 November 2026: not started yet; behind it, blurred: many empty building plots pegged out with ropes on flat brown land seen from high above | DIRECT |

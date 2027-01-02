@@ -10,10 +10,10 @@ G {"title":"First database on sale","points":[{"when":"June 1979","what":"Oracle
 and IBM's first | IBM's first | IBM's followed: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there
 S from June 1979 to February 1982
 = 14 | h2 | The first sale | Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.
-Being first didn't | = | First, but short of money | key phrase | BL | cigw | c31 | S | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable
+Being first didn't | = | First, but short of money | key phrase | BL | cigw | c31 | D | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable
 The first customer | = | First customer, 1979: the CIA | label | TR | wogc | c23 | D | a guarded steel gate and a lit guard hut on a lonely road through a dense Virginia wood at dusk, late 1970s, no signs
 The first copy | = | First copy: $48,000, by his 2007 account | figure | TR | cigw | c25 | D | a single reel of magnetic computer tape in its round plastic case on a grey government steel desk, narrow beam of light
-and Ellison said | nine months | Nine months to be paid, he said | figure | BL | cigc | c24 | D | a 1979 wall calendar with its lower pages curling and torn off sheets scattered on the floor below, plain grid squares without numbers
+and Ellison said | nine months | Nine months to be paid, he said | figure | BL | cigc | c24 | D | a 1970s American roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, fallen autumn leaves and the first frost
 = 15 | h3 | Growing | Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.
 Then the company | = | Then it grew | key phrase | BL | wogw | c44 | D | a 1980s work room being filled with brand new desks still in plastic wrap and stacked swivel chairs by the door, bright morning
 "I never expected | = | "I never expected the company to grow beyond 50 people" | quote | R | cigw | c42 | D | a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light

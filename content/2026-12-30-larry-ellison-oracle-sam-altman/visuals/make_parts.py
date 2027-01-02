@@ -42,7 +42,7 @@ def relevance(docs):
             shows = (f'{ {"bars":"bar chart","rings":"ring","points":"timeline","terms":"figure card","list":"list","lines":"lines from the named filing or page","board":"the 1991 / now board"}[kind]}: {p["text"]["words"]}; behind it, blurred: ' if kind else '') + prompt
             out.append(f'| {pid} | {p["words"]} | {shows} | {"DIRECT" if v == "D" else "SAID"} |')
     head = ['# Body pictures against the spoken words (art-director, 1 Jan 2027)', '',
-            'DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID: a metaphor the words themselves use or, for a sentence with no object, our one plain image of it. The maker\'s own verdicts; the independent pictures review has not judged them.', '',
+            'DIRECT: the thing named (or a chart, board, timeline or card of the words). SAID: a metaphor the words themselves use (the brick wall, the hurricane, the race, the front door, the rented building). The maker\'s own verdicts; the independent pictures review has not judged them.', '',
             f'{len(out)} body pictures: DIRECT {tot["D"]}, SAID {tot["S"]}.', '', '| Picture | Words spoken while it is up | What it shows | Verdict |', '|---|---|---|---|']
     (HERE / 'relevance.md').write_text('\n'.join(head + out) + '\n'); print(len(out), tot)
 
