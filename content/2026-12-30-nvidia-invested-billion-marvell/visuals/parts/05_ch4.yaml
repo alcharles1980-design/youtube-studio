@@ -102,7 +102,7 @@ scenes:
 - p: 23
   id: c4c
   headline: One outside view
-  src: 'Facts: Tom''s Hardware, 2 Apr 2026.'
+  src: 'Facts: Tom''s Hardware, April 2026.'
   pics:
   - f: "And just after"
     'on': "news site"
@@ -138,7 +138,7 @@ scenes:
 - p: 23
   id: c4cb
   headline: Less reliance on Nvidia
-  src: 'Facts: Tom''s Hardware, 2 Apr 2026; Nvidia Form 10-K, 25 Feb 2026.'
+  src: 'Facts: Tom''s Hardware, April 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: "It's \"to reduce"
     id: "mv_p23_04"
@@ -154,23 +154,23 @@ scenes:
     small: "GPUs: the AI chips Nvidia sells"
 - p: 23
   id: c4d
-  headline: So Nvidia helps its buyers?
-  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
+  headline: Helping its customers buy less?
+  src: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, April 2026.'
   pics:
   - f: "So on that reading"
     id: "mv_p23_05"
     'on': "put 2"
-    t: "On that reading: $2bn to its buyers' helper"
+    t: "$2bn into Marvell"
     k: "figure"
     at: "TR"
     sh: m i g p w
-    set: "fan of banknotes beside a server board"
-    s: "a thick stack of plain banded banknotes being set down next to an open server circuit board on a grey desk, no readable print, side light."
+    set: "cash bundles edge on beside a board"
+    s: "two tall stacks of tightly banded cash bundles seen exactly edge on so only the cut paper edges and blank white paper bands show, no banknote face visible, next to a small green circuit board on a grey desk, side light"
     rows: ["c02", "c27"]
   - f: "that helps"
     id: "mv_p23_06"
     'on': "helps Nvidia's"
-    t: "On that view, it helps buyers buy less"
+    t: "Marvell helps them buy less Nvidia, on that reading"
     k: "key phrase"
     at: "BL"
     sh: m i g p c

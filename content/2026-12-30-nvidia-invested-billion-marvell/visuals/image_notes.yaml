@@ -147,10 +147,10 @@ images:
     people: true
   mv_p01_31:
     p: 4
-    note: rows of finished green computer accelerator boards standing in a factory test rack with small green lights, long perspective, bright light...
+    note: a bright packing bench with computer chips in plain sealed silver anti-static bags laid out in three neat rows, a worker's blue gloved hand placing the last bag, clean factory light.
     w: 1920
     h: 1088
-    setting: finished accelerator boards in racks, mirrored
+    setting: chips sorted in silver bags on a packing bench
   mv_p04_02:
     p: 4
     note: aerial golden hour view of a huge data centre campus with long white halls and substations..
@@ -738,10 +738,11 @@ images:
     setting: green graphics chip board
   mv_p23_05:
     p: 23
-    note: a thick stack of plain banded banknotes being set down next to an open server circuit board on a grey desk, no readable print, side light..
+    note: two tall stacks of tightly banded cash bundles seen exactly edge on so only the cut paper edges and blank white paper bands show, no banknote face visible, next to a small green circuit board
+      on a grey desk, side light.
     w: 1920
     h: 1088
-    setting: fan of banknotes beside a server board
+    setting: cash bundles edge on beside a board
   mv_p23_06:
     p: 23
     note: an open data centre server rack with two of its server units pulled out and replaced by smaller custom boards, technician tool cart beside it, blue light..
@@ -913,12 +914,12 @@ images:
     w: 1920
     h: 1088
     setting: laser factory exterior, mirrored backdrop
-  mv_p28_01:
+  mv_p20_07:
     p: 28
-    note: one round silicon wafer held upright in a clear stand in a clean room, its surface a shimmering grid of tiny squares reflecting blue and violet light, no lettering anywhere...
+    note: a closed brown leather wallet lying on a white sheet of paper on a light wooden desk, warm light, close.
     w: 1920
     h: 1088
-    setting: silicon wafer in a stand, mirrored backdrop
+    setting: closed leather wallet on a white sheet
   mv_p28_02:
     p: 28
     note: open shipping cartons lined with grey foam holding rows of square black computer chips on a warehouse table, bright daylight..
@@ -1190,10 +1191,10 @@ images:
     setting: open doors to an empty hall
   mv_p32_06:
     p: 32
-    note: two black broadcast microphones on short stands facing each other across a small round wooden table, warm studio light, plain dark background...
+    note: two full glasses of water and two small clip-on microphones with coiled black cables on a small round side table on a dark empty stage, soft blue stage light behind, no people.
     w: 1920
     h: 1088
-    setting: two microphones face to face, mirrored backdrop
+    setting: two glasses and clip microphones on a stage table
   mv_p32_07:
     p: 32
     note: several trading desk monitors in a dim room showing only falling red line charts with no numbers and no words, empty chair, shallow focus..
@@ -1558,10 +1559,10 @@ images:
     setting: three big loading doors in a long warehouse, mirrored backdrop
   mv_p41_09:
     p: 41
-    note: a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond..
+    note: a closed dark blue document folder with a capped black fountain pen lying across it and one large square computer processor beside it on a walnut desk, warm lamp light.
     w: 1920
     h: 1088
-    setting: television studio camera and lights, mirrored backdrop
+    setting: closed folder and one processor on a walnut desk
   mv_p42_01:
     p: 42
     note: two identical wall clocks on a plain wall showing different times.
@@ -1587,12 +1588,6 @@ images:
     w: 1920
     h: 1088
     setting: empty speaker podium
-  mv_p42_31:
-    p: 42
-    note: a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close..
-    w: 1920
-    h: 1088
-    setting: cluster of press microphones, mirrored backdrop
   mv_p42_04:
     p: 42
     note: a large distribution centre yard at night with only two trucks at a long row of bays, floodlights, seen from above..

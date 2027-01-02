@@ -176,12 +176,12 @@
   "setting": "chip layout on a large monitor"
  },
  "mv_p01_31": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "finished accelerator boards in racks, mirrored"
+  "tone": "warm",
+  "setting": "chips sorted in silver bags on a packing bench"
  },
  "mv_p04_02": {
   "framing": "wide",
@@ -949,7 +949,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "fan of banknotes beside a server board"
+  "setting": "cash bundles edge on beside a board"
  },
  "mv_p23_06": {
   "framing": "medium",
@@ -1175,13 +1175,13 @@
   "tone": "cool",
   "setting": "laser factory exterior, mirrored backdrop"
  },
- "mv_p28_01": {
+ "mv_p20_07": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "silicon wafer in a stand, mirrored backdrop"
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "closed leather wallet on a white sheet"
  },
  "mv_p28_02": {
   "framing": "medium",
@@ -1540,8 +1540,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "two microphones face to face, mirrored backdrop"
+  "tone": "cool",
+  "setting": "two glasses and clip microphones on a stage table"
  },
  "mv_p32_07": {
   "framing": "close",
@@ -2018,10 +2018,10 @@
  "mv_p41_09": {
   "framing": "close",
   "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "television studio camera and lights, mirrored backdrop"
+  "angle": "aerial",
+  "kind": "photo",
+  "tone": "warm",
+  "setting": "closed folder and one processor on a walnut desk"
  },
  "mv_p42_01": {
   "framing": "medium",
@@ -2054,14 +2054,6 @@
   "kind": "photo",
   "tone": "warm",
   "setting": "empty speaker podium"
- },
- "mv_p42_31": {
-  "framing": "medium",
-  "place": "inside",
-  "angle": "ground",
-  "kind": "chart",
-  "tone": "cool",
-  "setting": "cluster of press microphones, mirrored backdrop"
  },
  "mv_p42_04": {
   "framing": "wide",

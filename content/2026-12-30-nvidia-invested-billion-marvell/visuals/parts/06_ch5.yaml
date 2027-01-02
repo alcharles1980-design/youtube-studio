@@ -7,16 +7,15 @@ scenes:
   src: 'Facts: Marvell Forms 8-K, 31 Mar and 19 Aug 2026.'
   pics:
   - f: "Nvidia had paid"
-    id: "mv_p28_01"
+    id: "mv_p20_07"
     'on': "Nvidia had"
     t: "Nvidia paid for its stake"
     k: "key phrase"
-    at: "BL"
-    sh: c i g d c
-    set: "silicon wafer in a stand, mirrored backdrop"
-    s: "one round silicon wafer held upright in a clear stand in a clean room, its surface a shimmering grid of tiny squares reflecting blue and violet light, no lettering anywhere.."
+    at: "TR"
+    sh: c i a p w
+    set: "closed leather wallet on a white sheet"
+    s: "a closed brown leather wallet lying on a white sheet of paper on a light wooden desk, warm light, close"
     rows: ["c02"]
-    g: {"title": "IN CASH", "terms": [{"big": "NVIDIA", "small": "paid", "claim": "c02", "on": "Nvidia had", "colour": "green"}, {"big": "MARVELL", "small": "sold a stake", "claim": "c02", "on": "paid for", "colour": "cyan"}], "ops": ["", ">"]}
   - f: "Google was offered"
     id: "mv_p28_02"
     'on': "Marvell shares"

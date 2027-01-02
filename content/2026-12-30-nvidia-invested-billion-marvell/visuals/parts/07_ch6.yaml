@@ -207,9 +207,9 @@ scenes:
     t: "\"The market reacted fairly negatively to the deal\""
     k: "quote"
     at: "R"
-    sh: m i g p w
-    set: "two microphones face to face, mirrored backdrop"
-    s: "two black broadcast microphones on short stands facing each other across a small round wooden table, warm studio light, plain dark background.."
+    sh: m i g p c
+    set: "two glasses and clip microphones on a stage table"
+    s: "two full glasses of water and two small clip-on microphones with coiled black cables on a small round side table on a dark empty stage, soft blue stage light behind, no people"
     rows: ["c203", "c259"]
     q: {"who": "UBS analyst", "when": "2 December 2026", "where": "UBS conference"}
     small: "Lumentum's chief: \"down in line with the market\" (no company named)"
@@ -312,7 +312,7 @@ scenes:
     g: {"title": "NVIDIA PAID THE SAME", "bars": [{"label": "Lumentum, 2 March 2026", "value": 2000000000, "shown": "$2bn", "claim": "c38", "on": "Four weeks", "colour": "cyan"}, {"label": "Marvell, 31 March 2026", "value": 2000000000, "shown": "$2bn", "claim": "c02", "on": "2 billion", "colour": "yellow"}]}
 - p: 33
   id: c6g
-  headline: What Lumentum’s money was for
+  headline: 'Both on Nvidia''s rival list'
   src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
   pics:
   - f: dollars in
@@ -333,6 +333,11 @@ scenes:
         'on': cash
       - text: Marvell Technology, Inc
         'on': networking competitors
+- p: 33
+  id: c6gb
+  headline: What Lumentum’s money was for
+  src: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
+  pics:
   - f: say what
     'on': for, including
     t: This time the announcement gave a purpose

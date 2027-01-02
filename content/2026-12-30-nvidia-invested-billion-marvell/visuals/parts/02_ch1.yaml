@@ -4,7 +4,7 @@ scenes:
 - p: 7
   id: c1a
   headline: A radio repairer at 13
-  src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024; IEEE Spectrum, 29 Oct 2010.'
+  src: 'Facts: Marvell, Remembering Sehat Sutardja, Sep 2024; IEEE Spectrum, 29 Oct 2010.'
   pics:
   - f: Sehat Sutardja
     'on': Sehat Sutardja
@@ -27,7 +27,7 @@ scenes:
 - p: 7
   id: c1b
   headline: 'February 1995: Marvell begins'
-  src: 'Facts: IEEE Spectrum, 29 Oct 2010; Marvell, 18 Sep 2024.'
+  src: 'Facts: IEEE Spectrum, 29 Oct 2010; Marvell, Sep 2024.'
   pics:
   - f: In February
     'on': In February
@@ -304,4 +304,4 @@ scenes:
     set: "blank filed form"
     s: "a plain blank official form in a grey folder on a desk, shallow focus, cool light"
     rows: ["c115"]
-    g: {"title": "NO CAUSE GIVEN", "list": [{"n": 1, "text": "The filing gave no cause", "on": "gave no cause"}, {"n": 2, "text": "Who would want to run it next?", "on": "who would"}]}
+    g: {"title": "WHAT IT LEFT OPEN", "list": [{"n": 1, "text": "The filing gave no cause", "on": "gave no cause"}, {"n": 2, "text": "Who would want to run it next?", "on": "who would"}]}

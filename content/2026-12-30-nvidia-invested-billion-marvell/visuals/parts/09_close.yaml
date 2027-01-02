@@ -40,28 +40,17 @@ scenes:
   headline: What to look for
   src: 'Facts: Marvell investor calendar, read 30 Dec 2026; Form 10-Q, 1 Dec 2026.'
   pics:
-  - f: The other
-    id: mv_p42_03
-    'on': next set of results
-    t: 'Next results: no date yet'
-    k: date
-    at: BL
-    sh: m i g p w
-    set: empty speaker podium
-    s: an empty speaker podium with a microphone in a bright hall
-    rows: [c245]
-  - f: "which had no date"
-    'on': "no date"
-    id: "mv_p42_31"
-    t: "As of 30 December 2026"
+  - f: "The other"
+    id: "mv_p42_03"
+    'on': "next set of results"
+    t: "Next results: no date yet, as of 30 December 2026"
     k: "date"
-    at: "TR"
-    sh: m i g p c
-    set: "cluster of press microphones, mirrored backdrop"
-    s: "a dense cluster of many black press microphones with plain coloured foam tops, no lettering, on a wooden lectern against a deep red curtain, bright camera light, close."
+    at: "BL"
+    sh: m i g p w
+    set: "empty speaker podium"
+    s: "an empty speaker podium with a microphone in a bright hall"
     rows: ["c245"]
-    g: {"title": "NEXT RESULTS", "list": [{"n": 1, "text": "No date yet", "on": "which had"}, {"n": 2, "text": "As of 30 December 2026", "on": "30th"}]}
-  - f: "They'll show"
+  - f: "2026. They'll show"
     id: "mv_p42_04"
     'on': "sales still"
     t: "Do sales still run through a few names?"

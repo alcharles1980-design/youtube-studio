@@ -4,7 +4,7 @@ scenes:
 - p: 4
   id: pr1
   headline: Marvell designs, others make
-  src: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026.'
+  src: 'Facts: Marvell results release (Form 8-K) Form 10-Q, 1 Dec 2026, Form 10-K, 11 Mar 2026.'
   pics:
   - f: "Marvell designs"
     'on': "designs chips"
@@ -23,9 +23,9 @@ scenes:
     t: "The latest quarter"
     k: "date"
     at: "BL"
-    sh: c i g p c
-    set: "finished accelerator boards in racks, mirrored"
-    s: "rows of finished green computer accelerator boards standing in a factory test rack with small green lights, long perspective, bright light.."
+    sh: m i a p w
+    set: "chips sorted in silver bags on a packing bench"
+    s: "a bright packing bench with computer chips in plain sealed silver anti-static bags laid out in three neat rows, a worker's blue gloved hand placing the last bag, clean factory light"
     rows: ["c170"]
   - f: "it sold"
     'on': "3.16 billion"
@@ -141,4 +141,4 @@ scenes:
     set: family kitchen at night lit
     s: a 1990s suburban kitchen at night, one warm lamp over an empty wooden table, dark window
     rows: [c94]
-  src: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'
+  src: 'Facts: Marvell, Remembering Sehat Sutardja, Sep 2024.'

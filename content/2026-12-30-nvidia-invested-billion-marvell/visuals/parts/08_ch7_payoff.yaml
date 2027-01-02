@@ -152,20 +152,16 @@ scenes:
   headline: “But you never know”
   src: 'Facts: Marvell earnings call transcript, 1 Dec 2026.'
   pics:
-  - f: On that day's
-    'on': worry that
-    t: 'The worry: will AI spending last?'
-    k: key phrase
-    at: TR
+  - f: "On that day's"
+    'on': "worry that"
+    t: "The worry: will AI spending last?"
+    k: "key phrase"
+    at: "TR"
     sh: w o g p c
-    set: data hall fading into fog
-    s: a long data centre building at night with a few lights fading into fog
-    rows: [c238]
-    g:
-      title: THE EARNINGS CALL
-      lines:
-      - {text: Murphy took the worry head on, 'on': call}
-      - {text: 'Will AI spending last?', 'on': worry}
+    set: "data hall fading into fog"
+    s: "a long data centre building at night with a few lights fading into fog"
+    rows: ["c238"]
+    g: {"title": "THE EARNINGS CALL", "note": "Matt Murphy, that day", "lines": [{"text": "We understand investor concerns", "on": "worry"}]}
   - f: captured in
     'on': never know
     t: '"We think we''ve got it captured in terms of the risks, but you never know"'
@@ -212,7 +208,7 @@ scenes:
 - p: 39
   id: c7eb
   headline: Our reading
-  src: 'Facts: Tom''s Hardware, 2 Apr 2026; our reading.'
+  src: 'Facts: Tom''s Hardware, April 2026; our reading.'
   pics:
   - f: The reading
     'on': fits best
@@ -410,14 +406,13 @@ scenes:
     set: "three big loading doors in a long warehouse, mirrored backdrop"
     s: "a very long warehouse wall with many closed loading doors and only three open with lit trucks in them, dusk, wide.."
     rows: ["c81", "c63"]
-    g: {"title": "RIGHTS TO BUY IN", "terms": [{"big": "AMAZON", "small": "right to buy Marvell", "claim": "c81", "on": "Amazon", "colour": "yellow"}, {"big": "GOOGLE", "small": "right to buy Marvell", "claim": "c63", "on": "Google", "colour": "green"}, {"big": "EARNED", "small": "mostly by ordering chips", "claim": "c63", "on": "mostly", "colour": "cyan"}], "ops": ["", "+", ">"]}
+    g: {"title": "MOSTLY EARNED BY ORDERING CHIPS", "terms": [{"big": "AMAZON", "small": "right to buy shares", "claim": "c81", "on": "Amazon", "colour": "yellow"}, {"big": "GOOGLE", "small": "right to buy shares", "claim": "c63", "on": "Google", "colour": "green"}], "ops": ["", "+"]}
   - f: "And a competitor"
     'on': "And a"
     t: "And a competitor got a stake"
     k: "key phrase"
     at: "BL"
-    sh: c i g p c
-    set: "television studio camera and lights, mirrored backdrop"
-    s: "a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond."
+    sh: c i a p w
+    set: "closed folder and one processor on a walnut desk"
+    s: "a closed dark blue document folder with a capped black fountain pen lying across it and one large square computer processor beside it on a walnut desk, warm lamp light"
     rows: ["c01", "c23"]
-    g: {"title": "", "terms": [{"big": "NVIDIA", "small": "competitor, got a stake", "claim": "c23", "on": "And a", "colour": "green"}, {"big": "MARVELL", "small": "sold the stake", "claim": "c01", "on": "stake", "colour": "cyan"}], "ops": ["", ">"]}

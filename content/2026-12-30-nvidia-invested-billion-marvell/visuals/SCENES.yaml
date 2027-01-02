@@ -572,11 +572,11 @@ scenes:
     - c170
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/mv_p04_02.jpg
     from_words: it sold
     words: it sold about 3.16 billion dollars' worth.
@@ -604,7 +604,7 @@ scenes:
       angle: aerial
       kind: chart
       tone: warm
-  source_line: 'Facts: Marvell results release (Form 8-K) and Form 10-Q, 1 Dec 2026.'
+  source_line: 'Facts: Marvell results release (Form 8-K) Form 10-Q, 1 Dec 2026, Form 10-K, 11 Mar 2026.'
 - paragraph: 4
   scene: pr2
   headline: Mostly from data centres
@@ -825,7 +825,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024.'
+  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, Sep 2024.'
 - paragraph: 7
   scene: c1a
   headline: A radio repairer at 13
@@ -874,7 +874,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, 18 Sep 2024; IEEE Spectrum, 29 Oct 2010.'
+  source_line: 'Facts: Marvell, Remembering Sehat Sutardja, Sep 2024; IEEE Spectrum, 29 Oct 2010.'
 - paragraph: 7
   scene: c1b
   headline: 'February 1995: Marvell begins'
@@ -924,7 +924,7 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  source_line: 'Facts: IEEE Spectrum, 29 Oct 2010; Marvell, 18 Sep 2024.'
+  source_line: 'Facts: IEEE Spectrum, 29 Oct 2010; Marvell, Sep 2024.'
 - paragraph: 8
   scene: c1c
   headline: Chips, but no customers
@@ -1455,7 +1455,7 @@ scenes:
     - c115
     credit: ILLUSTRATION
     graphic:
-      title: NO CAUSE GIVEN
+      title: WHAT IT LEFT OPEN
       list:
       - n: 1
         text: The filing gave no cause
@@ -3120,7 +3120,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Tom''s Hardware, 2 Apr 2026.'
+  source_line: 'Facts: Tom''s Hardware, April 2026.'
 - paragraph: 23
   scene: c4cb
   headline: Less reliance on Nvidia
@@ -3154,10 +3154,10 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Tom''s Hardware, 2 Apr 2026; Nvidia Form 10-K, 25 Feb 2026.'
+  source_line: 'Facts: Tom''s Hardware, April 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 23
   scene: c4d
-  headline: So Nvidia helps its buyers?
+  headline: Helping its customers buy less?
   spoken: So on that reading, Nvidia had just put 2 billion dollars into a company that helps Nvidia's customers buy less from Nvidia.
   t0: 446.84
   dur: 8.15
@@ -3168,7 +3168,7 @@ scenes:
     seconds: 5.19
     text:
       type: figure
-      words: 'On that reading: $2bn to its buyers'' helper'
+      words: $2bn into Marvell
       arrives_on: put 2
       place: top right
       at_about_s: 449.4
@@ -3190,7 +3190,7 @@ scenes:
     seconds: 2.96
     text:
       type: key phrase
-      words: On that view, it helps buyers buy less
+      words: Marvell helps them buy less Nvidia, on that reading
       arrives_on: helps Nvidia's
       place: bottom left
       at_about_s: 452.33
@@ -3204,7 +3204,7 @@ scenes:
       angle: ground
       kind: photo
       tone: cool
-  source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, 2 Apr 2026.'
+  source_line: 'Facts: Marvell Form 8-K, 31 Mar 2026; Tom''s Hardware, April 2026.'
 - paragraph: 24
   scene: c4e
   headline: What Nvidia got for $2 billion
@@ -3921,7 +3921,7 @@ scenes:
   t0: 564.19
   dur: 12.59
   pictures:
-  - file: visuals/backgrounds/mv_p28_01.jpg
+  - file: visuals/backgrounds/mv_p20_07.jpg
     from_words: Nvidia had paid
     words: Nvidia had paid for its stake.
     seconds: 2.22
@@ -3929,34 +3929,18 @@ scenes:
       type: key phrase
       words: Nvidia paid for its stake
       arrives_on: Nvidia had
-      place: bottom left
+      place: top right
       at_about_s: 564.19
-    layout: sum
+    layout: photo
     rows:
     - c02
     credit: ILLUSTRATION
-    graphic:
-      title: IN CASH
-      terms:
-      - big: NVIDIA
-        small: paid
-        claim: c02
-        'on': Nvidia had
-        colour: green
-      - big: MARVELL
-        small: sold a stake
-        claim: c02
-        'on': paid for
-        colour: cyan
-      ops:
-      - ''
-      - '>'
     shot:
       framing: close
       place: inside
-      angle: ground
-      kind: chart
-      tone: cool
+      angle: aerial
+      kind: photo
+      tone: warm
   - file: visuals/backgrounds/mv_p28_02.jpg
     from_words: Google was offered
     words: Google was offered a right to buy Marvell shares, earned mostly by ordering Marvell's chips.
@@ -5219,7 +5203,7 @@ scenes:
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   source_line: 'Facts: UBS conference transcript, 2 Dec 2026; Marvell Form 10-Q, 1 Dec 2026.'
 - paragraph: 32
   scene: c6e
@@ -5465,11 +5449,10 @@ scenes:
   source_line: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Marvell Form 8-K, 31 Mar 2026; joint prospectus, 22 Dec 2026.'
 - paragraph: 33
   scene: c6g
-  headline: What Lumentum’s money was for
-  spoken: dollars in cash, into Lumentum, on that same list of networking competitors. That time, the announcement did say what the money was for, including research and future capacity. It also came with
-    a promise by Nvidia to buy billions of dollars' worth.
+  headline: Both on Nvidia's rival list
+  spoken: dollars in cash, into Lumentum, on that same list of networking competitors. That time, the announcement did
   t0: 784.13
-  dur: 15.56
+  dur: 6.3
   pictures:
   - file: visuals/backgrounds/mv_p33_03.jpg
     from_words: dollars in
@@ -5500,6 +5483,14 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
+  source_line: 'Facts: Lumentum Form 8-K, 2 Mar 2026; Nvidia Form 10-K, 25 Feb 2026.'
+- paragraph: 33
+  scene: c6gb
+  headline: What Lumentum’s money was for
+  spoken: say what the money was for, including research and future capacity. It also came with a promise by Nvidia to buy billions of dollars' worth.
+  t0: 790.43
+  dur: 9.26
+  pictures:
   - file: visuals/backgrounds/mv_p33_04.jpg
     from_words: say what
     words: say what the money was for, including research and future capacity.
@@ -6363,10 +6354,9 @@ scenes:
     credit: ILLUSTRATION
     graphic:
       title: THE EARNINGS CALL
+      note: Matt Murphy, that day
       lines:
-      - text: Murphy took the worry head on
-        'on': call
-      - text: Will AI spending last?
+      - text: We understand investor concerns
         'on': worry
     shot:
       framing: wide
@@ -6553,7 +6543,7 @@ scenes:
       angle: ground
       kind: illustration
       tone: warm
-  source_line: 'Facts: Tom''s Hardware, 2 Apr 2026; our reading.'
+  source_line: 'Facts: Tom''s Hardware, April 2026; our reading.'
 - paragraph: 39
   scene: c7ec
   headline: What fits is not proof
@@ -6905,27 +6895,21 @@ scenes:
     - c63
     credit: ILLUSTRATION
     graphic:
-      title: RIGHTS TO BUY IN
+      title: MOSTLY EARNED BY ORDERING CHIPS
       terms:
       - big: AMAZON
-        small: right to buy Marvell
+        small: right to buy shares
         claim: c81
         'on': Amazon
         colour: yellow
       - big: GOOGLE
-        small: right to buy Marvell
+        small: right to buy shares
         claim: c63
         'on': Google
         colour: green
-      - big: EARNED
-        small: mostly by ordering chips
-        claim: c63
-        'on': mostly
-        colour: cyan
       ops:
       - ''
       - +
-      - '>'
     shot:
       framing: wide
       place: outside
@@ -6942,33 +6926,17 @@ scenes:
       arrives_on: And a
       place: bottom left
       at_about_s: 1020.37
-    layout: sum
+    layout: photo
     rows:
     - c01
     - c23
     credit: ILLUSTRATION
-    graphic:
-      title: ''
-      terms:
-      - big: NVIDIA
-        small: competitor, got a stake
-        claim: c23
-        'on': And a
-        colour: green
-      - big: MARVELL
-        small: sold the stake
-        claim: c01
-        'on': stake
-        colour: cyan
-      ops:
-      - ''
-      - '>'
     shot:
       framing: close
       place: inside
-      angle: ground
-      kind: chart
-      tone: cool
+      angle: aerial
+      kind: photo
+      tone: warm
   source_line: 'Facts: Marvell Forms 8-K, 20 Nov 2017, 29 Oct 2020, 2 Dec 2024, 31 Mar and 19 Aug 2026; Nvidia Form 10-K, 25 Feb 2026.'
 - paragraph: 42
   scene: cz1
@@ -7044,18 +7012,19 @@ scenes:
   headline: What to look for
   spoken: The other is Marvell's next set of results, which had no date yet as of 30 December 2026. They'll show whether sales still run through so few names.
   t0: 1031.47
-  dur: 10.36
+  dur: 10.37
   pictures:
   - file: visuals/backgrounds/mv_p42_03.jpg
     from_words: The other
-    words: The other is Marvell's next set of results,
-    seconds: 2.96
+    words: The other is Marvell's next set of results, which had no date yet as of 30 December
+    seconds: 6.3
     text:
       type: date
-      words: 'Next results: no date yet'
+      words: 'Next results: no date yet, as of 30 December 2026'
       arrives_on: next set of results
       place: bottom left
-      at_about_s: 1033.06
+      at_about_s: 1033.18
+      number_style: L
     layout: photo
     rows:
     - c245
@@ -7066,46 +7035,16 @@ scenes:
       angle: ground
       kind: photo
       tone: warm
-  - file: visuals/backgrounds/mv_p42_31.jpg
-    from_words: which had no date
-    words: which had no date yet as of 30 December 2026.
-    seconds: 3.7
-    text:
-      type: date
-      words: As of 30 December 2026
-      arrives_on: no date
-      place: top right
-      at_about_s: 1035.27
-      number_style: T
-    layout: chart
-    rows:
-    - c245
-    credit: ILLUSTRATION
-    graphic:
-      title: NEXT RESULTS
-      list:
-      - n: 1
-        text: No date yet
-        'on': which had
-      - n: 2
-        text: As of 30 December 2026
-        'on': 30th
-    shot:
-      framing: medium
-      place: inside
-      angle: ground
-      kind: chart
-      tone: cool
   - file: visuals/backgrounds/mv_p42_04.jpg
-    from_words: They'll show
-    words: They'll show whether sales still run through so few names.
-    seconds: 3.7
+    from_words: 2026. They'll show
+    words: 2026. They'll show whether sales still run through so few names.
+    seconds: 4.07
     text:
       type: key phrase
       words: Do sales still run through a few names?
       arrives_on: sales still
       place: top right
-      at_about_s: 1039.45
+      at_about_s: 1039.44
     layout: photo
     rows:
     - c232
@@ -7121,7 +7060,7 @@ scenes:
   scene: cz2
   headline: Still the Switzerland?
   spoken: Nvidia's stake hasn't stopped Marvell working with others so far. Four months after taking the money, it made that agreement with Google.
-  t0: 1041.83
+  t0: 1041.84
   dur: 8.14
   pictures:
   - file: visuals/backgrounds/mv_p43_01.jpg
@@ -7133,7 +7072,7 @@ scenes:
       words: Nvidia's stake hasn't stopped other work
       arrives_on: stopped Marvell
       place: bottom left
-      at_about_s: 1043.02
+      at_about_s: 1043.03
     layout: photo
     rows:
     - c01
@@ -7154,7 +7093,7 @@ scenes:
       words: 'Four months later: the Google deal'
       arrives_on: it made
       place: top right
-      at_about_s: 1047.78
+      at_about_s: 1047.79
     layout: photo
     rows:
     - c01
@@ -7171,7 +7110,7 @@ scenes:
   scene: cz2b
   headline: Owner, partner, rival
   spoken: But Nvidia is now a part-owner, a partner and a competitor, all at once. This video is for education only, not investment advice.
-  t0: 1049.97
+  t0: 1049.98
   dur: 8.52
   pictures:
   - file: visuals/backgrounds/mv_p43_03.jpg
@@ -7183,7 +7122,7 @@ scenes:
       words: Part-owner, partner and competitor
       arrives_on: all at once
       place: lower band, full width
-      at_about_s: 1054.37
+      at_about_s: 1054.38
     layout: chart
     rows:
     - c01
@@ -7217,7 +7156,7 @@ scenes:
       words: Education only. Not investment advice.
       arrives_on: for education
       place: bottom left
-      at_about_s: 1056.27
+      at_about_s: 1056.28
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -7231,7 +7170,7 @@ scenes:
   scene: cz2c
   headline: His words, our question
   spoken: In Taipei, Murphy said, "we work with everybody". Do you think Marvell can still be the Switzerland of its industry?
-  t0: 1058.49
+  t0: 1058.5
   dur: 7.4
   pictures:
   - file: visuals/backgrounds/mv_p43_05.jpg
@@ -7243,7 +7182,7 @@ scenes:
       words: '"We work with everybody"'
       arrives_on: everybody
       place: right third
-      at_about_s: 1060.84
+      at_about_s: 1060.85
       who: Matt Murphy
       when: 2 June 2026
       where: Taipei
@@ -7267,7 +7206,7 @@ scenes:
       words: Can Marvell stay the Switzerland of its industry?
       arrives_on: still be
       place: top right
-      at_about_s: 1063.16
+      at_about_s: 1063.17
     layout: photo
     rows:
     - c286
