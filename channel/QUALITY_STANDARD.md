@@ -50,7 +50,7 @@ The detail lives in these files; this page is the map and the order:
 8. **Punchy but flowing (R13).** A lively voice: four takes a line, picked together as one performance; gaps that
    follow the meaning; at most a 4% speed-up. Key words land with a punch. Effects are sparse and stay under the
    voice. No music until Albert picks a licensed track.
-   **No sound effects for now** (Albert, 1 Jan 2027: "don't add sounds for now"): none is added to a new mix, recorded or made in code (`sfx.py`), until he says so; the punches on screen stay, and an opening he approved stays as he heard it.
+   R13 -> no sound effects for now: run `sfx.py` with `[]` (Albert, 1 Jan 2027)
 9. **Numbers spoken right.** Years are said like a narrator ("twenty twenty-five"). Names come from the pronunciation
    list. The listen-back check shows no wrong number.
 10. **No advice (POLICY).** We explain; we never tell anyone what to buy or sell. Every video ends with the
