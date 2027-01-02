@@ -129,6 +129,14 @@
       "held": true,
       "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-17-spacex-filings-story: status behind the work: 4 file(s) of a later stage exist (media.json previews/full-v5-phone-720p...",
       "command": ""
+    },
+    {
+      "folder": "2026-12-30-anthropic",
+      "stage": "6. Pictures (gates 6-7b)",
+      "who": "agent",
+      "held": false,
+      "next": "P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind)",
+      "command": "python3 scripts/engine.py next"
     }
   ],
   "schedules": [

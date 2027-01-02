@@ -23,7 +23,6 @@
     "[not asked yet; raised 13 Dec 2026] (follow-launch-order) May the engine follow the launch order without asking you each time? And should topic 33 (Berkshire after Buffett, which the pilot’s end card promises) come third instead of 31 (the SpaceX IPO)? [blocks: now]",
     "[asked 14 Dec 2026] (pilot-opening-words) What were your exact words when you approved the pilot opening (the Buffett video, test v5) on 13 Dec 2026? Or say it again now in new words. -> clears a STOP on buffett-real-engine: Albert gives his own words; an agent records them with python3 scripts/approve.py record [video buffett-real-engine] [blocks: now]",
     "[not asked yet; raised 28 Dec 2026] (spacex-v5-pictures) Watch SpaceX v6 to the end (phone copy of 29 Dec 2026, 17:17) and send your notes. You accepted it on 29 Dec 2026 at 19:03 ET and said at 19:11 that you have still to watch it. Do the pictures stand as you saw them? -> clears a STOP on spacex-filings-story: Albert decides the box named in this ask; then an agent reconciles status.md with the files (tick what the files prove, or move the files) [video spacex-filings-story] [blocks: now]",
-    "[asked 2 Jan 2027] Fresh opening review (`python3 scripts/review.py launch opening content/2026-12-30-anthropic`, then `review.py save opening content/2026-12-30-anthropic`): REAL findings fixed [~] overtaken by Albert's word 1 Jan 2027 (not ticked) NOT DONE on film v13: all 7 review rounds were used on earlier versions, so no independent opening review read v13 (its checks, screen facts and pre_albert passed); Albert watched v13 and approved it as it stands on 1 Jan 2027 23:43 ET. Open: whether v13 stands without that review is Albert's decision (rounds limit); he is asked 2 Jan 2027. [video anthropic] [blocks: now]",
     "[not asked yet; raised 11 Dec 2026] (cadence) Publishing rhythm: two long videos a week on two fixed days (which days, what time?) until ten are public, or one long video and three Shorts? [blocks: first-upload]",
     "[not asked yet; raised 11 Dec 2026] (financial-promotion-check) Which country’s rules for promoting financial products apply to you? Have you checked them, and do you publish as yourself or as a company? [blocks: first-upload]",
     "[not asked yet; raised 13 Dec 2026] (channel-settings) Confirm the channel settings: not made for kids, category Education, English, hold doubtful comments for review, three playlists, automatic dubbing off. [blocks: first-upload]",
@@ -131,11 +130,11 @@
     },
     {
       "folder": "2026-12-30-anthropic",
-      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
-      "who": "Albert",
-      "held": true,
-      "next": "HELD by a STOP (nothing is done on this video until it is cleared): 2026-12-30-anthropic: status behind the work: 2 file(s) of a later stage exist (audits/2027-01-02_listen_body.json (the body voic...",
-      "command": ""
+      "stage": "6. Pictures (gates 6-7b)",
+      "who": "agent",
+      "held": false,
+      "next": "P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind)",
+      "command": "python3 scripts/engine.py next"
     }
   ],
   "schedules": [
