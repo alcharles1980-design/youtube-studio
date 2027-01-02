@@ -1796,8 +1796,8 @@
   },
   {
    "path": "visuals/backgrounds/mv_p39_08.jpg",
-   "sha256": "5f67236e001e29768a14111b4b46c2c7a49890e485e0fbdf0713b82f1f073d96",
-   "size": 87866,
+   "sha256": "0616a0c2bbecafc639538d310518ead31b1b3fa3c905e0ca526aa322d0379c68",
+   "size": 569374,
    "hf_path": "videos/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
