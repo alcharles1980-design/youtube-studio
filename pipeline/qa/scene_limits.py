@@ -11,7 +11,7 @@ Times are those of the built page (the film as filmed). Without one they are est
 at="plan" (the gate before filming) then WARNs on every timed finding, at="film" FAILs as not measured."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import imagery_plan as ip, scene_plan, near_copy
+import imagery_plan as ip, scene_plan, near_copy, opening_pin
 
 EPS = 0.001
 # where each graphic element of a built page keeps its parts: element -> (list, index of the part's delay, (index, value) a row needs to be new, else None)
@@ -124,9 +124,13 @@ def near_pairs(video, files):
     return found, missing
 
 
-def analyse(items, how, near=((), ()), at='film', min_front_s=None, t=None):
-    """-> (fails, warns, info)."""
+def analyse(items, how, near=((), ()), at='film', min_front_s=None, t=None, ok=None):
+    """-> (fails, warns, info). ok (opening_pin.gate): a finding about hook pictures alone, inside the hook, is a NOTE in warns."""
     c = limits(t); fails, warns = [], []
+
+    def found(into, said, ids, end=None):
+        if ok and ok.hook(ids) and (end is None or end <= ok.end + 0.05): warns.append(ok.note(said))      # a stay that runs into the body is not the opening's alone
+        else: into.append(said)
     if not items: return ['UNIQUE: the scene file holds no picture'], [], 'UNIQUE: nothing to read'
     per = {}
     for it in items: per.setdefault(it['p'], set()).add(it['ident'])
@@ -137,23 +141,24 @@ def analyse(items, how, near=((), ()), at='film', min_front_s=None, t=None):
         if not it['full']: uses.setdefault(it['file'], []).append(it['id'])
     stem = lambda f: pathlib.PurePosixPath(f).stem
     for f, ids in uses.items():
-        if len(ids) > 1: fails.append(f'UNIQUE: scene picture {stem(f)} is used {len(ids)} times ({", ".join(ids)}); a scene picture is used once')
+        if len(ids) > 1: found(fails, f'UNIQUE: scene picture {stem(f)} is used {len(ids)} times ({", ".join(ids)}); a scene picture is used once', ids)
     pairs, missing = near
-    for a, b in pairs: fails.append(f'UNIQUE: scene pictures {stem(a)} ({uses[a][0]}) and {stem(b)} ({uses[b][0]}) are near-copies: one picture used twice')
+    for a, b in pairs: found(fails, f'UNIQUE: scene pictures {stem(a)} ({uses[a][0]}) and {stem(b)} ({uses[b][0]}) are near-copies: one picture used twice', uses[a] + uses[b])
     if missing: fails.append(f'UNIQUE: {len(missing)} scene picture(s) are not on this disk, so reuse was not measured (e.g. {", ".join(stem(f) for f in missing[:3])})')
     timed = []      # findings that need the film's own times
     st = stretches(items) if how != 'none' else []
     for s in st:
         who = f'{s["ids"][0]}' + (f' to {s["ids"][-1]}' if len(s['ids']) > 1 else ''); when = f'from {s["t0"]:.1f} s'
+        stay = lambda said: found(timed, said, s['ids'], s['end'] if how == 'built' else float('inf'))      # estimated times excuse nothing
         if not s['graphic']:
-            if s['dur'] > c['picture_max_s'] + EPS: timed.append(f'UNIQUE: scene picture {who} ({stem(s["file"])}) stays {s["dur"]:.2f} s {when} (at most {c["picture_max_s"]:g} s)')
-        elif s['dur'] > c['graphic_max_s'] + EPS: timed.append(f'UNIQUE: graphic {who} stays {s["dur"]:.2f} s {when} (at most {c["graphic_max_s"]:g} s)')
+            if s['dur'] > c['picture_max_s'] + EPS: stay(f'UNIQUE: scene picture {who} ({stem(s["file"])}) stays {s["dur"]:.2f} s {when} (at most {c["picture_max_s"]:g} s)')
+        elif s['dur'] > c['graphic_max_s'] + EPS: stay(f'UNIQUE: graphic {who} stays {s["dur"]:.2f} s {when} (at most {c["graphic_max_s"]:g} s)')
         elif s['dur'] > c['picture_max_s'] + EPS:
             if how != 'built': warns.append(f'UNIQUE: graphic {who} stays about {s["dur"]:.1f} s; whether it keeps building is measured on the built page')
-            elif s['wait'] > c['new_part_max_s'] + EPS: timed.append(f'UNIQUE: graphic {who} stays {s["dur"]:.2f} s {when} and stops building: nothing new for {s["wait"]:.2f} s (at most {c["new_part_max_s"]:g} s)')
+            elif s['wait'] > c['new_part_max_s'] + EPS: stay(f'UNIQUE: graphic {who} stays {s["dur"]:.2f} s {when} and stops building: nothing new for {s["wait"]:.2f} s (at most {c["new_part_max_s"]:g} s)')
     if min_front_s:
         for a, b in zip(st, st[1:]):
-            if a['dur'] < min_front_s - EPS: timed.append(f'UNIQUE: {a["ids"][-1]} is replaced after {a["dur"]:.2f} s (at least {min_front_s:g} s a picture)')
+            if a['dur'] < min_front_s - EPS: found(timed, f'UNIQUE: {a["ids"][-1]} is replaced after {a["dur"]:.2f} s (at least {min_front_s:g} s a picture)', a['ids'], a['end'] if how == 'built' else float('inf'))
     if how == 'built': fails += timed
     elif at == 'plan': warns += [f'{x} [estimated time]' for x in timed] + ['UNIQUE: no built page yet: times are estimates; contract_check judges the built film']
     else: fails += timed + ['UNIQUE: how long pictures stay was NOT measured on a built page (build it: python3 pipeline/qa/pictures_pack.py content/<folder> WORK/pictures_<round>)']
@@ -167,4 +172,4 @@ def run(video, at='film', work=None):
     # the gate before filming reads only a page built by its own run: an older pack's page is another film's timing
     items, how = measure(video, work, pages=at != 'plan' or bool(work))
     files = list(dict.fromkeys(it['file'] for it in items if not it['full']))
-    return analyse(items, how, near_pairs(video, files), at, ip.targets()['r19']['count']['min_front_hold_s'] if ip.r19_video(video) else None)
+    return analyse(items, how, near_pairs(video, files), at, ip.targets()['r19']['count']['min_front_hold_s'] if ip.r19_video(video) else None, ok=opening_pin.gate(video))

@@ -1,6 +1,6 @@
 ---
 name: check
-description: Albert's "check" / "run check": a thorough hunt for flaws, bugs and errors in recent changes, labelled REAL / cosmetic / safe-but-noted, with every REAL issue fixed. Use whenever he says check.
+description: "Albert's \"check\" / \"run check\": a thorough hunt for flaws, bugs and errors in recent changes, labelled REAL / cosmetic / safe-but-noted, with every REAL issue fixed. Use whenever he says check."
 version: 1.2.0
 last_verified: 2026-12-09
 ---
