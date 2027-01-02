@@ -1,0 +1,18 @@
+{
+ "yes": {
+  "row": 1,
+  "date": "1 Jan 2027",
+  "words": "Okay, all four are good so far except the Anthropic one.",
+  "source": "main chat, 1 Jan 2027 15:35 ET, about the four openings sent at 15:26 (this video: film v2)"
+ },
+ "film": "8e0c29c2ca5b5db465e3645314fa059cdf3aeaacd5fd7efe7a81b86834370e76",
+ "sound_setting": "19526b78126b",
+ "hook_v": {
+  "sha256": "189cf5728e60d115f20c83bf97b3e7e7aa81fd48ef95becba897d41909886b24",
+  "path": "videos/2026-12-30-larry-ellison-oracle-sam-altman/opening_pin/189cf5728e60_hook_v.mp4"
+ },
+ "hook_html": "b24381f255a20c41c6bedd8289c3354dcd4b7bf0944d21a3def801f622a32795",
+ "hook_meta": "a105aadd66ad10f0bb8a3587be97388f0f6e7f24a99d0e10c3920e679a4ba92a",
+ "sound": "48896e34c2a0c579e9df9c1102f6903c1a3745e15b6a0bad7174a021a874a3e2",
+ "durs_s": 32.295
+}
