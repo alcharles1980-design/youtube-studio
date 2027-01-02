@@ -131,3 +131,18 @@ R19b -> no near-copies: every picture its own picture, not an edit of another (n
 R19c -> different scenes: 12+ scene types, none over 15%, nothing alike within 30 s (scene_similarity)
 R19d -> label every picture (framing, place, angle, kind, tone) in the plan; rotate framing and kind (shot_kind)
 The pack's map.md header shows COUNT, NEARCOPY, SCENES and SHOTS: all PASS before any hand-off.
+
+## Added 2 Jan 2027: the picture self-check before ANY pictures review (Albert, 2 Jan 2027 04:40 ET: "we must learn and implement straight away"; ours, from the reviews of Marvell, Credo and Oracle)
+First reviews found 8, 13 and 7 REAL faults of the same few kinds. The art-director goes through the whole film for each kind, fixes what it finds, and puts the count beside each line in the hand-off. A review is not asked for without this list.
+1. **Source lines:** each one names the right company, document and event date for the facts on that screen (claims.yaml); the document exists. (Found in all three films: more than 20 wrong.)
+2. **Who does what to whom:** read every label without the voice. "Right to buy Marvell" is not "right to buy Marvell shares". "He", "it" and "its" name the owner instead.
+3. **Number and voice together:** no figure stands while the voice says another one or is already on the next thought; a headline starts with its own subject.
+4. **Periods:** two bars side by side cover the same length of time, or the label says they do not ("a year then, 3 months now").
+5. **Yellow highlight on a document card:** only the source's own words.
+6. **Hands:** count them in every picture that has hands. Three hands, or hands nobody owns: redraw without hands.
+7. **Lettering:** zoom in on banknotes, papers, clipboards, calendars, keyboards, calculators, cameras and screens. Ask for blank sheets and edge-on notes in the first place; the lettering check misses large invented words.
+8. **Invented people:** nobody with a visible face, or posed as somebody, beside a real name or while the voice speaks about named people. Use hands, a place or an object.
+9. **The same picture twice:** compare mirrored copies too.
+10. **Cards:** no two single-line word cards in a row; no list that splits one fact in two; no label up for less than 1 s.
+11. **The year:** no smartphone, flat screen or modern camera in a scene from before its time.
+12. **The object itself:** is it what the words name, whole and real (a cable plug, not a pen tip; one handle on a magnifier; a real rocket or none)?
