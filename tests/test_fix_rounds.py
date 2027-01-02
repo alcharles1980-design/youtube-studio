@@ -140,13 +140,72 @@ def test_approve_thaw_mutations_are_caught():
         raise AssertionError(f'mutation survived: {name}')
 
 
-SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, albert_thaws]
+def second_report_thaws(script):
+    r = Repo(script)
+    try:
+        r.freeze(); red = r.d / 'docs/redesign'; red.mkdir(parents=True)
+        (red / 'alpha.md').write_text('second design'); sha = r.fr('spec-sha', 'alpha')[1].strip()
+        for name, s, v in (('alpha.review.md', '0' * 64, 'REJECT'), ('alpha.review2.md', sha, 'APPROVE')):
+            (red / name).write_text(f'REAL findings: 0\nReviewer: fresh\nSpec sha256: {s}\nRedesign verdict: {v}\n'); rc, out = r.run('review.py', 'save', 'code', str(red / name), '--area', 'alpha'); assert rc == 0, out
+        rc, out = r.fr('redesign', 'alpha'); assert rc == 0, 'an approval in the second report thaws: ' + out
+    finally: r.close()
+
+
+def test_second_design_report_thaws(): second_report_thaws(SCRIPT)
+
+
+def later_design_review(script):
+    """A first design review (REJECT) is saved as <area>.review.md; a later one goes in <area>.review<N>.md. The newest on the current spec decides."""
+    r = Repo(script)
+    try:
+        r.freeze(); red = r.d / 'docs/redesign'; red.mkdir(parents=True); log = r.d / 'ops/fix_rounds.csv'
+        (red / 'alpha.md').write_text('first design'); old = r.fr('spec-sha', 'alpha')[1].strip()
+        text = lambda sha, v, note='': f'REAL findings: 0\nReviewer: fresh {note}\nSpec sha256: {sha}\nRedesign verdict: {v}\n'
+        def write(name, body, save=True):
+            (red / name).write_text(body)
+            if save: rc, out = r.run('review.py', 'save', 'code', str(red / name), '--area', 'alpha'); assert rc == 0, out
+        def refused(why, *words):
+            before = log.read_text(); rc, out = r.fr('redesign', 'alpha')
+            assert rc != 0 and all(w in out for w in words) and log.read_text() == before, f'{why}: {rc} {out}'
+        write('alpha.review.md', text(old, 'REJECT'))
+        (red / 'alpha.md').write_text('second design'); sha = r.fr('spec-sha', 'alpha')[1].strip()
+        write('alpha.review2.md', text(old, 'APPROVE', 'old')); refused('an APPROVE of an old spec', 'alpha.review3.md')
+        write('alpha.review3.md', text(sha, 'APPROVE'), save=False); refused('typed, not saved', 'alpha.review3.md was not saved', 'review.py save code')
+        write('alpha.review3.md', text(sha, 'APPROVE'))
+        write('alpha.review4.md', text(sha, 'REJECT'), save=False); refused('an unsaved later REJECT', 'alpha.review4.md')
+        write('alpha.review4.md', text(sha, 'REJECT')); refused('a saved later REJECT', 'alpha.review4.md', 'alpha.review5.md')
+        write('alpha.review10.md', text(sha, 'APPROVE\nRedesign verdict: REJECT')); refused('two verdicts in one report; 10 is after 4', 'alpha.review10.md')
+        (red / 'alpha.review10.md').unlink()
+        write('alpha.review5.md', text(sha, 'APPROVE', 'again'))
+        for odd in ('alpha.review2b.md', 'alpha.review06.md', 'alpha.review1.md'):
+            write(odd, text(sha, 'REJECT'), save=False); refused('a name that is not read', odd, 'rename'); (red / odd).unlink()
+        write('alpha.review6.md', 'Reviewer: x\nRedesign verdict: REJECT\n', save=False); refused('a later verdict that names no spec', 'alpha.review6.md'); (red / 'alpha.review6.md').unlink()
+        # reports split over two files never add up; another area's files are not read
+        write('alpha.review6.md', f'REAL findings: 0\nReviewer: x\nSpec sha256: {sha}\n', save=False); refused('verdict and sha in different files', 'alpha.review6.md'); (red / 'alpha.review6.md').unlink()
+        write('alpha-x.review9.md', text(sha, 'REJECT'), save=False)
+        rc, out = r.fr('redesign', 'alpha'); assert rc == 0, 'a second report thaws: ' + out
+        r.g('add', '-A'); r.g('commit', '-qm', 'redesign'); r.commit('a/x', 'new work'); rc, out = r.check(r.base2); assert rc == 0, 'thawed: ' + out
+        write('alpha.review7.md', text(sha, 'REJECT', 'after the thaw')); r.g('add', '-A'); r.g('commit', '-qm', 'later'); rc, out = r.check(r.base2); assert 'no matching approval' not in out, 'a report saved after the thaw does not break the log: ' + out
+        good = log.read_text(); log.write_text(good + f'2026-12-21,alpha,redesign,,,docs/redesign/alpha.md,{sha}\n'); rc, out = r.check(r.base2); assert rc == 1 and 'no matching approval' in out, 'a hand row after a saved REJECT: ' + out
+    finally: r.close()
+
+
+def test_a_later_design_review_can_approve():
+    later_design_review(SCRIPT)
+    for old, new in (('_, f, t = named[-1]', '_, f, t = named[0]'), ("and said and set(said) == {'APPROVE'}", "and 'APPROVE' in said"), ('for f in odd:', 'for f in []:'), ('if not past or file_sha(f) in saved]', ']')):
+        assert SCRIPT.count(old) == 1, old
+        try: later_design_review(SCRIPT.replace(old, new))
+        except AssertionError: continue
+        raise AssertionError(f'mutation survived: {old}')
+
+
+SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, later_design_review, albert_thaws]
 MUTATIONS = {
     'freeze removed': ('return failed_rounds(rs, area) >= LIMIT', 'return False'),
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),
     'unlogged finding allowed': ('if i not in logged and (sha, i) not in LEGACY_BARE:', 'if False:'),
-    'approval not needed for a redesign row': ("elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):", "elif False:"),
-    'saved review not needed': ("if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return", "if False: return"),
+    'approval not needed for a redesign row': ("elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k], past=True):", "elif False:"),
+    'saved review not needed': ("if file_sha(f) not in saved: return", "if False: return"),
     'clean review thaws': ('elif n < LIMIT: n, seen', 'else: n, seen'),
     'header counted': ('and not (n + 1 < len(L) and sep(L[n + 1]))]', ']'),
     'starts-with counted': ('LABEL.fullmatch(x)', "x.strip('*').startswith('REAL')"),

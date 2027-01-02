@@ -13,6 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import clock, review_findings as rf      # noqa: E402
 
 FIX = 'ops/fix_rounds.csv'
+APPROVAL = re.compile(r'\.review([2-9]|[1-9][0-9]+)?\.md$')      # a redesign report's name (fix_rounds.redesign_reports)
 
 
 def fix_reviews(root):
@@ -21,7 +22,7 @@ def fix_reviews(root):
         with open(root / FIX, newline='') as fh:
             rd = csv.DictReader(fh, strict=True)
             if not {'date', 'event', 'real', 'source'} <= set(rd.fieldnames or []): raise rf.Unreadable(f'{FIX} has the wrong header')
-            return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review' and not (r['source'].endswith('.review.md') and r['real'] == '0')}
+            return {pathlib.Path(r['source']).stem: (r['date'], int(r['real'])) for r in rd if r['event'] == 'review' and not (APPROVAL.search(r['source']) and r['real'] == '0')}
     except (OSError, csv.Error, ValueError, TypeError, UnicodeError) as e: raise rf.Unreadable(f'{FIX} cannot be read: {e}')
 
 
@@ -134,7 +135,7 @@ def main(a, root=rf.ROOT):
                 if name not in held: left.setdefault(why, []).append(name)
         said, wrong = rf.override_line(rows, root)
         if wrong: raise rf.Unreadable('; '.join(wrong))
-        with open(root / FIX, newline='') as fh: approvals = sum(r['event'] == 'review' and r['source'].endswith('.review.md') and r['real'] == '0' for r in csv.DictReader(fh))
+        with open(root / FIX, newline='') as fh: approvals = sum(r['event'] == 'review' and bool(APPROVAL.search(r['source'])) and r['real'] == '0' for r in csv.DictReader(fh))
         found, m = rf.distinct(rf.numbered(rows, root))
         extra = dict(not_counted=left, overrides=said, approvals=approvals, distinct=f'{len(found)} distinct real findings ({m} rows) in {sum(r["record"] == "review" for r in rows)} reports, all dates',
                      order=rf.against_numbers(rows, root), stated_line=rf.stated_line(rows), override_rows=[f'{a} {b}={v[0]}' for (a, b), v in sorted(rf.overrides(root).items()) if a in held])

@@ -174,17 +174,47 @@ def spec_sha(area):
     return hashlib.sha256(f.read_bytes()).hexdigest()
 
 
-def approved(area, sha):
-    f = ROOT / REDESIGN / f'{area}.review.md'
-    t = f.read_text(errors='replace') if f.is_file() else ''
-    return all(re.search(p, t, re.M) for p in (r'^\W*Reviewer:\s*\S', rf'^\W*Spec sha256:\s*{sha}\b', r'^\W*Redesign verdict:\s*APPROVE\b'))
+def redesign_reports(area):
+    """-> ([(N, path)] of <area>.review.md (N is 1) and <area>.review<N>.md (N from 2), the other <area>.review*.md files, whose names are not read)."""
+    good, odd = [], []
+    for f in sorted((ROOT / REDESIGN).glob('*.md')):
+        m = re.fullmatch(re.escape(area) + r'\.review(.*)\.md', f.name)
+        if not m: continue
+        if re.fullmatch(r'|[2-9]|[1-9][0-9]+', m.group(1)): good.append((int(m.group(1) or 1), f))
+        else: odd.append(f)
+    return sorted(good), odd
 
 
-def redesign_problem(area, sha, rs):
-    """None when the redesign of `area` with this spec hash holds: an approval naming that spec, saved as a review through review.py."""
-    if not approved(area, sha): return f'{REDESIGN}/{area}.review.md must hold "Reviewer: <who>", "Spec sha256: {sha}" and "Redesign verdict: APPROVE"'
-    have = file_sha(ROOT / REDESIGN / f'{area}.review.md')
-    if not any(r['event'] == 'review' and r['area'] == area and r['sha'] == have for r in rs): return f'the approval was not saved through the tool: python3 scripts/review.py save code {REDESIGN}/{area}.review.md --area {area}'
+def names_spec(text, sha): return bool(re.search(rf'^\W*Spec sha256:.*\b{sha}\b', text, re.M))
+
+
+def approves(text, sha):
+    """One report holds all of it; a report that also says another verdict does not approve."""
+    said = re.findall(r'^\W*Redesign verdict:\W*(\w*)', text, re.M)
+    return bool(re.search(r'^\W*Reviewer:\s*\S', text, re.M) and re.search(rf'^\W*Spec sha256:\s*{sha}\b', text, re.M) and said and set(said) == {'APPROVE'})
+
+
+def redesign_problem(area, sha, rs, past=False):
+    """None when the redesign of `area` with this spec hash holds: of the reports naming that spec, the newest (highest N) approves it and was saved as a review through review.py.
+    past (the log check of a row already written): only reports saved before that row count, so one written after a thaw cannot undo it."""
+    saved = {r['sha'] for r in rs if r['event'] == 'review' and r['area'] == area}
+    good, odd = redesign_reports(area)
+    read = [(n, f, f.read_text(errors='replace')) for n, f in good if not past or file_sha(f) in saved]
+    named = [(n, f, t) for n, f, t in read if names_spec(t, sha)]
+    name = lambda f: f'{REDESIGN}/{f.name}'
+    after = f'then: python3 scripts/review.py save code <that file> --area {area}; python3 scripts/fix_rounds.py redesign {area}'
+    free = f'{REDESIGN}/{area}.review{max([n for n, _ in good], default=1) + 1}.md'
+    if not past:
+        for f in odd:
+            if names_spec(f.read_text(errors='replace'), sha): return f'{name(f)} names this spec but its name is not read: rename it to {free} (N from 2, no leading zero), {after}'
+        for n, f, t in read:
+            if n > (named[-1][0] if named else 0) and re.search(r'^\W*Redesign verdict:', t, re.M) and not re.search(r'^\W*Spec sha256:.*\b[0-9a-f]{64}\b', t, re.M):
+                return f'{name(f)} gives a verdict but names no spec: add its "Spec sha256: <sha of the text it read>" line, {after}'
+    need = f'"Reviewer: <who>", "Spec sha256: {sha}" and "Redesign verdict: APPROVE"'
+    if not named: return f'no report approves this spec: {free if good else f"{REDESIGN}/{area}.review.md"} must be a fresh review holding {need}, {after}'
+    _, f, t = named[-1]
+    if not approves(t, sha): return f'{name(f)} is the newest report on this spec and does not approve it (it must hold {need}): a new review goes in {free}, {after}'
+    if file_sha(f) not in saved: return f'{name(f)} was not saved through the tool: python3 scripts/review.py save code {name(f)} --area {area}; python3 scripts/fix_rounds.py redesign {area}'
 
 
 def redesign(area):
@@ -283,8 +313,8 @@ def check(base):
                 bad.append(f'a review row for {r["area"]} does not match a saved report ({r["source"]}): rows are written by review.py save code only'); continue
             _, real, ids = from_report(f, r['area']); noted |= {qualified(i, f) for i in findings_of(f)}
             if (str(real), ';'.join(ids)) != (r['real'], r['findings']): bad.append(f'the review row for {r["source"]} says {r["real"]} REAL but the report holds {real}: rows are written by review.py save code only')
-        elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k]):
-            bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k])}')
+        elif r['event'] == 'redesign' and redesign_problem(r['area'], r['sha'], rs[:k], past=True):
+            bad.append(f'the redesign row for {r["area"]} has no matching approval: {redesign_problem(r["area"], r["sha"], rs[:k], past=True)}')
         elif r['event'] == 'thaw' and r['sha'] not in albert_words(r['area']): bad.append(f'the thaw row for {r["area"]} has no recorded word of Albert\'s behind it')
     logged = noted      # every row of every saved report, named with its report
     mine = own_rows(rs); cold = [a for a in ar if frozen(mine, a)] + [a for a in {r['area'] for r in mine} - set(ar) if frozen(mine, a)]
