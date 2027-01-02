@@ -454,7 +454,7 @@ def own(slot, job):
     return dict(slot, flavor=str(job.flavor), timeout=int(spec['timeout']), mode=spec.get('mode', slot['mode']), branch=spec.get('branch'))
 
 
-def book(api, slot, sha, j):
+def book(api, slot, sha, j, hold=False):
     """AFTER the facts are taken: the record of a job found on the hub, the ACTUAL row, the record closed, the log and the pictures kept for people. Nothing here removes a fact."""
     try:
         paidjob.records()      # a damaged record stops the booking: adopting the job would write over the file a person must look at
@@ -467,8 +467,9 @@ def book(api, slot, sha, j):
                 j.rec = had
             if j.rec:
                 r = paidjob.find(tag=j.rec['tag'])
-                if j.job_id: r = paidjob.refresh(api, paidjob.resolve(api, r))      # a lost launch's job id, the stage, the ACTUAL row
-                if r['state'] == 'open' and j.hub == 'ended':      # it completed: with its cost booked the run can be closed
+                # hold (another job of the commit still runs): no ACTUAL row yet, so sessions/costs.csv (tracked) is not written while a run polls; the open record is counted at its worst case
+                if j.job_id and not (hold and r.get('job_id')): r = paidjob.refresh(api, paidjob.resolve(api, r))      # a lost launch's job id, the stage, the ACTUAL row
+                if r['state'] == 'open' and j.hub == 'ended' and not hold:      # it completed: with its cost booked the run can be closed
                     if j.res is not None: paidjob.done(r)
                     elif j.result == 'absent': paidjob.done(r, False, 'the job completed but left no result')
                 j.rec = r
@@ -489,9 +490,12 @@ def book(api, slot, sha, j):
         except Exception as e: j.notes.append(f'the log or the pictures did not come down ({why_of(e)})')
 
 
-def observe(api, sha, slots, keep=lambda check, reds: None):
+def running(seen): return any(j.hub == 'running' for o in seen.values() for j in o.jobs)
+
+
+def observe(api, sha, slots, keep=lambda check, reds: None, busy=False):
     """-> {check: slot: state, jobs, faults}. keep(check, reds) is told of each red before the next job is read."""
-    seen = {}
+    seen, read = {}, []
     for slot in slots:
         known, faults = jobs_known(api, slot); jobs = []
         for tag, (rec, hubjob) in sorted(known.items()):
@@ -500,8 +504,10 @@ def observe(api, sha, slots, keep=lambda check, reds: None):
                 for save in (lambda: keep_reds(tag, j.reds), lambda: keep(slot['check'], j.reds)):
                     try: save()
                     except (Exception, paidjob.Stop) as e: j.notes.append(f'its red could not be written down ({why_of(e)})')
-            book(api, slot, sha, j)
+            read.append((slot, j))
         seen[slot['check']] = types.SimpleNamespace(state=slot_state([j.state for j in jobs], not faults), jobs=jobs, faults=faults)
+    hold = busy or running(seen)
+    for slot, j in read: book(api, slot, sha, j, hold)      # AFTER every job is read: the costs are written once, when none runs any more
     return seen
 
 
@@ -897,7 +903,7 @@ def run(api, o, reds):
     notes = lost or launch(api, sha, branch, url, source, every, seen, o.again, bool(reds), no_image=o.no_image)
     seen = poll(api, sha, every, o.wait, keep)
     if o.mode == 'suite':      # asked again: a job another command bought meanwhile
-        late, more = others(api, sha, every); seen.update(observe(api, sha, late, keep)); every += late
+        late, more = others(api, sha, every); seen.update(observe(api, sha, late, keep, running(seen))); every += late
         notes += [x for x in more if x not in notes]; lost = lost or more
     gather(sha, reds); overlay(seen, reds)
     results = {c: next(j.res for j in x.jobs if j.state == 'GREEN') for c, x in seen.items() if x.state == 'GREEN'}

@@ -203,7 +203,7 @@ def gate(api, o, sha, branch, url, reds):
     if why: notes = [why]
     else: notes = cc.launch(api, sha, branch, url, plan['source'], slots, seen, o.again, bool(reds), gate=True, no_image=o.no_image)
     seen = cc.poll(api, sha, slots, o.wait, keep)
-    late, lost = cc.others(api, sha, slots); seen.update(cc.observe(api, sha, late, keep)); slots += late      # asked again: a job another command bought meanwhile
+    late, lost = cc.others(api, sha, slots); seen.update(cc.observe(api, sha, late, keep, cc.running(seen))); slots += late      # asked again: a job another command bought meanwhile
     why = why or next(iter(lost), None)
     cc.gather(sha, reds); cc.overlay(seen, reds)
     faults = coverage(sha, slots, seen)

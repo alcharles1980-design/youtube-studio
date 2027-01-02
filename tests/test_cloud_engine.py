@@ -651,6 +651,19 @@ def test_a_damaged_record_is_told_with_what_to_do():
     expect('mend or delete the file' in out, out)
 
 
+def test_no_actual_cost_row_while_another_job_of_the_run_still_runs():
+    import spend_guard
+    h = W.reset(); W.run(cc, 'suite'); launched = W.rows(); expect(len(h.jobs) > 1 and len(launched) == len(h.jobs), f'one estimate a shard: {launched}')
+    h.finish(job(h)); tag = job(h)['spec']['tag']; code, out = W.run(cc, 'suite'); r = rec_of(tag)
+    expect(code == 3 and W.rows() == launched, f'the ledger is not written while a job runs: {code} {W.rows()}')
+    expect(r['state'] == 'open' and round(pj.not_in_ledger(r, spend_guard.ledger(W.r / 'sessions/costs.csv')) + r['est'], 4) == r['worst'], f'the ended job is still counted at its worst case: {r}')
+    for j in h.jobs[1:]: h.finish(j)
+    W.run(cc, 'suite'); W.run(cc, 'suite')
+    for j in h.jobs:
+        kinds = [row.split(',')[4].split()[1:3] for row in W.rows() if j['spec']['tag'] in row]
+        expect([k[0] for k in kinds] == ['ESTIMATE', 'ACTUAL'], f'one row each at the end: {kinds}')
+
+
 def test_the_same_accept_lost_command_can_be_run_again():
     h = W.reset(); W.tests(); h.finish(job(h), 'open'); W.tests(); tag = job(h)['spec']['tag']
     code, out = W.tests('--again', '--accept-lost', tag, 'it was cut'); h.finish(job(h, 1))
