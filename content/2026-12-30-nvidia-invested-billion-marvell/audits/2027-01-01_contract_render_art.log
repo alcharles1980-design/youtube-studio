@@ -204,7 +204,7 @@ PASS  GRAPHIC-EMPTY: 69 graphic frames, longest wait for a first figure or line 
 PASS  CARD-OVERLAP: 69 drawn boxes inside the frame, none crossing another or a text (486 measured steps)
 FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
 PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
-WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_613d44bd/frame_fill.txt)
+WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/frame_fill.txt)
 FAIL  UNIQUE: h00.0 is replaced after 2.37 s (at least 2.5 s a picture)
 FAIL  UNIQUE: h03.2 is replaced after 2.44 s (at least 2.5 s a picture)
 FAIL  UNIQUE: h04.0 is replaced after 2.42 s (at least 2.5 s a picture)
@@ -215,14 +215,14 @@ FAIL  UNIQUE: and 2 more: python3 pipeline/qa/unique_images.py content/2026-12-3
 PASS  ARCHIVE: 0 archive item(s), 0 file(s), 0 chapter(s) with a real subject
 WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
 PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
-PASS  TEXTFIT: 486 step(s) measured, 1948 text boxes (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_613d44bd)
+PASS  TEXTFIT: 486 step(s) measured, 1948 text boxes (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c)
 PASS  CLIPS: 0 clip(s) (the most allowed is 10)
-PASS  SPEND: 103 costs row(s), $7.12 of $7.5; 33 job(s)
+PASS  SPEND: 104 costs row(s), $7.13 of $7.5; 33 job(s)
 PASS  DISCLOSURE: needed (264 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
 PASS  NEARCOPY: 264 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
 PASS  SCENES: 264 pictures, 124 scene types (biggest 11%), 0 same-scene pair(s) within 30 s, 71 pair(s) anywhere look alike (advice)
 PASS  SHOTS: 264 of 264 pictures labelled, 11 chapter(s), 11 framing+kind combinations
-PASS  PACE (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_613d44bd): PACE PASS (body, the page as filmed, 32.5 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  PACE (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c): PACE PASS (body, the page as filmed, 32.5 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
 PASS  MEDIA-LISTED: 264 media file(s) loaded, 0 not listed or missing
 PASS  TIMINGS: voice/sentences.json matches the lines (183 sentences)
 PASS  LISTEN-BODY: 2027-01-01b_listen_body.md is saved and stamped with the current body timings
