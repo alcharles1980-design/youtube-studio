@@ -69,7 +69,6 @@ Targets:
 | Action | How |
 |---|---|
 | Open Graph Editor | Curve icon in Timeline (or Shift+F3) |
-| Apply Easy Ease | the Easy Ease key (Ease In `Shift+the Easy Ease key, Ease Out `Ctrl/Cmd+Shift+the Easy Ease key) |
 | Switch Value/Speed graph | Graph type menu (bottom of Graph Editor) |
 | Set exact velocity | Right-click keyframe → Keyframe Velocity |
 | Convert to bezier handles | Easy Ease, then drag handles |

@@ -133,7 +133,7 @@ R19d -> label every picture (framing, place, angle, kind, tone) in the plan; rot
 The pack's map.md header shows COUNT, NEARCOPY, SCENES and SHOTS: all PASS before any hand-off.
 
 ## Added 2 Jan 2027: the picture self-check before ANY pictures review (Albert, 2 Jan 2027 04:40 ET: "we must learn and implement straight away"; ours, from the reviews of Marvell, Credo and Oracle)
-First reviews found 8, 13 and 7 REAL faults of the same few kinds. The art-director goes through the whole film for each kind, fixes what it finds, and puts the count beside each line in the hand-off. A review is not asked for without this list.
+First reviews found 8, 13 and 7 REAL faults of the same few kinds. The art-director goes through the whole film for each kind, fixes what it finds, and puts the count beside each line in the hand-off. A review is not asked for without this list. Run `python3 pipeline/qa/screen_selfcheck.py content/<folder>` first; then do by eye what it cannot see.
 1. **Source lines:** each one names the right company, document and event date for the facts on that screen (claims.yaml); the document exists. (Found in all three films: more than 20 wrong.)
 2. **Who does what to whom:** read every label without the voice. "Right to buy Marvell" is not "right to buy Marvell shares". "He", "it" and "its" name the owner instead.
 3. **Number and voice together:** no figure stands while the voice says another one or is already on the next thought; a headline starts with its own subject.

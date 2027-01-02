@@ -82,4 +82,4 @@ P31, P32 -> hands and objects judged full size; no ILLUSTRATION label, one end l
 - The SCENES line's "pair(s) anywhere look alike" is advice: look at each pair, keep it or redraw one.
 
 ## Before you ask for a pictures review (2 Jan 2027)
-Work through the twelve lines of `channel/FIRST_CUT.md`, "the picture self-check before ANY pictures review", on the whole film, and put the count for each line in the hand-off. When a review finds one fault of a kind, clear the whole kind, never only the one it named.
+Work through every line of `channel/FIRST_CUT.md`, "the picture self-check before ANY pictures review", on the whole film, and put the count for each line in the hand-off. When a review finds one fault of a kind, clear the whole kind, never only the one it named.
