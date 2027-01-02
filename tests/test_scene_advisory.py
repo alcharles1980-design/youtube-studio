@@ -129,7 +129,7 @@ def test_precheck_is_green_when_nothing_else_fails(tmp_path, monkeypatch, scene,
            'shot_kind.py': 'FAIL SHOTS: wide runs 3\nSHOT_KIND: FAIL (1 FAIL, 0 WARN; R19 strict)'}
     def sh(cmd, env=None, timeout=300):
         name = pathlib.Path(str(cmd[1])).name
-        text = '{"lines": []}' if name == 'contract_check.py' else out.get(name, 'ok')
+        text = '{"lines": []}' if name == 'contract_check.py' else out.get(name, 'SELFCHECK: PASS: 0 FAIL, 0 WARN' if name == 'screen_selfcheck.py' else 'ok')
         return subprocess.CompletedProcess(cmd, 1 if name in out else 0, text, ''), ''
     monkeypatch.setattr(shot_kind, 'run', lambda *a, **k: (['SHOTS: wide runs 3'], [], 'SHOTS: 3'))
     monkeypatch.setattr(precheck, 'sh', sh); monkeypatch.setattr(contract_check, 'newest_pack', lambda v: tmp_path)
