@@ -237,7 +237,7 @@ scenes:
     'on': 1,200 dollars
     t: 'All the money in Ellison''s pocket: $1,200, by a 2007 report'
     k: figure
-    at: BL
+    at: TR
     sh: c i g p w
     set: an old brown leather wallet lying on a scratched
     s: an old brown leather wallet lying on a scratched wooden desk beside one thick folded bundle of cash held by a rubber band, seen exactly edge on so that only the thin layered paper edges show and no face of any note, no coins, close view, warm lamp

@@ -64,7 +64,7 @@ The 300 billion | = | Announced, but not in the filings we searched | key phrase
 Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind
 G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"The increase in remaining performance obligations","claim":"c122","on":"Oracle's report"},{"text":"certain significant cloud contracts","claim":"c122","on":"certain significant"}]}
 S The word OpenAI: 0 times
-That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty black mesh office chair pushed back from a long completely bare light wooden desk in a quiet meeting room, evening light through blinds, nothing at all on the desk
+That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty black mesh chair pushed back from a long completely bare light wooden table beside window blinds, soft evening light, nothing at all on it
 said OpenAI is | counted in | OpenAI counted in the orders, no figure given | key phrase | BL | cigw | c124 | D | a closed box standing among many open ones on a warehouse shelf, its lid sealed with plain tape
 = 37 | b8 | Growth | Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026.
 What the filings | = | What the filings show | key phrase | BL | wigc | c300 | D | a long dark server hall lighting up row by row from the far end

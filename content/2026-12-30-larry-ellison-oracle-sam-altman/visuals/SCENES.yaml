@@ -1103,7 +1103,7 @@ scenes:
       type: figure
       words: 'All the money in Ellison''s pocket: $1,200, by a 2007 report'
       arrives_on: 1,200 dollars
-      place: bottom left
+      place: top right
       at_about_s: 147.8
       number_style: O
     layout: photo

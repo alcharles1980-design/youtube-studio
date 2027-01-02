@@ -530,8 +530,8 @@ scenes:
     k: name
     at: TR
     sh: m i g p c
-    set: an empty black mesh office chair pushed back from
-    s: an empty black mesh office chair pushed back from a long completely bare light wooden desk in a quiet meeting room, evening light through blinds, nothing at all on the desk
+    set: an empty black mesh chair pushed back from a
+    s: an empty black mesh chair pushed back from a long completely bare light wooden table beside window blinds, soft evening light, nothing at all on it
     rows:
     - c124
   - f: said OpenAI is
