@@ -13,7 +13,7 @@ version, built 28 Dec 2026 because the old checks read spec.py and charts.py, wh
 Still not measured: SCENE-EVENTS (no field says which words an archive picture belongs at). Without a built page every check FAILs as not measured."""
 import hashlib, html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import scene_plan, scene_limits
+import scene_plan, scene_limits, opening_pin
 from chart_complete import MIN_S, HOLD_S
 
 EMPTY_MAX_S, FLASH_S, ZOOM_MAX = 1.0, 1.0, 1.25      # our numbers
@@ -126,7 +126,7 @@ def boxes(video, pages):
 def motion(video, work=None):
     pages = built(video, work)
     if pages is None: return ['MOTION: no built page holds the scene file\'s pictures, so movement was NOT measured'], [], 'MOTION: not measured'
-    fails, n, zoom = [], 0, 1.0
+    fails, notes, n, zoom = [], [], 0, 1.0; ok = opening_pin.gate(video)
     for f, T0, beats in pages:
         s = f.read_text(); code = s[:s.find('const BEATS=')] + s[s.find('function ', max(0, s.find('const BEATS='))):]
         if CSS_3D.search(code): fails.append(f'MOTION: {f.name} draws with a 3D transform (no 3D, R18c)')
@@ -136,10 +136,13 @@ def motion(video, work=None):
                 if el.get('k') != 'bgm': continue
                 n += 1; z = float(el.get('z') or 1.0); zoom = max(zoom, z); at = T0 + float(el['t0'])
                 if any(k in el for k in DEPTH): fails.append(f'MOTION: {b.get("id")} has a depth or parallax layer (no 3D, R18c)')
-                if z > ZOOM_MAX: fails.append(f'MOTION: {b.get("id")} pushes in {z:g} times (at most {ZOOM_MAX:g}: a gentle move)')
+                if z > ZOOM_MAX:
+                    said = f'MOTION: {b.get("id")} pushes in {z:g} times (at most {ZOOM_MAX:g}: a gentle move)'
+                    if ok and ok.hook([b.get('id')]) and at < ok.end: notes.append(ok.note(said))      # the approved opening
+                    else: fails.append(said)
                 if last and el.get('img') != last[0] and at - last[1] < FLASH_S: fails.append(f'MOTION: the picture changes {at - last[1]:.2f} s after the last one at {at:.1f} s (flashing: under {FLASH_S:g} s)')
                 if not last or el.get('img') != last[0]: last = (el.get('img'), at)
-    return fails, [], f'MOTION: {n} backgrounds: slow drift, closest push {zoom:g}, no depth layer, no 3D, none under {FLASH_S:g} s'
+    return fails, notes, f'MOTION: {n} backgrounds: slow drift, closest push {zoom:g}, no depth layer, no 3D, none under {FLASH_S:g} s'
 
 
 CHECKS = (('CHART-COMPLETE', completeness), ('GRAPHIC-EMPTY', empty), ('CARD-OVERLAP', boxes))
