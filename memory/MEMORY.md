@@ -114,6 +114,9 @@ The trading template's data gotchas (PostgREST 1,000-row cap, Alpaca pages, opti
 - 2027-01-01 · A fix commit whose test also passes on the old code stops the ship at the last gate: run the new test against the parent commit before committing _(ops/kb-search, unknown)_
 - 2027-01-01 · When the sound or the picture of a film changes, grep every path that puts it into a file for Albert: the preview was missed the first time _(ops/voice-sharp, unknown)_
 - 2027-01-01 · Our agent cards point to 29,000 to 82,000 tokens of pages each and none says what to skip: try one short page per step first _(ops/skills-reference, unknown)_
+- 2027-01-02 · A check of what the page shows must follow how long a line is held, not which picture drew it _(ops/scene-page-hook, unknown)_
+- 2027-01-02 · Hashing the sources of an opening misses files that draw it; pin the film itself and judge its own page _(ops/approved-opening, unknown)_
+- 2027-01-02 · Two branches on the same file: merge main before asking for the review, so one review covers the combined code _(ops/scene-page-hook, unknown)_
 
 ## Corrections from Albert
 - In `memory/CORRECTIONS.md`: part 1 his exact words (each with its source), part 2 what he said in our words, part 3 what did not come from him. No working lesson is kept there; those are above.
