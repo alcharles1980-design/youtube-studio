@@ -63,7 +63,7 @@ audio, sr, rows = d.join_raw(chosen, J, D, words=W, cut=cut_off)
 
 # (1 Jan 2027) the story's turns get a breath of 0.8 s, from the FIRST pass (Credo's first pass had too few long pauses). Numbers are lines.json rows
 # (body row = lines.json row - 5): each chapter's start and the sentences where the thought changes. Only quiet is added; no voice is touched.
-TURNS = [11, 22, 34, 40, 43, 49, 59, 67, 74, 91, 103, 109, 112, 122, 142, 155, 159, 170]
+TURNS = [11, 22, 34, 40, 43, 49, 59, 67, 74, 91, 104, 110, 113, 123, 143, 156, 160, 171]      # (2 Jan 2027) rows after 100 moved up by one: paragraph 35 has four sentences
 BREATHE = [t - 5 for t in TURNS]
 for k in BREATHE:
     q = rows[k]; assert k > 0

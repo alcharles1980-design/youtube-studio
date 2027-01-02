@@ -17,7 +17,7 @@ claims:
   fact: Larry Ellison was born on 17 August 1944.
   says:
   - Larry Ellison was born in New York City in 1944
-  - why, in his eighties, he would build on this scale
+  - Why would he build on this scale, in his eighties
   - Ellison, at 80, was still
   used_in:
   - script
@@ -153,7 +153,7 @@ claims:
   fact: Near failure he cannot stop working (his words).
   says:
   - Whenever I feel even remotely close to being at risk of failure, I can't stop working
-  - But back in 1997, he did say what keeps him working
+  - But back in 1997, he also said what keeps him working
   used_in:
   - script
   as_of: '1997-05-22'
@@ -3651,6 +3651,7 @@ claims:
   fact: 'His words on that call: running out of capacity.'
   says:
   - People are running out of inferencing capacity
+  - The reason he gives is demand
   - meaning computers to run AI once it has been trained
   - telling investors there weren't enough computers to go round
   note: 'Draft 10 (31 Dec 2026): his words on the call of 9 September 2025, as CRN reports them. No customer or agreement named: never present it as a remark on the July agreement. AS REPORTED BY CRN stays on the card. The gloss (running AI once trained) rests on the same passage, where he sets inferencing against training.'

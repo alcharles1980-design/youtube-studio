@@ -17,7 +17,7 @@ that would build | would build | Data centres for OpenAI; Oracle a first funder 
 There were already | = | Texas: 10 buildings going up | figure | BL | woaw | c117 | D | a dawn aerial view of ten separate long low buildings in two rows of five, all still under construction with open bare steel roof frames and no roofs, cranes and trucks on flat red Texas land
 Ellison said, "but | = | "but that will expand to 20" | quote | R | wogw | c117 | D | freshly marked out rectangular foundations in red dust stretching to the horizon with survey flags, high noon
 Q Larry Ellison;21 January 2025;At the White House
-= 32 | b3 | Only the start | Facts: OpenAI, 22 July 2025; Oracle 8-Ks, September 2014 and 2025; CRN Asia, September 2025; InformationWeek, 27 May 2010.
+= 32 | b3 | Only the start | Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-Ks, September 2014 and 2025; CRN Asia, September 2025; InformationWeek, 27 May 2010.
 And Texas was | = | July 2025: up to 4.5 gigawatts of power more | figure | LB | woac | c120 | D | a large electricity substation with rows of transformers and pylons seen from above at sunset on flat land
 to build much | build much | Much more building for Stargate | key phrase | TR | wogc | c120 | D | many bare steel frames of huge new warehouse buildings rising side by side on red earth under a stormy evening sky, cranes and floodlights on
 Ellison, at 80 | = | Ellison, 80: chairman and technology chief | name | BL | migc | c93 | D | an empty chair and a hard hat on a site table overlooking a huge building site at evening
@@ -49,13 +49,15 @@ OpenAI, by its | = | OpenAI's own count, end of 2025 | key phrase | TR | wigc | 
 selling at a | selling at | More than $20bn a year | figure | BL | cigw | c127 | D | close view of a hand tapping a phone flat against a small payment reader on a cafe table beside a cup of coffee, no screen visible !P
 So one average | = | About 3 times OpenAI's sales pace: our sum | key phrase | LB | cigc | c132 | D | two server cabinets side by side in a dark hall, one very tall and one very short, blue light from above
 G {"title":"One year, side by side","bars":[{"label":"Partnership, a year","value":60,"shown":"$60bn","colour":"yellow","claim":"c129","on":"average year"},{"label":"OpenAI sales pace, end 2025","value":20,"shown":"$20bn+","colour":"cyan","claim":"c127","on":"OpenAI was"}]}
-= 35 | b6 | Why? | Facts: Academy of Achievement interview, 22 May 1997.
-We haven't found | = | We haven't found Ellison saying why | key phrase | BL | migc | c239 | D | an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
-what happens if | happens if | And if a customer can't pay? | key phrase | BL | cigc | c182 | D | a steel door of a server hall with a dark card reader showing a red light, close view
+= 35 | b6 | Why? | Facts: Oracle results call, 9 September 2025, as reported by CRN Asia; Academy of Achievement interview, 22 May 1997.
+Why would he | The reason | The reason he gives: demand | key phrase | BL | migc | c237,c238 | D | an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
 But back in | = | 1997: what keeps him working | date | TR | cigw | c10 | D | a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock
+ID or_p35_03
 "Whenever I feel | = | "at risk of failure, I can't stop working" | quote | R | wigw | c10 | D | a single lit window high in a dark glass tower long after midnight
+ID or_p35_04
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 I can't | = | "at risk of failure, I can't stop working" | quote | R | cigw | c10 | D | a single desk lamp still lit over a desk heaped with folders at dawn, grey morning light through a window, empty chair pushed back
+ID or_p35_05
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 = 36 | b7 | In the filings? | Facts: Oracle 10-Q, 15 December 2026; Oracle call transcript, 14 December 2026.
 The 300 billion | = | Announced, but not in the filings we searched | key phrase | BL | cigc | c122 | D | one round magnifying glass with a single black handle lying flat on top of a thick closed stack of blue filing binders under a bright desk lamp, no hands
@@ -68,5 +70,5 @@ said OpenAI is | counted in | OpenAI counted in the orders, no figure given | ke
 What the filings | = | What the filings show | key phrase | BL | wigc | c300 | D | a long dark server hall lighting up row by row from the far end
 In the year | = | Up 77%, to $18.1bn, year to May 2026 | figure | LB | woac | c213 | D | aerial view of a very large finished data centre campus of flat white roofed halls with rows of small rooftop fan units in morning light, green fields around, no towers, no chimneys, no steam
 rose 77 | = | Renting out computing power: up 77% | key phrase | TR | migw | c213 | D | technicians' pallets of new boxed servers being unwrapped in a bright loading bay, plain cartons, forklift, nobody facing the camera
-But Oracle has | = | Build first, sell later | key phrase | TR | mogw | c208 | D | a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour
+But Oracle has | = | Build first, sell later | key phrase | TR | mogw | c297 | D | a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour
 and the bill | the bill | And the bill was growing | key phrase | BL | cogc | c164 | D | a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light

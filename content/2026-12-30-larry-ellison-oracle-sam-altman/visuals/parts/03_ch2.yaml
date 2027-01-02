@@ -116,7 +116,7 @@ scenes:
     - c23
   - f: The first copy
     'on': The first copy
-    t: 'First copy: $48,000, Ellison said in 2007'
+    t: 'First copy: $48,000, by a 2007 report'
     k: figure
     at: TR
     sh: c i g p w

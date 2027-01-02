@@ -268,7 +268,7 @@ scenes:
     s: a long hall of tall empty black server racks with nothing at all inside them, bare shelf rails and hanging loose cables, one single crated server on a pallet at the end, cold dawn light
     rows:
     - c237
-  src: 'Facts: OpenAI, 22 July 2025; Oracle 8-Ks, September 2014 and 2025; CRN Asia, September 2025; InformationWeek, 27 May 2010.'
+  src: 'Facts: OpenAI, 22 July and 23 September 2025; Oracle 8-Ks, September 2014 and 2025; CRN Asia, September 2025; InformationWeek, 27 May 2010.'
 - p: 33
   id: b4
   headline: New chiefs
@@ -438,26 +438,17 @@ scenes:
   id: b6
   headline: Why?
   pics:
-  - f: We haven't found
-    'on': We haven't found
-    t: We haven't found Ellison saying why
+  - f: Why would he
+    'on': The reason
+    t: 'The reason he gives: demand'
     k: key phrase
     at: BL
     sh: m i g p c
     set: an empty black leather chair with a completely bare
     s: an empty black leather chair with a completely bare seat facing a wide window full of construction cranes at blue hour, nothing on the chair, no objects
     rows:
-    - c239
-  - f: what happens if
-    'on': happens if
-    t: And if a customer can't pay?
-    k: key phrase
-    at: BL
-    sh: c i g p c
-    set: a steel door of a server hall with a
-    s: a steel door of a server hall with a dark card reader showing a red light, close view
-    rows:
-    - c182
+    - c237
+    - c238
   - f: But back in
     'on': But back in
     t: '1997: what keeps him working'
@@ -468,6 +459,7 @@ scenes:
     s: a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock
     rows:
     - c10
+    id: or_p35_03
   - f: '"Whenever I feel'
     'on': '"Whenever I feel'
     t: '"at risk of failure, I can''t stop working"'
@@ -478,6 +470,7 @@ scenes:
     s: a single lit window high in a dark glass tower long after midnight
     rows:
     - c10
+    id: or_p35_04
     q:
       who: Larry Ellison
       when: 22 May 1997
@@ -492,11 +485,12 @@ scenes:
     s: a single desk lamp still lit over a desk heaped with folders at dawn, grey morning light through a window, empty chair pushed back
     rows:
     - c10
+    id: or_p35_05
     q:
       who: Larry Ellison
       when: 22 May 1997
       where: Interview, Academy of Achievement
-  src: 'Facts: Academy of Achievement interview, 22 May 1997.'
+  src: 'Facts: Oracle results call, 9 September 2025, as reported by CRN Asia; Academy of Achievement interview, 22 May 1997.'
 - p: 36
   id: b7
   headline: In the filings?
@@ -595,7 +589,7 @@ scenes:
     set: a single wooden survey stake with an orange ribbon
     s: a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour
     rows:
-    - c208
+    - c297
   - f: and the bill
     'on': the bill
     t: And the bill was growing

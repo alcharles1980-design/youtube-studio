@@ -917,20 +917,27 @@
    "sentences": [
     {
      "s": 0,
-     "text": "We haven't found Ellison saying why, in his eighties, he would build on this scale, or what happens if a customer can't pay.",
-     "tone": "tell it",
+     "text": "Why would he build on this scale, in his eighties?",
+     "tone": "a real question",
      "pace": 0.97,
      "pause_after_s": 0.4
     },
     {
      "s": 1,
-     "text": "But back in 1997, he did say what keeps him working.",
+     "text": "The reason he gives is demand.",
      "tone": "tell it",
      "pace": 0.97,
      "pause_after_s": 0.4
     },
     {
      "s": 2,
+     "text": "But back in 1997, he also said what keeps him working.",
+     "tone": "tell it",
+     "pace": 0.97,
+     "pause_after_s": 0.4
+    },
+    {
+     "s": 3,
      "text": "\"Whenever I feel even remotely close to being at risk of failure, I can't stop working.\"",
      "tone": "the quote: his words, plainly",
      "pace": 0.97,

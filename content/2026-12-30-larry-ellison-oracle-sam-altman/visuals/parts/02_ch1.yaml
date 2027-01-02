@@ -235,7 +235,7 @@ scenes:
     - c34
   - f: He put in
     'on': 1,200 dollars
-    t: 'All the money in Ellison''s pocket: $1,200'
+    t: 'All the money in Ellison''s pocket: $1,200, by a 2007 report'
     k: figure
     at: BL
     sh: c i g p w

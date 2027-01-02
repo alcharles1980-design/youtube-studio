@@ -978,12 +978,6 @@ images:
     w: 1920
     h: 1088
     setting: an empty black leather chair with a completely bare
-  or_p35_02:
-    p: 35
-    note: a steel door of a server hall with a dark card reader showing a red light, close view.
-    w: 1920
-    h: 1088
-    setting: a steel door of a server hall with a
   or_p35_03:
     p: 35
     note: a desk lamp burning over an empty chair and scattered pencil drawings of boxes, a wall clock with plain face showing three o'clock.

@@ -273,3 +273,8 @@ Draft 13 (31 Dec 2026): the hook only (Albert, 31 Dec 2026 18:45 ET: "1. Tighten
 - "Ellison told a 2007 conference how he'd nearly lost Oracle, when he "drove the company into a brick wall at 150 miles per hour"." (c253, c254) <- (research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt): "Ellison was told by his CFO that company teetered on bankruptcy."
 - "Now OpenAI is the customer, and Oracle builds first." (c123) <- (research/sources/oracle-2026-02-01-financing-plan-excerpt.txt): "the contracted demand from our largest Oracle Cloud Infrastructure customers, including AMD, Meta, NVIDIA, OpenAI, TikTok, xAI and others"
 - "Is Ellison heading for the same wall?" (c253) <- (research/sources/networkworld-2007-11-ellison-openworld-excerpt.txt): "I drove the company into a brick wall at 150 miles per hour"
+
+Draft 13, fact round 8 fix (2 Jan 2027; audits/2027-01-02_fact_review_draft13_r3.md, item 1): paragraph 35 no longer says no reason was found.
+- "Why would he build on this scale, in his eighties?" (c01, c96) <- (research/sources/oracle-2026-09-25-proxy-excerpt.txt): "Executive Chair, Chief Technology Officer and Founder Director since 1977 Age: 82"
+- "The reason he gives is demand." (c237, c238) <- (research/sources/crn-asia-2025-09-ellison-inferencing-excerpt.txt): "And the inferencing market, again, is much larger than the training market."
+- "But back in 1997, he also said what keeps him working." (c10) <- (research/sources/academy-1997-05-22-ellison-interview-excerpt.txt): "Whenever I feel even remotely close to being at risk of failure, I can't stop working."

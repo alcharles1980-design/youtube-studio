@@ -4,7 +4,7 @@ In that partnership | builds | Oracle builds the data centres | key phrase | TR 
 great halls of computers | = | Data centre: a hall of computers | key phrase | BL | wigc |  | D | looking down from a high corner into a huge data hall, black server cabinets in long rows running diagonally across the floor, orange cable trays, blue and green lights, nobody there
 and OpenAI, which | OpenAI, which | Sam Altman, chief executive of OpenAI | key phrase | TR | migc | c111 | D | an empty modern convention stage with one armchair, one slim microphone and a soft blue light behind, dark hall, nobody there
 is the customer | customer | OpenAI pays to use them | key phrase | BL | cigw | c123 | D | a hand holding a plain black key card up to a small reader with a green light beside the steel door of a server room, close view, warm light !P
-= 3 | pr2 | The terms are private | Facts: Oracle release, 1 February 2026.
+= 3 | pr2 | The terms are private | Facts: Oracle release, 1 February 2026; OpenAI, 23 September 2025.
 The terms aren't | terms aren't | Who pays how much, and when: not public | key phrase | TR | migc |  | D | a thick closed dark blue folder tied shut with a cord lying on a long polished table, one low lamp, nothing written on it
 = 4 | pr3 | What Oracle sells | Facts: Oracle 10-K, 22 June 2026.
 Much of what | support | Year to 31 May 2026, rounded | key phrase | LB | migw | c213,c214,c215,c216,c217,c218 | D | a single open cardboard box of blank coloured plastic software disc cases spilled across a storeroom floor, seen from above, warm golden light
