@@ -93,7 +93,7 @@ def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entrie
 sys.path.insert(0, str(HERE)); import fonts; fonts.install(work)      # the hook page loads fonts/fonts.css from the work folder (PILOT_LESSONS 205)
 run(py, video / 'visuals/hook_page.py', video, work)
 import opening_pin      # a pinned opening (Albert approved that film): its page, and its hook_v.mp4 instead of filming; a draft films the pinned page at its own size
-PINNED = opening_pin.place(video, work, film='--stills' not in sys.argv and not DRAFT)
+PINNED = opening_pin.place(video, work, film='--stills' not in sys.argv and not DRAFT, full='--opening' not in sys.argv)
 body_built = not ('--opening' in sys.argv and not (video / 'voice/sentences.json').exists())      # an opening test can come before the body voice
 if body_built and '--opening' in sys.argv:       # for the opening test a body page that will not build (spec and voice disagree) is no reason to lose the hook test
     print('>', 'build.py', flush=True); body_built = subprocess.run([py, str(HERE / 'build.py'), str(video), str(work)]).returncode == 0
@@ -137,8 +137,7 @@ if '--opening' in sys.argv:
         scope = f'hook only, {hd:.1f} s'
         run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud_s, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
             '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
-    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
-        'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', *opening_pin.PHONE, work / 'opening-test-phone.mp4')
     print(f'opening test ({scope}, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4')
     nar = {'hook': aud, 'body': body_wav if (body_built and page.exists() and body_wav and hd < OPEN_S) else None}   # the narration files this film really used
     for f_ in ('opening-test.mp4', 'opening-test-phone.mp4'):       # one record per file, each named for its file and carrying that file's sha256 (pre_albert checks both)

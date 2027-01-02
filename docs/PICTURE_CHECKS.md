@@ -52,7 +52,12 @@ film's own parts are pinned for the video in `visuals/opening_pin/`: `hook.html`
 - Pin (after `approve.py record`): `python3 pipeline/qa/opening_pin.py pin content/<folder> --film <sha256> --from <dir>`.
   `<sha256>` is the film he was sent, as its PASS record of `pre_albert.py --opening` in `audits/` names it. `<dir>` is
   the WORK folder that made it (the film, `hook_v.mp4`, `hook_v.html.last`, `hook.html`, `hook_meta.json`).
-- The render uses the pinned `hook_v.mp4` as it is and never films the hook again. A fresh clone gets it with
+- `hook_v.mp4` must be in that film frame for frame. For a phone copy the full-size `opening-test.mp4` must be beside it,
+  hold those frames and give the phone copy back byte for byte. The record must be from before his answer; if his row
+  names no "HH:MM ET" and the film is of that day, add `--answered "HH:MM"`.
+- The render uses the pinned `hook_v.mp4` and never films the hook again: `--opening` the whole file, the full film only up
+  to the end of the hook's narration (an opening test can hold on after it). The frames are copied, none changed; the cut
+  falls on the first frame where a copy can stop, so at most 0.1 s after that end. A fresh clone gets it with
   `python3 pipeline/qa/opening_pin.py fetch content/<folder>`.
 - The checks and the pictures pack judge the pinned `hook.html`, not a hook built today. So the push-in of MOTION,
   UNIQUE and the v5 rules of SHOTS (scene films only; no number is changed) print a finding about hook pictures alone as
@@ -61,8 +66,10 @@ film's own parts are pinned for the video in `visuals/opening_pin/`: `hook.html`
   past the end of the hook. Flashing, 3D, text overlap, facts and every other check run on the pinned page as before.
 
 A pin stands only while all of this holds; else the checks are strict and the render refuses and says why:
-- his yes of that date and wording still stands (a later no or not yet ends it; a topic-message yes never counts);
-- the pinned files are unchanged, and for the render `hook_v.mp4` and the hook's narration are the pinned ones;
+- the very row of his yes the pin was made from still stands (a later no or not yet ends it; a topic-message yes never
+  counts), and the film is still named by a PASS record in `audits/`;
+- the pinned files are unchanged, and for the render `hook_v.mp4`, the hook's narration and the finished-sound setting
+  of `voice_sound.py` are the pinned ones;
 - `visuals/SCENES.yaml` names the same hook pictures as the pinned page, and `voice/hook_durs.json` has the same length,
   so the body starts where the hook ends.
 
@@ -70,4 +77,5 @@ To change the opening: `python3 pipeline/qa/opening_pin.py unpin content/<folder
 any film, and it needs a new film and a new yes.
 
 Not covered: stills of the pinned page use today's picture files, so a hook picture replaced under the same name shows
-in the stills and not in the film. A change of the narrator's finishing sound (`voice_sound.py`) applies to the hook too.
+in the stills and not in the film. A cloud pictures pack built before the pin was committed counts as old: make a new
+one.
