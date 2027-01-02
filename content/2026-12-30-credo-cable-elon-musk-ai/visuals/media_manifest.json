@@ -795,8 +795,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p16_05.jpg",
-   "sha256": "a1c60e2066a65a0bd2898ebcc5dd6922f3d693aeb42dae7ae5545983e10130e9",
-   "size": 465641,
+   "sha256": "6828a81926ecd30ff0c07d2088aa125b8029a7bb683a7c4a8c8da0a833a3bb3d",
+   "size": 255022,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p16_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1201,8 +1201,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p26_03.jpg",
-   "sha256": "8bd8738fe847b8bf7ff00bc8f7a8f0baf99905096d72cac25cde7f6e9d244d78",
-   "size": 371831,
+   "sha256": "0efa80a75081154fb23d5458c0ede686764ba9e105578cee4057af32792480eb",
+   "size": 283029,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p26_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1488,8 +1488,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p33_04.jpg",
-   "sha256": "f28e242daca5fa36a20e77370625831e88b11d7deecfbd1ec8e0ee529ec5c125",
-   "size": 546732,
+   "sha256": "a19a341169e9b623a570a20f73448236ea337e8be8cdd1d49c2cae6cbc939410",
+   "size": 626972,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p33_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1824,8 +1824,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p41_01.jpg",
-   "sha256": "806c951c19b429db312f4a9c2467637b88d6826c6f1e2ac9a82c086d70e2987b",
-   "size": 472555,
+   "sha256": "7ac5810cc537c84d0ff2de649da5d8eff99b9d6127f33e759691e48704ce0641",
+   "size": 474543,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p41_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
