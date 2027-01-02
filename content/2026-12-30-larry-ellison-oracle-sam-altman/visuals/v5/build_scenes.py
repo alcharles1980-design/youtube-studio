@@ -248,6 +248,9 @@ for i, x in enumerate(shots):              # a quotation stands whole after its 
         moved[j] = t_; t_, j = t_ + M[j], j + 1
     if t_ <= END + 0.001:
         for k, at_ in moved.items(): shots[k]['t'] = at_
+# the first body picture starts exactly at the join, not on its first word: the opening's last picture must not run on past the opening (2 Jan 2027)
+for s_ in shots:
+    if s_['p'] >= HOOK_N: s_['t'] = min(s_['t'], HOOK_END); break
 ends = lambda i: shots[i + 1]['t'] if i + 1 < len(shots) else END
 for i, x in enumerate(shots): x['end'] = ends(i)
 HOOK_TAIL = float(GRAPH.get('hook_test_tail_s') or 0) if HOOK_ONLY else 0.0      # the test cut of the hook alone: the picture stands on after the last word (the render pads the sound)
