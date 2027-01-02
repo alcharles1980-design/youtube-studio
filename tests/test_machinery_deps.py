@@ -8,7 +8,7 @@ Run: python3 tests/test_machinery_deps.py   (tests/check_repo.py runs it with ev
 import ast, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PIP = {'yaml': 'pyyaml', 'PIL': 'pillow', 'cv2': 'opencv-python', 'sklearn': 'scikit-learn', 'bs4': 'beautifulsoup4', 'dotenv': 'python-dotenv'}
+PIP = {'yaml': 'pyyaml', 'PIL': 'pillow', 'cv2': 'opencv-python-headless', 'sklearn': 'scikit-learn', 'bs4': 'beautifulsoup4', 'dotenv': 'python-dotenv'}
 # program -> the apt package that provides it (ubuntu runner)
 PROGRAMS = {'ffmpeg': 'ffmpeg', 'ffprobe': 'ffmpeg', 'jq': 'jq', 'sox': 'sox', 'magick': 'imagemagick', 'convert': 'imagemagick',
             'tesseract': 'tesseract-ocr', 'pdftotext': 'poppler-utils', 'pdftoppm': 'poppler-utils', 'espeak-ng': 'espeak-ng', 'espeak': 'espeak'}

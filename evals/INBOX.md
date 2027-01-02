@@ -568,3 +568,4 @@ The loop: `learning/LOOP.md` sections 6 and 7; the method: `evals/README.md`.
 | i915 | 2027-01-02 | retro 873524a5655b (gotcha) | coach | Hashing the sources of an opening misses files that draw it; pin the film itself and judge its own page | NEW |  | open | 2027-01-09 |
 | i948 | 2027-01-02 | retro da102479f9cf (gotcha) | coach | A check of what the page shows must follow how long a line is held, not which picture drew it | NEW |  | open | 2027-01-09 |
 | i947 | 2027-01-02 | retro bb19261c2b84 (gotcha) | coach | Two branches on the same file: merge main before asking for the review, so one review covers the combined code | NEW |  | open | 2027-01-09 |
+| i984 | 2027-01-02 | retro 55509d48e289 (gotcha) | coach | A new check needs a run on every open film and as a real command in its own process, or it blocks films with false alarms or a crash | NEW |  | open | 2027-01-09 |
