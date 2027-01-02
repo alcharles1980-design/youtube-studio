@@ -190,7 +190,7 @@ scenes:
     set: "certificate beside a processor, mirrored backdrop"
     s: "one single large plain blank cream share certificate with a dark green ornamental border and a red wax seal, lying on a dark walnut table next to one unmarked square computer processor, bright warm side light, close, absolutely no writing anywhere, no people."
     rows: ["c02", "c23"]
-    g: {"title": "WHO PAID WHOM", "terms": [{"big": "NVIDIA", "small": "paid $2 billion", "claim": "c02", "on": "did Nvidia", "colour": "green"}, {"big": "MARVELL", "small": "on its competitor list", "claim": "c23", "on": "competitor", "colour": "cyan"}], "ops": ["", ">"]}
+    g: {"title": "WHO PAID WHOM", "terms": [{"big": "NVIDIA", "small": "paid $2 billion", "claim": "c02", "on": "did Nvidia", "colour": "green"}, {"big": "MARVELL", "small": "on Nvidia's competitor list", "claim": "c23", "on": "competitor", "colour": "cyan"}], "ops": ["", ">"]}
   - f: "Huang's own"
     'on': "is that"
     t: "Huang's answer: it grows Nvidia's ecosystem"
@@ -410,7 +410,7 @@ scenes:
     set: "three big loading doors in a long warehouse, mirrored backdrop"
     s: "a very long warehouse wall with many closed loading doors and only three open with lit trucks in them, dusk, wide.."
     rows: ["c81", "c63"]
-    g: {"title": "RIGHTS TO BUY IN", "terms": [{"big": "AMAZON", "small": "a right to buy shares", "claim": "c81", "on": "Amazon", "colour": "yellow"}, {"big": "GOOGLE", "small": "a right to buy shares", "claim": "c63", "on": "Google", "colour": "green"}, {"big": "MARVELL", "small": "mostly earned by chip orders", "claim": "c63", "on": "mostly", "colour": "cyan"}], "ops": ["", "+", ">"]}
+    g: {"title": "RIGHTS TO BUY IN", "terms": [{"big": "AMAZON", "small": "right to buy Marvell", "claim": "c81", "on": "Amazon", "colour": "yellow"}, {"big": "GOOGLE", "small": "right to buy Marvell", "claim": "c63", "on": "Google", "colour": "green"}, {"big": "EARNED", "small": "mostly by ordering chips", "claim": "c63", "on": "mostly", "colour": "cyan"}], "ops": ["", "+", ">"]}
   - f: "And a competitor"
     'on': "And a"
     t: "And a competitor got a stake"
@@ -420,4 +420,4 @@ scenes:
     set: "television studio camera and lights, mirrored backdrop"
     s: "a large professional television studio camera on a pedestal seen from behind in a bright news studio, a glowing red tally light on top, empty presenter desk out of focus beyond."
     rows: ["c01", "c23"]
-    g: {"title": "", "terms": [{"big": "NVIDIA", "small": "its rival", "claim": "c23", "on": "And a", "colour": "green"}, {"big": "MARVELL", "small": "gave a stake", "claim": "c01", "on": "stake", "colour": "cyan"}], "ops": ["", ">"]}
+    g: {"title": "", "terms": [{"big": "NVIDIA", "small": "competitor, got a stake", "claim": "c23", "on": "And a", "colour": "green"}, {"big": "MARVELL", "small": "sold the stake", "claim": "c01", "on": "stake", "colour": "cyan"}], "ops": ["", ">"]}

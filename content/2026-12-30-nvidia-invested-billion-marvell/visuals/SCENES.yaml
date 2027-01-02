@@ -5400,17 +5400,17 @@ scenes:
       title: ONE INVESTOR, BOTH SIDES
       terms:
       - big: NVIDIA
-        small: one investor
+        small: the investor
         claim: c42
         'on': one investor
         colour: green
       - big: MARVELL
-        small: holds a stake
+        small: Nvidia owns a stake
         claim: c42
         'on': both sides
         colour: cyan
       - big: LUMENTUM
-        small: holds a stake
+        small: Nvidia owns a stake
         claim: c283
         'on': of this
         colour: yellow
@@ -6431,7 +6431,7 @@ scenes:
         'on': did Nvidia
         colour: green
       - big: MARVELL
-        small: on its competitor list
+        small: on Nvidia's competitor list
         claim: c23
         'on': competitor
         colour: cyan
@@ -6908,17 +6908,17 @@ scenes:
       title: RIGHTS TO BUY IN
       terms:
       - big: AMAZON
-        small: a right to buy shares
+        small: right to buy Marvell
         claim: c81
         'on': Amazon
         colour: yellow
       - big: GOOGLE
-        small: a right to buy shares
+        small: right to buy Marvell
         claim: c63
         'on': Google
         colour: green
-      - big: MARVELL
-        small: mostly earned by chip orders
+      - big: EARNED
+        small: mostly by ordering chips
         claim: c63
         'on': mostly
         colour: cyan
@@ -6951,12 +6951,12 @@ scenes:
       title: ''
       terms:
       - big: NVIDIA
-        small: its rival
+        small: competitor, got a stake
         claim: c23
         'on': And a
         colour: green
       - big: MARVELL
-        small: gave a stake
+        small: sold the stake
         claim: c01
         'on': stake
         colour: cyan

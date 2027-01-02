@@ -299,7 +299,7 @@ scenes:
     set: "chip beside a small tree, mirrored backdrop"
     s: "one small black microchip on a wooden table beside a tiny lit Christmas tree, warm bokeh."
     rows: ["c42", "c283"]
-    g: {"title": "ONE INVESTOR, BOTH SIDES", "terms": [{"big": "NVIDIA", "small": "one investor", "claim": "c42", "on": "one investor", "colour": "green"}, {"big": "MARVELL", "small": "holds a stake", "claim": "c42", "on": "both sides", "colour": "cyan"}, {"big": "LUMENTUM", "small": "holds a stake", "claim": "c283", "on": "of this", "colour": "yellow"}], "ops": ["", ">", ">"]}
+    g: {"title": "ONE INVESTOR, BOTH SIDES", "terms": [{"big": "NVIDIA", "small": "the investor", "claim": "c42", "on": "one investor", "colour": "green"}, {"big": "MARVELL", "small": "Nvidia owns a stake", "claim": "c42", "on": "both sides", "colour": "cyan"}, {"big": "LUMENTUM", "small": "Nvidia owns a stake", "claim": "c283", "on": "of this", "colour": "yellow"}], "ops": ["", ">", ">"]}
   - f: "Four weeks before"
     'on': "2 billion"
     t: "$2bn each, in March 2026"
