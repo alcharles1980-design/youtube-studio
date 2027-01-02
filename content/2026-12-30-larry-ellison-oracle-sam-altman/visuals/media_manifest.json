@@ -473,8 +473,8 @@
   },
   {
    "path": "visuals/backgrounds/or_p16_06.jpg",
-   "sha256": "3f6a93a1d87efa0a3938a769ff1ae276f0d758bbd45e478ac629bf2068198b21",
-   "size": 494833,
+   "sha256": "745ad33225efa9fe8d8f9834912a4a80789cc65a0d481d30b29f00f99cca22db",
+   "size": 493861,
    "hf_path": "videos/2026-12-30-larry-ellison-oracle-sam-altman/visuals/backgrounds/or_p16_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
