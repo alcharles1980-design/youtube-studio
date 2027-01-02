@@ -93,7 +93,7 @@ scenes:
     - c63
   - f: In the year
     'on': In the year
-    t: To be repaid soon
+    t: Oracle's debt due soon
     k: key phrase
     at: LB
     sh: w i g p c
@@ -119,7 +119,7 @@ scenes:
         'on': '180.1'
   - f: 42.5 million
     'on': 42.5 million
-    t: $42.5m to $180.1m
+    t: The debt due soon, May 1991
     k: key phrase
     at: TR
     sh: c i g p c
@@ -194,7 +194,7 @@ scenes:
   pics:
   - f: It got so
     'on': It got so
-    t: His finance chief's warning
+    t: Ellison's finance chief warned him
     k: key phrase
     at: BL
     sh: m i g p c
@@ -353,7 +353,7 @@ scenes:
         state: new
   - f: its first
     'on': its first
-    t: Its first losing year
+    t: Oracle's first losing year
     k: key phrase
     at: LB
     sh: m i g p w
@@ -422,7 +422,7 @@ scenes:
     - c78
   - f: that Jacobs says
     'on': Jacobs says
-    t: Jacobs says it saved the company
+    t: The new database saved Oracle, Jacobs says
     k: key phrase
     at: BL
     sh: m i g p c

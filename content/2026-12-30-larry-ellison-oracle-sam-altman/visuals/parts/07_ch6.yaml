@@ -10,7 +10,7 @@ scenes:
   pics:
   - f: Against that bill
     'on': Against that bill
-    t: 'Against it: signed orders'
+    t: 'Against the bill: signed orders'
     k: key phrase
     at: BL
     sh: w o a p c
@@ -48,7 +48,7 @@ scenes:
         colour: yellow
   - f: from all its
     'on': from all its
-    t: All customers, not only OpenAI
+    t: Not only OpenAI's orders
     k: key phrase
     at: BL
     sh: c i g p w
@@ -79,7 +79,7 @@ scenes:
   src: 'Facts: Oracle 10-Q filings, 11 December 2025, 11 September and 15 December 2026.'
 - p: 39
   id: i2
-  headline: Paying up front
+  headline: This time
   pics:
   - f: In 1991, Ellison
     'on': In 1991, Ellison
@@ -291,7 +291,7 @@ scenes:
       max: 173
   - f: 19 cents
     'on': 19 cents
-    t: 19 cents for each dollar
+    t: 'Owed: under a fifth of a year''s sales'
     k: key phrase
     at: TR
     sh: c o g p c
@@ -357,7 +357,7 @@ scenes:
   src: 'Facts: Oracle 10-K for the year to May 1994; Oracle 10-Q, 15 December 2026; our sums.'
 - p: 42
   id: i5
-  headline: Not one deal
+  headline: The whole company
   pics:
   - f: That debt isn't
     'on': That debt isn't
@@ -481,7 +481,7 @@ scenes:
     - c180
   - f: It can do
     'on': because
-    t: Its cost is charged bit by bit
+    t: A building's cost is charged bit by bit
     k: key phrase
     at: LB
     sh: w o g p c
@@ -502,7 +502,7 @@ scenes:
         'on': bit by bit
   - f: over the years
     'on': years it's
-    t: Counted while it is in use
+    t: Counted while the building is used
     k: key phrase
     at: TR
     sh: w o g p w

@@ -10,7 +10,7 @@ scenes:
   pics:
   - f: A profit like
     'on': A profit like
-    t: It depends on customers paying
+    t: That profit depends on customers paying
     k: key phrase
     at: BL
     sh: w i g p c
@@ -47,7 +47,7 @@ scenes:
     small: Names no customer
   - f: So it could
     'on': So it could
-    t: Paying for buildings it may not need
+    t: Oracle could pay for unneeded buildings
     k: key phrase
     at: BL
     sh: w o g p c
@@ -93,7 +93,7 @@ scenes:
     people: true
   - f: If they leave
     'on': If they leave
-    t: If they leave, he still owes
+    t: Guests leave, the man still owes
     k: key phrase
     at: BL
     sh: w i g p c
@@ -122,7 +122,7 @@ scenes:
     small: $288bn three months before, no reason given
   - f: of leases
     'on': nearly all
-    t: Nearly all for data centres
+    t: Leases not yet started
     k: key phrase
     at: TR
     sh: m i g p w
@@ -158,7 +158,7 @@ scenes:
     small: 'Nearly three years of sales: our sum'
   - f: The leases run
     'on': The leases run
-    t: Leases against the deal
+    t: Leases against the OpenAI deal
     k: key phrase
     at: LB
     sh: m o g p c
@@ -244,7 +244,7 @@ scenes:
     people: true
   - f: Oracle says it
     'on': says it
-    t: Resold at 12 percent more, Oracle says
+    t: Chips resold for 12 percent more, Oracle says
     k: figure
     at: LB
     sh: c i g p w
@@ -263,7 +263,7 @@ scenes:
   src: 'Facts: Oracle 10-K, 22 June 2026; Oracle call transcript, 14 December 2026.'
 - p: 46
   id: j4
-  headline: The pile shrank
+  headline: The order pile
   pics:
   - f: Demand hasn't
     'on': Oracle signed
@@ -287,7 +287,7 @@ scenes:
     - c194
   - f: with Google, Meta
     'on': Google
-    t: Google, Meta and others
+    t: 'New contracts: Google, Meta and others'
     k: key phrase
     at: BL
     sh: c i g p w
@@ -485,7 +485,7 @@ scenes:
   pics:
   - f: And Ellison has
     'on': And Ellison has
-    t: What has to happen, in his words
+    t: What has to happen, in Ellison's words
     k: key phrase
     at: BL
     sh: c i g p c

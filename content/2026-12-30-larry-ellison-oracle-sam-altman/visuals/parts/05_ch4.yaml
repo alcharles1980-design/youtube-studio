@@ -140,7 +140,7 @@ scenes:
     - c36
   - f: was now the
     'on': expert himself
-    t: 'Now he was the expert: our reading'
+    t: 'Now Ellison was the expert: our reading'
     k: key phrase
     at: TR
     sh: m i g p w
@@ -162,7 +162,7 @@ scenes:
   src: 'Facts: TechCrunch, 30 May 2012. Our reading.'
 - p: 28
   id: g4
-  headline: Stepping back
+  headline: '2014'
   pics:
   - f: In September 2014
     'on': In September 2014
@@ -219,8 +219,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: two small copper coins lying beside a large crisp
-    s: two small copper coins lying beside a large crisp stack of dollar bills on a dark table, close view
+    set: two tiny smooth copper discs lying apart from a
+    s: two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view
     rows:
     - c298
     - c269

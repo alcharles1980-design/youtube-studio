@@ -16,16 +16,16 @@ In September 2008 | = | September 2008 | date | BL | wigw | c85 | D | a bright 2
 Q Larry Ellison;September 2008;As transcribed by InformationWeek
 = 27 | g3 | Now the expert | Facts: TechCrunch, 30 May 2012. Our reading.
 The man who | = | Once he ignored the experts | key phrase | BL | cigc | c36 | D | an old green chalkboard from the 1970s with faded diagrams of boxes and arrows, a worn wooden chair in front of it
-was now the | expert himself | Now he was the expert: our reading | key phrase | TR | migw | c85 | D | a single microphone and an expert's armchair at the front of a packed computer convention hall seen from the back of the stage, warm light, seats in soft blur
+was now the | expert himself | Now Ellison was the expert: our reading | key phrase | TR | migw | c85 | D | a single microphone and an expert's armchair at the front of a packed computer convention hall seen from the back of the stage, warm light, seats in soft blur
 In fairness, by | = | 2012: "I'm no longer resisting the name" | date | TR | wogw | c87 | D | a modern data centre building under a bright sky filled with one enormous soft white cloud, calm morning
 S Said 30 May 2012, as reported by TechCrunch
-= 28 | g4 | Stepping back | Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.
+= 28 | g4 | 2014 | Facts: Oracle 8-K, 18 September 2014; Oracle 10-Q, 15 December 2026; Oracle proxy statement, 25 September 2026.
 In September 2014 | = | September 2014, after 37 years | date | BL | cigw | c93,c95 | D | a hand unscrewing a blank brass name plate from a dark wooden wooden door, close view, warm light !P
 and became chairman | chairman | Now chairman and technology chief | key phrase | BL | migw | c93 | D | an engineer's work table with a server circuit board, a soldering iron and hand sketches of boxes without words, lamp light
 That summer, renting | = | Summer 2014: still tiny | key phrase | LB | wigc | c89,c90 | D | one small lonely rack of servers with a few green lights in the corner of a large nearly empty hall, 2014
 G {"title":"Renting out computing power, three months","bars":[{"label":"June to August 2014","value":0.138,"shown":"$138m","colour":"cyan","claim":"c89","on":"renting out"},{"label":"September to November 2026","value":10.037,"shown":"$10.0bn","colour":"yellow","claim":"c90","on":"OpenAI"}]}
 S What Oracle counts in this line has changed
-brought in less | less than | Under 2 cents of each dollar, 2014: our sum | figure | BL | cigw | c298,c269 | D | two small copper coins lying beside a large crisp stack of dollar bills on a dark table, close view
+brought in less | less than | Under 2 cents of each dollar, 2014: our sum | figure | BL | cigw | c298,c269 | D | two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view
 = 29 | g5 | Since the wall | Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; our sums.
 To see how | pulled its | Yearly sales, years to 31 May | key phrase | TR | miaw | c276,c277,c278 | D | overhead view of a desk with several closed annual report binders laid out in a row, a pencil and a pocket calculator
 G {"title":"Sales, years to May 1990 to 1994","bars":[{"label":"1990","value":0.916,"shown":"$0.92bn","colour":"cyan","claim":"c49","on":"To see"},{"label":"1991","value":1.028,"shown":"$1.03bn","colour":"cyan","claim":"c55","on":"Oracle had"},{"label":"1992","value":1.178,"shown":"$1.18bn","colour":"cyan","claim":"c276","on":"since the wall"},{"label":"1993","value":1.503,"shown":"$1.50bn","colour":"cyan","claim":"c277","on":"pulled"},{"label":"1994","value":2.001,"shown":"$2.00bn","colour":"cyan","claim":"c278","on":"filings"}]}

@@ -8,7 +8,7 @@ Q Larry Ellison;11 June 2024;Written statement
 That's the kind | = | The kind of software behind ChatGPT | key phrase | BL | cigc | c264,c265 | D | close view of fingers typing on a laptop keyboard in a dark room, the screen out of frame casting a soft blue glow on the keys !P
 and the race | = | "fueling unlimited demand" | quote | R | migw | c112 | D | delivery trucks queued bumper to bumper at the loading docks of a data centre at dawn, crates of server equipment being wheeled in
 Q Larry Ellison;11 June 2024;Written statement
-OpenAI turned to | side door | Through Microsoft, as extra room | key phrase | BL | mogc | c110 | S | a small side door standing ajar in the tall wall of a huge brightly lit hall at night, warm light spilling out
+OpenAI turned to | side door | OpenAI came to Oracle through Microsoft | key phrase | BL | mogc | c110 | S | a small side door standing ajar in the tall wall of a huge brightly lit hall at night, warm light spilling out
 = 31 | b2 | The front door | Facts: US government transcript, 21 January 2025; OpenAI, 21 January 2025.
 Seven months later | = | Seven months later | date | BL | mogw | c260 | S | a medium view of one tall heavy front door of a stone building standing wide open with bright light inside, winter morning
 On 21 January | = | 21 January 2025, the White House | date | TR | wogc | c260 | D | the White House north front at dusk in winter with snow on the lawn and warm lit windows, nobody there
@@ -23,7 +23,7 @@ to build much | build much | Much more building for Stargate | key phrase | TR |
 Ellison, at 80 | = | Ellison, 80: chairman and technology chief | name | BL | migc | c93 | D | an empty chair and a hard hat on a site table overlooking a huge building site at evening
 In September, Oracle | = | Told to investors in September | date | LB | cigc | c235 | D | a mountain of stacked sealed contract folders filling a dim hall, closed plain covers
 G {"title":"Signed orders, August 2025","terms":[{"big":"$455bn","small":"told to investors in September","claim":"c235","on":"455","colour":"yellow"}]}
-455 billion | = | Signed orders, $455bn | key phrase | TR | wogw | c235 | D | looking steeply down on a floor crowded with dozens of uneven piles of stapled contract pages in coloured covers, filling the whole room
+455 billion | = | Signed, not yet delivered: $455bn | key phrase | TR | wogw | c235 | D | looking steeply down on a floor crowded with dozens of uneven piles of stapled contract pages in coloured covers, filling the whole room
 more than four | = | Up 359% on a year before | figure | BL | cigw | c235 | D | four tall stacks of folders beside one single short stack on a long table, warm light
 "People are running | = | "People are running out of inferencing capacity" | quote | R | wigc | c237 | D | a dark hall of machines with every rack slot filled and every light on, cables crowded, no empty space
 Q Larry Ellison;9 September 2025;On the results call, as reported by CRN
@@ -67,6 +67,6 @@ said OpenAI is | counted in | OpenAI counted in the orders, no figure given | ke
 = 37 | b8 | Growth | Facts: Oracle 10-K, 22 June 2026.
 What the filings | = | What the filings show | key phrase | BL | wigc | c300 | D | a long dark server hall lighting up row by row from the far end
 In the year | = | Up 77%, to $18.1bn, year to May 2026 | figure | LB | woac | c213 | D | aerial view of a very large finished data centre campus in morning light with cooling plants steaming
-rose 77 | = | Renting computing power: up 77% | key phrase | TR | migw | c213 | D | technicians' pallets of new boxed servers being unwrapped in a bright loading bay, plain cartons, forklift, nobody facing the camera
+rose 77 | = | The part OpenAI uses: up 77% | key phrase | TR | migw | c213 | D | technicians' pallets of new boxed servers being unwrapped in a bright loading bay, plain cartons, forklift, nobody facing the camera
 But Oracle has | = | Build first, sell later | key phrase | TR | mogw | c208 | D | a single wooden survey stake with an orange ribbon in bare Texas earth at golden hour
 and the bill | the bill | And the bill was growing | key phrase | BL | cogc | c164 | D | a very tall leaning pile of sealed window envelopes of bills heaped on a kitchen table and spilling to the floor, cold light

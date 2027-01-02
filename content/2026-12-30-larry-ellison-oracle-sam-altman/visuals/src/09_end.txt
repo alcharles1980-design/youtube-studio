@@ -1,5 +1,5 @@
 #CH Payoff | 49 | 51
-= 49 | k1 | Nobody knows yet | Facts: transcript of the USC speech, 13 May 2016, by The Singju Post.
+= 49 | k1 | A 2016 warning | Facts: transcript of the USC speech, 13 May 2016, by The Singju Post.
 Nobody knows yet | = | Nobody knows yet | key phrase | BL | wogc | c238 | D | a finished data centre hall at dawn with half the racks lit and half still dark and empty
 Back in 2016 | = | 2016: his first big idea | date | TR | wogw | c37 | D | an empty university graduation field at sunset with long rows of white chairs and a small stage
 a warning | = | A warning to graduates. Not about AI | key phrase | BL | migw | c37 | D | a lectern with a single microphone on an outdoor stage lit by low golden sun, flowers beside it
@@ -30,4 +30,4 @@ Its next results | = | 11 March 2027, expected | date | LB | cigc | c233 | D | a
 G {"title":"2. Next results","terms":[{"big":"11 March 2027","small":"expected: are orders leaving because customers can't pay?","claim":"c233","on":"11 March","colour":"yellow"}]}
 could show | = | Could orders be leaving? | key phrase | TR | migw | c233 | D | a single server rack being wheeled on a dolly toward an open loading dock door in a dim hall, nobody facing the camera
 And OpenAI has | = | 3. OpenAI's share sale papers | key phrase | BL | cigw | c128 | D | a thick sealed cream envelope with a plain red wax seal on a dark desk, nothing written on it
-which could show | could show | They could show the real terms | key phrase | BL | cogw | c234 | D | a hand about to break the seal of a thick envelope under a warm lamp !P
+which could show | could show | OpenAI's papers could show the terms | key phrase | BL | cogw | c234 | D | a hand about to break the seal of a thick envelope under a warm lamp !P

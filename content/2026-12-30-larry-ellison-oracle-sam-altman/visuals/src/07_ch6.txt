@@ -1,14 +1,14 @@
 #CH Chapter 6: The bill | 38 | 42
 = 38 | i1 | Signed orders | Facts: Oracle 10-Q filings, 11 December 2025, 11 September and 15 December 2026.
-Against that bill | = | Against it: signed orders | key phrase | BL | woac | c142 | D | aerial view over endless rows of sealed pallets of server crates waiting in a huge yard
+Against that bill | = | Against the bill: signed orders | key phrase | BL | woac | c142 | D | aerial view over endless rows of sealed pallets of server crates waiting in a huge yard
 work that customers | = | Agreed to be bought, not yet delivered | label | TR | mogw | c142 | D | plain crated server racks strapped on pallets in a loading bay with the lorry door still shut
 By 30 November | = | 30 November 2026 | date | LB | wigc | c142 | D | a towering wall of closed archive folders in a dim warehouse reaching into darkness
 G {"title":"Signed orders, 30 November 2026","terms":[{"big":"$638bn","small":"all customers","claim":"c142","on":"638","colour":"yellow"}]}
-from all its | = | All customers, not only OpenAI | key phrase | BL | cigw | c142 | D | many different coloured closed folders spread across a large dark table seen close
+from all its | = | Not only OpenAI's orders | key phrase | BL | cigw | c142 | D | many different coloured closed folders spread across a large dark table seen close
 Oracle itself expects | = | Most is more than a year away | key phrase | LB | cigc | c143 | D | a large hourglass with almost all its sand still in the upper bulb on a dark desk
 G {"title":"When it becomes sales","rings":[{"share":0.15,"shown":"15%","label":"due within 12 months","claim":"c143","on":"most of it","colour":"yellow"}]}
 S 39% more in the two years after
-= 39 | i2 | Paying up front | Facts: Oracle 10-Q, 15 December 2026; company history quoting Forbes, 1991; our sums.
+= 39 | i2 | This time | Facts: Oracle 10-Q, 15 December 2026; company history quoting Forbes, 1991; our sums.
 In 1991, Ellison | = | 1991: what Ellison said | date | LB | wigw | c76 | D | tall yellow construction cranes lifting steel beams for a huge data hall against a pink dawn sky
 you pay | = | 1991: "a price for growing too rapidly" | quote | R | wogc | c76 | D | thick wet grey liquid concrete pouring from a mixer chute into a deep foundation trench full of steel reinforcing bars at night under floodlights
 Q Larry Ellison;1991;In Forbes, as quoted in a company history
@@ -30,13 +30,13 @@ G {"title":"From investors, six months to November 2026","bars":[{"label":"New s
 To see how | divided | The same sum, then and now | key phrase | TR | migw | c65,c163 | D | a deep steel bank vault aisle with rows of small locked doors, cool light, in warm golden light
 At the end | = | May 1991, Ellison chief executive | date | LB | cigc | c259 | D | a 1991 desk with a beige phone and a small stack of nineteen copper pennies, warm lamp
 G {"title":"Owed per $1 of yearly sales","bars":[{"label":"31 May 1991","value":19,"shown":"19 cents","colour":"cyan","claim":"c259","on":"19 cents","max":173}],"max":173}
-19 cents | = | 19 cents for each dollar | key phrase | TR | cogc | c259 | D | a small neat pile of copper coins on a 1991 desk calculator keypad, warm lamp light, close view
+19 cents | = | Owed: under a fifth of a year's sales | key phrase | TR | cogc | c259 | D | a small neat pile of copper coins on a 1991 desk calculator keypad, warm lamp light, close view
 At the end of November | 1 dollar | November 2026, Ellison still at the top | date | LB | wigc | c163 | D | an enormous open bank vault door with tall stacks of banded notes inside, cold light
 G {"title":"Owed per $1 of yearly sales (our sums)","max":173,"bars":[{"label":"31 May 1991","value":19,"shown":"19 cents","colour":"cyan","claim":"c259","on":"end of"},{"label":"30 November 2026","value":173,"shown":"$1.73","colour":"yellow","claim":"c163","on":"1 dollar"}]}
 Back then, a | = | 1991: a year's sales covered it several times | key phrase | BL | cigw | c65 | D | a tall thick stack of banded banknotes seen exactly from the side so only the paper edges show, towering over one very thin grey folder on a wooden desk, warm light
 Now it wouldn't | = | 2026: not even once | key phrase | LB | mogc | c163,c268 | D | a very tall leaning stack of thick black loan binders on a dark table dwarfing one small banded bundle of notes seen edge on, cold light
 G {"title":"For each dollar of sales","terms":[{"big":"About 9 times","small":"as much owed as in 1991 (our sum), leases left out","claim":"c268","on":"once","colour":"yellow"}]}
-= 42 | i5 | Not one deal | Facts: Oracle 10-K, 20 June 2024; Oracle 10-Qs, 11 December 2025 and 15 December 2026; our sums.
+= 42 | i5 | The whole company | Facts: Oracle 10-K, 20 June 2024; Oracle 10-Qs, 11 December 2025 and 15 December 2026; our sums.
 That debt isn't | = | The whole company's debt | key phrase | BL | woac | c156 | D | a group of cylindrical blue glass towers beside a lagoon in Redwood City California, clear morning sky, no signs, no lettering
 It's the whole | = | All notes and loans | key phrase | LB | cigw | c272,c157,c158,c156 | D | shelves of thick loan binders with plain spines in a banker's archive, warm light
 G {"title":"All notes and loans (our sums)","bars":[{"label":"31 May 2024, before OpenAI","value":86.9,"shown":"$86.9bn","colour":"cyan","claim":"c272","on":"well over"},{"label":"30 November 2025, due later","value":100.0,"shown":"$100.0bn","colour":"cyan","claim":"c157","on":"half that"},{"label":"30 November 2026","value":134.9,"shown":"$134.9bn","colour":"yellow","claim":"c156","on":"whole company's"}]}
@@ -45,6 +45,6 @@ And there's one | = | One big difference from 1991 | key phrase | TR | cigw | c1
 Oracle is making | = | Making money now | key phrase | LB | miaw | c180 | D | a modern company accounts desk seen from above with a black ledger, a calculator and a cup in morning sun
 G {"board":[{"row":0,"col":0,"text":"Loss of $12.4m","claim":"c54","on":"Oracle is","state":"lit"},{"row":1,"col":0,"text":"Banks cut its credit","claim":"c59","on":"Oracle is","state":"lit"},{"row":2,"col":0,"text":"19 cents","claim":"c259","on":"Oracle is","state":"lit"},{"row":3,"col":0,"text":"Booked sales came back out","claim":"c49","on":"Oracle is","state":"lit"},{"row":0,"col":1,"text":"Profit $9.7bn, six months","claim":"c180","on":"9.7","state":"new"},{"row":1,"col":1,"text":"Investors put in $39.7bn","claim":"c173","on":"making","state":"lit"},{"row":2,"col":1,"text":"$1.73","claim":"c163","on":"making","state":"lit"}]}
 in the six | = | Six months to November 2026 | date | TR | woac | c180 | D | an aerial view of a large new data centre campus at sunset with all its lights on, cooling units on the roofs
-It can do | because | Its cost is charged bit by bit | key phrase | LB | wogc | c296 | D | an accounting ledger with twenty identical ruled rows under a lamp beside a small wooden architect model of a long building
+It can do | because | A building's cost is charged bit by bit | key phrase | LB | wogc | c296 | D | an accounting ledger with twenty identical ruled rows under a lamp beside a small wooden architect model of a long building
 G {"title":"One building, paid now, counted over years","list":[{"n":"$","text":"The cash: paid when it is built","claim":"c296","on":"because"},{"n":"%","text":"The cost in the profit: spread over the years of use","claim":"c296","on":"bit by bit"}]}
-over the years | years it's | Counted while it is in use | key phrase | TR | wogw | c296 | D | a long finished data centre building in use at dawn with cooling fans turning
+over the years | years it's | Counted while the building is used | key phrase | TR | wogw | c296 | D | a long finished data centre building in use at dawn with cooling fans turning

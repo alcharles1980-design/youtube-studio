@@ -6,7 +6,7 @@ paragraphs:
 scenes:
 - p: 49
   id: k1
-  headline: Nobody knows yet
+  headline: A 2016 warning
   pics:
   - f: Nobody knows yet
     'on': Nobody knows yet
@@ -361,7 +361,7 @@ scenes:
     - c128
   - f: which could show
     'on': could show
-    t: They could show the real terms
+    t: OpenAI's papers could show the terms
     k: key phrase
     at: BL
     sh: c o g p w

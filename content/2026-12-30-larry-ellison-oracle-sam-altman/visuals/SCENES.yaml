@@ -1347,7 +1347,7 @@ scenes:
     seconds: 3.27
     text:
       type: key phrase
-      words: 'IBM''s followed: February 1982'
+      words: 'IBM came later: February 1982'
       arrives_on: IBM's first
       place: bottom left
       at_about_s: 177.5
@@ -1440,7 +1440,7 @@ scenes:
     seconds: 3.64
     text:
       type: figure
-      words: Nine months to be paid, he said
+      words: The payment took nine months, he said
       arrives_on: nine months
       place: bottom left
       at_about_s: 192.17
@@ -1469,7 +1469,7 @@ scenes:
     seconds: 1.5
     text:
       type: key phrase
-      words: Then it grew
+      words: Then Oracle grew
       arrives_on: Then the company
       place: bottom left
       at_about_s: 193.61
@@ -1552,7 +1552,7 @@ scenes:
   source_line: 'Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.'
 - paragraph: 16
   scene: h4
-  headline: A hurricane
+  headline: Growing fast
   spoken: Ellison remembered running a company with thousands of people, "growing so fast that it was impossible for anyone to control". "It was like sailing in a hurricane," he said. Then, in 1986, Oracle
     sold its shares to the public for the first time.
   t0: 207.11
@@ -1653,7 +1653,7 @@ scenes:
     seconds: 2.55
     text:
       type: key phrase
-      words: Shares now sold to the public
+      words: The public could now buy shares
       arrives_on: the public
       place: bottom left
       at_about_s: 220.44
@@ -1821,7 +1821,7 @@ scenes:
     seconds: 5.45
     text:
       type: key phrase
-      words: To be repaid soon
+      words: Oracle's debt due soon
       arrives_on: In the year
       place: lower band, full width
       at_about_s: 240.58
@@ -1858,7 +1858,7 @@ scenes:
     seconds: 2.18
     text:
       type: key phrase
-      words: $42.5m to $180.1m
+      words: The debt due soon, May 1991
       arrives_on: 42.5 million
       place: top right
       at_about_s: 246.03
@@ -1988,7 +1988,7 @@ scenes:
     seconds: 4.73
     text:
       type: key phrase
-      words: His finance chief's warning
+      words: Ellison's finance chief warned him
       arrives_on: It got so
       place: bottom left
       at_about_s: 265.3
@@ -2269,7 +2269,7 @@ scenes:
     seconds: 1.5
     text:
       type: key phrase
-      words: Its first losing year
+      words: Oracle's first losing year
       arrives_on: its first
       place: lower band, full width
       at_about_s: 317.7
@@ -2404,7 +2404,7 @@ scenes:
     seconds: 2.18
     text:
       type: key phrase
-      words: Jacobs says it saved the company
+      words: The new database saved Oracle, Jacobs says
       arrives_on: Jacobs says
       place: bottom left
       at_about_s: 334.43
@@ -2791,7 +2791,7 @@ scenes:
     seconds: 1.82
     text:
       type: key phrase
-      words: 'Now he was the expert: our reading'
+      words: 'Now Ellison was the expert: our reading'
       arrives_on: expert himself
       place: top right
       at_about_s: 386.32
@@ -2830,7 +2830,7 @@ scenes:
   source_line: 'Facts: TechCrunch, 30 May 2012. Our reading.'
 - paragraph: 28
   scene: g4
-  headline: Stepping back
+  headline: '2014'
   spoken: In September 2014, after 37 years, Ellison gave up the chief executive's job and became chairman and technology chief. That summer, renting out computing power, the business OpenAI now uses, brought
     in less than 2 cents of every dollar Oracle sold.
   t0: 391.3
@@ -3271,7 +3271,7 @@ scenes:
     seconds: 6.18
     text:
       type: key phrase
-      words: Through Microsoft, as extra room
+      words: OpenAI came to Oracle through Microsoft
       arrives_on: side door
       place: bottom left
       at_about_s: 451.09
@@ -3529,7 +3529,7 @@ scenes:
     seconds: 1.5
     text:
       type: key phrase
-      words: Signed orders, $455bn
+      words: 'Signed, not yet delivered: $455bn'
       arrives_on: 455 billion
       place: top right
       at_about_s: 492.4
@@ -4213,7 +4213,7 @@ scenes:
     seconds: 1.5
     text:
       type: key phrase
-      words: 'Renting computing power: up 77%'
+      words: 'The part OpenAI uses: up 77%'
       arrives_on: rose 77
       place: top right
       at_about_s: 606.32
@@ -4283,7 +4283,7 @@ scenes:
     seconds: 3.27
     text:
       type: key phrase
-      words: 'Against it: signed orders'
+      words: 'Against the bill: signed orders'
       arrives_on: Against that bill
       place: bottom left
       at_about_s: 612.91
@@ -4352,7 +4352,7 @@ scenes:
     seconds: 2.91
     text:
       type: key phrase
-      words: All customers, not only OpenAI
+      words: Not only OpenAI's orders
       arrives_on: from all its
       place: bottom left
       at_about_s: 624.54
@@ -4400,7 +4400,7 @@ scenes:
   source_line: 'Facts: Oracle 10-Q filings, 11 December 2025, 11 September and 15 December 2026.'
 - paragraph: 39
   scene: i2
-  headline: Paying up front
+  headline: This time
   spoken: In 1991, Ellison had said " you pay a price for growing too rapidly", and this time Oracle is paying up front. From June to November 2026, for every 100 dollars of sales, Oracle spent 143 dollars
     on equipment and buildings. Even with some customers paying in advance, the building took far more cash than the business brought in.
   t0: 632.9
@@ -4744,11 +4744,10 @@ scenes:
     seconds: 3.64
     text:
       type: key phrase
-      words: 19 cents for each dollar
+      words: 'Owed: under a fifth of a year''s sales'
       arrives_on: 19 cents
       place: top right
       at_about_s: 679.09
-      number_style: O
     layout: photo
     rows:
     - c259
@@ -4850,7 +4849,7 @@ scenes:
   source_line: 'Facts: Oracle 10-K for the year to May 1994; Oracle 10-Q, 15 December 2026; our sums.'
 - paragraph: 42
   scene: i5
-  headline: Not one deal
+  headline: The whole company
   spoken: That debt isn't the cost of one deal, though. It's the whole company's, and it was already well over half that size before OpenAI used its computers. And there's one big difference from 1991.
     Oracle is making money now, with a profit of 9.7 billion dollars in the six months to November 2026. It can do that while the building takes all that cash, because a building's cost is counted against
     profit bit by bit, over the years it's in use.
@@ -5037,7 +5036,7 @@ scenes:
     seconds: 8.0
     text:
       type: key phrase
-      words: Its cost is charged bit by bit
+      words: A building's cost is charged bit by bit
       arrives_on: because
       place: lower band, full width
       at_about_s: 722.13
@@ -5068,7 +5067,7 @@ scenes:
     seconds: 2.18
     text:
       type: key phrase
-      words: Counted while it is in use
+      words: Counted while the building is used
       arrives_on: years it's
       place: top right
       at_about_s: 727.15
@@ -5097,7 +5096,7 @@ scenes:
     seconds: 2.91
     text:
       type: key phrase
-      words: It depends on customers paying
+      words: That profit depends on customers paying
       arrives_on: A profit like
       place: bottom left
       at_about_s: 728.55
@@ -5165,7 +5164,7 @@ scenes:
     seconds: 4.0
     text:
       type: key phrase
-      words: Paying for buildings it may not need
+      words: Oracle could pay for unneeded buildings
       arrives_on: So it could
       place: bottom left
       at_about_s: 740.91
@@ -5255,7 +5254,7 @@ scenes:
     seconds: 2.91
     text:
       type: key phrase
-      words: If they leave, he still owes
+      words: Guests leave, the man still owes
       arrives_on: If they leave
       place: bottom left
       at_about_s: 757.27
@@ -5305,7 +5304,7 @@ scenes:
     seconds: 4.0
     text:
       type: key phrase
-      words: Nearly all for data centres
+      words: Leases not yet started
       arrives_on: nearly all
       place: top right
       at_about_s: 766.02
@@ -5362,7 +5361,7 @@ scenes:
     seconds: 5.45
     text:
       type: key phrase
-      words: Leases against the deal
+      words: Leases against the OpenAI deal
       arrives_on: The leases run
       place: lower band, full width
       at_about_s: 773.27
@@ -5503,7 +5502,7 @@ scenes:
     seconds: 8.0
     text:
       type: figure
-      words: Resold at 12 percent more, Oracle says
+      words: Chips resold for 12 percent more, Oracle says
       arrives_on: says it
       place: lower band, full width
       at_about_s: 798.84
@@ -5529,7 +5528,7 @@ scenes:
   source_line: 'Facts: Oracle 10-K, 22 June 2026; Oracle call transcript, 14 December 2026.'
 - paragraph: 46
   scene: j4
-  headline: The pile shrank
+  headline: The order pile
   spoken: Demand hasn't stopped. In the three months to November 2026, Oracle signed 42 billion dollars of new cloud contracts, with Google, Meta and others. Even so, more orders left the pile than came
     in, and it shrank by about 26 billion dollars. Oracle gives two reasons. Some orders turned into sales, as it says happens every quarter. And it took some contracts out, because a US rule of November
     2026 restricts some advanced computing services for customers based in certain places. Its finance chief said new contracts replaced most of their value by the end of November, and the rest in early
@@ -5584,7 +5583,7 @@ scenes:
     seconds: 1.82
     text:
       type: key phrase
-      words: Google, Meta and others
+      words: 'New contracts: Google, Meta and others'
       arrives_on: Google
       place: bottom left
       at_about_s: 813.6
@@ -5914,7 +5913,7 @@ scenes:
     seconds: 2.91
     text:
       type: key phrase
-      words: What has to happen, in his words
+      words: What has to happen, in Ellison's words
       arrives_on: And Ellison has
       place: bottom left
       at_about_s: 868.54
@@ -5996,7 +5995,7 @@ scenes:
   source_line: 'Facts: CRN Asia, September 2025.'
 - paragraph: 49
   scene: k1
-  headline: Nobody knows yet
+  headline: A 2016 warning
   spoken: Nobody knows yet whether that will happen. Back in 2016, talking about his first big idea, Ellison gave those graduates a warning. "When people start telling you that you're crazy, you just might
     be on to the most important innovation in your life. Of course, the other possibility is you're crazy."
   t0: 884.54
@@ -6585,7 +6584,7 @@ scenes:
     seconds: 3.27
     text:
       type: key phrase
-      words: They could show the real terms
+      words: OpenAI's papers could show the terms
       arrives_on: could show
       place: bottom left
       at_about_s: 964.71

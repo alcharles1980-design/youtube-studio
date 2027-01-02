@@ -7,24 +7,24 @@ Years later, Ellison | = | "And in fact we did" | quote | R | cigw | c34 | D | c
 Q Larry Ellison;22 May 1997;Interview, Academy of Achievement
 Oracle brought out | = | First on sale: June 1979 | date | LB | migw | c31,c32 | D | a reel of half inch computer tape in a plain clear case being handed across a desk in 1979, two hands only, warm light !P
 G {"title":"First database on sale","points":[{"when":"June 1979","what":"Oracle","claim":"c31","on":"June 1979","state":"on"},{"when":"February 1982","what":"IBM","claim":"c32","on":"February 1982","state":""}]}
-and IBM's first | IBM's first | IBM's followed: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there
+and IBM's first | IBM's first | IBM came later: February 1982 | key phrase | BL | wigc | c31,c32 | D | a huge 1980s corporate computer hall with long rows of identical beige cabinets under white ceiling lights, nobody there
 S from June 1979 to February 1982
 = 14 | h2 | The first sale | Facts: Computer History Museum, 12 June 2007; Philippine Star, 26 November 2007.
 Being first didn't | = | First, but short of money | key phrase | BL | cigw | c31 | D | an old desk spike stacked high with curled unpaid bills on a cluttered 1970s desk, harsh lamp, writing not readable
 The first customer | = | First customer, 1979: the CIA | label | TR | wogc | c23 | D | a guarded steel gate and a lit guard hut on a lonely road through a dense Virginia wood at dusk, late 1970s, no signs
 The first copy | = | First copy: $48,000, by his 2007 account | figure | TR | cigw | c25 | D | a single reel of magnetic computer tape in its round plastic case on a grey government steel desk, narrow beam of light
-and Ellison said | nine months | Nine months to be paid, he said | figure | BL | cigc | c24 | D | a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
+and Ellison said | nine months | The payment took nine months, he said | figure | BL | cigc | c24 | D | a rusty roadside mailbox on a wooden post at the end of a gravel drive, its little door hanging open and empty inside, plain sides with nothing painted on them, fallen autumn leaves and first frost
 = 15 | h3 | Growing | Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.
-Then the company | = | Then it grew | key phrase | BL | wogw | c44 | D | a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows
+Then the company | = | Then Oracle grew | key phrase | BL | wogw | c44 | D | a long room full of new wooden desks still wrapped in brown paper with swivel chairs stacked upside down on top, empty of any machines, bright morning through tall windows
 "I never expected | = | "I never expected the company to grow beyond 50 people" | quote | R | cigw | c42 | D | a long coat rack in a small 1980s company entrance crowded with dozens of jackets on every hook, warm light
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Yet Mike Humphries | = | Mike Humphries, at Oracle in the 1980s | key phrase | TR | migc | c44 | D | a 1980s sales floor with rows of desks, beige telephones off their hooks and swivel chairs pushed back, late evening, nobody there
 remembered Ellison's goal | goal | The goal: double sales every year | figure | BL | cigw | c44 | D | stacks of gold coins on a dark table in a row, each stack twice as tall as the one before, warm light
-= 16 | h4 | A hurricane | Facts: transcript of the USC speech, 13 May 2016; Oracle 10-K for the year to May 1994.
+= 16 | h4 | Growing fast | Facts: transcript of the USC speech, 13 May 2016; Oracle 10-K for the year to May 1994.
 Ellison remembered running | = | Thousands of people | figure | BL | woaw | c45 | D | a vast 1980s company car park completely full of cars seen from high above at morning rush hour, mirrored company blocks beside it
 "growing so fast | = | "impossible for anyone to control" | quote | R | mogc | c45 | D | a 1980s work floor overflowing with desks squeezed into corridors, ringing beige telephones off their hooks and piles of folders everywhere, nobody there
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 "It was like | = | "It was like sailing in a hurricane" | quote | R | wogc | c45 | S | a small sailing boat heeling hard under a towering wall of dark green water in a violent storm, spray everywhere
 Q Larry Ellison;13 May 2016;Speaking at the University of Southern California
 Then, in 1986 | = | Public company, 1986 | date | TR | wigw | c43 | D | a crowded 1980s stock exchange trading floor from above with traders waving paper slips and old green screens, warm light, no readable boards !P
-to the public | the public | Shares now sold to the public | key phrase | BL | cigc | c43 | D | a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk
+to the public | the public | The public could now buy shares | key phrase | BL | cigc | c43 | D | a vintage brass stock ticker machine under a glass dome spilling a narrow curl of paper tape punched with tiny dots onto a dark wooden desk

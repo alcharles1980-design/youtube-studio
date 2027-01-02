@@ -74,7 +74,7 @@ scenes:
       where: Written statement
   - f: OpenAI turned to
     'on': side door
-    t: Through Microsoft, as extra room
+    t: OpenAI came to Oracle through Microsoft
     k: key phrase
     at: BL
     sh: m o g p c
@@ -206,7 +206,7 @@ scenes:
         colour: yellow
   - f: 455 billion
     'on': 455 billion
-    t: Signed orders, $455bn
+    t: 'Signed, not yet delivered: $455bn'
     k: key phrase
     at: TR
     sh: w o g p w
@@ -578,7 +578,7 @@ scenes:
     - c213
   - f: rose 77
     'on': rose 77
-    t: 'Renting computing power: up 77%'
+    t: 'The part OpenAI uses: up 77%'
     k: key phrase
     at: TR
     sh: m i g p w

@@ -80,7 +80,7 @@ scenes:
         state: ''
   - f: and IBM's first
     'on': IBM's first
-    t: 'IBM''s followed: February 1982'
+    t: 'IBM came later: February 1982'
     k: key phrase
     at: BL
     sh: w i g p c
@@ -127,7 +127,7 @@ scenes:
     - c25
   - f: and Ellison said
     'on': nine months
-    t: Nine months to be paid, he said
+    t: The payment took nine months, he said
     k: figure
     at: BL
     sh: c i g p c
@@ -142,7 +142,7 @@ scenes:
   pics:
   - f: Then the company
     'on': Then the company
-    t: Then it grew
+    t: Then Oracle grew
     k: key phrase
     at: BL
     sh: w o g p w
@@ -187,7 +187,7 @@ scenes:
   src: 'Facts: transcript of the USC speech, 13 May 2016; Computer History Museum, 12 June 2007.'
 - p: 16
   id: h4
-  headline: A hurricane
+  headline: Growing fast
   pics:
   - f: Ellison remembered running
     'on': Ellison remembered running
@@ -240,7 +240,7 @@ scenes:
     people: true
   - f: to the public
     'on': the public
-    t: Shares now sold to the public
+    t: The public could now buy shares
     k: key phrase
     at: BL
     sh: c i g p c
