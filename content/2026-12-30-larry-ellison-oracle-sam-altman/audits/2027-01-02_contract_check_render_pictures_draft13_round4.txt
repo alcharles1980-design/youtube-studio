@@ -1,0 +1,266 @@
+WARN  CLAIMS: c01 rests on a secondary source (Academy of Achievement, biography of Larry J. Elli): find the primary one
+WARN  CLAIMS: c02 rests on a secondary source (Academy of Achievement, biography of Larry J. Elli): find the primary one
+WARN  CLAIMS: c07 rests on a secondary source (Academy of Achievement, biography of Larry J. Elli): find the primary one
+WARN  CLAIMS: c11 rests on a secondary source (Academy of Achievement, biography of Larry J. Elli): find the primary one
+WARN  CLAIMS: c12 rests on a secondary source (Academy of Achievement, biography of Larry J. Elli): find the primary one
+WARN  CLAIMS: c15 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c16 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c22 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c24 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c25 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c35 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c36 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c37 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c38 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c39 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c40 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c41 rests on a secondary source (The Philippine Star, "Ellison recounts early days ): find the primary one
+WARN  CLAIMS: c42 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c45 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c47 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c48 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c56 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c57 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c58 rests on a secondary source (Academy of Achievement, biography of Larry J. Elli): find the primary one
+WARN  CLAIMS: c59 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c67 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c76 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c77 rests on a secondary source (Computer Business Review (now Tech Monitor), "Desp): find the primary one
+WARN  CLAIMS: c84 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c85 rests on a secondary source (InformationWeek, Bob Evans, "Oracle's Larry Elliso): find the primary one
+WARN  CLAIMS: c86 rests on a secondary source (InformationWeek, Bob Evans, "Oracle's Larry Elliso): find the primary one
+WARN  CLAIMS: c87 rests on a secondary source (TechCrunch, "Larry Ellison Has Learned To Embrace ): find the primary one
+WARN  CLAIMS: c88 rests on a secondary source (TechCrunch, "Larry Ellison Has Learned To Embrace ): find the primary one
+WARN  CLAIMS: c108 rests on a secondary source (Stars and Stripes, on the House Veterans' Affairs ): find the primary one
+WARN  CLAIMS: c113 rests on a secondary source (Tom's Hardware, "Elon Musk and Larry Ellison begge): find the primary one
+WARN  CLAIMS: c202 rests on a secondary source (Supreme Court, New York County, Ohio Carpenters' P): find the primary one
+WARN  CLAIMS: c203 rests on a secondary source (24/7 Wall St., "Oracle to Face Bondholders Who Say): find the primary one
+WARN  CLAIMS: c204 rests on a secondary source (24/7 Wall St., "Oracle to Face Bondholders Who Say): find the primary one
+WARN  CLAIMS: c205 rests on a secondary source (Insurance Journal (Reuters), "Oracle Sued by Bondh): find the primary one
+WARN  CLAIMS: c206 rests on a secondary source (Insurance Journal (Reuters), "Oracle Sued by Bondh): find the primary one
+WARN  CLAIMS: c237 rests on a secondary source (CRN Asia, "Oracle Q1 earnings: Ellison says AI inf): find the primary one
+WARN  CLAIMS: c238 rests on a secondary source (CRN Asia, "Oracle Q1 earnings: Ellison says AI inf): find the primary one
+WARN  CLAIMS: c239 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c240 rests on a secondary source (Larry Ellison, USC commencement address, 13 May 20): find the primary one
+WARN  CLAIMS: c253 rests on a secondary source (Network World, "Show kicks off with SNL skits, mel): find the primary one
+WARN  CLAIMS: c254 rests on a secondary source (Network World, "Show kicks off with SNL skits, mel): find the primary one
+WARN  CLAIMS: c255 rests on a secondary source (The New Zealand Herald, "Early Oracle: pizza and p): find the primary one
+WARN  CLAIMS: c256 rests on a secondary source (The New Zealand Herald, "Early Oracle: pizza and p): find the primary one
+WARN  CLAIMS: c257 rests on a secondary source (The New Zealand Herald, "Early Oracle: pizza and p): find the primary one
+WARN  CLAIMS: c274 rests on a secondary source (International Directory of Company Histories, "Ora): find the primary one
+WARN  CLAIMS: c293 rests on a secondary source (Oracle Corporation, Q1 FY2026 earnings call, 9 Sep): find the primary one
+PASS  CLAIMS: c51 worked out again: 5.441e+07 (stated 5.441e+07)
+PASS  CLAIMS: c52 worked out again: 3.652e+07 (stated 3.6523e+07)
+PASS  CLAIMS: c53 worked out again: 31.11 (stated 31.1)
+PASS  CLAIMS: c65 worked out again: 0.1927 (stated 0.1927)
+PASS  CLAIMS: c91 worked out again: 72.73 (stated 72.7)
+PASS  CLAIMS: c104 worked out again: 35.65 (stated 35.65)
+PASS  CLAIMS: c106 worked out again: 1.344e+11 (stated 1.34372e+11)
+PASS  CLAIMS: c129 worked out again: 6e+10 (stated 6e+10)
+PASS  CLAIMS: c131 worked out again: 0.8908 (stated 0.891)
+PASS  CLAIMS: c132 worked out again: 3 (stated 3)
+PASS  CLAIMS: c139 worked out again: 2.5e+10 (stated 2.5e+10)
+PASS  CLAIMS: c141 worked out again: 2.922 (stated 2.92)
+PASS  CLAIMS: c144 worked out again: 9.57e+10 (stated 9.57e+10)
+PASS  CLAIMS: c145 worked out again: 9.472 (stated 9.47)
+PASS  CLAIMS: c149 worked out again: 2.6e+10 (stated 2.6e+10)
+PASS  CLAIMS: c153 worked out again: 1.33e+10 (stated 1.33e+10)
+PASS  CLAIMS: c156 worked out again: 1.349e+11 (stated 1.34851e+11)
+PASS  CLAIMS: c159 worked out again: 2.678e+10 (stated 2.6776e+10)
+PASS  CLAIMS: c162 worked out again: 7.781e+10 (stated 7.7808e+10)
+PASS  CLAIMS: c163 worked out again: 1.733 (stated 1.733)
+PASS  CLAIMS: c165 worked out again: 143.2 (stated 143.2)
+PASS  CLAIMS: c168 worked out again: 0.2974 (stated 0.297)
+PASS  CLAIMS: c173 worked out again: 3.974e+10 (stated 3.9737e+10)
+PASS  CLAIMS: c176 worked out again: 1.617e+07 (stated 1.6169e+07)
+PASS  CLAIMS: c178 worked out again: 0.7823 (stated 0.782)
+PASS  CLAIMS: c220 worked out again: 3.34 (stated 3.34)
+PASS  CLAIMS: c244 worked out again: 7.11 (stated 7.1)
+PASS  CLAIMS: c245 worked out again: 66.4 (stated 66.4)
+PASS  CLAIMS: c250 worked out again: 9.256e+10 (stated 9.2562e+10)
+PASS  CLAIMS: c258 worked out again: 1.24e+07 (stated 1.2401e+07)
+PASS  CLAIMS: c259 worked out again: 19.27 (stated 19.27)
+PASS  CLAIMS: c266 worked out again: 4.59e+10 (stated 4.59e+10)
+PASS  CLAIMS: c268 worked out again: 8.995 (stated 8.995)
+PASS  CLAIMS: c272 worked out again: 8.687e+10 (stated 8.6869e+10)
+PASS  CLAIMS: c273 worked out again: 1.981e+08 (stated 1.98056e+08)
+PASS  CLAIMS: c286 worked out again: 2.981e+10 (stated 2.9814e+10)
+PASS  CLAIMS: c298 worked out again: 1.605 (stated 1.605)
+WARN  CLAIMS: 5 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     a third: "At 82, Ellison is still Oracle's executive chair and technology chief. In September 2026 he held 38."
+WARN     four: "Four years later, in 1990, Oracle's numbers stopped adding up. It had first reported a profit of 117"
+WARN     seven: "Seven months later, Oracle came in by the front door. On 21 January 2025, Ellison stood at the White"
+WARN     five: "The next day, OpenAI made public its own number for July's agreement, more than 300 billion dollars."
+WARN     three: "Three things could change that answer. Oracle expects that in the second half of its year to May 202"
+PASS  QUOTES: 30 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 102 of 102 spoken numbers are in the ledger (scope: all); 300 rows, 212 on primary sources
+WARN  QUOTE-GROUND: 1 finding(s), first: c116 value 500,000 is not written in its own quote: "the first of them are under construction in Texas. Each building is (python3 pipeline/qa/quote_ground.py content/2026-12-30-larry-ellison-oracle-sam-altman)
+PASS  XBRL-MATCH: 9 row(s) equal to the saved XBRL facts; 125 filing or source number(s) with no XBRL behind them (not checked here); 1 XBRL file(s) saved
+PASS  EVIDENCE: 263 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  CLAIM-WORDS: 13 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN     SCREEN: j4 (row c149, c150, c194) "The order pile": the voice says "some" ("rs. Oracle gives two reasons. Some orders turned into sales, as it says ha"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "$42bn of new cloud contracts, September to November 2026": the voice says "some" ("ns every quarter. And it took some contracts out, because a US rule of Nov"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "New contracts: Google, Meta and others": the voice says "some" ("ns every quarter. And it took some contracts out, because a US rule of Nov"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "More orders left than came in": the voice says "some" ("rs. Oracle gives two reasons. Some orders turned into sales, as it says ha"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "Signed orders": the voice says "some" ("rs. Oracle gives two reasons. Some orders turned into sales, as it says ha"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "First: orders became sales": the voice says "some" ("rs. Oracle gives two reasons. Some orders turned into sales, as it says ha"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "restricting the provision of certain advanced computing services": the voice says "some" ("le of November 2026 restricts some advanced computing services for custome"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "Value of the removed contracts, Oracle says": the voice says "some" ("ns every quarter. And it took some contracts out, because a US rule of Nov"), the screen does not
+WARN     SCREEN: j4 (row c149, c150, c194) "An order can leave without becoming a sale": the voice says "some" ("rs. Oracle gives two reasons. Some orders turned into sales, as it says ha"), the screen does not
+WARN     SCOPE: c150 "it took some contracts out, because a US rule of November 2026": its source says "expect", the paragraph does not
+WARN     SCOPE: c150 "an order can leave the pile without becoming a sale": its source says "expect", the paragraph does not
+WARN     SUM: c163 "At the end of November 2026, with Ellison still at the top, it owed 1 ": the row adds (c154 + c155) / (c130 + c160 - c161): say that the parts are taken together
+WARN     CASH: c183 "in sales that may never come after the buildings are paid for": "paid" is spoken, the row is revenue (sales), not cash
+WARN  COUNTERPARTY: 37 exception(s), each to be read by the fact-checker:
+WARN     c23: closed 1979-12-31
+WARN     c25: closed 1979-12-31
+WARN     c59: closed 1991-01-31
+WARN     c61: closed 1991-12-09
+WARN     c66: closed 1991-12-09
+WARN     c67: closed 1991-12-09
+WARN     c70: closed 1993-10-27
+WARN     c71: closed 1994-07-05
+WARN     c105: closed 2026-11-04
+WARN     c108: not a deal: a hearing before Congress, reviewed by source-researcher, 2026-12-30
+WARN     c110: OpenAI, none files: private company, its S-1 is confidential
+WARN     c114: OpenAI, none files: private company, its S-1 is confidential
+WARN     c115: OpenAI, none files: private company, its S-1 is confidential
+WARN     c120: OpenAI, none files: private company, its S-1 is confidential
+WARN     c121: OpenAI, none files: private company, its S-1 is confidential
+WARN     c122: not a deal: a search of a filing for a name, reviewed by source-researcher, 2026-12-31
+WARN     c123: OpenAI, none files: private company, its S-1 is confidential
+WARN     c124: OpenAI, none files: private company, its S-1 is confidential
+WARN     c133: not a deal: the total of leases not yet started, no landlord named, reviewed by source-researcher, 2026-12-31
+WARN     c142: not a deal: the total of all signed orders, no customer named, reviewed by source-researcher, 2026-12-31
+WARN     c171: closed 2026-11-04
+WARN     c172: closed 2026-11-04
+WARN     c174: closed 2026-11-04
+WARN     c189: not a deal: a total over many contracts, reviewed by source-researcher, 2026-12-30
+WARN     c191: closed 2026-12-14
+WARN     c206: closed 2025-09-26
+WARN     c225: TikTok USDS Joint Venture LLC, none files: private company
+WARN     c226: closed 2025-11-30
+WARN     c227: not a deal: a total in a filing, reviewed by source-researcher, 2026-12-30
+WARN     c228: closed 2026-09-30
+WARN     c232: closed 2026-05-31
+WARN     c267: not a deal: the finance chief on many contracts, no customer named, reviewed by source-researcher, 2026-12-31
+WARN     c292: OpenAI, none files: private company, its S-1 is confidential
+WARN     c293: OpenAI, none files: private company, its S-1 is confidential
+WARN     c294: not a deal: a remark on a government rule, no customer named
+WARN     c295: not a deal: the finance chief on all orders, no customer named
+WARN     c298: not a deal: a share of Oracle sales in 2014, years before OpenAI was a customer
+WARN  COUNTERPARTY: 2 deal row(s) with no current look at the other party's own filings (FAIL at upload for videos from 2026-12-29):
+WARN     c297 "Oracle spends on its own data centres and also takes long leases from outside da": needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files: why>" (or "closed <date>", or "not a deal: <why>")
+WARN     c299 "From June to November 2026 investors put new money into Oracle, through new shar": needs counterparty: and counterparty_checked: "<YYYY-MM-DD> <accession, or none files: why>" (or "closed <date>", or "not a deal: <why>")
+PASS  SOURCES-ROWS: every ledger row the script speaks (188 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 37 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 263 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 22 quote moments of Larry Ellison, first at word 51, longest stretch 673 words of 2702
+PASS  NAMES: every name in the script has been voiced before or is listed
+PASS  FIX-QUOTES: reviewed script = commit ba100705; no changed sentence
+PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
+FAIL  REVIEWED-VERSION: 2027-01-02_fact_review_draft13_r2.md read the current script and ledger but its verdict is not a pass (Fact integrity: FAIL): fix, then a new review
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob c3a278e7c5db8395e83750e4c746c104131f3e68)
+PASS  LINES: voice/lines.json says what script.md says (175 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (175 lines read)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-31_scorecard_draft12.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "accept the Oracle script as it stands, send the titles again, and the AI disclosure keep no."); the draft may have changed since
+PASS  VALUE_REVIEW: 2026-12-31_value_review_draft12.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "accept the Oracle script as it stands, send the titles again, and the AI disclosure keep no."); the draft may have changed since
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
+PASS  PICTURES: every one of the 53 paragraphs has a scene with pictures
+PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (1610 texts read, 1029 of them from the page and its graphics file)
+PASS  SCENES: the scene file passes scene_check.py plan
+PASS  SCENE-PAGE: the built page shows the 259 pictures of the scene file with their words; 259 made pictures without a label: the line at the end says it for all (P32); 16 takeaway lines left out by the builder's takeaway() rule
+WARN  SCENE-VALUES: w2.3: "$170m" is not the value of its row c59 (80,000,000) but another figure in the row's words: is it the right one?
+WARN  SCENE-VALUES: i2.4: "$143 spent on building per $100 of sales: our sum": shows "$100", and no ledger row holds it
+PASS  SCENE-VALUES: 54 drawn figures agree with their ledger rows, signs too; charts to scale, sums worked out
+PASS  SCENE-FACTS: 49 source lines over made pictures start "Facts:"
+WARN  SCENE-VOICE: h00.2 comes 1.5 s after its words
+WARN  SCENE-VOICE: h00.3 comes 1.5 s after its words
+WARN  SCENE-VOICE: h02.2 comes 1.3 s after its words
+WARN  SCENE-VOICE: h02.3 comes 2.7 s after its words
+WARN  SCENE-VOICE: h03.0 comes 1.8 s after its words
+WARN  SCENE-VOICE: h03.1 comes 2.0 s after its words
+WARN  SCENE-VOICE: h04.0 comes 2.8 s after its words
+WARN  SCENE-VOICE: pr1.0 comes 2.9 s after its words
+WARN  SCENE-VOICE: and 9 more: python3 pipeline/qa/scene_facts.py content/2026-12-30-larry-ellison-oracle-sam-altman
+PASS  SCENE-VOICE: 259 pictures timed on the voice as it is now
+WARN  NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml
+PASS  INFO-CHECK: every picture of the scene file has words to read
+PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-31, his recorded yes on the gate-4 rounds box)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: MOTION: h00.0 pushes in 1.5 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: MOTION: h00.1 pushes in 1.3 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: MOTION: h00.2 pushes in 1.45 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: MOTION: h01.0 pushes in 1.9 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: MOTION: h04.0 pushes in 1.35 times (at most 1.25: a gentle move)
+PASS  VARIETY: scene video: no layout limit; movement gentle (R18c)
+WARN  9 finding(s), first: CHART-COMPLETE: h01.0 is whole for only 2.04 s (a number picture needs 2.5 s)
+PASS  CHART-COMPLETE: 46 graphics, each whole with all its parts before it leaves
+PASS  GRAPHIC-EMPTY: 46 graphic frames, longest wait for a first figure or line 0.98 s
+PASS  CARD-OVERLAP: 46 drawn boxes inside the frame, none crossing another or a text (496 measured steps)
+FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
+FAIL  CARD-SOURCES h00: $300bn comes from row c121, c122, c123 (['10-q']), but the source line "OpenAI, 23 September 2025." names none of them
+FAIL  CARD-SOURCES h02: 150 comes from row c253, c267, c287 (['10-q']), but the source line "Network World, November 2007." names none of them
+WARN  NOTE FRAME: 5 finding(s), not binding for scene films, Albert 29 Dec 2026: hook/19.38s: bare 6%, cards 1 ; a card at (128,512) is 43% empty (over 40%) (pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_b2202126/frame_fill.txt)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: UNIQUE: h00.1 is replaced after 2.00 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: UNIQUE: h02.0 is replaced after 1.54 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: UNIQUE: h02.1 is replaced after 2.10 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: UNIQUE: h02.2 is replaced after 2.20 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: UNIQUE: h03.0 is replaced after 2.28 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: UNIQUE: h03.1 is replaced after 2.00 s (at least 2.5 s a picture)
+PASS  UNIQUE: 4.89 different pictures a paragraph, 213 scene pictures; longest scene picture 5.81 s, longest graphic 9.55 s; timed on the built page
+PASS  ARCHIVE: 0 archive item(s), 0 file(s), 0 chapter(s) with a real subject
+WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
+PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
+PASS  TEXTFIT: 496 step(s) measured, 2307 text boxes (pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_b2202126)
+PASS  CLIPS: 0 clip(s) (the most allowed is 10)
+PASS  SPEND: 82 costs row(s), $4.58 of $7.5; 28 job(s)
+PASS  DISCLOSURE: needed (259 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
+PASS  NEARCOPY: 259 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+PASS  SCENES: 259 pictures, 164 scene types (biggest 6%), 0 same-scene pair(s) within 30 s, 36 pair(s) anywhere look alike (advice)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: SHOTS: v5: number steps with no number_style of T|C|B|P|U|M|L|S|O|G: 2, e.g. P1 step 0 (None); P1 step 1 (None)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 8e0c29c2ca5b: SHOTS: v5: two neighbouring number steps in one style: 1, e.g. P1 step 2 and P1 step 3 (M)
+WARN  NOTE SHOTS: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: SHOTS: Promise uses 2 kind(s) (chart, photo); at least 3 are needed
+PASS  PACE (pictures_cloud_2026-12-30-larry-ellison-oracle-sam-altman_b2202126): PACE PASS (body, the page as filmed, 32.2 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  MEDIA-LISTED: 259 media file(s) loaded, 0 not listed or missing
+PASS  TIMINGS: voice/sentences.json matches the lines (175 sentences)
+PASS  LISTEN-BODY: 2027-01-01b_listen_body.md is saved and stamped with the current body timings
+WARN  LISTEN-BODY: 2027-01-01b_listen_close.md: 2 date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): 6:59.1 FORM? date: the 21st of January; 11:51.3 FORM? date: the 30th of November
+WARN  MONOTONY: flat stretches at 9:54.4-10:21.1 (video time); 6 limit(s) missed, provisional, ours, 24 Dec 2026, not a rule: 2027-01-01c_monotony_body.md
+PASS  SCRAPS: 2027-01-01_v3_scrap_check.md: the voice of the whole film as it is timed now, with no scrap or cut word (V18)
+FAIL  HOLDS: the plan holds one picture 4.9 s into the chapter break (14:20.6-14:25.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 9.4 s inside a chapter (12:47.4-12:56.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.6 s inside a chapter (9:06.9-9:15.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.6 s inside a chapter (13:40.6-13:49.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 8.1 s inside a chapter (6:48.7-6:56.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.5 s inside a chapter (3:40.4-3:48.0): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 7.4 s inside a chapter (9:36.9-9:44.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.5 s inside a chapter (5:46.9-5:53.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.4 s inside a chapter (3:57.0-4:03.4): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.4 s inside a chapter (11:13.7-11:20.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (11:47.6-11:53.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.1 s inside a chapter (11:30.7-11:36.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.1 s inside a chapter (13:19.0-13:25.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.9 s inside a chapter (5:03.4-5:09.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (13:02.0-13:07.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (0:46.7-0:52.3): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (4:06.8-4:12.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (10:12.1-10:17.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (12:23.4-12:28.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (12:32.6-12:38.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (1:52.5-1:57.9): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (12:38.2-12:43.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (12:03.6-12:08.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (1:27.1-1:32.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (4:48.7-4:53.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (7:50.5-7:55.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (13:55.1-14:00.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (0:52.6-0:57.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (6:26.8-6:31.8): add a step or a `frac` reveal on the last line (P20)
+PASS  OCR-PICTURES: no unasked lettering read in 259 pictures
+WARN  PICTURE-NOTE: 1 finding(s), first: 1 more pictures are doubtful against their note, for the art-director (e.g. or_p19_01) (python3 pipeline/qa/note_match.py content/2026-12-30-larry-ellison-oracle-sam-altman)
+WARN  LEGIBILITY: 1 finding(s), first: 43 screens put up words faster than they can be read; worst at 11:07 body time: 47 new words for 4.56 s (needs 14.1 s, 10.3 words a second) (python3 pipeline/qa/legibility.py content/2026-12-30-larry-ellison-oracle-sam-altman)
+FAIL  PICTURES-REVIEW: 2027-01-02_pictures_review_draft13_r2.md is stalescreen: Screen sha 231b5ee951d7 is not the screens now (b5f6f3a72ce9): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+
+6 FAIL, 117 WARN  (stage: render)
