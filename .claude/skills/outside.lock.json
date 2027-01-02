@@ -108,9 +108,9 @@
    "source": "iart-ai/motion-skills",
    "commit": "eaa7341",
    "licence": "MIT",
-   "computedHash": "22bda8c674306db7111b666fdee7b45eac5484c18139a334e7a214978f9e8428",
-   "date": "2027-01-01",
-   "why": "the name of one key reworded: it read as one of our rule numbers"
+   "computedHash": "366086759fd99768d23a08a396b0f5f862c816dfb4b908bc2b082d789c1b5ebc",
+   "date": "2027-01-02",
+   "why": "one garbled table row removed (After Effects shortcut, not used here), from the first review"
   }
  }
 }
