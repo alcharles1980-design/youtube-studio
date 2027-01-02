@@ -5866,10 +5866,10 @@ scenes:
 - paragraph: 48
   scene: j6
   headline: What has to happen
-  spoken: And Ellison has said what has to happen. On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence " is going to have
+  spoken: And Ellison has said what has to happen. On that same call in September 2025, he told investors that in the end, all the money being spent on training artificial intelligence "is going to have
     to be translated into products that are sold".
   t0: 868.49
-  dur: 16.0
+  dur: 15.63
   pictures:
   - file: visuals/backgrounds/or_p48_01.jpg
     from_words: And Ellison has
@@ -5914,8 +5914,8 @@ scenes:
       tone: cool
   - file: visuals/backgrounds/or_p48_03.jpg
     from_words: all the money
-    words: all the money being spent on training artificial intelligence "
-    seconds: 3.64
+    words: all the money being spent on training artificial intelligence "is going to
+    seconds: 4.36
     text:
       type: key phrase
       words: Money spent training AI
@@ -5933,15 +5933,15 @@ scenes:
       kind: photo
       tone: warm
   - file: visuals/backgrounds/or_p48_05.jpg
-    from_words: is going to
-    words: is going to have to be translated into products that are sold".
-    seconds: 4.36
+    from_words: have to be
+    words: have to be translated into products that are sold".
+    seconds: 3.27
     text:
       type: quote
       words: '"translated into products that are sold"'
       arrives_on: translated into
       place: right third
-      at_about_s: 881.77
+      at_about_s: 881.58
       who: Larry Ellison
       when: 9 September 2025
       where: On the results call, as reported by CRN
@@ -5962,7 +5962,7 @@ scenes:
   headline: A 2016 warning
   spoken: Nobody knows yet whether that will happen. Back in 2016, talking about his first big idea, Ellison gave those graduates a warning. "When people start telling you that you're crazy, you just might
     be on to the most important innovation in your life. Of course, the other possibility is you're crazy."
-  t0: 884.49
+  t0: 884.12
   dur: 19.33
   pictures:
   - file: visuals/backgrounds/or_p49_01.jpg
@@ -5974,7 +5974,7 @@ scenes:
       words: Nobody knows yet
       arrives_on: Nobody knows yet
       place: bottom left
-      at_about_s: 884.49
+      at_about_s: 884.12
     layout: photo
     rows:
     - c238
@@ -5994,7 +5994,7 @@ scenes:
       words: '2016: Ellison looks back on his first big idea'
       arrives_on: Back in 2016
       place: top right
-      at_about_s: 887.04
+      at_about_s: 886.67
       number_style: C
     layout: photo
     rows:
@@ -6015,7 +6015,7 @@ scenes:
       words: A warning to graduates. Not about AI
       arrives_on: a warning
       place: bottom left
-      at_about_s: 891.77
+      at_about_s: 891.4
     layout: photo
     rows:
     - c37
@@ -6035,7 +6035,7 @@ scenes:
       words: '"When people start telling you that you''re crazy"'
       arrives_on: '"When people start'
       place: right third
-      at_about_s: 893.27
+      at_about_s: 892.9
       who: Larry Ellison
       when: 13 May 2016
       where: Speaking at the University of Southern California
@@ -6059,7 +6059,7 @@ scenes:
       words: '"you just might be on to the most important innovation"'
       arrives_on: you just might
       place: right third
-      at_about_s: 896.18
+      at_about_s: 895.81
       who: Larry Ellison
       when: 13 May 2016
       where: Speaking at the University of Southern California
@@ -6083,7 +6083,7 @@ scenes:
       words: '"the other possibility is you''re crazy"'
       arrives_on: Of course, the
       place: right third
-      at_about_s: 900.91
+      at_about_s: 900.54
       who: Larry Ellison
       when: 13 May 2016
       where: Speaking at the University of Southern California
@@ -6105,7 +6105,7 @@ scenes:
   spoken: So is Larry Ellison heading for the same wall? On this record, our answer is no. What's the same is that his company is growing fast and needs other people's money to do it. What's different is
     where the danger lies. Last time, sales it had already reported came back out, it was losing money, and its banks were pulling back. This time it's making money, and from June to November 2026 investors
     put more in, at a price. But it owes far more for each dollar it sells, and the danger is still ahead, in sales that may never come after the buildings are paid for.
-  t0: 903.82
+  t0: 903.45
   dur: 38.92
   pictures:
   - file: visuals/backgrounds/or_p50_01.jpg
@@ -6117,7 +6117,7 @@ scenes:
       words: Heading for the same wall?
       arrives_on: So is Larry
       place: bottom left
-      at_about_s: 903.82
+      at_about_s: 903.45
     layout: photo
     rows:
     - c253
@@ -6137,7 +6137,7 @@ scenes:
       words: 'Same: fast growth, other people''s money'
       arrives_on: What's the same
       place: bottom left
-      at_about_s: 909.64
+      at_about_s: 909.27
     layout: photo
     rows:
     - c299
@@ -6157,7 +6157,7 @@ scenes:
       words: 'Different: where the danger lies'
       arrives_on: What's different is
       place: top right
-      at_about_s: 916.19
+      at_about_s: 915.82
     layout: photo
     rows:
     - c183
@@ -6177,7 +6177,7 @@ scenes:
       words: '1991'
       arrives_on: Last time, sales
       place: lower band, full width
-      at_about_s: 918.74
+      at_about_s: 918.37
       number_style: S
     layout: chart
     rows:
@@ -6244,7 +6244,7 @@ scenes:
       words: Losing money, banks pulling back
       arrives_on: losing money
       place: top right
-      at_about_s: 923.1
+      at_about_s: 922.73
     layout: photo
     rows:
     - c54
@@ -6264,7 +6264,7 @@ scenes:
       words: 'Six months: $9.7bn profit, $39.7bn from investors'
       arrives_on: This time it's
       place: lower band, full width
-      at_about_s: 926.01
+      at_about_s: 925.64
       number_style: O
     layout: photo
     rows:
@@ -6286,7 +6286,7 @@ scenes:
       words: Investors put more in, at a price
       arrives_on: investors put
       place: top right
-      at_about_s: 930.01
+      at_about_s: 929.64
     layout: photo
     rows:
     - c173
@@ -6306,7 +6306,7 @@ scenes:
       words: 'Heavier debt, danger still ahead: our reading'
       arrives_on: But it owes
       place: lower band, full width
-      at_about_s: 932.56
+      at_about_s: 932.19
       number_style: S
     layout: chart
     rows:
@@ -6378,7 +6378,7 @@ scenes:
       words: The danger is still ahead
       arrives_on: the danger
       place: top right
-      at_about_s: 936.56
+      at_about_s: 936.19
     layout: photo
     rows:
     - c183
@@ -6395,7 +6395,7 @@ scenes:
   headline: What could change it
   spoken: Three things could change that answer. Oracle expects that in the second half of its year to May 2028, its business will bring in more cash than its building takes. Its next results, expected
     on 11 March 2027, could show whether orders are leaving because customers can't pay. And OpenAI has filed papers to sell its shares, still confidential, which could show the real terms of the deal.
-  t0: 942.74
+  t0: 942.37
   dur: 24.73
   pictures:
   - file: visuals/backgrounds/or_p51_01.jpg
@@ -6407,7 +6407,7 @@ scenes:
       words: Three things to watch
       arrives_on: Three things could
       place: bottom left
-      at_about_s: 942.74
+      at_about_s: 942.37
     layout: photo
     rows:
     - c262
@@ -6427,7 +6427,7 @@ scenes:
       words: Second half of the year to May 2028
       arrives_on: Oracle expects that
       place: lower band, full width
-      at_about_s: 944.92
+      at_about_s: 944.55
       number_style: L
     layout: chart
     rows:
@@ -6461,7 +6461,7 @@ scenes:
       words: More cash in than building takes
       arrives_on: its business
       place: top right
-      at_about_s: 949.65
+      at_about_s: 949.28
     layout: photo
     rows:
     - c262
@@ -6481,7 +6481,7 @@ scenes:
       words: 11 March 2027, expected
       arrives_on: Its next results
       place: lower band, full width
-      at_about_s: 953.65
+      at_about_s: 953.28
       number_style: T
     layout: sum
     rows:
@@ -6510,7 +6510,7 @@ scenes:
       words: Are orders leaving unpaid?
       arrives_on: could show
       place: top right
-      at_about_s: 956.56
+      at_about_s: 956.19
     layout: photo
     rows:
     - c233
@@ -6530,7 +6530,7 @@ scenes:
       words: 3. OpenAI's share sale papers
       arrives_on: And OpenAI has
       place: bottom left
-      at_about_s: 960.2
+      at_about_s: 959.83
       number_style: O
     layout: photo
     rows:
@@ -6551,7 +6551,7 @@ scenes:
       words: OpenAI's papers could show the terms
       arrives_on: could show
       place: bottom left
-      at_about_s: 964.66
+      at_about_s: 964.29
     layout: photo
     rows:
     - c234
@@ -6568,7 +6568,7 @@ scenes:
   headline: How it ends
   spoken: In that 2016 speech, Ellison looked back on his own years in Silicon Valley. "Like any ongoing adventure, I have no idea how it ends," he said. Every figure here comes from a source named on screen,
     or is our own sum. This video is for education only, not investment advice. Do you think Oracle will get paid in time?
-  t0: 967.47
+  t0: 967.1
   dur: 21.81
   pictures:
   - file: visuals/backgrounds/or_p52_01.jpg
@@ -6580,7 +6580,7 @@ scenes:
       words: Looking back, 13 May 2016
       arrives_on: In that 2016
       place: bottom left
-      at_about_s: 967.47
+      at_about_s: 967.1
       number_style: C
     layout: photo
     rows:
@@ -6601,7 +6601,7 @@ scenes:
       words: '"I have no idea how it ends"'
       arrives_on: '"Like any ongoing'
       place: right third
-      at_about_s: 972.56
+      at_about_s: 972.19
       who: Larry Ellison
       when: 13 May 2016
       where: On his years in Silicon Valley
@@ -6625,7 +6625,7 @@ scenes:
       words: A named source, or our own sum
       arrives_on: Every figure here
       place: lower band, full width
-      at_about_s: 977.29
+      at_about_s: 976.92
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6643,7 +6643,7 @@ scenes:
       words: Educational only. Not investment advice.
       arrives_on: This video is
       place: lower band, full width
-      at_about_s: 982.74
+      at_about_s: 982.37
     layout: photo
     credit: ILLUSTRATION
     shot:
@@ -6661,7 +6661,7 @@ scenes:
       words: 'Your turn: will Oracle get paid in time?'
       arrives_on: Do you think
       place: left third
-      at_about_s: 986.01
+      at_about_s: 985.64
     layout: photo
     credit: ILLUSTRATION
     shot:
