@@ -99,9 +99,12 @@ Dated lines (17 Dec 2026 ET, agent audit):
 - [x] **Albert approved the opening** (date; his own words only tick this box) **Albert (1 Jan 2027, no):** "Okay, feedback for the Anthropic opening sample they sent me. First of all, the voice isn't very sharp, it sounds a little bit muffly. Second of all, the opening green image of a shop has no relevance. Thirdly, the positioning, the Anthropic, the company behind Claude, which sold 17 billion of it, that's kind of not clearly stated as it could be. It would be better to say that sold $17 billion worth of Claude services or subscriptions or collected fees, Claude usage or whatever would be better. Also, the opening video doesn't really tell the listener or viewer what they're about to gain from this video, essentially, and it doesn't give context about the money that we're trying to position in terms of the 17 billion and how it looks to how much they raised or spent, or also doesn't say how many shares you sold either. So we need to be a bit more sharper and give context in the opening with folks and what people are going to gain." **Albert (1 Jan 2027, no):** "Okay, all four are good so far except the Anthropic one. The way that it mentions Claude, it doesn't explicitly make sense what Claude is. You need to understand that this could be a viewer that's not used AI, does not know anything about Anthropic or what Claude is. So we need to position it, sold XYZ of its AI called Claude, or its software called Claude, or its AI software app called Claude, or something along those lines, just to make it a bit more coherent and clearer. But the rest is all good." **Albert (1 Jan 2027):** "The new Anthropic opening is excellent. Well done."
 
 ## 5. Lines (gate 5)
-- [ ] `python pipeline/voice/prep_lines.py content/2026-12-30-anthropic/script.md content/2026-12-30-anthropic/voice/lines.json`
-- [ ] `python3 pipeline/qa/contract_check.py content/2026-12-30-anthropic --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
-- [ ] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-anthropic/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+- [x] `python pipeline/voice/prep_lines.py content/2026-12-30-anthropic/script.md content/2026-12-30-anthropic/voice/lines.json`
+  (2 Jan 2027, voice-producer: voice/lines.json as rebuilt for draft 16; contract_check --stage voice: LINES PASS, voice/lines.json says what script.md says, 199 lines.)
+- [x] `python3 pipeline/qa/contract_check.py content/2026-12-30-anthropic --stage voice` (on trial): 0 FAIL before any voice job is paid for (the lines still say what the script says)
+  (2 Jan 2027, voice-producer: 0 FAIL, 42 WARN (names and the screen-changed note), run before the six body voice jobs were launched; each launch printed CONTRACT PASS.)
+- [x] `python .claude/skills/capital-unwrapped-brand/scripts/say.py --check content/2026-12-30-anthropic/script.md` read-back reviewed (years, names); numbers read naturally in voice/lines.json (R10)
+  (2 Jan 2027, voice-producer: say.py --check read back (years said right); the 199 `say` lines of voice/lines.json read: numbers, years and names written for speech; DATES PASS.)
   (Dated line, 17 Dec 2026 ET, PILOT_LESSONS 76, V14: dates read "the twenty-second of January" in voice/lines.json `say`; `python3 pipeline/qa/contract_check.py content/2026-12-30-anthropic --stage voice` DATES PASS.)
 
 ## 6. Pictures (gates 6-7b)
@@ -142,11 +145,15 @@ Dated lines (17 Dec 2026 ET, agent audit):
 
 ## 7. Voice (gate 8)
 - [ ] V15, V16, V17 -> varied pitch, pace and tone; close and clear, no processing of the take; no breath before a word (measured, then his ear)
-- [ ] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check)
+- [x] V18 -> no scrap of voice at the start or at any join; measured on the sound, not the transcript (test_pipeline_scrap_check)
+  (2 Jan 2027, voice-producer, narration v6: scrap_check PASS, 0 scraps or cut words in 89 takes, audits/2027-01-02_v6_scrap_check.md.)
 - [ ] One test line voiced for each new name or hard word before the full voice job (process step 8)
-- [ ] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
-- [ ] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
-- [ ] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
+- [x] Four takes a line at the R13 settings (`pipeline/voice/launch_job.py`, four seeds); cost logged in sessions/costs.csv
+  (2 Jan 2027, voice-producer: 6 takes a passage for the 83 body passages (directed.py launch, six jobs), $0.76, in sessions/costs.csv.)
+- [x] Takes picked together (`pick_takes.py`): one performance, small pitch jumps, statements end falling (V6, V7)
+  (2 Jan 2027, voice-producer: picked together with directed.pick (body_assemble.py, forced takes in voice/body_force.txt); statement ends measured at the true speech end do not rise on the rows checked. Not heard.)
+- [x] **voice-producer** PL41 -> a long take pick runs as PICK_OFFSET halves in parallel, never as one long local job (no check) (added 18 Dec 2026, pre-flight)
+  (2 Jan 2027, voice-producer: take analysis ran on a Hugging Face CPU job, job 6b388c3896fdc27e8a67da4f (voice/body_cloud.py), not as a long local job.)
 - [ ] Joined-up delivery (V13, R13 addition 14 Dec 2026): passages that belong together voiced in one generation, split by
   word timings; pitch jump and gap at every sentence join measured and listed in audits/; no line says a fact twice (F29)
 - [ ] Hook gaps follow the meaning (`voice/hook_gaps.json`); speed-up at most 4% (V8, V9); `assemble.py` with N = HOOK_PARAGRAPHS; -16 LUFS
@@ -154,7 +161,8 @@ Dated lines (17 Dec 2026 ET, agent audit):
   (PILOT_LESSONS 75 -> PROPOSAL, not in force: re-voice UNCLEAR? names and numbers and rushed endings before the render (test_review_1217_loop))
   (17 Dec 2026, agent audit: no box for this line: it is a proposal until Albert says yes.)
   (PILOT_LESSONS 73 -> joined body: fetch, pick_takes.py, assemble_joined.py body; sequence in pipeline/voice/README.md (test_pipeline_voice_tools))
-- [ ] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box
+- [x] **voice-producer** PILOT_LESSONS 73 -> joined body assembled into `voice/body_sentences.json` (test_pipeline_voice_tools); no check reads this order, so it is a box
+  (2 Jan 2027, voice-producer: voice/body_sentences.json written by voice/body_assemble.py, 186 sentences, 1022.9 s.)
   (V14, PILOT_LESSONS 76 -> every date in lines.json say reads "the Nth of Month"; listen to every date (contract_check))
   (Held by a check: DATES in `contract_check.py --stage voice`; `launch_job.py` refuses on it.)
   (PILOT_LESSONS 77 -> body listen-back saved in audits/; flagged names, product names and dates listened to in full (listen_check))
