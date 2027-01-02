@@ -1,0 +1,244 @@
+WARN  CLAIMS: c04 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c05 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c06 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c07 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c08 rests on a secondary source (Credo, fourth-quarter fiscal 2025 earnings call, 2): find the primary one
+WARN  CLAIMS: c09 rests on a secondary source (Credo, fourth-quarter fiscal 2026 earnings call, 1): find the primary one
+WARN  CLAIMS: c10 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c11 rests on a secondary source (Needham Growth Conference, 14 Jan 2026, Bill Brenn): find the primary one
+WARN  CLAIMS: c12 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c13 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c14 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c15 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c16 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c17 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c18 rests on a secondary source (BofA Global Technology Conference, 4 Jun 2026, Bil): find the primary one
+WARN  CLAIMS: c19 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c20 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c24 rests on a secondary source (Barclays Global Technology Conference, 11 Dec 2024): find the primary one
+WARN  CLAIMS: c25 rests on a secondary source (Needham Growth Conference, 14 Jan 2026, Bill Brenn): find the primary one
+WARN  CLAIMS: c34 rests on a secondary source (Credo, third-quarter fiscal 2026 earnings call, 2 ): find the primary one
+WARN  CLAIMS: c69 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c70 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c74 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c75 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c76 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c89 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c90 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c91 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c92 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c93 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c94 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c99 rests on a secondary source (Barclays Global Technology Conference, 11 Dec 2024): find the primary one
+WARN  CLAIMS: c109 rests on a secondary source (Credo, third-quarter fiscal 2023 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c110 rests on a secondary source (Credo, third-quarter fiscal 2023 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c111 rests on a secondary source (Credo, third-quarter fiscal 2023 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c116 rests on a secondary source (Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar): find the primary one
+WARN  CLAIMS: c117 rests on a secondary source (Broadcom Inc., Q1 fiscal 2026 earnings call, 4 Mar): find the primary one
+WARN  CLAIMS: c119 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c120 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c121 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c122 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c123 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c124 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c140 rests on a secondary source (Credo, first-quarter fiscal 2027 earnings call, 1 ): find the primary one
+WARN  CLAIMS: c141 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c147 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c216 rests on a secondary source (Goldman Sachs Communacopia + Technology Conference): find the primary one
+WARN  CLAIMS: c217 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c228 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c229 rests on a secondary source (phoenixNAP, "What Is a Computer Rack or Server Rac): find the primary one
+WARN  CLAIMS: c230 rests on a secondary source (IBM, "What is a hyperscale data center?"): find the primary one
+WARN  CLAIMS: c234 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c241 rests on a secondary source (Barclays Global Technology Conference, 9 Dec 2026,): find the primary one
+WARN  CLAIMS: c246 rests on a secondary source (Barclays Global Technology Conference, 10 Dec 2025): find the primary one
+WARN  CLAIMS: c257 rests on a secondary source (Credo, second-quarter fiscal 2027 earnings call, 1): find the primary one
+WARN  CLAIMS: c259 rests on a secondary source (BofA Global Technology Conference, 4 Jun 2026, Bil): find the primary one
+PASS  CLAIMS: c45 worked out again: 2.755e+08 (stated 2.75496e+08)
+PASS  CLAIMS: c46 worked out again: 1.028 (stated 1.028)
+PASS  CLAIMS: c47 worked out again: 2.647e+08 (stated 2.64693e+08)
+PASS  CLAIMS: c48 worked out again: 2.251e+08 (stated 2.25143e+08)
+PASS  CLAIMS: c49 worked out again: 17.57 (stated 17.57)
+PASS  CLAIMS: c50 worked out again: 3.449e+08 (stated 3.44882e+08)
+PASS  CLAIMS: c51 worked out again: -23.25 (stated -23.25)
+PASS  CLAIMS: c52 worked out again: 1.581e+08 (stated 1.58071e+08)
+PASS  CLAIMS: c53 worked out again: 6.482e+07 (stated 6.48227e+07)
+PASS  CLAIMS: c54 worked out again: 7.808e+07 (stated 7.80759e+07)
+PASS  CLAIMS: c55 worked out again: 4.288e+07 (stated 4.28843e+07)
+PASS  CLAIMS: c56 worked out again: 1.587e+08 (stated 1.58735e+08)
+PASS  CLAIMS: c57 worked out again: 1.475e+08 (stated 1.47542e+08)
+PASS  CLAIMS: c58 worked out again: 1.341e+08 (stated 1.34121e+08)
+PASS  CLAIMS: c59 worked out again: 6.424 (stated 6.42)
+PASS  CLAIMS: c77 worked out again: 22.97 (stated 22.97)
+PASS  CLAIMS: c78 worked out again: 540.2 (stated 540.19)
+PASS  CLAIMS: c100 worked out again: 12.54 (stated 12.54)
+PASS  CLAIMS: c107 worked out again: -40.87 (stated -40.87)
+PASS  CLAIMS: c143 worked out again: 97.37 (stated 97.4)
+PASS  CLAIMS: c155 worked out again: 3.745 (stated 3.745)
+PASS  CLAIMS: c175 worked out again: 819.7 (stated 819.67)
+PASS  CLAIMS: c189 worked out again: 1.999e+08 (stated 1.9987e+08)
+PASS  CLAIMS: c190 worked out again: 1.126e+08 (stated 1.12571e+08)
+PASS  CLAIMS: c191 worked out again: 77.55 (stated 77.55)
+PASS  CLAIMS: c192 worked out again: 1.126e+08 (stated 1.12571e+08)
+PASS  CLAIMS: c193 worked out again: -42.42 (stated -42.42)
+PASS  CLAIMS: c194 worked out again: 1.868e+08 (stated 1.86811e+08)
+PASS  CLAIMS: c195 worked out again: 6.99 (stated 6.99)
+PASS  CLAIMS: c196 worked out again: 6.482e+07 (stated 6.48227e+07)
+PASS  CLAIMS: c197 worked out again: 6.433e+07 (stated 6.43265e+07)
+PASS  CLAIMS: c198 worked out again: 2.722e+08 (stated 2.72162e+08)
+PASS  CLAIMS: c199 worked out again: 2.326e+08 (stated 2.32612e+08)
+PASS  CLAIMS: c200 worked out again: -4.775e+07 (stated -4.77487e+07)
+PASS  CLAIMS: c201 worked out again: 8.73e+07 (stated 8.72986e+07)
+PASS  CLAIMS: c202 worked out again: 85.47 (stated 85.47)
+PASS  CLAIMS: c215 worked out again: 6.919 (stated 6.919)
+PASS  CLAIMS: c222 worked out again: 6 (stated 6)
+PASS  CLAIMS: c223 worked out again: 0.1971 (stated 0.1971)
+PASS  CLAIMS: c224 worked out again: 1.374 (stated 1.374)
+PASS  CLAIMS: c225 worked out again: 2 (stated 2)
+PASS  CLAIMS: c233 worked out again: 5.571 (stated 5.571)
+PASS  CLAIMS: c235 worked out again: 10 (stated 10)
+PASS  CLAIMS: c252 worked out again: 1.008e+07 (stated 1.008e+07)
+PASS  CLAIMS: c253 worked out again: 2.752e+08 (stated 2.75168e+08)
+PASS  CLAIMS: c255 worked out again: 4.406e+08 (stated 4.40588e+08)
+PASS  CLAIMS: c261 worked out again: 1.503 (stated 1.503)
+WARN  CLAIMS: 2 amount(s) written in words have no row. The check cannot tell a figure from a turn of phrase, so read each: a figure needs a row whose "says" holds it:
+WARN     seven: "For some, seven is already too short. Oracle, the company with the buckets, came to Credo wanting it"
+WARN     two: "Two things should tell us more. Marvell expects its cables to be on general sale in the first three "
+PASS  QUOTES: 13 quotation(s) in the script are in the ledger, word for word
+PASS  CLAIMS: 82 of 82 spoken numbers are in the ledger (scope: all); 261 rows, 158 on primary sources
+WARN  QUOTE-GROUND: 1 finding(s), first: c136 value 650,000,000 is not written in its own quote: "Revenue is expected to be between $645.0 million and $655.0 mil (python3 pipeline/qa/quote_ground.py content/2026-12-30-credo-cable-elon-musk-ai)
+PASS  XBRL-MATCH: 5 row(s) equal to the saved XBRL facts; 88 filing or source number(s) with no XBRL behind them (not checked here); 1 XBRL file(s) saved
+PASS  EVIDENCE: 214 claim row(s) have their evidence file on disk with the recorded sha256
+WARN  CLAIM-WORDS: 7 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
+WARN     SCREEN: c2b (row c79, c80, c81) "2008: Credo founded": the voice says "helped" ("vell in August 2008, and both helped found Credo that year."), the screen does not
+WARN     SCREEN: c3c (row c101) "Credo files": the voice says "some" ("omer had cut its forecast for some Credo products, "for reasons Credo unde"), the screen does not
+WARN     SCREEN: c3c (row c101) "Credo Form 8-K, 14 February 2023": the voice says "some" ("omer had cut its forecast for some Credo products, "for reasons Credo unde"), the screen does not
+WARN     SCREEN: c3c (row c101) "largest customer has reduced its demand forecast for certain Credo pro": the voice says "some" ("omer had cut its forecast for some Credo products, "for reasons Credo unde"), the screen does not
+WARN     SCREEN: c3c (row c101) "for reasons Credo understands are unrelated to Credo's performance": the voice says "some" ("omer had cut its forecast for some Credo products, "for reasons Credo unde"), the screen does not
+WARN     SCREEN: c3c (row c101) "Not Credo's performance, Credo said": the voice says "some" ("omer had cut its forecast for some Credo products, "for reasons Credo unde"), the screen does not
+WARN     SCREEN: c6c (row c142, c245) "Light parts": the voice says "some" ("Credo already sold some parts for light, and now it would own t"), the screen does not
+WARN  COUNTERPARTY: 13 exception(s), each to be read by the fact-checker:
+WARN     c05: not a deal: one unnamed customer's share of a quarter, reviewed by source-researcher, 2026-12-31
+WARN     c131: closed 2026-07-06
+WARN     c142: closed 2026-05-28
+WARN     c144: closed 2025-09-29
+WARN     c145: closed 2026-02-25
+WARN     c151: closed 2026-05-02
+WARN     c152: closed 2026-05-02
+WARN     c153: closed 2026-05-02
+WARN     c162: not a deal: a supplier named in the annual report, reviewed by source-researcher, 2026-12-30
+WARN     c182: closed 2026-02-02
+WARN     c206: closed 2026-05-28
+WARN     c245: closed 2026-05-28
+WARN     c258: closed 2026-05-28
+PASS  COUNTERPARTY: 11 deal row(s), each with a current look at the other party's filings
+PASS  SOURCES-ROWS: every ledger row the script speaks (229 phrases) is named in its Sources section
+PASS  VALUE: brief.md says three things the viewer can explain after watching
+PASS  VALUE: 44 piece(s) of our own analysis in the ledger (kind: own: a sum worked out from sourced rows, or a kept result of our own research)
+PASS  VALUE: 214 row(s) rest on data or a page we pulled and kept (research/data/ with its manifest, or research/sources/)
+PASS  STORY: 8 quote moments of Bill Brennan, first at word 284, longest stretch 852 words of 2825
+WARN  NAMES: 22 name(s) the voice has not said before. Voice one test line for each and listen; then add it to pipeline/voice/known_names.txt, or add a respelling (pipeline/voice/prep_lines.py CB, say.py PRON):
+WARN     AI: "We think it's xAI, Elon Musk's AI company."
+WARN     Barclays: "The next day, Brennan was back on stage at the Barclays conference."
+WARN     Bill: "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales "
+WARN     Brennan: "In 2023 Credo's chief, Bill Brennan, saw his largest customer cut its forecast, and sales "
+WARN     Broadcom: "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack "
+WARN     Cheng: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Credo: "In the three months to October 2026, the cable company Credo made about 275 million dollar"
+WARN     Customer: "He didn't name it there, and the filing says only Customer A."
+WARN     DustPhotonics: "On 13 April 2026, months before that day on stage, Credo announced it was buying DustPhoto"
+WARN     Elon: "We think it's xAI, Elon Musk's AI company."
+WARN     Hock: "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack "
+WARN     Lam: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Lawrence: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Manley: "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becom"
+WARN     Marvell: "Job Lam and Lawrence Cheng both left the chip company Marvell in August 2008, and both hel"
+WARN     Merzouk: "Massine Merzouk, who was assisting xAI from X, Musk's social network, put it this way: the"
+WARN     Mesh: "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for"
+WARN     Musk: "We think it's xAI, Elon Musk's AI company."
+WARN     Nasdaq: "In between, in January 2022, its shares started trading on the Nasdaq stock market."
+WARN     Optical: "On 6 July 2026 it took over Mesh Optical, which makes links of light for data centres, for"
+WARN     Oracle: "Steve Manley, a network engineer at Oracle, says what wasn't a problem in one system becom"
+WARN     Tan: "In March 2026 its chief, Hock Tan, said Broadcom was fine with light for linking one rack "
+PASS  FIX-QUOTES: reviewed script = commit 6d8b5144; no changed sentence
+PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
+FAIL  SCREEN-CHANGED: 2027-01-02_fact_review_draft15_r2.md: Screen sha 2ca3f9e918cb is not the screens now (28083fcea943): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 599e7a990106d516a7a57bf7d45362139c2b53d5)
+PASS  LINES: voice/lines.json says what script.md says (173 lines)
+PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (173 lines read)
+PASS  GATE-4: every box of status.md section 4 is ticked, waived with a reason, or carries Albert's word in the form **Albert (D Mon YYYY):** "his words"
+PASS  SCORECARD: 2026-12-31_scorecard_draft14.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
+PASS  VALUE_REVIEW: 2026-12-31_value_review_draft14.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "1. Yes"); the draft may have changed since
+PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
+PASS  PICTURES: every one of the 48 paragraphs has a scene with pictures
+PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (1854 texts read, 1110 of them from the page and its graphics file)
+PASS  SCENES: the scene file passes scene_check.py plan
+PASS  SCENE-PAGE: the built page shows the 293 pictures of the scene file with their words; 292 made pictures without a label: the line at the end says it for all (P32); 28 takeaway lines left out by the builder's takeaway() rule
+WARN  SCENE-VALUES: c1q.0: "400G" is not the value of its row c220 (7) but another figure in the row's words: is it the right one?
+WARN  SCENE-VALUES: c1q.0: "800G" is not the value of its row c225 (2) but another figure in the row's words: is it the right one?
+PASS  SCENE-VALUES: 62 drawn figures agree with their ledger rows, signs too; charts to scale, sums worked out
+PASS  SCENE-FACTS: 61 source lines over made pictures start "Facts:"
+WARN  SCENE-VOICE: h00.2 comes 1.1 s after its words
+WARN  SCENE-VOICE: pr4.1 comes 1.2 s after its words
+WARN  SCENE-VOICE: c1h.0 comes 1.5 s after its words
+WARN  SCENE-VOICE: c1h.1 comes 2.1 s after its words
+WARN  SCENE-VOICE: c1k.3 comes 1.6 s after its words
+WARN  SCENE-VOICE: c1l.0 comes 1.4 s after its words
+WARN  SCENE-VOICE: c1o.2 comes 1.0 s after its words
+WARN  SCENE-VOICE: c1t.0 comes 1.6 s after its words
+WARN  SCENE-VOICE: and 21 more: python3 pipeline/qa/scene_facts.py content/2026-12-30-credo-cable-elon-musk-ai
+PASS  SCENE-VOICE: 293 pictures timed on the voice as it is now
+WARN  NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml
+PASS  INFO-CHECK: every picture of the scene file has words to read
+PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-31, his recorded yes on the gate-4 rounds box)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: MOTION: h00.2 pushes in 1.45 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: MOTION: h02.2 pushes in 1.6 times (at most 1.25: a gentle move)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: MOTION: h03.2 pushes in 1.3 times (at most 1.25: a gentle move)
+PASS  VARIETY: scene video: no layout limit; movement gentle (R18c)
+WARN  20 finding(s), first: CHART-COMPLETE: h01.0 is whole for only 1.66 s (a number picture needs 2.5 s)
+PASS  CHART-COMPLETE: 84 graphics, each whole with all its parts before it leaves
+PASS  GRAPHIC-EMPTY: 84 graphic frames, longest wait for a first figure or line 0.60 s
+PASS  CARD-OVERLAP: 84 drawn boxes inside the frame, none crossing another or a text (558 measured steps)
+FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
+PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
+WARN  NOTE FRAME: 13 finding(s), not binding for scene films, Albert 29 Dec 2026: body/59.23s: bare 46%, cards 0 ; 46% of the frame is bare background (over 45%) (pictures_cloud_2026-12-30-credo-cable-elon-musk-ai_2e6f2efc/frame_fill.txt)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: UNIQUE: h00.1 is replaced after 2.00 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: UNIQUE: h03.0 is replaced after 2.22 s (at least 2.5 s a picture)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: UNIQUE: h03.1 is replaced after 2.00 s (at least 2.5 s a picture)
+PASS  UNIQUE: 6.10 different pictures a paragraph, 209 scene pictures; longest scene picture 5.97 s, longest graphic 8.01 s; timed on the built page
+PASS  ARCHIVE: 1 archive item(s), 1 file(s), 0 chapter(s) with a real subject
+WARN  NOTE ARCHIVE: chapter "Chapter 1: Eighteen racks" only names Musk (on-screen words or headline; no picture shown or tagged as that person) and has no archive item: look that nobody is shown
+WARN  NOTE ARCHIVE: chapter "Hook" only names Musk (on-screen words or headline; no picture shown or tagged as that person) and has no archive item: look that nobody is shown
+WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
+PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
+PASS  TEXTFIT: 558 step(s) measured, 2144 text boxes (pictures_cloud_2026-12-30-credo-cable-elon-musk-ai_2e6f2efc)
+PASS  CLIPS: 0 clip(s) (the most allowed is 10)
+PASS  SPEND: 114 costs row(s), $5.76 of $7.5; 34 job(s)
+PASS  DISCLOSURE: needed (292 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
+PASS  NEARCOPY: 293 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+PASS  SCENES: 293 pictures, 106 scene types (biggest 12%), 0 same-scene pair(s) within 30 s, 214 pair(s) anywhere look alike (advice)
+WARN  NOTE opening approved by Albert 1 Jan 2027, film 9c9a1456f105: SHOTS: v5: neighbouring passages must differ in framing or light at the cut: 1, e.g. P1 to P2 (cr_p01_hall, cr_p02_boxed: wide, cool)
+PASS  SHOTS: 293 of 293 pictures labelled, 10 chapter(s), 9 framing+kind combinations
+PASS  PACE (pictures_cloud_2026-12-30-credo-cable-elon-musk-ai_2e6f2efc): PACE PASS (body, the page as filmed, 36.2 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  MEDIA-LISTED: 293 media file(s) loaded, 0 not listed or missing
+PASS  TIMINGS: voice/sentences.json matches the lines (173 sentences)
+PASS  LISTEN-BODY: 2027-01-01b_listen_body.md is saved and stamped with the current body timings
+WARN  LISTEN-BODY: 2027-01-01b_listen_close.md: 2 date / name sentence(s) not heard in their spoken form; re-pick or re-voice, or answer each by ear in audits/<date>_listen_close_answers.yaml (t0, heard, reason): 7:51.8 FORM? name: xAI; 14:56.4 FORM? date: the 30th of December
+WARN  MONOTONY: flat stretches at 1:55.1-2:23.7, 3:00.3-3:19.5 (video time); 6 limit(s) missed, provisional, ours, 24 Dec 2026, not a rule: 2027-01-01b_monotony_body.md
+PASS  SCRAPS: 2027-01-01_v8_scrap_check.md: the voice of the whole film as it is timed now, with no scrap or cut word (V18)
+WARN  HOLDS: the plan holds one picture 7.8 s inside a chapter (11:50.7-11:58.5): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.6 s inside a chapter (13:40.2-13:46.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 6.4 s inside a chapter (8:29.4-8:35.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (15:26.2-15:31.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (10:52.8-10:58.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.4 s inside a chapter (5:34.3-5:39.7): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (15:34.4-15:39.6): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (13:35.0-13:40.1): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.1 s into the chapter break (15:39.7-15:43.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 3.6 s into the chapter break (1:12.2-1:15.7): add a step or a `frac` reveal on the last line (P20)
+PASS  OCR-PICTURES: no unasked lettering read in 292 pictures
+WARN  PICTURE-NOTE: 1 finding(s), first: 13 more pictures are doubtful against their note, for the art-director (e.g. cr_p29_05, cr_p02_boxed, cr_p03_pair, cr_p40_01, cr_p18_08, cr_p26_01, cr_p37_05, cr_p05_01) (python3 pipeline/qa/note_match.py content/2026-12-30-credo-cable-elon-musk-ai)
+WARN  LEGIBILITY: 2 finding(s), first: 1 texts are too small for a phone (smallest 19 px at 720p): "Photo: NASA / Tony Gray and Tim Terry" 19 px (python3 pipeline/qa/legibility.py content/2026-12-30-credo-cable-elon-musk-ai)
+FAIL  PICTURES-REVIEW: 2027-01-02_pictures_review_draft15_r5.md is stalescreen: Screen sha 6618f3cc8c32 is not the screens now (28083fcea943): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
+
+3 FAIL, 99 WARN  (stage: render)
