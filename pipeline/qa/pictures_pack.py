@@ -183,7 +183,10 @@ def variety_into_map(video, out, work=None):
     import variety_check
     fails, lines = variety_check.run(video, work=work)
     head = (f'VARIETY FAIL ({len(fails)} problems: ' + ' | '.join(l.split('VARIETY', 2)[-1].strip()[:80] for l in lines if l.startswith('FAIL'))[:300] + '; python3 pipeline/qa/variety_check.py content/<folder>)') if fails else 'VARIETY PASS (' + lines[-1][:120] + ')'
-    t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head); return not fails
+    t = m.read_text().split('\n'); t.insert(4, head); m.write_text('\n'.join(t)); print(head)
+    for l in lines:
+        if 'opening approved by Albert' in l: print(l)
+    return not fails
 
 def r18_into_map(video, work, out, real=None):
     """(20 Dec 2026, R18) the imagery checks on the pack, as UNIQUE / ARCHIVE / MOTION / LAYOUT / TEXTFIT lines in map.md's header (after PACE, INFO, FRAME, VARIETY). Strict (FAIL) for R18
@@ -205,6 +208,8 @@ def r18_into_map(video, work, out, real=None):
     for label, fn in (('UNIQUE', lambda v: unique_images.run(v, work=work)), ('ARCHIVE', lambda v: archive_sources.run(real)), ('MOTION', lambda v: motion_check.run(v, probe if probe.exists() else None, measure_video=real)), ('LAYOUT', layout_variety.run), ('TEXTFIT', tf)):
         try: f, w, i = fn(video)
         except Exception as e: f, w, i = [], [], ''; skipped[label] = f'could not run: {type(e).__name__}: {str(e)[:100]}'
+        for x in w:
+            if 'opening approved by Albert' in x: print(x)
         if label == 'MOTION' and any('could not read' in x for x in f): skipped[label] = next(x for x in f if 'could not read' in x)[:150]
         res[label] = (f, i)
     lines = []

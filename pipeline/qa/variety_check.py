@@ -158,7 +158,7 @@ def run_scenes(v, at='film', work=None):
     import scene_plan
     kinds = [x['type'] for x in scene_plan.plan(v)['layouts']]; n = len(kinds)
     count = {k: kinds.count(k) for k in dict.fromkeys(kinds)}; fails = []; i = 0
-    pending = []
+    pending, notes = [], []
     own = scene_plan.filmed(v)      # the limits Albert accepted on 28 Dec 2026: no limit on full-screen pictures for a video filmed from the scene file
     while i < n and not own:
         j = i
@@ -172,10 +172,10 @@ def run_scenes(v, at='film', work=None):
         # the gate before filming: without a page built by this very run (WORK/page.html) there is nothing to read yet; an older pack's page is not this film
         if at == 'plan' and not (work and (pathlib.Path(work) / 'page.html').is_file()):
             pending = ['VARIETY MOTION: not measured at this gate (no built page yet): it is measured on the built page by the pictures pack and by contract_check']
-        else: fails += scene_drawn.motion(v, work)[0]
+        else: moved, notes, _ = scene_drawn.motion(v, work); fails += moved
     else: fails.append('MOTION: visuals/SCENES.yaml has no camera field, so the share of one camera move was NOT measured (only Albert may drop this rule)')
     lines = ['VARIETY layout share of pictures: ' + ', '.join(f'{k} {c / n:.0%}' for k, c in sorted(count.items(), key=lambda x: -x[1]))] + ['FAIL VARIETY ' + x for x in fails]
-    return fails, pending + lines + [f'VARIETY: {"FAIL" if fails else "PASS"}: {len(fails)} problems in {n} pictures' + (', movement not yet measured' if pending else '')]
+    return fails, notes + pending + lines + [f'VARIETY: {"FAIL" if fails else "PASS"}: {len(fails)} problems in {n} pictures' + (', movement not yet measured' if pending else '')]
 
 
 def main(a):

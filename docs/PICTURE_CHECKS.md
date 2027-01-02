@@ -42,3 +42,26 @@ its own note among all the video's notes. No captioner was tried. It catches a p
   four known words is not measured.
 - Legibility reads the body page, not the hook page, and the words the drawing code writes; `ch_`/`cv_` pictures made by
   other code are reported as unmeasured.
+
+## The approved opening (1 Jan 2027; ours, from the main chat's brief)
+
+Three other checks treat an opening Albert approved differently: the push-in of MOTION, UNIQUE, and the v5 rules of
+SHOTS (scene films only; their numbers are in `channel/imagery_targets.json` and are unchanged). The opening has its
+own gate: its checks, its fresh review and his word. So a finding about hook pictures alone prints as
+`NOTE opening approved by Albert <date>, film <sha>: ...` and does not FAIL. Code: `pipeline/qa/opening_ok.py`.
+
+All of these must hold, else the finding is a FAIL as before:
+- His yes on the box "Albert approved the opening" was recorded with `scripts/approve.py record` and still stands (no
+  later no or not yet). A topic-message yes does not count: there was no film then.
+- The ledger (`memory/APPROVALS.md`) has the film row beside it (yes/no column `opening`: the film's sha256 and a hash
+  of the opening). `record` writes it. For a yes recorded before this, run
+  `python3 scripts/approve.py opening-version content/<folder>`. Both take the film from the video's
+  `audits/*_pre_albert_opening.md` of before his answer, and refuse if the hook is no longer the one in that film.
+- The opening is unchanged: hook scenes of `visuals/SCENES.yaml`, their picture files, the hook's voice timings,
+  `visuals/hook_page.py` and the video's hook layout files.
+- The finding names hook pictures or hook paragraphs only. One that reaches into the body stays a FAIL, and so does a
+  last hook picture that stays on screen past the end of the hook.
+
+Flashing, 3D, text overlap, facts and every other check are unchanged. Not covered by the hash: builder code
+(`hook_build.py`, `build_scenes.py`) and `visuals/scene.yaml`, which body work changes; a builder change that alters
+how the opening looks does not end the exception.
