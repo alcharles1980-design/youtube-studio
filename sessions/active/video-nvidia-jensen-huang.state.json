@@ -130,10 +130,10 @@
     },
     {
       "folder": "2026-12-30-credo-cable-elon-musk-ai",
-      "stage": "4b. Opening (hook only; gate 9, Phase 2b of channel/PRODUCTION_PROCESS.md)",
+      "stage": "6. Pictures (gates 6-7b)",
       "who": "agent",
       "held": false,
-      "next": "`visuals/hook_page.py` built; R1, P26, P27 -> fast montage, number pictures held ~2.5 s (pre_albert); P22, P23, P25 -> charts to scale (chart_complete)",
+      "next": "P28, P29 -> each picture shows its phrase, once, archive first (pictures review, contract_check, shot_kind)",
       "command": "python3 scripts/engine.py next"
     }
   ],
