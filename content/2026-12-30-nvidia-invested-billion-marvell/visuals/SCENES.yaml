@@ -4189,7 +4189,7 @@ scenes:
       title: MARVELL'S OWN FILING
       lines:
       - text: the Company issued to Google a warrant
-        'on': Google
+        'on': In August
     shot:
       framing: medium
       place: inside
@@ -5806,7 +5806,7 @@ scenes:
       angle: ground
       kind: chart
       tone: cool
-  source_line: 'Facts: Lumentum Form 8-K, 2 Mar 2026; joint prospectus, 22 Dec 2026; our sum.'
+  source_line: 'Facts: Lumentum 8-K, 2 Mar 2026; prospectus, 22 Dec 2026; Marvell 10-Q, 1 Dec 2026.'
 - paragraph: 35
   scene: c6jb
   headline: The two stakes together

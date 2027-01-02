@@ -138,7 +138,7 @@ scenes:
     set: "red laser on optics bench, mirrored backdrop"
     s: "a precise laser assembly on a black optics table with a sharp red beam."
     rows: ["c63"]
-    g: {"title": "MARVELL'S OWN FILING", "lines": [{"text": "the Company issued to Google a warrant", "on": "Google"}]}
+    g: {"title": "MARVELL'S OWN FILING", "lines": [{"text": "the Company issued to Google a warrant", "on": "In August"}]}
   - f: a right to buy
     id: mv_p29_02
     'on': 59 million
