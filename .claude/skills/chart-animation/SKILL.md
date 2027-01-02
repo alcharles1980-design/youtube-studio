@@ -150,14 +150,14 @@ Keep colors/fonts/layout in a single theme object so 50 videos stay brand-consis
 
 ## Deliver & verify (rendered stills → MP4)
 
-**Look at the film, not only at three frames.** Render a still inside every beat (at least 8 across the film), tile them with `scripts/contact-sheet.sh`, and look at the sheet as a whole. Rebuild any beat where a frame would work as a static slide, most of the still is empty ground, the ground is navy/black with a neon accent that nothing in the subject asked for, or consecutive stills differ only in which text is shown.
+**Look at the film, not only at three frames.** Render a still inside every beat (at least 8 across the film), tile them into one contact sheet (ffmpeg's tile filter), and look at the sheet as a whole. Rebuild any beat where a frame would work as a static slide, most of the still is empty ground, the ground is navy/black with a neon accent that nothing in the subject asked for, or consecutive stills differ only in which text is shown.
 
 
 Remotion is frame-deterministic — every bar height, counter value, and rank is a pure function of `useCurrentFrame()`, so you can render any exact frame headlessly with no seek harness. The deliverable is an MP4 carrying **exact numbers**, so still-inspection is non-negotiable here: a one-pixel layout bug is forgivable, a wrong digit is not.
 
 **Output contract:**
 - A Remotion project with the chart registered (`<Composition>` + zod `schema` + `defaultProps`), all motion frame-driven (no timers / `Date.now()` / `Math.random()`, no Chart.js/D3 `.transition()` clocks).
-- Deliverable = the rendered `out/*.mp4` (plus the project, so the user can re-render with new datasets).
+- Deliverable = the finished mp4 (plus the project, so the user can re-render with new datasets).
 - Data-dependent duration (N rows × frames/row)? compute it in `calculateMetadata`, not by hand.
 
 **Verify loop — render stills → inspect → encode.** Render single frames first (cheap, no video encode), then encode only once the numbers and layout are right.

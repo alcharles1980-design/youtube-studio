@@ -100,9 +100,9 @@
    "source": "iart-ai/motion-skills",
    "commit": "eaa7341",
    "licence": "MIT",
-   "computedHash": "858f84f388e6d6ed317929d8290f8ea327d8423bd8e07b65b3d260bda6ddb53d",
+   "computedHash": "771b6a4aa376804c71385c441c0b57bb2ce968ac278484c9a7f45bbe16771095",
    "date": "2027-01-01",
-   "why": "copied 1 Jan 2027 at Albert's request, our note added on top, helper scripts left out"
+   "why": "two lines named tools of its home repo (scripts/contact-sheet.sh, out/): reworded to ours"
   },
   "animation-principles": {
    "source": "iart-ai/motion-skills",
