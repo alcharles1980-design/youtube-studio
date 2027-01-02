@@ -220,8 +220,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: four very tall stacks of thick coloured folders standing
-    s: four very tall stacks of thick coloured folders standing together on the left and one single very low stack of just a few folders standing alone on the right, on a long table, warm light
+    set: a very tall pile of blank blue books on
+    s: a very tall pile of blank blue books on the left half of a wooden desk and one single blank blue book lying alone flat far to the right, plain wall, eye level side view
     rows:
     - c235
   - f: '"People are running'
@@ -530,8 +530,8 @@ scenes:
     k: name
     at: TR
     sh: m i g p c
-    set: an empty seat with a headset and microphone at
-    s: an empty seat with a headset and microphone at a long desk set up for an investor call, evening light
+    set: an empty black mesh office chair pushed back from
+    s: an empty black mesh office chair pushed back from a long completely bare light wooden desk in a quiet meeting room, evening light through blinds, nothing at all on the desk
     rows:
     - c124
   - f: said OpenAI is

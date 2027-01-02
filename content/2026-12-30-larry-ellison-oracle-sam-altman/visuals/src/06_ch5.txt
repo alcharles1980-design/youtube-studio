@@ -24,7 +24,7 @@ Ellison, at 80 | = | Ellison, 80: chairman and technology chief | name | BL | mi
 In September, Oracle | = | Told to investors in September | date | LB | cigc | c235 | D | a mountain of stacked sealed contract folders filling a dim hall, closed plain covers
 G {"title":"Signed orders, August 2025","terms":[{"big":"$455bn","small":"told to investors in September","claim":"c235","on":"455","colour":"yellow"}]}
 455 billion | = | Signed, not yet delivered: $455bn | key phrase | TR | wogw | c235 | D | looking steeply down on a floor crowded with dozens of uneven piles of stapled contract pages in coloured covers, filling the whole room
-more than four | = | Signed orders: over four times a year before | figure | BL | cigw | c235 | D | four very tall stacks of thick coloured folders standing together on the left and one single very low stack of just a few folders standing alone on the right, on a long table, warm light
+more than four | = | Signed orders: over four times a year before | figure | BL | cigw | c235 | D | a very tall pile of blank blue books on the left half of a wooden desk and one single blank blue book lying alone flat far to the right, plain wall, eye level side view
 "People are running | = | "People are running out of inferencing capacity" | quote | R | wigc | c237 | D | a dark hall of machines with every rack slot filled and every light on, cables crowded, no empty space
 Q Larry Ellison;9 September 2025;On the results call, as reported by CRN
 meaning computers to | computers to | Inferencing: running an AI once it is trained | key phrase | TR | cigc | c237 | D | close view of a row of graphics processors with spinning fans and glowing edges inside a server
@@ -64,7 +64,7 @@ The 300 billion | = | Announced, but not in the filings we searched | key phrase
 Oracle's report of | = | December 2026: no mention of OpenAI | date | LB | cigw | c122 | D | a dim records room with one thick bound report with a plain dark cover lying closed on an empty reading table under a single lamp, shelves of boxes behind
 G {"note":"Oracle quarterly report, 15 December 2026","lines":[{"text":"The increase in remaining performance obligations","claim":"c122","on":"Oracle's report"},{"text":"certain significant cloud contracts","claim":"c122","on":"certain significant"}]}
 S The word OpenAI: 0 times
-That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty seat with a headset and microphone at a long desk set up for an investor call, evening light
+That month, Oracle's | = | Hilary Maxson, Oracle's finance chief | name | TR | migc | c124 | D | an empty black mesh office chair pushed back from a long completely bare light wooden desk in a quiet meeting room, evening light through blinds, nothing at all on the desk
 said OpenAI is | counted in | OpenAI counted in the orders, no figure given | key phrase | BL | cigw | c124 | D | a closed box standing among many open ones on a warehouse shelf, its lid sealed with plain tape
 = 37 | b8 | Growth | Facts: Oracle 10-K, 22 June 2026; Oracle 10-Q, 15 December 2026.
 What the filings | = | What the filings show | key phrase | BL | wigc | c300 | D | a long dark server hall lighting up row by row from the far end

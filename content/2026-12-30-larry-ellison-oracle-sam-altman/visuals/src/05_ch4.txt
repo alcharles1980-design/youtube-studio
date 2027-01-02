@@ -28,7 +28,7 @@ G {"title":"Renting out computing power, three months","bars":[{"label":"June to
 S What Oracle counts in this line has changed
 brought in less | less than | 2014: under 2 cents of each sales dollar, our sum | figure | BL | cigw | c298,c269 | D | two tiny smooth copper discs lying apart from a very tall column of smooth silver discs, all with completely blank faces, on a dark slate table, close view
 = 29 | g5 | Since the wall | Facts: Oracle 10-K filings, years to May 1994 and 2019 to 2026; SEC company data; our sums.
-To see how | = | How Oracle has done since 1991 | key phrase | TR | miaw | c276,c277,c278 | D | overhead view of a desk with several closed annual report binders laid out in a row, a pencil and a pocket calculator
+To see how | = | How Oracle has done since 1991 | key phrase | TR | miaw | c276,c277,c278 | D | overhead view of three closed report folders in blue and yellow with completely smooth blank covers, no spine labels, laid side by side on a wooden desk with one yellow pencil, nothing else
 ID or_p29_01
 we pulled | = | Yearly sales, years to 31 May, from its filings | key phrase | BL | cigc | c276,c277,c278 | D | an open grey steel filing cabinet drawer full of plain dark green hanging folders, seen from the front and above, one single upright buff yellow folder standing taller than all the green ones, warm side light, no tabs, no writing, no hands
 ID or_p29_06
