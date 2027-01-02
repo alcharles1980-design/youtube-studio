@@ -292,8 +292,8 @@ scenes:
     k: date
     at: BL
     sh: m i g p c
-    set: a single glass of
-    s: a single glass of water and a small black microphone on a dark lacquered table under cool blue light
+    set: a desk phone with
+    s: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp
     g:
       points:
       - when: September 2026
@@ -375,8 +375,8 @@ scenes:
     k: key phrase
     at: LB
     sh: m i a d c
-    set: an empty wooden card
-    s: an empty wooden card file drawer pulled open on a dark desk under a desk lamp
+    set: a neat stack of
+    s: a neat stack of stapled plain white filings with faint unreadable lines on a wooden desk seen from above, warm light
     g:
       list:
       - n: •

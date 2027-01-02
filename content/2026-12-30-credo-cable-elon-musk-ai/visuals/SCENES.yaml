@@ -4701,7 +4701,7 @@ scenes:
         claim: c199
         'on': everyone else
       - label: Customer D
-        value: 48
+        value: -48
         shown: -$48M
         colour: yellow
         claim: c200
@@ -7365,7 +7365,7 @@ scenes:
     - c168
     credit: ILLUSTRATION
     graphic:
-      note: Bill Brennan
+      note: Credo's annual report
       lines:
       - text: on relatively short notice to us and without penalty
         claim: c168

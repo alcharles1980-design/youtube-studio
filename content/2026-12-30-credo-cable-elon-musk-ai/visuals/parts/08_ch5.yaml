@@ -13,7 +13,7 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: a long server hall
+    set: a long server hall 2
     s: a long server hall where a purple cable run stops at a pillar while more racks continue far beyond it
     rows:
     - c74
@@ -81,8 +81,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m o g p w
-    set: a wooden jetty that
-    s: a wooden jetty that ends over calm water, the far shore out of reach, evening light
+    set: a long coil of 2
+    s: a long coil of thin purple cable laid out in one wide loop on a dark workshop floor
     g:
       bars:
       - label: Today, at most
@@ -176,8 +176,8 @@ scenes:
     k: name
     at: TR
     sh: m o g p c
-    set: a plain tall glass
-    s: a plain tall glass headquarters building under a cloudy sky, no signs or lettering
+    set: aerial view of one 2
+    s: aerial view of one long plain rented warehouse building with rows of cooling units on its roof, a fence around it, flat land, overcast morning
     g:
       list:
       - n: '1'
@@ -342,8 +342,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a d w
-    set: a stapled plain document
-    s: a stapled plain document with faint unreadable lines beside a small pile of coins on a dark desk, seen from above, warm light
+    set: two hands holding a 2
+    s: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light
     g:
       list:
       - n: '1'
@@ -367,7 +367,7 @@ scenes:
     k: label
     at: BL
     sh: m i g p c
-    set: a single microphone on
+    set: a single microphone on 2
     s: a single microphone on a stand in a narrow pool of cool light on a dark stage
     rows:
     - c119
@@ -391,8 +391,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p w
-    set: old telephone poles with
-    s: old telephone poles with bundles of wires running across open country at sunset
+    set: extreme close view of 11
+    s: extreme close view of the cut end of a bundle of bright bare copper wire strands on a dark table, dramatic side light
     g:
       note: Bill Brennan
       lines:

@@ -13,7 +13,7 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: a fast busy cable
+    set: a fast busy cable 2
     s: a fast busy cable factory line with hundreds of thin flexible purple cable about as thick as a fingers moving past with motion blur, bright light
     rows:
     - c210
@@ -23,8 +23,8 @@ scenes:
     k: date
     at: TR
     sh: m i g p w
-    set: a sharp bend in
-    s: a sharp bend in a mountain road opening onto a bright sunny valley
+    set: technicians seen from behind
+    s: technicians seen from behind rolling many new server racks at once into a bright data hall
     g:
       note: Bill Brennan, written
       lines:
@@ -39,7 +39,7 @@ scenes:
     k: quote
     at: R
     sh: w i a p w
-    set: many technicians in plain
+    set: many technicians in plain 2
     s: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above
     q:
       who: Bill Brennan
@@ -119,8 +119,8 @@ scenes:
     k: figure
     at: BL
     sh: w i g p w
-    set: seven tall identical pallets
-    s: seven tall identical pallets of plain boxes standing in a row beside one small pallet
+    set: a forklift setting a
+    s: a forklift setting a second pallet of boxed purple cables on top of a first equal one, doubling the stack
     g:
       terms:
       - big: 6.9x
@@ -137,8 +137,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a p w
-    set: a glass jar full
-    s: a glass jar full of coins overflowing onto a wooden table seen from above, warm light
+    set: one huge single order
+    s: one huge single order of boxed cables filling a loading bay while one small lorry waits beside it
     g:
       terms:
       - big: -$28.4M
@@ -165,7 +165,7 @@ scenes:
     k: date
     at: BL
     sh: m o g p w
-    set: boxes of coiled thin
+    set: boxes of coiled thin 2
     s: boxes of coiled thin flexible purple cable about as thick as a fingers being loaded into a lorry at a loading dock on an autumn evening, orange leaves on the ground
     rows:
     - c37
@@ -259,8 +259,8 @@ scenes:
     k: figure
     at: BL
     sh: c i a p w
-    set: an orange cut exactly
-    s: an orange cut exactly in half on a dark wooden table, one half pushed forward, seen from above
+    set: an open laptop on 2
+    s: an open laptop on a wheeled cart in a server aisle beside racks joined by neat thin flexible purple cable about as thick as a fingers, the screen showing soft green graphs, nobody there
     g:
       rings:
       - share: 0.5
@@ -277,8 +277,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a d w
-    set: a closed plain brown
-    s: a closed plain brown cardboard folder tied with string on a desk, seen from above, warm lamp
+    set: a blank unsigned long
+    s: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above
     g:
       note: Credo Form 10-Q, filed 2 December 2026
       lines:
@@ -344,8 +344,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m i a p w
-    set: two matching wooden puzzle
-    s: two matching wooden puzzle pieces being pushed together on a wooden table, seen from above
+    set: three engineers seen from 2
+    s: three engineers seen from behind looking up at a tall server rack whose lights are green on one half and dark on the other
     g:
       list:
       - n: •
@@ -361,7 +361,7 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g d c
-    set: a tall stack of
+    set: a tall stack of 2
     s: a tall stack of printed company filings with coloured page markers and a magnifying glass on top, cool light
     rows:
     - c26

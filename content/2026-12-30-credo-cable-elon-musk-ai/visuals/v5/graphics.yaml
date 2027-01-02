@@ -5,6 +5,7 @@ hold: {h00.3: 0.9, h01.0: 1.0, h02.1: 1.2}
 min_s: {h00.3: 2.55, h02.1: 2.5, h03.2: 2.75, h03.3: 2.75}
 # the takeaway under a full-frame graphic stands above the source line
 layout:
+  cr_p44_08: {box: [660, 824, 900]}
   cr_p00_link: {box: [1150, 790, 640]}
   cr_p00_ports: {box: [760, 872, 420]}
   cr_p00_hall: {box: [500, 904, 480]}
@@ -20,7 +21,7 @@ source_all: [h00, h01, h02, h03]
 reframe: {c1h.1: {'on': flaps, z: 1.25, fx: 50, fy: 40, soft: 0, bright: 0.95, tr: dis}, c3a.3: {'on': at least, z: 1.25, fx: 35, fy: 45, soft: 0, bright: 0.95, tr: dis}, c3g.2: {'on': generative, z: 1.25, fx: 40, fy: 50, soft: 0, bright: 0.95, tr: dis}, c6b.1: {'on': reliability, z: 1.25, fx: 45, fy: 45, soft: 0, bright: 0.95, tr: dis}, h00.2: {'on': sales, z: 1.45, fx: 70, fy: 45, soft: 0, bright: 0.95, tr: dis}, h03.2: {'on': By the end, z: 1.3, fx: 50, fy: 30, soft: 0, bright: 0.95, tr: dis}, h02.2: {'on': by about, z: 1.6, fx: 30, fy: 70, soft: 0, bright: 0.95, tr: dis}}
 # the name card is gone before the timeline's words come up
 early_out: [h02.0]
-gbox: {h03.2: [120, 160, 1680, 315], h03.3: [120, 165, 1680, 480], po3.0: [160, 232, 1600, 580]}
+gbox: {h03.2: [120, 160, 1680, 315], h03.3: [120, 165, 1680, 480], po3.0: [160, 232, 1600, 580], po3.3: [200, 215, 1520, 570]}
 
 ops:
   'May 2000': ['', '']

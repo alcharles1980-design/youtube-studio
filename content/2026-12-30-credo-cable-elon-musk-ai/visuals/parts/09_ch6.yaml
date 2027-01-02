@@ -44,7 +44,7 @@ scenes:
     k: key phrase
     at: BL
     sh: c i a p w
-    set: extreme close view of 11
+    set: extreme close view of 12
     s: extreme close view of gloved fingers holding a round silicon wafer covered in tiny chips, yellow laboratory light
     rows:
     - c142
@@ -93,7 +93,7 @@ scenes:
     k: quote
     at: R
     sh: c i g p c
-    set: extreme close view of 12
+    set: extreme close view of 13
     s: extreme close view of a power meter on a server rack with a low green bar beside lit cable plugs
     q: *id001
     rows:
@@ -104,7 +104,7 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: extreme close view of 13
+    set: extreme close view of 14
     s: extreme close view of neat blue and yellow cables plugged into a server rack with a row of steady green lights
     rows:
     - c258
@@ -119,8 +119,8 @@ scenes:
     k: label
     at: TR
     sh: m i a p c
-    set: several small silver optical
-    s: several small silver optical parts laid out in a tray on a blue mat seen from above
+    set: a factory line of
+    s: a factory line of many small glowing optical modules moving fast with motion blur
     g:
       list:
       - n: •
@@ -135,7 +135,7 @@ scenes:
     k: key phrase
     at: BL
     sh: m i g p w
-    set: a small plain laboratory
+    set: a small plain laboratory 2
     s: a small plain laboratory building with lit windows at dusk seen through its front glass, benches and microscopes inside
     rows:
     - c142
@@ -197,7 +197,7 @@ scenes:
     k: key phrase
     at: TR
     sh: w i a p w
-    set: a very long warehouse
+    set: a very long warehouse 2
     s: a very long warehouse floor filled with neat stacks of plain boxes seen from a high balcony in warm light
     rows:
     - c44
@@ -207,8 +207,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p w
-    set: green late spring trees
-    s: green late spring trees along a road leading to a plain office park at evening
+    set: a very large new 2
+    s: a very large new plain white data centre building with a wide loading yard and one truck arriving, clear blue sky, golden light
     g:
       list:
       - n: •
@@ -229,8 +229,8 @@ scenes:
     k: date
     at: BL
     sh: m o g p w
-    set: a long straight path
-    s: a long straight path through summer fields toward a distant plain factory, bright June light
+    set: a server hall aisle 2
+    s: a server hall aisle where technicians have left a pile of removed yellow fibre cables in a bin, neat purple cables now on the racks
     g:
       list:
       - n: •
@@ -291,8 +291,8 @@ scenes:
     k: figure
     at: LB
     sh: m i g p w
-    set: a plain glass trophy
-    s: a plain glass trophy case with a small optical module inside on a plinth under warm light
+    set: extreme close view from 4
+    s: extreme close view from above of one small black computer chip on a blue surface, cool light
     g:
       terms:
       - big: $249M
@@ -420,7 +420,7 @@ scenes:
     k: figure
     at: TR
     sh: m i g p c
-    set: a factory line of
+    set: a factory line of 2
     s: a factory line of many small glowing optical modules moving fast with motion blur
     rows:
     - c141
@@ -435,7 +435,7 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: a desk phone with
+    set: a desk phone with 2
     s: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp
     rows:
     - c257
@@ -445,8 +445,8 @@ scenes:
     k: key phrase
     at: TR
     sh: w o g p w
-    set: a calm flat lake
-    s: a calm flat lake at sunrise with one small jetty
+    set: a tight group of 2
+    s: a tight group of server racks seen from above all joined by neat purple cables, calm green lights
     g:
       list:
       - n: •

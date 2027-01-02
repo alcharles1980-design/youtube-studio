@@ -38,7 +38,7 @@ scenes:
     k: label
     at: BL
     sh: m i a d w
-    set: a neat stack of
+    set: a neat stack of 2
     s: a neat stack of stapled plain white filings with faint unreadable lines on a wooden desk seen from above, warm light
     rows:
     - c26
@@ -48,7 +48,7 @@ scenes:
     k: label
     at: TR
     sh: c i a d c
-    set: overear headphones beside a
+    set: overear headphones beside a 2
     s: over-ear headphones beside a laptop showing an audio waveform and a printed transcript with highlighted unreadable lines
     rows:
     - c06
@@ -58,8 +58,8 @@ scenes:
     k: label
     at: LB
     sh: w o g p c
-    set: a quiet harbour at
-    s: a quiet harbour at blue hour with calm water and distant lights
+    set: a huge new data 2
+    s: a huge new data hall seen from above at a slant, racks on the left glowing blue, the right side fading into clear darkness
     g:
       list:
       - n: '1'

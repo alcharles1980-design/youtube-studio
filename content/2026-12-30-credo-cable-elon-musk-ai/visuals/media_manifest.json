@@ -613,8 +613,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p13_03.jpg",
-   "sha256": "d35de4ebf03993f8c03785c78892760a46a1ad7ba2ac7ae31095c312a814b15d",
-   "size": 466967,
+   "sha256": "a5c32116ea58ef5d46982da382bbeadeac87a2b396630a915fb9554ef3314c16",
+   "size": 293333,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p13_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -648,8 +648,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p14_01.jpg",
-   "sha256": "24b3fb61b6ddf081e81bde7178331ad0577a961c151c9672cef25b91e31073f6",
-   "size": 410007,
+   "sha256": "be5da19dd8281635948aa3de4da0737001bf2f94e5f0d6dfe755e8ed059c3cab",
+   "size": 468183,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p14_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -739,8 +739,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p15_07.jpg",
-   "sha256": "f24b661cf5dde51de714e3d4519ca8745f00d21fbb548765a233f6ee8e54211a",
-   "size": 714300,
+   "sha256": "ce2f1f49446f22d5cb567fd712ad87bb0cfa903d9f685d025fffb5cf2123013d",
+   "size": 351591,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p15_07.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -809,8 +809,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p16_08.jpg",
-   "sha256": "a5a90dccf7d59deeb246bbd83b37f300b477f233a2c8d540f6c59d7e1f158f73",
-   "size": 869160,
+   "sha256": "adccd41a37863635200486435fc1dcd3d6f7e57573f37921649139061c925bae",
+   "size": 412057,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p16_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -830,15 +830,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p17_02.jpg",
-   "sha256": "8c8ed1ab2663497f475636bec8308660f1e63539a7f8c2bf90d690110a6a2ec3",
-   "size": 1064088,
+   "sha256": "c94ce0fd941d7b8fcd5a41a66fc7c21600c3eec92012a59f021c0f62ceef7c22",
+   "size": 334280,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p17_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p17_03.jpg",
-   "sha256": "8d47145e300a21d43563d657f5ce7c53405e518b364b616365aaea724be415d5",
-   "size": 806814,
+   "sha256": "099ba60d3f872f67af9f950fef6c714e8b17ca174f07d6de1b069116d7411194",
+   "size": 365094,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p17_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -851,15 +851,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p17_05.jpg",
-   "sha256": "e00554fd57cfa6c368403e29eb9ba6ba8b26f49fa59523860bcea8453275eed9",
-   "size": 462327,
+   "sha256": "80e164d30616f92d6f7f3e2978bfcc67864867c531cd221262922c2261599342",
+   "size": 325746,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p17_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p17_06.jpg",
-   "sha256": "790b53b95b0838d580b8e98aa17c29c640929fef0298d49d7d5e13cf87581094",
-   "size": 551723,
+   "sha256": "15ae4d009a297590d47962e8682a6252dfba5f14a5a50e1f8616f24375e7f273",
+   "size": 459837,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p17_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -879,8 +879,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p17_09.jpg",
-   "sha256": "2393099f3e39b1e0947b2dbbb01ac8bda6af0bcf7c91a4b91285b73018ec9975",
-   "size": 276779,
+   "sha256": "11843e9bfbcc3df1d15275a753b391296f0b37ed34da61c578a83eb9151f6204",
+   "size": 282711,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p17_09.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -935,8 +935,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p18_08.jpg",
-   "sha256": "7c22acf8395080547ebf1670027fa6938a358b5bd169372bc1a9c3ed051fd334",
-   "size": 319541,
+   "sha256": "d329584b738e32ec2f01daa7240fae0dfa5cfbe348c13fe43d8aa128a1c0c8a8",
+   "size": 476577,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p18_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -949,8 +949,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p19_02.jpg",
-   "sha256": "b4af8fadef0221ab9440542d1c47a7b14a496e1bd93f5eaa9068349bd8394df3",
-   "size": 369126,
+   "sha256": "4e70b35d405161164710f9846915e76db07cbcb4510199012748b08d5860affd",
+   "size": 423763,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p19_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -991,8 +991,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p20_01.jpg",
-   "sha256": "996999f2a1bf7f229daa4dde4138bcad4f7a889fb16e5ffeb4a81c8553ddbd48",
-   "size": 412224,
+   "sha256": "6ab83dc526a508a82b4d8c1c21cfec1afd147e8ee6ed8bd6d7a9f17cb7367378",
+   "size": 320802,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p20_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1012,8 +1012,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p20_04.jpg",
-   "sha256": "b94a5cb7a6c0dbac9626da5e18b3281e1ead69936cfb650eed137c64c9b0e926",
-   "size": 227986,
+   "sha256": "50a649b7dbf915ecc600c8e3972c3087663bbe2623352c0d7ffc44df2a6f2a48",
+   "size": 360794,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p20_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1040,8 +1040,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p21_04.jpg",
-   "sha256": "2ea99251d58f6b521cda3b31f6421f54666ebcf98518cb3ddc7ea76b30e81099",
-   "size": 462055,
+   "sha256": "97081d9be2cdda602db01131c472b7c9421620013268d658b0650aa366f79498",
+   "size": 396643,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p21_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1082,8 +1082,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p22_05.jpg",
-   "sha256": "14de909b37b08d8ff373baa434cd56973ca593d66ff6f4564cb1e62381d286c5",
-   "size": 403867,
+   "sha256": "0d176b2726d4dc9c8e2bd7f870337388da9177d854aacc7bdcb3244eed791b7b",
+   "size": 406020,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p22_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1110,15 +1110,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p24_01.jpg",
-   "sha256": "837545e4d6bb029f0e23795d96ff1881f12c088c36fdbe7debf5f62ab3e6e77d",
-   "size": 624057,
+   "sha256": "df7d9efbcfd352da5737677facc0ff1aeda6e591705ed5f628ebecc8eab7700e",
+   "size": 602757,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p24_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p24_02.jpg",
-   "sha256": "200416a34f4122fa742dc6d2a9fb08d703c6aa5fbd647446919b58e5d69a0dca",
-   "size": 404543,
+   "sha256": "c17c8492f910bc4ee37b82c5b7f7e2b2a8967897110a7e11efc082cecaaf598f",
+   "size": 344921,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p24_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1131,8 +1131,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p25_02.jpg",
-   "sha256": "f50bc731b57b9dfede3c3d7ac1f7790ce87f160efbba8bcd936afe361b0a7581",
-   "size": 1224704,
+   "sha256": "5f000eb7a55fa1047831e10c5e43d4affdf64d0f973d46cfb187308ac80a4aed",
+   "size": 542762,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p25_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1166,15 +1166,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p25_07.jpg",
-   "sha256": "71d59085c5373828884b3e046e94904185047689d92f70c48e194632d3c027a6",
-   "size": 782299,
+   "sha256": "231628871cecbae6d118e47860fe4316542925d52b42f8df348b79c1056440b3",
+   "size": 543670,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p25_07.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p25_08.jpg",
-   "sha256": "dc3bf7bd82249ef6b49c00abe13b380215e38a6ae29bd743a8de4c57233d6380",
-   "size": 487275,
+   "sha256": "32bae192dc7b7c55e21c70233866ef181aba07a3c5b6e2eec779bb811ff27c4e",
+   "size": 584297,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p25_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1222,15 +1222,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p27_03.jpg",
-   "sha256": "01d77bf41c4b092116b7853f4f19810f990b22faabfc15d97259dade28e5a938",
-   "size": 431289,
+   "sha256": "5d2918b3339252c36e58b797efd7d9e35e4683c3df5c79f8fb02893c7f5fc819",
+   "size": 505133,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p27_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p27_04.jpg",
-   "sha256": "5853ad1c83b09ee945fd40acd56c2839af7c60823622d7ab7c8aa8c90a6905ce",
-   "size": 376156,
+   "sha256": "1138deb836da37521bfbac2158ee57a358fa02da27150ee5f405d4664db92b70",
+   "size": 187022,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p27_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1250,8 +1250,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p27_07.jpg",
-   "sha256": "397c028de95fa4f92885d72fd14cde4cb107683b5cd2251981b757d70c6392cb",
-   "size": 513672,
+   "sha256": "c9d7d06532654a5840854c9b97485be7c0b6776b8d9d617063bd92d7bade89de",
+   "size": 504285,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p27_07.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1292,15 +1292,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p28_05.jpg",
-   "sha256": "b5ee59d247087278f678dd812ee14db78520705489a8c914dc6417c4f9eba528",
-   "size": 479713,
+   "sha256": "0c18ad1c2f117af4e3fd2cd568c5392fe0b9d4814f811a04dcbb0d4c0f2923a7",
+   "size": 799570,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p28_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p28_06.jpg",
-   "sha256": "15c36f4fd4463f5bbbe8a8f7702eef9d65c79c4f6cb2dfd4b3b176ba214dc14d",
-   "size": 912407,
+   "sha256": "46dbe93cf8856b1fcabdd81993f23a759d61d12b02ac4e6891aeebd0dbe08252",
+   "size": 449717,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p28_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1313,8 +1313,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p29_02.jpg",
-   "sha256": "51eb3012d8ca7293f9d551309ea60b50ea2ee31408325ce2f677c9eecbf66653",
-   "size": 446991,
+   "sha256": "ed3f31e614d8501ba1947a535fe5e57b7ac0ff0fa80a91f0a6543ce74a6aa88c",
+   "size": 220084,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p29_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1327,15 +1327,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p29_04.jpg",
-   "sha256": "9ba9abf96110ce0100696ff2b597bdcd4c2e0aa720f17a40445a6a71facb8fcb",
-   "size": 457591,
+   "sha256": "0d9dfe99e3331c110382639a720657eba7dc0885dbb9b8f18c4820784037b140",
+   "size": 965454,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p29_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p29_05.jpg",
-   "sha256": "940e65519b4febecae0f25f33d6e6fce293048f10d8cbeb4f352ceababdb5593",
-   "size": 216283,
+   "sha256": "11ea43d2aafdc39e380b916c848cc791605bba12e412187e72a073f435586f59",
+   "size": 386317,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p29_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1362,15 +1362,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p30_02.jpg",
-   "sha256": "37754f7a30602c338719f1537a789bb651e59ee5e68ae23b2d8c6bb1ead9d61f",
-   "size": 387062,
+   "sha256": "8df82b0bca424009e6698585e8c1702a3a3e93459e645d80e3c855277d015786",
+   "size": 427429,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p30_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p30_03.jpg",
-   "sha256": "c794afa7a5029ae677d9926b5304b415f320a25cdb9c2d17d507cae7c0d1dc1c",
-   "size": 558795,
+   "sha256": "e718174050f99880d52d7fdfb952dd3d319bd97f9fde9c04f8adb25734d1c829",
+   "size": 377885,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p30_03.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1383,15 +1383,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p31_01.jpg",
-   "sha256": "aeb1a5ec1ef1cdf60a04ad64a1ab4879b9a1a5354f3db0b5c1055dc539e40a91",
-   "size": 406907,
+   "sha256": "0c187ca2c65544831103fc7306c1e961dfb8201067a443939d9409f30c7e19c6",
+   "size": 310632,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p31_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p31_02.jpg",
-   "sha256": "f95cccdd0e342485221adfe1aaec13dbfc78684ada6d5f9c3e027ca4dc7e508a",
-   "size": 833756,
+   "sha256": "d4181ef7ee73871aed431ffe3e0d8a19593f255b744f9b9d03a515b76cc19d89",
+   "size": 528746,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p31_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1418,8 +1418,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p31_06.jpg",
-   "sha256": "9b7fc08f154355ca48e163f0da086218425d96003fda67d2dbf2b6780611ef1c",
-   "size": 544016,
+   "sha256": "741b04f7a7fb436df40a9b6de1a5a8408f2028be89c50be3143cd5e4e7536eb8",
+   "size": 327156,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p31_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1432,8 +1432,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p32_02.jpg",
-   "sha256": "50faccc1a29ecb60a5745c746c15d6036a271447e7f8e30585890cb2f49ed5fd",
-   "size": 412706,
+   "sha256": "9231bd0e5e35a2ed836f2060baa2bcccdb2f54f0ef35efc4db34f8e9ff919ed2",
+   "size": 316011,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p32_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1446,8 +1446,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p32_04.jpg",
-   "sha256": "0cca43a080ffa198567db5733a185d9498313dc23e3c117511002b3d87568899",
-   "size": 399847,
+   "sha256": "8234848b746ba2aceab431319e72e85cc66e0413fd18b7e076403c58e51edd37",
+   "size": 259439,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p32_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1495,8 +1495,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p33_06.jpg",
-   "sha256": "d03c9e9d15276b0eb38cf475ea9e66d87e83c122be18e872aa328ed2d7a32dd5",
-   "size": 650853,
+   "sha256": "80484739f7b3e73cf1ae8c6e3ae299d9fa1254f0175911591ad727cfdb5351b5",
+   "size": 343381,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p33_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1544,8 +1544,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p35_02.jpg",
-   "sha256": "6204873b99fe01e53ef2d5bab05a3c654b87470eddea5dd2cc363726815e1960",
-   "size": 487171,
+   "sha256": "f71a8d20934d2b9f5a8ba42bd606cd6a081ec5022a9dee3a9ada5134e872168e",
+   "size": 504250,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p35_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1621,8 +1621,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p37_02.jpg",
-   "sha256": "0304f8cb876c37ce2f054ca9466cfbb103c81e0af7bcf9a2334a15ff6e7ecaa2",
-   "size": 310803,
+   "sha256": "4c8b24827fc4e71f44336f46f9845156effcfea7641aa6cd72ab42e0cc0d6b68",
+   "size": 300616,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p37_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1642,8 +1642,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p37_05.jpg",
-   "sha256": "7bdbad0db5fe069d41b00686c9b092e66a518c3a50f93e10d520d623f3c9de4c",
-   "size": 270165,
+   "sha256": "2499e66aea8197ba6c9e4c4c1adadfd4390573b07b45b2aa2230553055cb33f8",
+   "size": 424162,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p37_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1719,8 +1719,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p38_10.jpg",
-   "sha256": "c11b1f60ea6a750f28b86005d5760ff52805bdce8ea1767d3e462ea367f3b2aa",
-   "size": 597424,
+   "sha256": "793d5761b02a09469f4b5ddccea36c273d1ab3f58126684cc0c308f1d6815ff3",
+   "size": 346288,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p38_10.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1761,15 +1761,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p39_05.jpg",
-   "sha256": "268ac6e8a11fb56c07535b8e7b64b409f91847d7949ce0c7587fe21a5107029b",
-   "size": 946980,
+   "sha256": "70664c045817d6b0b96ba5ad3d8412899820f8968a4dbfd9e4e8b0eb6c941a7f",
+   "size": 303079,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p39_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p40_01.jpg",
-   "sha256": "87bbc291e9c826b05a876d2ecfc20927c031f1b1015bc08d2fbebc4b12517ff3",
-   "size": 745510,
+   "sha256": "ce671129f354a029eaccebe5beb2328977e1056622fc5cc07d2d8e3ff881f724",
+   "size": 427405,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p40_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1803,8 +1803,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p40_06.jpg",
-   "sha256": "4d07cf6ce5f03643d3761ebbcea3132cab75de638809f05c8d8193d65eae15f8",
-   "size": 249311,
+   "sha256": "ffa4487c3f57b4e358c6d77fc3b67fa77c6693e869e12508341e81fc44db6d3e",
+   "size": 420639,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p40_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1873,8 +1873,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p42_02.jpg",
-   "sha256": "e8c4a79f1276eefbc0dda5997d0f816f7ea0de70fcc35af9a25d626f7c1b86c0",
-   "size": 348040,
+   "sha256": "ecbe08e06e4a5f4fbac11e58d3b0d53c71a50f36d169567bc7ecb4bfd6c77244",
+   "size": 665362,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p42_02.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1978,15 +1978,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p44_05.jpg",
-   "sha256": "010b2e67c01d8947d8429b2080dcdfe078f5c259fbff0e42f3b8fcda56ce29c3",
-   "size": 542316,
+   "sha256": "ed1d377bd959777919b94a0b940439ecd9bc628eb8ff7373e1b47d5f47c6189b",
+   "size": 431802,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p44_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p44_06.jpg",
-   "sha256": "50b478f40cd8887d4c5c50f160a6550d3515e44e507f6ac2fd576f147c292e49",
-   "size": 325047,
+   "sha256": "ce8b78e48b2691f0d29e7a1ef812456e5aa5c0e1b398434b2e41428c13cc815c",
+   "size": 760133,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p44_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -1999,15 +1999,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p44_08.jpg",
-   "sha256": "1368c7f4edbe1b00ef790988689755d0681d0c5caa87dca4541d9ae086eeda77",
-   "size": 399473,
+   "sha256": "3b4c7829f4438f5c1cc4660ec6fcf5d794da7ac9f93c88fb9d073f68d52f1884",
+   "size": 238260,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p44_08.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p45_01.jpg",
-   "sha256": "83531e53c57ce2ac7747184b13680ab56bce6cf763be0c80248842cbb1fde9a8",
-   "size": 505048,
+   "sha256": "7133b84a5397e06bba526d01b2885c8cf95c79c761dcbea47618063c56dd0ffc",
+   "size": 229719,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p45_01.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2041,15 +2041,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p45_06.jpg",
-   "sha256": "9091cf90d89038307eecf8e030190a49cce479de98da5843e6c31e0491272407",
-   "size": 573593,
+   "sha256": "e4c505d7675c679b5257abc67bafdb166267d8b12f95c09bf09a891e697d1b75",
+   "size": 202138,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p45_06.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p45_07.jpg",
-   "sha256": "02cb1cea0ce0f7accada52768a98c3b719488fdbb5ae7f93c0a44ae95a58a941",
-   "size": 894225,
+   "sha256": "d4b86ae386062a557e085ac7dade19b0e0859ce98900a4a41ed3522f8e51d766",
+   "size": 261921,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p45_07.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2076,15 +2076,15 @@
   },
   {
    "path": "visuals/backgrounds/cr_p46_04.jpg",
-   "sha256": "1268f652002db3382366326bc6502ae83eed49ae8ce395263a824d55a08570d6",
-   "size": 389338,
+   "sha256": "5e636ae3f3ff7c9aa5fda3280126ad5f09447412eed783a41c22a3c5b0aacdc3",
+   "size": 409006,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p46_04.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/backgrounds/cr_p46_05.jpg",
-   "sha256": "00ca71694652283cdaa021c8c9d69da3fcc2d531a8185d3faf1fbc6995c312d1",
-   "size": 464982,
+   "sha256": "3a193e47a5081427db8a072f0ebbaa6f0f0cab8b64915becb0679948733b1f2e",
+   "size": 268387,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p46_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2118,8 +2118,8 @@
   },
   {
    "path": "visuals/backgrounds/cr_p47_05.jpg",
-   "sha256": "88c3cf7f02e771a39fd9f578814c4f9e68d72df7b5b16cccd34aa781c05865dc",
-   "size": 415403,
+   "sha256": "65d7637c9a051d98826d859bd0b2510d4ff3f041de2c885c56b5cbef9edf8493",
+   "size": 542490,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/backgrounds/cr_p47_05.jpg",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2741,8 +2741,8 @@
   },
   {
    "path": "visuals/depth/cr_p13_03.png",
-   "sha256": "b7adac9585138a49ae3ffb1a005a659d33dc8328cd734ca20a94e68b7d8140f5",
-   "size": 130072,
+   "sha256": "e576ccffe21a70094f6b839b6e2b3fd437989e4cd81bcfb033a9d5d80c90165b",
+   "size": 157945,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p13_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2776,8 +2776,8 @@
   },
   {
    "path": "visuals/depth/cr_p14_01.png",
-   "sha256": "b5b92101e4655ccb91ca3fc25bff305cb9e25f7579df14a9008a02d432035972",
-   "size": 183065,
+   "sha256": "0d2e4d6535a75b796cc5629564e2d910685d474122e9f21522a720480098e243",
+   "size": 122517,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p14_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2867,8 +2867,8 @@
   },
   {
    "path": "visuals/depth/cr_p15_07.png",
-   "sha256": "ef2fa7f008e6fc1bba53f7d8adb859a3804f5d7fc985e9d5e84a2b3b40dd8333",
-   "size": 116082,
+   "sha256": "cbf20c5089e4971f48a9a3c103ad27b94f9ceb7890af687781a4746eb7dc1580",
+   "size": 181303,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p15_07.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2937,8 +2937,8 @@
   },
   {
    "path": "visuals/depth/cr_p16_08.png",
-   "sha256": "3467bf633261df8e1a4e5e9e1b6e46b5217470abb05c1c80d8f038770ed466b6",
-   "size": 87789,
+   "sha256": "09781d40711276f3fb7529d223d1cebfc7dc1cfdcd59428344853e62e0ae767a",
+   "size": 200965,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p16_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2958,15 +2958,15 @@
   },
   {
    "path": "visuals/depth/cr_p17_02.png",
-   "sha256": "173eacd8eeedbd8f823a0ae6cea5db3b077695990b505ea29266986518bfb555",
-   "size": 341828,
+   "sha256": "2f0b1c6ac43f9e4662c00f7f6f8b81e7f89492773d4e1836b0b0e7f881ecf979",
+   "size": 255990,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p17_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p17_03.png",
-   "sha256": "632d4032cb67e9ddc8f425ccd94a688bf9491b1720c899df43c1a6c1c72e1767",
-   "size": 169476,
+   "sha256": "32ba8819d6dda876a068883d21c3f68215da9d8e0134cfdb21f8df185a43c9c8",
+   "size": 55773,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p17_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -2979,15 +2979,15 @@
   },
   {
    "path": "visuals/depth/cr_p17_05.png",
-   "sha256": "a9869ea29fe9aea77dd2d1daad12f10d8a10d4cdabcbc6a972d86252a0070ce9",
-   "size": 193492,
+   "sha256": "8fb041a7a8afc100d8543534d13dd72356d3917b3091e578ab6d023feece0b6c",
+   "size": 207374,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p17_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p17_06.png",
-   "sha256": "bf5696de43ec2fb838e48c83f29ab5d5ed77aad1b3c603889925f2abc47d9301",
-   "size": 195064,
+   "sha256": "7120d87544ae239005edbf3f25dcd09a6583fb89b659f858dc4ae5f27728a4a9",
+   "size": 232203,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p17_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3007,8 +3007,8 @@
   },
   {
    "path": "visuals/depth/cr_p17_09.png",
-   "sha256": "47ba45f5e2e9aac6644cbb6dbab190ff672d2eaed04b76852c0157214db546be",
-   "size": 83576,
+   "sha256": "2b67007eaf3ac9b655fde93b1d015b969098e0321f6fdb975914d109585a4ee9",
+   "size": 95046,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p17_09.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3063,8 +3063,8 @@
   },
   {
    "path": "visuals/depth/cr_p18_08.png",
-   "sha256": "76185b4900f7ed0ddc0d793a29e1791bc168c4630b31af0a502b3e37b078e32c",
-   "size": 118285,
+   "sha256": "f63432f68425ca0dc2a023033151cd156fc2484de2014f3b53689a4074932ec4",
+   "size": 238683,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p18_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3077,8 +3077,8 @@
   },
   {
    "path": "visuals/depth/cr_p19_02.png",
-   "sha256": "afd9f409de3ba9bbab4033c2e2f1ad4cdd951f300a4f71290b77484155680e28",
-   "size": 105660,
+   "sha256": "9b602a52c34fce134e9fd955166060b099cbf1a212288010e49bcbd028d36fff",
+   "size": 180086,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p19_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3119,8 +3119,8 @@
   },
   {
    "path": "visuals/depth/cr_p20_01.png",
-   "sha256": "78724fa639dd0f7f96f0d69cc241ee207d80e8ad0d58b5d85af6a6422cb429a7",
-   "size": 101259,
+   "sha256": "e4b18bea635b113b3bd16cb566a6c6e4ded5648d381d948a5052524ac8122875",
+   "size": 165349,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p20_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3140,8 +3140,8 @@
   },
   {
    "path": "visuals/depth/cr_p20_04.png",
-   "sha256": "e393b22575db21986acdc99eb31a23ebf2e60773ddf2e055e2221ecb081f5093",
-   "size": 29220,
+   "sha256": "28ae41a4f303f226c73cf850f262a79843a65179175e7c413578310429534f87",
+   "size": 146528,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p20_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3168,8 +3168,8 @@
   },
   {
    "path": "visuals/depth/cr_p21_04.png",
-   "sha256": "a228eb0751f88f44681f339247652920adfd317e7725b276cadd03e4c8c6b648",
-   "size": 96844,
+   "sha256": "61eb4aca929a79353f8ec905bc596a7cfa336056cec08a2d0d65e3b81487d5a0",
+   "size": 199232,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p21_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3210,8 +3210,8 @@
   },
   {
    "path": "visuals/depth/cr_p22_05.png",
-   "sha256": "d2775318d0c073ff01bca7eba5d01ed16b2e7ead2fdb9204e6cfc629d37e07f5",
-   "size": 127477,
+   "sha256": "455acc3288be23c60e397e2cd34a0373d8d1400f6aedd2447f2fd5eae90a8a6a",
+   "size": 68753,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p22_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3238,15 +3238,15 @@
   },
   {
    "path": "visuals/depth/cr_p24_01.png",
-   "sha256": "71f52af221c36ad305c18df475b6b1aade7a0a118c888b725a96d73dd7592136",
-   "size": 53377,
+   "sha256": "e05a5048f53209cf48e08527b3fd2127efd29e78313059108b08a04dee043d4e",
+   "size": 49188,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p24_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p24_02.png",
-   "sha256": "b832cd337b86c9fe54e9b4a8766c64533f3e115ec3f3352922120eb6304449e6",
-   "size": 140242,
+   "sha256": "18498e92d4d3900d74bd9299e664d67e1980b15b48c20706f0d497f9bad24f4c",
+   "size": 252635,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p24_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3259,8 +3259,8 @@
   },
   {
    "path": "visuals/depth/cr_p25_02.png",
-   "sha256": "1445ae1bad2b0e9366cbedb172cbe06a5da4569d1c0ab6e148151e788e368d31",
-   "size": 149315,
+   "sha256": "e502fe5cd545ada8ee179f208957119990b1eb0a8ee3cdbc4daeca3a75161275",
+   "size": 88728,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p25_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3294,15 +3294,15 @@
   },
   {
    "path": "visuals/depth/cr_p25_07.png",
-   "sha256": "76ed399bb7593e98bf6b8a645bcd175afc61e54615aaad4a870ab1075ad746c0",
-   "size": 327776,
+   "sha256": "5da97afe27f979ce22a3a2c0858f9274ced528db2026b8c43903ea302d8a37d6",
+   "size": 195081,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p25_07.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p25_08.png",
-   "sha256": "5a5f307986a586c6fc518fc22ccfcf525e90a400ae0ab82390a246db8088ca29",
-   "size": 177200,
+   "sha256": "9954192d3c6e7d3026dac3ed18477f15f163335df27e9acd168ea1e15e585d5d",
+   "size": 116977,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p25_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3350,15 +3350,15 @@
   },
   {
    "path": "visuals/depth/cr_p27_03.png",
-   "sha256": "f2cfa3277f3f437d73aa42bc1ad923b5234cd98912bf43b1d25d1e42a959547b",
-   "size": 122997,
+   "sha256": "c9fbc98e3b5ef8224a5a093b087f9f3d2d8aa57bd601e6e7c5e75f668bf224d5",
+   "size": 205595,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p27_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p27_04.png",
-   "sha256": "66cbba8413c906edd80adee4f7aa55b601862c069c7773df9bc1604b973628a6",
-   "size": 110581,
+   "sha256": "3d780e54ff2b6358321cc18500d4ce815bcaea24935c196a09f6550a942fc209",
+   "size": 43318,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p27_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3378,8 +3378,8 @@
   },
   {
    "path": "visuals/depth/cr_p27_07.png",
-   "sha256": "0c4957619769c95f9818b542dd66d3cf66bd4063342268c6fcb7c5ecacbc5dc8",
-   "size": 111832,
+   "sha256": "356549c2cfd28f9a4196e5386baae914dcd29049c88fc67b68f28cdc0f913a23",
+   "size": 155798,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p27_07.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3420,15 +3420,15 @@
   },
   {
    "path": "visuals/depth/cr_p28_05.png",
-   "sha256": "dacfb11490926b292999c38a44f999d6866ae3ec0af0be976ce857032a12371c",
-   "size": 92724,
+   "sha256": "fa1e1fd265d7438aa109f3af8656d7dddaf0c7350a783fbbbe7cc7b3178dcae1",
+   "size": 54541,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p28_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p28_06.png",
-   "sha256": "492b4f4aa7776479edbb4404933f99ec72033fa2e2a32d9a7e0825fbd5fce106",
-   "size": 144682,
+   "sha256": "d4ea54758868c4a69b6a0e76b6ad423673541617d2e4c02134c5c90a14998af2",
+   "size": 207691,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p28_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3441,8 +3441,8 @@
   },
   {
    "path": "visuals/depth/cr_p29_02.png",
-   "sha256": "3295eb1e4c8e9fd746a3c9171705d43bd704b9abc8e93caa06ecc3fb8fdc44a9",
-   "size": 143438,
+   "sha256": "a112b379fe311010d7db882efd9271a30db617154fd1b98215a147838f53bae4",
+   "size": 117009,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p29_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3455,15 +3455,15 @@
   },
   {
    "path": "visuals/depth/cr_p29_04.png",
-   "sha256": "c083f947df460665f78e36e0d9aa463ef585adff86b28a32283778b97ca88a69",
-   "size": 136860,
+   "sha256": "e3c5ac7b767e132567543c153df668da8152ebb1c77ddbd25385a5a1066fda82",
+   "size": 202850,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p29_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p29_05.png",
-   "sha256": "11b7962fff368c00410bb8a268f1cce6f17212f23c2a8056b4c4ac82497daf7a",
-   "size": 43059,
+   "sha256": "bc011ac3b640a6d8620e69c2b4fd9a5b8ba0bb160024e4c3123edd44d9a50c7d",
+   "size": 141280,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p29_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3490,15 +3490,15 @@
   },
   {
    "path": "visuals/depth/cr_p30_02.png",
-   "sha256": "6c796c3382d63789f7ed1a793a6d38b663e7d3ed72a4ea529b2df88c63863950",
-   "size": 117851,
+   "sha256": "8d9d62fdc25d996ed315f037cd6e5d3b6ac14970dc6d21f7d90a4c660e2977f2",
+   "size": 252139,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p30_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p30_03.png",
-   "sha256": "d7edf8a0299fac6d285ef1896752a083a5a4b394940fe352057b063aaf8f1431",
-   "size": 178791,
+   "sha256": "a6756c4888023f7fc7cf1d958453647bf1d23b32c6d2b76d685a2de47d44c5f1",
+   "size": 229873,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p30_03.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3511,15 +3511,15 @@
   },
   {
    "path": "visuals/depth/cr_p31_01.png",
-   "sha256": "d8dc286b5e203995312946aa771d11d0d48573a19e049cab0879db8fddbd4ca7",
-   "size": 125566,
+   "sha256": "28ce6cd554b6665fd43a8cf59f7c8924fa7de7b94b94765974304b96a264499b",
+   "size": 152661,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p31_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p31_02.png",
-   "sha256": "abe2aa7a1dc8e25bc099b6d998aa948956559e27479f68707f30fc2e0da74414",
-   "size": 109020,
+   "sha256": "464b02241816983a2ee3591e2533b97a1ffb5a79076b420f3cf9fd39e1dcbb9c",
+   "size": 127659,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p31_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3546,8 +3546,8 @@
   },
   {
    "path": "visuals/depth/cr_p31_06.png",
-   "sha256": "d41d17ba27eccf069e2258fbf174d7660a7f140f2f3ec70af2114d0398d01161",
-   "size": 164873,
+   "sha256": "9084faa817183286908090c89ca926a1e94912ed3591350c31aaa866ea50238c",
+   "size": 210865,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p31_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3560,8 +3560,8 @@
   },
   {
    "path": "visuals/depth/cr_p32_02.png",
-   "sha256": "67ebdbc7f1c7681be061312653c877bfeee5a8c80f5c971a326561786d2607c4",
-   "size": 85848,
+   "sha256": "221899122ff5f0c20af31427a666347e9d675a7e8817bf0edb3d17c1f0a7c025",
+   "size": 157181,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p32_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3574,8 +3574,8 @@
   },
   {
    "path": "visuals/depth/cr_p32_04.png",
-   "sha256": "24b7d66c69a3e83dc141284f106d96ffd1edc062eff19e248e26bc0429b1f5e5",
-   "size": 97844,
+   "sha256": "415371081dfccd3345a0ad905d7c2220858474f5937bf22b4402d2c7191ac3d2",
+   "size": 99365,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p32_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3623,8 +3623,8 @@
   },
   {
    "path": "visuals/depth/cr_p33_06.png",
-   "sha256": "fc259417e129ce37a2cd449c2639eed596796f2ee495f38b57b15cbd1d706a75",
-   "size": 72267,
+   "sha256": "536f3f9f3645e9d1d9fe26240d2aeb23922b5255fed864fde821ebc57a217bbc",
+   "size": 175962,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p33_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3672,8 +3672,8 @@
   },
   {
    "path": "visuals/depth/cr_p35_02.png",
-   "sha256": "aa427b8abd9705273d6de47a9acdcf6a6579a61a14b94369fb2ccb98835b6d89",
-   "size": 109754,
+   "sha256": "e9746e108d7344fe3031044c837715b87d33c6abfad0ba745ede749e4a52347e",
+   "size": 96226,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p35_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3749,8 +3749,8 @@
   },
   {
    "path": "visuals/depth/cr_p37_02.png",
-   "sha256": "fbfc2a81e7eb63d9313dfa2d12a65e0280db70589103fda3ceae854c39385ece",
-   "size": 127372,
+   "sha256": "4cf4c18047c0c329c70c291f49f26412ff432f05dd90f1ee4488ad0d201ccfe5",
+   "size": 155318,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p37_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3770,8 +3770,8 @@
   },
   {
    "path": "visuals/depth/cr_p37_05.png",
-   "sha256": "959a176fe9d729c10ac2443d4aab05cc5af3249329303a087d2f3fef4b00d28c",
-   "size": 83458,
+   "sha256": "ccccfa1cabe50aa1f82f4075190864c39b26a15a929987de648d9092c88005fb",
+   "size": 193793,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p37_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3847,8 +3847,8 @@
   },
   {
    "path": "visuals/depth/cr_p38_10.png",
-   "sha256": "ed23e09ccf16bc3c194f041f6d38e20a57422f581bb100efa65ffe93add7f397",
-   "size": 153523,
+   "sha256": "b3020f3f918328976b4969a0f564fb15308c1b00e4331c0bda449134ae268fb2",
+   "size": 190652,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p38_10.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3889,15 +3889,15 @@
   },
   {
    "path": "visuals/depth/cr_p39_05.png",
-   "sha256": "1063817245245828b574f25e49e86c28c541f81460cba0bb203f7b72ef814f43",
-   "size": 385358,
+   "sha256": "35c83c8c6dd1c975e6dd8a971ddaa5fee72b6c845574d5006ba011b794f73187",
+   "size": 73655,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p39_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p40_01.png",
-   "sha256": "749df43251a22e3fd931e5f07890b17665c77467c72a453ee0fd21c515cf4286",
-   "size": 135597,
+   "sha256": "35561d31a5bd645f6997e7c837f026a2c3220aab766ac99e1f7257ea808684bc",
+   "size": 275063,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p40_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -3931,8 +3931,8 @@
   },
   {
    "path": "visuals/depth/cr_p40_06.png",
-   "sha256": "ba690a173124a7af7950f60245188becbc8d56ac55a33383e3ec6e47292e3554",
-   "size": 104635,
+   "sha256": "985608a48e7a68c0ca8717efb03c1f92fd112e8038a3483fc32d4f8a9afb651b",
+   "size": 143237,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p40_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4001,8 +4001,8 @@
   },
   {
    "path": "visuals/depth/cr_p42_02.png",
-   "sha256": "42fc7dbcc57e24e1b44ef92b1c8796c9191ec0abf9dd4680dd9a3a2f89fda3a2",
-   "size": 22188,
+   "sha256": "2dafc4c665f33ce5c11c5dfefb6d12cc81e467c3bca7484c02a7507c4f57ef9a",
+   "size": 273567,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p42_02.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4106,15 +4106,15 @@
   },
   {
    "path": "visuals/depth/cr_p44_05.png",
-   "sha256": "8b5f10e5439bc3da29095ce1363a9770b4d1890fedff02f601f17a5416c63564",
-   "size": 186082,
+   "sha256": "348a7b17a22a4aef6d87d5cb470fa18cb304087378c13c77281495559c2c7993",
+   "size": 158825,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p44_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p44_06.png",
-   "sha256": "01cffced96064e6179f355ef6016fb150fc862c933d2cdf6c01a1bb50052a080",
-   "size": 269429,
+   "sha256": "05bb5e57909b8838e6d9cef7344382be429394a8122f12a756b2e00098161512",
+   "size": 195006,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p44_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4127,15 +4127,15 @@
   },
   {
    "path": "visuals/depth/cr_p44_08.png",
-   "sha256": "78ae3c7080e5e97c59faeefaa0cc81e2d0bfdecd052e46162b755af11a21443a",
-   "size": 113891,
+   "sha256": "7cf530ca35a10e8c42b189b1e884c4ec66f1cdbe1c82018a3a75141b17fd850d",
+   "size": 104128,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p44_08.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p45_01.png",
-   "sha256": "088f6dfa897d65bb7316523c6e605bb26b56d3e966b3a932eab6b245afc0a726",
-   "size": 127231,
+   "sha256": "9d5f2db1f9d3cdff7c0964183abeeb0ec3f3b1cfe90301072b26378edd11ff37",
+   "size": 150232,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p45_01.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4169,15 +4169,15 @@
   },
   {
    "path": "visuals/depth/cr_p45_06.png",
-   "sha256": "d03a1571fbc08c838dfe7cdcb4f1c29450d01e3b11181540859a2951dbfa8dd4",
-   "size": 211061,
+   "sha256": "aa4aaa0df41096c72abcefa37befa2c31a08779db0c6801beb2b885fed775b4e",
+   "size": 121441,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p45_06.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p45_07.png",
-   "sha256": "15347cc4a3b79629a2aca04efea1e745f8502877a2a6cbbc092814416ec3ca1a",
-   "size": 192657,
+   "sha256": "537330665de7becdc271f3b42ef958ce567753319ab9608349b6feeeb399ae3b",
+   "size": 133435,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p45_07.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4204,15 +4204,15 @@
   },
   {
    "path": "visuals/depth/cr_p46_04.png",
-   "sha256": "38b11214d8b363938d3ee82953f25035b47cc7047706a553009d92e55e6f9fa2",
-   "size": 97094,
+   "sha256": "2ccde8b00e49f1a5daf651d5d34ac762fb87eac61ba4dc624fefa6323eac5051",
+   "size": 140867,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p46_04.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
   {
    "path": "visuals/depth/cr_p46_05.png",
-   "sha256": "5cbefdc0272527babc0a859b06320bed9e0004f9d9c25271d45d422d8d808a0e",
-   "size": 76369,
+   "sha256": "f91b9cee75128e158f2fdfa901cc370170341f558b193a652e29ddbf7e578452",
+   "size": 121703,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p46_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },
@@ -4246,8 +4246,8 @@
   },
   {
    "path": "visuals/depth/cr_p47_05.png",
-   "sha256": "0061e0d4727d453dd14d23923c8a9fc90fae7f4cba2773cc110a1a88b79c3759",
-   "size": 34785,
+   "sha256": "7e01530bd26723bfddf9a0484090ef00e677fbb3fa830f6f16c281e76dc275dc",
+   "size": 178711,
    "hf_path": "videos/2026-12-30-credo-cable-elon-musk-ai/visuals/depth/cr_p47_05.png",
    "source": "visuals/jobs.yaml + visuals/image_notes.yaml (GPU job: Z-Image-Turbo / Depth Anything V2 Small, licence Apache-2.0)"
   },

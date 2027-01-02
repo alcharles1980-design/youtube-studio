@@ -113,8 +113,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m o g p c
-    set: an unmarked plain white
-    s: an unmarked plain white lorry waiting at a closed warehouse gate in grey fog
+    set: boxes of coiled thin
+    s: boxes of coiled thin flexible purple cable about as thick as a fingers being loaded into a lorry at a loading dock on an autumn evening, orange leaves on the ground
     g:
       list:
       - n: •
@@ -145,8 +145,8 @@ scenes:
     k: date
     at: TR
     sh: c i a d w
-    set: a sealed plain white
-    s: a sealed plain white envelope on a dark desk under a warm lamp, seen from above
+    set: a tall stack of
+    s: a tall stack of printed company filings with coloured page markers and a magnifying glass on top, cool light
     g:
       terms:
       - big: 14 Feb 2023
@@ -239,8 +239,8 @@ scenes:
     k: date
     at: BL
     sh: c i g p w
-    set: a black round speakerphone
-    s: a black round speakerphone on a dark wooden table, one warm lamp, nobody there
+    set: overear headphones beside a
+    s: over-ear headphones beside a laptop showing an audio waveform and a printed transcript with highlighted unreadable lines
     g:
       list:
       - n: •
@@ -276,8 +276,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c o g p c
-    set: a metal weather vane
-    s: a metal weather vane swinging against a dark stormy sky
+    set: a long server hall
+    s: a long server hall where a purple cable run stops at a pillar while more racks continue far beyond it
     g:
       note: Bill Brennan
       lines:
@@ -344,8 +344,8 @@ scenes:
     k: figure
     at: TR
     sh: w o g p w
-    set: a high jump bar
-    s: a high jump bar in an empty stadium with the crossbar lying below its stand, late light
+    set: rows of open cardboard 2
+    s: rows of open cardboard boxes on warehouse shelves each holding a neatly coiled thin flexible purple cable about as thick as a finger, seen at a slant
     g:
       terms:
       - big: $184.2M
@@ -444,8 +444,8 @@ scenes:
     k: date
     at: TR
     sh: w i g p c
-    set: rows of empty red
-    s: rows of empty red chairs facing a single wooden stool under a spotlight in a dim hall
+    set: a single microphone on
+    s: a single microphone on a stand in a narrow pool of cool light on a dark stage
     g:
       points:
       - when: 31 May 2023
@@ -505,8 +505,8 @@ scenes:
     k: key phrase
     at: LB
     sh: w o g p c
-    set: a long completely flat
-    s: a long completely flat road across a grey plain under low cloud
+    set: one very long straight 2
+    s: one very long straight row of eighteen identical tall black server racks in a bare data hall, seen at a slant, thin blue glowing cables on top
     g:
       bars:
       - label: Year to April 2023
@@ -530,8 +530,8 @@ scenes:
     k: figure
     at: BL
     sh: c i g p w
-    set: a few coins left
-    s: a few coins left at the bottom of an empty glass jar on a dark table, warm side light
+    set: hands removing boxes of 2
+    s: hands removing boxes of coiled thin flexible purple cable about as thick as a fingers from a large order trolley until few are left, cold light
     g:
       terms:
       - big: -$28.4M

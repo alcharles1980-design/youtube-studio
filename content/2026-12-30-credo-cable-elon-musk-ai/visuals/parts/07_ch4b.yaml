@@ -24,7 +24,7 @@ scenes:
     k: key phrase
     at: TR
     sh: w i g p c
-    set: one very large crate
+    set: one very large crate 2
     s: one very large crate of boxed purple cables standing out among several small crates on a warehouse floor
     rows:
     - c202
@@ -61,8 +61,8 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: one very tall glass
-    s: one very tall glass cylinder almost full of golden sand beside a few nearly empty small ones on a dark shelf, cool light
+    set: many new server racks
+    s: many new server racks wrapped in clear plastic lined up at a loading dock in bright sun
     g:
       rings:
       - share: 0.85
@@ -82,8 +82,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w o g p w
-    set: many small wooden rowing
-    s: many small wooden rowing boats heading out together on bright water, seen from above
+    set: aerial view of many 2
+    s: aerial view of many different lorries leaving one depot along several roads, golden light
     g:
       bars:
       - label: Customer A
@@ -93,7 +93,7 @@ scenes:
         claim: c199
         'on': everyone else
       - label: Customer D
-        value: 48
+        value: -48
         shown: -$48M
         colour: yellow
         claim: c200
@@ -130,8 +130,8 @@ scenes:
     k: label
     at: TR
     sh: c i a d w
-    set: six plain paper folders
-    s: six plain paper folders in a neat row on a long wooden table seen from above, warm light
+    set: a thick printed company 2
+    s: a thick printed company prospectus open on a desk under a magnifying glass, faint unreadable lines of text, a small purple cable plug beside it
     g:
       points:
       - when: Aug 2025
@@ -193,8 +193,8 @@ scenes:
     k: figure
     at: LB
     sh: w o g p c
-    set: a row of six
-    s: a row of six grain silos of clearly different heights against a pale sky
+    set: one enormous stack of 2
+    s: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above
     g:
       bars:
       - label: Aug 25
@@ -246,8 +246,8 @@ scenes:
     k: key phrase
     at: BL
     sh: m o g p w
-    set: a playground swing high
-    s: a playground swing high in the air against an orange evening sky, empty seat
+    set: a long packing line 2
+    s: a long packing line where workers seen from behind place coiled thin flexible purple cable about as thick as a fingers into boxes, the right side softer and darker
     g:
       points:
       - when: Quarter to Aug 2025
@@ -269,7 +269,7 @@ scenes:
     k: key phrase
     at: TR
     sh: m i g p w
-    set: a forklift setting a
+    set: a forklift setting a 2
     s: a forklift setting a second pallet of boxed purple cables on top of a first equal one, doubling the stack
     rows:
     - c59
@@ -298,7 +298,7 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: one huge single order
+    set: one huge single order 2
     s: one huge single order of boxed cables filling a loading bay while one small lorry waits beside it
     rows:
     - c231
@@ -308,8 +308,8 @@ scenes:
     k: figure
     at: LB
     sh: w i g p w
-    set: one large orange beach
-    s: one large orange beach ball beside a few tiny marbles on a blue painted floor, wide view, warm light
+    set: thick neat bundles of 2
+    s: thick neat bundles of blue and purple cables converging from many racks into one cabinet, seen from above
     g:
       rings:
       - share: 0.63
@@ -326,8 +326,8 @@ scenes:
     k: figure
     at: TR
     sh: c i a p w
-    set: three equal stacks of
-    s: three equal stacks of coins on a dark table, two of them moved to one side, seen from above
+    set: many separate shipping cartons 2
+    s: many separate shipping cartons each with a coiled thin flexible purple cable about as thick as a finger on a sorting table, each going down its own chute, seen from above
     g:
       terms:
       - big: '2'
@@ -364,8 +364,8 @@ scenes:
     k: label
     at: BL
     sh: w i g p w
-    set: a single empty wooden
-    s: a single empty wooden chair in a pool of warm light in a dark theatre, seen from far back
+    set: an engineers tool cart 2
+    s: an engineer's tool cart with a laptop turned away, coiled cables and a headlamp in a data hall aisle, nobody there
     g:
       list:
       - n: •
@@ -380,8 +380,8 @@ scenes:
     k: key phrase
     at: TR
     sh: m o g p w
-    set: ocean waves rolling regularly
-    s: ocean waves rolling regularly onto a beach at golden hour, seen from a pier
+    set: a calm orderly server 2
+    s: a calm orderly server hall with six racks all glowing steady green lights, polished floor reflecting them
     g:
       note: Bill Brennan
       lines:
@@ -406,7 +406,7 @@ scenes:
     k: label
     at: TR
     sh: m o g p w
-    set: many new server racks
+    set: many new server racks 2
     s: many new server racks wrapped in clear plastic lined up at a loading dock in bright sun
     rows:
     - c123
@@ -439,8 +439,8 @@ scenes:
     k: figure
     at: BL
     sh: c i a p c
-    set: ten equal blue blocks
-    s: ten equal blue blocks in a row on a dark table with one block pulled forward, seen from above
+    set: a thick neat bundle 2
+    s: a thick neat bundle of thin flexible purple cable about as thick as a fingers running along an overhead tray and dropping into rows of server racks, seen from below
     g:
       rings:
       - share: 0.1
@@ -462,7 +462,7 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: technicians seen from behind
+    set: technicians seen from behind 2
     s: technicians seen from behind rolling many new server racks at once into a bright data hall
     people: true
     rows:
@@ -473,8 +473,8 @@ scenes:
     k: date
     at: TR
     sh: w o g p c
-    set: a lorry standing still
-    s: a lorry standing still on an empty road in fog with its hazard lights on
+    set: a cable factory assembly 2
+    s: a cable factory assembly line standing half empty with a few thin flexible purple cable about as thick as a fingers on it and unused work stations, cool light
     g:
       list:
       - n: •
@@ -504,8 +504,8 @@ scenes:
     k: date
     at: TR
     sh: c i a d w
-    set: a thick plain bound
-    s: a thick plain bound annual report with a blank dark blue cover on a wooden desk seen from above, warm light
+    set: printed filing pages with 2
+    s: printed filing pages with rows of a table, two hands drawing a highlighter line linking one row to another on the next page, no readable words
     g:
       list:
       - n: •

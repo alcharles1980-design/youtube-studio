@@ -114,8 +114,8 @@ scenes:
     k: date
     at: TR
     sh: m i g p w
-    set: a snowy winter town
-    s: a snowy winter town seen at sunset from a hilltop, warm lights coming on
+    set: a small plain laboratory
+    s: a small plain laboratory building with lit windows at dusk seen through its front glass, benches and microscopes inside
     g:
       points:
       - when: December 2013
@@ -246,8 +246,8 @@ scenes:
     k: date
     at: BL
     sh: w i g p c
-    set: a long calm wake
-    s: a long calm wake of a boat stretching back across a grey sea toward the shore at evening
+    set: many technicians in plain
+    s: many technicians in plain overalls assembling small flat silver metal plugs onto purple cables at long benches, busy bright factory, seen from above
     g:
       points:
       - when: December 2026
@@ -293,8 +293,8 @@ scenes:
     k: figure
     at: TR
     sh: w o g p w
-    set: a young green tree
-    s: a young green tree and beside it a tall full grown tree in the same field at golden hour
+    set: a fast busy cable
+    s: a fast busy cable factory line with hundreds of thin flexible purple cable about as thick as a fingers moving past with motion blur, bright light
     g:
       points:
       - when: '2018'
@@ -322,8 +322,8 @@ scenes:
     k: date
     at: TR
     sh: w o g p c
-    set: a busy city street
-    s: a busy city street between tall glass towers on a clear cold January morning
+    set: three separate large plain 2
+    s: three separate large plain data centre buildings along a road at dusk, their windows and cooling towers lit
     g:
       terms:
       - big: 27 Jan 2022
@@ -362,8 +362,8 @@ scenes:
     k: figure
     at: LB
     sh: w i g p c
-    set: an old brass cash
-    s: an old brass cash register with its empty drawer open on a shop counter, wide view, cool light
+    set: a very long warehouse
+    s: a very long warehouse floor filled with neat stacks of plain boxes seen from a high balcony in warm light
     g:
       bars:
       - label: Year to April 2022
@@ -388,8 +388,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a p w
-    set: a round pie on
-    s: a round pie on a wooden table seen from above with one slice of five lifted slightly out
+    set: one very large crate
+    s: one very large crate of boxed purple cables standing out among several small crates on a warehouse floor
     g:
       rings:
       - share: 0.2
@@ -428,8 +428,8 @@ scenes:
     k: date
     at: BL
     sh: w i g p c
-    set: a pair of reading
-    s: a pair of reading glasses and a steaming mug on a wide window ledge, snowy winter dawn outside
+    set: an unplugged microphone lying
+    s: an unplugged microphone lying on its side on an empty press table, its cord coiled up, nobody speaking
     g:
       note: Bill Brennan
       lines:

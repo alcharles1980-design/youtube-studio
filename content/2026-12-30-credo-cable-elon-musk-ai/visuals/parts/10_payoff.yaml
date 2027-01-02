@@ -45,7 +45,7 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: extreme close view of 14
+    set: extreme close view of 15
     s: extreme close view of a hand plugging the small flat silver metal plug of a thin flexible purple cable about as thick as a finger into a server port with a steady green light
     rows:
     - c02
@@ -56,7 +56,7 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p c
-    set: an unplugged microphone lying
+    set: an unplugged microphone lying 2
     s: an unplugged microphone lying on its side on an empty press table, its cord coiled up, nobody speaking
     rows:
     - c09
@@ -133,8 +133,8 @@ scenes:
     k: figure
     at: TR
     sh: c i a p w
-    set: coins on a dark
-    s: coins on a dark table split into two halves, one half gathered into one pile
+    set: a forklift lifting a 2
+    s: a forklift lifting a tall pallet of identical small boxes beside a packing table with coiled thin flexible purple cable about as thick as a fingers, bright warehouse
     g:
       terms:
       - big: about half
@@ -152,8 +152,8 @@ scenes:
     k: figure
     at: BL
     sh: c i a p w
-    set: ten white porcelain cups
-    s: ten white porcelain cups in a row on a dark table seen from above, nine filled with coffee and one empty
+    set: a vast wide data 2
+    s: a vast wide data hall seen from above with very long distances between groups of racks
     g:
       rings:
       - share: 0.9
@@ -172,7 +172,7 @@ scenes:
     k: key phrase
     at: BL
     sh: c i a d c
-    set: a blank unsigned long
+    set: a blank unsigned long 2
     s: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above
     rows:
     - c166
@@ -182,10 +182,10 @@ scenes:
     k: key phrase
     at: TR
     sh: c i a d c
-    set: a length of parcel
-    s: a length of parcel string cut cleanly in two beside open scissors on a steel desk, seen from above, cool light
+    set: a blank purchase order 2
+    s: a blank purchase order form on a clipboard with an unsigned line and a pen lying beside it on a loading dock desk
     g:
-      note: Bill Brennan
+      note: Credo's annual report
       lines:
       - text: on relatively short notice to us and without penalty
         claim: c168
@@ -203,8 +203,8 @@ scenes:
     k: date
     at: BL
     sh: w o g p c
-    set: a lorry park almost
-    s: a lorry park almost empty in rain with one lorry leaving
+    set: hands holding a short 2
+    s: hands holding a short stapled official filing with faint unreadable lines above a desk with a laptop
     g:
       points:
       - when: February 2023
@@ -232,7 +232,7 @@ scenes:
     k: figure
     at: TR
     sh: w i g p c
-    set: a tall stack of 2
+    set: a tall stack of 3
     s: a tall stack of boxes beside a much shorter one in a dim warehouse
     g:
       bars:
@@ -284,8 +284,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p c
-    set: a plain open crate
-    s: a plain open crate of small glowing glass chips on a bench beside one coiled purple cable
+    set: a scientist bench with 2
+    s: a scientist bench with a round silicon wafer shining with rainbow colours held in black tweezers, close view, cool light
     g:
       list:
       - n: •
@@ -300,8 +300,8 @@ scenes:
     k: date
     at: TR
     sh: m i a p c
-    set: rows of tiny glass
-    s: rows of tiny glass chips in a black tray glowing faintly, seen from above
+    set: a clean room with 2
+    s: a clean room with a person in a white full body suit and mask working at a bench under cool light, seen from behind a window
     g:
       list:
       - n: •
@@ -365,8 +365,8 @@ scenes:
     k: date
     at: TR
     sh: c i g p w
-    set: a glass hourglass with
-    s: a glass hourglass with sand still running on an empty wooden desk, warm evening light
+    set: a black speakerphone with 2
+    s: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers
     g:
       list:
       - n: •
@@ -382,8 +382,8 @@ scenes:
     k: key phrase
     at: LB
     sh: w i g p c
-    set: an old balance beam
-    s: an old balance beam seesaw in an empty playground under a grey blue sky, wide view
+    set: a warehouse packing station 2
+    s: a warehouse packing station at the end of a quiet shift with only three small boxes on a long empty belt
     g:
       rings:
       - share: 0.5
