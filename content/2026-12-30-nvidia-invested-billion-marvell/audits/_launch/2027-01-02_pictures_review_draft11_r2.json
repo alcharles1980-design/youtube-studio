@@ -1,0 +1,2375 @@
+{
+  "kind": "pictures",
+  "key": "pictures_review",
+  "video": "2026-12-30-nvidia-invested-billion-marvell",
+  "draft": "11",
+  "round": 2,
+  "scored_rounds_before": 1,
+  "report": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2027-01-02_pictures_review_draft11_r2.md",
+  "prompt": "pipeline/qa/visual_review_prompt.md",
+  "agent": "cold-reviewer",
+  "log_agent": "art-director",
+  "section": "6. Pictures",
+  "stamp": [
+    "Script sha: 78562c87e958",
+    "Claims sha: f92225b48d96",
+    "Revision: 786458d7",
+    "Claims blob: 5e10b3c0ad0c62c667ba91d18faf06d2be34ac7a",
+    "Spoken sha: 46395da02bfb",
+    "Screen sha: f32ed6581999",
+    "Scope: full"
+  ],
+  "scope": "full",
+  "parent": null,
+  "frozen": "/tmp/review/2026-12-30-nvidia-invested-billion-marvell_2027-01-02_pictures_11/content/2026-12-30-nvidia-invested-billion-marvell",
+  "script_sha": "78562c87e958",
+  "script_blob": "97bc050c12fb6fb544f8c1d986c29aada71553f0",
+  "tools": {
+    "contract_render": "content/2026-12-30-nvidia-invested-billion-marvell/audits/2027-01-02_contract_check_render_pictures_draft11_round2.txt"
+  },
+  "attach": [
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/map.md",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/note_match.md",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/legibility.md",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/ocr_report.md",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_00.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_01.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_02.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_03.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_04.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_05.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_06.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_07.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_08.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/hook_every_0.5s_09.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_1.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_10.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_11.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_2.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_3.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_4.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_5.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_6.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_7.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_8.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/break_9.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_00.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_01.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_02.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_03.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_04.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_05.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/early_06.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_00.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_01.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_02.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_03.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_04.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_05.jpg",
+    "/home/claude/wt/marvell/WORK/pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_5f16507c/late_06.jpg"
+  ],
+  "cut": null,
+  "head": "786458d712264f4c86536cdeda1d5bf425c2551a",
+  "precheck": "SKIPPED by --skip-precheck (LAST PRECHECK IS NOT A PASS: none on record for this version). Reason given: only the approved opening's motion and hold findings are left, handled by branch ops/approved-opening",
+  "tree": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/audits/2027-01-02_contract_check_render_pictures_draft11_round2.txt": [
+      "??",
+      "9d5c72c1593ae0ef"
+    ]
+  },
+  "ignored": {
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p00_01.jpg": [
+      584665,
+      1798855397389794026
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p00_02.jpg": [
+      498310,
+      1798855397390632682
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p00_03.jpg": [
+      699256,
+      1798855397391435152
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p00_04.jpg": [
+      329920,
+      1798855397392127915
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p01_01.jpg": [
+      345528,
+      1798855397392621410
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p01_02.jpg": [
+      432073,
+      1798855397393132756
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p01_31.jpg": [
+      488149,
+      1798864460427893742
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_01.jpg": [
+      342229,
+      1798855397394267824
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_02.jpg": [
+      266398,
+      1798855397394773608
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_03.jpg": [
+      303015,
+      1798855397395134027
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_04.jpg": [
+      510253,
+      1798855397395627990
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_05.jpg": [
+      328516,
+      1798855397396407631
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_06.jpg": [
+      342925,
+      1798855397396911430
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_07.jpg": [
+      497111,
+      1798855397397392091
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_08.jpg": [
+      376677,
+      1798855397398057318
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_09.jpg": [
+      448675,
+      1798855397398658755
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_10.jpg": [
+      385954,
+      1798855397399189621
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_11.jpg": [
+      491476,
+      1798855397400088100
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_12.jpg": [
+      431005,
+      1798855397400675012
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p02_13.jpg": [
+      510905,
+      1798855397401255379
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_01.jpg": [
+      378063,
+      1798855397401754036
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_02.jpg": [
+      752369,
+      1798855397402441745
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_03.jpg": [
+      837551,
+      1798855397403372019
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_04.jpg": [
+      360672,
+      1798855397404269510
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_05.jpg": [
+      578716,
+      1798855397404901945
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_06.jpg": [
+      285411,
+      1798855397405762607
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p03_07.jpg": [
+      400118,
+      1798855397406532524
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p04_01.jpg": [
+      575693,
+      1798855397407216499
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p04_02.jpg": [
+      421535,
+      1798855403787296661
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p04_03.jpg": [
+      315687,
+      1798855403947296667
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p04_04.jpg": [
+      669873,
+      1798855397409240005
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p05_01.jpg": [
+      353341,
+      1798855397410039933
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p05_02.jpg": [
+      390660,
+      1798855397410575170
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p05_03.jpg": [
+      434991,
+      1798855397411190776
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p05_04.jpg": [
+      355013,
+      1798855397411785726
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p06_01.jpg": [
+      371566,
+      1798855397412396023
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p06_02.jpg": [
+      352751,
+      1798855397412987817
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p06_03.jpg": [
+      367913,
+      1798855397413535621
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p07_01.jpg": [
+      801958,
+      1798855397414454793
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p07_02.jpg": [
+      518296,
+      1798855397415448892
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p07_03.jpg": [
+      295825,
+      1798855397416239210
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p07_04.jpg": [
+      458871,
+      1798855397416763445
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p08_01.jpg": [
+      292670,
+      1798855397417441530
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p08_02.jpg": [
+      312831,
+      1798855397418062725
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p08_03.jpg": [
+      433759,
+      1798855397418488553
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p08_04.jpg": [
+      353505,
+      1798855397419079388
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_01.jpg": [
+      1088713,
+      1798855397419949141
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_02.jpg": [
+      520147,
+      1798855397421349738
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_03.jpg": [
+      398475,
+      1798855397422225553
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_04.jpg": [
+      799378,
+      1798855397423096565
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_05.jpg": [
+      302917,
+      1798855397423900350
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_06.jpg": [
+      357088,
+      1798855397424375903
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p09_31.jpg": [
+      402119,
+      1798855397424922225
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_01.jpg": [
+      245044,
+      1798855397425486225
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_02.jpg": [
+      528611,
+      1798855397425961035
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_03.jpg": [
+      336153,
+      1798855397426521423
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_04.jpg": [
+      295893,
+      1798855397427225755
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_05.jpg": [
+      372824,
+      1798855397427697070
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_06.jpg": [
+      768241,
+      1798855397428264891
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_07.jpg": [
+      366424,
+      1798855397429000552
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_08.jpg": [
+      410832,
+      1798855397429487003
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p10_31.jpg": [
+      366607,
+      1798855397430136351
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p11_01.jpg": [
+      415693,
+      1798855397430710291
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p11_02.jpg": [
+      471440,
+      1798855397431269602
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p11_03.jpg": [
+      439584,
+      1798855397431871951
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p11_04.jpg": [
+      277661,
+      1798855397432343712
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p11_05.jpg": [
+      329718,
+      1798855397432716287
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p12_01.jpg": [
+      434761,
+      1798855397433120676
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p12_02.jpg": [
+      529818,
+      1798855397433829577
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p12_03.jpg": [
+      327317,
+      1798864281211872774
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p12_04.jpg": [
+      497815,
+      1798855397435056621
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p12_05.jpg": [
+      587304,
+      1798855397435624041
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p13_01.jpg": [
+      330346,
+      1798855397436412520
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p13_02.jpg": [
+      579479,
+      1798855397436916525
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p13_03.jpg": [
+      169012,
+      1798855404063296671
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p14_01.jpg": [
+      295550,
+      1798855397438091424
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p14_02.jpg": [
+      324250,
+      1798855397438468403
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p14_03.jpg": [
+      284136,
+      1798855397439024941
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p14_04.jpg": [
+      353230,
+      1798855397439576784
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p15_01.jpg": [
+      904244,
+      1798855397440247945
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p15_02.jpg": [
+      635778,
+      1798855397441168987
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p15_03.jpg": [
+      228978,
+      1798855401599296583
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p16_01.jpg": [
+      334208,
+      1798855397442234212
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p16_02.jpg": [
+      354384,
+      1798855397442677266
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p16_03.jpg": [
+      430592,
+      1798855397443140795
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p16_04.jpg": [
+      577147,
+      1798855397443787485
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p17_01.jpg": [
+      844777,
+      1798855397444594414
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p17_02.jpg": [
+      247348,
+      1798855401759296589
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p17_03.jpg": [
+      312955,
+      1798855397445876420
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p17_04.jpg": [
+      346889,
+      1798855397446267029
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_01.jpg": [
+      609136,
+      1798855397446922848
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_02.jpg": [
+      350321,
+      1798855404163296674
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_03.jpg": [
+      238832,
+      1798855404323296680
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_04.jpg": [
+      467505,
+      1798864281044608543
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_05.jpg": [
+      479454,
+      1798856714967602184
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p18_06.jpg": [
+      520648,
+      1798855397449891860
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p19_01.jpg": [
+      322890,
+      1798855397450445146
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p19_02.jpg": [
+      263225,
+      1798855397450822013
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p19_03.jpg": [
+      546111,
+      1798855397451306411
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p19_04.jpg": [
+      466872,
+      1798855397451932889
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p19_05.jpg": [
+      311139,
+      1798855401890414404
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_01.jpg": [
+      315726,
+      1798855397453339659
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_02.jpg": [
+      309883,
+      1798855397453775146
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_03.jpg": [
+      469928,
+      1798855397454391857
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_04.jpg": [
+      484397,
+      1798855397455020204
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_05.jpg": [
+      245313,
+      1798855401979296596
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_06.jpg": [
+      322465,
+      1798855404425441979
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_07.jpg": [
+      459704,
+      1798855397456541440
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_30.jpg": [
+      428175,
+      1798855397457064996
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_31.jpg": [
+      190164,
+      1798855428531297546
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p20_32.jpg": [
+      300545,
+      1798855402082195330
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_01.jpg": [
+      818222,
+      1798855397458688696
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_02.jpg": [
+      433602,
+      1798864281255872775
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_03.jpg": [
+      217236,
+      1798855402199296604
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_04.jpg": [
+      342059,
+      1798855397460784618
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_05.jpg": [
+      361754,
+      1798855397461329523
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_06.jpg": [
+      292021,
+      1798855402309641224
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p21_07.jpg": [
+      477522,
+      1798855397462347536
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p22_01.jpg": [
+      485489,
+      1798855397462909583
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p22_02.jpg": [
+      576636,
+      1798855397463555477
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p22_03.jpg": [
+      706030,
+      1798855397464265833
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p22_04.jpg": [
+      328363,
+      1798855397465024615
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p22_05.jpg": [
+      410192,
+      1798855397465444354
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p22_30.jpg": [
+      511732,
+      1798855397466004371
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_01.jpg": [
+      472533,
+      1798855397466538139
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_02.jpg": [
+      379948,
+      1798855397467038567
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_03.jpg": [
+      736433,
+      1798855397467587281
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_04.jpg": [
+      519657,
+      1798855397468596459
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_05.jpg": [
+      573215,
+      1798864492135880317
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_06.jpg": [
+      604081,
+      1798855397469949214
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_30.jpg": [
+      603484,
+      1798855397470755033
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p23_31.jpg": [
+      344413,
+      1798867661146930376
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_01.jpg": [
+      241806,
+      1798855397471994411
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_02.jpg": [
+      391844,
+      1798855397472331446
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_03.jpg": [
+      357058,
+      1798855404639296691
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_04.jpg": [
+      370617,
+      1798855404767296696
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_05.jpg": [
+      301237,
+      1798855397473965970
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p24_06.jpg": [
+      524489,
+      1798855397474440769
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_01.jpg": [
+      364814,
+      1798855397475018959
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_02.jpg": [
+      145946,
+      1798855397475520894
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_03.jpg": [
+      391901,
+      1798855397475922400
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_04.jpg": [
+      641575,
+      1798855397476435434
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_05.jpg": [
+      361210,
+      1798855397477202287
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_06.jpg": [
+      328533,
+      1798855397477635646
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_07.jpg": [
+      410428,
+      1798855397478087105
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p25_08.jpg": [
+      385600,
+      1798855397478585196
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_01.jpg": [
+      260596,
+      1798855397479156728
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_02.jpg": [
+      272768,
+      1798855397479704878
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_03.jpg": [
+      565332,
+      1798855397480259942
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_04.jpg": [
+      486352,
+      1798855397480833132
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_05.jpg": [
+      363311,
+      1798855397481403736
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_06.jpg": [
+      418872,
+      1798855397481972385
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_07.jpg": [
+      577668,
+      1798855397482722740
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_08.jpg": [
+      555313,
+      1798855397483436463
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p26_09.jpg": [
+      282550,
+      1798855397484199297
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p27_01.jpg": [
+      350948,
+      1798855397484701136
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p27_02.jpg": [
+      425778,
+      1798855397485332361
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p27_03.jpg": [
+      374138,
+      1798855397485889211
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p27_04.jpg": [
+      297461,
+      1798855404911296701
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p27_05.jpg": [
+      585329,
+      1798855397486997934
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_02.jpg": [
+      653746,
+      1798855397488321037
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_03.jpg": [
+      755772,
+      1798855397489189115
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_04.jpg": [
+      584632,
+      1798855397490062677
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_05.jpg": [
+      762547,
+      1798855397490921005
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_06.jpg": [
+      462938,
+      1798855397491896125
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_07.jpg": [
+      326390,
+      1798855397492478777
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_08.jpg": [
+      709875,
+      1798855397492981419
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_09.jpg": [
+      465785,
+      1798855397493799115
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_10.jpg": [
+      543157,
+      1798855397494549508
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p28_30.jpg": [
+      635133,
+      1798855397495477873
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_01.jpg": [
+      191939,
+      1798855402519296616
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_02.jpg": [
+      647076,
+      1798855397496693056
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_03.jpg": [
+      212253,
+      1798855405023296705
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_04.jpg": [
+      393688,
+      1798855397498503322
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_05.jpg": [
+      525912,
+      1798855397499171300
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_06.jpg": [
+      273760,
+      1798855405125548366
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_07.jpg": [
+      371488,
+      1798855397500341894
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_08.jpg": [
+      385760,
+      1798855397500840801
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_09.jpg": [
+      286707,
+      1798855405275296714
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p29_10.jpg": [
+      402923,
+      1798855402683296622
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_01.jpg": [
+      314656,
+      1798855405413462854
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_02.jpg": [
+      471492,
+      1798855397502304917
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_03.jpg": [
+      322672,
+      1798855397502916839
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_04.jpg": [
+      411655,
+      1798855405545329007
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_05.jpg": [
+      313390,
+      1798855397504300631
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_06.jpg": [
+      500709,
+      1798864143791867859
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_07.jpg": [
+      469125,
+      1798855397505369096
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_08.jpg": [
+      269992,
+      1798855405650237644
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_09.jpg": [
+      330981,
+      1798855397506105748
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p30_10.jpg": [
+      633304,
+      1798855397506555917
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_01.jpg": [
+      405450,
+      1798855397507255463
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_02.jpg": [
+      482064,
+      1798855397507770943
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_03.jpg": [
+      334720,
+      1798855397508401213
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_04.jpg": [
+      549593,
+      1798855397508946315
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_05.jpg": [
+      424954,
+      1798855397509586507
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_06.jpg": [
+      355839,
+      1798855397510207248
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_07.jpg": [
+      408700,
+      1798855397510625005
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_08.jpg": [
+      386981,
+      1798855405785972419
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_09.jpg": [
+      304410,
+      1798855405899296737
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p31_30.jpg": [
+      441354,
+      1798855397512426766
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_01.jpg": [
+      449926,
+      1798855397513027118
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_02.jpg": [
+      251436,
+      1798855402795296626
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_03.jpg": [
+      350663,
+      1798855406027296741
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_04.jpg": [
+      457475,
+      1798855397515105998
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_05.jpg": [
+      459749,
+      1798855397515648938
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_06.jpg": [
+      362170,
+      1798864460428764457
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_07.jpg": [
+      323405,
+      1798855397516740306
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_08.jpg": [
+      378860,
+      1798855397517230059
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_09.jpg": [
+      302014,
+      1798856714734107351
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_10.jpg": [
+      518820,
+      1798855397518159798
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_11.jpg": [
+      440528,
+      1798855397518778666
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_12.jpg": [
+      269860,
+      1798855406304428826
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_20.jpg": [
+      557008,
+      1798855397520110020
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p32_30.jpg": [
+      485301,
+      1798855406183296747
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_01.jpg": [
+      207515,
+      1798855406455296756
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_02.jpg": [
+      239881,
+      1798855402893088115
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_03.jpg": [
+      417880,
+      1798855397522163398
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_04.jpg": [
+      781722,
+      1798855397522747969
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_05.jpg": [
+      465888,
+      1798855397523661977
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_06.jpg": [
+      235661,
+      1798855406611296762
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_07.jpg": [
+      453340,
+      1798855397524455802
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_08.jpg": [
+      380911,
+      1798855397525041822
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p33_09.jpg": [
+      399451,
+      1798855397525498043
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p34_01.jpg": [
+      412476,
+      1798855397525985343
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p34_02.jpg": [
+      264438,
+      1798855406775296768
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_01.jpg": [
+      304159,
+      1798855397527008434
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_02.jpg": [
+      332645,
+      1798855406895296772
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_03.jpg": [
+      366996,
+      1798855407015296776
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_04.jpg": [
+      226986,
+      1798855407143296781
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_05.jpg": [
+      368576,
+      1798855407286608993
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_06.jpg": [
+      260543,
+      1798855403015296633
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_07.jpg": [
+      193807,
+      1798855403194605821
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_08.jpg": [
+      314230,
+      1798855407391296790
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p35_09.jpg": [
+      329357,
+      1798855397532774027
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_01.jpg": [
+      259744,
+      1798855397533236901
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_02.jpg": [
+      546351,
+      1798855397533763255
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_03.jpg": [
+      281403,
+      1798855407493252721
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_04.jpg": [
+      434912,
+      1798855403347296645
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p36_05.jpg": [
+      443720,
+      1798855397536022198
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_01.jpg": [
+      414890,
+      1798855397536614339
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_02.jpg": [
+      312640,
+      1798855397537171118
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_03.jpg": [
+      612883,
+      1798855397537791487
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_04.jpg": [
+      244581,
+      1798855428603297549
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_05.jpg": [
+      354603,
+      1798855397539492759
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_06.jpg": [
+      430199,
+      1798855397540005227
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p37_31.jpg": [
+      315460,
+      1798855397540749654
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p38_01.jpg": [
+      627478,
+      1798855397541366725
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p38_02.jpg": [
+      340795,
+      1798855397542133161
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_01.jpg": [
+      251534,
+      1798855407596963649
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_02.jpg": [
+      658703,
+      1798855397543071254
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_03.jpg": [
+      722031,
+      1798855397543899014
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_04.jpg": [
+      342051,
+      1798855397544607514
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_05.jpg": [
+      497359,
+      1798855397545189120
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_06.jpg": [
+      363551,
+      1798855397545822058
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_07.jpg": [
+      221437,
+      1798855407709627441
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p39_08.jpg": [
+      569374,
+      1798855397546825173
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p40_01.jpg": [
+      283998,
+      1798855397547540545
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p40_02.jpg": [
+      333530,
+      1798855397547931642
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p40_03.jpg": [
+      513916,
+      1798855397548396178
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p40_04.jpg": [
+      263089,
+      1798855397549012411
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p40_05.jpg": [
+      561431,
+      1798855397549563668
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p40_06.jpg": [
+      485757,
+      1798855397550184963
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_01.jpg": [
+      187886,
+      1798855397550643012
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_02.jpg": [
+      702695,
+      1798855397551012199
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_03.jpg": [
+      861752,
+      1798855397551792241
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_04.jpg": [
+      572765,
+      1798855397552622155
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_05.jpg": [
+      736639,
+      1798855397553458301
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_06.jpg": [
+      356566,
+      1798855397554196116
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_07.jpg": [
+      348563,
+      1798855397554872578
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_08.jpg": [
+      224421,
+      1798855403627296655
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p41_09.jpg": [
+      558727,
+      1798864460428317506
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_01.jpg": [
+      508247,
+      1798855397556141069
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_02.jpg": [
+      404288,
+      1798855397556768779
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_03.jpg": [
+      268127,
+      1798855397557292033
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_04.jpg": [
+      577551,
+      1798855397557816504
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_30.jpg": [
+      286914,
+      1798855397558430417
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p42_31.jpg": [
+      267711,
+      1798855407963296810
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_01.jpg": [
+      432579,
+      1798855397559064971
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_02.jpg": [
+      342767,
+      1798855397559815648
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_03.jpg": [
+      198421,
+      1798855408110463518
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_04.jpg": [
+      310801,
+      1798855397560590124
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_05.jpg": [
+      539392,
+      1798855397561079986
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/backgrounds/mv_p43_06.jpg": [
+      826692,
+      1798855397561815815
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p00_01.png": [
+      195163,
+      1798788855830951501
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p00_02.png": [
+      193272,
+      1798806814147690932
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p00_03.png": [
+      151920,
+      1798777367672559541
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p00_04.png": [
+      104434,
+      1798806814147592072
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p01_01.png": [
+      142763,
+      1798806814147445214
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p01_02.png": [
+      309868,
+      1798774026913003618
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p01_31.png": [
+      157316,
+      1798864460429173400
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_01.png": [
+      94207,
+      1798806814147083036
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_02.png": [
+      122698,
+      1798777367661967394
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_03.png": [
+      115597,
+      1798774024936991546
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_04.png": [
+      148311,
+      1798780690755271304
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_05.png": [
+      166233,
+      1798777367669265118
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_06.png": [
+      143029,
+      1798806814147182702
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_07.png": [
+      106795,
+      1798774024939989584
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_08.png": [
+      151135,
+      1798789341903745952
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_09.png": [
+      247503,
+      1798788692099831994
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_10.png": [
+      182535,
+      1798788692099417584
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_11.png": [
+      132397,
+      1798788692099724084
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_12.png": [
+      106999,
+      1798795814555097058
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p02_13.png": [
+      138771,
+      1798806814146927649
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_01.png": [
+      112537,
+      1798780844015864700
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_02.png": [
+      148263,
+      1798774000669544093
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_03.png": [
+      123598,
+      1798774023074818165
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_04.png": [
+      182327,
+      1798806814147282132
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_05.png": [
+      107815,
+      1798788855831711428
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_06.png": [
+      111547,
+      1798788692099041377
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p03_07.png": [
+      165682,
+      1798806814148118359
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p04_01.png": [
+      94095,
+      1798777367661033818
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p04_02.png": [
+      208920,
+      1798855403827296662
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p04_03.png": [
+      207250,
+      1798855403987296668
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p04_04.png": [
+      122591,
+      1798774023076814673
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p05_01.png": [
+      130576,
+      1798777367671270011
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p05_02.png": [
+      231442,
+      1798832200391335578
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p05_03.png": [
+      251251,
+      1798774000681435461
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p05_04.png": [
+      212696,
+      1798777367668558856
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p06_01.png": [
+      164808,
+      1798845619885440563
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p06_02.png": [
+      152606,
+      1798855038463486442
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p06_03.png": [
+      106416,
+      1798774000686974292
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p07_01.png": [
+      155530,
+      1798780690754517865
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p07_02.png": [
+      172313,
+      1798832200390278711
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p07_03.png": [
+      126254,
+      1798777625912624040
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p07_04.png": [
+      151350,
+      1798832910526496625
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p08_01.png": [
+      109403,
+      1798774023077128096
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p08_02.png": [
+      166469,
+      1798832910526738236
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p08_03.png": [
+      187778,
+      1798774026914759014
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p08_04.png": [
+      143672,
+      1798845619893021867
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_01.png": [
+      221983,
+      1798774000688133268
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_02.png": [
+      196061,
+      1798855038461495916
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_03.png": [
+      84591,
+      1798774024936549998
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_04.png": [
+      185873,
+      1798774026916590645
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_05.png": [
+      149418,
+      1798777367660441821
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_06.png": [
+      143004,
+      1798774023076157105
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p09_31.png": [
+      122807,
+      1798835389444901250
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_01.png": [
+      92655,
+      1798774024935518459
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_02.png": [
+      233718,
+      1798777367659673794
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_03.png": [
+      111320,
+      1798774000688282243
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_04.png": [
+      138102,
+      1798855038459153418
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_05.png": [
+      186672,
+      1798777367659796178
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_06.png": [
+      115414,
+      1798777367671970941
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_07.png": [
+      104897,
+      1798832200392230870
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_08.png": [
+      164961,
+      1798774023078863787
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p10_31.png": [
+      130256,
+      1798835389444171814
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p11_01.png": [
+      90553,
+      1798774024937459612
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p11_02.png": [
+      34930,
+      1798774026914036031
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p11_03.png": [
+      153875,
+      1798832200391833994
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p11_04.png": [
+      87190,
+      1798774000670030521
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p11_05.png": [
+      66320,
+      1798774023079305109
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p12_01.png": [
+      143885,
+      1798833588120792402
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p12_02.png": [
+      102143,
+      1798774026914879225
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p12_03.png": [
+      127183,
+      1798774000670470388
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p12_04.png": [
+      106326,
+      1798845619885634673
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p12_05.png": [
+      110400,
+      1798774024938936369
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p13_01.png": [
+      138715,
+      1798774026912432953
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p13_02.png": [
+      239036,
+      1798774000687729561
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p13_03.png": [
+      74004,
+      1798855404083296672
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p14_01.png": [
+      111249,
+      1798832200389685514
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p14_02.png": [
+      123073,
+      1798774026913445707
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p14_03.png": [
+      105652,
+      1798774000687115296
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p14_04.png": [
+      121651,
+      1798774023074723954
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p15_01.png": [
+      185741,
+      1798774024940180209
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p15_02.png": [
+      57176,
+      1798774026916992051
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p15_03.png": [
+      142034,
+      1798855401631296584
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p16_01.png": [
+      158000,
+      1798845619885753515
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p16_02.png": [
+      200566,
+      1798774023076531257
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p16_03.png": [
+      82786,
+      1798774024934741636
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p16_04.png": [
+      112460,
+      1798845619893127518
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p17_01.png": [
+      209404,
+      1798774000679997706
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p17_02.png": [
+      111077,
+      1798855401791296590
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p17_03.png": [
+      77220,
+      1798777367661818577
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p17_04.png": [
+      147980,
+      1798845619884702722
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_01.png": [
+      103799,
+      1798774000681227301
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_02.png": [
+      168464,
+      1798855404191296675
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_03.png": [
+      133710,
+      1798855404343296681
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_04.png": [
+      178210,
+      1798855038462038376
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_05.png": [
+      141682,
+      1798855038459417606
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p18_06.png": [
+      149146,
+      1798855038460740524
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p19_01.png": [
+      117215,
+      1798774024939370542
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p19_02.png": [
+      70397,
+      1798774026916469254
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p19_03.png": [
+      220579,
+      1798777367661623325
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p19_04.png": [
+      347572,
+      1798774000678694796
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p19_05.png": [
+      52892,
+      1798855401907296594
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_01.png": [
+      149564,
+      1798780690754680072
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_02.png": [
+      150819,
+      1798777625912714523
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_03.png": [
+      142256,
+      1798832200392439857
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_04.png": [
+      150172,
+      1798774023079384059
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_05.png": [
+      129897,
+      1798855402003296597
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_06.png": [
+      99422,
+      1798855404443296684
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_07.png": [
+      145121,
+      1798774000677625593
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_30.png": [
+      137913,
+      1798845619892496903
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_31.png": [
+      168998,
+      1798855428571297547
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p20_32.png": [
+      229450,
+      1798855402111296601
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_01.png": [
+      163182,
+      1798774023080274914
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_02.png": [
+      116396,
+      1798864281315872778
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_03.png": [
+      212226,
+      1798855402231296605
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_04.png": [
+      221860,
+      1798832910525802146
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_05.png": [
+      91621,
+      1798774023077042234
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_06.png": [
+      155821,
+      1798855402331296609
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p21_07.png": [
+      132431,
+      1798832200389455083
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p22_01.png": [
+      194297,
+      1798845619893435243
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p22_02.png": [
+      106480,
+      1798832200392603948
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p22_03.png": [
+      155276,
+      1798774023079665385
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p22_04.png": [
+      164713,
+      1798846316593545000
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p22_05.png": [
+      127240,
+      1798774026917955969
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p22_30.png": [
+      162677,
+      1798833352488960408
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_01.png": [
+      135813,
+      1798774000679561171
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_02.png": [
+      117808,
+      1798777367660229724
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_03.png": [
+      96480,
+      1798774024936187973
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_04.png": [
+      182510,
+      1798774026912892955
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_05.png": [
+      128687,
+      1798864492163880318
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_06.png": [
+      204138,
+      1798855038459537804
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_30.png": [
+      80480,
+      1798832910526841591
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p23_31.png": [
+      150889,
+      1798845619885184918
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_01.png": [
+      90530,
+      1798777367672690049
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_02.png": [
+      137144,
+      1798774026919142057
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_03.png": [
+      194919,
+      1798855404667296692
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_04.png": [
+      167727,
+      1798855404795296697
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_05.png": [
+      101462,
+      1798774024935617466
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p24_06.png": [
+      140749,
+      1798774026917092689
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_01.png": [
+      204788,
+      1798773401691705128
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_02.png": [
+      194359,
+      1798777367667413442
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_03.png": [
+      108324,
+      1798777367659533438
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_04.png": [
+      173402,
+      1798777367661124134
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_05.png": [
+      215751,
+      1798774026915651532
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_06.png": [
+      191484,
+      1798774000669161565
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_07.png": [
+      177508,
+      1798774023075744037
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p25_08.png": [
+      138312,
+      1798774024936804965
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_01.png": [
+      51794,
+      1798774026913546886
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_02.png": [
+      111437,
+      1798832200391519317
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_03.png": [
+      154870,
+      1798845619892914769
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_04.png": [
+      219870,
+      1798845788333594242
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_05.png": [
+      120404,
+      1798777367660655864
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_06.png": [
+      125372,
+      1798777367668146220
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_07.png": [
+      220470,
+      1798845619892782727
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_08.png": [
+      147696,
+      1798845619893630898
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p26_09.png": [
+      113368,
+      1798832200390059701
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p27_01.png": [
+      100424,
+      1798832200392364600
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p27_02.png": [
+      184116,
+      1798774000680312415
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p27_03.png": [
+      169897,
+      1798780690755140294
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p27_04.png": [
+      152612,
+      1798855404943296702
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p27_05.png": [
+      71080,
+      1798777625910712433
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_02.png": [
+      170329,
+      1798855038461239674
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_03.png": [
+      160126,
+      1798774024939575314
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_04.png": [
+      209570,
+      1798774026918689515
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_05.png": [
+      188587,
+      1798777625912398589
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_06.png": [
+      148340,
+      1798846862080027803
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_07.png": [
+      175692,
+      1798774024937541239
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_08.png": [
+      210040,
+      1798777367668770425
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_09.png": [
+      215868,
+      1798774000677789735
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_10.png": [
+      161953,
+      1798777367670613821
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p28_30.png": [
+      97183,
+      1798832910525642358
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_01.png": [
+      145071,
+      1798855402559296617
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_02.png": [
+      163498,
+      1798774026917225619
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_03.png": [
+      69998,
+      1798855405047296706
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_04.png": [
+      133671,
+      1798777367666966949
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_05.png": [
+      158310,
+      1798774023074156115
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_06.png": [
+      194076,
+      1798855405155296710
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_07.png": [
+      240726,
+      1798777625910789093
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_08.png": [
+      177763,
+      1798774000669848489
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_09.png": [
+      215427,
+      1798855405303296715
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p29_10.png": [
+      351207,
+      1798855402715296623
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_01.png": [
+      398753,
+      1798855405459296721
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_02.png": [
+      140717,
+      1798845619893227349
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_03.png": [
+      133088,
+      1798846316593171269
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_04.png": [
+      208755,
+      1798855405571296725
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_05.png": [
+      76535,
+      1798855038462741173
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_06.png": [
+      165709,
+      1798855038462888973
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_07.png": [
+      165249,
+      1798774023078305522
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_08.png": [
+      180012,
+      1798855405683296729
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_09.png": [
+      116366,
+      1798774026914124530
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p30_10.png": [
+      132150,
+      1798777367672774493
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_01.png": [
+      144700,
+      1798777367660537184
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_02.png": [
+      111129,
+      1798832200391920132
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_03.png": [
+      138478,
+      1798774024936715549
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_04.png": [
+      128471,
+      1798774026915006899
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_05.png": [
+      144072,
+      1798855038463084045
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_06.png": [
+      271274,
+      1798774023075379271
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_07.png": [
+      64967,
+      1798777367670278047
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_08.png": [
+      308837,
+      1798855405815296734
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_09.png": [
+      349744,
+      1798855405931296738
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p31_30.png": [
+      163384,
+      1798855038458679264
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_01.png": [
+      127194,
+      1798774023074300567
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_02.png": [
+      110331,
+      1798855402815296626
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_03.png": [
+      262442,
+      1798855406063296742
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_04.png": [
+      99478,
+      1798832200392524300
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_05.png": [
+      124242,
+      1798774023075516529
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_06.png": [
+      102121,
+      1798864460429087026
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_07.png": [
+      94374,
+      1798845619891946074
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_08.png": [
+      165463,
+      1798845619890946762
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_09.png": [
+      104708,
+      1798855038462464324
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_10.png": [
+      162900,
+      1798832200389359840
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_11.png": [
+      136964,
+      1798845619885318711
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_12.png": [
+      212407,
+      1798855406335296752
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_20.png": [
+      79608,
+      1798792094474617672
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p32_30.png": [
+      240024,
+      1798855406211296748
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_01.png": [
+      126224,
+      1798855406487296758
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_02.png": [
+      281630,
+      1798855402923296630
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_03.png": [
+      148514,
+      1798777367669178604
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_04.png": [
+      320046,
+      1798774026917483037
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_05.png": [
+      164322,
+      1798777367662155239
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_06.png": [
+      258641,
+      1798855406651296763
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_07.png": [
+      139878,
+      1798845788333406911
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_08.png": [
+      158935,
+      1798832910526641382
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p33_09.png": [
+      221142,
+      1798774000680788958
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p34_01.png": [
+      167061,
+      1798779643632433561
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p34_02.png": [
+      271896,
+      1798855406815296769
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_01.png": [
+      117801,
+      1798774026917382785
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_02.png": [
+      141480,
+      1798855406931296773
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_03.png": [
+      93084,
+      1798855407047296778
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_04.png": [
+      220680,
+      1798855407183296782
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_05.png": [
+      146229,
+      1798855407307296787
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_06.png": [
+      203287,
+      1798855403055296635
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_07.png": [
+      80448,
+      1798855403223296641
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_08.png": [
+      99139,
+      1798855407411296791
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p35_09.png": [
+      105920,
+      1798855038462646468
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_01.png": [
+      95455,
+      1798845619893863664
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_02.png": [
+      179859,
+      1798855038461711584
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_03.png": [
+      158479,
+      1798855407515296794
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_04.png": [
+      166148,
+      1798855403387296647
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p36_05.png": [
+      210508,
+      1798845788333713722
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_01.png": [
+      61545,
+      1798855038462560208
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_02.png": [
+      146170,
+      1798777367669355839
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_03.png": [
+      178677,
+      1798774024939769876
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_04.png": [
+      54857,
+      1798855428627297549
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_05.png": [
+      136146,
+      1798773401693171786
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_06.png": [
+      133378,
+      1798777625912062379
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p37_31.png": [
+      153417,
+      1798835389444404892
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p38_01.png": [
+      140995,
+      1798774023077570831
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p38_02.png": [
+      134732,
+      1798777367671590436
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_01.png": [
+      108834,
+      1798855407619296798
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_02.png": [
+      275921,
+      1798845619884849446
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_03.png": [
+      164206,
+      1798845619893329253
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_04.png": [
+      170549,
+      1798774024934507711
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_05.png": [
+      171470,
+      1798774026918867905
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_06.png": [
+      143380,
+      1798774000679655245
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_07.png": [
+      168504,
+      1798855407739296802
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p39_08.png": [
+      92913,
+      1798774024938494204
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p40_01.png": [
+      71085,
+      1798774026919397676
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p40_02.png": [
+      70544,
+      1798832200390210661
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p40_03.png": [
+      148734,
+      1798777367672468068
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p40_04.png": [
+      61163,
+      1798855038461398937
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p40_05.png": [
+      240525,
+      1798845619893735667
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p40_06.png": [
+      182836,
+      1798855038461904286
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_01.png": [
+      57402,
+      1798832200391689983
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_02.png": [
+      189575,
+      1798774023079942271
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_03.png": [
+      158187,
+      1798774024940077087
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_04.png": [
+      75280,
+      1798774026915365158
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_05.png": [
+      272788,
+      1798855038459267935
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_06.png": [
+      70709,
+      1798855038463320961
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_07.png": [
+      162778,
+      1798774024939036851
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_08.png": [
+      72908,
+      1798855403659296656
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p41_09.png": [
+      113730,
+      1798864460429445677
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_01.png": [
+      197085,
+      1798774023078756082
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_02.png": [
+      241806,
+      1798777367660893722
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_03.png": [
+      69921,
+      1798774026912703188
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_04.png": [
+      137725,
+      1798855038460105875
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_30.png": [
+      125393,
+      1798832200391129705
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p42_31.png": [
+      279329,
+      1798855408015296812
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_01.png": [
+      315921,
+      1798855038459942816
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_02.png": [
+      134584,
+      1798774024936626541
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_03.png": [
+      109000,
+      1798855408134758540
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_04.png": [
+      123336,
+      1798773401692342245
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_05.png": [
+      164003,
+      1798780690754787867
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/visuals/depth/mv_p43_06.png": [
+      104991,
+      1798774023078456102
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/voice/body.wav": [
+      91462546,
+      1798824656586901846
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/voice/body_prepare.py": [
+      5513,
+      1798814504618451747
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/voice/hook.wav": [
+      5642478,
+      1798802925549817507
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/voice/hook_mix.wav": [
+      5642478,
+      1798802925557817508
+    ],
+    "content/2026-12-30-nvidia-invested-billion-marvell/voice/narration.wav": [
+      97104912,
+      1798824657294901871
+    ]
+  },
+  "launched": "2027-01-02 00:52 ET",
+  "state": "saved",
+  "albert_word": null,
+  "frames": [],
+  "saved": "2027-01-02 00:57 ET",
+  "verdict": "FIX FIRST",
+  "score": "",
+  "real": 1,
+  "report_sha256": "207aca6a63b96c97f71695e5f82fb6c9d1f711bdc39d11f64817187d695d8ad5"
+}
