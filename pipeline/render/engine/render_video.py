@@ -31,6 +31,7 @@ usage: python render_video.py VIDEO_DIR WORK_DIR [--stills | --opening | --chunk
             The master stays in the cloud (python3 pipeline/render/cloud_tail.py master WORK fetches it); the copies, the reports and the records come back here.
   --chunks  film the body one paragraph at a time and reuse every unchanged paragraph from WORK_DIR/chunks/ (chunks.py):
             a fix to a few lines re-films only their paragraphs. Seed the cache from the last render first (chunks.py seed).
+A pinned opening (pipeline/qa/opening_pin.py): the approved film's hook page and hook_v.mp4 are used instead of building and filming the hook; a pin that cannot be used refuses.
 Afterwards (render_tail.py) it runs the final-file check (pipeline/qa/final_check.py) on the master: read WORK_DIR/final_check.md.
 Needs: VIDEO_DIR/visuals/{spec.py,hook_page.py,backgrounds/}, VIDEO_DIR/voice/{sentences.json,hook_durs.json};
 narration: voice_check.pick_narration (VIDEO_DIR/voice, then WORK_DIR/voice, then Hugging Face from media.json); the sha256 of each is printed.
@@ -91,6 +92,8 @@ def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entrie
 
 sys.path.insert(0, str(HERE)); import fonts; fonts.install(work)      # the hook page loads fonts/fonts.css from the work folder (PILOT_LESSONS 205)
 run(py, video / 'visuals/hook_page.py', video, work)
+import opening_pin      # a pinned opening (Albert approved that film): its page, and its hook_v.mp4 instead of filming; a draft films the pinned page at its own size
+PINNED = opening_pin.place(video, work, film='--stills' not in sys.argv and not DRAFT, full='--opening' not in sys.argv)
 body_built = not ('--opening' in sys.argv and not (video / 'voice/sentences.json').exists())      # an opening test can come before the body voice
 if body_built and '--opening' in sys.argv:       # for the opening test a body page that will not build (spec and voice disagree) is no reason to lose the hook test
     print('>', 'build.py', flush=True); body_built = subprocess.run([py, str(HERE / 'build.py'), str(video), str(work)]).returncode == 0
@@ -109,7 +112,7 @@ if '--stills' in sys.argv:
 
 hook_html = fingerprint.hook_fingerprint(work, os.environ.get('YS_DRAFT', ''), film_py); hk = work / 'hook_v.html.last'      # keyed like a chunk: pictures, fonts, noise, shoot.py, env (review 7 row 3)
 if '--opening' in sys.argv:
-    if not ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html):
+    if not (PINNED or ((work / 'hook_v.mp4').exists() and hk.exists() and hk.read_bytes() == hook_html)):
         run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
     aud = voice_check.pick_narration(video, work, 'hook')
     body_wav = voice_check.pick_narration(video, work, 'body', download=False)
@@ -134,8 +137,7 @@ if '--opening' in sys.argv:
         scope = f'hook only, {hd:.1f} s'
         run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'hook_v.mp4', '-i', aud_s, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
             '-af', f'apad,atrim=0:{hd}', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', work / 'opening-test.mp4')
-    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset',
-        'veryfast', '-crf', '26', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', work / 'opening-test-phone.mp4')
+    run('ffmpeg', '-loglevel', 'error', '-y', '-i', work / 'opening-test.mp4', *opening_pin.PHONE, work / 'opening-test-phone.mp4')
     print(f'opening test ({scope}, narration {aud.name}):', work / 'opening-test.mp4', work / 'opening-test-phone.mp4')
     nar = {'hook': aud, 'body': body_wav if (body_built and page.exists() and body_wav and hd < OPEN_S) else None}   # the narration files this film really used
     for f_ in ('opening-test.mp4', 'opening-test-phone.mp4'):       # one record per file, each named for its file and carrying that file's sha256 (pre_albert checks both)
@@ -167,7 +169,7 @@ if _path == 'cloud':      # asked before any filming: the tail job runs the code
 if _path == 'cloud':      # the cloud jobs are created BEFORE the hook is filmed here, so both run at once (cloud_tail above already put pipeline/render on sys.path)
     import cloud_render
     _launched = cloud_render.launch_step(video, work, CLOUD_CMD)
-if not ((work / 'hook_v.mp4').exists() and CHUNKED and hk.exists() and hk.read_bytes() == hook_html):
+if not ((PINNED and not DRAFT) or ((work / 'hook_v.mp4').exists() and CHUNKED and hk.exists() and hk.read_bytes() == hook_html)):
     with cloud_render.jobs_out(work, _launched, CLOUD_CMD) if _path == 'cloud' else contextlib.nullcontext():
         run(film_py, HERE / 'shoot.py', work / 'hook.html', work / 'hook_v.mp4'); hk.write_bytes(hook_html)
 if _path == 'cloud':
