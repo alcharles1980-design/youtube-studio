@@ -72,7 +72,7 @@ PASS  EVIDENCE: 268 claim row(s) have their evidence file on disk with the recor
 WARN  CLAIM-WORDS: 3 claim(s), spoken or on screen, to read beside their row (a fine one gets scope_ok: "<why>" in its row or scene):
 WARN     SCREEN: c4f (row c06, c08) "Votes on other matters, not control": the voice says "some" ("ontrol. These shares count in some votes, but not in the one that picks Ma"), the screen does not
 WARN     SCREEN: c7hb (row c81, c261) "Shares and rights, deal by deal": the voice says "partly" ("and Inphi's owners were paid partly in its shares. Amazon and Google got ri"), the screen does not
-WARN     SCREEN: c7hb (row c81, c261) "a right to buy shares": the voice says "partly" ("and Inphi's owners were paid partly in its shares. Amazon and Google got ri"), the screen does not
+WARN     SCREEN: c7hb (row c81, c261) "right to buy shares": the voice says "partly" ("and Inphi's owners were paid partly in its shares. Amazon and Google got ri"), the screen does not
 WARN  COUNTERPARTY: 40 exception(s), each to be read by the fact-checker:
 WARN     c05: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
 WARN     c06: not a deal: a term of the shares in c01, reviewed by source-researcher, 2026-12-30
@@ -165,7 +165,7 @@ WARN     Weili: "In February 1995, he started Marvell with his wife, Weili Dai, 
 WARN     Wi-Fi: "The next year Marvell sold its Wi-Fi business."
 PASS  FIX-QUOTES: reviewed script = commit 3ecd5096; no changed sentence
 PASS  R14: outline.md names the revenue lines, future plans, investments and partnerships, and where each is told
-FAIL  SCREEN-CHANGED: 2027-01-01_fact_review_draft11_r2.md: Screen sha 6445e7422e9c is not the screens now (b2374bb0b8ea): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
+FAIL  SCREEN-CHANGED: 2027-01-01_fact_review_draft11_r2.md: Screen sha 6445e7422e9c is not the screens now (d6c049c0fc16): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them. A fresh fact review of the screen text is needed: python3 scripts/review.py launch fact content/<folder> --draft N
 PASS  LEDGER-CHANGED: no claims row changed its says/quote since the ledger the reviewer was given (blob 5e10b3c0ad0c62c667ba91d18faf06d2be34ac7a)
 PASS  LINES: voice/lines.json says what script.md says (183 lines)
 PASS  DATES: every date in voice/lines.json is said "the Nth of Month" (183 lines read)
@@ -174,7 +174,7 @@ PASS  SCORECARD: 2026-12-31_scorecard_draft9.md read an earlier draft, but Alber
 PASS  VALUE_REVIEW: 2026-12-31_value_review_draft9_r2.md read an earlier draft, but Albert accepted the script on 2026-12-31 (his recorded yes on the rounds box: "2. Yes"); the draft may have changed since
 PASS  NUMBERS: every number the hook page draws is in the script, its Sources or the ledger (0 text(s) read)
 PASS  PICTURES: every one of the 44 paragraphs has a scene with pictures
-PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (1789 texts read, 1024 of them from the page and its graphics file)
+PASS  NUMBERS: every number the scene file and the built page put on screen is in the script, its Sources or the ledger (1760 texts read, 1011 of them from the page and its graphics file)
 PASS  SCENES: the scene file passes scene_check.py plan
 FAIL  SCENE-PAGE: h00.2: words of the plan that the built page does not show: 8, facts, form, k, mar, marvell
 FAIL  SCENE-PAGE: h02.2: words of the plan that the built page does not show: 10, 2026, 25, facts, feb, form
@@ -185,26 +185,26 @@ FAIL  SCENE-PAGE: h05.1: words of the plan that the built page does not show: fa
 FAIL  SCENE-PAGE: and 2 more pictures differ between the built page and visuals/SCENES.yaml
 WARN  SCENE-VALUES: c3h.0: "-$1,097.9m" is not the value of its row c246 (1,052,600,000) but another figure in the row's words: is it the right one?
 PASS  SCENE-VALUES: 63 drawn figures agree with their ledger rows, signs too; charts to scale, sums worked out
-PASS  SCENE-FACTS: 81 source lines over made pictures start "Facts:"
+PASS  SCENE-FACTS: 82 source lines over made pictures start "Facts:"
 WARN  SCENE-VOICE: h04b.2 comes 1.3 s after its words
 WARN  SCENE-VOICE: h05.0 comes 1.1 s after its words
 WARN  SCENE-VOICE: h05.1 comes 1.7 s after its words
 WARN  SCENE-VOICE: h05b.0 comes 2.2 s after its words
 WARN  SCENE-VOICE: h05b.1 comes 1.2 s after its words
 WARN  SCENE-VOICE: h05c.1 comes 1.4 s after its words
-PASS  SCENE-VOICE: 265 pictures timed on the voice as it is now
+PASS  SCENE-VOICE: 264 pictures timed on the voice as it is now
 WARN  NOTE-SCREEN: not measured: it reads spec.py, and this film is built from visuals/SCENES.yaml
 PASS  INFO-CHECK: every picture of the scene file has words to read
 PASS  SCRIPT-ACCEPTED: Albert accepted the script (2026-12-31, his recorded yes on the gate-4 rounds box)
 FAIL  VARIETY MOTION: h01.0 pushes in 1.45 times (at most 1.25: a gentle move)
 FAIL  VARIETY MOTION: h02.1 pushes in 1.4 times (at most 1.25: a gentle move)
 WARN  12 finding(s), first: CHART-COMPLETE: h02.1 is whole for only 1.58 s (a number picture needs 2.5 s)
-PASS  CHART-COMPLETE: 72 graphics, each whole with all its parts before it leaves
-PASS  GRAPHIC-EMPTY: 72 graphic frames, longest wait for a first figure or line 0.73 s
-PASS  CARD-OVERLAP: 72 drawn boxes inside the frame, none crossing another or a text (488 measured steps)
+PASS  CHART-COMPLETE: 69 graphics, each whole with all its parts before it leaves
+FAIL  GRAPHIC-EMPTY: c7d.0 (from 878.7 s) shows no figure or line for 2.69 s after its frame appears (at most 1 s)
+PASS  CARD-OVERLAP: 69 drawn boxes inside the frame, none crossing another or a text (486 measured steps)
 FAIL  SCENE-UNMEASURED: event pictures in the right place (SCENE-EVENTS): no field says which words an archive picture belongs at, so nothing was measured (only Albert may drop it)
 PASS  CARD-SOURCES: every figure on a card or chart has a claims row and its source line names that row's document; no digit in a picture id
-WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_art3_2026-12-30-nvidia-invested-billion-marvell/frame_fill.txt)
+WARN  NOTE FRAME: 3 finding(s), not binding for scene films, Albert 29 Dec 2026: body/89.76s: bare 15%, cards 1 ; a card at (1152,416) is 100% empty (over 40%) (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_d07954e8/frame_fill.txt)
 FAIL  UNIQUE: h00.0 is replaced after 2.37 s (at least 2.5 s a picture)
 FAIL  UNIQUE: h03.2 is replaced after 2.44 s (at least 2.5 s a picture)
 FAIL  UNIQUE: h04.0 is replaced after 2.42 s (at least 2.5 s a picture)
@@ -215,15 +215,15 @@ FAIL  UNIQUE: and 2 more: python3 pipeline/qa/unique_images.py content/2026-12-3
 PASS  ARCHIVE: 0 archive item(s), 0 file(s), 0 chapter(s) with a real subject
 WARN  NOTE MOTION: 8 finding(s), not binding for scene films, Albert 29 Dec 2026: MOTION: a region of the picture holds still 2.2 s at 2.2 s (the most allowed is 2 s)
 PASS  LAYOUT: not applied to a scene video (the limits Albert accepted, 28 Dec 2026: no limit on full-screen pictures); UNIQUE holds its limits
-PASS  TEXTFIT: 488 step(s) measured, 1968 text boxes (pictures_art3_2026-12-30-nvidia-invested-billion-marvell)
+PASS  TEXTFIT: 486 step(s) measured, 1948 text boxes (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_d07954e8)
 PASS  CLIPS: 0 clip(s) (the most allowed is 10)
-PASS  SPEND: 99 costs row(s), $7.01 of $7.5; 32 job(s)
-PASS  DISCLOSURE: needed (265 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
-PASS  NEARCOPY: 265 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
-PASS  SCENES: 265 pictures, 121 scene types (biggest 11%), 0 same-scene pair(s) within 30 s, 75 pair(s) anywhere look alike (advice)
-PASS  SHOTS: 265 of 265 pictures labelled, 11 chapter(s), 11 framing+kind combinations
-PASS  PACE (pictures_art3_2026-12-30-nvidia-invested-billion-marvell): PACE PASS (body, the page as filmed, 32.0 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
-PASS  MEDIA-LISTED: 265 media file(s) loaded, 0 not listed or missing
+PASS  SPEND: 102 costs row(s), $7.11 of $7.5; 33 job(s)
+PASS  DISCLOSURE: needed (264 AI-made realistic picture(s) credited ILLUSTRATION or PAINTED PORTRAIT)
+PASS  NEARCOPY: 264 pictures fingerprinted, 0 near-copy pair(s) (limit 10 / 10 of 64)
+PASS  SCENES: 264 pictures, 124 scene types (biggest 11%), 0 same-scene pair(s) within 30 s, 71 pair(s) anywhere look alike (advice)
+PASS  SHOTS: 264 of 264 pictures labelled, 11 chapter(s), 11 framing+kind combinations
+PASS  PACE (pictures_cloud_2026-12-30-nvidia-invested-billion-marvell_d07954e8): PACE PASS (body, the page as filmed, 32.5 changes a minute, longest still stretch 5.0 s): 0 stretches over 5 s MARGIN: longest stretch 5.0 s is within 0.5 s of 
+PASS  MEDIA-LISTED: 264 media file(s) loaded, 0 not listed or missing
 PASS  TIMINGS: voice/sentences.json matches the lines (183 sentences)
 PASS  LISTEN-BODY: 2027-01-01b_listen_body.md is saved and stamped with the current body timings
 PASS  LISTEN-BODY: 2027-01-01c_listen_close.md is saved and stamped with the current body timings; 4 FORM? line(s) answered by ear in audits/ (7:09.2, 7:44.0, 15:13.4, 15:19.9)
@@ -239,9 +239,7 @@ WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (9:59.2-10:05.4):
 WARN  HOLDS: the plan holds one picture 6.3 s inside a chapter (13:57.0-14:03.2): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (5:44.2-5:50.4): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 6.2 s inside a chapter (12:33.3-12:39.5): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 5.8 s inside a chapter (14:38.8-14:44.6): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.7 s inside a chapter (4:17.4-4:23.1): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 5.6 s inside a chapter (16:01.3-16:06.9): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (6:45.1-6:50.6): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (10:26.1-10:31.6): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.5 s inside a chapter (13:39.0-13:44.5): add a step or a `frac` reveal on the last line (P20)
@@ -253,13 +251,14 @@ WARN  HOLDS: the plan holds one picture 5.3 s inside a chapter (7:03.8-7:09.1): 
 WARN  HOLDS: the plan holds one picture 5.2 s inside a chapter (2:43.0-2:48.2): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.1 s inside a chapter (7:25.0-7:30.1): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (4:09.8-4:14.8): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 5.0 s inside a chapter (16:02.2-16:07.2): add a step or a `frac` reveal on the last line (P20)
+WARN  HOLDS: the plan holds one picture 4.5 s into the chapter break (8:52.9-8:57.4): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 4.4 s into the chapter break (14:44.7-14:49.1): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 4.2 s into the chapter break (3:07.0-3:11.1): add a step or a `frac` reveal on the last line (P20)
 WARN  HOLDS: the plan holds one picture 4.1 s into the chapter break (4:28.0-4:32.1): add a step or a `frac` reveal on the last line (P20)
-WARN  HOLDS: the plan holds one picture 4.0 s into the chapter break (8:52.8-8:56.8): add a step or a `frac` reveal on the last line (P20)
-PASS  OCR-PICTURES: no unasked lettering read in 265 pictures
+PASS  OCR-PICTURES: no unasked lettering read in 264 pictures
 WARN  PICTURE-NOTE: 1 finding(s), first: 6 more pictures are doubtful against their note, for the art-director (e.g. mv_p25_02, mv_p06_02, mv_p36_03, mv_p02_13, mv_p37_04, mv_p10_08) (python3 pipeline/qa/note_match.py content/2026-12-30-nvidia-invested-billion-marvell)
 WARN  LEGIBILITY: 1 finding(s), first: 1 screens have no text of 32 px or more (first at 16:00 body time, "no headline: Most pictures in this video are illustrations m") (python3 pipeline/qa/legibility.py content/2026-12-30-nvidia-invested-billion-marvell)
-FAIL  PICTURES-REVIEW: no pictures review in audits/ (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>); a gate closes on a saved fresh report, never on the showrunner's own look
+FAIL  PICTURES-REVIEW: 2027-01-01_pictures_review_draft11.md is stalescreen: Screen sha 232e283ca3ce is not the screens now (d6c049c0fc16): a screen file (visuals/*.py, or for a scene video SCENES.yaml or visuals/v5/) changed after this review read them: a pictures review of the screens as they are now is needed (python3 scripts/review.py launch pictures content/<folder> --attach <hook stills> --attach <chapter-break stills>)
 
-19 FAIL, 65 WARN  (stage: render)
+20 FAIL, 64 WARN  (stage: render)
