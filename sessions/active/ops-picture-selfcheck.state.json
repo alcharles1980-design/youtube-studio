@@ -1,13 +1,13 @@
 {
   "generated_by": "python3 scripts/state.py write (branch ops/picture-selfcheck)",
-  "objective": "(no objective written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
-  "current_task": "(no task written: run python3 scripts/state.py objective \"<objective>\" --task \"<task>\")",
+  "objective": "build a faceless YouTube channel business",
+  "current_task": "the picture self-check by machine (screen_selfcheck.py)",
   "project": "youtube-studio",
   "branch": "ops/picture-selfcheck",
   "status": "building",
   "plan": [],
   "results": [],
-  "next_step": "python3 scripts/state.py show",
+  "next_step": "python3 scripts/review.py launch code review of ops/picture-selfcheck, then bash scripts/after_pass.sh",
   "blockers": [
     "2026-12-12-buffett-real-engine: approval ticked without Albert's word in the form **Albert (D Mon YYYY):** \"his words\": \"v5 opening test approved by Albert 13 Dec 2026 04:17 ET (Hugging Face \" (onl...",
     "2026-12-14-nvidia-jensen-huang: status behind the work: 3 file(s) of a later stage exist (media.json previews/full-v2-final_check.md (a full render); media.json previews/full-v2-phone-720p.mp4 (a f...",
