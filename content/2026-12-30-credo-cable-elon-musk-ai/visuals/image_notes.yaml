@@ -223,7 +223,7 @@ images:
     setting: an empty dim data
   cr_p07_06:
     p: 7
-    note: a laptop on a white desk seen from above, its screen showing soft blurred blocks of colour like a web page.
+    note: a laptop on a white desk seen from above, soft focus, its screen showing blurred blocks of colour and one blank window.
     w: 1920
     h: 1088
     setting: a laptop on a
@@ -283,10 +283,10 @@ images:
     setting: a row of server
   cr_p08_07:
     p: 8
-    note: two hands pressing the restart button on a server in a tall rack with a row of amber lights, close view from the side, no face.
+    note: a long dim aisle between two rows of tall black server racks with small amber lights, a closed door at the far end, nobody there.
     w: 1920
     h: 1088
-    setting: two hands pressing the
+    setting: a long aisle with amber lights
     people: true
   cr_p09_01:
     p: 9
@@ -424,13 +424,13 @@ images:
     setting: extreme close view of 8
   cr_p11_09:
     p: 11
-    note: a thin flexible purple cable about as thick as a finger with its small flat silver metal plug lying on the floor just short of an empty port on a server rack, a visible gap, seen from above.
+    note: a thin purple cable ending in one flat silver metal data plug lying on a pale floor, stopping well short of a black server, a clear gap between them.
     w: 1920
     h: 1088
     setting: a thin flexible purple
   cr_p11_10:
     p: 11
-    note: six server racks in one compact row joined end to end along their tops by neat purple cables, front view, warm bright light.
+    note: six identical tall black server racks standing in one straight row against a white wall, neat purple cables along their tops, front view.
     w: 1920
     h: 1088
     setting: six server racks in
@@ -466,7 +466,7 @@ images:
     setting: a tight group of
   cr_p12_04:
     p: 12
-    note: two coiled purple cables of the same size side by side on a grey bench seen from above, one slightly older and dustier, each with small flat silver metal plugs.
+    note: two coils of thin purple cable of the same size lying side by side on a dark wooden workbench under a warm lamp, seen from above, their ends tucked into the coils.
     w: 1920
     h: 1088
     setting: two coiled purple cables
@@ -498,16 +498,16 @@ images:
     setting: a server hall aisle
   cr_p13_03:
     p: 13
-    note: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp.
+    note: a black headset hung over the back of an office chair beside a dark desk, a warm table lamp and window blinds behind.
     w: 1920
     h: 1088
-    setting: a desk phone with
+    setting: a headset on a chair back
   cr_p13_04:
     p: 13
-    note: extreme close view of two thin purple cables ending in flat rectangular silver metal data plugs pushed into two ports on the front of a black server, small green lights.
+    note: close view of one thin purple cable with its flat silver metal data plug pushed into a slot on the front of a black server, small green lights.
     w: 1920
     h: 1088
-    setting: a bright yellow cord
+    setting: a plug in a server port
   cr_p13_05:
     p: 13
     note: six server racks all lit with steady green lights in a bright clean hall.
@@ -625,10 +625,10 @@ images:
     setting: separate loose cable parts
   cr_p16_01:
     p: 16
-    note: two hands drawing a long cable with a plug at each end on a whiteboard with a marker, a real thin flexible purple cable about as thick as a finger lying on the ledge below, no words.
+    note: one tall stack of plain red round game discs standing on green felt against a dark background, close view.
     w: 1920
     h: 1088
-    setting: two hands drawing a
+    setting: a stack of red discs
     people: true
   cr_p16_02:
     p: 16
@@ -638,7 +638,7 @@ images:
     setting: extreme close view from 3
   cr_p16_03:
     p: 16
-    note: one complete thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end lying in a neat loop on a wooden bench seen from above, warm light.
+    note: one complete thin purple cable coiled in a loop on a wooden bench, a flat silver metal data plug at each of its two ends, the two identical plugs side by side, seen from above.
     w: 1920
     h: 1088
     setting: one complete thin flexible
@@ -651,7 +651,7 @@ images:
   cr_p16_05:
     p: 16
     note: a thin flexible purple cable about as thick as a finger resting on a dark velvet stand under a cool spotlight, ending in a long flat box shaped silver metal network connector module like a small
-      matchbox with a thin loop pull tab, large in the foreground.
+      matchbox with a thin loop pull tab, large in the foreground. This is the film's reference picture for every cable end (flat rectangular metal data plug, one purple cable).
     w: 1920
     h: 1088
     setting: a single thin purple
@@ -663,10 +663,10 @@ images:
     setting: empty meeting table
   cr_p16_07:
     p: 16
-    note: a thin purple cable ending in a small flat rectangular silver metal data plug lying across a chess board in the middle of a game, close view, cool light.
+    note: a neat coil of thin purple cable lying on a low white plinth at a trade show stand, blue wall behind.
     w: 1920
     h: 1088
-    setting: cable on a show plinth
+    setting: a coil on a show plinth
   cr_p16_08:
     p: 16
     note: long rows of empty work benches in a bright factory, each with a coil of thin flexible purple cable and a few small silver metal plugs, cool light.
@@ -699,10 +699,10 @@ images:
     setting: three separate large plain 2
   cr_p17_04:
     p: 17
-    note: a large stock exchange trading floor with walls of bright screens showing rising coloured line charts, no words or numbers, people seen from behind.
+    note: a polished brass bell hanging above a busy trading floor full of people, gold confetti falling, no screens or lettering.
     w: 1920
     h: 1088
-    setting: a large stock exchange
+    setting: an opening bell over a floor
     people: true
   cr_p17_05:
     p: 17
@@ -767,7 +767,7 @@ images:
     setting: one huge wooden crate
   cr_p18_06:
     p: 18
-    note: one enormous pallet stack of boxed cables beside many tiny stacks on a dark warehouse floor, high view.
+    note: one enormous wrapped block of plain cardboard boxes beside three small single boxes on little pallets, warehouse floor, high view.
     w: 1920
     h: 1088
     setting: one enormous pallet stack
@@ -810,7 +810,7 @@ images:
     setting: a long factory conveyor
   cr_p19_05:
     p: 19
-    note: a sound thin flexible purple cable about as thick as a finger plugged in and glowing with steady green lights on a server, working normally, extreme close view.
+    note: one thin purple cable ending in one flat silver metal data plug resting on a black network box with small green lights, close view.
     w: 1920
     h: 1088
     setting: a sound thin flexible
@@ -834,13 +834,13 @@ images:
     setting: overear headphones beside a
   cr_p20_02:
     p: 20
-    note: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers.
+    note: a black desk speakerphone and a pair of black headphones beside a plain falling line drawn on white paper, seen from above.
     w: 1920
     h: 1088
     setting: a black speakerphone with
   cr_p20_03:
     p: 20
-    note: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light.
+    note: a man's hand resting on a thick stack of blank white paper held by a black clip, a pen beside it, warm wooden desk, no face.
     w: 1920
     h: 1088
     setting: two hands holding a
@@ -914,7 +914,7 @@ images:
     setting: a single microphone on
   cr_p23_01:
     p: 23
-    note: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above.
+    note: one enormous plain wooden crate on a warehouse floor with one tiny crate beside it, tall shelving on both sides.
     w: 1920
     h: 1088
     setting: one enormous stack of
@@ -988,7 +988,7 @@ images:
     setting: one huge single order
   cr_p26_01:
     p: 26
-    note: boxes of coiled thin flexible purple cable about as thick as a fingers being loaded into a lorry at a loading dock on an autumn evening, orange leaves on the ground.
+    note: coils of thin purple cable stacked on wooden shelves inside the open back of a white lorry.
     w: 1920
     h: 1088
     setting: boxes of coiled thin 2
@@ -1024,13 +1024,13 @@ images:
     setting: a laptop on a 2
   cr_p27_03:
     p: 27
-    note: an open laptop on a wheeled cart in a server aisle beside racks joined by neat thin flexible purple cable about as thick as a fingers, the screen showing soft green graphs, nobody there.
+    note: one round wooden disc sawn into two half circles pulled slightly apart on a white table, one half painted purple and the other bare wood, seen from above.
     w: 1920
     h: 1088
-    setting: an open laptop on 2
+    setting: a disc cut into two halves
   cr_p27_04:
     p: 27
-    note: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above.
+    note: a blank white sheet on a desk with one empty signature line, seen close from above.
     w: 1920
     h: 1088
     setting: a blank unsigned long
@@ -1061,10 +1061,10 @@ images:
     setting: a tall stack of 2
   cr_p28_01:
     p: 28
-    note: two hands working a calculator over printed filing tables with faint unreadable figures, a pencil and notepad, seen from above.
+    note: a right hand holding a yellow pencil over blank squared graph paper, a white eraser and a cup of coffee beside it, seen from above.
     w: 1920
     h: 1088
-    setting: two hands working a
+    setting: a hand working on graph paper
     people: true
   cr_p28_02:
     p: 28
@@ -1098,10 +1098,10 @@ images:
     setting: aerial view of many 2
   cr_p29_01:
     p: 29
-    note: a single small coil of thin purple cable lying at the bottom of a large wooden shipping crate that is otherwise empty, seen from above, the crate filling the frame, side light.
+    note: a single coil of thin purple cable ending in one flat silver metal plug, lying in a wide pale wooden crate that is otherwise empty, seen from above.
     w: 1920
     h: 1088
-    setting: a low river valley
+    setting: one coil in an empty crate
   cr_p29_02:
     p: 29
     note: a thick printed company prospectus open on a desk under a magnifying glass, faint unreadable lines of text, a small purple cable plug beside it.
@@ -1117,7 +1117,7 @@ images:
     people: true
   cr_p29_04:
     p: 29
-    note: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above.
+    note: a long row of stacked plain cardboard boxes on pallets and one small stack standing apart, against a white wall.
     w: 1920
     h: 1088
     setting: one enormous stack of 2
@@ -1141,10 +1141,10 @@ images:
     setting: a large brass pendulum
   cr_p30_01:
     p: 30
-    note: one huge single order of boxed cables filling a loading bay while one small lorry waits beside it.
+    note: a wooden plank tipped like a seesaw on a warehouse floor, one big cardboard box holding its near end down and one small box lifted high at the far end.
     w: 1920
     h: 1088
-    setting: one huge single order 2
+    setting: a plank tipped by one big box
   cr_p30_02:
     p: 30
     note: thick neat bundles of blue and purple cables converging from many racks into one cabinet, seen from above.
@@ -1213,7 +1213,7 @@ images:
     setting: a cable factory assembly 2
   cr_p32_03:
     p: 32
-    note: close view of a bundle of thin purple cables in a server rack with its black hook and loop strap hanging open and loose, one cable unplugged with its flat silver metal data plug dangling.
+    note: loose thin purple cables hanging down the side of a black server rack, one unplugged with its flat silver metal data plug dangling.
     w: 1920
     h: 1088
     setting: a loose unfastened mooring
@@ -1225,11 +1225,10 @@ images:
     setting: two hands holding report sheets
   cr_p32_05:
     p: 32
-    note: an open brass padlock with its shackle unlocked lying on a yellow table beside a loose coil of thin purple cable ending in a small flat rectangular silver metal data plug, close view, the padlock
-      and plug on the left half.
+    note: a blank white sheet with one empty signature line on a yellow table, an uncapped black pen and its cap beside it, seen from above.
     w: 1920
     h: 1088
-    setting: open padlock beside cable
+    setting: an unsigned line on a sheet
   cr_p33_01:
     p: 33
     note: a long server hall where a purple cable run stops at a pillar while more racks continue far beyond it.
@@ -1256,8 +1255,7 @@ images:
     setting: long cable on concrete
   cr_p33_05:
     p: 33
-    note: close view from above of two lengths of thin purple cable laid parallel on a black rubber mat filling the frame, the upper one longer than the lower one, each ending in a small flat rectangular
-      silver metal data plug, no round pins.
+    note: close view from above of two lengths of thin purple cable laid parallel on a black mat, each ending in one flat silver metal data plug, the lower one reaching further than the upper one.
     w: 1920
     h: 1088
     setting: two unequal lengths
@@ -1347,7 +1345,7 @@ images:
     setting: a trade show booth
   cr_p36_04:
     p: 36
-    note: a very long hall with one grey cable running along the floor far past a shorter purple cable.
+    note: a very long empty factory hall with one thin grey cable running along the polished floor into the far distance.
     w: 1920
     h: 1088
     setting: a very long hall
@@ -1371,10 +1369,10 @@ images:
     setting: blank conference booklet and badge
   cr_p37_02:
     p: 37
-    note: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light.
+    note: a cream envelope and three plain wooden blocks on a dark wooden table, warm light.
     w: 1920
     h: 1088
-    setting: two hands holding a 2
+    setting: an envelope and wooden blocks
   cr_p37_03:
     p: 37
     note: a single microphone on a stand in a narrow pool of cool light on a dark stage.
@@ -1522,7 +1520,7 @@ images:
     setting: extreme close view from 4
   cr_p40_07:
     p: 40
-    note: a crate of small glass fibre parts set down beside one purple cable that is still plugged in and lit, seen from above.
+    note: a crate full of tiny clear glass fibre parts with loops of one thin purple cable lying across it, seen from above.
     w: 1920
     h: 1088
     setting: a crate of small
@@ -1570,10 +1568,10 @@ images:
     setting: a factory line of 2
   cr_p42_01:
     p: 42
-    note: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp.
+    note: a black headset beside a closed blank notebook and a pen on a dark desk, warm lamp light.
     w: 1920
     h: 1088
-    setting: a desk phone with 2
+    setting: a headset and a notebook
   cr_p42_02:
     p: 42
     note: a tight group of server racks seen from above all joined by neat purple cables, calm green lights.
@@ -1588,8 +1586,7 @@ images:
     setting: a server hall with
   cr_p42_04:
     p: 42
-    note: one thin purple cable ending in a small flat rectangular silver metal data plug lying across a thick bundle of yellow glass fibres on a grey metal tray, close view from above filling the frame,
-      warm light.
+    note: one thin purple cable ending in one flat silver metal data plug lying across a loose heap of thin yellow glass fibres in a grey metal tray, close view.
     w: 1920
     h: 1088
     setting: one thin purple cable
@@ -1634,10 +1631,10 @@ images:
     setting: six compact racks under
   cr_p43_04:
     p: 43
-    note: extreme close view of a hand plugging the small flat silver metal plug of a thin flexible purple cable about as thick as a finger into a server port with a steady green light.
+    note: a thin purple cable with one flat silver metal data plug lying on a meeting room table beside a microphone stand, empty chairs behind.
     w: 1920
     h: 1088
-    setting: extreme close view of 15
+    setting: a cable on a meeting table
   cr_p43_05:
     p: 43
     note: an unplugged microphone lying on its side on an empty press table, its cord coiled up, nobody speaking.
@@ -1671,10 +1668,10 @@ images:
     setting: three enormous data centre
   cr_p44_05:
     p: 44
-    note: a forklift lifting a tall pallet of identical small boxes beside a packing table with coiled thin flexible purple cable about as thick as a fingers, bright warehouse.
+    note: two stacks of boxes of the same size on two pallets side by side on a warehouse floor, one wrapped in purple film and one bare brown.
     w: 1920
     h: 1088
-    setting: a forklift lifting a 2
+    setting: two equal stacks on pallets
   cr_p44_06:
     p: 44
     note: a long row of newly installed server racks lighting up one after another in a dark hall.
@@ -1689,10 +1686,10 @@ images:
     setting: a blank unsigned long 2
   cr_p44_08:
     p: 44
-    note: a blank purchase order form on a clipboard with an unsigned line and a pen lying beside it on a loading dock desk.
+    note: a blank white sheet torn into two pieces on a yellow table with a black pen lying on one piece, seen from above.
     w: 1920
     h: 1088
-    setting: a blank purchase order 2
+    setting: a sheet torn in two
   cr_p45_01:
     p: 45
     note: hands holding a short stapled official filing with faint unreadable lines above a desk with a laptop.
@@ -1720,8 +1717,7 @@ images:
     setting: three separate large lorries
   cr_p45_05:
     p: 45
-    note: close view inside a data hall, a thin purple cable ending with a small flat rectangular silver metal data plug that stops short on a cable tray, while thin yellow glass fibres carry on past it
-      to far server racks.
+    note: close view inside a data hall, one thin purple cable ending in a flat silver metal data plug that stops on a grey cable tray, while thin yellow glass fibres run on past it into the distance.
     w: 1920
     h: 1088
     setting: a very large hall
@@ -1770,14 +1766,13 @@ images:
     setting: a warehouse packing station 2
   cr_p47_01:
     p: 47
-    note: one thin purple cable coiled in a large neat loop that fills most of the frame, hung on a thick wooden peg against a dark brick wall, both ends hanging down with a small flat rectangular silver
-      metal data plug on each.
+    note: one thin purple cable coiled in a loop and hung on a thick wooden peg against a dark brick wall, its two ends hanging down with one flat silver metal data plug on each.
     w: 1920
     h: 1088
     setting: cable hung on peg
   cr_p47_02:
     p: 47
-    note: six server racks in a row joined by a purple cable along the top, warm calm light.
+    note: a row of six black server cabinets joined by a purple cable along their tops, on a concrete floor beside a pale wall, warm light from the left.
     w: 1920
     h: 1088
     setting: six server racks in 2

@@ -12,9 +12,9 @@ scenes:
     t: Our sum, from the filing's shares
     k: label
     at: BL
-    sh: c i a d w
-    set: two hands working a
-    s: two hands working a calculator over printed filing tables with faint unreadable figures, a pencil and notepad, seen from above
+    sh: c i a p w
+    set: a hand working on graph paper
+    s: 'a right hand holding a yellow pencil over blank squared graph paper, a white eraser and a cup of coffee beside it, seen from above'
     people: true
     rows:
     - c202
@@ -118,9 +118,9 @@ scenes:
     t: The jump starts from a low
     k: key phrase
     at: BL
-    sh: w o g p c
-    set: a low river valley
-    s: a single small coil of thin purple cable lying at the bottom of a large wooden shipping crate that is otherwise empty, seen from above, the crate filling the frame, side light
+    sh: m i a p w
+    set: one coil in an empty crate
+    s: 'a single coil of thin purple cable ending in one flat silver metal plug, lying in a wide pale wooden crate that is otherwise empty, seen from above'
     rows:
     - c55
   - f: We followed the
@@ -193,7 +193,7 @@ scenes:
     at: LB
     sh: w o g p c
     set: one enormous stack of 2
-    s: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above
+    s: 'a long row of stacked plain cardboard boxes on pallets and one small stack standing apart, against a white wall'
     g:
       bars:
       - label: Aug '25
@@ -297,8 +297,8 @@ scenes:
     k: key phrase
     at: BL
     sh: w i g p w
-    set: one huge single order 2
-    s: one huge single order of boxed cables filling a loading bay while one small lorry waits beside it
+    set: a plank tipped by one big box
+    s: 'a wooden plank tipped like a seesaw on a warehouse floor, one big cardboard box holding its near end down and one small box lifted high at the far end'
     rows:
     - c231
   - f: In the year
@@ -486,7 +486,7 @@ scenes:
     at: BL
     sh: c o g p c
     set: a loose unfastened mooring
-    s: close view of a bundle of thin purple cables in a server rack with its black hook and loop strap hanging open and loose, one cable unplugged with its flat silver metal data plug dangling
+    s: 'loose thin purple cables hanging down the side of a black server rack, one unplugged with its flat silver metal data plug dangling'
     rows:
     - c166
   - f: Credo's annual report
@@ -504,9 +504,9 @@ scenes:
     t: '"We generally do not obtain long-term commitments with our customers"'
     k: quote
     at: R
-    sh: c i a p c
-    set: open padlock beside cable
-    s: an open brass padlock with its shackle unlocked lying on a yellow table beside a loose coil of thin purple cable ending in a small flat rectangular silver metal data plug, close view, the padlock and plug on the left half
+    sh: c i a d w
+    set: an unsigned line on a sheet
+    s: 'a blank white sheet with one empty signature line on a yellow table, an uncapped black pen and its cap beside it, seen from above'
     q:
       who: Credo's annual report
       when: 15 June 2026

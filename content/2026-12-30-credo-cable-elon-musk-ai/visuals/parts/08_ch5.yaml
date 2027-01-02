@@ -70,7 +70,7 @@ scenes:
     at: BL
     sh: c i a p w
     set: two unequal lengths
-    s: close view from above of two lengths of thin purple cable laid parallel on a black rubber mat filling the frame, the upper one longer than the lower one, each ending in a small flat rectangular silver metal data plug, no round pins
+    s: 'close view from above of two lengths of thin purple cable laid parallel on a black mat, each ending in one flat silver metal data plug, the lower one reaching further than the upper one'
     rows:
     - c241
   - f: Neither is further
@@ -281,7 +281,7 @@ scenes:
     at: LB
     sh: w i g p c
     set: a very long hall
-    s: a very long hall with one grey cable running along the floor far past a shorter purple cable
+    s: 'a very long empty factory hall with one thin grey cable running along the polished floor into the far distance'
     g:
       bars:
       - label: Credo
@@ -339,9 +339,9 @@ scenes:
     t: Part of his pay
     k: key phrase
     at: TR
-    sh: c i a d w
-    set: two hands holding a 2
-    s: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light
+    sh: c i g p w
+    set: an envelope and wooden blocks
+    s: 'a cream envelope and three plain wooden blocks on a dark wooden table, warm light'
     g:
       list:
       - n: '1'

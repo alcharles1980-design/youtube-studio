@@ -14,7 +14,7 @@ scenes:
     at: TR
     sh: c i g p w
     set: cable hung on peg
-    s: one thin purple cable coiled in a large neat loop that fills most of the frame, hung on a thick wooden peg against a dark brick wall, both ends hanging down with a small flat rectangular silver metal data plug on each
+    s: 'one thin purple cable coiled in a loop and hung on a thick wooden peg against a dark brick wall, its two ends hanging down with one flat silver metal data plug on each'
     rows:
     - c18
   - f: and for a row
@@ -24,7 +24,7 @@ scenes:
     at: TR
     sh: w i g i w
     set: six server racks in 2
-    s: six server racks in a row joined by a purple cable along the top, warm calm light
+    s: 'a row of six black server cabinets joined by a purple cable along their tops, on a concrete floor beside a pale wall, warm light from the left'
     rows:
     - c15
   src: 'Facts: BofA conference transcript, 4 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2026.'

@@ -86,7 +86,7 @@ scenes:
     at: LB
     sh: w i a p c
     set: one enormous pallet stack
-    s: one enormous pallet stack of boxed cables beside many tiny stacks on a dark warehouse floor, high view
+    s: 'one enormous wrapped block of plain cardboard boxes beside three small single boxes on little pallets, warehouse floor, high view'
     rows:
     - c104
   - f: a single customer
@@ -198,7 +198,7 @@ scenes:
     at: BL
     sh: c i g p c
     set: a sound thin flexible
-    s: a sound thin flexible purple cable about as thick as a finger plugged in and glowing with steady green lights on a server, working normally, extreme close view
+    s: 'one thin purple cable ending in one flat silver metal data plug resting on a black network box with small green lights, close view'
     rows:
     - c101
   src: 'Facts: Credo Form 8-K, 14 Feb 2023.'
@@ -255,7 +255,7 @@ scenes:
     at: TR
     sh: c i a p c
     set: a black speakerphone with
-    s: a black speakerphone with a headset on a table beside a falling line chart printed on paper, no words or numbers
+    s: 'a black desk speakerphone and a pair of black headphones beside a plain falling line drawn on white paper, seen from above'
     rows:
     - c111
   - f: The orders and
@@ -265,7 +265,7 @@ scenes:
     at: BL
     sh: c i a p w
     set: two hands holding a
-    s: two hands holding a thick stack of blank order forms with ticked boxes, a calculator beside them, warm desk light
+    s: 'a man''s hand resting on a thick stack of blank white paper held by a black clip, a pen beside it, warm wooden desk, no face'
     people: true
     rows:
     - c110
@@ -458,9 +458,9 @@ scenes:
     t: After a year leaning on one buyer
     k: key phrase
     at: BL
-    sh: w i a p w
+    sh: w i g p w
     set: one enormous stack of
-    s: one enormous stack of boxed cables labelled by a single red tag beside a few tiny stacks, warehouse floor, seen from above
+    s: 'one enormous plain wooden crate on a warehouse floor with one tiny crate beside it, tall shelving on both sides'
     rows:
     - c104
   - f: he described a

@@ -120,7 +120,7 @@ scenes:
     at: TR
     sh: c i a p w
     set: a thin flexible purple
-    s: a thin flexible purple cable about as thick as a finger with its small flat silver metal plug lying on the floor just short of an empty port on a server rack, a visible gap, seen from above
+    s: 'a thin purple cable ending in one flat silver metal data plug lying on a pale floor, stopping well short of a black server, a clear gap between them'
     rows:
     - c74
   src: 'Facts: BofA conference transcript, 4 Jun 2026; Goldman Sachs conference transcript, 10 Sep 2025.'
@@ -135,7 +135,7 @@ scenes:
     at: LB
     sh: w i g p w
     set: six server racks in
-    s: six server racks in one compact row joined end to end along their tops by neat purple cables, front view, warm bright light
+    s: 'six identical tall black server racks standing in one straight row against a white wall, neat purple cables along their tops, front view'
     rows:
     - c15
     - c23
@@ -214,7 +214,7 @@ scenes:
     at: TR
     sh: m i a p w
     set: two coiled purple cables
-    s: two coiled purple cables of the same size side by side on a grey bench seen from above, one slightly older and dustier, each with small flat silver metal plugs
+    s: 'two coils of thin purple cable of the same size lying side by side on a dark wooden workbench under a warm lamp, seen from above, their ends tucked into the coils'
     g:
       bars:
       - label: '2018'
@@ -292,9 +292,9 @@ scenes:
     t: From xAI
     k: date
     at: BL
-    sh: m i g p c
-    set: a desk phone with
-    s: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp
+    sh: m i g p w
+    set: a headset on a chair back
+    s: 'a black headset hung over the back of an office chair beside a dark desk, a warm table lamp and window blinds behind'
     g:
       points:
       - when: September 2026
@@ -310,8 +310,8 @@ scenes:
     k: key phrase
     at: TR
     sh: c i g p w
-    set: a bright yellow cord
-    s: extreme close view of two thin purple cables ending in flat rectangular silver metal data plugs pushed into two ports on the front of a black server, small green lights
+    set: a plug in a server port
+    s: 'close view of one thin purple cable with its flat silver metal data plug pushed into a slot on the front of a black server, small green lights'
     rows:
     - c20
   - f: 99.9 percent

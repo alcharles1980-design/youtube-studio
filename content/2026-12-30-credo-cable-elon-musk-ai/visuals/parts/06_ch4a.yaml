@@ -145,7 +145,7 @@ scenes:
     at: BL
     sh: m o g p w
     set: boxes of coiled thin 2
-    s: boxes of coiled thin flexible purple cable about as thick as a fingers being loaded into a lorry at a loading dock on an autumn evening, orange leaves on the ground
+    s: 'coils of thin purple cable stacked on wooden shelves inside the open back of a white lorry'
     rows:
     - c37
   - f: when Credo's sales
@@ -238,8 +238,8 @@ scenes:
     k: figure
     at: BL
     sh: c i a p w
-    set: an open laptop on 2
-    s: an open laptop on a wheeled cart in a server aisle beside racks joined by neat thin flexible purple cable about as thick as a fingers, the screen showing soft green graphs, nobody there
+    set: a disc cut into two halves
+    s: 'one round wooden disc sawn into two half circles pulled slightly apart on a white table, one half painted purple and the other bare wood, seen from above'
     g:
       rings:
       - share: 0.5
@@ -257,7 +257,7 @@ scenes:
     at: TR
     sh: c i a d w
     set: a blank unsigned long
-    s: a blank unsigned long term contract on a desk with a capped pen and an empty signature line, seen from above
+    s: 'a blank white sheet on a desk with one empty signature line, seen close from above'
     g:
       note: Credo Form 10-Q, filed 2 December 2026
       lines:

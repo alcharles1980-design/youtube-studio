@@ -344,12 +344,12 @@
   "setting": "a row of server"
  },
  "cr_p08_07": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "two hands pressing the"
+  "tone": "cool",
+  "setting": "a long aisle with amber lights"
  },
  "cr_p09_01": {
   "framing": "wide",
@@ -628,8 +628,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "a desk phone with"
+  "tone": "warm",
+  "setting": "a headset on a chair back"
  },
  "cr_p13_04": {
   "framing": "close",
@@ -637,7 +637,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a bright yellow cord"
+  "setting": "a plug in a server port"
  },
  "cr_p13_05": {
   "framing": "wide",
@@ -796,8 +796,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "warm",
-  "setting": "two hands drawing a"
+  "tone": "cool",
+  "setting": "a stack of red discs"
  },
  "cr_p16_02": {
   "framing": "close",
@@ -842,10 +842,10 @@
  "cr_p16_07": {
   "framing": "medium",
   "place": "inside",
-  "angle": "ground",
+  "angle": "aerial",
   "kind": "photo",
   "tone": "cool",
-  "setting": "cable on a show plinth"
+  "setting": "a coil on a show plinth"
  },
  "cr_p16_08": {
   "framing": "wide",
@@ -892,8 +892,8 @@
   "place": "inside",
   "angle": "ground",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a large stock exchange"
+  "tone": "warm",
+  "setting": "an opening bell over a floor"
  },
  "cr_p17_05": {
   "framing": "wide",
@@ -1170,7 +1170,7 @@
  "cr_p23_01": {
   "framing": "wide",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "photo",
   "tone": "warm",
   "setting": "one enormous stack of"
@@ -1317,7 +1317,7 @@
   "angle": "aerial",
   "kind": "chart",
   "tone": "warm",
-  "setting": "an open laptop on 2"
+  "setting": "a disc cut into two halves"
  },
  "cr_p27_04": {
   "framing": "close",
@@ -1363,9 +1363,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "document",
+  "kind": "photo",
   "tone": "warm",
-  "setting": "two hands working a"
+  "setting": "a hand working on graph paper"
  },
  "cr_p28_02": {
   "framing": "wide",
@@ -1408,12 +1408,12 @@
   "setting": "aerial view of many 2"
  },
  "cr_p29_01": {
-  "framing": "wide",
-  "place": "outside",
-  "angle": "ground",
+  "framing": "medium",
+  "place": "inside",
+  "angle": "aerial",
   "kind": "photo",
-  "tone": "cool",
-  "setting": "a low river valley"
+  "tone": "warm",
+  "setting": "one coil in an empty crate"
  },
  "cr_p29_02": {
   "framing": "close",
@@ -1469,7 +1469,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "one huge single order 2"
+  "setting": "a plank tipped by one big box"
  },
  "cr_p30_02": {
   "framing": "wide",
@@ -1579,9 +1579,9 @@
   "framing": "close",
   "place": "inside",
   "angle": "aerial",
-  "kind": "photo",
-  "tone": "cool",
-  "setting": "open padlock beside cable"
+  "kind": "document",
+  "tone": "warm",
+  "setting": "an unsigned line on a sheet"
  },
  "cr_p33_01": {
   "framing": "wide",
@@ -1770,10 +1770,10 @@
  "cr_p37_02": {
   "framing": "close",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "two hands holding a 2"
+  "setting": "an envelope and wooden blocks"
  },
  "cr_p37_03": {
   "framing": "medium",
@@ -2045,7 +2045,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "a desk phone with 2"
+  "setting": "a headset and a notebook"
  },
  "cr_p42_02": {
   "framing": "wide",
@@ -2125,7 +2125,7 @@
   "angle": "ground",
   "kind": "photo",
   "tone": "warm",
-  "setting": "extreme close view of 15"
+  "setting": "a cable on a meeting table"
  },
  "cr_p43_05": {
   "framing": "close",
@@ -2168,12 +2168,12 @@
   "setting": "three enormous data centre"
  },
  "cr_p44_05": {
-  "framing": "close",
+  "framing": "medium",
   "place": "inside",
-  "angle": "aerial",
+  "angle": "ground",
   "kind": "chart",
   "tone": "warm",
-  "setting": "a forklift lifting a 2"
+  "setting": "two equal stacks on pallets"
  },
  "cr_p44_06": {
   "framing": "close",
@@ -2196,8 +2196,8 @@
   "place": "inside",
   "angle": "aerial",
   "kind": "chart",
-  "tone": "cool",
-  "setting": "a blank purchase order 2"
+  "tone": "warm",
+  "setting": "a sheet torn in two"
  },
  "cr_p45_01": {
   "framing": "wide",

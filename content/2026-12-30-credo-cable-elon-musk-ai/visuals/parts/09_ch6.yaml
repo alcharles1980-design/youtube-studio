@@ -294,7 +294,7 @@ scenes:
     at: BL
     sh: m i a d c
     set: a crate of small
-    s: a crate of small glass fibre parts set down beside one purple cable that is still plugged in and lit, seen from above
+    s: 'a crate full of tiny clear glass fibre parts with loops of one thin purple cable lying across it, seen from above'
     g:
       list:
       - n: •
@@ -421,8 +421,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: a desk phone with 2
-    s: a desk phone with a headset beside a blank notepad and pen on a dark desk, warm lamp
+    set: a headset and a notebook
+    s: 'a black headset beside a closed blank notebook and a pen on a dark desk, warm lamp light'
     rows:
     - c257
   - f: Brennan said he
@@ -460,7 +460,7 @@ scenes:
     at: TR
     sh: c i g p w
     set: one thin purple cable
-    s: one thin purple cable ending in a small flat rectangular silver metal data plug lying across a thick bundle of yellow glass fibres on a grey metal tray, close view from above filling the frame, warm light
+    s: 'one thin purple cable ending in one flat silver metal data plug lying across a loose heap of thin yellow glass fibres in a grey metal tray, close view'
     rows:
     - c06
   src: 'Facts: Credo call, 1 Dec 2026 (third-party transcript).'

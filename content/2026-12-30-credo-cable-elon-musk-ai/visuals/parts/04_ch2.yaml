@@ -154,9 +154,9 @@ scenes:
     t: 'About 2017 or 2018: a bet'
     k: date
     at: BL
-    sh: c i g p w
-    set: two hands drawing a
-    s: two hands drawing a long cable with a plug at each end on a whiteboard with a marker, a real thin flexible purple cable about as thick as a finger lying on the ledge below, no words
+    sh: c i g p c
+    set: a stack of red discs
+    s: 'one tall stack of plain red round game discs standing on green felt against a dark background, close view'
     people: true
     rows:
     - c91
@@ -177,7 +177,7 @@ scenes:
     at: TR
     sh: m i a p w
     set: one complete thin flexible
-    s: one complete thin flexible purple cable about as thick as a finger with a small flat silver metal plug at each end lying in a neat loop on a wooden bench seen from above, warm light
+    s: 'one complete thin purple cable coiled in a loop on a wooden bench, a flat silver metal data plug at each of its two ends, the two identical plugs side by side, seen from above'
     small: not only the chip inside
     rows:
     - c91
@@ -203,7 +203,7 @@ scenes:
     at: TR
     sh: m i g p c
     set: a single thin purple
-    s: a thin flexible purple cable about as thick as a finger resting on a dark velvet stand under a cool spotlight, ending in a long flat box shaped silver metal network connector module like a small matchbox with a thin loop pull tab, large in the foreground
+    s: 'a thin flexible purple cable about as thick as a finger resting on a dark velvet stand under a cool spotlight, ending in a long flat box shaped silver metal network connector module like a small matchbox with a thin loop pull tab, large in the foreground. This is the film''s reference picture for every cable end (flat rectangular metal data plug, one purple cable)'
     rows:
     - c91
   - f: People laughed
@@ -221,9 +221,9 @@ scenes:
     t: Even friendly rivals doubted the bet
     k: key phrase
     at: TR
-    sh: m i g p c
-    set: cable on a show plinth
-    s: a thin purple cable ending in a small flat rectangular silver metal data plug lying across a chess board in the middle of a game, close view, cool light
+    sh: m i a p c
+    set: a coil on a show plinth
+    s: 'a neat coil of thin purple cable lying on a low white plinth at a trade show stand, blue wall behind'
     rows:
     - c234
   src: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'
@@ -335,9 +335,9 @@ scenes:
     t: Sold at listing for $10 a share
     k: figure
     at: TR
-    sh: w i g p c
-    set: a large stock exchange
-    s: a large stock exchange trading floor with walls of bright screens showing rising coloured line charts, no words or numbers, people seen from behind
+    sh: w i g p w
+    set: an opening bell over a floor
+    s: 'a polished brass bell hanging above a busy trading floor full of people, gold confetti falling, no screens or lettering'
     people: true
     small: the offer price, 27 January 2022
     rows:

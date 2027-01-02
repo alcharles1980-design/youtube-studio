@@ -1110,11 +1110,11 @@ scenes:
     - c70
     credit: ILLUSTRATION
     shot:
-      framing: close
+      framing: medium
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   source_line: 'Facts: Barclays conference transcript, 10 Dec 2025.'
 - paragraph: 9
   scene: c1h
@@ -2008,7 +2008,7 @@ scenes:
       place: inside
       angle: ground
       kind: chart
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/cr_p13_04.jpg
     from_words: that he said
     words: 'that he said came from xAI:'
@@ -2552,7 +2552,7 @@ scenes:
       place: inside
       angle: ground
       kind: photo
-      tone: warm
+      tone: cool
   - file: visuals/backgrounds/cr_p16_02.jpg
     from_words: Credo was a
     words: Credo was a chip company,
@@ -2679,7 +2679,7 @@ scenes:
     shot:
       framing: medium
       place: inside
-      angle: ground
+      angle: aerial
       kind: photo
       tone: cool
   source_line: 'Facts: Barclays conference transcript, 10 Dec 2025; Barclays conference transcript, 9 Dec 2026.'
@@ -2870,7 +2870,7 @@ scenes:
       place: inside
       angle: ground
       kind: photo
-      tone: cool
+      tone: warm
   source_line: 'Facts: Credo Form 10-K, 23 Jun 2023; Credo prospectus, 27 Jan 2022.'
 - paragraph: 17
   scene: c2j
@@ -3808,7 +3808,7 @@ scenes:
     shot:
       framing: wide
       place: inside
-      angle: aerial
+      angle: ground
       kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p23_02.jpg
@@ -4498,7 +4498,7 @@ scenes:
       framing: close
       place: inside
       angle: aerial
-      kind: document
+      kind: photo
       tone: warm
   - file: visuals/backgrounds/cr_p28_02.jpg
     from_words: how much of
@@ -4666,11 +4666,11 @@ scenes:
     - c55
     credit: ILLUSTRATION
     shot:
-      framing: wide
-      place: outside
-      angle: ground
+      framing: medium
+      place: inside
+      angle: aerial
       kind: photo
-      tone: cool
+      tone: warm
   - file: visuals/backgrounds/cr_p29_02.jpg
     from_words: We followed the
     words: We followed the buyer back through six quarters of filings.
@@ -5296,8 +5296,8 @@ scenes:
       framing: close
       place: inside
       angle: aerial
-      kind: photo
-      tone: cool
+      kind: document
+      tone: warm
   source_line: 'Facts: Credo Form 10-K, 15 Jun 2026.'
 - paragraph: 33
   scene: c5a
@@ -5923,7 +5923,7 @@ scenes:
     shot:
       framing: close
       place: inside
-      angle: aerial
+      angle: ground
       kind: chart
       tone: warm
   source_line: 'Facts: Barclays conference transcript, 9 Dec 2026; Credo proxy statement, 25 Aug 2026.'
@@ -7173,9 +7173,9 @@ scenes:
         'on': half of
         colour: yellow
     shot:
-      framing: close
+      framing: medium
       place: inside
-      angle: aerial
+      angle: ground
       kind: chart
       tone: warm
   - file: visuals/backgrounds/cr_p44_06.jpg
@@ -7253,7 +7253,7 @@ scenes:
       place: inside
       angle: aerial
       kind: chart
-      tone: cool
+      tone: warm
   source_line: 'Facts: Credo Form 10-Q, 2 Dec 2026; Credo Form 10-K, 15 Jun 2026; Credo call, 1 Dec 2026 (third-party transcript); our sum.'
 - paragraph: 45
   scene: po4

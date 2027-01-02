@@ -45,8 +45,8 @@ scenes:
     k: key phrase
     at: BL
     sh: c i g p w
-    set: extreme close view of 15
-    s: extreme close view of a hand plugging the small flat silver metal plug of a thin flexible purple cable about as thick as a finger into a server port with a steady green light
+    set: a cable on a meeting table
+    s: 'a thin purple cable with one flat silver metal data plug lying on a meeting room table beside a microphone stand, empty chairs behind'
     rows:
     - c02
     - c09
@@ -132,9 +132,9 @@ scenes:
     t: One customer
     k: figure
     at: TR
-    sh: c i a p w
-    set: a forklift lifting a 2
-    s: a forklift lifting a tall pallet of identical small boxes beside a packing table with coiled thin flexible purple cable about as thick as a fingers, bright warehouse
+    sh: m i g p w
+    set: two equal stacks on pallets
+    s: 'two stacks of boxes of the same size on two pallets side by side on a warehouse floor, one wrapped in purple film and one bare brown'
     g:
       terms:
       - big: about half
@@ -180,9 +180,9 @@ scenes:
     t: 'In some cases: can cancel'
     k: key phrase
     at: TR
-    sh: c i a d c
-    set: a blank purchase order 2
-    s: a blank purchase order form on a clipboard with an unsigned line and a pen lying beside it on a loading dock desk
+    sh: c i a d w
+    set: a sheet torn in two
+    s: 'a blank white sheet torn into two pieces on a yellow table with a black pen lying on one piece, seen from above'
     g:
       note: Credo's annual report
       lines:
@@ -274,7 +274,7 @@ scenes:
     at: TR
     sh: w i a p c
     set: a very large hall
-    s: close view inside a data hall, a thin purple cable ending with a small flat rectangular silver metal data plug that stops short on a cable tray, while thin yellow glass fibres carry on past it to far server racks
+    s: 'close view inside a data hall, one thin purple cable ending in a flat silver metal data plug that stops on a grey cable tray, while thin yellow glass fibres run on past it into the distance'
     rows:
     - c121
   - f: But if that
