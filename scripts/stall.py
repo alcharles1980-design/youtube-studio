@@ -430,6 +430,8 @@ def check_paid(c):
         idle = now - ended if ended else age
         if stage == 'DELETED':
             out.append(item('paid-job', tag, what + ': the job is gone from the hub and the record is open or unbooked', idle, 0, stalled=True, unstick=abandon)); continue
+        if r.get('actual_written') is not True and paidjob.waits_for(api, r, recs):      # left open on purpose while the commit's other jobs run
+            out.append(item('paid-job', tag, what + f': {stage}; booked when the last job of its commit ends', idle, 0, stalled=False)); continue
         if r.get('actual_written') is not True:
             out.append(item('paid-job', tag, what + f': {stage} but its cost is not booked', idle, 0, stalled=True,
                             unstick='python3 pipeline/paidjob.py reconcile   (writes the row into sessions/costs.csv of the worktree that launched it)'))

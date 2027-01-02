@@ -491,10 +491,24 @@ def abandon(api, tag):
         write_actual(api, rec, st); _close(rec, st, abandoned=True); print(f"run {tag} abandoned ({st}), ${rec['actual_usd']:.4f} logged"); return 0
 
 
+def commit_of(r):
+    """the commit a repo check's record belongs to ('' for any other job)"""
+    i = r.get('items')
+    return str(i[0]).partition(':')[0] if r.get('kind') == 'check' and isinstance(i, list) and i else ''
+
+
+def waits_for(api, rec, recs):
+    """True when rec's ACTUAL row waits: another job of the same commit is live (cloud_checks books them together, so the tracked ledger is not written mid-run)"""
+    c = commit_of(rec)
+    return bool(c) and any(commit_of(r) == c and r.get('job_id') and r['job_id'] != rec.get('job_id') and not r.get('actual_written') and inspect_stage(api, r['job_id']) not in TERMINAL + ('UNKNOWN',) for r in recs)
+
+
 def reconcile(api):
     with locked():
-        for r in records(loose=True):
+        rs = records(loose=True)
+        for r in rs:
             if not r.get('actual_written') and r.get('job_id'):
+                if waits_for(api, r, rs): print(f"{r['tag']}: not booked yet: another job of its commit is still running"); continue
                 refresh(api, r); print(f"{r['tag']}: {r['stage']}" + (f", ${r['actual_usd']:.4f} logged" if r['actual_written'] else ''))
 
 

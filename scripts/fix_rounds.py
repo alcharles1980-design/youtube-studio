@@ -203,7 +203,8 @@ def redesign_problem(area, sha, rs, past=False):
     named = [(n, f, t) for n, f, t in read if names_spec(t, sha)]
     name = lambda f: f'{REDESIGN}/{f.name}'
     after = f'then: python3 scripts/review.py save code <that file> --area {area}; python3 scripts/fix_rounds.py redesign {area}'
-    free = f'{REDESIGN}/{area}.review{max([n for n, _ in good], default=1) + 1}.md'
+    nums = [n for n, _ in good] + [int(m) for r in rs for m in re.findall(rf'/{re.escape(area)}\.review([0-9]+)\.md$', r['source'])]
+    free = f'{REDESIGN}/{area}.review{max(nums, default=1) + 1}.md'
     if not past:
         for f in odd:
             if names_spec(f.read_text(errors='replace'), sha): return f'{name(f)} names this spec but its name is not read: rename it to {free} (N from 2, no leading zero), {after}'
@@ -215,6 +216,11 @@ def redesign_problem(area, sha, rs, past=False):
     _, f, t = named[-1]
     if not approves(t, sha): return f'{name(f)} is the newest report on this spec and does not approve it (it must hold {need}): a new review goes in {free}, {after}'
     if file_sha(f) not in saved: return f'{name(f)} was not saved through the tool: python3 scripts/review.py save code {name(f)} --area {area}; python3 scripts/fix_rounds.py redesign {area}'
+    if from_report(f, area)[1]: return f'{name(f)} approves but counts REAL findings: only 0 REAL thaws; a new review goes in {free}, {after}'
+    mine = [r for r in rs if r['event'] == 'review' and r['area'] == area]      # a saved REJECT of this spec logged after the approval stands, also when its file in docs/redesign is gone
+    for r in mine[max(i for i, x in enumerate(mine) if x['sha'] == file_sha(f)) + 1:]:
+        c = ROOT / r['source']; said = c.read_text(errors='replace') if c.is_file() else ''
+        if names_spec(said, sha) and re.search(r'^\W*Redesign verdict:', said, re.M) and not approves(said, sha): return f'{r["source"]} was saved after that approval and does not approve this spec: a new review goes in {free}, {after}'
 
 
 def redesign(area):

@@ -154,6 +154,24 @@ def second_report_thaws(script):
 def test_second_design_report_thaws(): second_report_thaws(SCRIPT)
 
 
+def saved_reject_and_real_count(script):
+    """review 1 thaw-1 and thaw-2: a saved later REJECT stands after its docs/redesign file is gone; an APPROVE that counts REAL findings thaws nothing"""
+    r = Repo(script)
+    try:
+        r.freeze(); red = r.d / 'docs/redesign'; red.mkdir(parents=True)
+        (red / 'alpha.md').write_text('design'); sha = r.fr('spec-sha', 'alpha')[1].strip()
+        def write(name, v, real=0):
+            (red / name).write_text(f'REAL findings: {real}\nReviewer: fresh\nSpec sha256: {sha}\nRedesign verdict: {v}\n'); rc, out = r.run('review.py', 'save', 'code', str(red / name), '--area', 'alpha'); assert rc == 0, out
+        write('alpha.review.md', 'APPROVE', 2); rc, out = r.fr('redesign', 'alpha'); assert rc != 0 and 'REAL' in out, 'an approval with REAL findings: ' + out
+        write('alpha.review2.md', 'APPROVE'); write('alpha.review3.md', 'REJECT'); (red / 'alpha.review3.md').unlink()
+        rc, out = r.fr('redesign', 'alpha'); assert rc != 0 and 'alpha.review3.md' in out and 'alpha.review4.md' in out, 'a saved REJECT whose file is gone: ' + out
+        write('alpha.review4.md', 'APPROVE', '0\nagain'); rc, out = r.fr('redesign', 'alpha'); assert rc == 0, out
+    finally: r.close()
+
+
+def test_saved_reject_stands_and_real_findings_block(): saved_reject_and_real_count(SCRIPT)
+
+
 def later_design_review(script):
     """A first design review (REJECT) is saved as <area>.review.md; a later one goes in <area>.review<N>.md. The newest on the current spec decides."""
     r = Repo(script)
@@ -199,7 +217,7 @@ def test_a_later_design_review_can_approve():
         raise AssertionError(f'mutation survived: {old}')
 
 
-SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, later_design_review, albert_thaws]
+SCENARIOS = [rounds, only_review_writes, frozen_rules, redesign_needs_review, later_design_review, saved_reject_and_real_count, albert_thaws]
 MUTATIONS = {
     'freeze removed': ('return failed_rounds(rs, area) >= LIMIT', 'return False'),
     'append-only removed': ('if rs[:len(was)] != was:', 'if False:'),

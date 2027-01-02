@@ -283,13 +283,30 @@ def test_paid_jobs_past_timeout_and_uncollected():
     assert out['kept']['stalled'] and 'cloud_checks.py pictures content/x --commit abc123' in out['kept']['unstick'] and out['stray']['stalled']
 
 
+def test_ended_jobs_wait_while_their_commit_still_runs():
+    """review 1 stall-1: cloud_checks books a commit's jobs together, so an ended one is not stalled, and reconcile leaves it, while another of that commit runs"""
+    hub = Hub({'j1': 'COMPLETED', 'j2': 'ERROR', 'j3': 'RUNNING', 'j4': 'COMPLETED'})
+    with scratch() as d:
+        c = ctx(d, hf=hub)
+        for k in (1, 2, 3): record(d, f't{k}', f'j{k}', age=20 * MIN, items=(f'abc123:suite-{k}of3',))
+        record(d, 'other', 'j4', items=('def456:suite-1of1',))
+        got = {i['id']: i['stalled'] for i in stall.check_paid(c)}
+        assert got == {'t1': False, 't2': False, 't3': False, 'other': True}, got
+        with paid_state(d), contextlib.redirect_stdout(io.StringIO()): paidjob.reconcile(hub)
+        rows = (d / 'root/sessions/costs.csv').read_text()
+        assert 'other ACTUAL' in rows and not any(f't{k} ACTUAL' in rows for k in (1, 2, 3)), rows
+        hub.stages['j3'] = 'COMPLETED'
+        got = {i['id'] for i in stall.check_paid(c) if i['stalled'] and 'cost is not booked' in i['what']}
+        assert {'t1', 't2', 't3'} <= got, got
+
+
 def test_fix_writes_no_cost_row_and_launches_nothing():
     hub = Hub({'j1': 'COMPLETED', 'j2': 'ERROR', 'j3': 'RUNNING', 'j4': 'DELETED'})
     killed = []; real_kill = os.kill
     os.kill = lambda pid, sig: real_kill(pid, sig) if sig == 0 else killed.append((pid, sig))
     try:
         with scratch() as d:
-            c = ctx(d, hf=hub); record(d, 'done', 'j1'); record(d, 'broke', 'j2'); record(d, 'slow', 'j3', age=99 * MIN); record(d, 'gone', 'j4')
+            c = ctx(d, hf=hub); record(d, 'done', 'j1'); record(d, 'broke', 'j2'); record(d, 'slow', 'j3', age=99 * MIN, items=('def456:suite-1of8',)); record(d, 'gone', 'j4')
             before = {f.name: f.read_text() for f in (d / 'paid').glob('*.json')}
             out = stall.collect(c, fix=True)
             assert {f.name: f.read_text() for f in (d / 'paid').glob('*.json')} == before and not (d / 'root/sessions/costs.csv').exists()
@@ -1175,7 +1192,7 @@ def test_a_check_that_died_is_not_nothing_stalled():
 def test_a_job_still_billing_is_named_beside_the_group_and_every_new_one_is():
     with scratch() as d:
         c = ctx(d, hf=Hub(dict({f'j{i}': 'COMPLETED' for i in range(4)}, live='RUNNING')))
-        for i in range(4): record(d, f'old{i}', f'j{i}', age=600 * MIN)
+        for i in range(4): record(d, f'old{i}', f'j{i}', age=600 * MIN, items=('def456:suite-1of8',))
         record(d, 'still-billing', 'live', age=100 * MIN)
         items = stall.check_paid(c)
         for i in items: i['new'] = True
