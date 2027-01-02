@@ -66,6 +66,8 @@ Anthropic's opening took seven films; each fault below was found by a review or 
   (Added 17 Dec 2026, agent audit: PL71 -> `plan_holds.py` before `seam_stills.py`, no filming (contract_check); hold numbers: `channel/AGENT_STANDARDS.md` section 3a.)
 
 - [ ] **Relevance table before any picture is paid for** (1 Jan 2027: the Marvell and Credo bodies were drawn with eggs, a hiker, coffee cups, a lighthouse; many had to be made again). One line per picture: the words spoken while it is up, what it shows, and DIRECT (the thing named), SAID (a metaphor the words themselves use) or UNRELATED. Test: with the sound off, would a viewer guess the subject? No UNRELATED line goes to the picture maker. "No picture twice" is met with other views of the same story (the product, the people who make or use it, the place, the filing, a chart), never with a symbol.
+- [ ] A loss, a fall or any minus number is drawn BELOW the line (1 Jan 2027, Credo: minus $48M stood as a bar going up). The picture behind a chart is from this story too, also when it is blurred.
+- [ ] One full review pack per round, built in the cloud after every fix has been checked on stills (1 Jan 2027: six packs for Credo's body, half an hour each on the local machine).
 - [ ] No "?" placeholder on a chart or card: what isn't known yet isn't drawn yet.
 - [ ] Charts (1 Jan 2027, from the `chart-animation` skill): the chart's shape shows the point before a label is read; one thing moves at a time; slower at the turning point; the final state holds 2 to 3 s; a counted number eases to its end with digits of one width.
 - [ ] No sound effects in the body or the opening for now (Albert, 1 Jan 2027: "don't add sounds for now").
